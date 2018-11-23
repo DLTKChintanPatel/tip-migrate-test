@@ -49,10 +49,25 @@ public class GtToolCriticalityDAO extends BaseDAO {
                 cr.add(Restrictions.eq("toolCriticalityDesc", req.getToolCriticalityDesc()));
             }
         }
+        
+        if (req.getPriority()!=0) {
+                cr.add(Restrictions.like("priority", req.getPriority()));
+            }
+        
+        if(!StringHelper.isNullorEmpty(req.getRstatus())) {
+            cr.add(Restrictions.eq("Rstatus", req.getRstatus()));
+        }
+           if("T".equals(req.getIsDefault())) {
+            cr.add(Restrictions.eq("appliesToAm", "T"));
+            } else if("F".equals(req.getIsDefault())) {
+            cr.add(Restrictions.eq("appliesToAm", "F"));
+        }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         // RStaus & priority
         //  cr.add(Restrictions.eq("RStatus", req.getRStatus()));       
-
+        
+       
+        
         List<GtToolCriticality> list = cr.list();
         return list;
 

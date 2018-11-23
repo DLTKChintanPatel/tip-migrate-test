@@ -274,9 +274,7 @@ import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
-import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Date;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -1421,10 +1419,13 @@ public class CommonCodeMaintService {
         } else {
             if (req.isIsNew()) {
                 gtToolCriticality = new GtToolCriticality();
-                gtToolCriticality.setIsDefault(req.getIsDefault());
-                gtToolCriticality.setPriority(req.getPriority());
-                gtToolCriticality.setToolCriticalityDesc(req.getToolCriticalityDesc());
+        
                 gtToolCriticality.setToolCriticalityCode(req.getToolCriticalityCode());
+                gtToolCriticality.setToolCriticalityDesc(req.getToolCriticalityDesc());
+                gtToolCriticality.setPriority(req.getPriority());
+                gtToolCriticality.setRStatus(req.getRstatus());
+                gtToolCriticality.setIsDefault(req.getIsDefault());
+                gtToolCriticality.setBusinessUnit(req.getBusinessUnit());
                 //set    RStatus & businessUnit
                 gtToolCriticalityDAO.saveOrUpdateAssetCriticalityCode(gtToolCriticality, req.isIsNew());
 
@@ -1462,6 +1463,9 @@ public class CommonCodeMaintService {
             GtCategoryResponseDTO gtCategoryResponseDTO = new GtCategoryResponseDTO();
             gtCategoryResponseDTO.setCategory(tc.getCategory());
             gtCategoryResponseDTO.setCategoryDesc(tc.getCategoryDesc());
+            gtCategoryResponseDTO.setStatus(tc.getRStatus());
+            gtCategoryResponseDTO.setBusinessUnit(tc.getBusinessUnit());
+            
             categoryList.add(gtCategoryResponseDTO);
         }
         response.setGtCategoryList(categoryList);

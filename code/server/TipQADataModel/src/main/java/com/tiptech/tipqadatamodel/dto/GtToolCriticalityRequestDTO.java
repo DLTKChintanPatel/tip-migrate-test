@@ -14,7 +14,7 @@ public class GtToolCriticalityRequestDTO extends BaseDTO{
     private String toolCriticalityCode;
     private String toolCriticalityDesc;
     private long priority;
-    private String RStatus;
+    private String rstatus;
     private String isDefault;
     private String businessUnit;
     private boolean isNew;
@@ -43,12 +43,12 @@ public class GtToolCriticalityRequestDTO extends BaseDTO{
         this.priority = priority;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getRstatus() {
+        return rstatus;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setRstatus(String rstatus) {
+        this.rstatus = rstatus;
     }
 
     public String getIsDefault() {
@@ -75,4 +75,6 @@ public class GtToolCriticalityRequestDTO extends BaseDTO{
         this.isNew = isNew;
     }
 
+    
+    
 }
