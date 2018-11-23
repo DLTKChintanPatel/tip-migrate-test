@@ -56,6 +56,7 @@ public class DMCategoryController {
         try {
             if(req != null && req.validate()) {
                 response = dmCategoryService.getDmCategory(req);
+                //test
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
