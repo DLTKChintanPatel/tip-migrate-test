@@ -54,7 +54,7 @@ import org.springframework.stereotype.Service;
 public class DMCategoryService {
     
     
-    final static Logger logger = LogManager.getLogger(ApprovalGroupService.class);
+    final static Logger logger = LogManager.getLogger(DMCategoryService.class);
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
