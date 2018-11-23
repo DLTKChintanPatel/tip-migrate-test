@@ -1636,7 +1636,7 @@ public class CommonCodeMaintService {
         } else {
             if (req.isIsNew()) {
                 gtToolClass = new GtToolClass(0, req.getToolClass(), req.getToolClassDesc(),
-                        req.getBusinessUnit(), req.getRStatus());
+                        req.getBusinessUnit(), req.getrStatus());
                 gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
             } else {
                 gtToolClass.setToolClassDesc(req.getToolClassDesc());
