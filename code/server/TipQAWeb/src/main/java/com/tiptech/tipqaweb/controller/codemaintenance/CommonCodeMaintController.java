@@ -1364,11 +1364,11 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "/cm/deleteAssetCategory", method = RequestMethod.PUT)
-    public GtCategoryResponseDTO deleteAssetCategory(@RequestBody GtCategoryRequestDTO request) {
+    @RequestMapping(value = "/cm/deleteOrReActivateAssetCategory", method = RequestMethod.PUT)
+    public GtCategoryResponseDTO deleteOrReActivateAssetCategory(@RequestBody GtCategoryRequestDTO request) {
         GtCategoryResponseDTO response = null;
         try {
-            response = commonCodeMaintService.deleteAssetCategory(request);
+            response = commonCodeMaintService.deleteOrReActivateAssetCategory(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtCategoryResponseDTO();

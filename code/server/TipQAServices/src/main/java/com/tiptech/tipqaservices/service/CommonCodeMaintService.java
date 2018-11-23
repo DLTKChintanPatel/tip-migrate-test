@@ -1477,12 +1477,12 @@ public class CommonCodeMaintService {
         GtCategory gtCategory = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtCategory = gtCategoryDAO.getAssetCategory(req.getCategory(), businessUnits);
+
         if (gtCategory != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_CATEGORY_CODE");
         } else {
             if (req.isIsNew()) {
-                System.out.println(""+req);                
-                gtCategory = new GtCategory(0, req.getCategory().trim(), req.getCategoryDesc().trim(),
+               gtCategory = new GtCategory(0, req.getCategory().trim(), req.getCategoryDesc().trim(),
                        req.getStatus().trim(), req.getBusinessUnit().trim());
                 gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, req.isIsNew());
             } else {
@@ -1495,12 +1495,14 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public GtCategoryResponseDTO deleteAssetCategory(GtCategoryRequestDTO req) {
+    public GtCategoryResponseDTO deleteOrReActivateAssetCategory(GtCategoryRequestDTO req) throws Exception {
         GtCategoryResponseDTO response = new GtCategoryResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtCategory gtCategory = gtCategoryDAO.getAssetCategory(req.getCategory(), businessUnits);
         if (gtCategory != null) {
-            gtCategoryDAO.deleteAssetCategory(gtCategory);
+            gtCategory.setRStatus(req.getStatus());
+            gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, req.isIsNew());
+           // gtCategoryDAO.deleteAssetCategory(gtCategory);
         }
         return response;
     }
