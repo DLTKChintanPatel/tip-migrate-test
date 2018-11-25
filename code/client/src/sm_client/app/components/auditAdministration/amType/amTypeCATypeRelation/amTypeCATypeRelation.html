@@ -1,10 +1,35 @@
 <div id="amTypeCATypeRelation" class="white-bk" style="padding:20px">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="isScreenReadOnly" ng-click="vm.openCommonCritQueryModal()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.currentSelectedRecord || vm.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory)"
+                    ng-click="vm.addCATypeRel()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.currentSelectedCATypeRel || vm.relationDataEdited  || vm.domain.isScreenReadOnly || vm.domain.showHistory)"
+                    ng-click="vm.deactivateCATypeRelData()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory"
+                    ng-click="vm.saveAmTypeToCaTypeRel()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory"
+                    ng-click="vm.rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
     <div class="row eqaul-margin">
         <div class='col-sm-12'>
             <tipgrid 
                 gridcontainer="vm.amTypeCATypeRelGridContainer"
                 gridconfig="vm.amTypeCATypeRelationGridConfig"
-                results="vm.domain.amTypeCATypeRelGridData"
+                results="vm.amTypeCATypeRelGridData"
                 stategenericname="vm.amTypeCATypeRelGenericName"
                 selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.amTypeCATypeRelGridContainer]"
                 lang="vm.vari[0]"

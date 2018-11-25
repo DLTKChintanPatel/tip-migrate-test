@@ -1,4 +1,4 @@
-// LINT_TAG C49A32D9AD383A03B6BD244CDF7ED3D8EFAA7F331C41AC443175B96DEF589434
+// LINT_TAG 9D38055B716674006AE69019C18F4A8BF6599F0CFEFE5E94D65450F615694B9B
 'use strict';
 import $log from 'hlog';
 
@@ -30,6 +30,7 @@ class AmTypeDomain {
         this.savedamTypeGridResults = [];
         this.savedamTypeFilterValue = "";
         this.showHistory = false;
+        this.memoTextEdited = false;
         this.mapSource = {};
     }
 
