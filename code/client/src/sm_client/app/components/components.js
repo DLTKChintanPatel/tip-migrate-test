@@ -1,4 +1,4 @@
-// LINT_TAG 85AB771B0435361450453BB9112F7F93C954141E8F7C7A23CC0421E6548A2F4
+// LINT_TAG 5A80C8424CA10D78284CE134FE4B9E11355557E1006370B9B012C2D720EE11AD
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -80,6 +80,7 @@ import 'angularjs-dropdown-multiselect';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 //import keyWord from './codeMaintenance/keyWord/keyWord';
 // import keyWord from './codeMaintenance/keyWord/keyWord';
+import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -151,8 +152,8 @@ export default angular.module( 'app.components', [
     'app.amcommoncriteria',
     'app.amspecificcriteria',
     'app.riparameters',
-    'app.ricommoncriteria'
-
+    'app.ricommoncriteria',
+    riPriorityByPartNumber.name
 ] )
     .controller( 'ComponentController', ComponentController );
 
