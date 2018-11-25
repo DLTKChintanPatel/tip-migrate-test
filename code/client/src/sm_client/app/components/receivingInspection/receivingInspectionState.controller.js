@@ -1,4 +1,4 @@
-// LINT_TAG B39193478EF1FE3BA40F65E2A9A45312A26B6E303687BF963A014ACAD00CA5E8
+// LINT_TAG BD30D7297E376556885667053774D4AB30CB7C787A2868656A9EDC68DFDD6246
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
 import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
@@ -182,7 +182,6 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 if (valType == 'V' || valType == 'N') {
                     self.validData = false;
                     self.domain.drawRedBorderRiIdent[key] = true;
-                    //
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
                     dkey = self.domain.displayLabelID[key];
@@ -208,6 +207,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.showNextWarningMessage();
                 }
             }
+            this.scope.$broadcast('RECEIVING_INSPECTION_IDENTIFICATION_INITIALIZE_LAYOUT');
         }
     }
 

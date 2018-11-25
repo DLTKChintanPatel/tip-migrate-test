@@ -1,536 +1,66 @@
-<div class=" white-bk" style="padding:20px">
+<div id="RIIdentificationParentId" class="white-bk">
     <div class="row">
-        <div style="border: 1px solid #e2e0e1; padding: 10px;">
-            <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].PART}}">{{vm.vari[0].REVISION}}</label>
+        <fieldset class="scheduler-border">
+        <legend class="scheduler-border"> {{vm.vari[0].REVISION}} </legend>
             <div class="row">
                 <div class="col-md-12 text-right">
                     <button class="btn btn-primary">{{vm.vari[0].AUDIT_TRAIL}}</button>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.partNumber" ng-change="vm.valueChanged()" /><span ng-click="vm.showInfoDrilldownFrom(vm.domain.modifiedRiIdentRec.riRecord.whoModified, vm.vari[0].REVISED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
-                    </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRevisionView" ng-model="vm.revisionView">
+                <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}" ng-repeat="element in vm.revisionView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
-                <div class="col-md-4">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].REVISION}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.partDesc" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.dateModified" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
+                <div style="clear: both;"></div>
             </div>
-        </div>
+        </fieldset>
     </div>
     <div class="row">
         <div class="col-md-12">
-            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.riIdentRec.riRecord.traceFromHost == 'T'" ng-click="vm.openAddOrRemoveSerialModal()">{{vm.vari[0].ADDREMOVE_SN}}</button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.riIdentRec.riRecord.traceFromHost == 'T'"
+                ng-click="vm.openAddOrRemoveSerialModal()">{{vm.vari[0].ADDREMOVE_SN}}</button>
             <button type="button" class="btn btn-primary" ng-click="">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button>
         </div>
     </div>
-    <div class="row">
-        <div class='col-xs-12'>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.partNumber" ng-change="vm.valueChanged()" /><span ng-click="vm.showInfoDrilldownFrom(vm.domain.modifiedRiIdentRec.riRecord.partNumber, vm.vari[0].PART_NUMBER, vm.enums.INFO_DRILLDOWN_TYPE.UNKNOWN)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PART_DESCRIPTION}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.partDesc" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div clas="row" style="margin-bottom:10px;margin-top:10px;">
-                <div class="col-md-12">
-                    <div dx-check-box='{value: null, bindingOptions: { disabled: "vm.isFieldsReadOnly"}, text: vm.vari[0].ON_HOLD}' ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRiIdentRec.partIsOnHold"
-                        class="dx-check-box-font-fix"></div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].SUPPLIER}}</label>
-                        <span ng-show="vm.domain.riSetup.supplierValidate == 'V'" class="required">*</span>
-                        <input id="supplier" type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.supplier" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['supplier']}"/><span ng-click="vm.showInfoDrilldownFrom(vm.domain.modifiedRiIdentRec.riRecord.supplier, vm.vari[0].SUPPLIER, vm.enums.INFO_DRILLDOWN_TYPE.UNKNOWN)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].SUPPLIER_NAME}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.vname" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row" style="margin-bottom:10px;margin-top:10px;">
-                <div class="col-md-5">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].SITE_CODE}}</label>
-                        <span ng-show="vm.domain.riSetup.supplierValidate == 'V' && vm.domain.userData.businessUnitObj.activateSupplierBySiteCode == 'T'" class="required">*</span>
-                        <input id="siteCode" type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockSiteCode == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.siteCode" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['siteCode']}"/>
-                    </div>
-                </div>
-
-                <div class="col-md-2">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PRIORITY}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.inspPriority" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-5">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.partCriticalityCode" ng-change="vm.valueChanged()" /><span ng-click="vm.openPartCriticalityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly"><i class="fa fa-ellipsis-v"></i></span>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PO_NUMBER}}</label>
-                        <span ng-show="vm.domain.riSetup.poNumberValidate == 'V'" class="required">*</span>
-                        <input id="poNumber" type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockPoFld == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.poNumber" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['poNumber']}"/>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].RELEASE_NUMBER}}</label>
-                        <span ng-show="vm.domain.riSetup.poNumberValidate == 'V'" class="required">*</span>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockPoFld == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.releaseNum" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row" style="margin-bottom:10px;margin-top:10px;">
-                <div class="col-md-4">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PART_CRITICALITY_DESCRIPTION}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.partCriticalityDesc" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                        <span ng-show="vm.domain.riSetup.poNumberValidate == 'V'" class="required">*</span>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockPoLineFld == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.lineNumber" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.receiverNum" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.enterpriseIdentifier" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].SEQUENCE_NUMBER}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.risn" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].RECEIPT_LINE}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.receiptLine" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.workOrder" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].LOT_QUANTITY}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.lotQty" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].UNIT_OF_MEASURE}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.unitOfMeasure" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].OPERATION_STEP_ORDER}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.stepOrder" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].STEP_ORDER_DESCRIPTION}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.stepOrderDesc" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].COMMODITY_CODE}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.commRefNum" ng-change="vm.valueChanged()" /><span ng-click="vm.showInfoDrilldownFrom(vm.domain.modifiedRiIdentRec.riRecord.commRefNum, vm.vari[0].COMMODITY_CODE, vm.enums.INFO_DRILLDOWN_TYPE.UNKNOWN)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PROJECT}}</label>
-                        <span ng-show="vm.domain.riSetup.projectValidate == 'V'" class="required">*</span>
-                        <input id="wdsProject" type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockProjectFld == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.wdsProject" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['wdsProject']}"/><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly || vm.domain.riSetup.lockProjectFld == 'T'"><i class="fa fa-ellipsis-v"></i></span>
-                    </div>
-                </div>
-            </div>
-            <div class="row" style="margin-bottom:10px;margin-top:10px;">
-                <div class="col-md-6">
-                    <div dx-check-box='{value: null, bindingOptions: { disabled: "true"}, text: vm.vari[0].AUTOMATED_RECEIVER}' ng-change="vm.valueChanged()"
-                        ng-model="vm.domain.modifiedRiIdentRec.riRecord.autoReceiver" class="dx-check-box-font-fix"></div>
-                </div>
-
-                <div class="col-md-6">
-                    <div dx-check-box='{value: null, bindingOptions: { disabled: "vm.isFieldsReadOnly"}, text: vm.vari[0].REINSPECTION}' ng-change="vm.valueChanged()"
-                        ng-model="vm.domain.modifiedRiIdentRec.riRecord.reinspect" class="dx-check-box-font-fix"></div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].CONTRACT}}</label>
-                        <span ng-show="vm.domain.riSetup.contractValidate == 'V'" class="required">*</span>
-                        <input id="contract" type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockContractFld == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.contract" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['contract']}"/><span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly || vm.domain.riSetup.lockContractFld == 'T'"><i class="fa fa-ellipsis-v"></i></span>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].DATE_RECEIVED}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.dateRec" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].DATE_MRP_NEEDED}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.dueDate" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].INSPECTION_ORIGIN}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.inspOrigin" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-3">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].INSPECTION_STATUS}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.inspStatus" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-3">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].INSPECTION_TYPE}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.iitype" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].DATE_INSPECTION_STARTED}}</label>
-                        <input type="date" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.alwDtEntOnLot == 'F'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.dateInsp" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].STARTED_BY}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.startedBy" ng-change="vm.valueChanged()" /><span ng-click="vm.showInfoDrilldownFrom(vm.domain.modifiedRiIdentRec.riRecord.startedBy, vm.vari[0].STARTED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
-                    </div>
-                </div>
-                
-                <div class="col-md-4">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].DATE_SOURCE_INSERTED}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.dateSourceInspDue" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].SOURCE_INSPECTION}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.srcsn" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].HOST_ORGANIZATION}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.hostOrganization" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PART_GROUP}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.partGroup" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].HOST_ORDER_NUMBER}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.hostOrderNumber" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PART_REVISION}}</label>
-                        <input id="partRevision" type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.allowModPartRev == 'F'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.partRevision" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['partRevision']}"/>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].CURRENT_OPERATION}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.currentOperation" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].CURRENT_OPERATION_DESCRIPTION}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.currentOperDesc" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <span ng-show="vm.domain.riSetup.factoryValidate == 'V'" class="required">*</span>
-                        <label>{{vm.vari[0].FACTORY_CODE}}</label>
-                        <input id="factoryCode" type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.factoryCode" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['factoryCode']}"/><span ng-click="vm.openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly"><i class="fa fa-ellipsis-v"></i></span>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <span ng-show="vm.domain.riSetup.programValidate == 'V'" class="required">*</span>
-                        <label>{{vm.vari[0].PROGRAM_CODE}}</label>
-                        <input id="programCode" type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.programCode" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['programCode']}"/><span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly"><i class="fa fa-ellipsis-v"></i></span>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <span ng-show="vm.domain.riSetup.locationValidate == 'V'" class="required">*</span>
-                        <label>{{vm.vari[0].LOCATION_CODE}}</label>
-                        <input id="location" type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.location" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['location']}"/><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly"><i class="fa fa-ellipsis-v"></i></span>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].BUYER}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.partBuyer" ng-change="vm.valueChanged()" /><span ng-click="vm.showInfoDrilldownFrom(vm.domain.modifiedRiIdentRec.riRecord.partBuyer, vm.vari[0].BUYER, vm.enums.INFO_DRILLDOWN_TYPE.BUYER)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].WAREHOUSE}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.warehouse" ng-change="vm.valueChanged()" /><span ng-click="vm.openWarehouseFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly"><i class="fa fa-ellipsis-v"></i></span>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.issuingAgencyCode" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].DATE_CREATED}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.dateCreated" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PO_CONTRACT_HEADER}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.contractHeader" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PO_CONTRACT_LINE_ITEM}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.contractLineItem" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].DRAWING_NUMBER}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.drawingNumber" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].DRAWING_REVISION}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.drawingRev" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.supplierPartNumber" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PO_PRIORITY_RATING}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.priorityRating" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].MANUFACTURER}}</label>
-                        <span ng-show="vm.domain.riSetup.manufactrValidate == 'V'" class="required">*</span>
-                        <input id="manufacturer" type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.manufacturer" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['manufacturer']}"/><span ng-click="vm.showInfoDrilldownFrom(vm.domain.modifiedRiIdentRec.riRecord.manufacturer, vm.vari[0].MANUFACTURER, vm.enums.INFO_DRILLDOWN_TYPE.UNKNOWN)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].SALES_ORDER_NUMBER}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.salesOrderNumber" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].SALES_ORDER_LINE_NUMBER}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.salesOrderLineNumber" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].MANUFACTURER_PROCESS_REF}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.mfgProcessRef" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].MANUFACTURER_PART_NUMBER}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.mfgPartNumber" ng-change="vm.valueChanged()" />
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].CUSTOMER}}</label>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.customerNumber" ng-change="vm.valueChanged()" /><span ng-click="vm.showInfoDrilldownFrom(vm.domain.modifiedRiIdentRec.riRecord.customerNumber, vm.vari[0].CUSTOMER, vm.enums.INFO_DRILLDOWN_TYPE.UNKNOWN)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="equal-margin has-feedback">
-                        <label>{{vm.vari[0].PART_FAMILY}}</label>
-                        <span ng-show="vm.domain.riSetup.partFamilyValidate" class="required">*</span>
-                        <input id="partFamily" type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.partFamily" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['partFamily']}"/>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row" style="margin-bottom:10px;margin-top:10px;">
-                <div class="col-md-12">
-                    <label>{{vm.vari[0].DELIVERY_DATE_DETAILS}}</label>
-                </div>
-                <div class="col-md-12">
-                    <tipgrid gridconfig="vm.RIIdentDeliveryDateDetailGridConfig" results="vm.domain.riIdentRec.deliveryDateDetail"
-                        lang="vm.vari[0]" pagescope="vm">
-                    </tipgrid>
-                </div>
-            </div>
-
+    <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+        <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.criticalView">
+            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+        </div>
+        <div style="clear: both;"></div>
+    </div>
+    <div class="row" style="margin-bottom:10px;margin-top:10px;">
+        <div class="col-md-12">
+            <label>{{vm.vari[0].DELIVERY_DATE_DETAILS}}</label>
+        </div>
+        <div class="col-md-12">
+            <tipgrid gridconfig="vm.RIIdentDeliveryDateDetailGridConfig" results="vm.domain.riIdentRec.deliveryDateDetail"
+                lang="vm.vari[0]" pagescope="vm">
+            </tipgrid>
         </div>
     </div>
 
 </div>
 
 <!-- Modal dialogs-->
-<div class="modal2 fade" id="warningMessRiIdent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2 fade" id="warningMessRiIdent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
             </div>
         </div>
     </div>
 </div>
 
 <tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ></tiplocationfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
 <tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform>
 <tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
 <tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
