@@ -1,4 +1,4 @@
-// LINT_TAG 48FB0A4FB764E01ADDE2969EC813391174F7498F2C5A3E8FC206E82E8EB1E45F
+// LINT_TAG F245224DB50FAF6539CD9EF47F73CB410FEC48DEDA7A367AB41587C2B2A06454
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2218,6 +2218,11 @@ class AppController extends ComponentController {
                                 "isVisible": true,
                                 "name": lang.BY_PART_NUMBER,
                                 "url": "app.riprioritybypartnumber.riprioritybypartnumberquery",
+                            },
+                            {
+                                "isVisible": true,
+                                "name": lang.BY_PO_LINE_NUMBER,
+                                "url": "app.riprioritybypolinenumber.riprioritybypolinenumberquery",
                             }
                         ]
                     }

@@ -1,4 +1,4 @@
-// LINT_TAG 5A80C8424CA10D78284CE134FE4B9E11355557E1006370B9B012C2D720EE11AD
+// LINT_TAG FC2F8805346EAF4B2BBABD57484406A01E4FB9C4C62C6DC96E660BD04D8A39BB
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -81,6 +81,7 @@ import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 //import keyWord from './codeMaintenance/keyWord/keyWord';
 // import keyWord from './codeMaintenance/keyWord/keyWord';
 import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
+import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -153,7 +154,8 @@ export default angular.module( 'app.components', [
     'app.amspecificcriteria',
     'app.riparameters',
     'app.ricommoncriteria',
-    riPriorityByPartNumber.name
+    riPriorityByPartNumber.name,
+    riPriorityByPoLineNumber.name
 ] )
     .controller( 'ComponentController', ComponentController );
 
