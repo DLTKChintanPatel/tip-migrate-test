@@ -1290,6 +1290,7 @@ public class CommonCodeMaintController {
         return response;
     }
 
+    
     @RequestMapping(value = "/cm/assetCriticality", method = RequestMethod.PUT)
     public GtToolCriticalityResponseListDTO getAssetCriticalityCode(@RequestBody GtToolCriticalityRequestDTO req) {
         GtToolCriticalityResponseListDTO response = null;
