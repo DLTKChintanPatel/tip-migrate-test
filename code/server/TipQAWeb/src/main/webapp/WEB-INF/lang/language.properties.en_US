@@ -6351,3 +6351,4 @@ AUDIT_COST = Audit Cost
 MARINE_INDUSTRY_LOCATION = Marine Industry Location
 FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED = Force Pop Up to be Complete Before Audit Can be Closed
 TRACE_MISSING_WARN = The Part Number Associated to the Inspection requires Traceable Elements (%1%) that have not been provided. Do you wish to continue?
+DATE_PRIORITY_ENDS = Date Priority Ends
