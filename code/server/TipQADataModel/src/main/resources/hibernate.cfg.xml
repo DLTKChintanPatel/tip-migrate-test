@@ -414,5 +414,11 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtCategory.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtToolClass.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtToolLimitations.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtRepairCd.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtFedSupplyClass.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtFedSupplyCode.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtIndustrialSecClass.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtStockRoom.hbm.xml"/>
+        
     </session-factory>
 </hibernate-configuration>
