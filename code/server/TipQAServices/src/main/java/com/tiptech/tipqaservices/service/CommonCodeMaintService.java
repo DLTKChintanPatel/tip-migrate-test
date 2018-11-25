@@ -1367,7 +1367,7 @@ public class CommonCodeMaintService {
         } else {
 
             if (req.isIsNew()) {
-                gtToolLimitations = new GtToolLimitations(0, req.getToolLimitationCode(), req.getToolLimitationDesc(), req.getBusinessUnit(), req.getRStatus());
+                gtToolLimitations = new GtToolLimitations(0, req.getToolLimitationCode(), req.getToolLimitationDesc(), req.getBusinessUnit(), req.getStatus());
                 gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
             } else {
                 gtToolLimitations.setToolLimitationDesc(req.getToolLimitationDesc());
