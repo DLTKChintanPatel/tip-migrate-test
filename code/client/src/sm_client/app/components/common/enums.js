@@ -1,4 +1,4 @@
-// LINT_TAG 42E3163799338FEE167669A88B027F138EA32FCE2E31776B854F583360C6E22C
+// LINT_TAG BA4D44C352A523D87CDAAB334B0ADC22856980FDA6F9BCAAD032A848224699F6
 'use strict';
 
 class Enums {
@@ -468,6 +468,8 @@ class Enums {
         this.RI_PRIORITY_BY_PART_NUMBER_GRID_GENERIC_NAME = "riPriorityByPartNumberGridGenericName";
         this.RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_CONTAINER = "riPriorityByPoLineNumberGridContainer";
         this.RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_GENERIC_NAME = "riPriorityByPoLineNumberGridGenericName";
+        this.RI_PRIORITY_BY_PROJECT_GRID_CONTAINER = "riPriorityByProjectGridContainer";
+        this.RI_PRIORITY_BY_PROJECT_GRID_GENERIC_NAME = "riPriorityByProjectGridGenericName";
 
         // Corrective Action
         this.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER = "caActionHistoryGridContainer";
