@@ -1,4 +1,4 @@
-// LINT_TAG 38EF5EF1815429B5AEF1CF7A3EC31D971E54F8FE6C12C632774B2C67AA8113EF
+// LINT_TAG 550E30B73EBD18DAEFA5A5B18E85E1F7F6B0CBC5C221B3CCA048B931538B8FE
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
@@ -18,8 +18,8 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
         this.riPriorityByPartNumberListService = riPriorityByPartNumberListService;
         this.parentScope = $scope.$parent.$parent;
 
-        this.riPriorityByPartNumberGridContainer = 'riPriorityByPartNumberGridContainer'; //this.enums.RI_PRIORITY_BY_PART_NUMBER_LIST_GRID_CONTAINER;
-        this.riPriorityByPartNumberGenericName = 'riPriorityByPartNumberGenericName'; //this.enums.RI_PRIORITY_BY_PART_NUMBER_LIST_GENERIC_NAME;
+        this.riPriorityByPartNumberGridContainer = this.enums.RI_PRIORITY_BY_PART_NUMBER_GRID_CONTAINER;
+        this.riPriorityByPartNumberGridGenericName = this.enums.RI_PRIORITY_BY_PART_NUMBER_GRID_GENERIC_NAME;
         let self = this;
         this.riPriorityByPartNumberListData = [];
 
@@ -97,11 +97,12 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
                         });
                 }
             }
+            this.setAccess();
         };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.riPriorityByPartNumberGridContainer, self.riPriorityByPartNumberGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.riPriorityByPartNumberGridContainer, self.riPriorityByPartNumberGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.riPriorityByPartNumberGridContainer, self.riPriorityByPartNumberGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.riPriorityByPartNumberGridContainer, self.riPriorityByPartNumberGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
