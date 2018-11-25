@@ -54,8 +54,8 @@ public class GtToolCriticalityDAO extends BaseDAO {
                 cr.add(Restrictions.like("priority", req.getPriority()));
             }
         
-        if(!StringHelper.isNullorEmpty(req.getRstatus())) {
-            cr.add(Restrictions.eq("Rstatus", req.getRstatus()));
+        if(!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("Rstatus", req.getStatus()));
         }
            if("T".equals(req.getIsDefault())) {
             cr.add(Restrictions.eq("appliesToAm", "T"));

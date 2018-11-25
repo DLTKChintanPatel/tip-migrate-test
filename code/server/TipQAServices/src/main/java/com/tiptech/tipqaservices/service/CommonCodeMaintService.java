@@ -1423,7 +1423,7 @@ public class CommonCodeMaintService {
                 gtToolCriticality.setToolCriticalityCode(req.getToolCriticalityCode());
                 gtToolCriticality.setToolCriticalityDesc(req.getToolCriticalityDesc());
                 gtToolCriticality.setPriority(req.getPriority());
-                gtToolCriticality.setRStatus(req.getRstatus());
+                gtToolCriticality.setRStatus(req.getStatus());
                 gtToolCriticality.setIsDefault(req.getIsDefault());
                 gtToolCriticality.setBusinessUnit(req.getBusinessUnit());
                 //set    RStatus & businessUnit

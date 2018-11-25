@@ -1306,8 +1306,8 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "/cm/saveOrUpdateAssetCriticality", method = RequestMethod.PUT)
-    public GtToolCriticalityResponseDTO saveOrUpdateAssetCriticality(@RequestBody GtToolCriticalityRequestDTO request) {
+    @RequestMapping(value = "/cm/saveOrUpdateAssetCriticalityCodes", method = RequestMethod.PUT)
+    public GtToolCriticalityResponseDTO saveOrUpdateAssetCriticalityCode(@RequestBody GtToolCriticalityRequestDTO request) {
         GtToolCriticalityResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateAssetCriticalityCode(request);

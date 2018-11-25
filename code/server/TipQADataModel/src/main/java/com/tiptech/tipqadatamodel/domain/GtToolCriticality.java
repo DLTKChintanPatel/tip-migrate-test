@@ -62,6 +62,8 @@ public class GtToolCriticality extends DomainBase {
         this.RStatus = RStatus;
     }
 
+    
+    
     public String getIsDefault() {
         return isDefault;
     }
