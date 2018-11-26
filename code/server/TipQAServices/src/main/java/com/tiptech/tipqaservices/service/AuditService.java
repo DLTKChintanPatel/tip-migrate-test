@@ -781,8 +781,10 @@ public class AuditService {
         try {
             List<AmType> amTypesResp = new ArrayList<>();
             List<AmType> auditTypes = new ArrayList<>();
-            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-            List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
+            //Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+            List<String> auditTypesToEdit = securityDAO.getUserAMTypesEdit(businessUnit, businessUnitList, userInfo.getSecurityGroups());
+            //List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
             if (auditTypesToEdit != null && !auditTypesToEdit.isEmpty()) {
                 auditTypes = auditDAO.getAmTypeForEditing(businessUnit, auditTypesToEdit);
             }
@@ -2711,7 +2713,7 @@ public class AuditService {
         //is new
         if(request.getAmType().getAmTypePk()== 0){
             List<AmType> histList = auditDAO.getAmTypeHist(request.getAmType().getAuditTypeCode(), businessUnitList);
-            if(histList.size() < 0){
+            if(histList.size() < 1){
                 AmType saveType = request.getAmType();
                 BeanUtils.copyProperties(request.getAmType(), saveType);
                 saveType.setTypeRev(1);
