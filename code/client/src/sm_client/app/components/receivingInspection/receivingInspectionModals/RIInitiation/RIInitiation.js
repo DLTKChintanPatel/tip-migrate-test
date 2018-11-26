@@ -1,4 +1,4 @@
-// LINT_TAG BA06C1DF638BA98D765F37C0B7EF5FE9E0984881C5CFF9303A045E387BF59C0D
+// LINT_TAG 4C9C2F7E17DDC2B6D06F1A22D0118BB8D2689EFFA6D19C5FCD0723B8FAC44F2E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,13 +9,15 @@ import factoryFindForm from '../../../common/factoryFindForm/factoryFindForm';
 import locationFindForm from '../../../common/locationFindForm/locationFindForm';
 import manufacturerFindForm from '../../../common/manufacturerFindForm/manufacturerFindForm';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
+import tipqauicomponent from '../../../common/tipqaui/tipqaUi';
 
 let RIInitiation = angular.module('RIInitiationModal', [
 	'ui.router','dx','ngSanitize','app.common',
 	factoryFindForm.name,
 	locationFindForm.name,
 	manufacturerFindForm.name,
-	infoDrilldownForm.name
+	infoDrilldownForm.name,
+	tipqauicomponent.name
 ])
 .directive('riinitiationmodal', RIInitiationComponent)
 .factory('RIInitiationService', RIInitiationService.factory);

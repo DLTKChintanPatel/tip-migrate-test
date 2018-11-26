@@ -1,4 +1,4 @@
-// LINT_TAG BD30D7297E376556885667053774D4AB30CB7C787A2868656A9EDC68DFDD6246
+// LINT_TAG 2EAA7BDA81AB74D2DCE52EEBA31A01A900A55954261622E1AED18658FB71EC1
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
 import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
@@ -117,6 +117,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         let Promises = [];
         if (this.domain.isIdentificationTabEdited) {
             let params = angular.copy(this.domain.modifiedRiIdentRec);
+            this.domain.suffixFocusId = '';
+            this.saveFunction = this.saveChanges;
             params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
             params.partIsOnHold = params.partIsOnHold == true ? 'T' : 'F';
             params.riRecord.autoReceiver = params.riRecord.autoReceiver == true ? 'T' : 'F';
@@ -145,9 +147,24 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         openRIInitiationModal(this);
     }
 
-    RIInitiationClickOK(data) {
-        let value = this;
+    RIInitiationClickOK() {
+        this.domain.suffixFocusId = 'Initiation';
+        let params = {
+            riRecord: this.domain.initiationData,
+            initialize: true
+        };
+        this.saveFunction = this.RIInitiationClickOK;
+        params.riRecord.reinspect = params.riRecord.reinspect == true ? 'T' : 'F';
+        return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
+            if (data.message) {
+                this.handleValidationErrors(data.message);
+            } else {
+                angular.element('#riinitiationmodal').modal('hide');
+                this.scope.$broadcast('INITIATION_COMPLETE');
+            }
+        });
     }
+
     // Validation part
 
     handleValidationErrors(message) {
@@ -207,7 +224,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.showNextWarningMessage();
                 }
             }
-            this.scope.$broadcast('RECEIVING_INSPECTION_IDENTIFICATION_INITIALIZE_LAYOUT');
+            this.scope.$broadcast('RECEIVING_INSPECTION_INITIALIZE_LAYOUT');
         }
     }
 
@@ -224,7 +241,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             angular.element('#riconfirmmodal').modal('show');
         } else {
             this.domain.focusId = "";
-            this.saveChanges();
+            this.saveFunction();
         }
     }
 
@@ -272,6 +289,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             }
         });
     }
+
+    // find forms
 
     openPartNumberFindForm() {
         angular.element('#partNumberQuery').modal('show');

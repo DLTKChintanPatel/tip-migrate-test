@@ -1,4 +1,4 @@
-// LINT_TAG 1E02BEE788C3CCC14D7B1BE804FB63D87D2EDDE65A84B3397D1D15601E7170AA
+// LINT_TAG 44373FFE588C57F9958DF59A0A103C8BB54BD3F7AF1EDAF85FD6CBC5A10A4836
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -57,7 +57,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {
             this.initializeRiIdentificationFields();
         });
-        $scope.$on('RECEIVING_INSPECTION_IDENTIFICATION_INITIALIZE_LAYOUT', (event, arg) => {
+        $scope.$on('RECEIVING_INSPECTION_INITIALIZE_LAYOUT', (event, arg) => {
             this.initializeUILayout();
         });
         this.initializeUILayout();
@@ -89,6 +89,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     initializeUILayout() {
+        this.siteCodeList = this.domain.modifiedRiIdentRec.riRecord? this.getSiteCode(this.domain.modifiedRiIdentRec.riRecord.supplier): [];
         this.getDefaultUIConfig();
         this.initUISortingOptions();
         this.assignUILayoutDataSources(this.criticalView);
@@ -333,7 +334,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             },
             {
                 "id": "siteCode",
-                "elementType": "input",
+                "elementType": "dropdown",
                 "displayLabelID": "SITE_CODE",
                 "isVisible": true,
                 "isReadOnly": this.isFieldsReadOnly || this.domain.riSetup.lockSiteCode == 'T',
@@ -347,7 +348,8 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "dropdownselection": this.siteCodeList,
             },
             {
                 "id": "inspPriority",
