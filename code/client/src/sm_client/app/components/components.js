@@ -1,4 +1,4 @@
-// LINT_TAG 2768A254D560BF766900027E96DA30FF40D652AAD192F8E429ADC066ED1C7D8A
+// LINT_TAG E5043E92D892AF4EFE2C852108E841FE5E14745C552A92ECC45FD78A791D370A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -164,7 +164,7 @@ export default angular.module( 'app.components', [
     'app.ricommoncriteria',
      riPriorityByPartNumber.name,
      riPriorityByPoLineNumber.name,
-     riPriorityByProject.name
+     riPriorityByProject.name,
     'app.dmtaskcode',
     'app.dmtaskplantemplate',
     'app.dmescalation',
