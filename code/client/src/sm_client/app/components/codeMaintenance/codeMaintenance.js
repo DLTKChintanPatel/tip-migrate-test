@@ -48,6 +48,18 @@ import keyword from './keyword/keyword';
 
 // import assetStatus from './assetStatus/assetStatus';
 // import assetstatusQuery from './assetStatus/assetStatusQuery';
+import assetCategory from './assetCategory/assetCategory';
+import assetClassification from './assetClassification/assetClassification';
+import assetCriticalitycode from './assetCriticalitycode/assetCriticalitycode';
+import assetLimitation from './assetLimitation/assetLimitation';
+import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
+import federalSupplyCode from './federalSupplyCode/federalSupplyCode';
+import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
+import intervalType from './intervalType/intervalType';
+import procedureCode from './procedureCode/procedureCode';
+import stockRoom from './stockRoom/stockRoom';
+import stockRoomLocation from  './stockRoomLocation/stockRoomLocation';
+import repair from './repair/repair';
 import 'angular-ui-sortable';
 
 
@@ -89,8 +101,23 @@ let codemaintenance = angular.module('app.codemaintenance', [
         exportLicense.name,
         assetStatus.name,
         keyword.name,
+        assetCategory.name,
+        assetClassification.name,
+        assetCriticalitycode.name,
+        assetLimitation.name,
+        federalSupplyClassification.name,
+        federalSupplyCode.name,
+        industrialSecurityClassification.name,
+        intervalType.name,
+        procedureCode.name,
+        stockRoom.name,
+        stockRoomLocation.name,
+        repair.name
         //dmTaskCode.name
         
+        
+
+
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

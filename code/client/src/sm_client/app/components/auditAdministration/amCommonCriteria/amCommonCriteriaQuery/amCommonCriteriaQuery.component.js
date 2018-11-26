@@ -1,4 +1,4 @@
-// LINT_TAG C26B61A2F5655F4E08187758F6541AFDD0A95FF3245AFEC92024C73AF27482DF
+// LINT_TAG 2ACD85C1C38F3DDBD10A955BC57B49541E628758C93905590A0D0C2C5BA3964C
 'use strict';
 import template from './amCommonCriteriaQuery.html!text';
 import controller from './amCommonCriteriaQuery.controller';

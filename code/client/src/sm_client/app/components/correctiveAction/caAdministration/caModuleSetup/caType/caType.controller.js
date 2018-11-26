@@ -1,4 +1,4 @@
-// LINT_TAG F2B6A90AC83294139D276CB857BE47E0F50713F6F9ADBB27F70DCE75CD446D8E
+// LINT_TAG AA0E4DC8534D436C770EDFF02BE06C1F504A3A0E454B5F8B8335A72858527BDC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -35,35 +35,46 @@ class CaTypeController extends ComponentController {
             }
         });
 
-        // let accessType = this.userData.menuAccessMap.ACfrmGCaType330.accessType;
-        // if (accessType == 'E') {
-        //     this.readOnly = false;
-        // } else {
-        //     this.readOnly = true;
-        // }
-
         if(!this.$state.previousState.name.includes("app.catype")){
             this.domain.clear();
+        }
+
+        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            if(!this.domain.showHistory) {
+                this.domain.isScreenReadOnly = false;
+            } else {
+                this.domain.isScreenReadOnly = true;
+            }
+            this.domain.savedIsScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+            this.domain.savedIsScreenReadOnly = true;
         }
     }
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            if(!this.domain.showHistory) {
+                this.domain.isScreenReadOnly = false;
+            } else {
+                this.domain.isScreenReadOnly = true;
+            }
+            this.domain.savedIsScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+            this.domain.savedIsScreenReadOnly = true;
+        }
         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
         this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED');
     }
 
-    recordIsEdited() {
+    dataModified() {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
 
-    dataModified() {
-        this.domain.isEditMode = true;
-        this.domain.saveDataDisable = false;
-    }
-
-        prevRecord() {
+    prevRecord() {
         if (this.domain.caTypeGridResults && this.domain.caTypeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.caTypeGridResults[this.domain.currentRecordIndex]);
@@ -303,13 +314,13 @@ class CaTypeController extends ComponentController {
             fillPcNewValue: false,
             flwAssignmnt: null,
             flwAssignmntCc: null,
-            forceCaDateIdentified: "F",
-            forceCaSummary: "F",
-            forceCostOfQuality: "F",
-            forceDateActionDue: "F",
-            forceInspectQty: "F",
-            forceLotQty: "F",
-            forceNcQty: "F",
+            forceCaDateIdentified: false,
+            forceCaSummary: false,
+            forceCostOfQuality: false,
+            forceDateActionDue: false,
+            forceInspectQty: false,
+            forceLotQty: false,
+            forceNcQty: false,
             forceProcessDis: null,
             forceReassignCommentValue: false,
             forceReverseCommentValue: false,
@@ -324,10 +335,10 @@ class CaTypeController extends ComponentController {
             ignorePredecessor: "F",
             limitReassignToAuthorValue: false,
             locationValidate: "O",
-            lockBuyerFld: "T",
-            lockCaLotQty: "T",
-            lockCaQtyInsp: "T",
-            lockCaQtyNc: "T",
+            lockBuyerFld: "F",
+            lockCaLotQty: "F",
+            lockCaQtyInsp: "F",
+            lockCaQtyNc: "F",
             lockCategoryFld: "F",
             lockContractFld: "F",
             lockCustomerNumber: "F",
@@ -375,13 +386,13 @@ class CaTypeController extends ComponentController {
             productSubGroupValidate: "O",
             programValidate: "O",
             projectValidate: "O",
-            promptDateExtendedComment: "F",
+            promptDateExtendedComment: false,
             quantityValidate: "O",
             reasCmntPrmptValue: false,
             reqFollowupComment: "N",
             reqFollowupCommentTask: "N",
             requireCanumber: "N",
-            requireDateExtendedComment: "F",
+            requireDateExtendedComment: false,
             resetEscIfReassignValue: true,
             restrictClsValue: false,
             restrictTaskCompletion: "F",
@@ -457,7 +468,7 @@ class CaTypeController extends ComponentController {
                         this.domain.caTypeGridData = angular.copy(dateModifiedData);
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = this.domain.caTypeGridData[0];
-                        this.domain.caTypeGridResults = [];
+                        this.domain.caTypeGridResults = angular.copy(this.domain.caTypeGridData);
                         this.domain.caTypeFilterValue = "";
                         this.domain.isScreenReadOnly = true;
                         this.Scope.$broadcast('CA_SHOW_HISTORY_CHANGED');
@@ -475,6 +486,39 @@ class CaTypeController extends ComponentController {
             this.domain.isScreenReadOnly = this.savedIsScreenReadOnly;
             this.Scope.$broadcast('CA_SHOW_HISTORY_CHANGED');
         }
+    }
+
+    checkShouldPreventStateChange() {
+        let shouldPreventStateChange = false;
+        let goingToState = super.getGoingToState();
+        let relationTabList = ['caTypeRelApprovalGroup', 'caTypeRelCategoryCode', 'caTypeRelCauseCode', 'caTypeRelCorrectiveAction', 'caTypeRelDefectLocation', 'caTypeRelFactoryCode', 'caTypeRelProcessCode', 'caTypeRelTaskPlanTemplate', 'caTypeRelStandardText'];
+        let caTypeTabListWithoutListAndUiConfigTab = ['activation', 'caTypeComments', 'codeUsage', 'escalation', 'integration', 'validation', 'voidRevisionReassignment'];
+        if(relationTabList.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.relationDataEdited;
+        } else if(caTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
+            let allowedState = ['app.catype.activation', 'app.catype.integration', 'app.catype.codeusage', 'app.catype.escalation', 'app.catype.validation', 'app.catype.voidrevisionreassignment', 'app.catype.catypecomments'];
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

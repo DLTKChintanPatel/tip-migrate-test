@@ -1,4 +1,4 @@
-// LINT_TAG 6B8BAE10BBC421039191583D86E3FCF4646309C125A96EADDD37AE2211154B8
+// LINT_TAG 49C481A72D826E9B671F575ABD526AACA53192E84A9A8736584692CF495A232B
 'use strict';
 import $log from 'hlog';
 
@@ -7,14 +7,29 @@ class AssetStatusDomain {
     constructor () {
         AP.set( this, {} );
         this.mapSource = [];
-        this.memoMap = new Map();
-        this.queryData = {};
         this.active = true;
-        this.assetstatusGridData = [];
+        this.queryData = [];
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+        this.originalGridData = [];
     }
 
-    clearQueryData() {
-        this.queryData = {};
+    createRecord(){
+        this.recordEdited = true;
+        this.newRecord = true;
+        this.saveDataDisable = false;
+    }
+
+    recordIsEdited(){
+        this.recordEdited = true;
+        this.saveDataDisable = false;
+    }
+
+    saveCancel(){
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
     }
 
     clear () {
@@ -23,7 +38,7 @@ class AssetStatusDomain {
 
     dumpToLog () {
         $log.info( 'AssetStatusDomain ', AP.get( this ) );
-    }   
+    }  
 
     static factory () {
         return new AssetStatusDomain();

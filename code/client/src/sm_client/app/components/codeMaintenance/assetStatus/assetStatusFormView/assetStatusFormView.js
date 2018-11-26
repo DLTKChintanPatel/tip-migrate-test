@@ -1,4 +1,4 @@
-// LINT_TAG 1E8511FD2011EBCC3E47029D2269E50FC10F898181A429D89FBA71F7C8D9D3BF
+// LINT_TAG 80174C9EE713CB3300542F021485B6D483FE3C965D0CBCE024F46F9A5FE1E4DE
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,12 +13,12 @@ let assetStatusFormView = angular.module('assetStatusFormView', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.assetstatus.assetstatusformview', {
+            .state('app.codemaintenance.assetstatus.assetstatusformview', {
                 url: '/assetstatusformview',
                 template: '<assetstatusformview></assetstatusformview>'
             });
     })
-.directive('assetsatusformview', assetStatusFormViewComponent)
-.factory('assetsatusformviewService', assetStatusFormViewService.factory);
+.directive('assetstatusformview', assetStatusFormViewComponent)
+.factory('assetStatusFormViewService', assetStatusFormViewService.factory);
 
 export default assetStatusFormView;

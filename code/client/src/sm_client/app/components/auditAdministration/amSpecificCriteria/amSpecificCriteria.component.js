@@ -1,4 +1,4 @@
-// LINT_TAG 4B822344C47EF44F6E330A629345A8BB1F00B40B21E6E3B9F5B4309E1DF6839F
+// LINT_TAG FDA2018F1C1FD28D35444A30B799BF25FA720CDDC6352C6E1733509D76D727E8
 'use strict';
 import template from './amSpecificCriteria.html!text';
 import controller from './amSpecificCriteriaState.controller';

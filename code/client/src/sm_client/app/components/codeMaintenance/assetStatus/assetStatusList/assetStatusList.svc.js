@@ -1,15 +1,15 @@
-// LINT_TAG B7A6FE3BF28AEEF1F47542EB3AB12102F7049FAF918552872F83A1A6B9D082C0
+// LINT_TAG A468DA4265038C3C7B2405B46C8B834E59767FC4313AB4E8B83D3544A2122C1E
 'use strict';
 
-class factoryCodeListService {
+class assetStatusListService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
 
     static factory ( dataService ) {
-        return new factoryCodeListService( dataService );
+        return new assetStatusListService( dataService );
     }
 }
 
-factoryCodeListService.factory.$inject = [ 'dataService' ];
-export default factoryCodeListService;
+assetStatusListService.factory.$inject = [ 'dataService' ];
+export default assetStatusListService;

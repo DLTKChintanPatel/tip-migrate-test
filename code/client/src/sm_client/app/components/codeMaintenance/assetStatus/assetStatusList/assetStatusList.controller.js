@@ -1,24 +1,24 @@
-// LINT_TAG F54FAA31CFA83D54E1EB3E2782306E53EFD27519C63FF977324884312415D6FC
+// LINT_TAG BADD6D48242AF7A45AC20549A4CE8EAF78C7BD6FAFEAF49DD8BCB18ABBDAC141
 'use strict';
 import $log from 'hlog';
-import AssetStatusController from '../assetStatus.controller';
+import AssetStatusController from '../assetStatus.controller'
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class AssetStatusListController extends AssetStatusController {
-    constructor(factoryCodeListService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, $location, $timeout, factorycodeservice) {
-        super(factoryCodeListService, dataService, $state, factorycodedomain, $stateParams, $q, $scope)
+    constructor(assetStatusListService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, $location, $timeout, assetstatusservice) {
+        super(assetStatusListService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
-        this.factoryCodeListService = factoryCodeListService;
+        this.assetStatusListService = assetStatusListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.factoryCodeService = factorycodeservice;
-        this.domain = factorycodedomain;
+        this.assetStatusService = assetstatusservice;
+        this.domain = assetstatusdomain;
 
-        this.gridListContainer = this.enums.FACTORY_CODE_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.FACTORY_CODE_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.ASSET_STATUS_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.ASSET_STATUS_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -90,73 +90,63 @@ class AssetStatusListController extends AssetStatusController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'factoryCode',
-               caption: lang.FACTORY_CODE
+               dataField: 'gtStatusCode',
+               caption: lang.ASSET_STATUS
            }, 
            {            
                 alignment: 'center',
-                dataField: 'factoryDesc',
+                dataField: 'statusDesc',
                 caption: lang.DESCRIPTION
+
+           },
+           {            
+            alignment: 'center',
+            dataField: 'preventModUsage',
+            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
+
             },
             {            
                 alignment: 'center',
-                dataField: 'appliesToAm',
-                caption: lang.APPLIES_TO_AM,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-                    return cellvalue;
-                },
+                dataField: 'preventTransChkOut',
+                caption: lang.PREVENT_TRANSACTION_CHECKOUT
+
+           },
+           {            
+            alignment: 'center',
+            dataField: 'recalcCalDueChkOutEmp',
+            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
+
             },
             {            
                 alignment: 'center',
-                dataField: 'appliesToCa',
-                caption: lang.APPLIES_TO_CA,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true)? true: false;
-                    return cellvalue;
-                },
-            }, 
+                dataField: 'recalcCalDueChkOutSup',
+                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
+
+            },
             {            
                 alignment: 'center',
-                dataField: 'appliesToDm',
-                caption: lang.APPLIES_TO_DM,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToDm == 'T' || data.appliesToDm == true)? true: false;
-                    return cellvalue;
-                },
-            }, 
-            {            
+                dataField: 'recalcCalDueTransOut',
+                caption: lang.TRANSFER_OUT_TRANSACTION
+
+            },
+            {           
                 alignment: 'center',
-                dataField: 'appliesToIp',
-                caption: lang.APPLIES_TO_IP,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
-                    return cellvalue;
-                },
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'appliesToNc',
-                caption: lang.APPLIES_TO_NC,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true)? true: false;
-                    return cellvalue;
-                },
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'appliesToRi',
-                caption: lang.APPLIES_TO_RI,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true)? true: false;
-                    return cellvalue;
-                },
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                dataField: 'preventToolsFromReport',
+                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
+
             }
+            // },
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'appliesToAm',
+            //     caption: lang.APPLIES_TO_AM,
+            //     calculateCellValue: function (data) {
+            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
+            //         return cellvalue;
+            //     },
+            // },
+           
+            
         ]
         return columns;
     }

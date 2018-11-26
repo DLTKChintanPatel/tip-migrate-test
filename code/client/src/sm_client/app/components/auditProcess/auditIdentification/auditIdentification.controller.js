@@ -1,4 +1,4 @@
-// LINT_TAG 5F4315C0A7D03F5D8380D0BE1CD5E87118107163260FEF66774B8CE9C40AF619
+// LINT_TAG 96F52AF53F94A7F692C0073AD37E3F3BBD3DB579009CE6CC63F21C90DC888BEF
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -19,7 +19,7 @@ import { openLocationFindForm } from '../../common/locationFindForm/locationFind
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class AuditIdentificationController extends AuditProcessController {
-    constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout) {
+    constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain) {
         super('auditIdentification', dataService, auditprocessdomain,auditIdentificationService, $state, $stateParams, $q, $scope, $timeout);
         this.name = 'auditIdentification';
         this.auditParams = $stateParams.auditDTO;
@@ -42,6 +42,16 @@ class AuditIdentificationController extends AuditProcessController {
         this.openCommodityFindForm = openCommodityFindForm;
         this.assignVariables();
 
+        if (this.$state.current.name.includes('amtypeuiconfig')) {
+            //this.domain.clear();
+            this.domain.isFromUIConfiguration = true;
+            this.amTypeDomain = amTypeDomain;
+            this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
+            this.domain.setAuditIdentificationParams(this.amTypeDomain.currentSelectedRecord);
+            this.domain
+            this.setIsStatusViewOnly(true);
+            this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().auditTypeRev);
+        }
 
 		//Check if fromState is Ui configuration state, if it is, load data without data
         if(this.auditParams){
@@ -280,6 +290,9 @@ class AuditIdentificationController extends AuditProcessController {
             this.applyMenuItemAccess();
             this.enableDisableFields();
             this.drawAsterisks();
+            if(this.$state.current.name.includes('amtypeuiconfig')){
+                this.enableDisableTypeFields();
+            }
             //Updating datasource may fire on change event
             self = this;
             setTimeout(function(){ 
@@ -397,7 +410,7 @@ class AuditIdentificationController extends AuditProcessController {
     saveConfiguration() {
 		//Get auditType eigther from audit record or domain
         let auditType = this.auditIdentificationData.amRecord? this.auditIdentificationData.amRecord.auditType : this.domain.getAuditIdentificationParams().auditTypeCode;
-        let auditTypeRev = this.auditIdentificationData.auditTypeRev? this.auditIdentificationData.amRecord.auditTypeRev : this.domain.getAuditIdentificationParams().auditTypeRev;
+        let auditTypeRev = this.auditIdentificationData.auditTypeRev? this.auditIdentificationData.amRecord.auditTypeRev : (this.domain.getAuditIdentificationParams().auditTypeRev ? this.domain.getAuditIdentificationParams().auditTypeRev : this.domain.getAuditIdentificationParams().typeRev) ;
         this.saveUILayout(auditType, auditTypeRev);
     }
     defaultUiFields() {
@@ -413,7 +426,12 @@ class AuditIdentificationController extends AuditProcessController {
                 ngChangeEventName: "dataUpdated",
                 bindValue: "whoApproved",
                 isDrilldown: true,
-                drilldownClickEventName: 'drilldownApprovedBy'
+                drilldownClickEventName: 'drilldownApprovedBy',
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 26,
@@ -424,6 +442,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "assignedToName",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 27,
@@ -434,6 +457,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "auditApproved",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 28,
@@ -445,7 +473,12 @@ class AuditIdentificationController extends AuditProcessController {
                 ngChangeEventName: "dataUpdated",
                 bindValue: "auditPerformedBy",
                 isDrilldown: true,
-                drilldownClickEventName: 'drilldownAuditPerformedBy'
+                drilldownClickEventName: 'drilldownAuditPerformedBy',
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 29,
@@ -456,6 +489,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "auditPerformedByName",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 30,
@@ -466,6 +504,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "completedByName",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 31,
@@ -477,7 +520,12 @@ class AuditIdentificationController extends AuditProcessController {
                 ngChangeEventName: "dataUpdated",
                 bindValue: "inspBy",
                 isDrilldown: true,
-                drilldownClickEventName: 'drilldownCompletedBy'
+                drilldownClickEventName: 'drilldownCompletedBy',
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 32,
@@ -488,6 +536,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "customerName",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 33,
@@ -498,6 +551,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "dateApproved",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 34,
@@ -508,6 +566,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "passFail",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 35,
@@ -518,7 +581,12 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "scheduleComments",
-                zoomMemoEventName: "openZoomMemoForm"
+                zoomMemoEventName: "openZoomMemoForm",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 36,
@@ -529,6 +597,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "auditTypeRev",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
         ];
         this.criticalView = [
@@ -542,7 +615,12 @@ class AuditIdentificationController extends AuditProcessController {
                 ngChangeEventName: "dataUpdated",
                 bindValue: "summary",
                 isRequired: false,
-                zoomMemoEventName: "openZoomMemoForm"
+                zoomMemoEventName: "openZoomMemoForm",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 2,
@@ -557,7 +635,12 @@ class AuditIdentificationController extends AuditProcessController {
                 ngChangeEventName: "updatedObjComment",
                 attachmentSettingsName: "standardAuditObjectiveAttachSettings",
                 attachmentSaveEventName: "saveObjectiveAttachments",
-                zoomMemoEventName: "openZoomMemoForm"
+                zoomMemoEventName: "openZoomMemoForm",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 3,
@@ -568,6 +651,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "vname",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 4,
@@ -580,6 +668,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dropdownselection: "supplierList",
                 ngChangeEventName: "updateSiteCode",
                 ngClickEventName: "openAmSupplierFindForm",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   true,
+                isLookupIconVisible:     true,
+                isNullIconVisible:       true,
+                isValidationIconVisible: true
             },
             {
                 id: 5,
@@ -590,7 +683,12 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "siteCode",
                 ngChangeEventName: "dataUpdated",
-                dropdownselection: "siteCodeList"
+                dropdownselection: "siteCodeList",
+                isLockIconVisible:       true,
+                isRequiredIconVisible:   true,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: true
             },
             {
                 id: 6,
@@ -601,6 +699,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "scheduledDate",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 7,
@@ -611,7 +714,12 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "toBeAudited",
                 ngChangeEventName: "dataUpdated",
-                ngClickEventName: "openToBeAuditedFindForm"
+                ngClickEventName: "openToBeAuditedFindForm",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 8,
@@ -622,6 +730,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "dateCompleted",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 9,
@@ -632,7 +745,12 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "assignedTo",
                 ngChangeEventName: "dataUpdated",
-                ngClickEventName: "openAssignedToFindForm"
+                ngClickEventName: "openAssignedToFindForm",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             }
         ];
         this.standardView = [
@@ -647,6 +765,11 @@ class AuditIdentificationController extends AuditProcessController {
                 ngChangeEventName: "dataUpdated",
                 bindValue: "location",
                 ngClickEventName: "openLocationFindForm",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   true,
+                isLookupIconVisible:     true,
+                isNullIconVisible:       true,
+                isValidationIconVisible: true
             },
             {
                 id: 11,
@@ -659,6 +782,11 @@ class AuditIdentificationController extends AuditProcessController {
                 ngChangeEventName: "dataUpdated",
                 bindValue: "factoryCode",
                 ngClickEventName: "openAmFactoryFindForm",
+                isLockIconVisible:       true,
+                isRequiredIconVisible:   true,
+                isLookupIconVisible:     true,
+                isNullIconVisible:       true,
+                isValidationIconVisible: true
             },
             {
                 id: 12,
@@ -670,6 +798,11 @@ class AuditIdentificationController extends AuditProcessController {
                 bindValue: "programCode",
                 ngChangeEventName: "dataUpdated",
                 ngClickEventName: "programFindForm",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   true,
+                isLookupIconVisible:     true,
+                isNullIconVisible:       true,
+                isValidationIconVisible: true
             },
             {
                 id: 13,
@@ -680,6 +813,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "dateStarted",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 14,
@@ -691,7 +829,12 @@ class AuditIdentificationController extends AuditProcessController {
                 ngChangeEventName: "dataUpdated",
                 bindValue: "startedBy",
                 isDrilldown: true,
-                drilldownClickEventName: 'drilldownStartedBy'
+                drilldownClickEventName: 'drilldownStartedBy',
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 15,
@@ -703,6 +846,11 @@ class AuditIdentificationController extends AuditProcessController {
                 bindValue: "project",
                 ngChangeEventName: "dataUpdated",
                 ngClickEventName: "projectFindForm",
+                isLockIconVisible:       true,
+                isRequiredIconVisible:   true,
+                isLookupIconVisible:     true,
+                isNullIconVisible:       true,
+                isValidationIconVisible: true
             },
             {
                 id: 16,
@@ -714,6 +862,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dropdownselection: "fracasIdentifierList",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "fracasIdentifier",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   true,
+                isLookupIconVisible:     true,
+                isNullIconVisible:       true,
+                isValidationIconVisible: true
             },
             {
                 id: 17,
@@ -724,6 +877,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "revision",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 18,
@@ -734,7 +892,12 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "whoModified",
-                drilldownClickEventName: 'drilldownRevisedBy'
+                drilldownClickEventName: 'drilldownRevisedBy',
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 19,
@@ -745,6 +908,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "dateModified",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 20,
@@ -755,6 +923,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "customerNumber",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   true,
+                isLookupIconVisible:     true,
+                isNullIconVisible:       true,
+                isValidationIconVisible: true
             },
             {
                 id: 21,
@@ -765,6 +938,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "auditStatus",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 22,
@@ -775,6 +953,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "auditType",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 23,
@@ -785,6 +968,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "businessUnit",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
             {
                 id: 24,
@@ -795,6 +983,11 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "amsn",
+                isLockIconVisible:       false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
+                isNullIconVisible:       false,
+                isValidationIconVisible: false
             },
         ];
     }
@@ -2092,6 +2285,123 @@ class AuditIdentificationController extends AuditProcessController {
                 this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
+    }
+
+    setIsStatusViewOnly(disabled) {
+        this.isStatusViewOnly = disabled;
+    }
+
+    getIsStatusViewOnly() {
+        return this.isStatusViewOnly || super.objectIsEmpty(this.auditIdentificationData);
+    }
+
+        /** Disable and enable field based on Am type */
+    setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
+        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
+            this.lookUpUIElementById[element].isReadOnly = true;
+        } else {
+            this.lookUpUIElementById[element].isReadOnly = !( this.isAuditReadOnly || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
+        }
+        this.lookUpUIElementById[element].validationType = validateValue;
+        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
+        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
+        this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+
+        //If field is disabled then move that field to side drawer instead of hiding it completely
+        if (validateValue == 'D') {
+            let alreadyHidden = false;
+            for (let i = 0; i < this.adminDrawerView.length; i++) {
+                let hiddenElement = this.adminDrawerView[i];
+                if (hiddenElement.id === element) {
+                    //Field is already in side drawer, then don't do anything
+                    alreadyHidden = true;
+                    this.lookUpUIElementById[element].isVisible = true;
+                }
+            }
+            if (!alreadyHidden) {
+                //Field is on screen, then move field to side drawer
+                let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
+                delete this.lookUpUIElementById[element];
+                elmentToMove.isVisible = true;
+                this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
+                this.quantityView = this.quantityView.filter(function (el) { return el.id != element; });
+                this.standardView = this.standardView.filter(function (el) { return el.id != element; });
+                this.partView = this.partView.filter(function (el) { return el.id != element; });
+                this.adminDrawerView.push(elmentToMove);
+                this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+            }
+        }
+    }
+
+    enableDisableTypeFields () {
+        let amType = this.domain.getAmType();
+        this.setElementState( "4", "F", amType.supplierValidate, "F" ); //SUPPLIER
+        this.setElementState( "5", amType.lockSiteCode , amType.siteCodeValidate, "F" ); //SITE_CODE
+        this.setElementState( "8", amType.lockDateCompleted , "O", "F" ); //DATE_COMPLETED
+        this.setElementState( "10", "F", amType.locationValidate , "F" ); //LOCATION_CODE
+        this.setElementState( "11", amType.lockFactoryFld , amType.factoryValidate , "F" ); //FACTORY_CODE
+        this.setElementState( "12", "F", amType.programValidate , "F" ); //PROGRAM_CODE
+        this.setElementState( "15", amType.lockProjectFld, amType.projectValidate, "F" ); //PROJECT
+        this.setElementState( "16", "F", amType.fracasValidate , "F" ); //FRACAS_IDENTIFIER
+        this.setElementState( "20", "F", amType.customerValidate , "F" ); //CUSTOMER
+
+        this.uiConfigSetup();
+    }
+
+     /**Prepare for Am Type setup. This function will be called only if user is coming from Am Type setup */
+    uiConfigSetup() {
+        this.setScreenViewOnly();
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+    }
+
+    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
+    updateAmType(scope) {
+        let self = scope;
+        self.amTypeDomain.currentSelectedRecord.supplierValidate = self.lookUpUIElementById["4"].validationType;
+        self.amTypeDomain.currentSelectedRecord.lockSiteCode = self.lookUpUIElementById["5"].isLocked ? "T" : "F";
+        self.amTypeDomain.currentSelectedRecord.siteCodeValidate = self.lookUpUIElementById["5"].validationType;
+        self.amTypeDomain.currentSelectedRecord.lockDateCompleted = self.lookUpUIElementById["8"].isLocked ? "T" : "F";
+        self.amTypeDomain.currentSelectedRecord.locationValidate = self.lookUpUIElementById["10"].validationType;
+        self.amTypeDomain.currentSelectedRecord.lockFactoryFld = self.lookUpUIElementById["11"].isLocked ? "T" : "F";
+        self.amTypeDomain.currentSelectedRecord.factoryValidate = self.lookUpUIElementById["11"].validationType;
+        self.amTypeDomain.currentSelectedRecord.programValidate = self.lookUpUIElementById["12"].validationType;
+        self.amTypeDomain.currentSelectedRecord.lockProjectFld = self.lookUpUIElementById["15"].isLocked ? "T" : "F";
+        self.amTypeDomain.currentSelectedRecord.projectValidate = self.lookUpUIElementById["15"].validationType;
+        self.amTypeDomain.currentSelectedRecord.fracasValidate = self.lookUpUIElementById["16"].validationType;
+        self.amTypeDomain.currentSelectedRecord.customerValidate = self.lookUpUIElementById["20"].validationType;
+
+        //set auditType record to edited
+        self.amTypeDomain.recordEdited = true;
+        self.amTypeDomain.saveDataDisable = false;
+
+    }
+
+        /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [];
+        if ( this.criticalView ) {
+            combinedArrayOfAllSection.push(this.criticalView);
+        }
+        if ( this.standardView ) {
+            combinedArrayOfAllSection.push(this.standardView);
+        }
+        combinedArrayOfAllSection.push(this.adminDrawerView);
+        super.activateTypeCodeSetup(combinedArrayOfAllSection);
+    }
+
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [];
+        if ( this.criticalView ) {
+            combinedArrayOfAllSection.push(this.criticalView);
+        }
+        if ( this.standardView ) {
+            combinedArrayOfAllSection.push(this.standardView);
+        }
+        combinedArrayOfAllSection.push(this.adminDrawerView);
+        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateAmType);
     }
 }
 

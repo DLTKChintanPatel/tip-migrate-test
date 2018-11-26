@@ -1,4 +1,4 @@
-// LINT_TAG D3CB74FAB2C7732A537E6433F47F57EFE87D52CBC4112D86F878BD3CC41B85A3
+// LINT_TAG 33DCE1C3BECE0E6F11BC43ABD5307EF71B499263907B2B099626427EADE516C9
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -56,6 +56,28 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         $scope.$on( 'AUDIT_TRAIL', function ( event, args ) {
             self.openAuditTrailModal();
         } );
+
+    }
+
+    getEditorConfig() {
+        let self = this; 
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.screenIsViewOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateSpecificInstructionText();
+                }
+            });
+        }
+        editorConfig.bindingOptions = {
+            value: 'vm.specificInstructionRecord.specificInstruction'
+        }
+        return editorConfig;
     }
 
     reactivateSpecificInstruction () {
@@ -371,7 +393,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     updateSpecificInstructionText () {
         this.domain.dataModified();
         this.isSpecificInstructionCommentUpdated = true;
-        //console.log( this.specificInstructionRecord.specificInstruction );
+        console.log( this.specificInstructionRecord.specificInstruction );
     }
 
     saveData () {

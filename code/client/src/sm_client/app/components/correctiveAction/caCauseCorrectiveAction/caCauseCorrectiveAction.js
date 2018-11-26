@@ -1,3 +1,4 @@
+// LINT_TAG C45D22F7D5CA5C89593EECF180808ED38D0A5A548380BEC60CF523AB3B90925B
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,9 +12,10 @@ import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindFo
 import caCauseCorrectiveActionService from './caCauseCorrectiveAction.svc';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let caCauseCorrectiveAction = angular.module('caCauseCorrectiveAction', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform', 'zoommemoform', 'infodrilldownform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform', 'zoommemoform', 'infodrilldownform', 'datasegmentfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

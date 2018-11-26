@@ -1,4 +1,4 @@
-// LINT_TAG 68C44D2D0BFEE40EDF93B053762A5E8BFCE4CCC8E5573FF4BEB86250947AD77F
+// LINT_TAG DB72E568729D6709E7BC762B26B914EA241EFADA5EB081B2B2CC0B06008F0A5
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -56,13 +56,13 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         //this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
         this.initAttachmentBars();
-
-        if(this.amcommoncriteriadomain.doCreateNew) {
-            this.createNewCrit();
-        } else {
-            this.loadDataOnScreen();    
-        }
-
+        this.loadDescriptionListsData().then( ()=>{
+            if(this.amcommoncriteriadomain.doCreateNew) {
+                this.createNewCrit();
+            } else {
+                this.loadDataOnScreen();    
+            }
+        })
         this.amcommoncriteriadomain.createNewDisable = false;
         this.amcommoncriteriadomain.deleteDisable = false;
         this.updateButtons();
@@ -92,7 +92,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "useDmTemplate":       true
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -111,6 +110,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
             this.skillLevelChanged();
             this.updateHeaderInfo( this.critRecord );
+            this.loadInstructionMemoText();
         } else {
             this.amcommoncriteriadomain.deleteDisable = true;
             this.updateHeaderInfo();
@@ -164,122 +164,39 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         } );
         return deferred.promise;
     }
+    
+
+    loadInstructionMemoText () {
+        var deferred = this.$q.defer();
+        // crit instruction
+        let memoTextReqDto = {
+            "moduleType":   "AM",
+            "rStatus":      "A",
+            "mtsn":         this.critRecord.instMtsn,
+            "businessUnit": this.critRecord.businessUnit
+        };
+
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.amCommonCriteriaDetailService.getMemoText( memoTextReqDto )
+                .then( data => {
+                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
+                        this.amcommoncriteriadomain.memoText = data.memoHtml;
+                    } else {
+                        this.amcommoncriteriadomain.memoText = '';
+                    }
+                    this.dataLoading = false;
+                    deferred.resolve();
+                } );
+        } else {
+            deferred.resolve();
+        }
+
+        return deferred.promise;
+    }
 
     skillLevelChanged () {
         this.populateDescriptionField( "skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList );
         this.dataChanged();
-    }
-
-    dependentListPopulateDefault () {
-        // dependent on planCode and classification
-        let cls = this.critRecord.classification;
-        let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
-        let pcode = this.critRecord.planCode;
-        let tarr;
-        switch ( pcode ) {
-            case "1916":
-                let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
-                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
-                tarr = this.levelList.filter( item => item.planCode == "1916" );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
-
-                switch ( level ) {
-                    case 'Minor':
-                        this.critRecord.inspectionLevel = this.amcommoncriteriadomain.ipSetup.initMinorSampLvl1916;
-                        break;
-                    case 'Major':
-                        this.critRecord.inspectionLevel = this.amcommoncriteriadomain.ipSetup.initMajorSampLvl1916;
-                        break;
-                    case 'Critical':
-                        tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                        this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
-                        this.critRecord.inspectionLevel = "1916-VII";
-                        break;
-                    default:
-                        break;
-                }
-
-                this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
-                break;
-            case "Z14":
-            default:
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
-                tarr = this.levelList.filter( item => item.planCode == pcode );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
-                break;
-        }
-    }
-
-    enableDisableBasedOnPlanCode () {
-        this.aqlDisable = false;
-        this.inspectionLevelDisable = false;
-        this.percentQtyDisable = false;
-        if ( this.critRecord.planCode == "%" || this.critRecord.planCode == "F" ) {
-            this.aqlDisable = true;
-            this.inspectionLevelDisable = true;
-            this.percentQtyDisable = false;
-        } else if ( this.critRecord.planCode == "Z14" ) {
-            if ( this.amcommoncriteriadomain.ipSetup.lockoutZCritAql == "T" ) {
-                this.aqlDisable = true;
-                this.critRecord.aql = null;
-            } else {
-                this.aqlDisable = false;
-            }
-
-            if ( this.amcommoncriteriadomain.ipSetup.lockoutZCritInspLevel == "T" ) {
-                this.inspectionLevelDisable = true;
-            } else {
-                this.inspectionLevelDisable = false;
-            }
-        } else if ( this.critRecord.planCode == "1916" ) {
-            let cls = this.critRecord.classification;
-            let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
-            switch ( level ) {
-                case 'Minor':
-                case 'Major':
-                case 'Critical':
-                    this.aqlDisable = true;
-                    this.percentQtyDisable = true;
-                    break;
-                default:
-                    this.aqlDisable = false;
-                    this.percentQtyDisable = false;
-                    break;
-            }
-        }
-    }
-
-    requiredToolChanged () {
-        if ( this.critRecord.toolNumbersRequired == "T" ) {
-            this.critRecord.minimumNumberToolsRequired = 1;
-            this.isToolNumberDisable = false;
-        } else {
-            this.critRecord.minimumNumberToolsRequired = 0;
-            this.isToolNumberDisable = true;
-        }
-        this.dataChanged();
-    }
-
-    getAqlSampleListByPlanCode () {
-        var deferred = this.$q.defer();
-        if ( this.critRecord && this.critRecord.planCode && this.critRecord.businessUnit ) {
-            let params = {
-                "businessUnit": this.critRecord.businessUnit,
-                "planCode":     this.critRecord.planCode
-            };
-            this.amCommonCriteriaDetailService.getAqlSampleList( params ).then( data =>{
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    angular.element( "#amCommonCriteriaDetailWarningModal" ).modal( "show" );
-                    deferred.reject();
-                } else {
-                    this.aqlArrayList = [];
-                    this.aqlArrayList =  data.aqlSampleList;
-                    deferred.resolve();
-                }
-            } );
-        }
-        return deferred.promise;
     }
 
     generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName ) {
@@ -314,21 +231,14 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.dataChanged();
     }
 
-    visibleAttachmentSaveEvent ( attachmentGrp ) {
-        this.critRecord.attachmentGrpViewable = attachmentGrp;
-        this.critRecord.isVisibleAttachmentRevised = "T";
-        this.dataChanged();
-    }
-
     dmTemplateAttachmentSaveEvent ( attachmentGrp ) {
         this.critRecord.attachmentGrpTemplate = attachmentGrp;
-        this.critRecord.isDmAttachmentRevised = "T";
         this.dataChanged();
     }
 
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.critRecord.attachmentGrp = attachmentGrp;
-        this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     updateDomainCritObjectOnTabChange () {

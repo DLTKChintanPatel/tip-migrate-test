@@ -1,4 +1,4 @@
-// LINT_TAG C2DF4C08CA962E2D5EA4AB64D18AAF4335471F9570A29B0B53DC05624B6A8398
+// LINT_TAG ECED65E581E6B76F90D2267D509AC1B604FFB9C68933CE7DCD5757F1F5EA1066
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -30,7 +30,7 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'currentLevel',
                 caption: lang.CURRENT_LEVEL
             },
             {
@@ -50,17 +50,17 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'rejectQty',
                 caption: lang.C
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'passQty',
                 caption: lang.PASS_QUANTITY
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'failQty',
                 caption: lang.FAIL_QUANTITY
             },
             {
@@ -70,7 +70,7 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'defectCode',
                 caption: lang.DEFECT_CODE
             },
             {
@@ -85,13 +85,13 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'childNcsn',
                 caption: lang.NC_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
-                caption: lang.STATUS
+                dataField: 'ncStatus',
+                caption: lang.NC_STATUS
             },
             {
                 alignment: 'center',
@@ -110,7 +110,7 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'componentPartDesc',
                 caption: lang.COMPONENT_PART_NUMBER_DESCRIPTION
             },
             {
@@ -135,13 +135,73 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'critType',
                 caption: lang.CRITERIA_TYPE
             },
             {
                 alignment: 'center',
                 dataField: 'originatingBusinessUnit',
                 caption: lang.ORIGINATING_BUSINESS_UNIT
+            },
+            {
+                alignment: 'center',
+                dataField: 'serialNum',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'piece',
+                caption: lang.PIECE
+            },
+            {
+                alignment: 'center',
+                dataField: 'measure',
+                caption: lang.VARIABLE_ACTUAL
+            },
+            {
+                alignment: 'center',
+                dataField: 'specMin',
+                caption: lang.MIN_FOR_CRITERIA_COLUMN
+            },
+            {
+                alignment: 'center',
+                dataField: 'target',
+                caption: lang.TARGET
+            },
+            {
+                alignment: 'center',
+                dataField: 'specMax',
+                caption: lang.MAX_FOR_CRITERIA_COLUMN
+            },
+            {
+                alignment: 'center',
+                dataField: 'units2',
+                caption: lang.UOM
+            },
+            {
+                alignment: 'center',
+                dataField: 'minDecimalPrecision',
+                caption: lang.MINIMUM_DECIMAL_PRECISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'measurementType',
+                caption: lang.AV_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'attribute',
+                caption: lang.ATTRIBUTE
+            },
+            {
+                alignment: 'center',
+                dataField: 'actionCode',
+                caption: lang.ACTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'findingCode',
+                caption: lang.FINDING
             },
         ];
         return columns;

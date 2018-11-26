@@ -1,4 +1,4 @@
-// LINT_TAG B86C9AFBF7A3BE68482741CBB8779352C14BEEAB0C17084ACAACF73E8910BE27
+// LINT_TAG 6C21E100C1DC52630CE19473D1B767D9203AFE4D12BDF42F333A886E9DFF1594
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -9,6 +9,7 @@ import Enums from '../../common/enums';
 var parentScope = {};
 var fromModuleScreen = "";
 var viewApprovalGroupOnly = false;
+var multiSelect = false;
 
 class ReassigneeFindFormController{
 	constructor($stateParams, $state, $q, $scope, $compile, dataService){
@@ -113,7 +114,12 @@ class ReassigneeFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if (multiSelect) {
+                getGridInstance(this.assigneeListGridContainer).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance(this.assigneeListGridContainer).option( 'selection.mode', 'single' );
+            } 
             var dataGrid = getGridInstance(this.assigneeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -340,6 +346,10 @@ class ReassigneeFindFormController{
             if(fromModuleScreen == "AM_IDENTIFICATION"){
                 parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                 angular.element('#findAssigneeModel').modal('hide');
+            } else if(fromModuleScreen == 'LOGIN_OR_APPROVAL_GROUP' || parentScope.isAddingApprovalGroupRelation) {
+                let dataGridApp = getGridInstance(this.assigneeListGridContainer);
+                let selectedRows = dataGridApp.getSelectedRowsData();
+                parentScope.approvalGroupFindFormGridClickOK(selectedRows);
             }
             else if(parentScope.isCreateApprovalGroup){
                 if(fromModuleScreen == "CA_APPROVALS"){
@@ -492,12 +502,21 @@ export function openReassignModal(parentType, pageScope, fromModule) {
     }
 }
 
-export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly){
+export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly, selectionModeMultiple){
     parentScope = pageScope;
     fromModuleScreen = fromModule;
     viewApprovalGroupOnly = approvalOnly;
     angular.element('#findAssigneeModel').modal('show');
     angular.element('#approvalGroupQueryTab').trigger('click');
+    if (selectionModeMultiple) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
 }
 
 export default ReassigneeFindFormController;

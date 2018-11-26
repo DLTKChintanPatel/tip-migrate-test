@@ -55,20 +55,18 @@ import './processToCommonRelation/processToCommonRelation';
 import './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
-import './codeMaintenance/assetStatus/assetStatus';
-
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
 
 import './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/department/department';
-
-
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
+import './riAdministration/riParameters/riParameters.js';
+import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskCode/dmTaskCode';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
@@ -78,6 +76,7 @@ import './codeMaintenance/approvalGroup/approvalGroup';
 
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
+//import './codeMaintenance/assetStatus/assetStatus';
 
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
@@ -86,6 +85,9 @@ import 'angularjs-dropdown-multiselect';
 
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 import keyword from './codeMaintenance/keyword/keyword';
+import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
+import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
+import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -155,9 +157,14 @@ export default angular.module( 'app.components', [
     'app.amprocesstocommonrelation',
     'app.ampartgrouptocommonrelation',
     'app.keyword',
-    'app.assetstatus',
+    //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
+    'app.riparameters',
+    'app.ricommoncriteria',
+     riPriorityByPartNumber.name,
+     riPriorityByPoLineNumber.name,
+     riPriorityByProject.name
     'app.dmtaskcode',
     'app.dmtaskplantemplate',
     'app.dmescalation',

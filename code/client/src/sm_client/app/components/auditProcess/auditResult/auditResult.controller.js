@@ -1,4 +1,4 @@
-// LINT_TAG CBE9DE821577DF65103D6F6ABDE39461DFC0E6443A353698ADA7072FF256AB0D
+// LINT_TAG 2B48EDE841E3DAEF2B4D3CFC4DEEEEFBF25D3C6F188EEEAD2B9FE872AD2DAC33
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -9,7 +9,7 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class AuditResultController extends AuditProcessController {
-    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout) {
+    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain) {
         super('auditResult', dataService, auditprocessdomain, auditResultService, $state, $stateParams, $q, $scope, $timeout);
 
         this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
@@ -34,6 +34,17 @@ class AuditResultController extends AuditProcessController {
         this.dataChanged = false
         this.$scope = $scope;
         this.$compile = $compile;
+        this.uiDataSource = {};
+
+        if (this.$state.current.name.includes('amtypeuiconfig')) {
+            //this.domain.clear();
+            this.domain.isFromUIConfiguration = true;
+            this.amTypeDomain = amTypeDomain;
+            this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
+            this.uiDataSource = this.amTypeDomain.currentSelectedRecord;
+            this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().auditTypeRev);
+        }
+
         this.loadDataBasedOnPreviousState()
         if (this.vari) {
             this.activate(self);
@@ -57,7 +68,7 @@ class AuditResultController extends AuditProcessController {
 
         this.instructionText = "Describe Instruction";
         this.placeholderText = "Placeholder Text";
-        this.uiDataSource = {};
+        
 
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
 
