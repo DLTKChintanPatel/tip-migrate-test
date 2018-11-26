@@ -14,7 +14,7 @@ public class GtCategoryRequestDTO extends BaseDTO {
 
     private String category;
     private String categoryDesc;
-    private String RStatus;
+    private String status;
     private String businessUnit;
     private boolean isNew;
 
@@ -34,12 +34,12 @@ public class GtCategoryRequestDTO extends BaseDTO {
         this.categoryDesc = categoryDesc;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public String getBusinessUnit() {
@@ -58,4 +58,10 @@ public class GtCategoryRequestDTO extends BaseDTO {
         this.isNew = isNew;
     }
 
+    @Override
+    public String toString() {
+        return "GtCategoryRequestDTO{" + "category=" + category + ", categoryDesc=" + categoryDesc + ", status=" + status + ", businessUnit=" + businessUnit + ", isNew=" + isNew + '}';
+    }
+
+    
 }

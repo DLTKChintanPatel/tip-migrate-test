@@ -16,6 +16,8 @@ public class GtCategoryResponseDTO extends BaseDTO {
     
     private String category;
     private String categoryDesc;
+    private String status;
+    private String businessUnit;
 
     public String getCategory() {
         return category;
@@ -32,7 +34,24 @@ public class GtCategoryResponseDTO extends BaseDTO {
     public void setCategoryDesc(String categoryDesc) {
         this.categoryDesc = categoryDesc;
     }
-    
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+       
     
     
 }

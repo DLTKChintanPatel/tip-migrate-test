@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
@@ -148,6 +149,8 @@ import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
+import com.tiptech.tipqaservices.dto.GtCommCritResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCommCritResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
@@ -1287,8 +1290,9 @@ public class CommonCodeMaintController {
         return response;
     }
 
+    
     @RequestMapping(value = "/cm/assetCriticality", method = RequestMethod.PUT)
-    public GtToolCriticalityResponseListDTO getAssetCriticality(@RequestBody GtToolCriticalityRequestDTO req) {
+    public GtToolCriticalityResponseListDTO getAssetCriticalityCode(@RequestBody GtToolCriticalityRequestDTO req) {
         GtToolCriticalityResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -1303,8 +1307,8 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "/cm/saveOrUpdateAssetCriticality", method = RequestMethod.PUT)
-    public GtToolCriticalityResponseDTO saveOrUpdateAssetCriticality(@RequestBody GtToolCriticalityRequestDTO request) {
+    @RequestMapping(value = "/cm/saveOrUpdateAssetCriticalityCodes", method = RequestMethod.PUT)
+    public GtToolCriticalityResponseDTO saveOrUpdateAssetCriticalityCode(@RequestBody GtToolCriticalityRequestDTO request) {
         GtToolCriticalityResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateAssetCriticalityCode(request);
@@ -1361,11 +1365,11 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "/cm/deleteAssetCategory", method = RequestMethod.PUT)
-    public GtCategoryResponseDTO deleteAssetCategory(@RequestBody GtCategoryRequestDTO request) {
+    @RequestMapping(value = "/cm/deleteOrReActivateAssetCategory", method = RequestMethod.PUT)
+    public GtCategoryResponseDTO deleteOrReActivateAssetCategory(@RequestBody GtCategoryRequestDTO request) {
         GtCategoryResponseDTO response = null;
         try {
-            response = commonCodeMaintService.deleteAssetCategory(request);
+            response = commonCodeMaintService.deleteOrReActivateAssetCategory(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtCategoryResponseDTO();
@@ -1761,4 +1765,49 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/cm/getCommonCalibration", method = RequestMethod.PUT)
+    public GtCommCritResponseListDTO getCommonCalibration(@RequestBody GtCommCritRequestDTO req) {
+         GtCommCritResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getCommonCalibration(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtCommCritResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateCommonCalibration", method = RequestMethod.PUT)
+    public GtCommCritResponseDTO  saveOrUpdateCommonCalibration(@RequestBody GtCommCritRequestDTO request) {
+        GtCommCritResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateCommonCalibration(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCommCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteCommonCalibration", method = RequestMethod.PUT)
+    public  GtCommCritResponseDTO deleteCommonCalibration(@RequestBody GtCommCritRequestDTO request) {
+         GtCommCritResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteCommonCalibration(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtCommCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+
 }
