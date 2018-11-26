@@ -1,4 +1,4 @@
-// LINT_TAG 62C14421C281AAD3A989CD50639C517C87828A8B19643125D53AF12DF8DE022
+// LINT_TAG C440E586421EE746E1BA028C6E7E54B39488BCDA02B28BFD353CF2B2B436CA8
 'use strict';
 import $log from 'hlog';
 import FederalSupplyCodeController from '../federalSupplyCode.controller'
@@ -90,61 +90,15 @@ class FederalSupplyCodeListController extends FederalSupplyCodeController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'federalsupplycode',
-               caption: lang.ASSET_ASTATUS
+               dataField: 'fedSupplyCode;',
+               caption: lang.FEDERAL_SUPPLY_CODE
            }, 
            {            
                 alignment: 'center',
-                dataField: 'federalsupplycodeDesc',
+                dataField: 'fedSupplyCode;Desc',
                 caption: lang.DESCRIPTION
 
-           },
-           {            
-            alignment: 'center',
-            dataField: 'Use/StandardToolonInspections',
-            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'PreventTransactionCheckout',
-                caption: lang.PREVENT_TRANSACTION_CHECKOUT
-
-           },
-           {            
-            alignment: 'center',
-            dataField: 'outbyEmployeeTransactions',
-            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'outtoSupplierTransactions',
-                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'transferOutTransactions',
-                caption: lang.TRANSFER_OUT_TRANSACTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'filterAssetpopulatingonsystemReports',
-                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
-
-            }
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'appliesToAm',
-            //     caption: lang.APPLIES_TO_AM,
-            //     calculateCellValue: function (data) {
-            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-            //         return cellvalue;
-            //     },
-            // },
+           }
            
             
         ]

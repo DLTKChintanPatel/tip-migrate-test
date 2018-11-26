@@ -1,4 +1,4 @@
-// LINT_TAG 6B42E0A67BB5EEB40B01A6EF9D4A5B0DD0A04185591337C4A1A9FBEC2CF611C3
+// LINT_TAG B351B496A137A39EFADEA5A41DE442862C04933CF218773C78887B492325FCBF
 'use strict';
 import $log from 'hlog';
 import AssetCategoryController from '../assetCategory.controller'
@@ -28,7 +28,7 @@ class AssetCategoryQueryController extends AssetCategoryController {
         let params = {
             category: this.domain.queryData.category,
             categoryDesc: this.domain.queryData.categoryDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
+            status: this.domain.status == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
            
         };
@@ -37,7 +37,7 @@ class AssetCategoryQueryController extends AssetCategoryController {
                 $log.info( 'listAssetCategory: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMesslistAssetCategoryQuery').modal('show');
+                    angular.element('#warningMessAssetCategoryQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.gtCategoryList;
                     this.domain.currentRecordIndex = null;

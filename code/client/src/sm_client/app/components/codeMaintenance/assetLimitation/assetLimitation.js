@@ -1,4 +1,4 @@
-// LINT_TAG BDD88E62FF6E0C6805582516FB987DC20B9BDEAC8DBC681606C1F88B6A6071B8
+// LINT_TAG 89C13D73F7F4B43A3C5E596C7B8B5078C0A6F42003659513D7EDDEA014E12C13
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -33,5 +33,5 @@ let assetLimitation = angular.module('assetlimitation', [
     })
 .directive('assetlimitation', assetLimitationComponent)
 .factory('assetlimitationdomain', assetLimitationDomain.factory)
-.factory('assetLimitationservice', assetLimitationService.factory);
+.factory('assetlimitationservice', assetLimitationService.factory);
 export default assetLimitation;

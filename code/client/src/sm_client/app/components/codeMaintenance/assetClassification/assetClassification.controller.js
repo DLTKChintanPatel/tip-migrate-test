@@ -1,4 +1,4 @@
-// LINT_TAG FCD1ECB5B656A38EF32C19C808388E34133FF7F8FAD65FAF93DC95BF63B51211
+// LINT_TAG AC60FE6A5B559D834C5841B6035FA4DDCAD969BD8C3027311840A87486005EFA
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -49,13 +49,13 @@ class AssetClassificationController extends CodeMaintenanceController {
     }
 
     saveData(record){
-
         let params = {
             isNew: this.domain.newRecord,
-            classificationRecord: record,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            toolClass : record.toolClass,
+            toolClassDesc : record.toolClassDesc,
+            status : "A",
         }
-
         this.saveUpdateAssetClassification( params )
             .then( data => {
                 $log.info( 'saveUpdateAssetClassification: ', data );
@@ -108,14 +108,16 @@ class AssetClassificationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            classificationRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            toolClass : record.toolClass,
+            toolClassDesc : record.toolClassDesc,
+            status : "I",
         }
-        params.classificationRecord.RStatus = "I";
+      //  params.classificationRecord.RStatus = "I";
 
-        this.saveUpdateAssetClassification( params )
+        this.deleteAssetClassification( params )
             .then( data => {
-                $log.info( 'saveUpdateAssetClassification: ', data );
+                $log.info( 'deleteAssetClassification: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetClassification').modal('show');
@@ -143,7 +145,7 @@ class AssetClassificationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            factoryRecord: this.domain.currentSelectedRecord,
+            currentSelectedRecord: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit
         }
         params.classificationRecord.RStatus = "A";
@@ -216,15 +218,15 @@ class AssetClassificationController extends CodeMaintenanceController {
     }
 
     navToListTab(){
-        this.$state.go('app.codemaintenance.assetclassificationlist');
+        this.$state.go('app.codemaintenance.assetclassification.assetclassificationlist');
     }
 
     navToQueryTab(){
-        this.$state.go('app.codemaintenance.assetclassificationquery');
+        this.$state.go('app.codemaintenance.assetclassification.assetclassificationquery');
     }
 
     navToFormViewTab(){
-        this.$state.go('app.codemaintenance.assetclassificationformview');
+        this.$state.go('app.codemaintenance.assetclassification.assetclassificationformview');
     }
 
     convertCheckbox(value) {
@@ -239,6 +241,10 @@ class AssetClassificationController extends CodeMaintenanceController {
 
     saveUpdateAssetClassification(params) {
         return this.dataService.saveUpdateAssetClassification(params).then(result => result.data);
+    }
+
+    deleteAssetClassification(params) {
+        return this.dataService.deleteAssetClassification(params).then(result => result.data);
     }
 }
 

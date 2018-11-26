@@ -2,12 +2,11 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label><span class="red-color" ng-hide="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true">*</span>
-                <input type="text" maxlength="10" id="assetStatus" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.category" ng-change="vm.domain.recordIsEdited()" capitalize="true">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label><input type="text" maxlength="10" id="assetCategory" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.Status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.category" ng-change="vm.domain.recordIsEdited()" capitalize="true">
             </div>
         </div>
     </div>
-    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
+    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
@@ -28,7 +27,7 @@
     </fieldset>
 </div>
 
-<div class="modal" id="warningMessassetassetCategoryFormView" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="warningMessAssetCategoryFormView" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">

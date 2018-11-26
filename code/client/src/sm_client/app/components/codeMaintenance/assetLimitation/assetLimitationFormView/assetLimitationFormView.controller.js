@@ -1,4 +1,4 @@
-// LINT_TAG 60005B07FE954D6520194BD65F8C0FE60AE1D058ED1CAA960A97CBBF246B926C
+// LINT_TAG CCE9CEB808864C3FAC522AED0DC09531674A5A05D0596B1D792A5F592C454E6E
 'use strict';
 import AssetLimitationController from '../assetLimitation.controller'
 
@@ -23,12 +23,6 @@ class AssetLimitationFormViewController extends AssetLimitationController {
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
             }
         }
 
@@ -38,12 +32,12 @@ class AssetLimitationFormViewController extends AssetLimitationController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.assetStatus && self.record.assetStatus != ""){
+            if(self.record.toolLimitationCode && self.record.toolLimitationCode != ""){
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#assetLimitation').focus(); }, 500);
+                    setTimeout(() => { $('#toolLimitationCode').focus(); }, 500);
                 }
                 angular.element('#warningMessAssetLimitationFormView').modal('show');
             }
@@ -55,12 +49,6 @@ class AssetLimitationFormViewController extends AssetLimitationController {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 6FBD5042A95641896F70FD78CF86530B278A5CCA25A5A5EB5545DB2E844B1D8A
+// LINT_TAG B0E1E599BCE9F224438D7F3AFD218B40CF92855D15B8675AB2FFD66EA3A9B5F6
 'use strict';
 import $log from 'hlog';
 import AssetClassificationController from '../assetClassification.controller'
@@ -28,8 +28,8 @@ class AssetClassificationQueryController extends AssetClassificationController {
         let params = {
             toolClass: this.domain.queryData.toolClass,
             toolClassDesc: this.domain.queryData.toolClassDesc,
-            RStatus: this.domain.RStatus == true ? "A" : "I",
-            
+            status: this.domain.status == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit,
         };
         this.listAssetClassification( params )
             .then( data => {
@@ -44,7 +44,7 @@ class AssetClassificationQueryController extends AssetClassificationController {
                     this.navToListTab();
                 }
             } );
-    }
+    }  
 
     listAssetClassification( params ) {
         return this.dataService.listAssetClassification(params).then(result => result.data);

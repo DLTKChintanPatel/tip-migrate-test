@@ -1,4 +1,4 @@
-// LINT_TAG 457D0BFAA5C3C17EE7B14E0FEDD07FC75D14DC3D4D71C18D55610D88C1D5CA7B
+// LINT_TAG 4F0EDF081E57A0DD05A2AC94A5C2A30B66E22187F66909C59AE1E12FBBC354CA
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -52,7 +52,8 @@ class AssetLimitationController extends CodeMaintenanceController {
 
         let params = {
             isNew: this.domain.newRecord,
-            factoryRecord: record,
+            toolLimitationCode: this.domain.toolLimitationCode,
+            toolLimitationDesc: this.domain.toolLimitationDesc,
             businessUnit: this.userData.businessUnit
         }
 
@@ -108,10 +109,12 @@ class AssetLimitationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            toolLimitationCode: this.domain.toolLimitationCode,
+            toolLimitationDesc: this.domain.toolLimitationDesc,
+            businessUnit: this.userData.businessUnit,
+            statuts : "I"
         }
-        params.assetRecord.RStatus = "I";
+        //params.assetRecord.RStatus = "I";
 
         this.saveUpdateAssetLimitation( params )
             .then( data => {
@@ -143,10 +146,12 @@ class AssetLimitationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            factoryRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            toolLimitationCode: this.domain.toolLimitationCode,
+            toolLimitationDesc: this.domain.toolLimitationDesc,
+            businessUnit: this.userData.businessUnit,
+            status : "A"
         }
-        params.assetRecord.RStatus = "A";
+        //params.assetRecord.RStatus = "A";
 
         this.saveUpdateAssetLimitation( params )
             .then( data => {
@@ -216,15 +221,15 @@ class AssetLimitationController extends CodeMaintenanceController {
     }
 
     navToListTab(){
-        this.$state.go('app.codemaintenance.assetlimitationlist');
+        this.$state.go('app.codemaintenance.assetlimitation.assetlimitationlist');
     }
 
     navToQueryTab(){
-        this.$state.go('app.codemaintenance.assetlimitationquery');
+        this.$state.go('app.codemaintenance.assetlimitation.assetlimitationquery');
     }
 
     navToFormViewTab(){
-        this.$state.go('app.codemaintenance.assetlimitationformview');
+        this.$state.go('app.codemaintenance.assetlimitation.assetlimitationformview');
     }
 
     convertCheckbox(value) {

@@ -1,4 +1,4 @@
-// LINT_TAG B8DF75D1290293706EA0FCB57FDB67B8B07786B5C4BDBEFE10625E7D147D072B
+// LINT_TAG 195CCB3457C718286D4B04197EDF045980D7C612A9155EAC3B7928BA9580241F
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller'
@@ -90,61 +90,23 @@ class AssetLimitationListController extends AssetLimitationController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'assetlimitation',
+               dataField: 'toolLimitationCode;',
                caption: lang.ASSET_LIMITATION
            }, 
            {            
                 alignment: 'center',
-                dataField: 'assetlimitationDesc',
+                dataField: 'toolLimitationDesc',
                 caption: lang.DESCRIPTION
 
            },
            {            
             alignment: 'center',
-            dataField: 'Use/StandardToolonInspections',
-            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
+            dataField: 'businessUnit;',
+            caption: lang.BUSINESS_UNIT
 
-            },
-            {            
-                alignment: 'center',
-                dataField: 'PreventTransactionCheckout',
-                caption: lang.PREVENT_TRANSACTION_CHECKOUT
+        }
 
-           },
-           {            
-            alignment: 'center',
-            dataField: 'outbyEmployeeTransactions',
-            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'outtoSupplierTransactions',
-                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'transferOutTransactions',
-                caption: lang.TRANSFER_OUT_TRANSACTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'filterAssetpopulatingonsystemReports',
-                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
-
-            }
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'appliesToAm',
-            //     caption: lang.APPLIES_TO_AM,
-            //     calculateCellValue: function (data) {
-            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-            //         return cellvalue;
-            //     },
-            // },
+          
            
             
         ]

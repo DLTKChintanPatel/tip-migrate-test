@@ -1,4 +1,4 @@
-// LINT_TAG 34339ED6365D94A9D49D9EB40624EC436D9E0D0A60B05AD9516C4F5B64A27EC5
+// LINT_TAG D3B7F85A0CE00A90C66AEBC8D76B1B6D58F52712A101EF727F8CD7C661BC8596
 'use strict';
 import $log from 'hlog';
 import FederalSupplyCodeController from '../federalSupplyCode.controller'
@@ -26,16 +26,10 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            assetCode: this.domain.queryData.assetCode,
-            assetDesc: this.domain.queryData.assetDesc,
+            fedSupplyCode: this.domain.queryData.fedSupplyCode,
+            fedSupplyCodeDesc: this.domain.queryData.fedSupplyCodeDesc,
             RStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            appliesToAm: this.convertCheckbox(this.domain.queryData.appliesToAm),
-            appliesToIp: this.convertCheckbox(this.domain.queryData.appliesToIp),
-            appliesToRi: this.convertCheckbox(this.domain.queryData.appliesToRi),
-            appliesToNc: this.convertCheckbox(this.domain.queryData.appliesToNc),
-            appliesToCa: this.convertCheckbox(this.domain.queryData.appliesToCa),
-            appliesToDm: this.convertCheckbox(this.domain.queryData.appliesToDm)
         };
         this.listFederalSupplyCode( params )
             .then( data => {
@@ -44,7 +38,7 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistFederalSupplyCodeQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gFederalSupplyCodeList;
+                    this.domain.originalGridData = data.gtFedSupplyCodeList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

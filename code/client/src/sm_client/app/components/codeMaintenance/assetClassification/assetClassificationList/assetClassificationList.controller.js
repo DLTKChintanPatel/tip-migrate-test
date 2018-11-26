@@ -1,4 +1,4 @@
-// LINT_TAG 3F7A4C42985323964CFAD273E143C82300892C75C73BAA88A43560CF628436D7
+// LINT_TAG 82CD935F4E3409C9C390D8EC009F2EDCA0BBE2234085940BD80184EA65A484E8
 'use strict';
 import $log from 'hlog';
 import AssetClassificationController from '../AssetClassification.controller'
@@ -103,7 +103,7 @@ class AssetClassificationListController extends AssetClassificationController {
         ]
         return columns;
     }
-  
+   
 }
 
 export default AssetClassificationListController;

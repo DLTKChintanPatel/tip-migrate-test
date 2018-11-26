@@ -1,4 +1,4 @@
-// LINT_TAG A0FE2E12799176D9920776CB2E98C88D29518958400D9D268C62FA2BD7914B14
+// LINT_TAG 25226B12D8C4A73165DD675979570D345250BF181B3ED4D7E9A9255CE533CF2A
 'use strict';
 import AssetClassificationController from '../assetClassification.controller';
 
@@ -22,6 +22,7 @@ class assetClassificationFormViewController extends AssetClassificationControlle
 
         if(this.domain.recordEdited){
             this.record = {
+                businessUnit: this.userData.businessUnit,
                 toolClass: this.domain.queryData.toolClass,
                 toolClassDesc: this.domain.queryData.toolClassDesc
              }
@@ -33,12 +34,13 @@ class assetClassificationFormViewController extends AssetClassificationControlle
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.assetClassification && self.record.assetClassification != ""){
+            console.log('hello');
+            if(self.record.toolClass && self.record.toolClassDesc != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].ENTER_CLASSIFICATION;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#assetClassification').focus(); }, 500);
+                    setTimeout(() => { $('#toolClass').focus(); }, 500);
                 }
                 angular.element('#warningMessassetClassificationFormView').modal('show');
             }
@@ -48,17 +50,6 @@ class assetClassificationFormViewController extends AssetClassificationControlle
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
-            self.record = {
-                toolClass: this.domain.queryData.toolClass,
-                toolClassDesc: this.domain.queryData.toolClassDesc
-                // businessUnit: self.userData.businessUnit,
-                // appliesToAm: 'T',
-                // appliesToIp: 'T',
-                // appliesToRi: 'T',
-                // appliesToNc: 'T',
-                // appliesToCa: 'T',
-                // appliesToDm: 'T'
-            }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -68,7 +59,7 @@ class assetClassificationFormViewController extends AssetClassificationControlle
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#warningMessAssetClassificationFormView').modal('show');
+                angular.element('#warningMessassetClassificationFormView').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error

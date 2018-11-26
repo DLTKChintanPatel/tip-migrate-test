@@ -1,4 +1,4 @@
-// LINT_TAG EE723BDE0DB26D74F72EB5012EE0BFE285F684957B8D9BCED81ED08CBD92FE3F
+// LINT_TAG 780FBE0EACF75F7F234ADE81AECAD6380A5DB96B0FE645F40AE2B6162EA67299
 'use strict';
 import $log from 'hlog';
 import FactoryCodeController from '../factoryCode.controller'
@@ -14,17 +14,17 @@ class FactoryCodeQueryController extends FactoryCodeController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.factoryCodeService = factorycodeservice;
         this.domain = factorycodedomain;
-        $scope.$on( 'RECORD_CHANGED', function ( ) {
-            $log.info( 'recordChanged' );
-        } );
-    } 
-    clearQuery(){
-        $log.info( 'clearQuery' );
+        $scope.$on('RECORD_CHANGED', function () {
+            $log.info('recordChanged');
+        });
+    }
+    clearQuery() {
+        $log.info('clearQuery');
         this.domain.queryData = [];
     }
 
-    queryData(){
-        $log.info( 'queryData' );
+    queryData() {
+        $log.info('queryData');
         let params = {
             factoryCode: this.domain.queryData.factoryCode,
             factoryDesc: this.domain.queryData.factoryDesc,
@@ -37,10 +37,10 @@ class FactoryCodeQueryController extends FactoryCodeController {
             appliesToCa: this.convertCheckbox(this.domain.queryData.appliesToCa),
             appliesToDm: this.convertCheckbox(this.domain.queryData.appliesToDm)
         };
-        this.listFactoryCodes( params )
-            .then( data => {
-                $log.info( 'listFactoryCodes: ', data );
-                if ( data.message ) {
+        this.listFactoryCodes(params)
+            .then(data => {
+                $log.info('listFactoryCodes: ', data);
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessFactoryCodeQuery').modal('show');
                 } else {
@@ -49,10 +49,10 @@ class FactoryCodeQueryController extends FactoryCodeController {
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
                 }
-            } );
+            });
     }
 
-    listFactoryCodes( params ) {
+    listFactoryCodes(params) {
         return this.dataService.listFactoryCodes(params).then(result => result.data);
     }
 }

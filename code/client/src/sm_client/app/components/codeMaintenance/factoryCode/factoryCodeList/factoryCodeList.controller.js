@@ -1,4 +1,4 @@
-// LINT_TAG 126875C88F1C49EB0F8569C9ED163B7CD6919E74575A16B7DB95318D20EB18E1
+// LINT_TAG D869F78C2EEA22E9EFFE9F63360AE458F3B56F15BB913D4D04E899DCC5702BCF
 'use strict';
 import $log from 'hlog';
 import FactoryCodeController from '../factoryCode.controller'
@@ -18,6 +18,7 @@ class FactoryCodeListController extends FactoryCodeController {
         this.domain = factorycodedomain;
 
         this.gridListContainer = this.enums.FACTORY_CODE_LIST_GRID_CONTAINER;
+        debugger;
         this.gridListGenericName = this.enums.FACTORY_CODE_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 

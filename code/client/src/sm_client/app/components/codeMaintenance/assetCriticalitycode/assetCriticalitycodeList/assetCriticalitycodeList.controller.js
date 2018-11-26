@@ -1,4 +1,4 @@
-// LINT_TAG 8CE58BC4F1E82AF307DC3EDF50B1AF839643ED57959CCAF0303C631BDDD65AB
+// LINT_TAG F87E5A997B47D2FB5BE800645AC4DAE1BE5AEADF1C12F10836EFED98DD8A4469
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../AssetCriticalitycode.controller'
@@ -107,44 +107,22 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
             },
             {            
                 alignment: 'center',
-                dataField: 'PreventTransactionCheckout',
-                caption: lang.PREVENT_TRANSACTION_CHECKOUT
+                dataField: 'default',
+                caption: lang.DEFUALT
 
            },
            {            
             alignment: 'center',
-            dataField: 'outbyEmployeeTransactions',
-            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
+            dataField: 'priority',
+            caption: lang.PRIORITY
 
             },
             {            
                 alignment: 'center',
-                dataField: 'outtoSupplierTransactions',
-                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
 
-            },
-            {            
-                alignment: 'center',
-                dataField: 'transferOutTransactions',
-                caption: lang.TRANSFER_OUT_TRANSACTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'filterAssetpopulatingonsystemReports',
-                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
-
-            }
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'appliesToAm',
-            //     caption: lang.APPLIES_TO_AM,
-            //     calculateCellValue: function (data) {
-            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-            //         return cellvalue;
-            //     },
-            // },
+            }          
            
             
         ]

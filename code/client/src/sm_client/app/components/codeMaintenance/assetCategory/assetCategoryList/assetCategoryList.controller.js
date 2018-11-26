@@ -1,4 +1,4 @@
-// LINT_TAG B0863E4DB7E246C0BE1AA27BF0160C7AEF67BD4B0908635DC06FBDF534A2FEC1
+// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
 'use strict';
 import $log from 'hlog';
 import AssetCategoryController from '../assetCategory.controller'
@@ -101,7 +101,7 @@ class AssetCategoryListController extends AssetCategoryController {
            },
            {            
             alignment: 'center',
-            dataField: 'RStatus',
+            dataField: 'status',
             caption: lang.ACTIVE
 
           },

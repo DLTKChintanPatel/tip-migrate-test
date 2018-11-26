@@ -1,4 +1,4 @@
-// LINT_TAG 5C856F32AFDED753CAAF543E346665790C01E47876076C85D9AC53BCEDF9EC1D
+// LINT_TAG FCF6EFB9D8AF3ADAF8CF5C1B4743E2E3F7AC1CE41C72D5B52818E9850C92FDF7
 'use strict';
 import AssetCategoryController from '../assetCategory.controller'
 
@@ -24,7 +24,6 @@ class AssetCategoryFormViewController extends AssetCategoryController {
             this.record = {
                 category: this.domain.queryData.category,
                 categoryDesc: this.domain.queryData.categoryDesc,
-                RStatus: this.domain.active == true ? "A" : "I",
                 businessUnit: this.userData.businessUnit,
             }
         }
@@ -38,7 +37,7 @@ class AssetCategoryFormViewController extends AssetCategoryController {
             if(self.record.categoryDesc && self.record.categoryDesc != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].ENTER_CATEGORY_CODE;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#assetCategory').focus(); }, 500);
                 }
@@ -47,17 +46,12 @@ class AssetCategoryFormViewController extends AssetCategoryController {
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-        } );
+        });
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+                businessUnit: this.userData.businessUnit,
+                
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
