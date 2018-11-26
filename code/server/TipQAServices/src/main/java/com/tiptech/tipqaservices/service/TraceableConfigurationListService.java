@@ -1,4 +1,4 @@
-// LINT_TAG C275C8534DA160D19C349E9F0FB7E3A05C0C4E5BC8A0D9F2B9714073B7761DF2
+// LINT_TAG 634400538B3CE8C26C337E35F835CFB8DC9173722B8CF9A6B521E215A6B2358E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedChartView;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListRec;
@@ -1769,5 +1770,11 @@ public class TraceableConfigurationListService {
             }
         }
 
+    }
+    
+    public TcBOMUpperResponseDTO getTraceableBOMUpperList(TcBOMUpperQueryRequestDTO req){
+        TcBOMUpperResponseDTO response = new TcBOMUpperResponseDTO();
+        
+        return response;
     }
 }

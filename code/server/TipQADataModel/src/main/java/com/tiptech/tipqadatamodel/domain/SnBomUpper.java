@@ -1,8 +1,12 @@
-// LINT_TAG 7B04E19989E8193CEB0CE07EE02E008DEDC957A63C7D2656FFA4A2786514692E
+// LINT_TAG 2649EDC572C9F9C5D21330B251C05BA42D32F4C88B091319FC8CA866F5D0AF57
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -15,6 +19,8 @@ public class SnBomUpper  extends DomainBase {
      private long snBomUpperPk;
      private long ulsn;
      private String ulPartNumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String RStatus;
@@ -32,9 +38,13 @@ public class SnBomUpper  extends DomainBase {
      private String hostOrganization;
      private String alternate;
      private String hostMrpType;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
      //Non DB
      private String partDesc;
+     private String externallyManaged;
+     private String partCriticalityCode;
 
     public SnBomUpper() {
     }
@@ -239,6 +249,22 @@ public class SnBomUpper  extends DomainBase {
 
     public void setPartDesc(String partDesc) {
         this.partDesc = partDesc;
+    }
+
+    public String getExternallyManaged() {
+        return externallyManaged;
+    }
+
+    public void setExternallyManaged(String externallyManaged) {
+        this.externallyManaged = externallyManaged;
+    }
+
+    public String getPartCriticalityCode() {
+        return partCriticalityCode;
+    }
+
+    public void setPartCriticalityCode(String partCriticalityCode) {
+        this.partCriticalityCode = partCriticalityCode;
     }
 
 

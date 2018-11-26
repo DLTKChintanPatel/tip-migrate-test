@@ -1,4 +1,4 @@
-// LINT_TAG 474D480693E8AE22DA05612C7FC2E0D739A4DBFB256FACE58B618C0D537250E5
+// LINT_TAG 408237D781D3FBE9A6251B021FEF4EF14AD4D879445DC10C5E70C85B20816B93
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -24,10 +24,12 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
@@ -2339,5 +2341,155 @@ public class ItemDAO extends BaseDAO {
         
         return result;
     }
-     
+    
+    public List<SnBomUpper> getBOMUpperLevelQueryList(TcBOMUpperQueryRequestDTO req){
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(200);
+        sql.append(" SELECT up.UL_PART_NUMBER, item.PART_DESC, up.UL_PART_REV, item.EXTERNALLY_MANAGED, item.PART_CRITICALITY_CODE, up.WHO_MODIFIED, up.DATE_MODIFIED, up.BOM_REVISION \n " +
+                " up.HOST_ORGANIZATION, up.ALTERNATE, up.WORK_ORDER, up.BOM_CONFIG_ID, up.LINE_REPLACEABLE_UNIT, up.CUSTOMER_REPORTABLE, up.UL_PART_PLANNER \n " +
+                " FROM SN_BOM_UPPER as up \n " +
+                " LEFT JOIN G_ITEM_MASTER as item ON item.PART_NUMBER = up.UL_PART_NUMBER and item.BUSINESS_UNIT = up.BUSINESS_UNIT \n " +
+                " WHERE 1 = 1 \n " +
+                " AND up.R_STATUS = 'A' \n ");
+        sql.append(" AND up.BUSINESS_UNIT IN :businessUnit \n ");
+        String llQuery = getBOMUpperLevelQueryListLL(req);
+        if(!isNullorEmpty(llQuery)) {
+           sql.append(" AND (up.ULSN IN ( SELECT lw.LL_ULSN FROM SN_BOM_LOWER as lw WHERE 1=1 AND lw.BUSINESS_UNIT IN :businessUnit \n ");
+           sql.append( llQuery );
+           sql.append(" ) ) \n ");
+        }
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        List<Object[]> queryResult = query.list();
+        List<SnBomUpper> response = new ArrayList<>();
+        for(Object[] temp : queryResult){
+            SnBomUpper result = new SnBomUpper();
+            result.setUlPartNumber((String) temp[0]);
+            result.setPartDesc((String) temp[1]);
+            result.setUlPartRev((String) temp[2]);
+            result.setExternallyManaged((String) temp[3]);
+            result.setPartCriticalityCode((String) temp[4]);
+            result.setWhoModified((String) temp[5]);
+            result.setDateModified((Date) temp[6]);
+            result.setBomRevision(((Number) temp[7]).longValue());
+            result.setHostOrganization((String) temp[8]);
+            result.setAlternate((String) temp[9]);
+            result.setWorkOrder((String) temp[10]);
+            result.setBomConfigId(((Number) temp[11]).longValue());
+            result.setLineReplaceableUnit((String) temp[12]);
+            result.setCustomerReportable((String) temp[13]);
+            result.setUlPartPlanner((String) temp[14]);
+        }
+        return response;
+    }
+    
+    public String getBOMUpperLevelQueryListLL(TcBOMUpperQueryRequestDTO req){
+        StringBuilder sql = new StringBuilder(200);
+        if(!isNullorEmpty(req.getLlPartNumber())) {
+            if(req.getLlPartNumber().contains("%") || req.getLlPartNumber().contains("_")) {
+               sql.append(" and lw.LL_PART_NUMBER Like " + req.getLlPartNumber() + " \n"); 
+            } else {
+               sql.append(" and lw.LL_PART_NUMBER = '" + req.getLlPartNumber() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getLlPartCriticalityCode())) {
+            if(req.getLlPartNumber().contains("%") || req.getLlPartNumber().contains("_")) {
+               sql.append(" and lwitem.PART_CRITICALITY_CODE Like " + req.getLlPartCriticalityCode() + " \n"); 
+            } else {
+               sql.append(" and lwitem.PART_CRITICALITY_CODE = '" + req.getLlPartCriticalityCode() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getLlplanner())) {
+            if(req.getLlplanner().contains("%") || req.getLlplanner().contains("_")) {
+               sql.append(" and lw.LL_PART_PLANNER Like " + req.getLlplanner() + " \n"); 
+            } else {
+               sql.append(" and lw.LL_PART_PLANNER = '" + req.getLlplanner() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getLlTraceBySerialNumber())) {
+            if(req.getLlTraceBySerialNumber().contains("%") || req.getLlTraceBySerialNumber().contains("_")) {
+               sql.append(" and lw.TRACE_BY_SERIAL_NUMBER Like " + req.getLlTraceBySerialNumber() + " \n"); 
+            } else {
+               sql.append(" and lw.TRACE_BY_SERIAL_NUMBER = '" + req.getLlTraceBySerialNumber() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getLlTraceByHeatCode())) {
+            if(req.getLlTraceByHeatCode().contains("%") || req.getLlTraceByHeatCode().contains("_")) {
+               sql.append(" and lw.TRACE_BY_HEAT_CODE Like " + req.getLlTraceByHeatCode() + " \n"); 
+            } else {
+               sql.append(" and lw.TRACE_BY_HEAT_CODE = '" + req.getLlTraceByHeatCode() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getLlTraceByDateCode())) {
+            if(req.getLlTraceByDateCode().contains("%") || req.getLlTraceByDateCode().contains("_")) {
+               sql.append(" and lw.TRACE_BY_DATE_CODE Like " + req.getLlTraceByDateCode() + " \n"); 
+            } else {
+               sql.append(" and lw.TRACE_BY_DATE_CODE = '" + req.getLlTraceByDateCode() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getLlTraceByLotCode())) {
+            if(req.getLlTraceByLotCode().contains("%") || req.getLlTraceByLotCode().contains("_")) {
+               sql.append(" and lw.TRACE_BY_LOT_CODE Like " + req.getLlTraceByLotCode() + " \n"); 
+            } else {
+               sql.append(" and lw.TRACE_BY_LOT_CODE = '" + req.getLlTraceByLotCode() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getLlTraceByTraceCode())) {
+            if(req.getLlTraceByTraceCode().contains("%") || req.getLlTraceByTraceCode().contains("_")) {
+               sql.append(" and lw.TRACE_BY_TRACE_CODE Like " + req.getLlTraceByTraceCode() + " \n"); 
+            } else {
+               sql.append(" and lw.TRACE_BY_TRACE_CODE = '" + req.getLlTraceByTraceCode() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getLlTraceByReceiverNumber())) {
+            if(req.getLlTraceByReceiverNumber().contains("%") || req.getLlTraceByReceiverNumber().contains("_")) {
+               sql.append(" and lw.TRACE_BY_RECEIVER_NUMBER Like " + req.getLlTraceByReceiverNumber() + " \n"); 
+            } else {
+               sql.append(" and lw.TRACE_BY_RECEIVER_NUMBER = '" + req.getLlTraceByReceiverNumber() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getLlTraceByWorkOrder())) {
+            if(req.getLlTraceByWorkOrder().contains("%") || req.getLlTraceByWorkOrder().contains("_")) {
+               sql.append(" and lw.TRACE_BY_WORK_ORDER Like " + req.getLlTraceByWorkOrder() + " \n"); 
+            } else {
+               sql.append(" and lw.TRACE_BY_WORK_ORDER = '" + req.getLlTraceByWorkOrder() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getLlTraceByUid())) {
+            if(req.getLlTraceByUid().contains("%") || req.getLlTraceByUid().contains("_")) {
+               sql.append(" and lw.TRACE_BY_UID Like " + req.getLlTraceByUid() + " \n"); 
+            } else {
+               sql.append(" and lw.TRACE_BY_UID = '" + req.getLlTraceByUid() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getLlPhantomNextAssembly())) {
+            if(req.getLlPhantomNextAssembly().contains("%") || req.getLlPhantomNextAssembly().contains("_")) {
+               sql.append(" and lw.PHANTOM_NEXT_ASSEMBLY Like " + req.getLlPhantomNextAssembly() + " \n"); 
+            } else {
+               sql.append(" and lw.PHANTOM_NEXT_ASSEMBLY = '" + req.getLlPhantomNextAssembly() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getLlEcpNumber())) {
+            if(req.getLlEcpNumber().contains("%") || req.getLlEcpNumber().contains("_")) {
+               sql.append(" and lw.ECP_NUMBER Like " + req.getLlEcpNumber() + " \n"); 
+            } else {
+               sql.append(" and lw.ECP_NUMBER = '" + req.getLlEcpNumber() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getLlExternallyManaged())) {
+            if(req.getLlExternallyManaged().contains("%") || req.getLlExternallyManaged().contains("_")) {
+               sql.append(" and lwitem.EXTERNALLY_MANAGED Like " + req.getLlExternallyManaged() + " \n"); 
+            } else {
+               sql.append(" and lwitem.EXTERNALLY_MANAGED = '" + req.getLlExternallyManaged() + "' \n");
+            }
+        }
+        if(req.getLlSoftwareType().size() > 0){
+            sql.append(" and lw.SOFTWARE_TYPE IN " + req.getLlSoftwareType() + " \n");
+        }
+        if(req.getLlItemType().size() > 0){
+            sql.append(" and lw.ITEM_TYPE IN " + req.getLlItemType() + " \n");
+        }
+
+        return sql.toString();
+    }
+ 
 }
