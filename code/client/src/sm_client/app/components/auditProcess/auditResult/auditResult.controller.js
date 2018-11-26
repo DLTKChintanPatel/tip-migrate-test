@@ -34,12 +34,14 @@ class AuditResultController extends AuditProcessController {
         this.dataChanged = false
         this.$scope = $scope;
         this.$compile = $compile;
+        this.uiDataSource = {};
 
         if (this.$state.current.name.includes('amtypeuiconfig')) {
             //this.domain.clear();
             this.domain.isFromUIConfiguration = true;
             this.amTypeDomain = amTypeDomain;
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
+            this.uiDataSource = this.amTypeDomain.currentSelectedRecord;
             this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().auditTypeRev);
         }
 
@@ -66,7 +68,7 @@ class AuditResultController extends AuditProcessController {
 
         this.instructionText = "Describe Instruction";
         this.placeholderText = "Placeholder Text";
-        this.uiDataSource = {};
+        
 
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
 

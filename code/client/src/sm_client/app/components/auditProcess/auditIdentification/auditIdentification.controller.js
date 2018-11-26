@@ -2351,6 +2351,7 @@ class AuditIdentificationController extends AuditProcessController {
 
      /**Prepare for Am Type setup. This function will be called only if user is coming from Am Type setup */
     uiConfigSetup() {
+        this.setScreenViewOnly();
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
     }
@@ -2370,6 +2371,10 @@ class AuditIdentificationController extends AuditProcessController {
         self.amTypeDomain.currentSelectedRecord.projectValidate = self.lookUpUIElementById["15"].validationType;
         self.amTypeDomain.currentSelectedRecord.fracasValidate = self.lookUpUIElementById["16"].validationType;
         self.amTypeDomain.currentSelectedRecord.customerValidate = self.lookUpUIElementById["20"].validationType;
+
+        //set auditType record to edited
+        self.amTypeDomain.recordEdited = true;
+        self.amTypeDomain.saveDataDisable = false;
 
     }
 
