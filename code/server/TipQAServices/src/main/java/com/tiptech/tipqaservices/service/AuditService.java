@@ -2710,7 +2710,8 @@ public class AuditService {
         AmType amType = auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList);
         //is new
         if(request.getAmType().getAmTypePk()== 0){
-            if(amType == null){
+            List<AmType> histList = auditDAO.getAmTypeHist(request.getAmType().getAuditTypeCode(), businessUnitList);
+            if(histList.size() < 0){
                 AmType saveType = request.getAmType();
                 BeanUtils.copyProperties(request.getAmType(), saveType);
                 saveType.setTypeRev(1);
@@ -2725,13 +2726,15 @@ public class AuditService {
                 response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
             }
             //if current record is active
-            else if(amType.getRStatus().equals("A")){
+            else if(amType != null && amType.getRStatus().equals("A")){
                 response.setMessage("DUPLICATE_AUDIT_TYPE_CODE_EXISTS");
             }
             else{
                 if(!isNullorEmpty(request.getHistReactivate())){
                     //use history
-                    if(request.getHistReactivate().equals("Y")){
+                    if(request.getHistReactivate().equals("true")){
+                        amType = new AmType();
+                        BeanUtils.copyProperties(histList.get(0), amType);
                         AmType saveType = new AmType();
                         BeanUtils.copyProperties(amType, saveType);
                         saveType.setTypeRev(saveType.getTypeRev() + 1);
