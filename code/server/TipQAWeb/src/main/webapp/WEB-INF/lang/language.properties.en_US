@@ -6367,6 +6367,13 @@ PURCHASING_DETAIL_INSPECTION_REQUIRED = Purchasing Detail Inspection Required
 NUMBER_OF_DAYS_FROM_NEXT_SCHEDULED_DATE_FOR_NOTIFICATION = Number of Days From Next Scheduled Date for Notification
 ESCALATION_FOR_OVERDUE_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION = Escalation for Overdue Work - All Data is Number of Days from Last Action
 WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION = When Reassigning This Document Type, Reset Escalation Intonation
+WORK_ORDER_TEMPLATE_REVISION = Work Order Template Revision
+ROUTING_FROM_HOST = Routing From Host
+ROUTING_HEADER_REVISION = Routing Header Revision
+ROUTING_REVISED_BY = Routing Revised By
+DATE_ROUTING_REVISED = Date Routing Revised 
+WORK_ORDER_PRIORITY = Work Order Priority 
+WORK_ORDER_OFFSET = Work Order Offset
 
 
 ALW_CUR_INTR_CHK_SCR = Allow Current Interval to be Updated from the Check in Screen

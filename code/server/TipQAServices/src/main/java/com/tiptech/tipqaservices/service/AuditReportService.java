@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
+import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionDetailGroupsDTO;
@@ -164,7 +165,7 @@ public class AuditReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "AM to CA Relation.pdf");
+        reportService.exportToPdf(jasperPrint, response, "Audit Completion.pdf");
         
         return response;
    
@@ -173,10 +174,14 @@ public class AuditReportService {
     private List<AuditCompletionDetailGroupsDTO>  fillCompletionDetailData(AuditCompletionReportDTO request){
         List<AuditCompletionDetailGroupsDTO>  response = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response = auditDAO.auditCompletionAuditsReport(request, businessUnits, userInfo.getLoginId());
-//        for(AuditCompletionDetailGroupsDTO tempGroup : response){
-//            
-//        }
+        List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, businessUnits, userInfo.getLoginId());
+        for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
+            AuditCompletionDetailGroupsDTO amsnResult = new AuditCompletionDetailGroupsDTO();
+            amsnResult.setCount(tempGroup.getCount());
+            amsnResult.setGroupBy(tempGroup.getGroupBy());
+            amsnResult.setAudits(auditDAO.auditCompletionReport(request, tempGroup.getGroupBy(), businessUnits, userInfo.getLoginId()));
+            response.add(amsnResult);
+        }
         return response;
     }
     
