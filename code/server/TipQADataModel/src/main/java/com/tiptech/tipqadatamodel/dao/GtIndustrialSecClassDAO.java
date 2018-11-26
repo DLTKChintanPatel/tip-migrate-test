@@ -52,7 +52,9 @@ public class GtIndustrialSecClassDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        cr.add(Restrictions.eq("RStatus", "A"));
+        if (!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        }
         
         List<GtIndustrialSecClass> list = cr.list();
         return list;

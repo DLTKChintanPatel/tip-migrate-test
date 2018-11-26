@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
+<!-- 2018-11-21T15:19:55 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncCreatePredispSubreport4" pageWidth="555" pageHeight="842" whenNoDataType="NoPages" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="amSn" class="java.lang.Long"/>
+	<field name="groupBy" class="java.lang.String"/>
+	<field name="project" class="java.lang.String"/>
+	<field name="factoryCode" class="java.lang.String"/>
+	<field name="process" class="java.lang.String"/>
+	<field name="businessUnit" class="java.lang.String"/>
+	<field name="supplier" class="java.lang.String"/>
+	<field name="siteCode" class="java.lang.String"/>
+	<field name="assignedTo" class="java.lang.String"/>
+	<field name="scheduledDate" class="java.util.Date"/>
+	<field name="location" class="java.lang.String"/>
+	<field name="auditType" class="java.lang.String"/>
+	<field name="inspBy" class="java.lang.String"/>
+	<field name="dateStarted" class="java.util.Date"/>
+	<field name="dateCompleted" class="java.util.Date"/>
+	<field name="pfCode" class="java.lang.String"/>
+	<field name="pfCodeStatus" class="java.lang.String"/>
+	<field name="rStatus" class="java.lang.String"/>
+	<field name="totalPosWeighted" class="java.lang.Long"/>
+	<field name="totalWeighted" class="java.lang.Long"/>
+	<field name="pcntMaxWeighted" class="java.lang.Long"/>
+	<field name="critCodeOrder" class="java.lang.Long"/>
+	<field name="critSn" class="java.lang.Long"/>
+	<field name="critGroupOrder" class="java.lang.Long"/>
+	<variable name="totalCountDistinct" class="java.lang.Long" calculation="DistinctCount">
+		<variableExpression><![CDATA[$F{amSn}]]></variableExpression>
+	</variable>
+	<variable name="totalCount" class="java.lang.Long" calculation="Count">
+		<variableExpression><![CDATA[$V{totalCountDistinct}]]></variableExpression>
+	</variable>
+	<group name="ReportContents"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band height="50">
+			<textField>
+				<reportElement positionType="Float" x="10" y="10" width="80" height="30" uuid="a95fe4f1-d770-4450-892d-12cef2ecffe2"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Sequence Number"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="100" y="10" width="90" height="30" uuid="584b4385-3d0c-400f-84cd-5a282fbc416e"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Count"]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy">
+				<reportElement positionType="Float" x="200" y="10" width="90" height="30" uuid="1824a130-ca2c-41cc-9835-2698efa809ba"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Percent"]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy">
+				<reportElement positionType="Float" x="300" y="10" width="80" height="30" uuid="b503f263-af06-4957-88a5-043ce37932cf"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Count"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="390" y="10" width="160" height="30" uuid="cf3cfbac-1cd5-495c-af3b-07e7ea5be58e"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Percent"]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="18" splitType="Immediate">
+			<textField>
+				<reportElement positionType="Float" x="10" y="0" width="80" height="15" uuid="bb50d69a-e780-40b6-9d0a-ae6aa719101a"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{amSn}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="90" y="0" width="100" height="15" uuid="b7030af3-5e91-42e1-bbdb-ae8d59aefc8a"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{groupBy}]]></textFieldExpression>
+			</textField>
+			<textField pattern="">
+				<reportElement positionType="Float" x="190" y="0" width="100" height="15" uuid="5b91a103-c90f-4056-9240-eb19124550e9"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{totalCountDistinct}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="380" y="0" width="170" height="15" uuid="8835ec2c-a21d-4a3f-a5b3-847d6cf8ba9c"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{factoryCode}]]></textFieldExpression>
+			</textField>
+			<textField pattern="">
+				<reportElement positionType="Float" x="290" y="0" width="90" height="15" uuid="6584370b-7b4c-4b7f-b9f4-7ae23b49dbd9"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{totalCount}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

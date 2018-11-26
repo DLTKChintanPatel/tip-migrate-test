@@ -49,6 +49,10 @@ public class GtToolLimitationsDAO extends BaseDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
+        if (!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        }
+        
         //cr.add(Restrictions.eq("RStatus", "A"));
         
         List<GtToolLimitations> list = cr.list();

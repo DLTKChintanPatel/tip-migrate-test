@@ -55,6 +55,10 @@ public class GtFedSupplyCodeDAO extends BaseDAO{
         
         
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        
+        if (!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        }
         // RStaus & priority   
         //  cr.add(Restrictions.eq("RStatus", req.getRStatus()));       
 
