@@ -15,7 +15,7 @@ public class GtFedSupplyClassRequestDTO extends BaseRequestDTO{
      private String fedSupplyClass;
      private String fedSupplyClassDesc;
      private String businessUnit;
-     private String RStatus;
+     private String status;
      private boolean isNew;
 
     public String getFedSupplyClass() {
@@ -42,13 +42,15 @@ public class GtFedSupplyClassRequestDTO extends BaseRequestDTO{
         this.businessUnit = businessUnit;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
+
+    
 
     public boolean isIsNew() {
         return isNew;
