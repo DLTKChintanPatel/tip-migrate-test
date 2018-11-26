@@ -1,4 +1,4 @@
-// LINT_TAG C4074384D1CE3B7CFEE1EE88D7633B4B6BD04A5E355E32FB3CB77EC57FDA040
+// LINT_TAG B4F28FF7D906402BE2DCD60B40525669E5EE7A273330C0A76C7F7684A1CC9563
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -23,12 +23,14 @@ public class GDepartments  extends DomainBase {
     }
 
     public long getGDepartmentsPk() {
-        return this.GDepartmentsPk;
+        return GDepartmentsPk;
     }
-    
+
     public void setGDepartmentsPk(long GDepartmentsPk) {
         this.GDepartmentsPk = GDepartmentsPk;
     }
+
+    
     public String getDeptCode() {
         return this.deptCode;
     }

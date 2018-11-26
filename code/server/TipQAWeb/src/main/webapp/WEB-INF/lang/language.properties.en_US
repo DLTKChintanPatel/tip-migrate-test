@@ -6374,3 +6374,26 @@ ROUTING_REVISED_BY = Routing Revised By
 DATE_ROUTING_REVISED = Date Routing Revised 
 WORK_ORDER_PRIORITY = Work Order Priority 
 WORK_ORDER_OFFSET = Work Order Offset
+
+
+ALW_CUR_INTR_CHK_SCR = Allow Current Interval to be Updated from the Check in Screen
+
+ALW_CUR_INTR_PM_SCR =_Allow Current Interval to be Updated from the PM Results Screen
+ENTER_CATEGORY_CODE =  Please enter a Category Code before continuing.
+ENTER_CLASSIFICATION =  Please enter a Classification Code before continuing.DM_ESCALATION = DM Escalation
+ALLOW_DM_CATEGORY_DROPDOWN_SELECTION = Allow DM Categofy dropdown selection
+ALLOW_DM_CATEGORY_CODE_ON_THE-AVALABLE_ON_DM-VIEWER_QUERY_DROPDOWN= Allow DM Category Code to be available on the DM Viewer Query dropdown selections when the user is not logged in
+ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS = Allow Keyword to be available on the DM Viewer Query dropdown selections when the user is not logged in
+TASK_COMPLETION = Task Completion
+DELETE_REVISED = Delete Revised
+DM_VOID_DOCUMENT = DM Void Document
+DM_TYPE_NUMBER = DM Type Number
+KEYWORD_CODE = Keyword Code
+DM_TYPE_710RESTRICTED = 710 Resticted
+DM_TYPE_710UNRESTRICTED = 710 Unresticted
+DM_TYPE_CERTIFICATION = Certification
+DM_TYPE_DM = DM
+DM_TYPE_MBU_DOCUMENT = MBU Document
+DM_TYPE_PRAP = PRAP
+WE = Waiting Evaluation
+WR = Waiting Release
