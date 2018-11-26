@@ -2819,7 +2819,7 @@ public class AuditService {
                 auditDAO.saveOrUpdate(relation);
             }
         }
-        if(!isNullorEmpty(req.getMessage())){
+        if(isNullorEmpty(req.getMessage())){   
            response = getAmTypeToCaTypeList(new AmTypeToCaTypeListRequestDTO(req.getAuditType())); 
         }
         
