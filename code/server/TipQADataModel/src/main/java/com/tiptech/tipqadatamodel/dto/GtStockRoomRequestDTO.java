@@ -1,4 +1,4 @@
-// LINT_TAG 16132E9554F918A20F83116FDA4D2FD8F87E8220865BCF7611C1FB5A947AAAE5
+// LINT_TAG 39C9E874A4FD9458B73A364356A8E996CC7EF04CB351B7CD472D0CC4A339E5AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,7 @@ public class GtStockRoomRequestDTO extends BaseRequestDTO {
      private String stockRoomDesc;
      private String empNumScanOnly;
      private String businessUnit;
-     private String RStatus;
+     private String status;
      private boolean isNew;
 
     
@@ -53,12 +53,12 @@ public class GtStockRoomRequestDTO extends BaseRequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }   
     
     public boolean isIsNew() {

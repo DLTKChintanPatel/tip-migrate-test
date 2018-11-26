@@ -1,4 +1,4 @@
-// LINT_TAG 8F45F79FCC51B141FB639A9C09E20E1466E7A90937564379A962CA2647E4E81A
+// LINT_TAG F961B160F68D129D2D111E00FF59E3079393FC1CC058E4DDA2FD4B34A73CA830
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1638,7 +1638,7 @@ public class CommonCodeMaintService {
         } else {
             if (req.isIsNew()) {
                 gtToolClass = new GtToolClass(0, req.getToolClass(), req.getToolClassDesc(),
-                        req.getBusinessUnit(), req.getrStatus());
+                        req.getBusinessUnit(), req.getRStatus());
                 gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
             } else {
                 gtToolClass.setToolClassDesc(req.getToolClassDesc());

@@ -1,4 +1,4 @@
-// LINT_TAG 2C7B598C547B8EAAF19A91711E2EB48DB53E13D40A3907EAA50941E40BABE7E9
+// LINT_TAG 33056268FA9D2BC545EFFB659C6E680B11A30BA254762336A44AA0B571776BCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,7 @@ public class GtRepairCdRequestDTO extends BaseRequestDTO{
     private String repairCode;
      private String repairDesc;
      private String businessUnit;
-     private String RStatus;
+     private String status;
      private boolean isNew;
 
     public String getRepairCode() {
@@ -42,12 +42,12 @@ public class GtRepairCdRequestDTO extends BaseRequestDTO{
         this.businessUnit = businessUnit;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public boolean isIsNew() {
