@@ -1,4 +1,4 @@
-// LINT_TAG 26E120BA230AC888D492BB852C4D70B991FDA268AB975929D31C8D1423892E1C
+// LINT_TAG 2E4A35B48C0F142857A7EAF822C83A3548291BA999C2532FF6E3134253440EC9
 'use strict';
 import $log from 'hlog';
 
@@ -21,7 +21,7 @@ class RiPriorityByPartNumberDomain {
             active: true
         };
         this.mapSource = {};
-        this.priorityComboList = [1,2,3,4,5,6,7,8,9,10];
+        this.priorityComboList = [0,1,2,3,4,5,6,7,8,9];
     }
 
     createMapSource() {

@@ -1,4 +1,4 @@
-// LINT_TAG 155CD131F369191C9BEA7B6F138AFDCB715DF9BE48965FF82AC08EFE18ED6359
+// LINT_TAG F4236454B6B9C7795FEA3818DAB733A116C6CD57B635B2DE94DBFB9A76D62329
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4710,6 +4710,10 @@ class DataService {
 
     getAmTypeToCaTypeList(params) {
         return this.doPut('audit/getAmTypeToCaTypeList', params);
+    }
+
+    updateAmTypeToCaType(params) {
+        return this.doPut('audit/updateAmTypeToCaType', params);
     }
 
     getRiSetup(params) {
