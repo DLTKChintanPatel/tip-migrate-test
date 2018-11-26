@@ -208,13 +208,14 @@ public class AuditDAO extends BaseDAO{
         AmType amTypeRecord = (AmType)cr.uniqueResult();
         return amTypeRecord; 
     }
-    
+        
     //return list of am type all hist
     public List<AmType> getAmTypeHist(String amType, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmType.class);
         cr.add(Restrictions.eq("auditTypeCode", amType));
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder((Order.desc("typeRev")));
         List<AmType> amTypeRecord = cr.list();
         return amTypeRecord; 
     }
