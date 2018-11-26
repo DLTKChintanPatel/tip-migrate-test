@@ -6351,3 +6351,8 @@ AUDIT_COST = Audit Cost
 MARINE_INDUSTRY_LOCATION = Marine Industry Location
 FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED = Force Pop Up to be Complete Before Audit Can be Closed
 TRACE_MISSING_WARN = The Part Number Associated to the Inspection requires Traceable Elements (%1%) that have not been provided. Do you wish to continue?
+
+
+ALW_CUR_INTR_CHK_SCR = Allow Current Interval to be Updated from the Check in Screen
+
+ALW_CUR_INTR_PM_SCR =_Allow Current Interval to be Updated from the PM Results Screen
