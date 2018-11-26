@@ -1,3 +1,4 @@
+// LINT_TAG F270585363A40AF7DBD4E728BFB1FBD01B7EC3B8D29C5A61D9578D8044756738
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +7,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
-import com.tiptech.tipqadatamodel.domain.GAppClass;
-import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
-import com.tiptech.tipqadatamodel.domain.NcType;
-import com.tiptech.tipqadatamodel.domain.NcTypeHist;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -27,7 +22,6 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -169,5 +163,4 @@ public class DMCategoryDAO extends BaseDAO{
         return dmCategoryList;
     }
     
-   
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 25300D219EE0508CBA77EEBB76CDF0D160ED8F7A3BECACE9E0212CA32224F91A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,23 +6,11 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
-import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
-import com.tiptech.tipqaservices.dto.ApprGroupsOverviewResponseDTO;
-import com.tiptech.tipqaservices.dto.ApprGroupsRelUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
 import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
-import com.tiptech.tipqaservices.dto.GetNcTypeToDispCodeListResponseDTO;
-import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
-import com.tiptech.tipqaservices.dto.removeApprGroupRelRequestDTO;
-import com.tiptech.tipqaservices.service.ApprovalGroupService;
 import com.tiptech.tipqaservices.service.DMCategoryService;
-import static com.tiptech.tipqaweb.controller.ApprovalGroupController.logger;
-import static com.tiptech.tipqaweb.controller.NcTypeController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,6 +41,24 @@ public class DMCategoryController {
 
     @RequestMapping(value = "dm/getDMCategory", method = RequestMethod.PUT)
     public DMCategoryListResponseDTO getDmCategory(@RequestBody DMCategoryRequestDTO req) {
+        DMCategoryListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = dmCategoryService.getDmCategory(req);
+                //test
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new DMCategoryListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    
+    @RequestMapping(value = "dm/getDMCategoryQueryResults", method = RequestMethod.PUT)
+    public @ResponseBody DMCategoryListResponseDTO getDMCategoryQueryResults(@RequestBody DMCategoryRequestDTO req) {
         DMCategoryListResponseDTO response = null;
         try {
             if(req != null && req.validate()) {

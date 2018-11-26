@@ -1,3 +1,4 @@
+// LINT_TAG 23CA57CF34BC6776D39F8DBB6520D188E3EA93F6B2794F90428F46CA95A6218E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,9 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
-import com.tiptech.tipqadatamodel.domain.DmCategory;
-import com.tiptech.tipqadatamodel.domain.DmTaskCode;
+
+import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +17,8 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -35,11 +37,13 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class DmTaskCodeDAO extends BaseDAO{
     
+    final static Logger logger = LogManager.getLogger( DmTaskCodeDAO.class );
+    
     @Autowired
     private SessionFactory sessionFactory;
     
     
-    public boolean saveDMTaskCode(DmTaskCode dmTaskCode, boolean isNew) throws Throwable {
+    public boolean saveDMTaskCode(GTaskCode dmTaskCode, boolean isNew) throws Throwable {
         Transaction tx = null;
         try(Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -60,15 +64,15 @@ public class DmTaskCodeDAO extends BaseDAO{
         return true;
     }
     
-    public DmTaskCode getDMTaskCode(List<String> businessUnitList, long dmTaskCodePk, String rstatus) {
+    public GTaskCode getDMTaskCode(List<String> businessUnitList, long dmTaskCodePk, String rstatus) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmTaskCode.class);
+        Criteria cr = session.createCriteria(GTaskCode.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         if (StringUtils.isNotEmpty(rstatus)) {
             cr.add(Restrictions.eq("RStatus", rstatus));
         }
         cr.add(Restrictions.eq("dmTaskCodePk", dmTaskCodePk));
-        DmTaskCode dmTaskCodeRecord = (DmTaskCode) cr.uniqueResult();
+        GTaskCode dmTaskCodeRecord = (GTaskCode) cr.uniqueResult();
         if(isNull(dmTaskCodeRecord)){
             return null;
         }
@@ -76,7 +80,7 @@ public class DmTaskCodeDAO extends BaseDAO{
     }
     
     
-    public List<DmTaskCode> getDMTaskCode(
+    public List<GTaskCode> getDMTaskCode(
             List<String> businessUnitList, 
             String taskCode,
             String taskDesc,
@@ -84,12 +88,12 @@ public class DmTaskCodeDAO extends BaseDAO{
             String appliesToDM,
             String rStatus) {
 
-        List<DmTaskCode> dmTaskCodeList = null;
+        List<GTaskCode> dmTaskCodeList = null;
         try {
             Session session = sessionFactory.getCurrentSession();
             CriteriaBuilder builder = session.getCriteriaBuilder();
-            CriteriaQuery<DmTaskCode> criteria = builder.createQuery(DmTaskCode.class);
-            Root<DmTaskCode> root = criteria.from(DmTaskCode.class);
+            CriteriaQuery<GTaskCode> criteria = builder.createQuery(GTaskCode.class);
+            Root<GTaskCode> root = criteria.from(GTaskCode.class);
 
             /** Build Predicate List Begins */
             final List<Predicate> predicates = new ArrayList<>(6);
@@ -135,27 +139,30 @@ public class DmTaskCodeDAO extends BaseDAO{
         return dmTaskCodeList;
     }
     
-    public List<DmTaskCode> getDMTaskCodeList() {
+    public List<GTaskCode> getDMTaskCodeList() {
 
-        List<DmTaskCode> dmTaskCodeList = null;
-        try {
-            Session session = sessionFactory.getCurrentSession();
-           dmTaskCodeList = session.createQuery("from DmTaskCode").list();
-        } catch (Exception ex) {
-            logger.error("Unable to load all fields from the database.", ex);
-        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GTaskCode.class);
+//        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<GTaskCode> dmTaskCodeList = cr.list();
+//        try {
+//            Session session = sessionFactory.getCurrentSession();
+//           dmTaskCodeList = session.createQuery("from DmTaskCode").list();
+//        } catch (Exception ex) {
+//            logger.error("Unable to load all fields from the database.", ex);
+//        }
 
         return dmTaskCodeList;
     }
     
-    public List<DmTaskCode> deleteDmTaskCode(long dmTaskCodePk) throws Exception{
+    public List<GTaskCode> deleteDmTaskCode(long dmTaskCodePk) throws Exception{
         Transaction tx = null;
-        List<DmTaskCode> dmTaskCodeList = null;
+        List<GTaskCode> dmTaskCodeList = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            DmTaskCode dmTaskCode = session.load(DmTaskCode.class, dmTaskCodePk);
+            GTaskCode dmTaskCode = session.load(GTaskCode.class, dmTaskCodePk);
             session.delete(dmTaskCode);
             tx.commit();
             dmTaskCodeList = getDMTaskCodeList();

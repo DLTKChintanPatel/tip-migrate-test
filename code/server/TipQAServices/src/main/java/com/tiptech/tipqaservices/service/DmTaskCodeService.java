@@ -1,3 +1,4 @@
+// LINT_TAG 2D837E7D642187436430607B2109228A7F471BBCEC132591519E35BF31AD7614
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,19 +6,15 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
+//import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+//import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
-import com.tiptech.tipqadatamodel.dao.GSetupDAO;
-import com.tiptech.tipqadatamodel.dao.UserDAO;
-import com.tiptech.tipqadatamodel.domain.DmCategory;
-import com.tiptech.tipqadatamodel.domain.DmTaskCode;
-import com.tiptech.tipqadatamodel.util.DateUtils;
+//import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
+//import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+//import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.domain.GTaskCode;
+//import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
-import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTaskCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -41,35 +38,35 @@ public class DmTaskCodeService {
     
     final static Logger logger = LogManager.getLogger(DmTaskCodeService.class);
     
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
+//    @Autowired
+//    private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
     private BusinessUnitService businessUnitService;
 
-    @Autowired
-    private DateUtils dateUtils;
+//    @Autowired
+//    private DateUtils dateUtils;
     
     @Autowired
     private DmTaskCodeDAO dmTaskCodeDAO;
     
-    @Autowired
-    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
+//    @Autowired
+//    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
+//    
+//    @Autowired
+//    private GSetupDAO gSetupDAO;
+//    
+//    @Autowired
+//    private UserDAO userDAO;
     
-    @Autowired
-    private GSetupDAO gSetupDAO;
-    
-    @Autowired
-    private UserDAO userDAO;
-    
-    @Autowired
-    private UserInfo userInfo;
-
-    @Autowired
-    private UserService userService;
-    
-    @Autowired
-    private AccessControlDAO accessControlDao;
+//    @Autowired
+//    private UserInfo userInfo;
+//
+//    @Autowired
+//    private UserService userService;
+//    
+//    @Autowired
+//    private AccessControlDAO accessControlDao;
     
     
     
@@ -77,7 +74,7 @@ public class DmTaskCodeService {
         ResultDTO response = new ResultDTO();
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        DmTaskCode dmTaskCode = null;
+        GTaskCode dmTaskCode = null;
         boolean isNew = false;
         if(req.getDmTaskCodePk()!=0){
             dmTaskCode = dmTaskCodeDAO.getDMTaskCode(buList, req.getDmTaskCodePk(), "A");
@@ -85,7 +82,7 @@ public class DmTaskCodeService {
             dmTaskCode = dmTaskCodeDAO.getDMTaskCode(buList, req.getDmTaskCodePk(), null);
         }
         if (dmTaskCode == null) {
-            dmTaskCode = new DmTaskCode();
+            dmTaskCode = new GTaskCode();
             PropertyHelper.copyProperties(req, dmTaskCode);
             isNew = true;
         } else {
@@ -126,7 +123,7 @@ public class DmTaskCodeService {
         if(StringUtils.isEmpty(rstat)) {
             rstat = "A";
         }
-        List<DmTaskCode> result = dmTaskCodeDAO.getDMTaskCode(buList, req.getTaskCode(), req.getTaskDesc(), req.getTaskPlanCompletion(), req.getAppliesToDM(), rstat);
+        List<GTaskCode> result = dmTaskCodeDAO.getDMTaskCode(buList, req.getTaskCode(), req.getTaskDesc(), req.getTaskPlanCompletion(), req.getAppliesToDM(), rstat);
 
         response.setDmTaskCodeList(result);
         
@@ -137,7 +134,7 @@ public class DmTaskCodeService {
     public DmTaskCodeResponseDTO deleteDMTaskCodeRecord(DmTaskCodeRequestDTO request) throws Exception{
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
         
-        List<DmTaskCode> dmTaskCodeList = dmTaskCodeDAO.deleteDmTaskCode(request.getDmTaskCodePk());
+        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.deleteDmTaskCode(request.getDmTaskCodePk());
         if(!isNull(dmTaskCodeList) && !dmTaskCodeList.isEmpty()){
             
           response.setDmTaskCodeList(dmTaskCodeList);
@@ -149,7 +146,7 @@ public class DmTaskCodeService {
     
     public DmTaskCodeResponseDTO getDmTaskCodeList(){
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
-        List<DmTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCodeList();
+        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCodeList();
         response.setDmTaskCodeList(dmTaskCodeList);
         return response;
     }

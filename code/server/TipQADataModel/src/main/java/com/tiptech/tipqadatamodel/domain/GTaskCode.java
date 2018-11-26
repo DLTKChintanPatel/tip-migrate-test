@@ -11,9 +11,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  *
  * @author Ryali
  */
-public class DmTaskCode extends DomainBase {
+public class GTaskCode extends DomainBase {
 
-     private long dmTaskCodePk;
      private String taskCode;
      private String taskDesc;
      private Long taskPlanMtsn;
@@ -24,12 +23,11 @@ public class DmTaskCode extends DomainBase {
      private String appliesToDM;
      private String taskPlanCompletion;
 
-    public DmTaskCode() {
+    public GTaskCode() {
     }
 
 	
-    public DmTaskCode(long dmTaskCodePk, String taskCode, long attachGrpTaskPlan, String RStatus, String businessUnit, String preventPriorTaskEditSeq, String appliesToDM, String taskPlanCompletion) {
-        this.dmTaskCodePk = dmTaskCodePk;
+    public GTaskCode(String taskCode, long attachGrpTaskPlan, String RStatus, String businessUnit, String preventPriorTaskEditSeq, String appliesToDM, String taskPlanCompletion) {
         this.taskCode = taskCode;
         this.attachGrpTaskPlan = attachGrpTaskPlan;
         this.RStatus = RStatus;
@@ -37,8 +35,7 @@ public class DmTaskCode extends DomainBase {
         this.appliesToDM = appliesToDM;
         this.appliesToDM = taskPlanCompletion;
     }
-    public DmTaskCode(long dmTaskCodePk, String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String RStatus, String businessUnit, String appliesToDM, String taskPlanCompletion) {
-       this.dmTaskCodePk = dmTaskCodePk;
+    public GTaskCode(String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String RStatus, String businessUnit, String appliesToDM, String taskPlanCompletion) {
        this.taskCode = taskCode;
        this.taskDesc = taskDesc;
        this.taskPlanMtsn = taskPlanMtsn;
@@ -49,13 +46,7 @@ public class DmTaskCode extends DomainBase {
        this.appliesToDM = taskPlanCompletion;
     }
 
-    public long getDmTaskCodePk() {
-        return dmTaskCodePk;
-    }
-
-    public void setDmTaskCodePk(long dmTaskCodePk) {
-        this.dmTaskCodePk = dmTaskCodePk;
-    }
+    
 
     public String getTaskCode() {
         return taskCode;

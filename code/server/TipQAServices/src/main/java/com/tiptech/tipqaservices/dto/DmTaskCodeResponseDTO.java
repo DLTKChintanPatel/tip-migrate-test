@@ -1,3 +1,4 @@
+// LINT_TAG 701C17342170D0004A8DF3B24AD66D75EC8D2D3EECC2F0B570E51D4AE500B733
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.DmTaskCode;
+import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -15,16 +16,16 @@ import java.util.List;
  */
 public class DmTaskCodeResponseDTO extends BaseDTO {
     
-     private List<DmTaskCode> dmTaskCodeList;
+     private List<GTaskCode> dmTaskCodeList;
 
     public DmTaskCodeResponseDTO() {
     }
 
-    public List<DmTaskCode> getDmTaskCodeList() {
+    public List<GTaskCode> getDmTaskCodeList() {
         return dmTaskCodeList;
     }
 
-    public void setDmTaskCodeList(List<DmTaskCode> dmTaskCodeList) {
+    public void setDmTaskCodeList(List<GTaskCode> dmTaskCodeList) {
         this.dmTaskCodeList = dmTaskCodeList;
     }
 
