@@ -2110,10 +2110,10 @@ public class AuditDAO extends BaseDAO{
         return result;
     }
     
-    public List<AmCompletionReportDTO> auditCompletionReport(AuditCompletionReportDTO req, List<String> businessUnitList, String loginId){
+    public List<AmCompletionReportDTO> auditCompletionReport(AuditCompletionReportDTO req, String group, List<String> businessUnitList, String loginId){
         
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT AM_RECORD.AUDIT_TYPE, AM_RECORD.AMSN, \n" +
+        sql.append(" SELECT AM_RECORD.AUDIT_TYPE as groupBy, AM_RECORD.AMSN, \n" +
                 " AM_RECORD.PROJECT, AM_RECORD.FACTORY_CODE, AM_RECORD.PROCESS, \n" +
                 " AM_RECORD.BUSINESS_UNIT, AM_RECORD.SUPPLIER, \n" +
                 " AM_RECORD.SITE_CODE, AM_RECORD.ASSIGNED_TO, \n" +
@@ -2145,19 +2145,19 @@ public class AuditDAO extends BaseDAO{
                 " AND (AM_RECORD.R_STATUS = 'A') \n");
         
         if(req.getGroupBy().equals("A")){
-          sql.append(" ORDER BY AM_RECORD.AUDIT_TYPE , AM_RECORD.AMSN \n");  
+          sql.append(" AND AM_RECORD.AUDIT_TYPE = :group \n");  
         }
         
         if(req.getGroupBy().equals("L")){
-          sql.append(" ORDER BY AM_RECORD.LOCATION , AM_RECORD.AMSN \n");  
+          sql.append("AND AM_RECORD.LOCATION = :group \n");  
         }
         
         if(req.getGroupBy().equals("T")){
-          sql.append(" ORDER BY AM_RECORD.ASSIGNED_TO , AM_RECORD.AMSN \n");  
+          sql.append(" AND AM_RECORD.ASSIGNED_TO = :group \n");  
         }
         
         if(req.getGroupBy().equals("B")){
-          sql.append(" ORDER BY AM_RECORD.INSP_BY , AM_RECORD.AMSN \n");  
+          sql.append(" AND AM_RECORD.INSP_BY = :group \n");  
         }
            
         Session session = sessionFactory.getCurrentSession();
@@ -2166,6 +2166,7 @@ public class AuditDAO extends BaseDAO{
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("auditType", req.getAuditType());
         query.setParameter("loginId", loginId);
+        query.setParameter("group", group);
         
         List<Object[]> queryResponse = query.list();
         List<AmCompletionReportDTO> response = new ArrayList<>();
@@ -2204,7 +2205,7 @@ public class AuditDAO extends BaseDAO{
     public List<AuditCompletionDetailGroupsDTO> auditCompletionAuditsReport(AuditCompletionReportDTO req, List<String> businessUnitList, String loginId){
         
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT AM_RECORD.AUDIT_TYPE, count(DISTINCT AM_RECORD_AMSN) \n" +
+        sql.append(" SELECT AM_RECORD.AUDIT_TYPE, count(DISTINCT AM_RECORD.AMSN) \n" +
                 " FROM  AM_RECORD \n" +
                 " LEFT JOIN AM_RESULT ON  (AM_RECORD.AMSN=AM_RESULT.AMSN)  AND  (AM_RECORD.BUSINESS_UNIT=AM_RESULT.BUSINESS_UNIT) \n" +
                 " LEFT JOIN AM_PF_CODES ON  (AM_RESULT.PF_CODE=AM_PF_CODES.PF_CODE)  AND  (AM_RESULT.BUSINESS_UNIT=AM_PF_CODES.BUSINESS_UNIT) \n");

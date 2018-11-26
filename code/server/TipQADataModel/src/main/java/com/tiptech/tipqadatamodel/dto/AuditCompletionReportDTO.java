@@ -44,7 +44,7 @@ public class AuditCompletionReportDTO extends BaseRequestDTO{
 
     private String dateTo;
     private String dateFrom;
-
+    
     public Long getAmSn() {
         return amSn;
     }
