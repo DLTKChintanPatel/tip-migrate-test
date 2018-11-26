@@ -1,4 +1,4 @@
-// LINT_TAG AF399325229FF1F6A785BC8A5BC167F56D9FB727D3B360E643F4848DE75BC9AA
+// LINT_TAG DEABA6B40580E9E36051B3293574344AF7A77B38BE775B915C2B80874FB19DC8
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2324,10 +2324,11 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        //"isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        "isVisible": true,
                                         "name": lang.TASK_CODE,
-                                        "url": "app.codemaintenance.taskcode.taskcodequery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                        "url": "app.dmtaskcode.dmtaskcodequery",
+                                        //"accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": true,
@@ -2349,7 +2350,18 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true,//TODO: need to update
                                         "name": lang.TASK_PLAN_TEMPLATE,
-                                        "url": "#"//TODO: need to update
+                                        "url": "app.dmtaskplantemplate.dmtaskplantemplatequery"//TODO: need to update
+                                    },
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.DM_ESCALATION,
+                                        "url": "app.dmescalation.dmescalationquery"//TODO: need to update
+                                    },
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        //"isVisible": this.userCanViewPage('DMfrmNcVoid199'),
+                                        "name": lang.DM_VOID_DOCUMENT,
+                                        "url": "app.dmvoiddocument.dmvoiddocumentquery"//TODO: need to update
                                     }
                                 ]
                             }
@@ -2917,7 +2929,7 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible": this.userCanViewPage('ACfrmGApprGroups330'),
                                     "name": lang.APPROVAL_GROUP,
-                                    "url": "app.codemaintenance.approvalgroup.approvalgroupquery",
+                                    "url": "app.approvalgroup.approvalgroupformview",
                                     "accessType": this.userData.menuAccessMap["ACfrmGApprGroups330"] ? this.userData.menuAccessMap["ACfrmGApprGroups330"].accessType : "N"
                                 },
                                 {

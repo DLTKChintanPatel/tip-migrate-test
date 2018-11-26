@@ -1,16 +1,12 @@
-// LINT_TAG A544FBA1E17D414ECB01D436EF73948934E6C0091DB84C30C531E17B85DB8CB4
+// LINT_TAG DE5F61485C8558EE6BE1F35CF4BB70888AE8061E3C9CCFBB409076936372A0FD
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
-import keyWordListComponent from './keyWordList.component';
-import keyWordListService from './keyWordList.svc';
+import keywordListComponent from './keywordList.component';
+import keywordListService from './keywordList.svc';
 
-let keyWordList = angular.module('keyWordList', [
+let keywordList = angular.module('keywordList', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -22,7 +18,7 @@ let keyWordList = angular.module('keyWordList', [
                 template: '<keywordlist></keywordlist>'
             });
     })
-.directive('keywordlist', keyWordListComponent)
-.factory('keyWordListService', keyWordListService.factory);
+.directive('keywordlist', keywordListComponent)
+.factory('keywordListService', keywordListService.factory);
 
-export default keyWordList;
+export default keywordList;

@@ -1,4 +1,4 @@
-// LINT_TAG 9842DC9336768695AD2D703C5C2FD35FBBAFA40D899E1C930A15AB3E037DD576
+// LINT_TAG EBB5C00D41AC0D1FF60F5EC53185F1D01175D0D93ACB6B5010F10B4B8DD0D548
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,11 +6,11 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import Grid from '../../../grid/grid';
-import keyWordFormViewComponent from './keyWordFormView.component';
-import keyWordFormViewService from './keyWordFormView.svc';
+import Grid from './../../../grid/grid';
+import keywordFormViewComponent from './keywordFormView.component';
+import keywordFormViewService from './keywordFormView.svc';
 
-let keyWordFormView = angular.module('keyWordFormView', [
+let keywordFormView = angular.module('keywordFormView', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -19,13 +19,10 @@ let keyWordFormView = angular.module('keyWordFormView', [
         $stateProvider
             .state('app.keyword.keywordformview', {
                 url: '/keywordformview',
-                params: {
-                    redirectToState: null
-                },
                 template: '<keywordformview></keywordformview>'
             });
     })
-.directive('keywordformview', keyWordFormViewComponent)
-.factory('keyWordFormViewService', keyWordFormViewService.factory);
+.directive('keywordformview', keywordFormViewComponent)
+.factory('keywordFormViewService', keywordFormViewService.factory);
 
-export default keyWordFormView;
+export default keywordFormView;

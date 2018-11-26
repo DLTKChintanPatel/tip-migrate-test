@@ -1,16 +1,20 @@
-// LINT_TAG 504ACCADD3F3A21054AD3257B46C4C4C932DBAD147F38AD473E41DD2B16F4CCA
+// LINT_TAG D30CD1EA08A56015E26E56BF78A667DE86E66B20D8E7A40AF03CEFA1EEA1F856
 'use strict';
 
-class KeyWordService {
+class KeywordService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
 
+    deleteOrReactivateKeywordRecord(params) {
+        return this.dataService.saveOrUpdateKeywordListForCodeMaintenance(params).then(result => result.data);
+    }
+    
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new KeyWordService( dataService );
+        return new KeywordService( dataService );
     }
 }
 
-KeyWordService.factory.$inject = [ 'dataService' ];
-export default KeyWordService;
+KeywordService.factory.$inject = [ 'dataService' ];
+export default KeywordService;

@@ -1,52 +1,45 @@
-// LINT_TAG 1156F91A515AE5BF9A62213B5964E88BFEADBE631660A6B62EA801F893F7AC5B
+// LINT_TAG 6F20FAAD9983A8CC668B3C4847536DB9F609003E6F3F29C60F4E39D5214ECC5
 'use strict';
 
-class keyWordListService {
-    constructor ( dataService ) {
+class KeywordListService {
+    constructor(dataService) {
         this.dataService = dataService;
     }
 
     getListGridColumns(lang) {
-        let columns = [
-            {            
+        let columns = [{
                 alignment: 'center',
-                dataField: 'keyWord',
-                caption: lang.KEYWORD
-            },
-            {            
-                alignment: 'center',
-                dataField: 'allowKeywordQueryDropdown',
-                caption: lang.KEYWORD,
-                dataType: 'boolean',
-                width: 260,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.forceLoginidUse == 'T' || data.forceLoginidUse == true)? true: false;
-                    return cellvalue;
-                }
-            },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToModuleOrScreen',
-                caption: lang.APPLIES_TO_MODULE_OR_SCREEN,
-                width: 278,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.sendReminderEmail == 'T' || data.sendReminderEmail == true)? true: false;
-                    return cellvalue;
-                }
+                dataField: 'keyword',
+                caption: lang.KEYWORD_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
-            }
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToDm',
+                caption: lang.DEPARTMENT_NAME
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToDmViewer',
+                caption: lang.BUSINESS_UNIT
+            },
+            // {
+            //     alignment: 'center',
+            //     dataField: 'appliesToDmViewer',
+            //     caption: lang.ALLOW_DEPARTMENT_NUMBER_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS_WHEN_THE_USER_IS_NOT_LOGGED_IN
+            // }
         ]
         return columns;
     }
 
-    static factory ( dataService ) {
-        return new keyWordListService( dataService );
+    static factory(dataService) {
+        return new KeywordListService(dataService);
     }
 }
 
-keyWordListService.factory.$inject = [ 'dataService' ];
-export default keyWordListService;
+KeywordListService.factory.$inject = ['dataService'];
+export default KeywordListService;

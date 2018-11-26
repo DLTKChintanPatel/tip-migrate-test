@@ -1,4 +1,4 @@
-// LINT_TAG C1C6323C6891FF10282577903103B6D298EBD8CD8667BC14F739629A48754B25
+// LINT_TAG C26DAC9DE07799006F2D5D50D96F0FA374E8AC66752A43FE040DB6781C9AECEA
 'use strict';
 
 class dmCategoryListService {
@@ -20,30 +20,10 @@ class dmCategoryListService {
             },
             {            
                 alignment: 'center',
-                dataField: 'forceLoginidUse',
-                caption: lang.REVISED_BY,
-                dataType: 'boolean',
-                width: 260,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.forceLoginidUse == 'T' || data.forceLoginidUse == true)? true: false;
-                    return cellvalue;
-                }
-            },
-            {            
-                alignment: 'center',
-                dataField: 'sendReminderEmail',
-                caption: lang.DATE_REVISED,
-                width: 278,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.sendReminderEmail == 'T' || data.sendReminderEmail == true)? true: false;
-                    return cellvalue;
-                }
-            },
-            {            
-                alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             }
+            
         ]
         return columns;
     }

@@ -1,9 +1,9 @@
-// LINT_TAG 8AE44C6CBC7D78C36ED3F642A6AED433AC5F38805756CD2D1F2B161577E63C7B
+// LINT_TAG BE4D2D4294B8632A9E2C57861FE28AB6861A4613B58A292C197ECADFE366E898
 'use strict';
-import template from './keyWord.html!text';
-import controller from './keyWordState.controller';
+import template from './keyword.html!text';
+import controller from './keywordState.controller';
 
-let keyWordComponent = function(){
+let keywordComponent = function(){
 	return {
 		template,
 		controller,
@@ -14,4 +14,4 @@ let keyWordComponent = function(){
 	};
 };
 
-export default keyWordComponent;
+export default keywordComponent;

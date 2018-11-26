@@ -10,7 +10,7 @@
 
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.groupName"
+                <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.dmCategoryDesc"
                     maxlength="40" ng-change="vm.dataModified();">
             </div>
 
@@ -22,38 +22,11 @@
         </div>
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin form-group-checkbox pl128">
-                <div id="" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.sendReminderEmail"></div>&nbsp;<label
-                    ng-attr-title="{{vm.vari[0].ALLOW_DM_CATEGORY_DROPDOWN_SELECTION}}">{{vm.vari[0].ALLOW_DM_CATEGORY_DROPDOWN_SELECTION}}</label>
+                <div id="" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDmViewer"></div>&nbsp;<label
+                    ng-attr-title="{{vm.ALLOW_DM_CATEGORY_CODE_ON_THE-AVALABLE_ON_DM-VIEWER_QUERY_DROPDOWN}}">{{vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE-AVALABLE_ON_DM-VIEWER_QUERY_DROPDOWN}}</label>
             </div>
         </div>
     </div>
-
-    <div class="row">
-        <div class="col-md-5 col-sm-6 text-right">
-            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable || vm.domain.viewOnly" ng-click="vm.addRow()"><i
-                    class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.domain.viewOnly" ng-click="vm.deleteRecord()"><i
-                    class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.saveData()"><i
-                    class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.cancelData()"><i
-                    class="glyphicon glyphicon-remove noMargin"></i></button>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-12">
-            <div class="heder">
-                    <div ng-repeat="item in vm.domain.queryDataRow">
-                            <input ng-model="item.value"\> <button>get input value</button>
-                    </div>
-            </div>
-        </div>
-    </div>
-
 
     <!-- Warning Modal -->
     <div class="modal fade" id="warningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

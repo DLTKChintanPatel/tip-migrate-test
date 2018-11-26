@@ -1,9 +1,9 @@
-// LINT_TAG 4FD15EC4487B76EDB0C59F3247149D8E9D2A37B5E7768136CB6B81AFBB6BB9F6
+// LINT_TAG CF387277284900B523FE8943FA99ACFDDD9DF497D9AE9B57D2C2654BBD60C32F
 'use strict';
-import template from './keyWordFormView.html!text';
-import controller from './keyWordFormView.controller';
+import template from './keywordFormView.html!text';
+import controller from './keywordFormView.controller';
 
-let keyWordFormViewComponent = function(){
+let keywordFormViewComponent = function(){
 	return {
 		template,
 		controller,
@@ -14,4 +14,4 @@ let keyWordFormViewComponent = function(){
 	};
 };
 
-export default keyWordFormViewComponent;
+export default keywordFormViewComponent;

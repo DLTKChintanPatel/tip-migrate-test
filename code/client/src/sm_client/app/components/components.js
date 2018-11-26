@@ -1,4 +1,4 @@
-// LINT_TAG 3C7272E95AA89CD0B74A5B2C1B92E1D142A82CA263DD555F710C9FBE88D555FF
+// LINT_TAG 2768A254D560BF766900027E96DA30FF40D652AAD192F8E429ADC066ED1C7D8A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -69,8 +69,12 @@ import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation'
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
-import './codeMaintenance/keyWord/keyWord';
-//import './codeMaintenance/approvalGroup/approvalGroup';
+import './codeMaintenance/keyword/keyword';
+import './codeMaintenance/dmTaskCode/dmTaskCode';
+import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
+import './codeMaintenance/dmEscalation/dmEscalation';
+import './codeMaintenance/dmVoidDocument/dmVoidDocument';
+import './codeMaintenance/approvalGroup/approvalGroup';
 
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
@@ -81,7 +85,8 @@ import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
-import keyWord from './codeMaintenance/keyWord/keyWord';
+import keyword from './codeMaintenance/keyword/keyword';
+
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
 export default angular.module( 'app.components', [
@@ -153,7 +158,11 @@ export default angular.module( 'app.components', [
     'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
-    //'app.approvalGroup'
+    'app.dmtaskcode',
+    'app.dmtaskplantemplate',
+    'app.dmescalation',
+    'app.dmvoiddocument',
+    'app.approvalgroup'
 ] )
     .controller( 'ComponentController', ComponentController );
 

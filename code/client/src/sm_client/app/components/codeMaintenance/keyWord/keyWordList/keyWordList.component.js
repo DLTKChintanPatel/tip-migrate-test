@@ -1,9 +1,9 @@
-// LINT_TAG B8A2349190E5D083611788AD7C34F47EF7D164FBCBF2C19BE7942A7475371F8F
+// LINT_TAG 3A924B8B681B6B6034B4E5F1B17BD9DA6CF5A408440C41A33137A59AE2F66F28
 'use strict';
-import template from './keyWordList.html!text';
-import controller from './keyWordList.controller';
+import template from './keywordList.html!text';
+import controller from './keywordList.controller';
 
-let keyWordListComponent = function(){
+let keywordListComponent = function(){
 	return {
 		template,
 		controller,
@@ -14,4 +14,4 @@ let keyWordListComponent = function(){
 	};
 };
 
-export default keyWordListComponent;
+export default keywordListComponent;

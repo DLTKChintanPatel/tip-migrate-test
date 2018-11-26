@@ -1,4 +1,4 @@
-// LINT_TAG 96CE33772A121878B603B603FEAE740F588F2F261F91DD823C80C01E6A0685F8
+// LINT_TAG 9B5CB1360637F8070F0C8BB4001F9335164EA54069F6351270A65C03053790C8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -43,6 +43,8 @@ import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
 import assetStatus from './assetStatus/assetStatus';
+import keyword from './keyword/keyword';
+//import dmTaskCode from './dmTaskCode/dmTaskCode';
 
 // import assetStatus from './assetStatus/assetStatus';
 // import assetstatusQuery from './assetStatus/assetStatusQuery';
@@ -85,7 +87,9 @@ let codemaintenance = angular.module('app.codemaintenance', [
         locationCode.name,
         partGroup.name,
         exportLicense.name,
-        assetStatus.name
+        assetStatus.name,
+        keyword.name,
+        //dmTaskCode.name
         
 ])
     .config(($stateProvider, $urlRouterProvider) => {

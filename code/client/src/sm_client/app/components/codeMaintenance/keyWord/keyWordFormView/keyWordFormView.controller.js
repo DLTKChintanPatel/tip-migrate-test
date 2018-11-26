@@ -1,156 +1,159 @@
-// LINT_TAG 5DE2868E344EB3CC79EDBADF4D5166275FB4BE66927CA718A5B403C596B1875E
+// LINT_TAG 9A51D0557B9A3727ED0B198350B53F6A64E039511A553C2324E41B6B08B08F87
 'use strict';
 import $log from 'hlog';
-import KeyWordController from './../keyWord.controller';
+import KeywordController from '../keyword.controller'
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
-class KeyWordFormViewController extends KeyWordController {
-    constructor(keyWordFormViewService, dataService, $state, keyworddomain, $stateParams, $q, $scope, $location, $timeout, keywordservice) {
-        super('keyWordFormView', dataService, keyworddomain, keyWordFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
+class KeywordFormViewController extends KeywordController {
+    constructor(keywordFormViewService, dataService, $state, keywordDomain, $stateParams, $q, $scope, $location, $timeout, keywordService, messageDialogBoxService) {
+        super("keywordformview",keywordFormViewService, dataService, $state, keywordDomain, $stateParams, $q, $scope, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
-        this.redirectToState = $stateParams.redirectToState;
-        $log.info("redirectToState: ", this.redirectToState);
-        this.keyWordFormViewService = keyWordFormViewService;
+        this.$state = $state;
+        this.fromState = $stateParams.fromState;
+        this.keywordFormViewService = keywordFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.keyWordService = keywordservice;
-        this.domain = keyworddomain;
-        super.activate();
+        this.keywordService = keywordService;
+        this.domain = keywordDomain;
+        this.timeout = $timeout;
+        this.record = {};
+        this.dataService = dataService;
         
+        let newKeywordRecord = {
+            businessUnit: this.userData.businessUnit,
+            appliesToDmViewer: false,
+            keyword: this.record.keyword,
+        };
+
+        if (this.domain.newRecord) {
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
+            this.changeRecordTo(newKeywordRecord)
+        } else {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        }
         let self = this;
-        $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
-            self.vari = self.dataService.returnLanguage();
-        } );
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.loadData();
-            self.setUserAccess();
-        } );
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            self.saveFormData();
-            console.log('save: ' + 'keyWordFormView');
-        } );
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            self.cancelChanges();
-        } );
-        $scope.$on( 'CREATE_RECORD', function ( event, arg ) {
-            self.initNew();
-        } );
-        $scope.$on( 'DELETE_RECORD', function ( event, arg ) {
-            // self.deleteCustomElement();
+
+        $scope.$on('DEPARTMENT_RECORD_CHANGED', function (event, arg) {
+            self.changeRecordTo(self.domain.currentSelectedRecord);
+        });
+
+        $scope.$on('CANCEL_DEPARTMENT_CHANGES', function() {
+            self.changeRecordTo(self.domain.currentSelectedRecord);
+        });
+
+        $scope.$on('CREATE_RECORD', function (event, arg) {
+            self.domain.recordEdited = true;
+            self.domain.saveDataDisable = false;
+             self.changeRecordTo(newKeywordRecord);
         } );
 
-        if (this.redirectToState == 'new') {
-            this.initNew();
-        } else {
-            this.loadData();
-            this.setUserAccess();
-        }
+        $scope.$on('DELETE_DEPARTMENT_RECORD', function (event, arg) {
+            self.changeRecordTo(self.domain.currentSelectedRecord);
+        } );
+        
+        $scope.$on('SAVE_CHANGES', (event) => {
+            self.saveData();
+        });
     }
 
-    setUserAccess() {
-        this.screenIsViewOnly = false;
-        if(this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
-            this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
-            this.domain.createNewDisable = false;
-            this.domain.deleteDisable = this.screenIsViewOnly? true : false;
-        } else {
-            // empty record
-            this.domain.deleteDisable = true;
-            if (this.isNew) {
-                this.screenIsViewOnly = false;
-                this.domain.createNewDisable = true;
-                
-            } else {
-                this.screenIsViewOnly = true;
-                this.domain.createNewDisable = false;
-            }
-        }
-        if (this.domain.viewOnly) {
-            this.screenIsViewOnly = true;
-        }
-        
+    changeRecordTo(record) {
+        this.timeout(()=>{
+            this.record = angular.copy(record);
+        },0);
     }
     
-    loadData () {
-        $log.info("loadData");
-        if (this.domain.currentSelectedRecord) {
-            this.segmentRecord = angular.copy(this.domain.currentSelectedRecord);
-        } else {
-            this.segmentRecord = {};
+    valueChanged() {
+        this.recordIsEdited();
+    }
+
+    validationCheck(){
+        if( !this.record.KeyNumber ) {
+            let warningMessage = this.vari[0].ENTER_DEPARTMENT_NUMBER;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true
+        } else if( !this.record.deptCode ) {
+            let warningMessage = this.vari[0].ENTER_DEPARTMENT_CODE;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true
         }
-        this.domain.saveDataDisable = true;
-        this.dataChanged = false;
+        return false;
     }
 
-    initNew () {
-        $log.info("initNew");
-        this.segmentRecord = {};
-        this.segmentRecord.businessUnit = this.userData.businessUnit;
-        this.segmentRecord.forceLoginidUse = "F";
-        this.segmentRecord.sendReminderEmail = "F";
-        this.segmentRecord.rstatus = "A";
-        this.segmentRecord.allowKeyword = "F";
-        this.segmentRecord.appliesToModule = "F";
+    saveData(){
+        // if( this.validationCheck() ){
+        //     return;
+        // }
+        let params = {
+            keyword:this.record.keyword,
+            appliesToDm: "T",
+            businessUnit: this.userData.businessUnit,
+            appliesToDmViewer: "T",
+            rstatus: "A",
+        };
 
-        this.isNew = true;
-        this.setUserAccess();
+        // if(this.domain.newRecord) {
+        //     params.keywordRecord = {
+        //         ...params.keywordRecord,
+        //         KeyNumber: this.record.KeyNumber
+        //     }
+        // }
+
+        this.dataService.saveKeywodFormView(params).then(data => {
+            if(data.message){
+                let message = data.message;
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.data.success){
+                // if(!params.isNew) {
+                //     let keywordRecord = angular.copy(data.keywordRecord);
+                //     keywordRecord.appliesToDmViewer = (keywordRecord.appliesToDmViewer == 'T') ? true :false;
+                //     let index = this.domain.originalGridData.findIndex(row => angular.equals(row,this.domain.currentSelectedRecord));
+                //     if(index != -1){
+                //         this.domain.originalGridData[index] = keywordRecord;
+                //     }
+                //     if (angular.equals(this.domain.currentKeywordGridResults[this.domain.currentRecordIndex],this.domain.currentSelectedRecord)) {
+                //         this.domain.currentKeywordGridResults[this.domain.currentRecordIndex] = keywordRecord;
+                //     }
+                //     this.domain.currentSelectedRecord = keywordRecord;
+                //     this.record = data.keywordRecord;
+                // } else {
+                //     this.record = data.keywordRecord;
+                //     this.domain.currentKeywordGridResults.push(angular.copy(this.record));
+                //     this.domain.originalGridData.push(angular.copy(this.record));
+                //     this.domain.currentSelectedRecord = angular.copy(this.record);
+                //     this.domain.currentRecordIndex = this.domain.currentKeywordGridResults.length - 1;
+                // }
+                this.clearDomainFlags();
+            }
+        })
     }
 
-    saveFormData() {
-        if (!this.segmentRecord.keyWord) {
-        } else {
-            this.saveRecord(this.segmentRecord).then( () => {
-                this.loadData();
-                this.setUserAccess();
-            });
-            
-        }
-    }
-
-    dataModified() {
-        this.dataChanged = true;
-        this.domain.saveDataDisable = false;
-    }
-
-    cancelChanges () {
-        if (this.isNew) {
-            this.isNew = false;
-        }
-        this.loadData();
-        this.setUserAccess();
-        this.dataChanged = false;
-        this.domain.saveDataDisable = true;
-    }
-
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch ( eventType ) {
+        switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if ( !this.domain.saveDataDisable ) {
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.checkNavigationValidity()) {
                     event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#warningModal' ).modal( 'show' );
                 }
                 doLogout = false;
+
                 break;
             case "tip:download":
                 doLogout = false;
                 break;
             case "unloadHandler":
             case "tip:logout":
-                $log.info( "unloadHandler" );
-                super.cleanup();
+                $log.info("unloadHandler");
                 doLogout = false;
                 break;
         }
         return doLogout;
     }
-    
-  
 }
 
-export default KeyWordFormViewController;
+export default KeywordFormViewController;

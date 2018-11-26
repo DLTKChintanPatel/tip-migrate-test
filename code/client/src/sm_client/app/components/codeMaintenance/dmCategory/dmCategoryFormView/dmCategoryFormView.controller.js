@@ -1,4 +1,4 @@
-// LINT_TAG C1EFD1BDB4D9C8759E78157FE5F720B6FEEA875C0EA150C77B31E5F73698517
+// LINT_TAG 2CD2F44BF83DC5F2FE0659B9995486E00C30F33FF2F331F8D249EB348DFE73DA
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -150,10 +150,8 @@ class DMCategoryFormViewController extends DMCategoryController {
         $log.info("initNew");
         this.segmentRecord = {};
         this.segmentRecord.businessUnit = this.userData.businessUnit;
-        this.segmentRecord.forceLoginidUse = "F";
-        this.segmentRecord.sendReminderEmail = "F";
         this.segmentRecord.rstatus = "A";
-
+            this.segmentRecord.appliesToDmViewer = "F";
         this.isNew = true;
         this.setUserAccess();
     }
@@ -165,7 +163,7 @@ class DMCategoryFormViewController extends DMCategoryController {
                 this.loadData();
                 this.setUserAccess();
             });
-            
+    
         }
     }
 
@@ -209,10 +207,6 @@ class DMCategoryFormViewController extends DMCategoryController {
                 break;
         }
         return doLogout;
-    }
-
-    addRow() {
-        this.domain.queryDataRow.push({});
     }
     
   

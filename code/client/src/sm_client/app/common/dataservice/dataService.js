@@ -1,4 +1,4 @@
-// LINT_TAG BAD95337149AAA24037F52EBD31C09CAC9C3A27E3F7AB4E2CDA513895A02FD65
+// LINT_TAG 94AA9A553CA5D62A9F761C70EA468F9578C6F73CB8845D9302C0ED7B0D8C43BB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4654,12 +4654,29 @@ class DataService {
     }
 
    saveDmCategoryData(params) {
-        return this.doPut('audit/getAmCommonCriteriaHist', params);
+        return this.doPut('dm/updateDMCategory', params);
     }
     saveKeywodFormView(params) {
         return this.doPut('dm/updateKeyword', params);
     }
 
+    saveUpdateCustomerContact(params) {
+        return this.doPut("dm/updateKeyword", params);
+    }
+
+    saveUpdateDMTaskCode( params ){
+        return this.doPut( 'cm/updateDMTaskCode', params );
+    }
+    
+    getDmCategoryList( params ){
+        return this.doPut( 'dm/getDmCategoryList', params );
+    }
+
+    getKeywordList( params ){
+        return this.doPut( 'dm/getKeywordList', params );
+    }
+    
+    
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

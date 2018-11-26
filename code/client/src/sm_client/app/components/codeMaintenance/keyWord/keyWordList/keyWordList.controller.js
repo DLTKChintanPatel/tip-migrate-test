@@ -1,130 +1,145 @@
-// LINT_TAG 7B07CE74B702BE1514B16EAF426E6982279CDC1DDF7B0668E3D1485CA0BE9F6
+// LINT_TAG 2617F4D42AAE3CE7E29C3BD5AC5E68C6953A8EF914355397210C4B4CC07C253D
 'use strict';
 import $log from 'hlog';
-import KeyWordController from './../keyWord.controller';
+import KeywordController from '../keyword.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    activatePivotGrid,
+    updatePivotGridConfig,
+    gridDoubleClick
+} from './../../../grid/grid.controller';
 
-class KeyWordListController extends KeyWordController {
-    constructor(keyWordListService, dataService, $state, keyworddomain, $stateParams, $q, $scope, $location, $timeout, keywordservice) {
-        super('keyWordList', dataService, keyworddomain, keyWordListService, $state, $stateParams, $q, $scope, $timeout, $location);
-        super.activate();
+class KeywordListController extends KeywordController {
+    constructor(keywordListService, dataService, $state, keywordDomain, $stateParams, $q, $scope, $location, $timeout, keywordService) {
+        super("keywordlist",keywordListService, dataService, $state, keywordDomain, $stateParams, $q, $scope)
+        this.scope = $scope;
+        this.location = $location;
+        this.$state = $state;
+        this.fromState = $stateParams.fromState;
+        this.keywordListService = keywordListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.keyWordListService = keyWordListService;
-        this.keyWordService = keywordservice;
-        this.domain = keyworddomain;
-        this.keyWordListGridContainer = this.enums.APPROVAL_GROUP_LIST_GRID_CONTAINER;
-        this.keyWordListGenericName = this.enums.APPROVAL_GROUP_LIST_GENERIC_NAME;
-        this.keyWordListGridCanEdit = false;
-        this.keyWordGridData =[]
-        this.warningMessage = "";
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = true;
-        this.domain.saveDataDisable = true;
-        this.loadData();
-        let self1 = this
-        $scope.$on('LANGUAGE_READY', function ( event ) {
-            self1.vari = self.dataService.returnLanguage();
-            self1.keyWordListGridConfig = self1.listGetGridConfig(self1);
-        });
-        $scope.$on('RECORD_CHANGED', function( event ){
-            self1.changeSelectedRow();
-         });
+        this.keywordService = keywordService;
+        this.domain = keywordDomain;
 
+        this.keywordGridContainer = this.enums.KEYWORD_LIST_GRID_CONTAINER;
+        this.keywordGenericName = this.enums.KEYWORD_LIST_GENERIC_NAME;
+
+        let self = this;
+
+        this.keywordListData = [];
+
+        $scope.$on('DEPARTMENT_RECORD_CHANGED', function (event, arg) {
+            self.loadData();
+            self.changeSelectedRow();
+        });
+        $scope.$on('DELETE_DEPARTMENT_RECORD', function (event, arg) {
+            self.changeSelectedRow();
+        });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.keyWordGridData,
+            store: this.domain.originalGridData.slice(),
             paginate: false
         });
-
+        this.loadData();
     }
 
-    loadData(){
-        if(this.domain.keyWordGridData){
-            this.keyWordGridData = this.domain.keyWordGridData
+    loadData() {
+        if (this.domain.originalGridData) {
+            this.keywordListData = this.domain.originalGridData;
+        } else {
+            this.keywordListData = [];
         }
-        else{
-            this.keyWordGridData = []
-        }
-        this.keyWordListGridConfig = this.listGetGridConfig(this)
-        
+        this.keywordGridConfig = this.getListGridConfig(this);
     }
 
-    listGetGridConfig(self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.keyWordListService.getListGridColumns(this.vari[0]);
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.keywordGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+    getListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.keywordListService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
+        };
         gridConfig.scrolling = {
-            mode: 'virtual'
-        }
+            mode: 'infinite'
+        };
         gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {   
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
-            let dataGrid = getGridInstance(self.keyWordListGridContainer);
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.keywordGridContainer);
 
-            if(this.domain.keyWordGridData.length > 0) {
+            if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
-                    let rowData = e.component.getSelectedRowsData(0)[0];
-                    if(rowData){
-                        this.domain.currentRecordIndex = 0;
-                        this.domain.currentSelectedRecord = rowData;
-                        this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+                    self.keywordRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.keywordRowData) {
+                        this.domain.currentSelectedRecord = self.keywordRowData
                     }
-                } else if ( lastSelectedRow ) {
+                } else if (lastSelectedRow) {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.originalGridData = self.mapSource.store()._array;
+                self.domain.currentKeywordGridResults = self.mapSource.store()._array;
 
-                let self_ = this;
-                if (filter || sortOptions){
-                    self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.originalGridData = items;
-                        if(!self_.domain.firstLoad){
-                            self_.domain.currentRecordIndex = 0;
-                            self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                            self_.changeSelectedRow();
-                        }
-                        else{
-                            self_.domain.firstLoad = false;
-                        }
-                    });
+                if (filter || sortOptions) {
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentKeywordGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord(self.domain.currentKeywordGridResults[self.domain.currentRecordIndex]);
+                                    self.changeSelectedRow();
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
-        }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.keywordGridContainer, self.keywordGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.keywordGridContainer, self.keywordGenericName, self.gridConfigList, self.vari[0]);
+        };
+
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                this.$state.go("app.keyword.keywordformview.ncloginidrelation");
+                this.$state.go('app.keyword.keywordformview');
             } else {
                 this.domain.currentSelectedRecord = e.data
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
             }
         }
-        gridConfig.stateStoring = initGridStateStoring(self, self.keyWordListGridContainer, self.keyWordListGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.keyWordListGridContainer, self.keyWordListGenericName, self.gridConfigList, self.vari[0]);
-        }
-        return gridConfig;
-    }
 
-    changeSelectedRow() {
-        let dataGrid = getGridInstance(this.keyWordListGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-        this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+        return gridConfig;
     }
 }
 
-export default KeyWordListController;
+export default KeywordListController;
