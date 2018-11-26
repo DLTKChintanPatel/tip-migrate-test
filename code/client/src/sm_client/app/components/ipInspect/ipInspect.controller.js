@@ -1,4 +1,4 @@
-// LINT_TAG 9631C4B6E8DD7276C0CF56BB4BA11B780A386ACAE40B1EE3513C5BE29A83A382
+// LINT_TAG 91267F96FC56199C61BC6AFFC630DE0A9574BDF4B0EF4E5D08F9CCDDCD0FFD4C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1079,9 +1079,12 @@ class IpInspectController extends ComponentController {
                     self.getLookupObj()[key].drawRedBorder = true;
                     //
                     ekey = errors[key][1];
-                    str = self.vari[0][ekey];
+                    str = self.getVariMessage(ekey);
                     dkey = self.getLookupObj()[key].displayLabelID;
-                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ) + '\n' );
+                    if (!dkey) {
+                        dkey = key;
+                    }
+                    errorMsg += ( str.replace( "%1%", self.getVariMessage(dkey) ) + '\n' );
                     if ( self.domain.focusId == "" ) {
                         self.domain.focusId = key;
                     }
@@ -1111,10 +1114,13 @@ class IpInspectController extends ComponentController {
             let key = this.domain.savedDataWarningMsgs[0][0];
             let ekey = this.domain.savedDataWarningMsgs[0][1];
             let dkey = this.getLookupObj()[key].displayLabelID;
+            if (!dkey) {
+                dkey = key;
+            }
 
             this.domain.focusId = key;
-            let createWarningMessage = this.vari[0][ekey];
-            createWarningMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
+            let createWarningMessage = this.getVariMessage(ekey);
+            createWarningMessage = createWarningMessage.replace( "%1%", this.getVariMessage(dkey) );
             this.setIpInspectYesNoMessage( createWarningMessage );
             angular.element( '#warningMessYesNo' ).modal( 'show' );
             return false;

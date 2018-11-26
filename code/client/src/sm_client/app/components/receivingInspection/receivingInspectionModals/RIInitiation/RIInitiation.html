@@ -4,92 +4,10 @@
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.modalHeader}}</h5>
             </div>
-            <div class="modal-body">
-                <div class="tipitem margin-betn-divs">
-                    <div class="form-group col-xs-12 col-sm-12 col-md-6 col-lg-4">
-                        <div class="row has-feedback">
-                            <div class="col-sm-12">
-                                <label>{{vm.vari[0].PART_REVISION}}</label>
-                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.inspectionParams.partRevision"
-                                    ng-disabled="vm.domain.riSetup.allowModPartRev == 'F'" class="form-control" />
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group col-xs-12 col-sm-12 col-md-6 col-lg-4">
-                        <div class="row has-feedback">
-                            <div class="col-sm-12">
-                                <label>{{vm.vari[0].MANUFACTURER}}</label>
-                                <span ng-show="vm.domain.riSetup.manufactrValidate == 'V'" class="required">*</span>
-                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.inspectionParams.manufacturer"
-                                    class="form-control" />
-                                <span ng-click="vm.openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group col-xs-12 col-sm-12 col-md-6 col-lg-4">
-                        <div class="row has-feedback">
-                            <div class="col-sm-12">
-                                <label>{{vm.vari[0].FACTORY_CODE}}</label>
-                                <span ng-show="vm.domain.riSetup.factoryValidate == 'V'" class="required">*</span>
-                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.inspectionParams.factoryCode"
-                                    class="form-control" />
-                                <span ng-click="vm.openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group col-xs-12 col-sm-12 col-md-6 col-lg-4">
-                        <div class="row has-feedback">
-                            <div class="col-sm-12">
-                                <label>{{vm.vari[0].LOCATION_CODE}}</label>
-                                <span ng-show="vm.domain.riSetup.locationValidate == 'V'" class="required">*</span>
-                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.inspectionParams.location"
-                                    class="form-control" />
-                                <span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group col-xs-12 col-sm-12 col-md-6 col-lg-4">
-                        <div class="row has-feedback">
-                            <div class="col-sm-12">
-                                <label>{{vm.vari[0].SUPPLIER}}</label>
-                                <span ng-show="vm.domain.riSetup.supplierValidate == 'V'" class="required">*</span>
-                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.inspectionParams.supplier"
-                                    class="form-control" ng-disabled="true" />
-                                <span ng-click="vm.showInfoDrilldownFrom(vm.inspectionParams.supplier, vm.vari[0].SUPPLIER, vm.enums.INFO_DRILLDOWN_TYPE.UNKNOWN)"
-                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i
-                                        class="glyphicon glyphicon-info-sign"></i></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group col-xs-12 col-sm-12 col-md-6 col-lg-4">
-                        <div class="row">
-                            <div class="col-xs-12">
-                                <label>{{vm.vari[0].SITE_CODE}}</label>
-                                <span ng-show="vm.domain.riSetup.supplierValidate == 'V' && vm.domain.userData.businessUnitObj.activateSupplierBySiteCode == 'T'"
-                                    class="required">*</span>
-                                <select ng-model="vm.inspectionParams.siteCode" ng-disabled="vm.domain.riSetup.lockSiteCode == 'T'"
-                                    class="form-control" ng-options="sitecode for sitecode in vm.siteCodeList"></select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group col-xs-12 col-sm-12 col-md-6 col-lg-4">
-                        <div class="row">
-                            <div class="col-xs-12">
-                                <label>{{vm.vari[0].INSPECTION_TYPE}}</label>
-                                <select ng-model="vm.inspectionParams.iitype" class="form-control" ng-options="type for type in vm.inspectionTypeList"></select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group col-xs-12 col-sm-12 col-md-6 col-lg-4">
-                        <div class="row">
-                            <div class="col-xs-12">
-                                <div dx-check-box='{value: null, bindingOptions: { disabled: "false"}, text: vm.vari[0].REINSPECTION}'
-                                    ng-model="vm.inspectionParams.reinspect" class="dx-check-box-font-fix"></div>
-                            </div>
-                        </div>
+            <div id="RIInitiationParentId" class="modal-body">
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+                    <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}" ng-repeat="element in vm.criticalView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
                     <div style="clear: both;"></div>
                 </div>

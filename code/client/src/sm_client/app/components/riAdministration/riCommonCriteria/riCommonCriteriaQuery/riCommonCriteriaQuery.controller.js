@@ -1,0 +1,149 @@
+// LINT_TAG 4A62096B6BC31EB3D6ABD942B7AD6F8255E575ED7F0EFD42C406AC1B9D01893F
+'use strict';
+import $log from 'hlog';
+import RiCommonCriteriaController from '../riCommonCriteria.controller';
+import GridController from '../../../grid/grid.controller';
+// import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+// import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
+// import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+// import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+
+class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
+    constructor(riCommonCriteriaQueryService, dataService, $state, ricommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('riCommonCriteriaQuery', dataService, ricommoncriteriadomain,riCommonCriteriaQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.scope = $scope;
+        this.location =  $location;
+        this.fromState = $stateParams.fromState;
+        this.domain = ricommoncriteriadomain;
+        this.riCommonCriteriaQueryService = riCommonCriteriaQueryService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
+        this.userData = this.dataService.getUser().getUserData();
+        var self = this;
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info("riCommonCriteriaQuery tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
+        $scope.$on('LANGUAGE_READY', function (event, arg) {
+            this.vari = this.dataService.returnLanguage();
+        }, this);
+
+        this.initializeVariables();
+
+    }
+
+    initializeVariables(){
+        this.accountabilityArray = ["","C","P"];
+
+        this.activeDeactive = true;
+        this.domain.queryObject.includeChildBu = false;
+        this.domain.queryObject.revisionRequired = undefined;
+
+        this.domain.queryObject.critCode ="";
+        this.domain.queryObject.critDesc = "";
+        this.domain.queryObject.classification = "";
+        this.domain.queryObject.dateRevisedFrom = undefined;
+        this.domain.queryObject.dateRevisedTo=undefined;
+        this.domain.queryObject.revisedBy = "";
+        this.domain.queryObject.skillLevel = "";
+        this.domain.queryObject.accountabilityType = "";
+
+        this.domain.deleteDisable = true;
+        this.domain.createNewDisable = true;
+        this.domain.saveDataDisable = true;
+    }
+
+    performQuery(){
+        let params ={
+            critCode: this.domain.queryObject.critCode,
+            critDesc: this.domain.queryObject.critDesc,
+            classification: this.domain.queryObject.classification,
+            revisedBy: this.domain.queryObject.revisedBy,
+            skillLevel : this.domain.queryObject.skillLevel,
+            accountabilityType: this.domain.queryObject.accountabilityType,
+            dateRevisedFrom: this.domain.queryObject.dateRevisedFrom? this.dateToFrmtDate(this.domain.queryObject.dateRevisedFrom) : this.domain.queryObject.dateRevisedFrom,
+            dateRevisedTo: this.domain.queryObject.dateRevisedTo? this.dateToFrmtDate(this.domain.queryObject.dateRevisedTo) : this.domain.queryObject.dateRevisedTo,
+            dateCompleted: this.domain.queryObject.dateCompleted? this.dateToFrmtDate(this.domain.queryObject.dateCompleted) : this.domain.queryObject.dateCompleted,
+            includeChildBu: this.domain.queryObject.includeChildBu,
+            businessUnit: this.userData.businessUnit
+        }
+        this.riCommonCriteriaQueryService.getRiCommonCriteriaList(params).then(data =>{
+            if(data.message){
+                this.warningMessage = data.message;
+                angular.element("#riCommonCriteriaQueryWarningModal").modal("show")
+            }
+            else{
+                this.domain.clear();
+                this.domain.criteriaGridData = data.riCommCritList;
+                this.domain.newQueryExecuted = true;
+                this.domain.modifiedCritRecord = null;
+                // this.$state.go( 'app.ricommoncriteria.ricommoncriterialist' );
+            }
+        })
+    }
+
+    clear(){
+        this.initializeVariables();
+    }
+
+    // openOperationFind () {
+    //     let findFormParams = {};
+    //     findFormParams.appliesTo = [];
+    //     findFormParams.appliesTo.push( "APPLIES_TO_IP" );
+    //     openOperationFindForm( this, findFormParams );
+    //     angular.element( '#operationQuery' ).modal( 'show' );
+    // }
+
+    // selectOperationFind ( rowData ) {
+    //     angular.element( '#operationQuery' ).modal( 'hide' );
+    //     this.domain.queryObject.operationCode = rowData[0].operationCode;
+    // }
+
+    // openProcessCodeFindForm () {
+    //     angular.element( '#processCodeQuery' ).modal( 'show' );
+    //     openProcessCodeFindForm( this );
+    // }
+
+    // processCodeFindFormGridClickOK ( selectedRow ) {
+    //     angular.element( '#processCodeQuery' ).modal( 'hide' );
+    //     this.domain.queryObject.processCode = selectedRow[0].processCode;
+    // }
+
+    // openPartFind () {
+    //     openPartNumberFindForm( this, true );
+    //     angular.element( '#partNumberQuery' ).modal( 'show' );
+    // }
+
+    // partNumberFindFormGridClickOK ( rowData ) {
+    //     angular.element( '#partNumberQuery' ).modal( 'hide' );
+    //     this.domain.queryObject.partNumber = rowData[0].partNumber;
+    // }
+
+    // openCustomerFindForm () {
+    //     angular.element( '#customerQuery' ).modal( 'show' );
+    //     openCustomerFindForm( this );
+    // }
+
+    // customerFindFormGridClickOK ( selectedRow ) {
+    //     angular.element( '#customerQuery' ).modal( 'hide' );
+    //     this.domain.queryObject.customer = selectedRow[0].customer;
+    // }
+    
+  
+}
+
+export default RiCommonCriteriaQueryController;

@@ -1,4 +1,4 @@
-// LINT_TAG 5F138518441E7B011C7D57877E65A72B18CA4C1C05ADEA33403731B96F60A314
+// LINT_TAG 11B6D6F92315588C648986D28F7CE1EBE6715432629CADB7128AE4C3DD62AF45
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -20,6 +20,20 @@ class AmTypeController extends ComponentController {
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("AmType tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
         });
 
     }
@@ -60,19 +74,29 @@ class AmTypeController extends ComponentController {
     updateSaveAmTypeRecord() {
         const params = {
             amType: this.domain.currentSelectedRecord,
-            isDeleting: false
+            isDeleting: false,
+            businessUnit: this.userData.businessUnit,
+            memoText: this.domain.memoText,
+            memoTextEdited: this.domain.memoTextEdited
         }
 
         return this.amTypeService
             .updateSaveAmTypeRecord(params)
             .then(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] || data.message;
-                    angular.element('#amTypeWarningModal').modal('show');
+                    if (data.message === 'USE_AM_TYPE_HISTORY') {
+                        this.warningYesNoMessage = this.vari[0].USE_AM_TYPE_HISTORY;
+                        angular.element( '#amTypeYesNoParentWarningModal' ).modal( 'show' );
+                    } else {
+                        this.warningMessage = this.vari[0][data.message] || data.message;
+                        angular.element('#amTypeWarningModal').modal('show');
+                    }
                 } else {
                     if (this.domain.newRecord) {
                         this.domain.amTypeGridData.push(data.amType);
                         this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
+                        this.domain.currentRecordIndex = this.domain.amTypeGridData.length - 1;
+                        this.domain.currentSelectedRecord = data.amType;
                     } else {
                         this.domain.amTypeGridData[this.domain.currentRecordIndex] = data.amType;
                     }
@@ -89,13 +113,23 @@ class AmTypeController extends ComponentController {
     }
 
     softWarningMessageClickYes() {
-        this.deleteAmTypeRecord();
+        switch(this.warningYesNoMessage) {
+            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD:
+                this.deleteAmTypeRecord();
+                break;
+            case this.vari[0].USE_AM_TYPE_HISTORY:
+                this.reactivateAmTypeRecord();
+                break;
+        }
     }
 
     deleteAmTypeRecord() {
         const params = {
             amType: this.domain.currentSelectedRecord,
-            isDeleting: true
+            isDeleting: true,
+            businessUnit: this.userData.businessUnit,
+            memoText: this.domain.memoText,
+            memoTextEdited: this.domain.memoTextEdited
         }
 
         return this.amTypeService
@@ -106,8 +140,37 @@ class AmTypeController extends ComponentController {
                     angular.element('#amTypeWarningModal').modal('show');
                 } else {
                     this.domain.amTypeGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.amTypeGridData.length) {
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecord = this.domain.amTypeGridData[0];
+                    }
                     this.domain.clearFlags();
                     this.$state.go('app.amtype.amtypelist');
+                }
+            })
+    }
+
+    reactivateAmTypeRecord() {
+        const params = {
+            amType: this.domain.currentSelectedRecord,
+            histReactivate: true,
+            businessUnit: this.userData.businessUnit,
+            memoText: this.domain.memoText,
+            memoTextEdited: this.domain.memoTextEdited
+        }
+
+        return this.amTypeService
+            .updateSaveAmTypeRecord(params)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] || data.message;
+                    angular.element('#amTypeWarningModal').modal('show');
+                } else {
+                    this.domain.amTypeGridData.push(data.amType);
+                    this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
+                    this.domain.currentRecordIndex = this.domain.amTypeGridData.length - 1;
+                    this.domain.currentSelectedRecord = data.amType;
+                    this.domain.clearFlags();
                 }
             })
     }
@@ -123,7 +186,43 @@ class AmTypeController extends ComponentController {
             amTypePk: 0,
             auditTypeCode: '',
             typeDesc: '',
-            schedDateRelTo: 'C'
+            businessUnit: this.userData.businessUnit,
+            schedDateRelTo: 'C',
+            alwDateInspEdit: 'F',
+            statusRequired: 'F',
+            pventClsWOpnCa: 'F',
+            vupdateResults: 'M',
+            lockFactoryFld: 'F',
+            lockProjectFld: 'F',
+            resetEscIfReassign: 'F',
+            allowCompleteWithoutCa: 'F',
+            attachmentGrp: 0,
+            typeCostPopup: 'N',
+            popupComplete: 'F',
+            lockDateCompleted: 'T',
+            passCritInstToCa: 'F',
+            reqPassFail: 'F',
+            clearSupplier: 'F',
+            clearProject: 'F',
+            clearLocation: 'F',
+            clearFactory: 'F',
+            programValidate: 'F',
+            customerValidate: 'F',
+            lockSiteCode: 'F',
+            clearSiteCode: 'F',
+            reqSupSiteCode: 'F',
+            useTypeToCaTypeRel: 'F',
+            forceSummary: 'F',
+            alwDateCompleteEdit: 'F',
+            showAuditScoring: 'F',
+            activateScheduleComments: 'F',
+            reqApprovalBeforeComplete: 'F',
+            fracasValidate: 'F',
+            siteCodeValidate: 'F',
+            showTabProcessCode: 'F',
+            showTabCommCode: 'F',
+            showTabPartGroup: 'F',
+            showTabPartNumber: 'F'
         };
 
         this.domain.amTypeGridData.push(newAuditType);
@@ -139,7 +238,75 @@ class AmTypeController extends ComponentController {
     }
 
     toggleHistory() {
-        this.Scope.$broadcast('AM_SHOW_HISTORY_CHANGED');
+        this.domain.showHistory = !this.domain.showHistory;
+        this.loadAuditTypeListGridData().then(() => {
+            this.Scope.$broadcast('AM_SHOW_HISTORY_CHANGED');
+        });
+    }
+
+    loadAuditTypeListGridData() {
+        let dataPromise;
+        if (!this.domain.showHistory) {
+            let params = {
+                businessUnit: this.userData.businessUnit
+            }
+            dataPromise = this.amTypeService.getAmTypeCurrentList(params);
+        } else {
+            const params = {
+                auditTypeCode: this.domain.currentSelectedRecord.auditTypeCode,
+                businessUnit: this.userData.businessUnit
+            };
+            dataPromise = this.amTypeService.getAuditTypeHistory(params);
+        }
+
+        return dataPromise.then(data => {
+            if(data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if(data.amTypes) {
+                    this.domain.amTypeGridData = data.amTypes;
+                    if (data.amTypes.length) {
+                        this.domain.currentSelectedRecord = this.domain.amTypeGridData[0];
+                        this.domain.currentRecordIndex = 0;
+                    }
+                } else {
+                    this.domain.amTypeGridData = [];
+                }
+                this.domain.amTypeGridOriginalData = angular.copy(this.domain.amTypeGridData);
+                this.domain.firstLoad = true;
+            }
+        });
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                const goingToState = super.getGoingToState();
+                $log.info( "goingtostate=", goingToState );
+                const shouldPreventStateChange =  this.domain.recordEdited &&
+                    (!goingToState.startsWith('app.amtype') || goingToState === 'app.amtype.amtypelist');
+                if ( shouldPreventStateChange ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element('#amTypeWarningModal').modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

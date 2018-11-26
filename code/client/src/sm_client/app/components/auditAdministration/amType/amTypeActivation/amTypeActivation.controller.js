@@ -1,4 +1,4 @@
-// LINT_TAG 1FB73215123345BD902971171055976F5D3C7248F9CF0E17F872266DF2C25168
+// LINT_TAG F06C841464EB00A7C840D617E3FA500BE96FBB92099E417723959BCE041F3437
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller'
@@ -6,6 +6,7 @@ import AmTypeController from '../amType.controller'
 class AmTypeActivationController extends AmTypeController {
 	constructor(amTypeActivationService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $location, $timeout, amTypeService) {
         super("amTypeActivation", amTypeService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $timeout);
+		let self = this;
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

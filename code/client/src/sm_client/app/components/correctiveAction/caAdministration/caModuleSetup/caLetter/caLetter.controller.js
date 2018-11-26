@@ -1,4 +1,4 @@
-// LINT_TAG 99FCE72521C14D32FCCC8767FFAC8068B9003DB1F4B49957BAC5C4801AFECFB6
+// LINT_TAG 815C4771B045B2CB55FBBAE6D8F8453638E6AF1B4F4259D6CA63DECCBEC119BE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -36,6 +36,19 @@ class CaLetterController extends ComponentController {
         this.letterList = [];
         this.currentSelectedRecordIndex = 0;
         this.loadData();
+
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     updateCaLetterIndroductionText() {
@@ -127,7 +140,7 @@ class CaLetterController extends ComponentController {
                 let defaultCaLetter = ['LTRESPONSE', 'LTACTION'];
                 defaultCaLetter.forEach(item => {
                     if(this.caLetterList.findIndex(item2 => item2.configName == item) == -1) {
-                        this.caLetterList.push(this.createNewCaLetter(item))
+                        this.createNewCaLetter(item);
                     }
                 })
                 this.currentSelectedRecordIndex = 0;
@@ -139,7 +152,7 @@ class CaLetterController extends ComponentController {
     }
 
     createNewCaLetter(configName) {
-        return {
+        this.saveNewCaLetter({
             configName: configName,
             introMtsn: 0,
             closeMtsn: 0,
@@ -148,7 +161,28 @@ class CaLetterController extends ComponentController {
             introTextUpdated: false,
             closeText: null,
             closeTextUpdated: false
+        });
+    }
+
+    saveNewCaLetter(config) {
+        let params = {
+            caLetterRecord: config,
+            businessUnit: config.businessUnit,
+            isNew: true
         }
+
+        this.caLetterService.updateSaveCaLetterRecord(params).then(data => {
+            if(data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.caLetterList.push(data.caLetterRecord);
+                if(this.currentSelectedRecord == null) {
+                    this.currentSelectedRecord = angular.copy(this.caLetterList[this.currentSelectedRecordIndex]);
+                    this.recordEdited = false;
+                }
+            }
+        })
     }
 
     dataModified() {
@@ -216,6 +250,29 @@ class CaLetterController extends ComponentController {
                 this.recordEdited = false;
             }
         })
+    }
+
+    checkShouldPreventStateChange() {
+        return this.recordEdited;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

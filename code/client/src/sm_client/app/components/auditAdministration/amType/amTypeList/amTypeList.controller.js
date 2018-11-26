@@ -1,4 +1,4 @@
-// LINT_TAG 83262699AA1E07A71E6C87431CBE21451C44ED1DEB658D52DE64B9128168FC19
+// LINT_TAG ED097067B485B14215873676CCC5AB68DB6B3F384BAE553014F75B0BCFDD19D8
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller'
@@ -23,7 +23,14 @@ class AmTypeListController extends AmTypeController {
         this.amTypeListGenericName = this.enums.AM_TYPE_LIST_GRID_GENERIC_NAME;
         this.amTypeHistoryGridContainer = this.enums.AM_TYPE_HISTORY_GRID_CONTAINER;
         this.amTypeHistoryGenericName = this.enums.AM_TYPE_HISTORY_GRID_GENERIC_NAME;
+        this.domain.amTypeGridData = [];
         let self = this;
+
+        
+        // if(!this.$state.previousState.name.includes("app.amtype")) {
+        //     this.loadAuditTypeListGridData();
+        // }
+        this.loadAuditTypeListGridData().then(() => this.loadData())
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "amTypeList tip:logout" );
@@ -38,49 +45,29 @@ class AmTypeListController extends AmTypeController {
                 self.springlogout();
             }
         } );
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            store: this.domain.amTypeGridData.slice(),
+            paginate: false
+        })
 
         this.scope.$on('AM_TYPE_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         });
 
         this.scope.$on('AM_SHOW_HISTORY_CHANGED', (event, arg) => {
-            // this.amTypeFilter();
-            // getGridInstance(this.amTypeListGridContainer).refresh();
-            this.openAuditTrailModal();
+            this.loadData();
+            this.domain.mapSource = new DevExpress.data.DataSource({
+                store: this.domain.amTypeGridData.slice(),
+                paginate: false
+            })
         });
 
         this.domain.createMapSource();
-        this.loadData();
+        // this.loadData();
     }
 
     loadData() {
         this.amTypeListCurrentGridConfig = this.getAmTypeListCurrentGridConfig(this);
-        if (!this.domain.amTypeGridOriginalData || this.domain.amTypeGridOriginalData.length < 1) {
-            let params = {
-                businessUnit: this.userData.businessUnit
-            }
-            this.amTypeListService.getAmTypeCurrentList(params).then(data => {
-                if(data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if(data.amTypes) {
-                        let dateModifiedData = data.amTypes.map(row => {
-                            //this.domain.convertDataForUi(row);
-                            
-                            return row;
-                        });
-                        this.domain.amTypeGridOriginalData = dateModifiedData;
-                    } else {
-                        this.domain.amTypeGridData = [];
-                    }
-                    this.amTypeFilter();
-                    this.domain.firstLoad = true;
-                }
-            });
-        } else {
-            this.amTypeFilter();
-        }
     }
 
     getAmTypeListCurrentGridConfig(self) {
@@ -166,63 +153,6 @@ class AmTypeListController extends AmTypeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.amTypeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-    }
-
-    amTypeFilter() {
-        let previousLength = this.domain.amTypeGridData.length;
-        this.domain.amTypeGridData = this.domain.amTypeGridOriginalData.filter(item => item.auditTypeCode.startsWith(this.domain.amTypeFilterValue));
-        if(previousLength != this.domain.amTypeGridData.length) {
-            let dataGrid = getGridInstance(this.amTypeListGridContainer);
-            dataGrid.clearSelection();
-            this.domain.currentSelectedRecord = {};
-        }
-        this.domain.createMapSource();
-    }
-
-    getAuditTrailGridConfig() {
-        let self = this;
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.amTypeListService.getAmTypeListCurrentGridColumns(this.vari[0]);
-        gridConfig.height = 350;
-        gridConfig.stateStoring = initGridStateStoring(self, self.amTypeHistoryGridContainer, self.amTypeHistoryGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(
-                e,
-                self,
-                self.amTypeHistoryGridContainer,
-                self.amTypeHistoryGenericName,
-                self.gridConfigList,
-                self.vari[0]
-            );
-        }
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
-            superOnContentReady(e);
-            var dataGrid = getGridInstance(this.amTypeHistoryGridContainer);
-        }
-
-        return gridConfig;
-    }
-
-    openAuditTrailModal() {
-        this.amTypeHistoryGridConfig = this.getAuditTrailGridConfig();
-        const params = {
-            auditTypeCode: this.domain.currentSelectedRecord.auditTypeCode,
-            businessUnit: this.userData.businessUnit
-        };
-        this.amTypeHistoryData = [];
-        this.amTypeListService.getAuditTypeHistory(params).then(data => {
-            let message = data.message;
-            if (message) {
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.amTypes) {
-                    this.amTypeHistoryData = data.amTypes;
-                }
-            }
-        });
-        angular.element("#amTypeAuditTrail").modal('show');
     }
 }
 

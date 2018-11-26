@@ -1,4 +1,4 @@
-// LINT_TAG 1202F7F138E0E711A5AAAC8EBB6D91B6088A837D74206107FAAF96B13BC95EEA
+// LINT_TAG 354352EA97B13E9D51D5FB1556D46F8869C7DF95E62825BE0B5B4754D0F24A75
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -26,6 +26,7 @@ class AppController extends ComponentController {
         };
         var self = this;
         this.megaMenuItem = {};
+        this.openItemsArray = [];
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
 
@@ -2207,9 +2208,30 @@ class AppController extends ComponentController {
                                 "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
                                 "name": lang.RECEIVING_INSPECTION,
                                 "url": "app.receivinginspection.receivinginspectionlist"
-                            },
+                            }
                         ]
-                    }]
+                    },
+                    {
+                        "name": lang.PRIORITY_LIST,
+                        "li": [
+                            {
+                                "isVisible": true,
+                                "name": lang.BY_PART_NUMBER,
+                                "url": "app.riprioritybypartnumber.riprioritybypartnumberquery",
+                            },
+                            {
+                                "isVisible": true,
+                                "name": lang.BY_PO_LINE_NUMBER,
+                                "url": "app.riprioritybypolinenumber.riprioritybypolinenumberquery",
+                            },
+                            {
+                                "isVisible": true,
+                                "name": lang.BY_PROJECT,
+                                "url": "app.riprioritybyproject.riprioritybyprojectquery",
+                            }
+                        ]
+                    }
+                ]
                 }, {
                     "menuName": lang.ADMINISTRATION,
                     "ul": [{
@@ -2220,6 +2242,17 @@ class AppController extends ComponentController {
                             "url": "app.riparameters.revisionhistory",
                             "accessType": this.userData.menuAccessMap["RIfrmRiSetup480"] ? this.userData.menuAccessMap["RIfrmRiSetup480"].accessType : "N"
                         }, ]
+                    },
+                    {
+                        "name": lang.CODE_MAINTENANCE,
+                        "li": [
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRICommCrit70'),
+                                "name": lang.COMMON_CRITERIA,
+                                "url": "app.ricommoncriteria.ricommoncriteriaquery",
+                                "accessType": this.userData.menuAccessMap["RIfrmRICommCrit70"] ? this.userData.menuAccessMap["RIfrmRICommCrit70"].accessType : "N"
+                            }
+                        ]
                     }]
                 }]
             }

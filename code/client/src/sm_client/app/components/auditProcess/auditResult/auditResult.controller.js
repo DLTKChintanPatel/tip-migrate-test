@@ -1,4 +1,4 @@
-// LINT_TAG E30C7E520009306A9A63446C2E1CB8E23923F66726A470079FC5A68DC657D6E5
+// LINT_TAG 2B48EDE841E3DAEF2B4D3CFC4DEEEEFBF25D3C6F188EEEAD2B9FE872AD2DAC33
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -34,12 +34,14 @@ class AuditResultController extends AuditProcessController {
         this.dataChanged = false
         this.$scope = $scope;
         this.$compile = $compile;
+        this.uiDataSource = {};
 
         if (this.$state.current.name.includes('amtypeuiconfig')) {
             //this.domain.clear();
             this.domain.isFromUIConfiguration = true;
             this.amTypeDomain = amTypeDomain;
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
+            this.uiDataSource = this.amTypeDomain.currentSelectedRecord;
             this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().auditTypeRev);
         }
 
@@ -66,7 +68,7 @@ class AuditResultController extends AuditProcessController {
 
         this.instructionText = "Describe Instruction";
         this.placeholderText = "Placeholder Text";
-        this.uiDataSource = {};
+        
 
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
 

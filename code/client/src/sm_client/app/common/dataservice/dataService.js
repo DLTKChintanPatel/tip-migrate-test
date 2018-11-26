@@ -1,4 +1,4 @@
-// LINT_TAG 9FCA5686A317802385B460327EFC2A05F4704AC02867C3944670D1D9B9CB1E1A
+// LINT_TAG 5F5D793B3C9D3142E7435521BD495675C2A8D8E38641A739AA2F514E8C4D8010
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4434,6 +4434,16 @@ class DataService {
     }
 
     // RI Group
+    getRiSetup(params) {
+        return this.doPut("ri/getRiSetup", params);
+    }
+    getRiSetupVersion(params) {
+        return this.doPut("ri/getRiSetupVersion", params);
+    }
+    saveRiSetup(params) {
+        return this.doPut("ri/saveRiSetup", params);
+    }
+
     queryRIList(params) {
         return this.doPut("ri/queryRIList", params);
     }
@@ -4446,12 +4456,11 @@ class DataService {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
 
-    getRiCriteriaPreview(params) {
-        return this.doPut("ri/getRiCriteriaPreview", params);
-    }
-
     getRiCriteriaList(params) {
         return this.doPut("ri/getRiCriteriaList", params);
+    }
+    saveRiCriterialList(params) {
+        return this.doPut("ri/saveRiCriteriaList", params);
     }
 
     getPartFamilies(params) {
@@ -4702,6 +4711,26 @@ class DataService {
         return this.doPut('audit/getAuditTypeHistory', params);
     }
 
+    getAmTypeToCaTypeList(params) {
+        return this.doPut('audit/getAmTypeToCaTypeList', params);
+    }
+
+    updateAmTypeToCaType(params) {
+        return this.doPut('audit/updateAmTypeToCaType', params);
+    }
+
+    getRiSetup(params) {
+        return this.doPut('ri/getRiSetup',params);
+    }
+
+    saveRiSetup(params) {
+        return this.doPut('ri/saveRiSetup', params);
+    }
+
+    getRiSetupVersion(params) {
+        return this.doPut('ri/getRiSetupVersion', params);
+    }
+
     saveOrUpdateAssetStatus(params) {
         return this.doPut('cm/saveOrUpdateAssetStatusQueryScreen', params);
     }
@@ -4842,13 +4871,6 @@ class DataService {
     deleteStockRoomLocation(params) {
         return this.doPut("cm/deleteStockRoomLocation", params);
     }
-
-
-
-
-
-
-
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

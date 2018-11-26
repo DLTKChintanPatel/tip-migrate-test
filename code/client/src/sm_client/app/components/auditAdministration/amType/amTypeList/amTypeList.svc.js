@@ -1,13 +1,9 @@
-// LINT_TAG D49F0294FF223A22C4DC58E5162D0324272A1720F0C7A6573228C2B4A934E3CB
+// LINT_TAG 7FE967E5FDDE7B44F3C8B9F24C09763C608AB9A222FDC314A0533B6559CB4013
 'use strict';
 
 class AmTypeListService {
     constructor(dataService) {
         this.dataService = dataService;
-    }
-
-    getAmTypeCurrentList(params) {
-        return this.dataService.getAuditTypeList(params).then(result => result.data);
     }
 
     getAmTypeListCurrentGridColumns(lang) {
@@ -49,10 +45,6 @@ class AmTypeListService {
             }
         ]
         return columns;
-    }
-
-    getAuditTypeHistory(params) {
-        return this.dataService.getAuditTypeHistory(params).then(result => result.data);
     }
 
     static factory(dataService) {

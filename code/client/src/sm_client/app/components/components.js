@@ -1,4 +1,4 @@
-// LINT_TAG BD86D184D0C216EB04B28A4F4DDD6F218475200817E65A38D74F4B4BDA0C2425
+// LINT_TAG 8ADE5AF67D7F69DAAB088D38A9018AF1F32DBB33A46525D15B3301B5D9BF36F5
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -66,7 +66,8 @@ import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation'
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
-import './riAdministration/moduleSetup/riParameters/riParameters.js';
+import './riAdministration/riParameters/riParameters.js';
+import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 //import './codeMaintenance/assetStatus/assetStatus';
@@ -79,6 +80,9 @@ import 'angularjs-dropdown-multiselect';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 //import keyWord from './codeMaintenance/keyWord/keyWord';
 // import keyWord from './codeMaintenance/keyWord/keyWord';
+import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
+import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
+import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -149,8 +153,11 @@ export default angular.module( 'app.components', [
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
-    'app.riparameters'
-
+    'app.riparameters',
+    'app.ricommoncriteria',
+    riPriorityByPartNumber.name,
+    riPriorityByPoLineNumber.name,
+    riPriorityByProject.name
 ] )
     .controller( 'ComponentController', ComponentController );
 

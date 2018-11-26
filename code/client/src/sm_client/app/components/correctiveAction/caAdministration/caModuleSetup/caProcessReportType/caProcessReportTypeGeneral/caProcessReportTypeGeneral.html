@@ -72,51 +72,55 @@
         </div>
     </div>
     <div class="row">
-        <fieldset class="scheduler-border">
-            <legend class="scheduler-border">{{vm.vari[0].EMAIL_MASS_CAS_TO_SUPPLIER}}</legend>
-            <div class="row">
-                <div class="col-sm-9">
-                    <div class="row equal-margin">
-                        <div class="col-sm-8 col-sm-offset-2">
-                            <label>{{vm.vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.caEnableSupEmailDestValue"></div>
-                        </div>
-                    </div>
-                    <div class="row equal-margin">
-                        <div class="col-sm-2 text-right">
-                            <label>{{vm.vari[0].HEADER}}</label>
-                        </div>
-                        <div class="col-sm-8">
-                            <input type="text" maxlength="225" class="form-control" ng-model="vm.domain.currentSelectedRecord.caHeaderMessage" ng-change="vm.dataModified()">
-                        </div>
-                    </div>
-                    <div class="row equal-margin">
-                        <div class="col-sm-2 text-right">
-                            <label>{{vm.vari[0].SUBJECT}}</label>
-                        </div>
-                        <div class="col-sm-8">
-                            <input type="text" maxlength="225" class="form-control" ng-model="vm.domain.currentSelectedRecord.caHeaderSubject" ng-change="vm.dataModified()">
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-3">
-                    <fieldset class="scheduler-border">
-                        <legend class="scheduler-border">{{vm.vari[0].EMAIL_TO}}</legend>
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <label><input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.massEmailSelection" value="Q" id="Q"/>
-                                    {{vm.vari[0].QUALITY_CONTACT}}</label>
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].EMAIL_MASS_CAS_TO_SUPPLIER}}</legend>
+                <div class="row">
+                    <div class="col-sm-9">
+                        <div class="row equal-margin">
+                            <div class="col-sm-8 col-sm-offset-2">
+                                <label>{{vm.vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.caEnableSupEmailDestValue"></div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <label><input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.massEmailSelection" value="R" id="R"/>
-                                    {{vm.vari[0].RATING_LETTER_CONTACT}}</label>
+                        <div class="row equal-margin">
+                            <div class="col-sm-2 text-right">
+                                <label>{{vm.vari[0].HEADER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="text" maxlength="225" class="form-control" ng-model="vm.domain.currentSelectedRecord.caHeaderMessage" ng-change="vm.dataModified()">
                             </div>
                         </div>
-                    </fieldset>
+                        <div class="row equal-margin">
+                            <div class="col-sm-2 text-right">
+                                <label>{{vm.vari[0].SUBJECT}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="text" maxlength="225" class="form-control" ng-model="vm.domain.currentSelectedRecord.caHeaderSubject" ng-change="vm.dataModified()">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].EMAIL_TO}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label><input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.massEmailSelection" value="Q" id="Q" /> {{vm.vari[0].QUALITY_CONTACT}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label><input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.massEmailSelection" value="R" id="R" /> {{vm.vari[0].RATING_LETTER_CONTACT}}
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
                 </div>
-            </div>
-        </fieldset>
+            </fieldset>
+        </div>
     </div>
 </div>

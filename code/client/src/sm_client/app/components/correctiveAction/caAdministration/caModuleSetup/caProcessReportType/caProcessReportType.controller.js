@@ -1,4 +1,4 @@
-// LINT_TAG 312C25D3E43DDAAC544A88C7A230A81413F3DF3DF27A34F6D04D9C906DB2265A
+// LINT_TAG 8007603FCCA74693FA37D93D6DA3C17E3A5F7DAB6E9E74B02C47A0FA2116465B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -57,7 +57,7 @@ class CaProcessReportTypeController extends ComponentController {
     }
 
     dataModified() {
-        this.domain.isEditMode = true;
+        this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
 
@@ -232,7 +232,45 @@ class CaProcessReportTypeController extends ComponentController {
     cancelChanges() {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
-        this.scope.$broadcast('CANCEL_CA_PROCESS_REPORT_TYPE_CHANGES');
+        this.scope.$broadcast('CA_PROCESS_REPORT_TYPE_RECORD_CHANGED');
+    }
+
+    checkShouldPreventStateChange() {
+        let shouldPreventStateChange = false;
+        let goingToState = super.getGoingToState();
+        let caProcessReportTabList = [
+            'caProcessReportTypeIntroduction',
+            'caProcessReportTypeGeneral',
+            'caProcessReportTypeBodyAndClosing'
+        ];
+        if(caProcessReportTabList.indexOf(this.name) != -1) {
+            let allowedState = [
+                'app.caprocessreporttype.caprocessreporttypeintroduction',
+                'app.caprocessreporttype.caprocessreporttypegeneral',
+                'app.caprocessreporttype.caprocessreporttypebodyandclosing'
+            ];
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

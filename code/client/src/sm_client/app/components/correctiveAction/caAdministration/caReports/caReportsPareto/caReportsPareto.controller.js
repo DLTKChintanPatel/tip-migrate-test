@@ -1,4 +1,4 @@
-// LINT_TAG 326D44E2021E8AB4AF62BCD89E4275C44C2EBD9674CAFFF7B3DC2B2AC16F6488
+// LINT_TAG CFD1C58EBC3990BD6535616CAB36DB1EACA8A240C095AF5E27B85B5745C9056B
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -15,6 +15,7 @@ import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumb
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class caReportsParetoController extends caReportsController {
     constructor(caReportsParetoService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -40,6 +41,20 @@ class caReportsParetoController extends caReportsController {
     }
 
     activate(){
+        this.caNumberMRUValues = this.dataService.getMRUList('caNumberMRU');
+        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
+        this.commodityCodeMRUValues = this.dataService.getMRUList('commodityCodeMRU');
+        this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
+        this.locationMRUValues = this.dataService.getMRUList('locationMRU');
+        this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
+        this.customerNumberMRUValues = this.dataService.getMRUList('customerNumberMRU');
+        this.contractMRUValues = this.dataService.getMRUList('contractMRU');
+        this.factoryCodeMRUValues = this.dataService.getMRUList('factoryCodevMRU');
+        this.assignedToMRUValues = this.dataService.getMRUList('assignedToMRU');
+        this.projectMRUValues = this.dataService.getMRUList('projectMRU');
+        this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
+        this.workCenterMRUValues = this.dataService.getMRUList('workCenterMRU');
+
         $('#date-created').daterangepicker({ startDate: this.record.dateCreatedFrom, endDate: this.record.dateCreatedTo });
 
         this.caTypes = [];
@@ -56,6 +71,7 @@ class caReportsParetoController extends caReportsController {
     }
 
     triggerReport(){
+        this.updateMRUs();
         this.downloadReport();
     }
 
@@ -96,6 +112,48 @@ class caReportsParetoController extends caReportsController {
 
             form.appendChild( hiddenField );
         } );
+    }
+
+    updateMRUs () {
+        if(this.record.caPn) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.caPn);
+        }
+        if(this.record.caSupplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.record.caSupplier);
+        }
+        if(this.record.caContract) {
+            this.dataService.addMRUEntry('contractMRU', this.record.caContract);
+        }
+        if(this.record.caWhoResp) {
+            this.dataService.addMRUEntry('assignedToMRU', this.record.caWhoResp);
+        }
+        if(this.record.caProject) {
+            this.dataService.addMRUEntry('projectMRU', this.record.caProject);
+        }
+        if(this.record.caProgramcode) {
+            this.dataService.addMRUEntry('programCodeMRU', this.record.caProgramcode);
+        }
+        if(this.record.canumber) {
+           this.dataService.addMRUEntry('caNumberMRU', this.record.canumber);
+        }
+        if(this.record.caCommodity) {
+            this.dataService.addMRUEntry('commodityCodeMRU', this.record.caCommodity);
+        }
+        if(this.record.caPo) {
+            this.dataService.addMRUEntry('poNumberMRU', this.record.caPo);
+        }
+        if(this.record.caLocation) {
+            this.dataService.addMRUEntry('locationMRU', this.record.caLocation);
+        }
+        if(this.record.customerNumber) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.record.customerNumber);
+        }
+        if(this.record.caFactoryCode) {
+            this.dataService.addMRUEntry('factoryCodevMRU', this.record.caFactoryCode);
+        }
+        if(this.record.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
+        }
     }
 
     prepParamsForReport () {
@@ -154,7 +212,7 @@ class caReportsParetoController extends caReportsController {
         this.record.groupBy = "partNumber";
         this.record.minPareto = 0;
         //this.record.reportOption = "D";
-        this.record.showBlank = true;
+        this.record.showBlank = false;
         //this.record.includeInactive = "F";
         this.record.caStatus = [
             {value: 'NEW', text:'{{vm.vari[0].NEW_CA_MULTI_SELECT}}'},
@@ -167,7 +225,7 @@ class caReportsParetoController extends caReportsController {
         ];
     }
 
-    allOpen() {
+    allOpenCaStatus() {
         this.record.caStatus = [
             {value: 'NEW', text:'{{vm.vari[0].NEW_CA_MULTI_SELECT}}'},
             {value: 'WCA', text:'{{vm.vari[0].WCA_MULTI_SELECT}}'},
@@ -175,6 +233,10 @@ class caReportsParetoController extends caReportsController {
             {value: 'WFL', text:'{{vm.vari[0].WFL_MULTI_SELECT}}'},
             {value: 'WCL', text:'{{vm.vari[0].WCL_MULTI_SELECT}}'}
         ];
+    }
+
+    clearCaStatus() {
+        this.record.caStatus = [];
     }
 
     minQuantity(){
@@ -193,7 +255,9 @@ class caReportsParetoController extends caReportsController {
 
     locationFindFormGridClickOK(data) {
         angular.element('#locationQuery').modal('hide');
-        this.record.caLocation = data[0].locateCode;
+        if(selectedRow && selectedRow[0] && selectedRow[0].locateCode) {
+            this.record.caLocation = selectedRow[0].locateCode;
+        }
     }
 
     openPartFind () {
@@ -203,7 +267,7 @@ class caReportsParetoController extends caReportsController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData[0].partNumber){
+        if(rowData && rowData[0] && rowData[0].partNumber){
             this.record.caPn = rowData[0].partNumber;
         }
     }
@@ -215,7 +279,9 @@ class caReportsParetoController extends caReportsController {
 
     programFindFormGridClickOK ( selectedRow ) {
         angular.element( '#programQuery' ).modal( 'hide' );
-        this.record.caProgramcode = selectedRow[0].programCode;
+        if(selectedRow && selectedRow[0] && selectedRow[0].programCode) {
+            this.record.caProgramcode = selectedRow[0].programCode;
+        }
     }
 
     openFactoryFindForm () {
@@ -225,7 +291,9 @@ class caReportsParetoController extends caReportsController {
 
     factoryFindFormGridClickOK ( selectedRow ) {
         angular.element( '#factoryQuery' ).modal( 'hide' );
-        this.record.caFactoryCode = selectedRow[0].factoryCode;
+        if(selectedRow && selectedRow[0] && selectedRow[0].factoryCode) {
+            this.record.caFactoryCode = selectedRow[0].factoryCode;
+        }
     }
 
     openProjectFindForm () {
@@ -235,7 +303,9 @@ class caReportsParetoController extends caReportsController {
 
     projectFindFormGridClickOK ( selectedRow ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
-        this.record.caProject = selectedRow[0].project;
+        if(selectedRow && selectedRow[0] && selectedRow[0].project) {
+            this.record.caProject = selectedRow[0].project;
+        }
     }
 
     openContractFindForm () {
@@ -245,7 +315,9 @@ class caReportsParetoController extends caReportsController {
 
     contractFindFormGridClickOK ( selectedRow ) {
         angular.element( '#contractQuery' ).modal( 'hide' );
-        this.record.caContract = selectedRow[0].contract;
+        if(selectedRow && selectedRow[0] && selectedRow[0].contract) {
+            this.record.caContract = selectedRow[0].contract;
+        }
     }
 
     openCommodityFindForm () {
@@ -255,7 +327,9 @@ class caReportsParetoController extends caReportsController {
 
     commodityFindFormGridClickOK ( selectedRow ) {
         angular.element( '#commodityQuery' ).modal( 'hide' );
-        this.record.caCommodity = selectedRow[0].commRefNum;
+        if(selectedRow && selectedRow[0] && selectedRow[0].commRefNum) {
+            this.record.caCommodity = selectedRow[0].commRefNum;
+        }
     }
     
     openReceiverFindForm () {
@@ -265,7 +339,9 @@ class caReportsParetoController extends caReportsController {
 
     receiverFindFormGridClickOK ( selectedRow ) {
         angular.element( '#receiverQuery' ).modal( 'hide' );
-        this.record.caRecNum = selectedRow[0].receiverNum;
+        if(selectedRow && selectedRow[0] && selectedRow[0].receiverNum) {
+            this.record.caRecNum = selectedRow[0].receiverNum;
+        }
     }
 
     openDepartmentFindForm () {
@@ -275,7 +351,9 @@ class caReportsParetoController extends caReportsController {
 
     departmentFindFormGridClickOK ( selectedRow ) {
         angular.element( '#departmentQuery' ).modal( 'hide' );
-        this.record.caDeptResp = selectedRow[0].deptNumber;
+        if(selectedRow && selectedRow[0] && selectedRow[0].deptNumber) {
+            this.record.caDeptResp = selectedRow[0].deptNumber;
+        }
     }
 
     openPoNumberFindForm () {
@@ -285,7 +363,9 @@ class caReportsParetoController extends caReportsController {
 
     poNumberFindFormGridClickOK ( selectedRow ) {
         angular.element( '#poNumberQuery' ).modal( 'hide' );
-        this.record.caPo = selectedRow[0].poNumber;
+        if(selectedRow && selectedRow[0] && selectedRow[0].poNumber) {
+            this.record.caPo = selectedRow[0].poNumber;
+        }
     }
 
     openSupplierFindForm () {
@@ -295,7 +375,9 @@ class caReportsParetoController extends caReportsController {
 
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
-        this.record.caSupplier = selectedRow.supplierNumber;
+        if(selectedRow && selectedRow.supplierNumber) {
+            this.record.caSupplier = selectedRow.supplierNumber;
+        }
     }
 
     openCustomerFindForm () {
@@ -305,7 +387,9 @@ class caReportsParetoController extends caReportsController {
 
     customerFindFormGridClickOK ( selectedRow ) {
         angular.element( '#customerQuery' ).modal( 'hide' );
-        this.record.customerNumber = selectedRow[0].customer;
+        if(selectedRow && selectedRow[0] && selectedRow[0].customer) {
+            this.record.customerNumber = selectedRow[0].customer;
+        }
     }
 
     openWorkCenterFindForm () {
@@ -315,7 +399,24 @@ class caReportsParetoController extends caReportsController {
 
     workCenterFindFormGridClickOK ( selectedRow ) {
         angular.element( '#workCenterQuery' ).modal( 'hide' );
-        this.record.workCenter = selectedRow.workCenter;
+        if(selectedRow && selectedRow.workCenter) {
+            this.record.workCenter = selectedRow.workCenter;
+        }
+    }
+
+    openPersonApprovalGroupFindForm(){
+        openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+    }
+
+    approvalGroupFindFormGridClickOK(selectedRow){
+        angular.element('#findAssigneeModel').modal('hide');
+        if(selectedRow && selectedRow[0]) {
+            if(selectedRow[0].apprGrp || selectedRow[0].description) {
+                this.record.caWhoResp = selectedRow[0].apprGrp;
+            } else if(selectedRow[0].loginId) {
+                this.record.caWhoResp = selectedRow[0].loginId;
+            }
+        }
     }
 }
 

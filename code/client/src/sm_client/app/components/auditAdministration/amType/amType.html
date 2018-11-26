@@ -81,9 +81,39 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_activation" ng-attr-title="{{vm.vari[0].CRITERIA}}" class="inner_tab wrap-label" ui-sref="app.amtype.amtypecriteria" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].CRITERIA}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_activation" ng-attr-title="{{vm.vari[0].POP_UP}}" class="inner_tab wrap-label" ui-sref="app.amtype.amtypepopup" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].POP_UP}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_activation" ng-attr-title="{{vm.vari[0].CA_TYPE_RELATION}}" class="inner_tab wrap-label" ui-sref="app.amtype.amtypecatyperelation" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].CA_TYPE_RELATION}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_activation" ng-attr-title="{{vm.vari[0].ESCALATION}}" class="inner_tab wrap-label" ui-sref="app.amtype.amtypeescalation" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].ESCALATION}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
                 <a id="tab_0" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.amtype.amtypeuiconfig.identification"
                     aria-controls="" role="tab">
                     {{vm.vari[0].UI_CONFIG}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_activation" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-label" ui-sref="app.amtype.amtypecomments" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].COMMENTS}}
                 </a>
             </li>
         </ul>
