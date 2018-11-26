@@ -1,4 +1,4 @@
-// LINT_TAG 1CEDF0776DCE8DA48099A3A363F3A1ADF7AC08E05CAB7E76649CEF8FC496FE93
+// LINT_TAG F4236454B6B9C7795FEA3818DAB733A116C6CD57B635B2DE94DBFB9A76D62329
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4454,20 +4454,11 @@ class DataService {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
 
-    getRiCriteriaPreview(params) {
-        return this.doPut("ri/getRiCriteriaPreview", params);
-    }
-
-    getRiCommonCriteriaList(params) {
-        return this.doPut("/ri/commonCriteriaQuery", params);
-    }
-
     getRiCriteriaList(params) {
-        return this.doPut("/ri/getRiCriteriaList", params);
+        return this.doPut("ri/getRiCriteriaList", params);
     }
-
-    getCommCritDescriptionListsData(){
-        return this.doPut("/ri/getCommonCritDetailDropDownInfo", params);
+    saveRiCriterialList(params) {
+        return this.doPut("ri/saveRiCriteriaList", params);
     }
 
     getPartFamilies(params) {
@@ -4721,8 +4712,20 @@ class DataService {
         return this.doPut('audit/getAmTypeToCaTypeList', params);
     }
 
+    updateAmTypeToCaType(params) {
+        return this.doPut('audit/updateAmTypeToCaType', params);
+    }
+
     getRiSetup(params) {
         return this.doPut('ri/getRiSetup',params);
+    }
+
+    saveRiSetup(params) {
+        return this.doPut('ri/saveRiSetup', params);
+    }
+
+    getRiSetupVersion(params) {
+        return this.doPut('ri/getRiSetupVersion', params);
     }
 
     static factory ( $q, $http, restService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 86597EC4D535421719DD9EC06E3A485853BC87CE645D7BA2FD29999D05FF5CB8
+// LINT_TAG 63F18F4B4802484DC869B19E61DA3BCF90352C38B6C91723D15D3F27951924E3
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -66,7 +66,7 @@ import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation'
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
-import './riAdministration/moduleSetup/riParameters/riParameters.js';
+import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
@@ -80,6 +80,9 @@ import 'angularjs-dropdown-multiselect';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 //import keyWord from './codeMaintenance/keyWord/keyWord';
 // import keyWord from './codeMaintenance/keyWord/keyWord';
+import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
+import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
+import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -151,8 +154,10 @@ export default angular.module( 'app.components', [
     'app.amcommoncriteria',
     'app.amspecificcriteria',
     'app.riparameters',
-    'app.ricommoncriteria'
-
+    'app.ricommoncriteria',
+    riPriorityByPartNumber.name,
+    riPriorityByPoLineNumber.name,
+    riPriorityByProject.name
 ] )
     .controller( 'ComponentController', ComponentController );
 

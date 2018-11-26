@@ -9,11 +9,11 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].UPDATE_SUPPLIER_SURVEY_RESULTS}}">{{vm.vari[0].UPDATE_SUPPLIER_SURVEY_RESULTS}}</legend>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <input type="radio" ng-model="vm.domain.currentSelectedRecord.VUpdateResults" value=""/>
+                                    <input type="radio" ng-model="vm.domain.currentSelectedRecord.VUpdateResults" value="M"/>
                                     <label>{{vm.vari[0].MANUAL}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="radio" ng-model="vm.domain.currentSelectedRecord.VUpdateResults" value=""/>
+                                    <input type="radio" ng-model="vm.domain.currentSelectedRecord.VUpdateResults" value="A"/>
                                     <label>{{vm.vari[0].AUTOMATIC}}</label>
                                 </div>
                             </div>
@@ -26,7 +26,7 @@
                         <div class="row">
                             <div class="col-sm-3">
                                 <input type="text" class="form-control"
-                                    ng-model="vm.domain.currentSelectedRecord.VPercentage"
+                                    ng-model="vm.domain.currentSelectedRecord.vpercentage"
                                     ng-disabled="vm.isScreenReadOnly"
                                     ng-change="vm.dataChanged()"
                                     ng-class="{'required-field': vm.element.drawRedBorder}"
@@ -34,7 +34,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <select class="form-control"
-                                    ng-model="vm.domain.currentSelectedRecord.VLowRating"
+                                    ng-model="vm.domain.currentSelectedRecord.vlowRating"
                                     ng-change="vm.dataChanged()"
                                     ng-disabled="vm.isScreenReadOnly"
                                 >
@@ -50,7 +50,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <select class="form-control"
-                                    ng-model="vm.domain.currentSelectedRecord.VHiRating"
+                                    ng-model="vm.domain.currentSelectedRecord.vhiRating"
                                     ng-change="vm.dataChanged()"
                                     ng-disabled="vm.isScreenReadOnly"
                                 >

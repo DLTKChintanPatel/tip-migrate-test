@@ -15,8 +15,8 @@
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
-                        <input type="text" 
-                            ng-model="vm.domain.currentSelectedRecord.typeDesc" class="form-control"
+                        <input type="text" class="form-control"
+                            ng-model="vm.domain.currentSelectedRecord.typeDesc"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-change="vm.dataChanged()"
                             ng-class="{'required-field': vm.element.drawRedBorder}"

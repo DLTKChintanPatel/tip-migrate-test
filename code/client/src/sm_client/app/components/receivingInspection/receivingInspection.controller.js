@@ -1,4 +1,4 @@
-// LINT_TAG D917AEB05D045E59BF9D351C09F40D5AEBC02764DAA3DAEA7D5682A17526B136
+// LINT_TAG 4EC98A8567FADF694174B1BC78888B9334AD682E1BA5A240699F0A5143BAAE8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -129,9 +129,20 @@ class ReceivingInspectionController extends ComponentController {
 
     doFocus() {
         if (this.domain.focusId) { //set focus for validation.
-            $('#' + this.domain.focusId).focus();
+            $('#' + this.domain.focusId + this.domain.suffixFocusId).focus();
             this.domain.focusId = "";
         }
+    }
+
+    getSiteCode(supplier) {
+        if (this.userData.restrictSupplier) {
+            let siteCodeList = [];
+            for (var i in this.userData.supplierSiteCodeMap[supplier]) {
+                siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
+            }
+            return siteCodeList;
+        }
+        return [];
     }
 
 }
