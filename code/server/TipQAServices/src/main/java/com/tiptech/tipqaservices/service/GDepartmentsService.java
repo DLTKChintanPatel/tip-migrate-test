@@ -1,3 +1,4 @@
+// LINT_TAG 71F25C3CD0E9DBB21B4C64B4975059C98396B85F833A48158FBB0761EBFD4EA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,18 +6,9 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GDepartmentsDAO;
-import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
-import com.tiptech.tipqadatamodel.dao.GSetupDAO;
-import com.tiptech.tipqadatamodel.dao.UserDAO;
-import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
-import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
-import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.GDepartmentsListResponseDTO;
 import com.tiptech.tipqaservices.dto.GDepartmentsRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -40,35 +32,35 @@ public class GDepartmentsService {
     
     final static Logger logger = LogManager.getLogger(GDepartmentsService.class);
     
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
+//    @Autowired
+//    private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
     private BusinessUnitService businessUnitService;
 
-    @Autowired
-    private DateUtils dateUtils;
+//    @Autowired
+//    private DateUtils dateUtils;
     
     @Autowired
     private GDepartmentsDAO gDepartmentsDAO;
     
-    @Autowired
-    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
-    
-    @Autowired
-    private GSetupDAO gSetupDAO;
-    
-    @Autowired
-    private UserDAO userDAO;
-    
-    @Autowired
-    private UserInfo userInfo;
-
-    @Autowired
-    private UserService userService;
-    
-    @Autowired
-    private AccessControlDAO accessControlDao;
+//    @Autowired
+//    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
+//    
+//    @Autowired
+//    private GSetupDAO gSetupDAO;
+//    
+//    @Autowired
+//    private UserDAO userDAO;
+//    
+//    @Autowired
+//    private UserInfo userInfo;
+//
+//    @Autowired
+//    private UserService userService;
+//    
+//    @Autowired
+//    private AccessControlDAO accessControlDao;
     
     
     public ResultDTO updateGDepartments(GDepartmentsRequestDTO req) throws Throwable {

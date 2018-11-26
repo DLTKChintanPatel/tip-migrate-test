@@ -1,4 +1,4 @@
-// LINT_TAG 8DAB4913F9DD4EE497D174D45AD32C3D68DE0F2A041172B31E7C80EDB013FBEB
+// LINT_TAG E009B773B79CAB81EB36D5442D1A83B242482145AF113FE2C0B4D7F5FFB47542
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,7 @@ public class GtFedSupplyClassRequestDTO extends BaseRequestDTO{
      private String fedSupplyClass;
      private String fedSupplyClassDesc;
      private String businessUnit;
-     private String RStatus;
+     private String status;
      private boolean isNew;
 
     public String getFedSupplyClass() {
@@ -42,13 +42,15 @@ public class GtFedSupplyClassRequestDTO extends BaseRequestDTO{
         this.businessUnit = businessUnit;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
+
+    
 
     public boolean isIsNew() {
         return isNew;

@@ -1,4 +1,4 @@
-// LINT_TAG 3E06518ED3A749AACB3786C7158EABDDA40D1CB364BC63EBC832F1539D767F74
+// LINT_TAG D070ED6E192FF04FCE33EEC4C96D8BE4E577149D072AA5254659D9FC42CB43EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,7 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
     private String caPn;
     private String caCommodity;
     private String caLocation;
-    private String whoModified;
+    private String caWhoResp;
     private String caDeptResp;
     private String caRecNum;
     private String caPo;
@@ -50,13 +50,11 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
     private Long minPareto;
     
     //report options
-    private String reportOption;
-    private String reportStyle;
     private String paretoOption;
     private String groupBy;
     
     private boolean showBlank;
-    private String includeInactive;
+//    private String includeInactive;
     private String dateTo;
     private String dateFrom;
 
@@ -116,12 +114,12 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
         this.caLocation = caLocation;
     }
 
-    public String getWhoModified() {
-        return whoModified;
+    public String getCaWhoResp() {
+        return caWhoResp;
     }
 
-    public void setWhoModified(String whoModified) {
-        this.whoModified = whoModified;
+    public void setCaWhoResp(String caWhoResp) {
+        this.caWhoResp = caWhoResp;
     }
 
     public String getCaDeptResp() {
@@ -236,22 +234,6 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
         this.minPareto = minPareto;
     }
 
-    public String getReportOption() {
-        return reportOption;
-    }
-
-    public void setReportOption(String reportOption) {
-        this.reportOption = reportOption;
-    }
-
-    public String getReportStyle() {
-        return reportStyle;
-    }
-
-    public void setReportStyle(String reportStyle) {
-        this.reportStyle = reportStyle;
-    }
-
     public String getParetoOption() {
         return paretoOption;
     }
@@ -276,13 +258,13 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
         this.showBlank = showBlank;
     }
 
-    public String getIncludeInactive() {
-        return includeInactive;
-    }
-
-    public void setIncludeInactive(String includeInactive) {
-        this.includeInactive = includeInactive;
-    }
+//    public String getIncludeInactive() {
+//        return includeInactive;
+//    }
+//
+//    public void setIncludeInactive(String includeInactive) {
+//        this.includeInactive = includeInactive;
+//    }
 
     public String getDateTo() {
         return dateTo;

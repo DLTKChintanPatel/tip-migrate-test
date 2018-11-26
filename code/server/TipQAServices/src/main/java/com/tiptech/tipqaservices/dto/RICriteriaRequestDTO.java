@@ -1,7 +1,9 @@
-// LINT_TAG 7571B8B0764B8FA643E16914BD116D199468DC5C9AFF533EAB6068E848079047
+// LINT_TAG 847E21583AFCC8220F349E1AF6D1D5EE8EF378D55C5D971BDA7E899F141D6E1B
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
+import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 
 /**
@@ -14,26 +16,29 @@ public class RICriteriaRequestDTO extends RequestDTO {
     private Long risn;
     private boolean initialize;
     private boolean preview;
-    
+
+    private String partRevision;
+    private String manufacturer;
     private String factoryCode;
     private String location;
+    private String supplier;
+    private String siteCode;
+    private String iitype;
     private String reinspect;
-    
-    private String receiverNum ;
-    private String iitype ;
-    private String partNumber ;
-    private String partRevision ;
-    private String partGroup ;
-    private String poNumber ;
-    private String lineNumber ;
-    private String commRefNum ;
-    private String supplier ;
-    private String siteCode ;
-    private String manufacturer ;
-    private String partFamily ;
-    private String lotQty ;
-    private String customerNumber ;
+    private List<RiTransact> serialList;
+
+    private String receiverNum;
+    private String partNumber;
+    private String partGroup;
+    private String poNumber;
+    private String lineNumber;
+    private String commRefNum;
+    private String partFamily;
+    private String lotQty;
+    private String customerNumber;
     private String warehouse;
+
+    private List<String> userAcceptedWarnings;
 
     public RICriteriaRequestDTO() {
     }
@@ -61,7 +66,7 @@ public class RICriteriaRequestDTO extends RequestDTO {
     public void setInitialize(boolean initialize) {
         this.initialize = initialize;
     }
-    
+
     public boolean isPreview() {
         return preview;
     }
@@ -212,6 +217,22 @@ public class RICriteriaRequestDTO extends RequestDTO {
 
     public void setWarehouse(String warehouse) {
         this.warehouse = warehouse;
+    }
+
+    public List<RiTransact> getSerialList() {
+        return serialList;
+    }
+
+    public void setSerialList(List<RiTransact> serialList) {
+        this.serialList = serialList;
+    }
+
+    public List<String> getUserAcceptedWarnings() {
+        return userAcceptedWarnings;
+    }
+
+    public void setUserAcceptedWarnings(List<String> userAcceptedWarnings) {
+        this.userAcceptedWarnings = userAcceptedWarnings;
     }
 
     @Override

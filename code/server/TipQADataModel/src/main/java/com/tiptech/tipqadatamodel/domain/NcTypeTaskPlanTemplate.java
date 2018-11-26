@@ -1,4 +1,4 @@
-// LINT_TAG 385B6627E4844DA592724CDB88EA99F20BB144704631D4531812F74D97BE6211
+// LINT_TAG 15782C783E16C98D108293BE747E797C3B24F027D6A52AF3EB1739606A66A93
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -62,6 +62,9 @@ public class NcTypeTaskPlanTemplate  extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+
+
 
 }
 

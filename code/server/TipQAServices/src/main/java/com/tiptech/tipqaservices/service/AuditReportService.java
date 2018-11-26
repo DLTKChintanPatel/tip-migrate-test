@@ -1,4 +1,4 @@
-// LINT_TAG E9400C08BD7A12399844BB3F891A8F1D2F42C9877A7FA5754301A1E869A65E37
+// LINT_TAG CB4A714B014DFF0009B48AEF75C2DD67225DE9D487081F867E3216D0CB8A99B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -164,7 +164,7 @@ public class AuditReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "AM to CA Relation.pdf");
+        reportService.exportToPdf(jasperPrint, response, "Audit Completion.pdf");
         
         return response;
    
@@ -173,10 +173,14 @@ public class AuditReportService {
     private List<AuditCompletionDetailGroupsDTO>  fillCompletionDetailData(AuditCompletionReportDTO request){
         List<AuditCompletionDetailGroupsDTO>  response = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response = auditDAO.auditCompletionAuditsReport(request, businessUnits, userInfo.getLoginId());
-//        for(AuditCompletionDetailGroupsDTO tempGroup : response){
-//            
-//        }
+        List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, businessUnits, userInfo.getLoginId());
+        for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
+            AuditCompletionDetailGroupsDTO amsnResult = new AuditCompletionDetailGroupsDTO();
+            amsnResult.setCount(tempGroup.getCount());
+            amsnResult.setGroupBy(tempGroup.getGroupBy());
+            amsnResult.setAudits(auditDAO.auditCompletionReport(request, tempGroup.getGroupBy(), businessUnits, userInfo.getLoginId()));
+            response.add(amsnResult);
+        }
         return response;
     }
     

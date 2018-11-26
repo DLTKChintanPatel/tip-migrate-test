@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2018-11-07T13:27:25 -->
+<!-- 2018-11-20T17:15:13 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncPareto" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
@@ -40,19 +40,19 @@
 					<dataSourceExpression><![CDATA[$P{caLateLetterDataSource}]]></dataSourceExpression>
 					<subreportExpression><![CDATA["caLateLetterSubreport.jasper"]]></subreportExpression>
 				</subreport>
-				<textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement x="0" y="35" width="555" height="35" uuid="75de04bf-e693-4ec3-a636-aa7da15d93c1"/>
 					<textFieldExpression><![CDATA[$P{close}]]></textFieldExpression>
 				</textField>
-				<textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement x="0" y="80" width="555" height="20" uuid="d56ee957-6c2d-4d81-8af4-b18460affe06"/>
-					<textFieldExpression><![CDATA[$P{compClose}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$P{compClose} != null && !$P{compClose}.equals("") ? $P{compClose} + "," : ""]]></textFieldExpression>
 				</textField>
-				<textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement x="0" y="130" width="555" height="20" uuid="9217dda5-1ad0-4fb5-9b60-4e898db01bbb"/>
 					<textFieldExpression><![CDATA[$P{author}]]></textFieldExpression>
 				</textField>
-				<textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement x="0" y="150" width="555" height="20" uuid="ca8711de-921b-4aeb-9de0-e262b02ec7d7"/>
 					<textFieldExpression><![CDATA[$P{authTitle}]]></textFieldExpression>
 				</textField>
@@ -60,38 +60,38 @@
 		</groupHeader>
 	</group>
 	<title>
-		<band height="342" splitType="Stretch">
+		<band height="226" splitType="Stretch">
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="0" y="80" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement x="0" y="0" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="0" y="100" width="555" height="27" uuid="4254fcb7-465a-4bfc-a5f0-2be54d4a332f"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="20" width="555" height="20" uuid="7147d4d9-b7aa-493d-9db1-5d330da8c290"/>
 				<textFieldExpression><![CDATA[$P{addressLine1}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="0" y="127" width="555" height="53" uuid="540e645c-f3b3-4c8c-bf57-139ff6993a0e"/>
-				<textFieldExpression><![CDATA[$P{addressLine2}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="0" y="180" width="555" height="40" uuid="c132f0ca-01d7-4099-8830-0c8dfbcd6bb0"/>
-				<textFieldExpression><![CDATA[$P{addressLine3}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="0" y="220" width="555" height="20" uuid="7147d4d9-b7aa-493d-9db1-5d330da8c290"/>
-				<textFieldExpression><![CDATA[$P{attention}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="0" y="240" width="555" height="20" uuid="c75ab136-c525-4398-80a1-54bbaaf88b43"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="130" width="555" height="20" uuid="c75ab136-c525-4398-80a1-54bbaaf88b43"/>
 				<textFieldExpression><![CDATA[$P{subjectLine}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="0" y="260" width="555" height="20" uuid="2b4d7c76-ca31-4fa1-8447-8b1be29720c2"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="150" width="555" height="20" uuid="2b4d7c76-ca31-4fa1-8447-8b1be29720c2"/>
 				<textFieldExpression><![CDATA[$P{salutation}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="0" y="280" width="555" height="53" uuid="c6aebc8a-dfe3-4836-aa9b-0307161a36f6"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="170" width="555" height="53" uuid="c6aebc8a-dfe3-4836-aa9b-0307161a36f6"/>
 				<textFieldExpression><![CDATA[$P{intro}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="110" width="555" height="20" uuid="7de296e2-380c-4955-8a2b-a6e433e9c2fe"/>
+				<textFieldExpression><![CDATA[$P{attention}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="40" width="555" height="20" uuid="307b3710-cc32-473f-89b7-c79b140bbb58"/>
+				<textFieldExpression><![CDATA[$P{addressLine2}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="60" width="555" height="20" uuid="33bd7438-d48b-41de-9ffa-c90109325ed3"/>
+				<textFieldExpression><![CDATA[$P{addressLine3}]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>

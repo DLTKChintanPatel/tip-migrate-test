@@ -1,4 +1,4 @@
-// LINT_TAG AD8C664CA98B4C8D73FE28491135762BE4109CFC5C894DA54C5A1EC5F4F58F59
+// LINT_TAG F63822A8341DB0F148D0FC82667E3CECCC509D438C0545397BD40468B0BCE025
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,7 @@ public class GtIndustrialSecClassRequestDTO extends BaseRequestDTO{
     private String industrialSecClass;
      private String industrialSecClassDesc;
      private String businessUnit;
-     private String RStatus;
+     private String status;
      private boolean isNew;
 
     public String getIndustrialSecClass() {
@@ -42,13 +42,15 @@ public class GtIndustrialSecClassRequestDTO extends BaseRequestDTO{
         this.businessUnit = businessUnit;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
+
+    
 
     public boolean isIsNew() {
         return isNew;

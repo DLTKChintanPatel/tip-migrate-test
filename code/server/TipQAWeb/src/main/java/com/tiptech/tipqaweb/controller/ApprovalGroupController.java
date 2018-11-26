@@ -1,4 +1,4 @@
-// LINT_TAG F99A2690DBD8FB2DD3EB9D428A3CE5A9A99E7E7A8292C10BFF4AB89D9DD0039E
+// LINT_TAG 89A87CFEECBA6DD18A6CE68583BFE7CADB674BC3603F30995C2AC21E65EEC17
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController(value = "ApprovalGroupController")
 public class ApprovalGroupController {
 
-    final static Logger logger = LogManager.getLogger(ApprovalGroupController.class);
+    final static Logger logger = LogManager.getLogger(NonconformanceListController.class);
 
     @Autowired
     private ApprovalGroupService approvalGroupService;

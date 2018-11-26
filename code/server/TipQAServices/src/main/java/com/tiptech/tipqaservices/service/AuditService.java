@@ -1,4 +1,4 @@
-// LINT_TAG B96096440AF06D3C453F1727EF3837B1B421FE6A7B8C49E784CC0B3C9FB0466F
+// LINT_TAG 125CC20F096C84F705DF455DD540D00A13E2BD42F00BBC6B855225E59ED8D928
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
@@ -41,7 +42,9 @@ import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
+import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
@@ -59,11 +62,15 @@ import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeFindFormResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCaTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCaTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
@@ -78,7 +85,9 @@ import com.tiptech.tipqadatamodel.dto.AuditSpecificCriteriaUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListRequestDTO;
@@ -144,6 +153,7 @@ import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -293,6 +303,9 @@ public class AuditService {
     
     @Autowired
     private GInspSkillLevelDAO gInspSkillLevelDAO;
+    
+    @Autowired
+    private CaTypeDAO caTypeDAO;
         
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
@@ -742,7 +755,7 @@ public class AuditService {
         
         AmTypeListResponseDTO response = new AmTypeListResponseDTO();
         try {
-            List<AmTypeDTO> amTypesResp = new ArrayList<>();
+            List<AmType> amTypesResp = new ArrayList<>();
             List<AmType> auditTypes = new ArrayList<>();
             List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
@@ -751,7 +764,7 @@ public class AuditService {
                 auditTypes = auditDAO.getAmTypeForViewing(buList, auditTypesToView, req.getAuditTypeCode(), req.getTypeDesc());
             }
             for (AmType amType : auditTypes) {
-                AmTypeDTO amTypeDto = new AmTypeDTO();
+                AmType amTypeDto = new AmType();
                 BeanUtils.copyProperties(amType, amTypeDto, PropertyHelper.getNullPropertyNames(auditTypes));
                 amTypesResp.add(amTypeDto);
             }
@@ -766,15 +779,17 @@ public class AuditService {
         
         AmTypeListResponseDTO resposne = new AmTypeListResponseDTO();
         try {
-            List<AmTypeDTO> amTypesResp = new ArrayList<>();
+            List<AmType> amTypesResp = new ArrayList<>();
             List<AmType> auditTypes = new ArrayList<>();
-            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-            List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
+            //Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+            List<String> auditTypesToEdit = securityDAO.getUserAMTypesEdit(businessUnit, businessUnitList, userInfo.getSecurityGroups());
+            //List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
             if (auditTypesToEdit != null && !auditTypesToEdit.isEmpty()) {
                 auditTypes = auditDAO.getAmTypeForEditing(businessUnit, auditTypesToEdit);
             }
             for (AmType amType : auditTypes) {
-                AmTypeDTO amTypeDto = new AmTypeDTO();
+                AmType amTypeDto = new AmType();
                 BeanUtils.copyProperties(amType, amTypeDto, PropertyHelper.getNullPropertyNames(auditTypes));
                 amTypesResp.add(amTypeDto);
             }
@@ -783,6 +798,13 @@ public class AuditService {
             resposne.setMessage(ex.getMessage());
         }
         return resposne;
+    }
+    
+    public AmTypeListResponseDTO getAuditTypeHistory(AuditTypeHistoryRequestDTO req){
+        AmTypeListResponseDTO response = new AmTypeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        response.setAmTypes(auditDAO.getAmTypeHist(req.getAuditTypeCode(), businessUnitList));
+        return response;
     }
     
     public List<AmAuditToPgrpTabDTO> loadDataIntoPgrpTabDTO(List<Object[]> req){
@@ -2681,6 +2703,131 @@ public class AuditService {
         AmTypeFindFormResponseDTO response = new AmTypeFindFormResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         response.setAuditTypeList(auditDAO.getAmType(req.getAuditTypeCode(), req.getTypeDesc(), businessUnitList));
+        return response;
+    }
+    
+    public AmTypeUpdateSaveResponseDTO updateSaveAmTypeRecord(AmTypeUpdateSaveRequestDTO request) throws Exception{
+        AmTypeUpdateSaveResponseDTO response = new AmTypeUpdateSaveResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        AmType amType = auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList);
+        //is new
+        if(request.getAmType().getAmTypePk()== 0){
+            List<AmType> histList = auditDAO.getAmTypeHist(request.getAmType().getAuditTypeCode(), businessUnitList);
+            if(histList.size() < 1){
+                AmType saveType = request.getAmType();
+                BeanUtils.copyProperties(request.getAmType(), saveType);
+                saveType.setTypeRev(1);
+                saveType.setRStatus("A");
+                saveType.setBusinessUnit(request.getBusinessUnit());
+                saveType.setWhoModified(userInfo.getLoginId());
+                saveType.setRevDate(dateUtils.getCurrentDBDate());
+                if (request.isMemoTextEdited()) {
+                    saveType.setCommentsMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveType.getCommentsMtsn()));
+                }
+                auditDAO.updateAmType(saveType, true, false, new AmType());
+                response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
+            }
+            //if current record is active
+            else if(amType != null && amType.getRStatus().equals("A")){
+                response.setMessage("DUPLICATE_AUDIT_TYPE_CODE_EXISTS");
+            }
+            else{
+                if(!isNullorEmpty(request.getHistReactivate())){
+                    //use history
+                    if(request.getHistReactivate().equals("true")){
+                        amType = new AmType();
+                        BeanUtils.copyProperties(histList.get(0), amType);
+                        AmType saveType = new AmType();
+                        BeanUtils.copyProperties(amType, saveType);
+                        saveType.setTypeRev(saveType.getTypeRev() + 1);
+                        saveType.setRStatus("A");
+                        saveType.setWhoModified(userInfo.getLoginId());
+                        saveType.setRevDate(dateUtils.getCurrentDBDate());
+                        auditDAO.updateAmType(saveType, false, false, amType);
+                        response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
+                    }else{
+                        AmType saveType = new AmType();
+                        BeanUtils.copyProperties(request.getAmType(), saveType);
+                        saveType.setTypeRev(amType.getTypeRev()+ 1);
+                        saveType.setRStatus("A");
+                        saveType.setBusinessUnit(request.getBusinessUnit());
+                        saveType.setWhoModified(userInfo.getLoginId());
+                        saveType.setRevDate(dateUtils.getCurrentDBDate());
+                        if (request.isMemoTextEdited()) {
+                            saveType.setCommentsMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveType.getCommentsMtsn()));
+                        }
+                        auditDAO.updateAmType(saveType, false, false, amType);
+                        response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
+                    }
+                }else{
+                   response.setMessage("USE_AM_TYPE_HISTORY"); 
+                }
+            }
+        }
+        else if(request.isIsDeleting()){
+            AmType saveType = new AmType();
+            BeanUtils.copyProperties(amType, saveType);
+            saveType.setRStatus("I");
+            saveType.setWhoModified(userInfo.getLoginId());
+            saveType.setRevDate(dateUtils.getCurrentDBDate());
+            auditDAO.updateAmType(saveType, false, true, saveType);
+        }
+        else{
+            AmType saveType = new AmType();
+            BeanUtils.copyProperties(request.getAmType(), saveType);
+            saveType.setRStatus("A");
+            saveType.setWhoModified(userInfo.getLoginId());
+            saveType.setRevDate(dateUtils.getCurrentDBDate());
+            saveType.setTypeRev(saveType.getTypeRev()+ 1);
+            if (request.isMemoTextEdited()) {
+                saveType.setCommentsMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveType.getCommentsMtsn()));
+            }
+            auditDAO.updateAmType(saveType, false, false, amType);
+            response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
+        }
+        return response;
+    }
+    
+    public AmTypeToCaTypeListResponseDTO getAmTypeToCaTypeList(AmTypeToCaTypeListRequestDTO req){
+        AmTypeToCaTypeListResponseDTO response = new AmTypeToCaTypeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<AmTypeCaTypeRel> relationData = auditDAO.getAmTypeToCaTypeList(req.getAmType(), businessUnitList);
+        for (AmTypeCaTypeRel temp : relationData ){
+            CaTypeRelationDTO relation = new CaTypeRelationDTO();
+            BeanUtils.copyProperties(temp, relation);
+            relation.setDescription(caTypeDAO.getCaType(businessUnitList, relation.getCaType()).getTypeDesc());  
+            response.addCaTypeList(relation);
+        }
+        return response;
+    }
+    
+    public AmTypeToCaTypeListResponseDTO updateAmTypeToCaType(UpdateAmTypeToCaTypeRequestDTO req) throws Exception{
+        AmTypeToCaTypeListResponseDTO response = new AmTypeToCaTypeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        AmTypeCaTypeRel relation = new AmTypeCaTypeRel();
+        BeanUtils.copyProperties(req.getCaType(), relation);
+        if(req.isIsDeleting()){
+            criteriaDAO.deleteObject(relation);
+        }else{
+            CaType catype = caTypeDAO.getCaType(businessUnits, relation.getCaType());
+            if(catype == null){
+              response.setMessage("ENTER_VALID_CA_TYPE");
+            } else{
+
+                if(!isNullorEmpty(relation.getBusinessUnit())){
+                    relation.setBusinessUnit(req.getBusinessUnit());
+                }
+                if(!isNullorEmpty(relation.getAmType())){
+                    relation.setAmType(req.getAuditType());
+                }
+
+                auditDAO.saveOrUpdate(relation);
+            }
+        }
+        if(isNullorEmpty(req.getMessage())){   
+           response = getAmTypeToCaTypeList(new AmTypeToCaTypeListRequestDTO(req.getAuditType())); 
+        }
+        
         return response;
     }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG A225A6B36860D345734CD26475266C7CD79946A02A4542B8E876714E4729FB9C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
-import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
 import java.util.List;
 import static java.util.Objects.isNull;

@@ -1,4 +1,4 @@
-// LINT_TAG E3CA6AB2B9343C82AE48B9B8303F6FD4DA8C8FC1298582E75B5C0264E0F95E3C
+// LINT_TAG 9069F0C2E9AAE02F9AF937C1570DCC760B638CDB63D0E3E1F03BFC12858A700
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,7 +44,7 @@ public class AuditCompletionReportDTO extends BaseRequestDTO{
 
     private String dateTo;
     private String dateFrom;
-
+    
     public Long getAmSn() {
         return amSn;
     }

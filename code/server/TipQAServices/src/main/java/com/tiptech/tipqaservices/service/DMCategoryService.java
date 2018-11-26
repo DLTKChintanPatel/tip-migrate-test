@@ -1,32 +1,17 @@
+// LINT_TAG 212E9CA98427CBBF0F27DFEE565AF64F29755FA7122E1FA5E6970A561982192F
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
-import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
-import com.tiptech.tipqadatamodel.dao.GSetupDAO;
-import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
-import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
-import com.tiptech.tipqadatamodel.domain.NcType;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
-import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
-import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
 import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
-import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
-import com.tiptech.tipqaservices.service.ApprovalGroupService;
-import com.tiptech.tipqaservices.service.BusinessUnitService;
-import com.tiptech.tipqaservices.service.UserInfo;
-import com.tiptech.tipqaservices.service.UserService;
 import java.util.HashSet;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -62,8 +47,8 @@ public class DMCategoryService {
     @Autowired
     private BusinessUnitService businessUnitService;
 
-    @Autowired
-    private DateUtils dateUtils;
+//    @Autowired
+//    private DateUtils dateUtils;
     
     @Autowired
     private DMCategoryDAO dmCategoryDAO;
@@ -71,20 +56,20 @@ public class DMCategoryService {
     @Autowired
     private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
     
-    @Autowired
-    private GSetupDAO gSetupDAO;
-    
-    @Autowired
-    private UserDAO userDAO;
-    
-    @Autowired
-    private UserInfo userInfo;
-
-    @Autowired
-    private UserService userService;
-    
-    @Autowired
-    private AccessControlDAO accessControlDao;
+//    @Autowired
+//    private GSetupDAO gSetupDAO;
+//    
+//    @Autowired
+//    private UserDAO userDAO;
+//    
+//    @Autowired
+//    private UserInfo userInfo;
+//
+//    @Autowired
+//    private UserService userService;
+//    
+//    @Autowired
+//    private AccessControlDAO accessControlDao;
     
     
     

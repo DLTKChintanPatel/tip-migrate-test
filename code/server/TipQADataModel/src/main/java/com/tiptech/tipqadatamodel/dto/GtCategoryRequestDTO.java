@@ -1,4 +1,4 @@
-// LINT_TAG 85738E90DE9710170322B1556A9747A56771C89A6008D1893F92713E31A42048
+// LINT_TAG E22C1BC082CE8F863C8E0EE11C275D4084CC50513661D873438B74D45AFC164A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,7 @@ public class GtCategoryRequestDTO extends BaseDTO {
 
     private String category;
     private String categoryDesc;
-    private String RStatus;
+    private String status;
     private String businessUnit;
     private boolean isNew;
 
@@ -34,12 +34,12 @@ public class GtCategoryRequestDTO extends BaseDTO {
         this.categoryDesc = categoryDesc;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public String getBusinessUnit() {
@@ -58,4 +58,10 @@ public class GtCategoryRequestDTO extends BaseDTO {
         this.isNew = isNew;
     }
 
+    @Override
+    public String toString() {
+        return "GtCategoryRequestDTO{" + "category=" + category + ", categoryDesc=" + categoryDesc + ", status=" + status + ", businessUnit=" + businessUnit + ", isNew=" + isNew + '}';
+    }
+
+    
 }

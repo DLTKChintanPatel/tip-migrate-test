@@ -1,10 +1,14 @@
-// LINT_TAG B6237A2F31F18A6C4E56046BA846531EAEB593CDC4F1DC6217E5994DECF4956E
+// LINT_TAG 2BF6EFD579F05C0856633DA859E7C2FD341A1C86DC6AFC07E176EAF2B60586A4
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqaservices.dto.InfoDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.InforDrilldownResponseDTO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPROVAL_GROUP_LOGIN_REL;
@@ -36,6 +40,12 @@ public class InfoDrilldownService {
     @Autowired
     private BusinessUnitService businessUnitService;
     
+    @Autowired
+    private ItemDAO itemDAO;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
+    
     final static Logger logger = LogManager.getLogger(InfoDrilldownService.class);
  
     public InforDrilldownResponseDTO getInfoDrilldown(InfoDrilldownRequestDTO request) throws Exception {
@@ -56,7 +66,13 @@ public class InfoDrilldownService {
                 response.setItems(getSupervisorInfo(request));
                 break;
 //            case ITEMMASTER:
-//                break;               
+//                break;  
+            case PARTNUMBER:
+                response.setItems(getPartNumberInfo(request));
+                break;
+            case WORKORDER:
+                response.setItems(getWorkOrderInfo(request));
+                break;
             default:  
                 String err = "Unsupported Drilldown Type was passed into getInfoDrilldown() : Type = " + request.getDrilldownType().toString();
                 logger.error(err);
@@ -196,5 +212,58 @@ public class InfoDrilldownService {
             response.put("INSPECTION_STAMP", (String) temp[4]);
         }
         return response;
-    }            
+    }   
+    
+     private Map<String, String> getPartNumberInfo(InfoDrilldownRequestDTO request) {
+         Map<String,String> response = new LinkedHashMap();
+         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+         GItemMaster item = itemDAO.getItemMaster(request.getDrilldownValue(), buList);
+         if (item == null) {
+            response.put("RECORD_NOT_FOUND", "");
+        } else {
+            response.put("PART_NUMBER", item.getPartNumber());
+            response.put("PART_REVISION", item.getPartRevision());
+            response.put("PART_CRITICALITY", item.getPartCriticalityCode());
+            response.put("CONFIGURATION_RECORD_REQUIRED", item.getConfigurationRequired());
+            response.put("SOFTWARE_REQUIRED", item.getSoftwareRequired());
+            response.put("LINE_REPLACEABLE_UNIT", item.getLineReplaceableUnit());
+            response.put("CUSTOMER_REPORTABLE", item.getCustomerReportable());
+            response.put("PROPRIETARY", item.getProprietary());
+            response.put("SOFTWARE_TYPE", item.getSoftwareType());
+            response.put("ITEM_TYPE", item.getItemType());
+         }
+         return response;
+     }
+     
+    private Map<String, String> getWorkOrderInfo(InfoDrilldownRequestDTO request) {
+        Map<String,String> response = new LinkedHashMap();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getDrilldownValue(), buList);
+        if(workOrder == null) {
+            response.put("RECORD_NOT_FOUND", "");
+        } else {
+            response.put("WORK_ORDER", workOrder.getWorkOrder());
+            response.put("PART_NUMBER", workOrder.getPartNumber());
+            response.put("PART_REVISION", workOrder.getPartRevision());
+            response.put("ORDER_QTY", workOrder.getOrderQty().toString());
+            response.put("ROUTE_CODE", workOrder.getRouteType());
+            response.put("ROUTE_REVISION", workOrder.getRouteRev().toString());
+            response.put("PLANNER", workOrder.getPlanner());
+            response.put("WORK_ORDER_TYPE", workOrder.getWorkOrderType());
+            response.put("DATE_ADDED_TO_SYSTEM", workOrder.getAdddate().toString());
+            response.put("DATE_RELEASED", workOrder.getConfigEffDate().toString());
+            response.put("DATE_SCHEDULED", workOrder.getSchCompleteDate().toString());
+            response.put("WORK_ORDER_TEMPLATE_REVISION", workOrder.getWoRoutingTemplateRev().toString());
+            response.put("ROUTING_FROM_HOST", workOrder.getRoutingFromHost());
+            response.put("ROUTING_HEADER_REVISION", workOrder.getRouteRev().toString());
+            response.put("ROUTING_REVISED_BY", workOrder.getWhoModifiedRouting());
+            response.put("DATE_ROUTING_REVISED", workOrder.getDateModifiedRouting().toString());
+            response.put("WORK_ORDER_PRIORITY", workOrder.getWoPriority().toString());
+            response.put("WORK_ORDER_OFFSET", workOrder.getWoOffset().toString());
+            response.put("WORK_ORDER_TYPE", workOrder.getWorkOrderType());
+            response.put("WORK_ORDER_STATUS", workOrder.getWorkOrderStatus());
+            response.put("BUSINESS_UNIT", workOrder.getBusinessUnit());
+        }
+        return response;
+    }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 115776702BED1F395114BD97BC3111FC5DDC61E39FB10A7D0C71648DB665F3F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,21 +7,10 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
-import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
-import com.tiptech.tipqaservices.dto.ApprGroupsOverviewResponseDTO;
-import com.tiptech.tipqaservices.dto.ApprGroupsRelUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
-import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
-import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.GDepartmentsListResponseDTO;
 import com.tiptech.tipqaservices.dto.GDepartmentsRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
-import com.tiptech.tipqaservices.dto.removeApprGroupRelRequestDTO;
-import com.tiptech.tipqaservices.service.ApprovalGroupService;
-import com.tiptech.tipqaservices.service.DMCategoryService;
 import com.tiptech.tipqaservices.service.GDepartmentsService;
-import static com.tiptech.tipqaweb.controller.DMCategoryController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

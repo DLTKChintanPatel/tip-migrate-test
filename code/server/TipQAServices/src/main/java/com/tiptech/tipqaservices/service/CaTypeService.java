@@ -1,4 +1,4 @@
-// LINT_TAG 222EE1C47BF4BF5DC4936C18E8AAE3EC16816B7A875AB930BB78DAE5B14D6AA1
+// LINT_TAG 8FB89D3CA7632190C17C44EE0AB3ADAD997F06DE53FB85FB6E607F22AC7D935E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,7 +101,10 @@ public class CaTypeService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
-
+    
+    @Autowired
+    private MemoService memoService;
+    
     public CaTypeListResponseDTO getCaTypeList(CaTypeRequestDTO request) {
         CaTypeListResponseDTO response = new CaTypeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -135,7 +138,7 @@ public class CaTypeService {
             response.setMessage("CA_TYPE_NOT_FOUND");
             return response;
         }
-        String[] excluded = {"caTypePk", "businessUnit", "typeRev", "revDate", "whoModified"};
+        String[] excluded = {"caTypePk", "businessUnit", "typeRev", "revDate", "whoModified", "caTypeCommentsText", "caTypeCommentsUpdated"};
         BeanUtils.copyProperties(request.getCaTypeRecord(), newCaTypeRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeRecord.setBusinessUnit(request.getCaTypeRecord().getBusinessUnit());
@@ -143,6 +146,9 @@ public class CaTypeService {
         newCaTypeRecord.setTypeRev(newCaTypeRecord.getTypeRev() + 1);
         newCaTypeRecord.setRevDate(utilDAO.getDBCurrentDate());
         newCaTypeRecord.setWhoModified(userInfo.getLoginId());
+        if(request.getCaTypeRecord().isCaTypeCommentsUpdated()) {
+            newCaTypeRecord.setCommentsMtsn(memoService.saveMemo("CA", newCaTypeRecord.getBusinessUnit(), request.getCaTypeRecord().getCaTypeCommentsText(), newCaTypeRecord.getCommentsMtsn()));
+        }
         caTypeDAO.updateSaveCaTypeRecord(newCaTypeRecord, request.isIsNew());
         caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getCaTypeRecord().getType());
         response.setCaTypeRecord(caTypeRecord);

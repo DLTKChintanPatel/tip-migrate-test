@@ -1,4 +1,4 @@
-// LINT_TAG AE47738887A4284978FC1AC4AC5945134F1442815645BDF65E87000D7E303F16
+// LINT_TAG 254825C071933F877E24975F483CBC1D543A3DFCEFE9ECE556B978254D3B5FE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +30,6 @@ import com.tiptech.tipqadatamodel.dto.CaListingCaTypeDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
-import com.tiptech.tipqadatamodel.dto.CaParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
@@ -549,15 +548,17 @@ public class CorrectiveActionReportService {
     }
     
     public ReportResponseDTO fillParetoCount(String compiledReportFilePath, CaParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        if(!"causeCode".equals(request.getGroupBy()) && !"caCode".equals(request.getGroupBy())) {
+            request.setShowBlank(false);
+        }
         //get map of joins and column headers
         Map<String,String> groupMap = setCaParetoGroupBy(request.getGroupBy());
         //set date
+        DateFormat dfDb = new SimpleDateFormat("yyyy-MM-dd");
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateTo = df.format(request.getDateCreatedTo());
-        String dateFrom = df.format(request.getDateCreatedFrom());
-        String dateRange = dateFrom + " TO " + dateTo;
-        request.setDateFrom(dateFrom);
-        request.setDateTo(dateTo);
+        String dateRange = df.format(request.getDateCreatedFrom()) + " TO " + df.format(request.getDateCreatedTo());
+        request.setDateFrom(dfDb.format(request.getDateCreatedFrom()));
+        request.setDateTo(dfDb.format(request.getDateCreatedTo()));
         
         //get count list
         List<CaParetoCountDTO> caParetoData = new ArrayList<>();
@@ -567,7 +568,7 @@ public class CorrectiveActionReportService {
         
         JRBeanCollectionDataSource caParetoGroupDataSource = new JRBeanCollectionDataSource(caParetoData);
         Map parameters = new HashMap();
-        parameters.put("reportHeader", "NC Pareto");
+        parameters.put("reportHeader", "CA Pareto");
         parameters.put("dateRange", dateRange);
         parameters.put("groupByName", groupMap.get("columnHeader2"));
         
@@ -589,20 +590,22 @@ public class CorrectiveActionReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caParetoGroupDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
+        reportService.exportToPdf(jasperPrint, response, "CA Pareto.pdf");
         return response;
     }
     
     public ReportResponseDTO fillParetoCaCount(String compiledReportFilePath, CaParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+        if(!"causeCode".equals(request.getGroupBy()) && !"caCode".equals(request.getGroupBy())) {
+            request.setShowBlank(false);
+        }
         //get map of joins and column headers
         Map<String,String> groupMap = setCaParetoGroupBy(request.getGroupBy());
         //set date
+        DateFormat dfDb = new SimpleDateFormat("yyyy-MM-dd");
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateTo = df.format(request.getDateCreatedTo());
-        String dateFrom = df.format(request.getDateCreatedFrom());
-        String dateRange = dateFrom + " TO " + dateTo;
-        request.setDateFrom(dateFrom);
-        request.setDateTo(dateTo);
+        String dateRange = df.format(request.getDateCreatedFrom()) + " TO " + df.format(request.getDateCreatedTo());
+        request.setDateFrom(dfDb.format(request.getDateCreatedFrom()));
+        request.setDateTo(dfDb.format(request.getDateCreatedTo()));
         
         //NC Pareto Data      
         List<CaParetoDTO> caParetoData = new ArrayList<>();
@@ -614,7 +617,7 @@ public class CorrectiveActionReportService {
         parameters.put("reportHeader", "CA Pareto");
         parameters.put("dateRange", dateRange);
         parameters.put("groupByName", groupMap.get("columnHeader2"));
-        parameters.put("columnHeader1", "Corrective Action Count");
+        parameters.put("columnHeader1", "CA Count");
         parameters.put("columnHeader2", groupMap.get("columnHeader2"));
         parameters.put("columnHeader3", groupMap.get("columnHeader3"));
         parameters.put("caParetoGroupDataSource", caParetoGroupDataSource);
@@ -633,27 +636,27 @@ public class CorrectiveActionReportService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<CaParetoDTO> groupedList = correctiveActionDAO.caParetoGroupList(req, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinCa") , groupMap.get("joinGroup"), businessUnits);
         for(CaParetoDTO listItem : groupedList){
-            if(req.getReportOption().equals("D")){
-                listItem.setCaParetoList(caParetoCorrectList(req, listItem.getHeaderValue2(), groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinCa") , groupMap.get("joinGroup")));
-            }
+//           if(req.getReportOption().equals("D")){
+//                listItem.setCaParetoList(caParetoCorrectList(req, listItem.getHeaderValue2(), groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinCa") , groupMap.get("joinGroup")));
+//            }
             caParetoGroupDataSource.add(listItem);
         }  
     }
     
-    private List<CaParetoListDTO> caParetoCorrectList(CaParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinCa, String joinGroup ){
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<CaParetoListDTO> response = correctiveActionDAO.caParetoCorrectList(req, group, groupTable, groupDesc, joinCa, joinGroup, businessUnits);
-        for(CaParetoListDTO caList : response){
-            caList.setCaLine(caParetoCaLineList(req, caList.getCasn()));
-        }
-        return response;
-    }
+//    private List<CaParetoListDTO> caParetoCorrectList(CaParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinCa, String joinGroup ){
+//        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+//        List<CaParetoListDTO> response = correctiveActionDAO.caParetoCorrectList(req, group, groupTable, groupDesc, joinCa, joinGroup, businessUnits);
+//        for(CaParetoListDTO caList : response){
+//            caList.setCaLine(caParetoCaLineList(req, caList.getCasn()));
+//        }
+//        return response;
+//    }
     
-    private List<CalineD> caParetoCaLineList(CaParetoRequestDTO req, long casn){
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<CalineD> response = correctiveActionDAO.caParetoLineDList(casn, businessUnits);
-        return response;
-    }
+//    private List<CalineD> caParetoCaLineList(CaParetoRequestDTO req, long casn){
+//        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+//        List<CalineD> response = correctiveActionDAO.caParetoLineDList(casn, businessUnits);
+//        return response;
+//    }
     
     private Map<String,String> setCaParetoGroupBy(String groupBy){
         Map<String,String> map = new HashMap<>();
@@ -699,7 +702,7 @@ public class CorrectiveActionReportService {
                 map.put("columnHeader3", "Description");
                 break;
             case "categoryCode": 
-                map.put("joinCa", "lnd.CA_CATEGORY_CODE");
+                map.put("joinCa", "lnd.CA_CATEGORY");
                 map.put("groupTable", "CA_CATEGORY");
                 map.put("joinGroup", "CA_CATEGORY");
                 map.put("groupDesc", "CA_CATEGORY_DESC");
@@ -764,7 +767,12 @@ public class CorrectiveActionReportService {
     public ReportResponseDTO generateLateLetterReport(CaLateLetterRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caLateLetter.jasper";
+        String compiledReportFilePath;
+        if(!request.isIncludeImage() || userInfo.getReportHeaderImage() == null) {
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caLateLetter.jasper";
+        } else {
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caLateLetterWithImage.jasper";
+        }
         response = this.fillLateLetter(compiledReportFilePath, request);
         return response;
     }
@@ -787,7 +795,12 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caLateLetterDataSource = new JRBeanCollectionDataSource(correctData);
  
         Map parameters = new HashMap();
-        
+        byte dearr[] = userInfo.getReportHeaderImage();
+        if (request.isIncludeImage() && dearr != null) {
+            InputStream companyLogoStream = new ByteArrayInputStream(dearr);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
         
         parameters.put("date", simpleDateFormat.format(new Date()));
@@ -802,7 +815,7 @@ public class CorrectiveActionReportService {
         parameters.put("columnHeader2", "CA Summary");
         parameters.put("columnHeader3", "Date Created");
         parameters.put("columnHeader4", "Due Date");
-        parameters.put("columnHeader4", "NC Number");
+        parameters.put("columnHeader5", "NC Number");
 	parameters.put("close", (memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCloseMtsn())? 0 : caLetter.getCloseMtsn()), caLetter.getBusinessUnit()).getText()));
         parameters.put("compClose", caLetter.getCompClose());
 	parameters.put("author", caLetter.getAuthor());

@@ -1,4 +1,4 @@
-// LINT_TAG 4CAC20F1967D5257BADB25212ADE211033ED3315CCC33B0966266994EDB66EAF
+// LINT_TAG 4B9B98F0981243E352027F4E4C9BBD43D531810462B5056A4B552AB0D3CCDE8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -312,25 +312,30 @@ public class RiRecordDAO extends BaseDAO{
         } 
         return isSuccess;
     }
-
+    
     public void UpdateSIRecord(RiRecord siRecord) throws Exception {
         Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
+        try(Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            
+            UpdateSIRecord(session, siRecord);
+            
+            tx.commit();
+            
+        } catch (Exception e) {
+            if ( tx != null) {
+                tx.rollback();
+            }
+            throw(e);
+        }
+    }
+
+    public void UpdateSIRecord(Session session, RiRecord siRecord) throws Exception {
             RiRecordAudit riRecordAudit = new RiRecordAudit();
             BeanUtils.copyProperties(riRecordAudit, siRecord);
             session.saveOrUpdate(siRecord); 
             session.save(riRecordAudit);
-            tx.commit(); 
-            session.close();
-        } catch (IllegalArgumentException e) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception(e);
-            throw exception;
-        }
     }
     
     public List<RiRecord> getReceiverList(FindFormReceiverRequestDTO req, List<String> businessUnits){

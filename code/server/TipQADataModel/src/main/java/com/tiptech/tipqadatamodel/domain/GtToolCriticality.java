@@ -1,4 +1,4 @@
-// LINT_TAG 3405F17522FFA2C4216038F7726EBF9FBF414A8DFFF95A9A7A60EAA07753269E
+// LINT_TAG 6549CAB7E9BAA9085487B006C6ADC2F5E4683C0DF95E071D999D9EBD62442EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,8 @@ public class GtToolCriticality extends DomainBase {
         this.RStatus = RStatus;
     }
 
+    
+    
     public String getIsDefault() {
         return isDefault;
     }
