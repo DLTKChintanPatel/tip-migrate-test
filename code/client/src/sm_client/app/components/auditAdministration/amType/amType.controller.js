@@ -1,4 +1,4 @@
-// LINT_TAG 4B784326DAE4C14FE1021754E01FB69D45DF858ABBD3FF62D5A5026EA0E3DD7F
+// LINT_TAG 6AAF724107CF0CC8D11D32991FD52058F65A99890867325B598F4E80748DD902
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -139,7 +139,7 @@ class AmTypeController extends ComponentController {
                     this.warningMessage = this.vari[0][data.message] || data.message;
                     angular.element('#amTypeWarningModal').modal('show');
                 } else {
-                    this.domain.amTypeGridData.splice(this.domain.currentRecordIndex, 1);
+                    this.domain.amTypeGridData.splice(this.domain.amTypeGridData.indexOf(this.domain.currentSelectedRecord), 1);
                     if (this.domain.amTypeGridData.length) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = this.domain.amTypeGridData[0];
