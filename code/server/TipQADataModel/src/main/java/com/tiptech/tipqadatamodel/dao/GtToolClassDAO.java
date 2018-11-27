@@ -50,8 +50,8 @@ public class GtToolClassDAO {
             }
         }      
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        if (!StringHelper.isNullorEmpty(req.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+        if (!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("status", req.getStatus()));
         }
         List<GtToolClass> list = cr.list();
         return list;

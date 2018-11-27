@@ -1648,7 +1648,7 @@ public class CommonCodeMaintService {
         } else {
             if (req.isIsNew()) {
                 gtToolClass = new GtToolClass(0, req.getToolClass(), req.getToolClassDesc(),
-                        req.getBusinessUnit(), req.getRStatus());
+                        req.getBusinessUnit(), req.getStatus());
                 gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
             } else {
                 gtToolClass.setToolClassDesc(req.getToolClassDesc());
@@ -1665,7 +1665,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtToolClass gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), businessUnits);
          if (gtToolClass != null) {
-            gtToolClass.setRStatus(req.getRStatus());
+            gtToolClass.setRStatus(req.getStatus());
            gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
         }
         return response;
