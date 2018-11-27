@@ -1,4 +1,4 @@
-// LINT_TAG 1476A9E58812936CC03684EF5C0C7A8C289C5762AB1B56E537B40AF544441BD0
+// LINT_TAG EB04C6EF6636777FDA30B3E7DD683A687D7BF693B9E9A0144ABD2FC2AB58D5FB
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -65,7 +65,7 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'critStatus',
+                dataField: 'operationStatus',
                 caption: lang.CRITERIA_STATUS
             },
             {
