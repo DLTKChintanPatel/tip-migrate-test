@@ -1,4 +1,4 @@
-// LINT_TAG 2FF6FD9360E971027B23CA179B776259BD83C0F2F7DE5979AA538ECCF22A095A
+// LINT_TAG 6C3B2A6ABE0381D5A89962C3B0985F3062FE0F1B6315371C507DAF62B85C3172
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -38,7 +38,7 @@ import {
 
 import {openRISerialNumberModal} from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 class ReceivingInspectionIdentificationController extends ReceivingInspectionController {
-    constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService) {
+    constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, riParametersDomain) {
         super("receivingInspectionIdentification", receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
@@ -47,7 +47,13 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.receivingInspectionIdentificationService = receivingInspectionIdentificationService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
-
+        this.isFromRiUIConfig = false;
+        if (this.$state.current.name.includes('uiconfiguration')) {
+            this.isFromRiUIConfig = true;
+            this.domain.clear();
+            this.riParametersDomain = riParametersDomain;
+            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+        }
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus == 'W' || !this.editAccessBasedOnModuleSetup;
@@ -92,12 +98,48 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.siteCodeList = this.domain.modifiedRiIdentRec.riRecord? this.getSiteCode(this.domain.modifiedRiIdentRec.riRecord.supplier): [];
         this.getDefaultUIConfig();
         this.initUISortingOptions();
+        this.assignUILayoutDataSources(this.RIDrawerView);
         this.assignUILayoutDataSources(this.criticalView);
         this.assignUILayoutDataSources(this.revisionView);
+        if (this.isFromRiUIConfig) {
+            this.uiConfigSetup(); //Only for Ri Setup
+        }
+        let combinedArrayOfAllSection = [this.RIDrawerView, this.criticalView, this.revisionView];
+        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+    }
+
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+    }
+
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [this.RIDrawerView, this.criticalView, this.revisionView];
+        super.activateTypeCodeSetup(combinedArrayOfAllSection);
+    }
+
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [this.RIDrawerView, this.criticalView, this.revisionView];
+        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateRiSetup);
+    }
+
+    updateRiSetup(scope) {
+        let self = scope;
+        // self.riSetup.supplierValidate = self.lookUpUIElementById.supplier.validationType;
+    }
+
+    /** Save UI layout configuration into the database */
+    saveConfiguration() {
+        // TODO: 
     }
 
     initUISortingOptions() {
         let self = this;
+        this.sortableOptionsRIDrawer = {
+            "connectWith": '#RIIdentificationParentId .tipitem',
+            'ui-floating': true,
+            "helper": 'clone'
+        };
         this.sortableOptionsCriticalView = {
             "connectWith": '#RIIdentificationParentId .tipitem',
             'ui-floating': true,
@@ -139,6 +181,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             }
         };
         if (this.userData.isWebAdmin == false) {
+            this.sortableOptionsRIDrawer = {
+                "disabled": true,
+            };
             this.sortableOptionsCriticalView = {
                 "disabled": true,
             };
@@ -179,6 +224,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     getDefaultUIConfig() {
+        this.RIDrawerView = [];
         this.revisionView = [
             {
                 "id": "whoModified",
