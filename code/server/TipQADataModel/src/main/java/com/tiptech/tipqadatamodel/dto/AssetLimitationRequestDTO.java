@@ -1,3 +1,4 @@
+// LINT_TAG FB72717E77CF5FA49A63AE8E8D2E5D38A83D23EDE7B864D8FE66746A4660279B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,8 +49,6 @@ public class AssetLimitationRequestDTO extends BaseRequestDTO {
     public void setStatus(String status) {
         this.status = status;
     }
-
-    
 
     public boolean isIsNew() {
         return isNew;

@@ -1,3 +1,4 @@
+// LINT_TAG F0FE25CD3607CBAD244EC9C2EC7FD6A36E20872A2C67F9B7BEF1E42759DAE320
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,8 +59,7 @@ public class GtStockRoomRequestDTO extends BaseRequestDTO {
 
     public void setStatus(String status) {
         this.status = status;
-    }
-  
+    }   
     
     public boolean isIsNew() {
         return isNew;

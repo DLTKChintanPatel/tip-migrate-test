@@ -1,4 +1,4 @@
-// LINT_TAG 9D62B83ACA7190E0634C3093684D855FD2F97BF7A99A042EF4A37453EDA20EBF
+// LINT_TAG 4A80CE69F45EF3801A196EA22B1111E58087270E7C276D6369EC090B87080E7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,9 +52,7 @@ public class GtIndustrialSecClassDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        if (!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
-        }
+        cr.add(Restrictions.eq("RStatus", "A"));
         
         List<GtIndustrialSecClass> list = cr.list();
         return list;

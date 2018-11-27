@@ -1,4 +1,4 @@
-// LINT_TAG E9400C08BD7A12399844BB3F891A8F1D2F42C9877A7FA5754301A1E869A65E37
+// LINT_TAG E5273BF7C251F93B19BB7E7DEFE92830EA2C6A44DE63C90118C6027F37E4607F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,6 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
-import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionDetailGroupsDTO;

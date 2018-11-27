@@ -1,4 +1,4 @@
-// LINT_TAG 3DADC7EE54BA816319A844255E487BEE26E67F7A3053D52C3288E1103A4804A4
+// LINT_TAG D7FDE56779F203C147F96C705DBCABAEA15C4C9CF6D6763E866190556FA1AAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1648,7 +1648,7 @@ public class CommonCodeMaintService {
         } else {
             if (req.isIsNew()) {
                 gtToolClass = new GtToolClass(0, req.getToolClass(), req.getToolClassDesc(),
-                        req.getBusinessUnit(), req.getrStatus());
+                        req.getBusinessUnit(), req.getRStatus());
                 gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
             } else {
                 gtToolClass.setToolClassDesc(req.getToolClassDesc());
@@ -1665,7 +1665,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtToolClass gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), businessUnits);
          if (gtToolClass != null) {
-            gtToolClass.setRStatus(req.getrStatus());
+            gtToolClass.setRStatus(req.getRStatus());
            gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
         }
         return response;

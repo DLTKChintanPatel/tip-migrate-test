@@ -1,3 +1,4 @@
+// LINT_TAG ED7A6C836DEAADF550183D5B645380210DB7002820421492102F91FC1E01FB74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,9 +61,12 @@ public class GtStockRoomDAO extends BaseDAO {
         
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
+
         if (!StringHelper.isNullorEmpty(req.getStatus())) {
             cr.add(Restrictions.eq("status", req.getStatus()));
         }
+
+
         
         List<GtStockRoom> list = cr.list();
         return list;

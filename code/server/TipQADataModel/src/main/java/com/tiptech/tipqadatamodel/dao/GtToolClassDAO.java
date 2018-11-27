@@ -1,3 +1,4 @@
+// LINT_TAG 314FF61B47508C2E74FD0082CCA02E2E5F13C7AEB6056BA6181D435717E3C8F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,8 +50,8 @@ public class GtToolClassDAO {
             }
         }      
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        if (!StringHelper.isNullorEmpty(req.getrStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getrStatus()));
+        if (!StringHelper.isNullorEmpty(req.getRStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
         }
         List<GtToolClass> list = cr.list();
         return list;
