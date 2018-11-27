@@ -1,20 +1,20 @@
-// LINT_TAG 4F90D5B7CAB426D8173A34E78056856990C7023D4ABEC77B6185D5D8785CDF2C
+// LINT_TAG 1151D2F6E8648F81FAF7AEA5D2D5D7C76A32DC196D53C5F5BB6F6EDEDD450D70
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
-class KeyWordDomain {
+class KeywordDomain {
     constructor () {
         AP.set( this, {} );
         this.mapSource = [];
-        this.memoMap = new Map();
-        this.queryData = {};
         this.active = true;
-        this.keyWordGridData = [];
-    }
-
-    clearQueryData() {
-        this.queryData = {};
+        this.includeChild = false;
+        this.queryData = [];
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+        this.originalGridData = [];
+        this.currentKeywordGridResults = [];
     }
 
     clear () {
@@ -22,12 +22,12 @@ class KeyWordDomain {
     }
 
     dumpToLog () {
-        $log.info( 'keyWordDomain ', AP.get( this ) );
-    }   
+        $log.info( 'keywordDomain ', AP.get( this ) );
+    }
 
     static factory () {
-        return new KeyWordDomain();
+        return new KeywordDomain();
     }
 }
 
-export default KeyWordDomain;
+export default KeywordDomain;

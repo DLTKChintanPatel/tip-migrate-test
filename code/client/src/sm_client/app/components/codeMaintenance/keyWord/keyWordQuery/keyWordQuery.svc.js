@@ -1,19 +1,19 @@
-// LINT_TAG 6C8C265832EA8264A84F3F1495875A24E0FADD3C7F436730CC9774C93D2941ED
+// LINT_TAG CC4BDB13F9DCABA732B9644893B182DFDDDFD4BCCEB15A83348BBAC9B07E8C01
 'use strict';
 
-class keywordQueryService {
-    constructor(dataService) {
+class KeywordQueryService {
+    constructor ( dataService ) {
         this.dataService = dataService;
     }
 
-    findKeyWord(params) {
-        return this.dataService.findKeyWord(params).then(result => result.data);
+    getKeywordList(params) {
+        return this.dataService.getKeywordListForCodeMaintenance(params).then(result => result.data);
     }
 
-    static factory(dataService) {
-        return new keywordQueryService(dataService);
+    static factory ( dataService ) {
+        return new KeywordQueryService( dataService );
     }
 }
 
-keywordQueryService.factory.$inject = ['dataService'];
-export default keywordQueryService;
+KeywordQueryService.factory.$inject = [ 'dataService' ];
+export default KeywordQueryService;

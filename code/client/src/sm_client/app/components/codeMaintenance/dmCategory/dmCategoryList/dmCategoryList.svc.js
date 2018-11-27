@@ -1,4 +1,4 @@
-// LINT_TAG 7DC1B276B3B3CA3DC2EF5552A67F668AAF463FA06774A24CE3452387FA58DBE9
+// LINT_TAG 74B0B61ED607E3B42334A6141A9D987B9B90B1A9271E1249BC5DBC618CC77A6
 'use strict';
 
 class dmCategoryListService {
@@ -11,43 +11,23 @@ class dmCategoryListService {
             {            
                 alignment: 'center',
                 dataField: 'dmCategory',
-                caption: lang.DM_CATEGORY
+                caption: lang.DM_CATEGORY_CODE
             },
             {            
                 alignment: 'center',
-                dataField: 'groupName',
+                dataField: 'dmCategoryDesc',
                 caption: lang.DESCRIPTION
-            },
-            {            
-                alignment: 'center',
-                dataField: 'forceLoginidUse',
-                caption: lang.FORCE_LOGIN_ID_FOR_APPROVAL_GROUP,
-                dataType: 'boolean',
-                width: 260,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.forceLoginidUse == 'T' || data.forceLoginidUse == true)? true: false;
-                    return cellvalue;
-                }
-            },
-            {            
-                alignment: 'center',
-                dataField: 'sendReminderEmail',
-                caption: lang.SEND_REMINDER_TO_LAST_ACTION,
-                width: 278,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.sendReminderEmail == 'T' || data.sendReminderEmail == true)? true: false;
-                    return cellvalue;
-                }
             },
             {            
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             }
+            
         ]
         return columns;
     }
-
+    
     static factory ( dataService ) {
         return new dmCategoryListService( dataService );
     }

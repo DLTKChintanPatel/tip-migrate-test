@@ -1,4 +1,4 @@
-// LINT_TAG 8A1E4A0D7BA069F4CA3E8AED0BA449C2127B697B47F3C502F9AD5F2CAB97FE5B
+// LINT_TAG 499FC4D4E40D18CA34FFF32D72454A5970B6DD61B3FD40C77928076F0179A1D
 'use strict';
 import template from './caProcessReportTypeBodyAndClosing.html!text';
 import controller from './caProcessReportTypeBodyAndClosing.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 95254B4093C5D4CBC7351F79E9AECFC60C4825F3DFCE645348170AC2AD3D8598
+// LINT_TAG EC14D1332777C008A05F14E4C4F5D9F50A70EF797B7CEEC742908F83F8551A13
 'use strict';
 import AssetCategoryController from '../assetCategory.controller'
 
@@ -22,13 +22,9 @@ class AssetCategoryFormViewController extends AssetCategoryController {
 
         if(this.domain.recordEdited){
             this.record = {
+                category: this.domain.queryData.category,
+                categoryDesc: this.domain.queryData.categoryDesc,
                 businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
             }
         }
 
@@ -38,10 +34,10 @@ class AssetCategoryFormViewController extends AssetCategoryController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.assetCategory && self.record.assetCategory != ""){
+            if(self.record.categoryDesc && self.record.categoryDesc != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].ENTER_CATEGORY_CODE;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#assetCategory').focus(); }, 500);
                 }
@@ -50,17 +46,12 @@ class AssetCategoryFormViewController extends AssetCategoryController {
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-        } );
+        });
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+                businessUnit: this.userData.businessUnit,
+                
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {

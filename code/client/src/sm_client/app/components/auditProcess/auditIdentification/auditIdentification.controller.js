@@ -1,4 +1,4 @@
-// LINT_TAG 5031EE9D38CD2222FBCED56FFDDDAC96591BF0494F8DF9DB444BC96B5AAFEC35
+// LINT_TAG D11FDB5A2AD28A3914E7A171967D9D7428E915487C2EBF9ADC53D597530D9842
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2351,6 +2351,7 @@ class AuditIdentificationController extends AuditProcessController {
 
      /**Prepare for Am Type setup. This function will be called only if user is coming from Am Type setup */
     uiConfigSetup() {
+        this.setScreenViewOnly();
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
     }
@@ -2370,6 +2371,10 @@ class AuditIdentificationController extends AuditProcessController {
         self.amTypeDomain.currentSelectedRecord.projectValidate = self.lookUpUIElementById["15"].validationType;
         self.amTypeDomain.currentSelectedRecord.fracasValidate = self.lookUpUIElementById["16"].validationType;
         self.amTypeDomain.currentSelectedRecord.customerValidate = self.lookUpUIElementById["20"].validationType;
+
+        //set auditType record to edited
+        self.amTypeDomain.recordEdited = true;
+        self.amTypeDomain.saveDataDisable = false;
 
     }
 

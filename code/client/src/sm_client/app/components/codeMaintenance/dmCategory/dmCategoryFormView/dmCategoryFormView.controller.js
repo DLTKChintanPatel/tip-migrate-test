@@ -1,4 +1,4 @@
-// LINT_TAG 63198D82E880B9FE7CA701A7D233C49CF82BB963A433298E8A19F7E20F3E3D45
+// LINT_TAG D53BDF3CD9A62F3F6C5F1E5A2CA617B1DC644728A7AE704A2FA4B6B6383031C2
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -69,9 +69,72 @@ class DMCategoryFormViewController extends DMCategoryController {
         if (this.domain.viewOnly) {
             this.screenIsViewOnly = true;
         }
-        
     }
-    
+    saveRecord(record) {
+        // let idx = this.domain.saveDmCategoryDataGridData.findIndex( function(elem) {
+        //     return (elem.saveDmCategoryData == record.saveDmCategoryData && elem.businessUnit == record.businessUnit);
+        // });
+        let done = false;
+        let params = angular.copy(record);
+        return this.dataService.saveDmCategoryData(params).then( data => {
+            $log.info("saveDmCategoryData:", data);
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element("#agWarningModal").modal("show");
+            } else {
+                done = data.data.success;
+                if (done) {
+                    if (idx < 0) {
+                        let newrec = angular.copy(record);
+                        this.domain.saveDmCategoryDataGridData.push(newrec);
+                        this.domain.currentSelectedRecord = newrec;
+                        this.domain.currentRecordIndex = this.domain.saveDmCategoryDataGridData.length - 1;
+                    } else {
+                        this.domain.currentSelectedRecord = this.domain.saveDmCategoryDataGridData[idx];
+                        angular.copy(record, this.domain.currentSelectedRecord);
+                        this.domain.currentRecordIndex = idx;
+                    }
+                } else {
+                    // should never get here
+                    this.warningMessage = this.vari[0].UPDATE_FAILED;
+                    angular.element("#agWarningModal").modal("show");
+                }
+            }
+        });
+    }
+
+    updateRecord(record, newStatus) {
+        let idx = this.domain.saveDmCategoryDataGridData.findIndex( function(elem) {
+            return (elem.saveDmCategoryData == record.saveDmCategoryData && elem.businessUnit == record.businessUnit);
+        });
+        let done = false;
+        let params = angular.copy(record);
+        params.rstatus = newStatus;
+        this.dataService.updateSaveDmCategoryData(params).then( data => {
+            $log.info("updateSaveDmCategoryData:", data);
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element("#agWarningModal").modal("show");
+            } else {
+                done = data.data.success;
+                if (!done) {
+                    // should never get here
+                    this.warningMessage = this.vari[0].UPDATE_FAILED;
+                    angular.element("#agWarningModal").modal("show");
+                }
+                if ( done && idx >= 0 ) {
+                    this.domain.saveDmCategoryDataGridData.splice(idx, 1);
+                    if (this.domain.saveDmCategoryDataGridData.length > 0) {
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecord = this.domain.saveDmCategoryDataGridData[0];
+                    } else {
+                        this.domain.currentRecordIndex = -1;
+                        this.domain.currentSelectedRecord = {};
+                    }
+                }
+            }
+        });
+    }
     loadData () {
         $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
@@ -87,10 +150,8 @@ class DMCategoryFormViewController extends DMCategoryController {
         $log.info("initNew");
         this.segmentRecord = {};
         this.segmentRecord.businessUnit = this.userData.businessUnit;
-        this.segmentRecord.forceLoginidUse = "F";
-        this.segmentRecord.sendReminderEmail = "F";
         this.segmentRecord.rstatus = "A";
-
+            this.segmentRecord.appliesToDmViewer = "F";
         this.isNew = true;
         this.setUserAccess();
     }
@@ -102,7 +163,7 @@ class DMCategoryFormViewController extends DMCategoryController {
                 this.loadData();
                 this.setUserAccess();
             });
-            
+    
         }
     }
 

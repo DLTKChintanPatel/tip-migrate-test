@@ -9,7 +9,7 @@
                     </label>
                     <div class="col-sm-2">
                         <select class="form-control"
-                            ng-model="vm.domain.auditGrpOrder"
+                            ng-model="vm.domain.currentSelectedRecord.auditGrpOrder"
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-options="num for num in vm.displayOrderRange"
@@ -23,7 +23,7 @@
                     </label>
                     <div class="col-sm-2">
                         <select class="form-control"
-                            ng-model="vm.domain.procGrpOrder"
+                            ng-model="vm.domain.currentSelectedRecord.procGrpOrder"
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-options="num for num in vm.displayOrderRange"
@@ -37,7 +37,7 @@
                     </label>
                     <div class="col-sm-2">
                         <select class="form-control"
-                            ng-model="vm.domain.pgrpGrpOrder"
+                            ng-model="vm.domain.currentSelectedRecord.pgrpGrpOrder"
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-options="num for num in vm.displayOrderRange"
@@ -51,7 +51,7 @@
                     </label>
                     <div class="col-sm-2">
                         <select class="form-control"
-                            ng-model="vm.domain.commGrpOrder"
+                            ng-model="vm.domain.currentSelectedRecord.commGrpOrder"
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-options="num for num in vm.displayOrderRange"
@@ -65,7 +65,7 @@
                     </label>
                     <div class="col-sm-2">
                         <select class="form-control"
-                            ng-model="vm.domain.specGrpOrder"
+                            ng-model="vm.domain.currentSelectedRecord.specGrpOrder"
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-options="num for num in vm.displayOrderRange"
@@ -89,7 +89,7 @@
                             ng-disabled="vm.screenIsViewOnly" 
                             ng-true-value="'T'" 
                             ng-false-value="'F'"
-                            ng-model=""
+                            ng-model="vm.domain.currentSelectedRecord.statusRequired"
                         />     
                     </div>
                 </div>
@@ -99,7 +99,7 @@
                     </label>
                     <div class="col-sm-2">
                         <select class="form-control"
-                            ng-model="vm.domain.procGrpOrder"
+                            ng-model="vm.domain.currentSelectedRecord.showAuditScoring"
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
                         >

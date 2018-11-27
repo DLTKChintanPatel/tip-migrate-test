@@ -1,4 +1,4 @@
-// LINT_TAG 3EE181BFBE278986621BB9999F4921593AEF2A34FF9028E90CFC338B6AA26EA3
+// LINT_TAG F298F94CFD3932966549D06C17C7B7E0FD0E8D668BDAD1EFF9A5F48F0599D7A1
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller'
@@ -22,20 +22,14 @@ class AssetLimitationQueryController extends AssetLimitationController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
-
+    
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            assetCode: this.domain.queryData.assetCode,
-            assetDesc: this.domain.queryData.assetDesc,
+            toolLimitationCode: this.domain.queryData.toolLimitationCode,
+            toolLimitationDesc: this.domain.queryData.toolLimitationDesc,
             RStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            appliesToAm: this.convertCheckbox(this.domain.queryData.appliesToAm),
-            appliesToIp: this.convertCheckbox(this.domain.queryData.appliesToIp),
-            appliesToRi: this.convertCheckbox(this.domain.queryData.appliesToRi),
-            appliesToNc: this.convertCheckbox(this.domain.queryData.appliesToNc),
-            appliesToCa: this.convertCheckbox(this.domain.queryData.appliesToCa),
-            appliesToDm: this.convertCheckbox(this.domain.queryData.appliesToDm)
+            businessUnit: this.userData.businessUnit
         };
         this.listAssetLimitation( params )
             .then( data => {
@@ -44,7 +38,7 @@ class AssetLimitationQueryController extends AssetLimitationController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistAssetLimitationQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gAssetLimitationList;
+                    this.domain.originalGridData = data.gtToolLimitationsList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

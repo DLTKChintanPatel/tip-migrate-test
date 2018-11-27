@@ -1,4 +1,4 @@
-// LINT_TAG 8068B6A4A7637F78C2BB92649452122B919999E7675CC9367579CE134C096A3E
+// LINT_TAG 9F151C10DCFA3009C83E87F76EA98C80474E884A6B14522B844EEA05B6AE5807
 'use strict';
 import FederalSupplyClassificationController from '../federalSupplyClassification.controller'
 
@@ -23,12 +23,6 @@ class FederalSupplyClassificationFormViewController extends FederalSupplyClassif
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
             }
         }
 
@@ -53,15 +47,9 @@ class FederalSupplyClassificationFormViewController extends FederalSupplyClassif
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
-            self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
-            }
+            // self.record = {
+            //     businessUnit: self.userData.businessUnit,
+            // }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -73,8 +61,6 @@ class FederalSupplyClassificationFormViewController extends FederalSupplyClassif
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');
             }
-            // transitionTo() promise will be rejected with
-            // a 'transition prevented' error
         } );
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 3FEBF79FE1FDE5240CB1B20BCD43126E0334EA177D4C91B5E043EA773C1C674B
+// LINT_TAG BEEF8976311400B905D423B68CE8F6647B5A3E072831D8256274ADC9F9D78C7
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -23,6 +23,10 @@ class AmTypeCATypeRelationController extends AmTypeController {
 		this.amTypeCATypeRelationService = amTypeCATypeRelationService;
         this.amTypeCATypeRelGridContainer = this.enums.AM_TYPE_CA_TYPE_REL_GRID_CONTAINER;
         this.amTypeCATypeRelGenericName = this.enums.AM_TYPE_CA_TYPE_REL_GRID_GENERIC_NAME;
+        this.amTypeCATypeRelGridData = [];
+        this.caTypeDataMap = {};
+        this.caTypeLookupData = {types: []};
+        this.relationDataEdited = false;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "amTypeCATypeRelation tip:logout" );
@@ -41,12 +45,18 @@ class AmTypeCATypeRelationController extends AmTypeController {
         $scope.$on('AM_TYPE_RECORD_CHANGED', function (event, arg) {
             self.loadData();
 		});
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.amTypeCATypeRelGridData.slice(),
+            paginate: false
+        })
 		
 		this.loadData();
 	}
 
 	loadData() {
-		this.amTypeCATypeRelationGridConfig = this.getAmTypeCATypeRelationGridConfig(this);
+        this.loadCaTypeList().then(() => {
+            this.amTypeCATypeRelationGridConfig = this.getAmTypeCATypeRelationGridConfig(this);
+        })
 		const params = {
 			amType: this.domain.currentSelectedRecord.auditTypeCode,
 			businessUnit: this.userData.businessUnit
@@ -57,14 +67,14 @@ class AmTypeCATypeRelationController extends AmTypeController {
 				angular.element('#amTypeCATypeWarningModal').modal('show');
 			} else {
 				if (data.caTypeList) {
-					this.domain.amTypeCATypeRelGridData = data.caTypeList;
-					this.domain.amTypeCATypeRelGridOriginalData = angular.copy(data.caTypeList);
+					this.amTypeCATypeRelGridData = data.caTypeList;
+					this.amTypeCATypeRelGridOriginalData = angular.copy(data.caTypeList);
 					if (data.caTypeList.length) {
-						this.domain.currentCATypeRelIndex = 0;
-						this.domain.currentSelectedCATypeRel = this.domain.amTypeCATypeRelGridData[0];
+						this.currentCATypeRelIndex = 0;
+						this.currentSelectedCATypeRel = this.amTypeCATypeRelGridData[0];
 					}
 				} else {
-					this.domain.amTypeCATypeRelGridData = [];
+					this.amTypeCATypeRelGridData = [];
 				}
 			}
 		})
@@ -72,7 +82,7 @@ class AmTypeCATypeRelationController extends AmTypeController {
 
     getAmTypeCATypeRelationGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.amTypeCATypeRelationService.getAmTypeCATypeRelationGridColumns(this.vari[0]);
+        gridConfig.columns = self.amTypeCATypeRelationService.getAmTypeCATypeRelationGridColumns(this.vari[0], this.caTypeLookupData);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -85,48 +95,52 @@ class AmTypeCATypeRelationController extends AmTypeController {
         gridConfig.bindingOptions = {
             dataSource: 'vm.results'
         };
+        gridConfig.editing = {
+            mode: 'cell',
+            allowUpdating: true
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.amTypeCATypeRelGridContainer);
 
-            if (this.domain.amTypeCATypeRelGridData.length > 0) {
+            if (this.amTypeCATypeRelGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-                let lastSelectedRow = self.domain.currentSelectedCATypeRel;
+                let lastSelectedRow = self.currentSelectedCATypeRel;
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.amTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.amTypeRowData) {
-                        this.domain.currentSelectedCATypeRel = self.amTypeRowData
-                        this.domain.currentSelectedCATypeRelOriginalData = angular.copy(this.domain.currentSelectedCATypeRel);
+                        this.currentSelectedCATypeRel = self.amTypeRowData
+                        this.currentSelectedCATypeRelOriginalData = angular.copy(this.currentSelectedCATypeRel);
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
                 }
 
-                self.domain.mapSource.filter(filter ? filter : null);
-                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.amTypeCATypeRelGridResults = self.domain.mapSource.store()._array;
+                self.amTypeCATypeRelGridResults = self.mapSource.store()._array;
 
                 if (filter || sortOptions) {
-                    self.domain.mapSource.load()
+                    self.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
-                            self.domain.amTypeCATypeRelGridResults = items;
-                            if (!self.domain.firstLoad) {
-                                let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedCATypeRel);
+                            self.amTypeCATypeRelGridResults = items;
+                            if (!self.firstLoad) {
+                                let newCurrentRecordIndex = items.indexOf(self.currentSelectedCATypeRel);
                                 if(newCurrentRecordIndex === -1) {
-                                    self.domain.currentCATypeRelIndex = 0;
-                                    self.setRecord(self.domain.amTypeCATypeRelGridResults[self.domain.currentCATypeRelIndex]);
+                                    self.currentCATypeRelIndex = 0;
+                                    this.currentSelectedCATypeRel = self.amTypeCATypeRelGridResults[self.currentCATypeRelIndex];
                                     self.changeSelectedRow();
                                 }
                             } else {
-                                self.domain.firstLoad = false;
+                                self.firstLoad = false;
                             }
                         });  
                 }
@@ -137,18 +151,148 @@ class AmTypeCATypeRelationController extends AmTypeController {
             getToolBarConfig(e, self, self.amTypeCATypeRelGridContainer, self.amTypeCATypeRelGenericName, self.amTypeCATypeRelationGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-			this.domain.currentSelectedCATypeRel = e.data
-			this.domain.currentSelectedCATypeRelOriginalData = angular.copy(this.domain.currentSelectedCATypeRel);
-			this.domain.currentCATypeRelIndex = this.domain.amTypeCATypeRelGridResults.indexOf(e.data);
+			this.currentSelectedCATypeRel = e.data
+			this.currentSelectedCATypeRelOriginalData = angular.copy(this.currentSelectedCATypeRel);
+			this.currentCATypeRelIndex = this.amTypeCATypeRelGridResults.indexOf(e.data);
 			this.changeSelectedRow();
         };
+        gridConfig.onEditingStart = e => {
+            if (this.relationDataEdited && e.key.amTypeCaTypeRelPk !== this.currentEditingRow.amTypeCaTypeRelPk) {
+                e.cancel = true;
+            }
+        };
+        gridConfig.onRowUpdated = e => {
+            this.relationDataEdited = true;
+            e.data.description = this.caTypeDataMap[e.data.caType].description;
+            this.currentEditingRow = e.key;
+        }
 
         return gridConfig;
     }
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.amTypeCATypeRelGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedCATypeRel, false);
+        dataGrid.selectRows(this.currentSelectedCATypeRel, false);
+    }
+
+    addCATypeRel() {
+        const newCATypeRel = {
+            amTypeCaTypeRelPk: 0,
+            amType: this.domain.currentSelectedRecord.auditTypeCode,
+            caType: '',
+            description: '',
+            businessUnit: this.userData.businessUnit
+        }
+        this.amTypeCATypeRelGridData.push(newCATypeRel);
+        this.currentSelectedCATypeRel = newCATypeRel;
+        this.currentCATypeRelIndex = this.amTypeCATypeRelGridData.length - 1;
+        this.relationDataEdited = true;
+        this.currentEditingRowIndex = this.currentCATypeRelIndex;
+        this.changeSelectedRow();
+    }
+
+    loadCaTypeList() {
+        const params = {
+            businessUnit: this.userData.businessUnit
+        };
+        return this.amTypeCATypeRelationService.getCATypeList(params).then(data => {
+            if (data.caTypeList) {
+                this.caTypeDataMap = data.caTypeList.reduce((acc, item) => Object.assign(acc, {[item.type]: item}), {});
+                this.caTypeLookupData.types = data.caTypeList.map(item => item.type);
+            }
+        })
+    }
+
+    saveAmTypeToCaTypeRel() {
+        const params = {
+            caType: this.currentSelectedCATypeRel,
+            auditType: this.domain.currentSelectedRecord.auditTypeCode,
+            businessUnit: this.userData.businessUnit,
+            isDeleting: false
+        }
+
+        return this.amTypeCATypeRelationService
+            .saveAmTypeToCaTypeRel(params)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] || data.message;
+                    angular.element('#amTypeCATypeWarningModal').modal('show');
+                } else {
+                    if (data.caTypeList) {
+                        this.amTypeCATypeRelGridData = data.caTypeList;
+                        this.amTypeCATypeRelGridOriginalData = angular.copy(data.caTypeList);
+                        if (data.caTypeList.length) {
+                            this.currentCATypeRelIndex = 0;
+                            this.currentSelectedCATypeRel = this.amTypeCATypeRelGridData[0];
+                        }
+                    } else {
+                        this.amTypeCATypeRelGridData = [];
+                    }
+                    this.relationDataEdited = false;
+                }
+            })
+    }
+
+    deactivateCATypeRelData() {
+        const params = {
+            caType: this.currentSelectedCATypeRel,
+            auditType: this.domain.currentSelectedRecord.auditTypeCode,
+            businessUnit: this.userData.businessUnit,
+            isDeleting: true
+        }
+
+        return this.amTypeCATypeRelationService
+            .saveAmTypeToCaTypeRel(params)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] || data.message;
+                    angular.element('#amTypeCATypeWarningModal').modal('show');
+                } else {
+                    if (data.caTypeList) {
+                        this.amTypeCATypeRelGridData = data.caTypeList;
+                        this.amTypeCATypeRelGridOriginalData = angular.copy(data.caTypeList);
+                        if (data.caTypeList.length) {
+                            this.currentCATypeRelIndex = 0;
+                            this.currentSelectedCATypeRel = this.amTypeCATypeRelGridData[0];
+                        }
+                    } else {
+                        this.amTypeCATypeRelGridData = [];
+                    }
+                    this.relationDataEdited = false;
+                }
+            })
+    }
+
+    rowCancelChanges() {
+        this.amTypeCATypeRelGridData = this.amTypeCATypeRelGridOriginalData;
+        this.relationDataEdited = false;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.relationDataEdited ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element('#amTypeCATypeWarningModal').modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

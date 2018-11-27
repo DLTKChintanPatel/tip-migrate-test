@@ -1,4 +1,4 @@
-// LINT_TAG 8D66C31EEDFB3F0877DD2EB5964C57EDA26559E6079F8CBB6CC6128F4D12B4BE
+// LINT_TAG B0834FEC559B8D3283C66EB10D8A16C737D9AF865AFACAB3133DE9033273DA1C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -216,15 +216,15 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
     }
 
     navToListTab(){
-        this.$state.go('app.codemaintenance.federalsupplycodelist');
+        this.$state.go('app.codemaintenance.federalsupplycode.federalsupplycodelist');
     }
 
     navToQueryTab(){
-        this.$state.go('app.codemaintenance.federalsupplycodequery');
+        this.$state.go('app.codemaintenance.federalsupplycode.federalsupplycodequery');
     }
 
     navToFormViewTab(){
-        this.$state.go('app.codemaintenance.federalsupplycodeformview');
+        this.$state.go('app.codemaintenance.federalsupplycode.federalsupplycodeformview');
     }
 
     convertCheckbox(value) {
@@ -237,8 +237,8 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
         }
     }
 
-    saveUpdateAssetStatus(params) {
-        return this.dataService.saveUpdateAssetStatus(params).then(result => result.data);
+    saveOrUpdateFederalSupplyCode(params) {
+        return this.dataService.saveOrUpdateFederalSupplyCode(params).then(result => result.data);
     }
 }
 
