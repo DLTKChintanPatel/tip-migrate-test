@@ -1,4 +1,4 @@
-// LINT_TAG 7AFF79D29377AB1DF3EFC2806A1A617DA224DD0305A579B2E2999E29B7BBCFCF
+// LINT_TAG 67D085FAE3C88AC74ABD65FEDB45FF36396E4B2639AD1FEE4B0EC65B7F5A8D8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -254,6 +254,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         response.setCommonCritUsageList(resultList);
         return response;
     }
+    
     
     
     

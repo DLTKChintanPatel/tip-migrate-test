@@ -1,4 +1,4 @@
-// LINT_TAG CF7C76AC727B05D1FD0223C45849EB1A0269A80AA6383A35217BF459EEB62D1D
+// LINT_TAG 29BECA27DDB281F8216301572BD88474135AA0ECA5CC467E60E12D48B49C68A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,6 +126,29 @@ public class RiCommCritDAO {
 
         return responseList;
 
+    }
+    
+    public RiCommCrit getRiCommonCriteria(String critCode, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiCommCrit> criteria = builder.createQuery(RiCommCrit.class);
+        Root<RiCommCrit> root = criteria.from(RiCommCrit.class);
+        
+        final List<Predicate> predicates = new ArrayList<>(4);
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        criteria.select(root).orderBy(
+                builder.asc(root.get("critCode"))
+        );
+        List<RiCommCrit> response = session.createQuery(criteria).getResultList();
+        if (!response.isEmpty()) {
+            return response.get(0);
+        }
+        return null;
     }
     
     
