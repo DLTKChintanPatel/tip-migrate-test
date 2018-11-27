@@ -23,7 +23,7 @@ var ngAnnotate = require('gulp-ng-annotate');
 // var vinylSourceStream = require('vinyl-source-stream');
 // var vinylBuffer = require('vinyl-buffer')
 var _ = require('lodash');
-
+var runSequence = require('run-sequence');
 
 //import config
 var config = require('./gulp.config')();
@@ -427,7 +427,9 @@ gulp.task('js', function () {
 /**
  * Optimize the code and re-load browserSync
  */
-gulp.task('browserSyncReload', ['optimize'], browserSync.reload);
+gulp.task('browserSyncReload', function() {
+	runSequence(['optimize'], browserSync.reload);
+});
 
 ////////////////
 
@@ -564,7 +566,8 @@ function startBrowserSync(isDev, specRunner) {
         gulp.watch([config.less], ['styles'])
             .on('change', changeEvent);
     } else {
-        gulp.watch([config.less, config.js, config.html], ['browserSyncReload'])
+        gulp.watch(
+		runSequence([config.less, config.js, config.html], ['browserSyncReload']))
             .on('change', changeEvent);
     }
 
