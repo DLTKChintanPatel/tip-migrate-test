@@ -1,4 +1,4 @@
-// LINT_TAG E1975E4C0604EC63F22E56E526EADA79E983F510EC5D3B1F13CE885A6B5FF9AD
+// LINT_TAG 59C99FB3BD56E0D5ADB8536B1E3DF7E789340ACE36331713D38A835BA08C8977
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2342,23 +2342,32 @@ public class ItemDAO extends BaseDAO {
         return result;
     }
     
-    public List<SnBomUpper> getBOMUpperLevelQueryList(TcBOMUpperQueryRequestDTO req){
+    public List<SnBomUpper> getBOMUpperLevelQueryList(TcBOMUpperQueryRequestDTO req, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
-        sql.append(" SELECT up.UL_PART_NUMBER, item.PART_DESC, up.UL_PART_REV, item.EXTERNALLY_MANAGED, item.PART_CRITICALITY_CODE, up.WHO_MODIFIED, up.DATE_MODIFIED, up.BOM_REVISION \n " +
-                " up.HOST_ORGANIZATION, up.ALTERNATE, up.WORK_ORDER, up.BOM_CONFIG_ID, up.LINE_REPLACEABLE_UNIT, up.CUSTOMER_REPORTABLE, up.UL_PART_PLANNER \n " +
-                " FROM SN_BOM_UPPER as up \n " +
-                " LEFT JOIN G_ITEM_MASTER as item ON item.PART_NUMBER = up.UL_PART_NUMBER and item.BUSINESS_UNIT = up.BUSINESS_UNIT \n " +
+        sql.append(" SELECT up.UL_PART_NUMBER, item.PART_DESC, up.UL_PART_REV, item.EXTERNALLY_MANAGED, item.PART_CRITICALITY_CODE, up.WHO_MODIFIED, up.DATE_MODIFIED, up.BOM_REVISION, \n " +
+                " up.HOST_ORGANIZATION, up.ALTERNATE, up.WORK_ORDER, up.BOM_CONFIG_ID, up.LINE_REPLACEABLE_UNIT, up.CUSTOMER_REPORTABLE, up.UL_PART_PLANNER, up.ULSN \n " +
+                " FROM SN_BOM_UPPER up \n " +
+                " LEFT JOIN G_ITEM_MASTER item ON item.PART_NUMBER = up.UL_PART_NUMBER and item.BUSINESS_UNIT = up.BUSINESS_UNIT \n " +
                 " WHERE 1 = 1 \n " +
                 " AND up.R_STATUS = 'A' \n ");
         sql.append(" AND up.BUSINESS_UNIT IN :businessUnit \n ");
         String llQuery = getBOMUpperLevelQueryListLL(req);
         if(!isNullorEmpty(llQuery)) {
-           sql.append(" AND (up.ULSN IN ( SELECT lw.LL_ULSN FROM SN_BOM_LOWER as lw WHERE 1=1 AND lw.BUSINESS_UNIT IN :businessUnit \n ");
+           sql.append(" AND (up.ULSN IN ( SELECT lw.LL_ULSN FROM SN_BOM_LOWER lw \n " +
+                   " LEFT JOIN G_ITEM_MASTER lwitem ON lwitem.PART_NUMBER = lw.UL_PART_NUMBER and lwitem.BUSINESS_UNIT = lw.BUSINESS_UNIT \n " +
+                   " WHERE 1=1 AND lw.BUSINESS_UNIT IN :businessUnit \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }
+        String ulQuery = getBOMUpperLevelQueryListUL(req);
+        if(!isNullorEmpty(llQuery)) {
+            sql.append( ulQuery );
+        }
         SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameterList("businessUnit", businessUnitList);
+        
         List<Object[]> queryResult = query.list();
         List<SnBomUpper> response = new ArrayList<>();
         for(Object[] temp : queryResult){
@@ -2369,17 +2378,102 @@ public class ItemDAO extends BaseDAO {
             result.setExternallyManaged((String) temp[3]);
             result.setPartCriticalityCode((String) temp[4]);
             result.setWhoModified((String) temp[5]);
-            result.setDateModified((Date) temp[6]);
-            result.setBomRevision(((Number) temp[7]).longValue());
+            if(temp[6] != null){
+                result.setDateModified((Date) temp[6]);
+            }
+            if(temp[7] != null){
+                result.setBomRevision(((Number) temp[7]).longValue());
+            }
             result.setHostOrganization((String) temp[8]);
             result.setAlternate((String) temp[9]);
             result.setWorkOrder((String) temp[10]);
-            result.setBomConfigId(((Number) temp[11]).longValue());
+            if(temp[11] != null){
+              result.setBomConfigId(((Number) temp[11]).longValue());  
+            }
             result.setLineReplaceableUnit((String) temp[12]);
             result.setCustomerReportable((String) temp[13]);
             result.setUlPartPlanner((String) temp[14]);
+            result.setUlsn(((Number) temp[15]).longValue());
+            response.add(result);
         }
         return response;
+    }
+    
+    public String getBOMUpperLevelQueryListUL(TcBOMUpperQueryRequestDTO req){
+        StringBuilder sql = new StringBuilder(200);
+        if(!isNullorEmpty(req.getUlPartNumber())) {
+            if(req.getUlPartNumber().contains("%") || req.getUlPartNumber().contains("_")) {
+               sql.append(" and up.UL_PART_NUMBER Like " + req.getUlPartNumber() + " \n"); 
+            } else {
+               sql.append(" and up.UL_PART_NUMBER = '" + req.getUlPartNumber() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getUlPartRevision())) {
+            if(req.getUlPartRevision().contains("%") || req.getUlPartRevision().contains("_")) {
+               sql.append(" and up.UL_PART_REV Like " + req.getUlPartRevision() + " \n"); 
+            } else {
+               sql.append(" and up.UL_PART_REV = '" + req.getUlPartRevision() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getUlRevisedBy())) {
+            if(req.getUlRevisedBy().contains("%") || req.getUlRevisedBy().contains("_")) {
+               sql.append(" and up.WHO_MODIFIED Like " + req.getUlRevisedBy() + " \n"); 
+            } else {
+               sql.append(" and up.WHO_MODIFIED = '" + req.getUlRevisedBy() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getUlAlternate())) {
+            if(req.getUlAlternate().contains("%") || req.getUlAlternate().contains("_")) {
+               sql.append(" and up.ALTERNATE Like " + req.getUlAlternate() + " \n"); 
+            } else {
+               sql.append(" and up.ALTERNATE = '" + req.getUlAlternate() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getUlHostOrg())) {
+            if(req.getUlHostOrg().contains("%") || req.getUlHostOrg().contains("_")) {
+               sql.append(" and up.HOST_ORGANIZATION Like " + req.getUlHostOrg() + " \n"); 
+            } else {
+               sql.append(" and up.HOST_ORGANIZATION = '" + req.getUlHostOrg() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getUlWorkOrder())) {
+            if(req.getUlWorkOrder().contains("%") || req.getUlWorkOrder().contains("_")) {
+               sql.append(" and up.WORK_ORDER Like " + req.getUlWorkOrder() + " \n"); 
+            } else {
+               sql.append(" and up.WORK_ORDER = '" + req.getUlWorkOrder() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getUlPartCriticalityCode())) {
+            if(req.getUlPartCriticalityCode().contains("%") || req.getUlPartCriticalityCode().contains("_")) {
+               sql.append(" and item.PART_CRITICALITY_CODE Like " + req.getUlPartCriticalityCode() + " \n"); 
+            } else {
+               sql.append(" and item.PART_CRITICALITY_CODE = '" + req.getUlPartCriticalityCode() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getUlPlanner())) {
+            if(req.getUlPlanner().contains("%") || req.getUlPlanner().contains("_")) {
+               sql.append(" and up.UL_PART_PLANNER Like " + req.getUlPlanner() + " \n"); 
+            } else {
+               sql.append(" and up.UL_PART_PLANNER = '" + req.getUlPlanner() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getUlExternallyManaged())) {
+            if(req.getUlExternallyManaged().contains("%") || req.getUlExternallyManaged().contains("_")) {
+               sql.append(" and item.EXTERNALLY_MANAGED Like " + req.getUlExternallyManaged() + " \n"); 
+            } else {
+               sql.append(" and item.EXTERNALLY_MANAGED = '" + req.getUlExternallyManaged() + "' \n");
+            }
+        }
+        if(req.getUlBomRevision() != null && req.getUlBomRevision() != 0) {
+            sql.append(" and up.BOM_REVISION = '" + req.getUlBomRevision() + "' \n");
+        }
+        if(req.getUlBomConfigId()!= null && req.getUlBomConfigId() != 0) {
+            sql.append(" and up.BOM_CONFIG_ID = '" + req.getUlBomConfigId() + "' \n");
+        }
+        if(req.getUlDateRevised()!= null) {
+            sql.append(" and up.DATE_MODIFIED = '" + req.getUlDateRevised() + "' \n");
+        }
+        return sql.toString();
     }
     
     public String getBOMUpperLevelQueryListLL(TcBOMUpperQueryRequestDTO req){
@@ -2490,6 +2584,30 @@ public class ItemDAO extends BaseDAO {
         }
 
         return sql.toString();
+    }
+    
+    public SnBomUpper getBomUpper(long ulsn, Long rev, List<String> businessUnits) {
+        Session session = sessionFactory.openSession();
+        Criteria cr = session.createCriteria(SnBomUpper.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("ulsn", ulsn));
+        if(rev != null && rev > 0){
+           cr.add(Restrictions.eq("ulRev",  rev)); 
+        } else {
+            cr.add(Restrictions.eq("RStatus", "A")); 
+        }
+        SnBomUpper upper = (SnBomUpper) cr.uniqueResult();
+        return upper;
+    }
+    
+    public List<SnBomLower> getBomLower(long ulsn, BigDecimal rev, List<String> businessUnits) {
+        Session session = sessionFactory.openSession();
+        Criteria cr = session.createCriteria(SnBomLower.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("llUlsn", ulsn));
+        cr.add(Restrictions.eq("ulRev",  rev.stripTrailingZeros())); 
+        List<SnBomLower> lower = cr.list();
+        return lower;
     }
  
 }

@@ -1,4 +1,4 @@
-// LINT_TAG D2AA84B5264FF33E77AC06AB01D0D2134B659C65B175721660C3A7E959E66ED0
+// LINT_TAG 6BB1E06E6FACC7A19433339F19E81952E22FC87EB7134D702AC43E9D728355C1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -14,6 +14,8 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
@@ -710,6 +712,21 @@ public class TraceableConfigurationController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TcBOMUpperResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tc/getTraceableBOM", method = RequestMethod.PUT)
+    public TcBOMResponseDTO getTraceableBOM(@RequestBody TcBOMRequestDTO request) throws Exception {
+        TcBOMResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTraceableBOM(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcBOMResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
