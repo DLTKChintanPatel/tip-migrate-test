@@ -368,6 +368,10 @@ class DataService {
         return this.doPut('j_spring_security_logout',{});
     }
 
+    getSystemProperties(qryParms) {
+        return this.doPut('authorize', qryParms);
+    }
+    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
