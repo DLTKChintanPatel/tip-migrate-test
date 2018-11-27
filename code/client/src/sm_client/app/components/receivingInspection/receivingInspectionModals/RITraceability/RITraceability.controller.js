@@ -1,4 +1,4 @@
-// LINT_TAG A375DD9D9E6B27778E896999AFC236C915E78E4EA362DC14A8E82102537FDD73
+// LINT_TAG D26E982FBB83AC319E165FA6E8B46EC71866D64B3446EFFC3A13AAE6A02F6ADB
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -22,6 +22,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         this.$compile = $compile;
         this.riTraceGridCanEdit = true; // TODO:
         childScope = this;
+        this.RiTraceCount = 0;
     }
 
     loadTraceableGrid() {
@@ -133,7 +134,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         gridConfig.onEditingStart = (row) => {
             this.currentSelectedTrace = row.data
             this.changeSelectedRow();
-            if (row.data.action == 'O') {
+            if (row.data.action && row.data.action != 'O') {
                 row.cancel = true;
             }
         };
@@ -147,8 +148,13 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     addTraceRow() {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
-        this.riTraceGridData.push({});
+        let newTrace = {
+            tempKey: this.RiTraceCount++
+        };
+        this.riTraceGridData.push(newTrace);
+        this.currentSelectedTrace = newTrace;
         dataGrid.refresh();
+        this.changeSelectedRow();
     }
 
     removeTraceRow() {
@@ -174,7 +180,7 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     cantDeleteTrace() {
-        return (this.isSerialized()) || this.currentSelectedTrace.action == 'O';
+        return (this.isSerialized()) || this.currentSelectedTrace.action != 'O';
     }
 }
 
