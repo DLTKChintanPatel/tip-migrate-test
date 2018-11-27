@@ -6350,6 +6350,8 @@ AUDIT_COST = Audit Cost
 MARINE_INDUSTRY_LOCATION = Marine Industry Location
 FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED = Force Pop Up to be Complete Before Audit Can be Closed
 TRACE_MISSING_WARN = The Part Number Associated to the Inspection requires Traceable Elements (%1%) that have not been provided. Do you wish to continue?
+RI_PRIORITY_BY_INSPECTION = RI Priority by Inspection
+RI_RECORD_NOT_FOUND = RI Record Not Found
 DATE_PRIORITY_ENDS = Date Priority Ends
 ADDED_BY_NAME = Added By Name
 REVISED_BY_NAME = Revised By Name
@@ -6374,10 +6376,7 @@ ROUTING_REVISED_BY = Routing Revised By
 DATE_ROUTING_REVISED = Date Routing Revised 
 WORK_ORDER_PRIORITY = Work Order Priority 
 WORK_ORDER_OFFSET = Work Order Offset
-
-
 ALW_CUR_INTR_CHK_SCR = Allow Current Interval to be Updated from the Check in Screen
-
 ALW_CUR_INTR_PM_SCR =_Allow Current Interval to be Updated from the PM Results Screen
 ENTER_CATEGORY_CODE =  Please enter a Category Code before continuing.
 ENTER_CLASSIFICATION =  Please enter a Classification Code before continuing.DM_ESCALATION = DM Escalation

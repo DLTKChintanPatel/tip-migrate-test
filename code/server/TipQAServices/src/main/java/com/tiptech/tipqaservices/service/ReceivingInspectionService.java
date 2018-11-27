@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiPriorityByInspDTO;
 import com.tiptech.tipqadatamodel.domain.RiReceiverClause;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiResult;
@@ -47,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.interfaces.SampleKeySelectIF;
@@ -66,6 +68,9 @@ import com.tiptech.tipqaservices.dto.RIListResponseDTO;
 import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -82,6 +87,7 @@ import java.util.Map;
 import static java.util.Map.Entry.comparingByValue;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import java.util.stream.Collectors;
 import static java.util.stream.Collectors.toMap;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
@@ -1666,5 +1672,32 @@ public class ReceivingInspectionService {
         RiSetupResponseDTO response = receivingDAO.getRiSetup(req.getRiSetup().getBusinessUnit());
         return response;
     }
-
+    
+    public RiPriorityByInspListResponseDTO getRiPriorityByInspList(RiPriorityByInspListRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<RiPriorityByInspDTO> records = receivingDAO.getRiPriorityByInspList(request, businessUnitList);
+        List<RiPriorityByInspDTO> result = records.stream()
+                .filter(record -> !exportLicenseSvc.exportRestricted(record.getPartNumber(), "", Boolean.TRUE))
+                .collect(Collectors.toList());
+        RiPriorityByInspListResponseDTO response = new RiPriorityByInspListResponseDTO();
+        response.setRiPriorityByInspList(result);
+        return response;
+    }
+    
+    public RiPriorityUpdateResponseDTO updateRiPriority(RiPriorityUpdateRequestDTO request) throws Exception {
+        RiPriorityUpdateResponseDTO response = new RiPriorityUpdateResponseDTO();
+        RiRecord record = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
+        if(!isNull(record)) {
+            record.setInspPriority(request.getInspPriority());
+            record.setWhoModified(userInfo.getLoginId());
+            record.setRevision(record.getRevision() + 1);
+            receivingDAO.saveRiRecord(record);
+            record = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
+            response.setRiRecord(record);
+        } else {
+            response.setMessage("RI_RECORD_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

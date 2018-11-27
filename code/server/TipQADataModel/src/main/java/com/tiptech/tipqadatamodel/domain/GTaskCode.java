@@ -1,3 +1,4 @@
+// LINT_TAG C507E9DD29EB8AA58B7E2240DBE60C22009736DAF68A31D915238980A87B562C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +35,7 @@ public class GTaskCode extends DomainBase {
         this.businessUnit = businessUnit;
         this.appliesToDM = appliesToDM;
         this.appliesToDM = taskPlanCompletion;
+        if(preventPriorTaskEditSeq == null) {}
     }
     public GTaskCode(String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String RStatus, String businessUnit, String appliesToDM, String taskPlanCompletion) {
        this.taskCode = taskCode;

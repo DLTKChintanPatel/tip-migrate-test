@@ -3,6 +3,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
+import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
@@ -17,6 +18,9 @@ import com.tiptech.tipqaservices.dto.RINonTraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -164,5 +168,34 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-
+    
+    @RequestMapping(value="ri/getRiPriorityByInspList", method = RequestMethod.PUT)
+    public RiPriorityByInspListResponseDTO getRiPriorityByInspList(@RequestBody RiPriorityByInspListRequestDTO req) {
+        RiPriorityByInspListResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = receivingInspectionService.getRiPriorityByInspList(req);
+            }
+        } catch (Throwable e) {
+            response = new RiPriorityByInspListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value="ri/updateRiPriority", method = RequestMethod.PUT)
+    public RiPriorityUpdateResponseDTO updateRiPriority(@RequestBody RiPriorityUpdateRequestDTO req) {
+        RiPriorityUpdateResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = receivingInspectionService.updateRiPriority(req);
+            }
+        } catch (Throwable e) {
+            response = new RiPriorityUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG E3E4B9016B6937404445BE914C391A21D5372058DDD38E05B29CF2C9D442E82D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,12 +7,9 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
-import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTaskCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
-import com.tiptech.tipqaservices.service.DMCategoryService;
 import com.tiptech.tipqaservices.service.DmTaskCodeService;
 import static com.tiptech.tipqaweb.controller.DMCategoryController.logger;
 import org.springframework.beans.factory.annotation.Autowired;
