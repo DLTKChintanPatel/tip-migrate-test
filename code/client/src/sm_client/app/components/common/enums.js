@@ -1,4 +1,4 @@
-// LINT_TAG EEEFE7D95AED30A3352410300D2DEB7CB49F1C9E8FF07C35075573AB664D9C96
+// LINT_TAG BE5E8DBA61DE45D3242EE9A7B8E537B9829407B3F9D2FA5AEF0C104EB2F51E94
 'use strict';
 
 class Enums {
@@ -499,6 +499,12 @@ class Enums {
         // asset limitation action
         this.ASSET_LIMITATION_LIST_GENERIC_NAME = "assetLimitationListGenericName";
         this.ASSET_LIMITATION_LIST_GRID_CONTAINER = "assetLimitationGridContainer";
+
+        //Traceable BOM
+        this.TRACEABLE_BOM_UPPER_LIST_GRID_CONTAINER = "traceableBOMUpperListGridContainer";
+        this.TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME = "traceableBOMUpperListGridGenericName";
+        this.TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER = "traceableBOMUpperHistoryGridContainer";
+        this.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName";
     }
 }
 

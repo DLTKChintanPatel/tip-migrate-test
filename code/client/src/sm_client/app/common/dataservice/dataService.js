@@ -1,4 +1,4 @@
-// LINT_TAG 94AA9A553CA5D62A9F761C70EA468F9578C6F73CB8845D9302C0ED7B0D8C43BB
+// LINT_TAG 969FBACD9BB0A5F119E5EBFD29BC7CF543EE2738D02BAD133E7D46F79DFC58F3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4900,6 +4900,10 @@ class DataService {
 
     deleteStockRoomLocation(params) {
         return this.doPut("cm/deleteStockRoomLocation", params);
+    }
+
+    getTraceableBOMUpperList(params) {
+        return this.doPut('tc/getTraceableBOMUpperList', params);
     }
 
     static factory($q, $http, restService) {
