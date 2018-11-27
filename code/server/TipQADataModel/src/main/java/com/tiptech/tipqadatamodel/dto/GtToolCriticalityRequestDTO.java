@@ -1,3 +1,4 @@
+// LINT_TAG B00C34B24936DBC0BBC01B7A6808195D79E4CB1512F37EB562EC584116614885
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +15,7 @@ public class GtToolCriticalityRequestDTO extends BaseDTO{
     private String toolCriticalityCode;
     private String toolCriticalityDesc;
     private long priority;
-    private String RStatus;
+    private String status;
     private String isDefault;
     private String businessUnit;
     private boolean isNew;
@@ -43,12 +44,12 @@ public class GtToolCriticalityRequestDTO extends BaseDTO{
         this.priority = priority;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public String getIsDefault() {
@@ -75,4 +76,6 @@ public class GtToolCriticalityRequestDTO extends BaseDTO{
         this.isNew = isNew;
     }
 
+    
+    
 }

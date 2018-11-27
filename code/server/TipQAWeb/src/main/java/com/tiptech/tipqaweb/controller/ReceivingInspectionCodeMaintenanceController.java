@@ -1,4 +1,4 @@
-// LINT_TAG 18AF6E195A600E2099C029414B05112145F2BB24B528187CACFD2D23EB36926B
+// LINT_TAG 1869BCC6C76C12E54A63AB91B81ACAC5A8AA10618D7496F717B3C41C1076F049
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,4 +62,19 @@ public class ReceivingInspectionCodeMaintenanceController {
         }
         return response;
     }
+//    }
+//    
+//    @RequestMapping(value = "/ri/getCommonCritDetailDropDownInfo", method = RequestMethod.PUT)
+//    public SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(SaveDeleteRiCommonCritRequestDTO request){
+//        SaveDeleteRiCommonCritRequestDTO response = null;
+//        try {
+//            response = riCodeMaintenanceService.saveDeleteRiCommonCriteria(request);
+//        } catch (Exception e) {
+//            logger.error("Exception Occured : " + e.getMessage(), e);
+//            response = new SaveDeleteRiCommonCritRequestDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
 }

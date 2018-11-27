@@ -1,4 +1,4 @@
-// LINT_TAG E2389986C2EB6EAF9A8576DD0D029481CF90C12E670F8FB3FB51FA6DA5662813
+// LINT_TAG F503D88A26EEBE77332590C800710A81881F9BD70446FE635FC8DE9988F8E360
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,8 @@ public class GtCategoryResponseDTO extends BaseDTO {
     
     private String category;
     private String categoryDesc;
+    private String status;
+    private String businessUnit;
 
     public String getCategory() {
         return category;
@@ -32,7 +34,24 @@ public class GtCategoryResponseDTO extends BaseDTO {
     public void setCategoryDesc(String categoryDesc) {
         this.categoryDesc = categoryDesc;
     }
-    
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+       
     
     
 }

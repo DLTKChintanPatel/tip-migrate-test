@@ -1,4 +1,4 @@
-// LINT_TAG 771EB2624DE4BA76161516D852F669F97081DCAC2FBD8AAE23B6C46F392406DE
+// LINT_TAG 2D4F6428D813A216CA716A2D45D52CBE109497804B7C3362FB63EB52FA0881E7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -67,7 +67,6 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -419,7 +418,7 @@ public class UserService {
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
 
         /**
-         * The block below is only for DEBUGGING PURPOSES. */
+         * The block below is only for DEBUGGING PURPOSES.
         Iterator menuAccessEntrySetIter = menuAccessMap.entrySet().iterator();
         while(menuAccessEntrySetIter.hasNext()) {
             Map.Entry<String, MenuItemDTO> menuAccessEntry =  (Map.Entry<String, MenuItemDTO>) menuAccessEntrySetIter.next();
@@ -428,7 +427,7 @@ public class UserService {
                 System.out.println("GOT ACCESS TYPE - " + menuAccessEntry.getKey() + " : " + menuItem.getAccessType() + "\n\t");
             }
         }
-        /**/
+        */
         // ---------------------------------------
         // Adding Available Document Type Map
         Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);

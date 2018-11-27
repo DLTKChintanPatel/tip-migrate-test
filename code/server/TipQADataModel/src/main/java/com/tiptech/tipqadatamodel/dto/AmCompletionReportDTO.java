@@ -1,4 +1,4 @@
-// LINT_TAG 9C295884D01C6C6C286DF2B92536C68DFA5ED76479763BAEEA39AADD6013078E
+// LINT_TAG CDA5050157B4D4A18892FDA1650006D0514D80F745E6092F088205AC01F6DAB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -23,11 +27,17 @@ public class AmCompletionReportDTO {
     private String supplier;
     private String siteCode;
     private String assignedTo;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date scheduledDate;
     private String location;
     private String auditType;
     private String inspBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateStarted;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCompleted;
     private String pfCode;
     private String pfCodeStatus;
