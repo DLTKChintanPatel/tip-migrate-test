@@ -1,4 +1,4 @@
-// LINT_TAG 2EEFA746455704EC4EDD406D104596C16D7F66ECF8D85FC69D282D18E877B14
+// LINT_TAG F1ECF3E6E4A0C8458FA9E122904927C52D4AA1F78C09A7CA2EB51A9EBF2E1A07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,9 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCriteriaDetailDropDownInfoResponseDTO;
@@ -50,7 +52,7 @@ public class ReceivingInspectionCodeMaintenanceController {
     }
     
     @RequestMapping(value = "/ri/getCommonCritDetailDropDownInfo", method = RequestMethod.PUT)
-    public RiCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(){
+    public @ResponseBody RiCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(){
         RiCriteriaDetailDropDownInfoResponseDTO response = null;
         try {
             response = riCodeMaintenanceService.getRiCritDetailDropDownInfo();
@@ -62,10 +64,9 @@ public class ReceivingInspectionCodeMaintenanceController {
         }
         return response;
     }
-//    }
 //    
 //    @RequestMapping(value = "/ri/getCommonCritDetailDropDownInfo", method = RequestMethod.PUT)
-//    public SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(SaveDeleteRiCommonCritRequestDTO request){
+//    public @ResponseBody SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(@RequestBody SaveDeleteRiCommonCritRequestDTO request){
 //        SaveDeleteRiCommonCritRequestDTO response = null;
 //        try {
 //            response = riCodeMaintenanceService.saveDeleteRiCommonCriteria(request);
@@ -77,4 +78,20 @@ public class ReceivingInspectionCodeMaintenanceController {
 //        }
 //        return response;
 //    }
+    
+    @RequestMapping(value = "/ri/getRiCommonCriteriaUsageList", method = RequestMethod.PUT)
+    public @ResponseBody RiCommonCritUsageListResponseDTO getSpecCritDetailDropDownInfo(@RequestBody CriteriaBaseRequestDTO request){
+        RiCommonCritUsageListResponseDTO response = null;
+        try {
+            if(request.validate()){
+                response = riCodeMaintenanceService.getRiCommonCriteriaUsageList(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new RiCommonCritUsageListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

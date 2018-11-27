@@ -1,4 +1,4 @@
-// LINT_TAG 6E204C1807113FDEF851E7EE7CE4CE1A6479E01E4A9F66B05E1C44373ECD317A
+// LINT_TAG CF7C76AC727B05D1FD0223C45849EB1A0269A80AA6383A35217BF459EEB62D1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 
 /**
  *
@@ -224,6 +225,64 @@ public class RiCommCritDAO {
             session.close();
             throw e;
         }
+    }
+    
+    
+    public List<Object[]> getCommonCritUsageList(String critCode, List<String> businessUnitList){
+        List<Object[]> response = null;
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT 'C'            AS CRIT_TYPE,\n" +
+                "       C.CRIT_CODE,\n" +
+                "       C.COMM_REF_NUM AS CODE,\n" +
+                "       (SELECT COMM_DESC\n" +
+                "          FROM G_COMM_CODE\n" +
+                "         WHERE     COMM_REF_NUM = C.COMM_REF_NUM\n" +
+                "               AND BUSINESS_UNIT = C.BUSINESS_UNIT)\n" +
+                "           AS DESCRIPTION,\n" +
+                "       C.CRIT_CODE_ORDER,\n" +
+                "       C.BUSINESS_UNIT,\n" +
+                "       C.WAREHOUSE\n" +
+                "  FROM RI_COMM_TO_CRIT C\n" +
+                " WHERE     C.CRIT_CODE = :critCode \n" +
+                "       AND (C.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                "UNION ALL\n" +
+                "SELECT 'Q'           AS CRIT_TYPE,\n" +
+                "       C.CRIT_CODE,\n" +
+                "       C.CLAUSE_CODE AS CODE,\n" +
+                "       (SELECT CLAUSE_DESC\n" +
+                "          FROM G_CLAUSE_CODE\n" +
+                "         WHERE     CLAUSE_CODE = C.CLAUSE_CODE\n" +
+                "               AND BUSINESS_UNIT = C.BUSINESS_UNIT)\n" +
+                "           AS DESCRIPTION,\n" +
+                "       C.CRIT_CODE_ORDER,\n" +
+                "       C.BUSINESS_UNIT,\n" +
+                "       C.WAREHOUSE\n" +
+                "  FROM RI_CLAUSE_TO_CRIT C\n" +
+                " WHERE     C.CRIT_CODE = :critCode \n" +
+                "       AND (C.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                "UNION ALL\n" +
+                "SELECT 'P'          AS CRIT_TYPE,\n" +
+                "       C.CRIT_CODE,\n" +
+                "       C.PART_GROUP AS CODE,\n" +
+                "       (SELECT PART_GROUP_DESC\n" +
+                "          FROM G_PART_GROUP\n" +
+                "         WHERE PART_GROUP = C.PART_GROUP AND BUSINESS_UNIT = C.BUSINESS_UNIT)\n" +
+                "           AS DESCRIPTION,\n" +
+                "       C.CRIT_CODE_ORDER,\n" +
+                "       C.BUSINESS_UNIT,\n" +
+                "       C.WAREHOUSE\n" +
+                "  FROM RI_PGRP_TO_CRIT C\n" +
+                " WHERE     C.CRIT_CODE = :critCode \n" +
+                "       AND (C.BUSINESS_UNIT IN (:businessUnitList))");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("critCode", critCode);
+        response = query.list();
+        
+        return response;
     }
     
 }
