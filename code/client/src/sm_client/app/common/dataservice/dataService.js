@@ -4906,6 +4906,10 @@ class DataService {
         return this.doPut('tc/getTraceableBOMUpperList', params);
     }
 
+    getSystemProperties(qryParms) {
+        return this.doPut('authorize', qryParms);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
