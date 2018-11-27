@@ -6396,3 +6396,7 @@ DM_TYPE_MBU_DOCUMENT = MBU Document
 DM_TYPE_PRAP = PRAP
 WE = Waiting Evaluation
 WR = Waiting Release
+COPY_BOM = Copy BOM
+UPPER_LEVEL = Upper Level
+UPPER_LEVEL_LIST = Upper Level List
+LOWER_LEVEL_RELATION = Lower Level Relation
