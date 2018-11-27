@@ -35,21 +35,23 @@ public class GtCategoryDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GtCategory.class);
         if (!StringHelper.isNullorEmpty(req.getCategory())) {
             if (req.getCategory().contains("%") || req.getCategory().contains("_")) {
-                cr.add(Restrictions.like("Category", req.getCategory()));
+                cr.add(Restrictions.like("category", req.getCategory()));
             } else {
-                cr.add(Restrictions.eq("Category", req.getCategory()));
+                cr.add(Restrictions.eq("category", req.getCategory()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getCategoryDesc())) {
             if (req.getCategoryDesc().contains("%") || req.getCategoryDesc().contains("_")) {
-                cr.add(Restrictions.like("CategoryDesc", req.getCategoryDesc()));
+                cr.add(Restrictions.like("categoryDesc", req.getCategoryDesc()));
             } else {
-                cr.add(Restrictions.eq("CategoryDesc", req.getCategoryDesc()));
+                cr.add(Restrictions.eq("categoryDesc", req.getCategoryDesc()));
             }
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        cr.add(Restrictions.eq("RStatus", "A"));
+        if (!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("status", req.getStatus()));
+        }
         
         List<GtCategory> list = cr.list();
         return list;

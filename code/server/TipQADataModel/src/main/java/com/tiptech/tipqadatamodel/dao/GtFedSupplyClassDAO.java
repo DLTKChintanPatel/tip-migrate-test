@@ -37,21 +37,23 @@ public class GtFedSupplyClassDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GtFedSupplyClass.class);
         if (!StringHelper.isNullorEmpty(req.getFedSupplyClass())) {
             if (req.getFedSupplyClass().contains("%") || req.getFedSupplyClass().contains("_")) {
-                cr.add(Restrictions.like("FedSupplyClass", req.getFedSupplyClass()));
+                cr.add(Restrictions.like("fedSupplyClass", req.getFedSupplyClass()));
             } else {
-                cr.add(Restrictions.eq("FedSupplyClass", req.getFedSupplyClass()));
+                cr.add(Restrictions.eq("fedSupplyClass", req.getFedSupplyClass()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getFedSupplyClassDesc())) {
             if (req.getFedSupplyClassDesc().contains("%") || req.getFedSupplyClassDesc().contains("_")) {
-                cr.add(Restrictions.like("FedSupplyClassDesc", req.getFedSupplyClassDesc()));
+                cr.add(Restrictions.like("fedSupplyClassDesc", req.getFedSupplyClassDesc()));
             } else {
-                cr.add(Restrictions.eq("FedSupplyClassDesc", req.getFedSupplyClassDesc()));
+                cr.add(Restrictions.eq("fedSupplyClassDesc", req.getFedSupplyClassDesc()));
             }
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        cr.add(Restrictions.eq("RStatus", "A"));
+        if (!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("status", req.getStatus()));
+        }
         
         List<GtFedSupplyClass> list = cr.list();
         return list;
