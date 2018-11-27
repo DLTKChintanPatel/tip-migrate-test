@@ -38,21 +38,23 @@ public class GtIndustrialSecClassDAO {
         Criteria cr = session.createCriteria(GtIndustrialSecClass.class);
         if (!StringHelper.isNullorEmpty(req.getIndustrialSecClass())) {
             if (req.getIndustrialSecClass().contains("%") || req.getIndustrialSecClass().contains("_")) {
-                cr.add(Restrictions.like("IndustrialSecClass", req.getIndustrialSecClass()));
+                cr.add(Restrictions.like("industrialSecClass", req.getIndustrialSecClass()));
             } else {
-                cr.add(Restrictions.eq("IndustrialSecClass", req.getIndustrialSecClass()));
+                cr.add(Restrictions.eq("industrialSecClass", req.getIndustrialSecClass()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getIndustrialSecClassDesc())) {
             if (req.getIndustrialSecClassDesc().contains("%") || req.getIndustrialSecClassDesc().contains("_")) {
-                cr.add(Restrictions.like("IndustrialSecClassDesc", req.getIndustrialSecClassDesc()));
+                cr.add(Restrictions.like("industrialSecClassDesc", req.getIndustrialSecClassDesc()));
             } else {
-                cr.add(Restrictions.eq("IndustrialSecClassDesc", req.getIndustrialSecClassDesc()));
+                cr.add(Restrictions.eq("industrialSecClassDesc", req.getIndustrialSecClassDesc()));
             }
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        cr.add(Restrictions.eq("RStatus", "A"));
+         if(!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("status", req.getStatus()));
+        }
         
         List<GtIndustrialSecClass> list = cr.list();
         return list;
@@ -64,7 +66,7 @@ public class GtIndustrialSecClassDAO {
         Criteria cr = session.createCriteria(GtIndustrialSecClass.class);
         cr.add(Restrictions.eq("industrialSecClass", industrialSecClass));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        //cr.add(Restrictions.eq("status", req.getStatus()));
         GtIndustrialSecClass response = (GtIndustrialSecClass) cr.uniqueResult();
         return response;
     }

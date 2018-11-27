@@ -68,7 +68,7 @@ public class GtIntervalDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
          if(!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+            cr.add(Restrictions.eq("status", req.getStatus()));
         }
         
         List<GtInterval> list = cr.list();

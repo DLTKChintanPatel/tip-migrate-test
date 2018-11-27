@@ -32,31 +32,33 @@ public class GtRepairCdDAO {
         Criteria cr = session.createCriteria(GtRepairCd.class);
         if (!StringHelper.isNullorEmpty(req.getRepairCode())) {
             if (req.getRepairCode().contains("%") || req.getRepairCode().contains("_")) {
-                cr.add(Restrictions.like("RepairCode", req.getRepairCode()));
+                cr.add(Restrictions.like("repairCode", req.getRepairCode()));
             } else {
-                cr.add(Restrictions.eq("RepairCode", req.getRepairCode()));
+                cr.add(Restrictions.eq("repairCode", req.getRepairCode()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getRepairDesc())) {
             if (req.getRepairDesc().contains("%") || req.getRepairDesc().contains("_")) {
-                cr.add(Restrictions.like("RepairDesc", req.getRepairDesc()));
+                cr.add(Restrictions.like("repairDesc", req.getRepairDesc()));
             } else {
-                cr.add(Restrictions.eq("RepairDesc", req.getRepairDesc()));
+                cr.add(Restrictions.eq("repairDesc", req.getRepairDesc()));
             }
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        cr.add(Restrictions.eq("RStatus", "A"));
+         if(!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("status", req.getStatus()));
+        }
         
         List<GtRepairCd> list = cr.list();
         return list;
 
     }
 
-    public GtRepairCd getRepair(String RepairCode, List<String> businessUnits) {
+    public GtRepairCd getRepair(String repairCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCategory.class);
-        cr.add(Restrictions.eq("RepairCode", RepairCode));
+        cr.add(Restrictions.eq("repairCode", repairCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", "A"));
         GtRepairCd response = (GtRepairCd) cr.uniqueResult();
