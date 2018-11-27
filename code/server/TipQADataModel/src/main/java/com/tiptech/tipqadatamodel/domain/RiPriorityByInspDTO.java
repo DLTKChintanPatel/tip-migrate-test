@@ -1,4 +1,4 @@
-// LINT_TAG 5327490E05F8E1D811C3C9FE7DDE199F571AE939AFAD790B5A532310DF18215C
+// LINT_TAG EC64474AD9C9988CC66239CEE190E63D073BEF8C1740547541D68C10F1DF23A7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -31,8 +31,10 @@ public class RiPriorityByInspDTO  extends DomainBase {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRec;
     private String inspStatus;
-    private String project;
+    private String wdsProject;
     private String siteCode;
+    private long risn;
+    private String businessUnit;
 
     public String getInspPriority() {
         return inspPriority;
@@ -130,12 +132,12 @@ public class RiPriorityByInspDTO  extends DomainBase {
         this.inspStatus = inspStatus;
     }
 
-    public String getProject() {
-        return project;
+    public String getWdsProject() {
+        return wdsProject;
     }
 
-    public void setProject(String project) {
-        this.project = project;
+    public void setWdsProject(String wdsProject) {
+        this.wdsProject = wdsProject;
     }
 
     public String getSiteCode() {
@@ -144,6 +146,22 @@ public class RiPriorityByInspDTO  extends DomainBase {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+    }
+
+    public long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(long risn) {
+        this.risn = risn;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 }
 

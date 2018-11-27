@@ -1,4 +1,4 @@
-// LINT_TAG D5FE300A84508087E52A0B3E6CCF3E8CCD35F3BEEDC62A8A555012FB34074697
+// LINT_TAG 1AAA2DF43D342F8CC2AD8964C091B98400CF4980B5F8DBBFC49697AC3EFB8FC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1699,12 +1699,14 @@ public class ReceivingDAO extends BaseDAO {
                   "       RI_RECORD.LOCATION,\n" +
                   "       RI_RECORD.PART_NUMBER,\n" +
                   "       RI_RECORD.SUPPLIER,\n" +
-                  "       G_VENDOR.V_NAME\n" +
-                  "       RI_RECORD.DUE_DATE\n" +
-                  "       RI_RECORD.DATE_REC\n" +
-                  "       RI_RECORD.INSP_STATUS\n" +
-                  "       RI_RECORD.PROJECT\n" +
-                  "       RI_RECORD.SITE_CODE\n" +
+                  "       G_VENDOR.V_NAME,\n" +
+                  "       RI_RECORD.DUE_DATE,\n" +
+                  "       RI_RECORD.DATE_REC,\n" +
+                  "       RI_RECORD.INSP_STATUS,\n" +
+                  "       RI_RECORD.WDS_PROJECT,\n" +
+                  "       RI_RECORD.SITE_CODE,\n" +
+                  "       RI_RECORD.RISN,\n" +
+                  "       RI_RECORD.BUSINESS_UNIT\n" +
 //                  "       G_ITEM_MASTER.PROPRIETARY,\n" +
 //                  "       G_ITEM_MASTER.COUNTRY_CODE\n" +
                   "FROM RI_RECORD RI_RECORD\n" +
@@ -1822,11 +1824,14 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setDueDate((Date)result[9]);
                 dto.setDateRec((Date)result[10]);
                 dto.setInspStatus((String)result[11]);
-                dto.setProject((String)result[12]);
+                dto.setWdsProject((String)result[12]);
                 dto.setSiteCode((String)result[13]);
+                dto.setRisn(result[14] != null ? Long.parseLong(((Number)result[14]).toString()) : 0);
+                dto.setBusinessUnit((String)result[15]);
+                response.add(dto);
             }
         }
 
         return response;
-    }    
+    }
 }

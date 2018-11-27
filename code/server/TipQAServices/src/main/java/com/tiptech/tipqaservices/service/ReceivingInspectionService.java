@@ -1,4 +1,4 @@
-// LINT_TAG 4899BD094620A75EE0EA99BE1C02AC23B7F2A1A3AF7274A3534471FFA25CCDF1
+// LINT_TAG BC28B7D7942E484D81B84BE4201E459D2F2A5000EB8D98EF84A28EBC9EA7BEFA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -69,6 +69,8 @@ import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -1679,6 +1681,23 @@ public class ReceivingInspectionService {
                 .collect(Collectors.toList());
         RiPriorityByInspListResponseDTO response = new RiPriorityByInspListResponseDTO();
         response.setRiPriorityByInspList(result);
+        return response;
+    }
+    
+    public RiPriorityUpdateResponseDTO updateRiPriority(RiPriorityUpdateRequestDTO request) throws Exception {
+        RiPriorityUpdateResponseDTO response = new RiPriorityUpdateResponseDTO();
+        RiRecord record = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
+        if(!isNull(record)) {
+            record.setInspPriority(request.getInspPriority());
+            record.setWhoModified(userInfo.getLoginId());
+            record.setRevision(record.getRevision() + 1);
+            receivingDAO.saveRiRecord(record);
+            record = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
+            response.setRiRecord(record);
+        } else {
+            response.setMessage("RI_RECORD_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
 }

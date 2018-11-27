@@ -1,4 +1,4 @@
-// LINT_TAG 3387227D51A2853E2CD72E0A9F4702DBAAFEB74435874B188F7A743494C03B4F
+// LINT_TAG 3112447B47B2B15C1229F1B267B11F5DBB8F02F2E38312139E04211522F3479B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -19,6 +19,8 @@ import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -176,6 +178,21 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RiPriorityByInspListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value="ri/updateRiPriority", method = RequestMethod.PUT)
+    public RiPriorityUpdateResponseDTO updateRiPriority(@RequestBody RiPriorityUpdateRequestDTO req) {
+        RiPriorityUpdateResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = receivingInspectionService.updateRiPriority(req);
+            }
+        } catch (Throwable e) {
+            response = new RiPriorityUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
