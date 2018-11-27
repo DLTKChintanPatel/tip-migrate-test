@@ -1,4 +1,4 @@
-// LINT_TAG DD00CB9845CB970B1A04C790C42184DC2E111AC34297EDD67F3551176CC37DE7
+// LINT_TAG 569CEF44B0ABC8E958585359F1EDDE2A92E2CB9CB8F9941E2BDE146E94FF7F44
 'use strict';
 import template from './riPriorityByProjectFormView.html!text';
 import controller from './riPriorityByProjectFormView.controller';

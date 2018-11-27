@@ -1,4 +1,4 @@
-// LINT_TAG 8EF0FC1D5798D3C84D1BA74832377694A108DE24F8D67F829F541D2DD3863A9A
+// LINT_TAG D870C9BAC542CE0D39C950AAC60DBD7B20C248B78034E09289D572F7DEB10EBF
 'use strict';
 import template from './intervalTypeFormView.html!text';
 import controller from './intervalTypeFormView.controller';

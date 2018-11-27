@@ -1,4 +1,4 @@
-// LINT_TAG 92B752AF5165DA6F8816E00C2E6E35633EB66F6B8D39BB582A9AA9CCB7FDA9FE
+// LINT_TAG D7EB6EDC49D9C19AE096A1515D3F5D6DD0777383A76CAEE32C6893918D2F343F
 'use strict';
 import template from './amTypeIntegration.html!text';
 import controller from './amTypeIntegration.controller';

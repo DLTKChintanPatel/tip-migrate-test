@@ -1,4 +1,4 @@
-// LINT_TAG AE8C7B8EF55E1783089EA141EE659395FE33A84A4279CA70230AF9CC8BC8991
+// LINT_TAG 3BB4BBF0995842630B4B5C1D916EB4C305C0FC983ED0BE3EF41DB8B53FB0B923
 'use strict';
 import template from './riPriorityByPartNumberFormView.html!text';
 import controller from './riPriorityByPartNumberFormView.controller';

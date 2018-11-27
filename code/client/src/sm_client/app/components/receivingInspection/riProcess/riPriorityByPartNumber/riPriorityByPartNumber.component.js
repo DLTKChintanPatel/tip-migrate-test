@@ -1,4 +1,4 @@
-// LINT_TAG 789EF7DA07D020709AD3EEBC96493CCAF91FDA864091582AF2BE57E3C0C70F73
+// LINT_TAG 70EB7C9C0F7396B4F85DBD7C6A369A4ECC4A363DDF3108679A7A496B25AA1A4B
 'use strict';
 import template from './riPriorityByPartNumber.html!text';
 import controller from './riPriorityByPartNumberState.controller';

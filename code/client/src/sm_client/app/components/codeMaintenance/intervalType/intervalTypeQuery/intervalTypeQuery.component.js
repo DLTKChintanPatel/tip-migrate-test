@@ -1,4 +1,4 @@
-// LINT_TAG A7CAAA9823B471A0FA822C79E5B9C2CF7E0DF6095041E4233AA3E9E3288A5DFD
+// LINT_TAG 321F6440C45914BEC23E1C5EB7A4EDA0D5B0BA596586CDC1BCF58148264A3657
 'use strict';
 import template from './intervalTypeQuery.html!text';
 import controller from './intervalTypeQuery.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG AA1733F9C8D80A5255DF735BE4A099653A4299F9D2BA4EE4C33095515E00AC80
+// LINT_TAG 5E06E94B2E7D5D7EB4C2C1F1D9895C271B0981D42AA10BFCBB9E254DCFCAD1AE
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -43,6 +43,11 @@ import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
 import assetStatus from './assetStatus/assetStatus';
+import keyword from './keyword/keyword';
+//import dmTaskCode from './dmTaskCode/dmTaskCode';
+
+// import assetStatus from './assetStatus/assetStatus';
+// import assetstatusQuery from './assetStatus/assetStatusQuery';
 import assetCategory from './assetCategory/assetCategory';
 import assetClassification from './assetClassification/assetClassification';
 import assetCriticalitycode from './assetCriticalitycode/assetCriticalitycode';
@@ -95,6 +100,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
         partGroup.name,
         exportLicense.name,
         assetStatus.name,
+        keyword.name,
         assetCategory.name,
         assetClassification.name,
         assetCriticalitycode.name,
@@ -107,6 +113,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
         stockRoom.name,
         stockRoomLocation.name,
         repair.name
+        //dmTaskCode.name
         
         
 

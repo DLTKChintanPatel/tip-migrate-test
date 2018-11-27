@@ -22,6 +22,7 @@ class caReportsLateLetterController extends caReportsController {
         this.siteCodes = [''];
         this.setupReport();
         this.activate();
+        this.updateSiteCode();
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
         this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
         this.contractMRUValues = this.dataService.getMRUList('contractMRU');

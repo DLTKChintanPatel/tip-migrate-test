@@ -1,4 +1,4 @@
-// LINT_TAG BD50E511F42B2EED95DCEC4530BA73F701E4DF51629F57FEC265C5B6E94308EA
+// LINT_TAG 40F6E56EE31B1A51FB5A4CA7EA5B3D5017DC0916885A1D7E9A4C337552B8AA2C
 'use strict';
 import template from './procedureCodeFormView.html!text';
 import controller from './procedureCodeFormView.controller';

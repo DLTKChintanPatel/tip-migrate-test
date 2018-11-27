@@ -1,4 +1,4 @@
-// LINT_TAG 354352EA97B13E9D51D5FB1556D46F8869C7DF95E62825BE0B5B4754D0F24A75
+// LINT_TAG 229D84697016BDC430299124B821D8A1ADDD5D8DF16AA3102D1EAA57280F6571
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1861,6 +1861,7 @@ class AppController extends ComponentController {
             name: clickedItem.name,
             imageUri: angular.copy(this.clickedItemIconUri)
         }
+        
         let isAlreadyExist = this.openItemsArray.find( x => x.url === clickedItem.url );
         if( !isAlreadyExist ) {
             this.openItemsArray.unshift(recentlyUsed);
@@ -2115,6 +2116,11 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('SNfrmGSerialAssignments5'),
                                         "name": lang.SERIALNUM_ASSIGNMENT,
                                         "url": "serialassign"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.TRACEABLE_BOM,
+                                        "url": "app.traceablebom.traceablebomquery"
                                     }
                                 ]
                             }
@@ -2218,6 +2224,11 @@ class AppController extends ComponentController {
                                 "isVisible": true,
                                 "name": lang.BY_PART_NUMBER,
                                 "url": "app.riprioritybypartnumber.riprioritybypartnumberquery",
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmPriorityReceiver23'),
+                                "name": lang.RI_PRIORITY_BY_INSPECTION,
+                                "url": "app.riprioritybyinspection.riprioritybyinspectionquery"
                             },
                             {
                                 "isVisible": true,
@@ -2367,10 +2378,11 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        //"isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        "isVisible": true,
                                         "name": lang.TASK_CODE,
-                                        "url": "app.codemaintenance.taskcode.taskcodequery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                        "url": "app.dmtaskcode.dmtaskcodequery",
+                                        //"accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": true,
@@ -2381,7 +2393,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true,
                                         "name": lang.KEYWORD,
-                                        "url": "app.dashboard", //dummy one
+                                        "url": "app.keyword.keywordquery", //dummy one
                                        // "accessType": this.userData.menuAccessMap["DMfrmGKeyword649"] ? this.userData.menuAccessMap["DMfrmGKeyword649"].accessType : "N"
                                     }
                                  ]
@@ -2392,7 +2404,18 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true,//TODO: need to update
                                         "name": lang.TASK_PLAN_TEMPLATE,
-                                        "url": "#"//TODO: need to update
+                                        "url": "app.dmtaskplantemplate.dmtaskplantemplatequery"//TODO: need to update
+                                    },
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.DM_ESCALATION,
+                                        "url": "app.dmescalation.dmescalationquery"//TODO: need to update
+                                    },
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        //"isVisible": this.userCanViewPage('DMfrmNcVoid199'),
+                                        "name": lang.DM_VOID_DOCUMENT,
+                                        "url": "app.dmvoiddocument.dmvoiddocumentquery"//TODO: need to update
                                     }
                                 ]
                             }
@@ -2991,7 +3014,7 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible": this.userCanViewPage('ACfrmGApprGroups330'),
                                     "name": lang.APPROVAL_GROUP,
-                                    "url": "app.approvalgroup",
+                                    "url": "app.approvalgroup.approvalgroupformview",
                                     "accessType": this.userData.menuAccessMap["ACfrmGApprGroups330"] ? this.userData.menuAccessMap["ACfrmGApprGroups330"].accessType : "N"
                                 },
                                 {

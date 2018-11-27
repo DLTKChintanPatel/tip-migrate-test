@@ -1,4 +1,4 @@
-// LINT_TAG 446467D71E5D60F946F5F2805DC5939335D045547AA2C59BF581CECDCC6CDE6F
+// LINT_TAG FED06F84F87DA97741830243FA12CCA6B1DF461F23DCBB696E8124D440F99759
 'use strict';
 import template from './stockRoomLocation.html!text';
 import controller from './stockRoomLocation.controller';

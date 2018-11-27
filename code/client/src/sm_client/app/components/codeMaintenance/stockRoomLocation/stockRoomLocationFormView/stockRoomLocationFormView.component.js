@@ -1,4 +1,4 @@
-// LINT_TAG A7D6D54F19FBF49FDCE86683532D5F9953D76DD136E5A3814A9BCE05C458FE68
+// LINT_TAG 1E07E84F0D97C3E77178A3C0254320C48A270ABC4B034AB2859851745D965404
 'use strict';
 import template from './stockRoomLocationFormView.html!text';
 import controller from './stockRoomLocationFormView.controller';

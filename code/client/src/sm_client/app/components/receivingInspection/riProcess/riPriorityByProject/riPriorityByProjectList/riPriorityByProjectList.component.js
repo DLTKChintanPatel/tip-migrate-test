@@ -1,4 +1,4 @@
-// LINT_TAG 755250D64CAEB710ADA397D77971AF8D8015B6C785B6B7333CD943593703EB1
+// LINT_TAG EA9151DEEE9D1AF23F1B0690A6AD7148059DCF89C5FAB09E83DDC3CC7C04E828
 'use strict';
 import template from './riPriorityByProjectList.html!text';
 import controller from './riPriorityByProjectList.controller';

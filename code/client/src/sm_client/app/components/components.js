@@ -1,4 +1,4 @@
-// LINT_TAG 8ADE5AF67D7F69DAAB088D38A9018AF1F32DBB33A46525D15B3301B5D9BF36F5
+// LINT_TAG E5043E92D892AF4EFE2C852108E841FE5E14745C552A92ECC45FD78A791D370A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -58,9 +58,7 @@ import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
-
 import './codeMaintenance/dmCategory/dmCategory';
-import './codeMaintenance/keyWord/keyWord';
 import './codeMaintenance/department/department';
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
@@ -68,8 +66,16 @@ import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
+import './codeMaintenance/keyword/keyword';
+import './codeMaintenance/dmTaskCode/dmTaskCode';
+import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
+import './codeMaintenance/dmEscalation/dmEscalation';
+import './codeMaintenance/dmVoidDocument/dmVoidDocument';
+import './codeMaintenance/approvalGroup/approvalGroup';
+
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
+import './riAdministration/riPriorityByInspection/riPriorityByInspection';
 //import './codeMaintenance/assetStatus/assetStatus';
 
 import DataService from '../common/dataservice/dataService';
@@ -78,11 +84,12 @@ import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
-//import keyWord from './codeMaintenance/keyWord/keyWord';
-// import keyWord from './codeMaintenance/keyWord/keyWord';
+import keyword from './codeMaintenance/keyword/keyword';
 import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
 import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
+
+//import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -155,9 +162,14 @@ export default angular.module( 'app.components', [
     'app.amspecificcriteria',
     'app.riparameters',
     'app.ricommoncriteria',
-    riPriorityByPartNumber.name,
-    riPriorityByPoLineNumber.name,
-    riPriorityByProject.name
+     riPriorityByPartNumber.name,
+     riPriorityByPoLineNumber.name,
+     riPriorityByProject.name,
+    'app.dmtaskcode',
+    'app.dmtaskplantemplate',
+    'app.dmescalation',
+    'app.dmvoiddocument',
+    'app.approvalgroup'
 ] )
     .controller( 'ComponentController', ComponentController );
 

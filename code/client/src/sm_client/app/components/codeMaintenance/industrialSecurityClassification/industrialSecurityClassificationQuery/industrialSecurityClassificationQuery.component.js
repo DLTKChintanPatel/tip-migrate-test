@@ -1,4 +1,4 @@
-// LINT_TAG 9BEBCA6CBB51EFA1E971AAE72D2801ED4CBAB53D18212609FB092E5B950B990B
+// LINT_TAG 5267F29A26FEE67BC883C5B17552C8F5A8753E0113A6C34374613A7392E3B2E6
 'use strict';
 import template from './industrialSecurityClassificationQuery.html!text';
 import controller from './industrialSecurityClassificationQuery.controller';

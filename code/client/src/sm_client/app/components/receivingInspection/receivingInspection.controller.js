@@ -1,4 +1,4 @@
-// LINT_TAG 8EE4B9B3C76569C309F0448F6BC107C9B2C135A291F1866B53A1A08EF24682BE
+// LINT_TAG A42005D5C62A0980731BF17A5F6650168B2EACBEAA5F7FBEE57ED68BC9E8FAD2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -143,6 +143,14 @@ class ReceivingInspectionController extends ComponentController {
             return siteCodeList;
         }
         return [];
+    }
+
+    isSerialized() {
+        return this.domain.modifiedRiIdentRec.riRecord && (this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T' || this.domain.modifiedRiIdentRec.riRecord.isLotSerial == 'T');
+    }
+
+    isTraceable() {
+        return this.isSerialized() || (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled);
     }
 
 }
