@@ -1,4 +1,4 @@
-// LINT_TAG 86597EC4D535421719DD9EC06E3A485853BC87CE645D7BA2FD29999D05FF5CB8
+// LINT_TAG 831EF17111AEB65830B377DF12DAE6A4B78893687ACA9178895B4A2733CE787C
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -58,7 +58,6 @@ import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
-
 import './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/keyWord/keyWord';
 import './codeMaintenance/department/department';
@@ -70,6 +69,7 @@ import './riAdministration/moduleSetup/riParameters/riParameters.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
+import './riAdministration/riPriorityByInspection/riPriorityByInspection';
 //import './codeMaintenance/assetStatus/assetStatus';
 
 import DataService from '../common/dataservice/dataService';
@@ -151,8 +151,8 @@ export default angular.module( 'app.components', [
     'app.amcommoncriteria',
     'app.amspecificcriteria',
     'app.riparameters',
-    'app.ricommoncriteria'
-
+    'app.ricommoncriteria',
+    'app.riprioritybyinspection'
 ] )
     .controller( 'ComponentController', ComponentController );
 

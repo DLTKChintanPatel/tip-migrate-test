@@ -1,4 +1,4 @@
-// LINT_TAG 1A2AF037CA413C6B4598D31D1F399C273744D5F1D8323676C113CA1652A0C535
+// LINT_TAG B1ED7C265F75AFC48ADD6DDCE1A1136BD8CE575D467EBA043E9B1D99BEF44EFC
 'use strict';
 
 class Enums {
@@ -465,7 +465,11 @@ class Enums {
 
         // Corrective Action
         this.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER = "caActionHistoryGridContainer";
-        this.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME = "this.caActionHistoryGenericName";
+        this.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME = "caActionHistoryGenericName";
+
+        // RI Priority by Inspection
+        this.RI_PRIORITY_BY_INSPECTION_LIST_GRID_CONTAINER = "riPriorityByInspectionGridContainer";
+        this.RI_PRIORITY_BY_INSPECTION_LIST_GENERIC_NAME = "riPriorityByInspectionGenericName";
     }
 }
 

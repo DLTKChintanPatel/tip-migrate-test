@@ -1,4 +1,4 @@
-// LINT_TAG 1CEDF0776DCE8DA48099A3A363F3A1ADF7AC08E05CAB7E76649CEF8FC496FE93
+// LINT_TAG B41D0AEDF117FAE61F057B08A2070883DB300FCD036FDC62113F277AF424D343
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4723,6 +4723,14 @@ class DataService {
 
     getRiSetup(params) {
         return this.doPut('ri/getRiSetup',params);
+    }
+
+    getRiPriorityByInspList(params) {
+        return this.doPut('ri/getRiPriorityByInspList', params);
+    }
+
+    updateRiPriority(params) {
+        return this.doPut('ri/updateRiPriority', params);
     }
 
     static factory ( $q, $http, restService ) {
