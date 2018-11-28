@@ -1,4 +1,4 @@
-// LINT_TAG E68BB5189BF3A8EEBD590FAFF00D23B05FAC7DF26A2CB392EDD676DF7B8A6E06
+// LINT_TAG 47EADAE2FEC76467189ABEE25BA48463DF40268E78DAFD23B1CE5E0E2AF17039
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -219,7 +219,6 @@ public class RiCommCritDAO {
         }
 
         return response;
-
     }
     
         // This method saves the RI Common Criteria and it's history record for maintenance screen
@@ -325,5 +324,7 @@ public class RiCommCritDAO {
         
         return response;
     }
+    
+
     
 }

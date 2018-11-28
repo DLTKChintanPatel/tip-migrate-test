@@ -1,4 +1,4 @@
-// LINT_TAG 8B61B0F4005089D437535627CACFBE3F58EB7CBFACE0B4828B14DB8532C60515
+// LINT_TAG 347741149C23E6D038F377DB944259C2C1F83BA990BA5F3E6A3FC8624ACC9671
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -98,7 +98,11 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc{
      private String customerNumber;
      private String hostOrganization;
      private String defectLocation;
-     private Long minimumDecimalPrecision;     
+     private Long minimumDecimalPrecision;   
+    // non DB fields
+     private String isApprovedByModified;
+     private String isInstTextRevised;
+     private String instText;
      
     public RiCriteria() {
     }
@@ -701,6 +705,30 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc{
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
     }
+
+    public String getIsApprovedByModified() {
+        return isApprovedByModified;
+    }
+
+    public void setIsApprovedByModified(String isApprovedByModified) {
+        this.isApprovedByModified = isApprovedByModified;
+    }
+
+    public String getIsInstTextRevised() {
+        return isInstTextRevised;
+    }
+
+    public void setIsInstTextRevised(String isInstTextRevised) {
+        this.isInstTextRevised = isInstTextRevised;
+    }
+
+    public String getInstText() {
+        return instText;
+    }
+
+    public void setInstText(String instText) {
+        this.instText = instText;
+    }
     public String getDefectLocation() {
         return this.defectLocation;
     }
@@ -708,6 +736,8 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc{
     public void setDefectLocation(String defectLocation) {
         this.defectLocation = defectLocation;
     }
+    
+    
 
     @Override
     public long getPk() {
