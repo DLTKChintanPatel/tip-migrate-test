@@ -1,4 +1,4 @@
-// LINT_TAG 446F86C70935F46679A299EFE363C38DAD27C8D8A4923380B50EED65ED0BAAF2
+// LINT_TAG 748DD76A1C7D307A534C3B5FDB4B3CD74CF79451FB04189F226C88A64A7318D5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4452,6 +4452,10 @@ class DataService {
         return this.doPut("ri/getRiIdentRecord", params);
     }
 
+    saveRITransactList(params) {
+        return this.doPut("ri/saveRiTransactList", params);
+    }
+
     updateRiIdentificationRecord(params) {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
@@ -4464,11 +4468,11 @@ class DataService {
         return this.doPut("/ri/getRiCommonCriteriaUsageList", params);
     }
 
-    getCommCritDescriptionListsData(){
+    getCommCritDescriptionListsData() {
         return this.doPut("/ri/getCommonCritDetailDropDownInfo", params);
     }
 
-    getRiCommCritHistory(){
+    getRiCommCritHistory() {
         return this.doPut("/ri/getRiCommCritHistory", params);
     }
 
