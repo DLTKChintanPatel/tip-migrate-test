@@ -1512,7 +1512,7 @@ public class CommonCodeMaintService {
             gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory,false);
            //gtCategoryDAO.deleteAssetCategory(gtCategory);
         }else{
-         response.setMessage("DUPLICATE_CATEGORY_CODE");
+         response.setMessage("OPERTION_NOT_POSSIBLE");
         }
         return response;
     }
@@ -1639,6 +1639,8 @@ public class CommonCodeMaintService {
             GtToolClassResponseDTO gtToolClassResponseDTO = new GtToolClassResponseDTO();
             gtToolClassResponseDTO.setToolClass(tc.getToolClass());
             gtToolClassResponseDTO.setToolClassDesc(tc.getToolClassDesc());
+            gtToolClassResponseDTO.setStatus(tc.getRStatus());
+            gtToolClassResponseDTO.setBusinessUnit(tc.getBusinessUnit());
             toolClassList.add(gtToolClassResponseDTO);
         }
         response.setGtToolClassList(toolClassList);
@@ -1649,7 +1651,8 @@ public class CommonCodeMaintService {
         GtToolClassResponseDTO response = new GtToolClassResponseDTO();
         GtToolClass gtToolClass = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), businessUnits);
+        gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(),req.getStatus(), businessUnits);
+                
         if (gtToolClass != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_TOOL_CLASSIFICATION_CODE");
         } else {
@@ -1658,6 +1661,7 @@ public class CommonCodeMaintService {
                         req.getBusinessUnit(), req.getStatus());
                 gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
             } else {
+                
                 gtToolClass.setToolClassDesc(req.getToolClassDesc());
                 gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
             }
@@ -1670,11 +1674,22 @@ public class CommonCodeMaintService {
     public GtToolClassResponseDTO deleteAssetClassification(GtToolClassRequestDTO req)throws Exception{
         GtToolClassResponseDTO response = new GtToolClassResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtToolClass gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), businessUnits);
-         if (gtToolClass != null) {
+        GtToolClass gtToolClass = null;
+        
+        if("I".equals(req.getStatus()))
+        gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(),"A", businessUnits);
+        
+        else if("A".equals(req.getStatus()))
+        gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(),"I", businessUnits);
+        
+        if (gtToolClass != null) {
             gtToolClass.setRStatus(req.getStatus());
-           gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
+            gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
+            response.setMessage("TRUE");
         }
+       // else{
+         //response.setMessage("OPERATION_NOT_POSSIBLE");
+        //}
         return response;
     }
     
