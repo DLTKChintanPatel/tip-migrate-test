@@ -55,7 +55,7 @@ class AssetCategoryController extends CodeMaintenanceController {
              businessUnit: this.userData.businessUnit,
              category : record.category,
              categoryDesc : record.categoryDesc,
-             status : "A",
+             status : "A"
          }
 
         this.saveUpdateAssetCategory( params )
@@ -113,7 +113,7 @@ class AssetCategoryController extends CodeMaintenanceController {
             businessUnit: this.userData.businessUnit,
             category : this.domain.currentSelectedRecord.category,
             categoryDesc : this.domain.currentSelectedRecord.categoryDesc,
-            status : "I",
+            status : "I"
         }        
 
         this.deleteAssetCategory( params )
@@ -148,16 +148,17 @@ class AssetCategoryController extends CodeMaintenanceController {
             isNew: false,
             businessUnit: this.userData.businessUnit,
             category : this.domain.currentSelectedRecord.category,
-            categoryDesc : this.domain.currentSelectedRecord.categoryDesc            
+            categoryDesc : this.domain.currentSelectedRecord.categoryDesc,
+            status : "A"
         }
 
         
-        params.assetRecord.status = "A";
+        
 
-        this.saveUpdateAssetCategory( params )
+        this.deleteAssetCategory( params )
             .then( data => {
-                $log.info( 'saveUpdateAssetCategory: ', data );
-                if ( data.data.message ) {
+                $log.info( 'deleteAssetCategory: ', data );
+                if ( 1 === 0 ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetCategory').modal('show');
                 } else {

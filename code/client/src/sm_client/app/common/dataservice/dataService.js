@@ -1,4 +1,4 @@
-// LINT_TAG 94AA9A553CA5D62A9F761C70EA468F9578C6F73CB8845D9302C0ED7B0D8C43BB
+// LINT_TAG 5F5D793B3C9D3142E7435521BD495675C2A8D8E38641A739AA2F514E8C4D8010
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4687,28 +4687,6 @@ class DataService {
         return this.doPut('audit/getAmCommonCriteriaHist', params);
     }
 
-   saveDmCategoryData(params) {
-        return this.doPut('dm/updateDMCategory', params);
-    }
-    saveKeywodFormView(params) {
-        return this.doPut('dm/updateKeyword', params);
-    }
-
-    saveUpdateCustomerContact(params) {
-        return this.doPut("dm/updateKeyword", params);
-    }
-
-    saveUpdateDMTaskCode( params ){
-        return this.doPut( 'cm/updateDMTaskCode', params );
-    }
-    
-    getDmCategoryList( params ){
-        return this.doPut( 'dm/getDmCategoryList', params );
-    }
-
-    getKeywordList( params ){
-        return this.doPut( 'dm/getKeywordList', params );
-    }
     queryAmSpecificCriteria(params) {
         return this.doPut('audit/getAmSpecificCriteriaList', params);
     }
@@ -4773,6 +4751,7 @@ class DataService {
         return this.doPut("cm/deleteOrReActivateAssetCategory", params)
 
     }
+    
 	
     listAssetClassification(params) {
         return this.doPut("cm/getAssetClassification", params);
