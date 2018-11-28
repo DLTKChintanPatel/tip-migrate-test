@@ -1,4 +1,4 @@
-// LINT_TAG 25FA34AD091AE8BB3ED1E88897EE1D09E334CE96D7DCD2FCDCBA43022D9A292D
+// LINT_TAG EBE4AD1457ED13B49628B93CA72D2E5C4B7DF9F589F86BEB58B8725BBCC5A8B4
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -12,7 +12,6 @@ public class RICriteriaRecordDTO {
     private String inspectionLevel;
     private BigDecimal aql;
     private BigDecimal sampleSize;
-    private String critStatus;
     private String defectLocation;
     private String classification;
     private String measurementReq;
@@ -20,7 +19,8 @@ public class RICriteriaRecordDTO {
     private String componentPartNumber;
     private String referenceLocation;
     private String whoModified;
-    private Date critDate;
+    private Date revisionDate;
+    private Long critSn;
     private Long critRev;
     private long instMtsn;
     private long attachmentGrp;
@@ -35,14 +35,17 @@ public class RICriteriaRecordDTO {
     private BigDecimal failQty;
     private String defectCode;
     private String critType;
+    private String operationStatus;
     private String originatingBusinessUnit; // from criteria businessUnit
     private BigDecimal childNcsn; // confused as Nc Number
     private BigDecimal rejectQty; // confused: as "C"
+    private long resultMtsn;
+    private String resultText;
 
     //TODO: Data Source unknown for the following properties
-    private String loginId; // unknown
+    private String loginId; // ri_result.
     private String componentPartDesc; // unknown
-    private String ncStatus; // from nonconform via chileNcsn
+    private String ncStatus; // from nonconform via childNcsn
 
     // fields added to list
     private String serialNum;
@@ -142,14 +145,6 @@ public class RICriteriaRecordDTO {
         this.failQty = failQty;
     }
 
-    public String getCritStatus() {
-        return critStatus;
-    }
-
-    public void setCritStatus(String critStatus) {
-        this.critStatus = critStatus;
-    }
-
     public String getDefectCode() {
         return defectCode;
     }
@@ -214,12 +209,20 @@ public class RICriteriaRecordDTO {
         this.whoModified = whoModified;
     }
 
-    public Date getCritDate() {
-        return critDate;
+    public Date getRevisionDate() {
+        return revisionDate;
     }
 
-    public void setCritDate(Date critDate) {
-        this.critDate = critDate;
+    public void setRevisionDate(Date critDate) {
+        this.revisionDate = critDate;
+    }
+
+    public Long getCritSn() {
+        return critSn;
+    }
+
+    public void setCritSn(Long critSn) {
+        this.critSn = critSn;
     }
 
     public Long getCritRev() {
@@ -236,6 +239,14 @@ public class RICriteriaRecordDTO {
 
     public void setCritType(String critType) {
         this.critType = critType;
+    }
+
+    public String getOperationStatus() {
+        return operationStatus;
+    }
+
+    public void setOperationStatus(String operationStatus) {
+        this.operationStatus = operationStatus;
     }
 
     public String getOriginatingBusinessUnit() {
@@ -260,6 +271,22 @@ public class RICriteriaRecordDTO {
 
     public void setRejectQty(BigDecimal rejectQty) {
         this.rejectQty = rejectQty;
+    }
+
+    public long getResultMtsn() {
+        return resultMtsn;
+    }
+
+    public void setResultMtsn(long resultMtsn) {
+        this.resultMtsn = resultMtsn;
+    }
+
+    public String getResultText() {
+        return resultText;
+    }
+
+    public void setResultText(String resultText) {
+        this.resultText = resultText;
     }
 
     public String getLoginId() {

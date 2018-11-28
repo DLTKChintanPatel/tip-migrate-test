@@ -1,4 +1,4 @@
-// LINT_TAG B5636BE118B8B7B9A6381C2F78A8065F201CF4C585AC13B61325236747D4F854
+// LINT_TAG 93AF18F90EDA093341C3D0901AF7CA8B6A327A29236BFDE8C7A56BE73CA9F1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,21 +6,21 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 /**
  *
  * @author tab
  */
-public class RiPriorityUpdateResponseDTO extends BaseRequestDTO {
-    private RiRecord riRecord;
+public class RiPriorityUpdateResponseDTO extends BaseDTO {
+    private RiPriorityWithNamesDTO riPriorityRecord;
 
-    public RiRecord getRiRecord() {
-        return riRecord;
+    public RiPriorityWithNamesDTO getRiPriorityRecord() {
+        return riPriorityRecord;
     }
 
-    public void setRiRecord(RiRecord riRecord) {
-        this.riRecord = riRecord;
+    public void setRiPriorityRecord(RiPriorityWithNamesDTO riPriorityRecord) {
+        this.riPriorityRecord = riPriorityRecord;
     }
 }

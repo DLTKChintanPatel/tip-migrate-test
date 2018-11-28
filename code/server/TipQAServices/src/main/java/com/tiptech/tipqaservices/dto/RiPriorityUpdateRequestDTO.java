@@ -1,4 +1,4 @@
-// LINT_TAG 37B3D964E28F276A628AEE2DA824DC54B1D9FF042404290FC5A199C4F8A78715
+// LINT_TAG 53BC1CC35F30B81E01CCCE65B47C3F2E3683649E22A234563B924077B47388D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.RiPriority;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 /**
@@ -13,22 +14,22 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
  * @author tab
  */
 public class RiPriorityUpdateRequestDTO extends BaseRequestDTO {
-    private long risn;
-    private String inspPriority;
+    private RiPriority riPriorityRecord;
+    private boolean isNew;
 
-    public long getRisn() {
-        return risn;
+    public RiPriority getRiPriorityRecord() {
+        return riPriorityRecord;
     }
 
-    public void setRisn(long risn) {
-        this.risn = risn;
+    public void setRiPriorityRecord(RiPriority riPriorityRecord) {
+        this.riPriorityRecord = riPriorityRecord;
     }
 
-    public String getInspPriority() {
-        return inspPriority;
+    public boolean isIsNew() {
+        return isNew;
     }
 
-    public void setInspPriority(String inspPriority) {
-        this.inspPriority = inspPriority;
+    public void setIsNew(boolean isNew) {
+        this.isNew = isNew;
     }
 }
