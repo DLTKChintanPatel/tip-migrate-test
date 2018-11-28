@@ -1,4 +1,4 @@
-// LINT_TAG 475BDCB23EAE6359550A79CAC4DC93F6070E4B2CDB76B038115F4D7672F99D3B
+// LINT_TAG 7720F61681133D84BFB4E4C24C04AE8EE952472A1CA65370667C8B873E897992
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiPriority;
 import com.tiptech.tipqadatamodel.domain.RiPriorityByInspDTO;
 import com.tiptech.tipqadatamodel.domain.RiReceiverClause;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -32,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationDTO;
@@ -49,6 +52,8 @@ import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.interfaces.SampleKeySelectIF;
@@ -69,8 +74,12 @@ import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -174,7 +183,10 @@ public class ReceivingInspectionService {
 
     @Autowired
     private ValidationService validationService;
-
+    
+    @Autowired
+    private UtilDAO utilDAO;
+    
     private void copyClause(Session session, long risn, String businessUnit, String clauseCode, Long srcMtsn, String srcBusinessUnit, Long srcAttachmentGrp) throws Exception {
         RiReceiverClause riClause = new RiReceiverClause();
         riClause.setRisn(risn);
@@ -1684,8 +1696,8 @@ public class ReceivingInspectionService {
         return response;
     }
     
-    public RiPriorityUpdateResponseDTO updateRiPriority(RiPriorityUpdateRequestDTO request) throws Exception {
-        RiPriorityUpdateResponseDTO response = new RiPriorityUpdateResponseDTO();
+    public RiRecordPriorityUpdateResponseDTO updateRiRecordPriority(RiRecordPriorityUpdateRequestDTO request) throws Exception {
+        RiRecordPriorityUpdateResponseDTO response = new RiRecordPriorityUpdateResponseDTO();
         RiRecord record = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
         if(!isNull(record)) {
             record.setInspPriority(request.getInspPriority());
@@ -1696,6 +1708,59 @@ public class ReceivingInspectionService {
             response.setRiRecord(record);
         } else {
             response.setMessage("RI_RECORD_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    public RiPriorityListResponseDTO getRiPriorityList(RiPriorityListRequestDTO request) throws Exception {
+        RiPriorityListResponseDTO response = new RiPriorityListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<RiPriorityWithNamesDTO> priorityList = receivingDAO.getRiPriorityList(request, businessUnits);
+        response.setRiPriorityList(priorityList);
+        return response;
+    }
+    
+    public RiPriorityUpdateResponseDTO updateSaveRiPriority(RiPriorityUpdateRequestDTO request) throws Exception {
+        RiPriorityUpdateResponseDTO response = new RiPriorityUpdateResponseDTO();
+        RiPriority oldRecord;
+        RiPriority newRecord = new RiPriority();
+        Date currentDate = utilDAO.getDBCurrentDate();
+        if(!request.isIsNew()) {
+            oldRecord = receivingDAO.getRiPriority(request.getRiPriorityRecord().getBusinessUnit(), request.getRiPriorityRecord().getRiPrioritySn());
+            if(isNull(oldRecord)) {
+                response.setMessage("RI_PRIORITY_NOT_FOUND");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+            PropertyHelper.copyProperties(oldRecord, newRecord);
+        } else {
+            newRecord.setDateAdded(currentDate);
+            newRecord.setAddedBy(userInfo.getLoginId());
+            newRecord.setBusinessUnit(request.getRiPriorityRecord().getBusinessUnit());
+        }
+        String[] excluded = { "riPriorityPk", "dateAdded", "addedBy", "editDate", "editBy", "businessUnit" };
+        PropertyHelper.copyProperties(request.getRiPriorityRecord(), newRecord, excluded);
+        newRecord.setEditDate(currentDate);
+        newRecord.setEditBy(userInfo.getLoginId());
+        receivingDAO.updateSaveRiPriority(newRecord, request.isIsNew());
+        RiPriorityListRequestDTO listRequest = new RiPriorityListRequestDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getRiPriorityRecord().getBusinessUnit());
+        listRequest.setRiPrioritySn(newRecord.getRiPrioritySn());
+        List<RiPriorityWithNamesDTO> newerRecords = receivingDAO.getRiPriorityList(listRequest, businessUnits);
+        if(!newerRecords.isEmpty()) {
+            response.setRiPriorityRecord(newerRecords.get(0));
+        }
+        return response;
+    }
+    
+    public BaseDTO deleteRiPriority(RiPriorityDeleteRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        RiPriority record = receivingDAO.getRiPriority(request.getBusinessUnit(), request.getRiPrioritySn());
+        if(!isNull(record)) {
+            receivingDAO.deleteRiPriority(record);
+        } else {
+            response.setMessage("RI_PRIORITY_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

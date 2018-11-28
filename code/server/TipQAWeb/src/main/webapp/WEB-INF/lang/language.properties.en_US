@@ -6352,6 +6352,7 @@ FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED = Force Pop Up to be Comp
 TRACE_MISSING_WARN = The Part Number Associated to the Inspection requires Traceable Elements (%1%) that have not been provided. Do you wish to continue?
 RI_PRIORITY_BY_INSPECTION = RI Priority by Inspection
 RI_RECORD_NOT_FOUND = RI Record Not Found
+RI_PRIORITY_NOT_FOUND = RI Priority Not Found
 DATE_PRIORITY_ENDS = Date Priority Ends
 ADDED_BY_NAME = Added By Name
 REVISED_BY_NAME = Revised By Name

@@ -1,8 +1,12 @@
-// LINT_TAG 9C5A6877679A28F91066909B512CECDD1FC10859193034C57A91032F31C4D080
+// LINT_TAG 62F458AC0E62693CB2519B09C2695DF85D5510997B692892953E9D962A4637FD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -11,19 +15,25 @@ import java.util.Date;
 public class RiPriority  extends DomainBase {
 
 
-     private long riPriorityPk;
-     private String partNumber;
-     private String poNumber;
-     private Long lineNumber;
-     private Date dateAdded;
-     private String addedBy;
-     private Date clearDate;
-     private Date editDate;
-     private String editBy;
-     private String inspPriority;
-     private String businessUnit;
-     private long riPrioritySn;
-     private String project;
+    private long riPriorityPk;
+    private String partNumber;
+    private String poNumber;
+    private Long lineNumber;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date dateAdded;
+    private String addedBy;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date clearDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date editDate;
+    private String editBy;
+    private String inspPriority;
+    private String businessUnit;
+    private long riPrioritySn;
+    private String project;
 
     public RiPriority() {
     }
