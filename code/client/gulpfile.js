@@ -23,6 +23,7 @@ var ngAnnotate = require('gulp-ng-annotate');
 // var vinylSourceStream = require('vinyl-source-stream');
 // var vinylBuffer = require('vinyl-buffer')
 var _ = require('lodash');
+var runSequence = require('run-sequence');
 
 
 //import config
@@ -427,7 +428,9 @@ gulp.task('js', function () {
 /**
  * Optimize the code and re-load browserSync
  */
-gulp.task('browserSyncReload', ['optimize'], browserSync.reload);
+gulp.task('browserSyncReload', function() {
+	runSequence(['optimize'], browserSync.reload);
+});
 
 ////////////////
 
@@ -508,14 +511,14 @@ function serve(isDev, specRunner) {
     }
 
     return $.nodemon(nodeOptions)
-        .on('restart', ['vet'], function(ev) {           
-            log('*** nodemon restarted');
-            log('files changed:\n' + ev);
-            setTimeout(function() {
-                browserSync.notify('reloading now ...');
-                browserSync.reload({stream: false});
-            }, config.browserReloadDelay);
-        })
+        // .on('restart', ['vet'], function(ev) {           
+        //     log('*** nodemon restarted');
+        //     log('files changed:\n' + ev);
+        //     setTimeout(function() {
+        //         browserSync.notify('reloading now ...');
+        //         browserSync.reload({stream: false});
+        //     }, config.browserReloadDelay);
+        // })
         .on('start', function () {
             log('*** nodemon started');
             startBrowserSync(isDev, specRunner);
@@ -564,7 +567,8 @@ function startBrowserSync(isDev, specRunner) {
         gulp.watch([config.less], ['styles'])
             .on('change', changeEvent);
     } else {
-        gulp.watch([config.less, config.js, config.html], ['browserSyncReload'])
+        gulp.watch(
+		runSequence([], ['browserSyncReload']))
             .on('change', changeEvent);
     }
 
