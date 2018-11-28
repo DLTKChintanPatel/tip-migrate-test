@@ -6401,3 +6401,5 @@ UPPER_LEVEL_LIST = Upper Level List
 LOWER_LEVEL_RELATION = Lower Level Relation
 PLEASE_ENTER_A_PO_LINE_NUMBER = Please Enter a PO Line Number before continuing
 PLEASE_ENTER_A_PO_NUMBER = Please Enter a PO Number before continuing
+DUPLICATE_PART_NUMBER_PRIORITY_RECORD = A Duplicate Part Number Priority record exists.
+DUPLICATE_PROJECT_PRIORITY_RECORD = A Duplicate Project Priority record exists.

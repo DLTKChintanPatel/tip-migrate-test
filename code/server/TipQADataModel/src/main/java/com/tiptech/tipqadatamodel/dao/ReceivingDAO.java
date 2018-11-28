@@ -1,4 +1,4 @@
-// LINT_TAG F2467B75DB69251FC2A0D5AA907713BB4E1D40E8CD251A5A91C33BCDB1B04982
+// LINT_TAG D61C96DACC5FA4D7EB3D4D9BCC3312D7BABC72E5F80B835E9B807F6A4C08FFBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2029,30 +2029,30 @@ public class ReceivingDAO extends BaseDAO {
         }
         if(!isNullorEmpty(request.getPartNumber())) {
             if(request.getPartNumber().contains("%") || request.getPartNumber().contains("_")) {
-                sb.append("  AND RI_PRIORITY.PART_NUMBER LIKE :partNumber");
+                sb.append("  AND RI_PRIORITY.PART_NUMBER LIKE :partNumber\n");
             } else {
-                sb.append("  AND RI_PRIORITY.PART_NUMBER = :partNumber");
+                sb.append("  AND RI_PRIORITY.PART_NUMBER = :partNumber\n");
             }
         }
         if(!isNullorEmpty(request.getPoNumber())) {
             if(request.getPoNumber().contains("%") || request.getPoNumber().contains("_")) {
-                sb.append("  AND RI_PRIORITY.PO_NUMBER LIKE :poNumber");
+                sb.append("  AND RI_PRIORITY.PO_NUMBER LIKE :poNumber\n");
             } else {
-                sb.append("  AND RI_PRIORITY.PO_NUMBER = :poNumber");
+                sb.append("  AND RI_PRIORITY.PO_NUMBER = :poNumber\n");
             }
         }
         if(!isNull(request.getLineNumber())) {
-            sb.append("  AND RI_PRIORITY.LINE_NUMBER = :lineNumber");
+            sb.append("  AND RI_PRIORITY.LINE_NUMBER = :lineNumber\n");
         }
         if(!isNullorEmpty(request.getProject())) {
             if(request.getProject().contains("%") || request.getProject().contains("_")) {
-                sb.append("  AND RI_PRIORITY.PROJECT LIKE :project");
+                sb.append("  AND RI_PRIORITY.PROJECT LIKE :project\n");
             } else {
-                sb.append("  AND RI_PRIORITY.PROJECT = :project");
+                sb.append("  AND RI_PRIORITY.PROJECT = :project\n");
             }
         }
         if(!isNull(request.getRiPrioritySn())) {
-            sb.append("  AND RI_PRIORITY.RI_PRIORITY_SN = :riPrioritySn ");
+            sb.append("  AND RI_PRIORITY.RI_PRIORITY_SN = :riPrioritySn\n");
         }
         sb.append("ORDER BY RI_PRIORITY.INSP_PRIORITY DESC,\n" +
                   "         RI_PRIORITY.PO_NUMBER,\n" +
