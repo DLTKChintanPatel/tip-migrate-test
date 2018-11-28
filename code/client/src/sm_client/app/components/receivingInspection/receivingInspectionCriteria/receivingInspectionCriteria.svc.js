@@ -1,4 +1,4 @@
-// LINT_TAG DD7F32FF4999D00535417424062D5FF1060FC4DDA46720F7DF11ECD734A1B466
+// LINT_TAG 4CBE8AFA72D4725936F0D7E1E9078FD0F977C3AB2237FFADB0325003D5244B31
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -120,12 +120,12 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'whoModified',
+                dataField: 'loginId',
                 caption: lang.REVISED_BY
             },
             {
                 alignment: 'center',
-                dataField: 'critDate',
+                dataField: 'revisionDate',
                 caption: lang.DATE_REVISED
             },
             {
