@@ -1,4 +1,4 @@
-// LINT_TAG 7E817C960CF9ECD613F945665440EB6014E92B752C8DB8D701041BBBC31A8D7B
+// LINT_TAG 81BDF5D521AFE2205C5778B532061F10872260D9E78C411CEDF520CC2F7E14E7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -42,7 +42,7 @@ class RiPriorityByProjectController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if(this.userData.menuAccessMap.RIfrmRiPriorityProject23 && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -128,6 +128,7 @@ class RiPriorityByProjectController extends ComponentController {
     createNewRiPriorityByProject() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
+        this.Scope.$broadcast('RI_PRIORITY_BY_PROJECT_RECORD_CHANGED');
         this.$state.go('app.riprioritybyproject.riprioritybyprojectformview');
     }
 
@@ -150,11 +151,13 @@ class RiPriorityByProjectController extends ComponentController {
     }
 
     convertDataForUI(item) {
-
+        item.clearDateText = item.clearDate;
+        item.clearDate = new Date(item.clearDate);
     }
 
     copyAndConvertDataForServer(item) {
         let newItem = angular.copy(item);
+        newItem.clearDate = this.dateToFrmtDateDetailed(item.clearDate);
         delete newItem.addedByName;
         delete newItem.editByName;
         return newItem;

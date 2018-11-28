@@ -1,4 +1,4 @@
-// LINT_TAG CCB62ED68B6F015074DCC4B91AA141B011D690EB6AE9F1E9190F86045EC17F46
+// LINT_TAG 95D9931CE5E7FE9C90B1CB99EF03FD2654E0CB216E1144A64C1FC348E99F36C8
 'use strict';
 
 class RiPriorityByProjectListService {
@@ -10,7 +10,7 @@ class RiPriorityByProjectListService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'priority',
+                dataField: 'inspPriority',
                 caption: lang.PRIORITY
             },
             {
@@ -20,7 +20,7 @@ class RiPriorityByProjectListService {
             },
             {
                 alignment: 'center',
-                dataField: 'clearDate',
+                dataField: 'clearDateText',
                 caption: lang.DATE_PRIORITY_ENDS
             },
             {

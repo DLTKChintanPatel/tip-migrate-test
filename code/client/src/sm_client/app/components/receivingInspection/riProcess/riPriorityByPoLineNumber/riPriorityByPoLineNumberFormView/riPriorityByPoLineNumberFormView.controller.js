@@ -1,4 +1,4 @@
-// LINT_TAG CC8F0D785715BAA65EA7B78C5890A8A6DE7D562236D81074DE551207665BCD0B
+// LINT_TAG BBF836FE897F3CC747920E1965F946F3F1C331CB77B8F5ADC3FB4F7693033924
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller'
@@ -16,9 +16,13 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
-
+        
         $scope.$on('RI_PRIORITY_BY_PO_LINE_NUMBER_RECORD_CHANGED', function (event, arg) {
-            self.changeRecordTo(self.domain.currentSelectedRecord);
+            if(self.domain.newRecord) {
+                self.changeRecordTo(self.getNewRiPriorityByPoLineNumberRecord())
+            } else {
+                self.changeRecordTo(self.domain.currentSelectedRecord);
+            }
         });
         
         $scope.$on('SAVE_RI_PRIORITY_BY_PO_LINE_NUMBER_CHANGES', (event) => {
@@ -28,8 +32,9 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
         
     getNewRiPriorityByPoLineNumberRecord() {
         return {
-            poNumber:"fdasfga",
-            businessUnit: this.userData.businessUnit
+            poNumber: null,
+            businessUnit: this.userData.businessUnit,
+            clearDate: new Date()
         }
     }
 
@@ -45,11 +50,22 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
     }
 
     validationCheck(){
-        return false;
+        let isValid = true;
+        if(!this.record.poNumber) {
+            let warningMessage = this.vari[0]['PLEASE_ENTER_A_PO_NUMBER'] ? this.vari[0]['PLEASE_ENTER_A_PO_NUMBER'] : 'PLEASE_ENTER_A_PO_NUMBER';
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            isValid = false;
+        } else if(!this.record.lineNumber) {
+            let warningMessage = this.vari[0]['PLEASE_ENTER_A_PO_LINE_NUMBER'] ? this.vari[0]['PLEASE_ENTER_A_PO_LINE_NUMBER'] : 'PLEASE_ENTER_A_PO_LINE_NUMBER';
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            isValid = false;
+        }
+
+        return isValid;
     }
 
     saveData(){
-        if (this.validationCheck()) {
+        if (!this.validationCheck()) {
             return;
         }
         let params = {
@@ -61,7 +77,7 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.riPriorityByPoLineNumberRecord){
+            } else if (data.riPriorityRecord){
                 this.domain.currentSelectedRecord = data.riPriorityRecord;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
                 let index = this.domain.originalGridData.findIndex(item => item.poNumber == this.domain.currentSelectedRecord.poNumber);
@@ -82,6 +98,24 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
                 this.clearFlags();
             }
         })
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

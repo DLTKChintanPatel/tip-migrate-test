@@ -1,7 +1,8 @@
-// LINT_TAG FA2DF52BEC07E3FEA994DC3B182733152D5AAFBA211AEA8BFAA8015D47956F72
+// LINT_TAG 70E9A73772EA8133F0DB061FD87F26BCA1321DC07897FB40DD4F6F83B9DAEA43
 'use strict';
 import $log from 'hlog';
-import RiPriorityByProjectController from '../riPriorityByProject.controller'
+import RiPriorityByProjectController from '../riPriorityByProject.controller';
+import {openProjectFindForm} from '../../../../common/projectFindForm/projectFindForm.controller';
 
 class RiPriorityByProjectFormViewController extends RiPriorityByProjectController {
     constructor(riPriorityByProjectFormViewService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByProjectService, messageDialogBoxService) {
@@ -18,7 +19,11 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
         }
 
         $scope.$on('RI_PRIORITY_BY_PROJECT_RECORD_CHANGED', function (event, arg) {
-            self.changeRecordTo(self.domain.currentSelectedRecord);
+            if(self.domain.newRecord) {
+                self.changeRecordTo(self.getNewRiPriorityByProjectRecord())
+            } else {
+                self.changeRecordTo(self.domain.currentSelectedRecord);
+            }
         });
         
         $scope.$on('SAVE_RI_PRIORITY_BY_PROJECT_CHANGES', (event) => {
@@ -28,8 +33,9 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
         
     getNewRiPriorityByProjectRecord() {
         return {
-            project: 'New Project',
-            businessUnit: this.userData.businessUnit
+            project: null,
+            businessUnit: this.userData.businessUnit,
+            clearDate: new Date()
         }
     }
 
@@ -45,15 +51,22 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
     }
 
     validationCheck(){
-        return false;
+        let isValid = true;
+        if(!this.record.project) {
+            let warningMessage = this.vari[0]['ENTER_VALID_PROJECT_CODE'] ? this.vari[0]['ENTER_VALID_PROJECT_CODE'] : 'ENTER_VALID_PROJECT_CODE';
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            isValid = false;
+        }
+        return isValid;
     }
 
     saveData(){
-        if (this.validationCheck()) {
+        if (!this.validationCheck()) {
             return;
         }
         let params = {
             riPriorityRecord: this.copyAndConvertDataForServer(this.record),
+            businessUnit: this.record.businessUnit,
             isNew: this.domain.newRecord
         };
 
@@ -61,17 +74,17 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.riPriorityByProjectRecord){
+            } else if (data.riPriorityRecord){
                 this.domain.currentSelectedRecord = data.riPriorityRecord;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
-                let index = this.domain.originalGridData.findIndex(item => item.project == this.domain.currentSelectedRecord.project);
+                let index = this.domain.originalGridData.findIndex(item => item.riPriorityPk == this.domain.currentSelectedRecord.riPriorityPk);
                 if(index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
-                index = this.domain.originalGridDataResults.findIndex(item => item.project == this.domain.currentSelectedRecord.project);
+                index = this.domain.originalGridDataResults.findIndex(item => item.riPriorityPk == this.domain.currentSelectedRecord.riPriorityPk);
                 if(index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
@@ -82,6 +95,37 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
                 this.clearFlags();
             }
         })
+    }
+
+    openProjectFindForm() {
+        angular.element('#projectQuery').modal('show');
+        openProjectFindForm(this);
+    }
+
+    projectFindFormGridClickOK(selectedRows) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.record.project = selectedRows[0].project;
+            this.dataModified();
+        }
+        angular.element('#projectQuery').modal('hide');
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

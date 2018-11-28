@@ -1,4 +1,4 @@
-// LINT_TAG BC5FD7B67C1A61393B669A2F819C2BF7DFFEE82EC1220B8817EBCCDFF342226D
+// LINT_TAG E76B03244DD201F000B0B3ED12046F32D5D41F62A2CF1E3D8537AABBA30246DE
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,9 +8,11 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import riPriorityByProjectFormViewComponent from './riPriorityByProjectFormView.component';
 import riPriorityByProjectFormViewService from './riPriorityByProjectFormView.svc';
+import projectFindForm from '../../../../common/projectFindForm/projectFindForm';
 
 let riPriorityByProjectFormView = angular.module('riPriorityByProjectFormView', [
-	'ui.router','dx','ngSanitize','app.common'
+    'ui.router','dx','ngSanitize','app.common',
+    projectFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

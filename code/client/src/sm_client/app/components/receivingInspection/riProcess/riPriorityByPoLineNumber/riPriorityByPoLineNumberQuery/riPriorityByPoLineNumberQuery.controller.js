@@ -1,4 +1,4 @@
-// LINT_TAG 8B02C09C5912469F5981541CF574D0A91F918E1B25545E7DBB6E9D0B7D9C0268
+// LINT_TAG CA1E6652C51F06D89F77C064E4C53580A20C10C44029D05BB82938441E0E1371
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller'
@@ -27,12 +27,12 @@ class RiPriorityByPoLineNumberQueryController extends RiPriorityByPoLineNumberCo
         };
         this.riPriorityByPoLineNumberQueryService.getRiPriorityList( params )
             .then( data => {
-                $log.info( 'riPriorityByPoLineNumberList: ', data );
+                $log.info( 'riPriorityList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let modifiedData = data.riPriorityByPoLineNumberList.map(row => {
+                    let modifiedData = data.riPriorityList.map(row => {
                         this.convertDataForUI(row);
                         return row;
                     });

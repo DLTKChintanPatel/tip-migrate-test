@@ -1,4 +1,4 @@
-// LINT_TAG A3A74F683AF29CF4C2D672A884AA49485CBD8F5298DE51D6FF1AD1E864BCFB25
+// LINT_TAG 296C4D5F01D47F07909E32AD6135C2AF8705DB0AE6056EAD540FC02F94B9659A
 'use strict';
 
 class RiPriorityByPoLineNumberListService {
@@ -10,7 +10,7 @@ class RiPriorityByPoLineNumberListService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'priority',
+                dataField: 'inspPriority',
                 caption: lang.PRIORITY
             },
             {
@@ -25,7 +25,7 @@ class RiPriorityByPoLineNumberListService {
             },
             {
                 alignment: 'center',
-                dataField: 'clearDate',
+                dataField: 'clearDateText',
                 caption: lang.DATE_PRIORITY_ENDS
             },
             {

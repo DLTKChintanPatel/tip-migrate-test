@@ -1,7 +1,8 @@
-// LINT_TAG FE29C65F755CD6A20001E4B0071B83C2C5F54F4F3F2D185BD1A4BC72D8CBA502
+// LINT_TAG 72F023D38C546BAE477187473BBA24F8AD7B222FAF5D8A8119C1D6FB574E5E07
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
+import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberController {
     constructor(riPriorityByPartNumberQueryService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPartNumberService, messageDialogBoxService) {
@@ -26,12 +27,12 @@ class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberContro
         };
         this.riPriorityByPartNumberQueryService.getRiPriorityList( params )
             .then( data => {
-                $log.info( 'riPriorityByPartNumberList: ', data );
+                $log.info( 'riPriorityList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let modifiedData = data.riPriorityByPartNumberList.map(row => {
+                    let modifiedData = data.riPriorityList.map(row => {
                         this.convertDataForUI(row);
                         return row;
                     });
@@ -42,6 +43,18 @@ class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberContro
                     this.$state.go('app.riprioritybypartnumber.riprioritybypartnumberlist');
                 }
             } );
+    }
+
+    partNumberFindFormGridClickOK ( rows ) {
+        angular.element('#partNumberQuery').modal('hide');
+        if ( rows && rows.length > 0 ) {
+            this.domain.query.partNumber = rows[0].partNumber;
+        }
+    }
+
+    openPartNumberFindForm () {
+        angular.element('#partNumberQuery').modal('show')
+        openPartNumberFindForm(this, false);
     }
   
 }

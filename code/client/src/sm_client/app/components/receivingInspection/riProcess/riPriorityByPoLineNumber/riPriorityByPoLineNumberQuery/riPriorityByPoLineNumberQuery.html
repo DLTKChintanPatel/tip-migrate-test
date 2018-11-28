@@ -4,13 +4,13 @@
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vm.vari[0].PO_NUMBER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.query.poNumber"/>
+                    <input type="text" class="form-control" ng-model="vm.domain.query.poNumber" maxlength="16" capitalize="true"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.query.lineNumber"/>
+                    <input type="number" class="form-control" ng-model="vm.domain.query.lineNumber" max="9999999999" onkeypress="if(this.value.length == 10) return false;"/>
                 </div>
             </div>
             <div class="row equal-margin">

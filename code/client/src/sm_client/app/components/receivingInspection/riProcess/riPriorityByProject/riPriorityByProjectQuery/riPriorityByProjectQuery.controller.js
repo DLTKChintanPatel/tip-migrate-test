@@ -1,7 +1,8 @@
-// LINT_TAG 2ACD4B5EA6B7D347AB2EF4C4DEBA6F4962A5DA2F285982FC7B730ECBA0956C4F
+// LINT_TAG F5D71E4E4D85F8137537E9E8127E68A1063AE3977478AA2281039F28D7BB5B87
 'use strict';
 import $log from 'hlog';
 import RiPriorityByProjectController from '../riPriorityByProject.controller'
+import {openProjectFindForm} from '../../../../common/projectFindForm/projectFindForm.controller';
 
 class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
     constructor(riPriorityByProjectQueryService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByProjectService, messageDialogBoxService) {
@@ -26,12 +27,12 @@ class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
         };
         this.riPriorityByProjectQueryService.getRiPriorityList( params )
             .then( data => {
-                $log.info( 'riPriorityByProjectList: ', data );
+                $log.info( 'riPriorityList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let modifiedData = data.riPriorityByProjectList.map(row => {
+                    let modifiedData = data.riPriorityList.map(row => {
                         this.convertDataForUI(row);
                         return row;
                     });
@@ -43,7 +44,18 @@ class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
                 }
             } );
     }
-  
+
+    openProjectFindForm() {
+        angular.element('#projectQuery').modal('show');
+        openProjectFindForm(this);
+    }
+
+    projectFindFormGridClickOK(selectedRows) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.domain.query.project = selectedRows[0].project;
+        }
+        angular.element('#projectQuery').modal('hide');
+    }
 }
 
 export default RiPriorityByProjectQueryController;
