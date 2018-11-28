@@ -1,9 +1,11 @@
 // LINT_TAG 1CD151FC5376F77B8E4F521E91595E1D02BC3FDE4FF0CBF45D1582A748603B97
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
@@ -20,8 +22,12 @@ import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.RiPriorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -200,15 +206,60 @@ public class ReceivingInspectionController {
         return response;
     }
     
-    @RequestMapping(value="ri/updateRiPriority", method = RequestMethod.PUT)
-    public RiPriorityUpdateResponseDTO updateRiPriority(@RequestBody RiPriorityUpdateRequestDTO req) {
+    @RequestMapping(value="ri/updateRiRecordPriority", method = RequestMethod.PUT)
+    public RiRecordPriorityUpdateResponseDTO updateRiRecordPriority(@RequestBody RiRecordPriorityUpdateRequestDTO req) {
+        RiRecordPriorityUpdateResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = receivingInspectionService.updateRiRecordPriority(req);
+            }
+        } catch (Throwable e) {
+            response = new RiRecordPriorityUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value="ri/getRiPriorityList", method = RequestMethod.PUT)
+    public RiPriorityListResponseDTO getRiPriorityList(@RequestBody RiPriorityListRequestDTO req) {
+        RiPriorityListResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = receivingInspectionService.getRiPriorityList(req);
+            }
+        } catch (Throwable e) {
+            response = new RiPriorityListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value="ri/updateSaveRiPriority", method = RequestMethod.PUT)
+    public RiPriorityUpdateResponseDTO updateSaveRiPriority(@RequestBody RiPriorityUpdateRequestDTO req) {
         RiPriorityUpdateResponseDTO response = null;
         try {
             if(req != null) {
-                response = receivingInspectionService.updateRiPriority(req);
+                response = receivingInspectionService.updateSaveRiPriority(req);
             }
         } catch (Throwable e) {
             response = new RiPriorityUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value="ri/deleteRiPriority", method = RequestMethod.PUT)
+    public BaseDTO deleteRiPriority(@RequestBody RiPriorityDeleteRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if(req != null) {
+                response = receivingInspectionService.deleteRiPriority(req);
+            }
+        } catch (Throwable e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

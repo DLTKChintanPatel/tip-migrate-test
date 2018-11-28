@@ -1,4 +1,4 @@
-// LINT_TAG 7D895B829A9CFE6280207BEC4F165E335EB2952CD6642E0EFAC70D6DAFDA72B3
+// LINT_TAG 3635A6622227112742478F4F6EB76B9BDDAC6A98E8656A9E683568C286A21C08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiPriority;
 import com.tiptech.tipqadatamodel.domain.RiPriorityByInspDTO;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
@@ -34,11 +35,14 @@ import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupHistDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -1977,5 +1981,180 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         return response;
+    }
+    
+    public List<RiPriorityWithNamesDTO> getRiPriorityList(RiPriorityListRequestDTO request, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("SELECT RI_PRIORITY.RI_PRIORITY_PK,\n" +
+                  "       RI_PRIORITY.PART_NUMBER,\n" +
+                  "       RI_PRIORITY.PO_NUMBER,\n" +
+                  "       RI_PRIORITY.LINE_NUMBER,\n" +
+                  "       RI_PRIORITY.DATE_ADDED,\n" +
+                  "       RI_PRIORITY.ADDED_BY,\n");
+        
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append("       AC_IDS_ADDED_BY.FIRSTNAME || ' ' || AC_IDS_ADDED_BY.LASTNAME,\n");
+        } else {
+            sb.append("       ISNULL(AC_IDS_ADDED_BY.FIRSTNAME, '') + ' ' + ISNULL(AC_IDS_ADDED_BY.LASTNAME, '') \n");
+        }
+        
+        sb.append("       RI_PRIORITY.CLEAR_DATE,\n" +
+                  "       RI_PRIORITY.EDIT_DATE,\n" +
+                  "       RI_PRIORITY.EDIT_BY,\n");
+        
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append("       AC_IDS_EDIT_BY.FIRSTNAME || ' ' || AC_IDS_EDIT_BY.LASTNAME,\n");
+        } else {
+            sb.append("       ISNULL(AC_IDS_EDIT_BY.FIRSTNAME, '') + ' ' + ISNULL(AC_IDS_EDIT_BY.LASTNAME, '') \n");
+        }
+        
+        sb.append("       RI_PRIORITY.INSP_PRIORITY,\n" +
+                  "       RI_PRIORITY.BUSINESS_UNIT,\n" +
+                  "       RI_PRIORITY.RI_PRIORITY_SN,\n" +
+                  "       RI_PRIORITY.PROJECT\n" +
+                  "FROM RI_PRIORITY RI_PRIORITY\n" +
+                  "      LEFT JOIN AC_IDS AC_IDS_ADDED_BY\n" +
+                  "          ON     (RI_PRIORITY.ADDED_BY = AC_IDS_ADDED_BY.LOGINID)\n" +
+                  //"             --AND (AC_IDS_ADDED_BY.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                  "      LEFT JOIN AC_IDS AC_IDS_EDIT_BY\n" +
+                  "          ON     (RI_PRIORITY.ADDED_BY = AC_IDS_EDIT_BY.LOGINID)\n" +
+                  //"             --AND (AC_IDS_EDIT_BY.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                  "WHERE RI_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)\n");
+        if(!isNullorEmpty(request.getInspPriority())) {
+            sb.append("  AND RI_PRIORITY.INSP_PRIORITY = :inspPriority\n");
+        }
+        if(!isNullorEmpty(request.getPartNumber())) {
+            if(request.getPartNumber().contains("%") || request.getPartNumber().contains("_")) {
+                sb.append("  AND RI_PRIORITY.PART_NUMBER LIKE :partNumber");
+            } else {
+                sb.append("  AND RI_PRIORITY.PART_NUMBER = :partNumber");
+            }
+        }
+        if(!isNullorEmpty(request.getPoNumber())) {
+            if(request.getPoNumber().contains("%") || request.getPoNumber().contains("_")) {
+                sb.append("  AND RI_PRIORITY.PO_NUMBER LIKE :poNumber");
+            } else {
+                sb.append("  AND RI_PRIORITY.PO_NUMBER = :poNumber");
+            }
+        }
+        if(!isNull(request.getLineNumber())) {
+            sb.append("  AND RI_PRIORITY.LINE_NUMBER = :lineNumber");
+        }
+        if(!isNullorEmpty(request.getProject())) {
+            if(request.getProject().contains("%") || request.getProject().contains("_")) {
+                sb.append("  AND RI_PRIORITY.PROJECT LIKE :project");
+            } else {
+                sb.append("  AND RI_PRIORITY.PROJECT = :project");
+            }
+        }
+        if(!isNull(request.getRiPrioritySn())) {
+            sb.append("  AND RI_PRIORITY.RI_PRIORITY_SN = :riPrioritySn ");
+        }
+        sb.append("ORDER BY RI_PRIORITY.INSP_PRIORITY DESC,\n" +
+                  "         RI_PRIORITY.PO_NUMBER,\n" +
+                  "         RI_PRIORITY.LINE_NUMBER");
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(request.getInspPriority())) {
+            query.setParameter("inspPriority", request.getInspPriority());
+        }
+        if(!isNullorEmpty(request.getPartNumber())) {
+            query.setParameter("partNumber", request.getPartNumber());
+        }
+        if(!isNullorEmpty(request.getPoNumber())) {
+            query.setParameter("poNumber", request.getPoNumber());
+        }
+        if(!isNull(request.getLineNumber())) {
+            query.setParameter("lineNumber", request.getLineNumber());
+        }
+        if(!isNullorEmpty(request.getProject())) {
+            query.setParameter("project", request.getProject());
+        }
+        if(!isNull(request.getRiPrioritySn())) {
+            query.setParameter("riPrioritySn", request.getRiPrioritySn());
+        }
+        
+        List<Object[]> results = query.list();
+        List<RiPriorityWithNamesDTO> response = new ArrayList<>();
+        
+        if(!isNull(results) && !results.isEmpty()) {
+            for(Object[] result : results) {
+                RiPriorityWithNamesDTO dto = new RiPriorityWithNamesDTO();
+                dto.setRiPriorityPk(Long.parseLong(((Number)result[0]).toString()));
+                dto.setPartNumber((String)result[1]);
+                dto.setPoNumber((String)result[2]);
+                dto.setLineNumber(result[3] != null ? Long.parseLong(((Number)result[3]).toString()) : null);
+                dto.setDateAdded((Date)result[4]);
+                dto.setAddedBy((String)result[5]);
+                dto.setAddedByName((String)result[6]);
+                dto.setClearDate((Date)result[7]);
+                dto.setEditDate((Date)result[8]);
+                dto.setEditBy((String)result[9]);
+                dto.setEditByName((String)result[10]);
+                dto.setInspPriority((String)result[11]);
+                dto.setBusinessUnit((String)result[12]);
+                dto.setRiPrioritySn(Long.parseLong(((Number)result[13]).toString()));
+                dto.setProject((String)result[14]);
+                response.add(dto);
+            }
+        }
+
+        return response;
+    }
+    
+    public RiPriority getRiPriority(String businessUnit, long riPrioritySn) {
+
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiPriority> criteria = builder.createQuery(RiPriority.class);
+        Root<RiPriority> root = criteria.from(RiPriority.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("riPrioritySn"), riPrioritySn)
+        );
+        List<RiPriority> priorityList = session.createQuery(criteria).getResultList();
+
+        if(!priorityList.isEmpty()) {
+            return priorityList.get(0);
+        }
+
+        return null;
+    }
+    
+    public void updateSaveRiPriority(RiPriority record, boolean isNew) {
+
+        Transaction tx = null;
+        ZNextId zNextIdNonconform = null;
+        if(record.getRiPrioritySn()== 0 && isNew){
+            zNextIdNonconform = getNext("RI_PRIORITY", record.getBusinessUnit(), "RI_PRIORITY_SN");
+            record.setRiPrioritySn(zNextIdNonconform.getNextId());
+        }
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            if(isNew){
+                session.save(record); 
+            }
+            else{
+                session.update(record); 
+            }
+            tx.commit(); 
+            session.close(); 
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        } 
+    }
+    
+    public void deleteRiPriority(RiPriority record) {
+        Session session = sessionFactory.getCurrentSession();
+        session.delete(record);
     }
 }
