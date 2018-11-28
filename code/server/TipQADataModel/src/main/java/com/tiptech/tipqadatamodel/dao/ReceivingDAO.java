@@ -1,4 +1,4 @@
-// LINT_TAG 3635A6622227112742478F4F6EB76B9BDDAC6A98E8656A9E683568C286A21C08
+// LINT_TAG D61C96DACC5FA4D7EB3D4D9BCC3312D7BABC72E5F80B835E9B807F6A4C08FFBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -888,7 +888,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_RESULT.OPERATION_STATUS,  \n");
         sql.append("  RI_CRITERIA.INST_MTSN,  \n");
         sql.append("  RI_CRITERIA.MEASUREMENT_REQ,  \n");
-        sql.append("  RI_CRITERIA.CRIT_DATE,  \n");                // 30
+        sql.append("  RI_RESULT.REVISION_DATE,  \n");                // 30
         sql.append("  RI_COMM_CRIT_HIST.ATTACHMENT_GRP AS ATTACHMENT_GRP2,  \n");
         sql.append("  RI_COMM_CRIT_HIST.ATTACHMENT_GRP_TEMPLATE AS ATTACHMENT_GRP_TEMPLATE2,  \n");
         sql.append("  RI_COMM_CRIT_HIST.ATTACHMENT_GRP_VIEWABLE AS ATTACHMENT_GRP_VIEWABLE2,  \n");
@@ -916,7 +916,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_NUM_RESULT.RI_NUM_RESULT_PK, \n");        // 55
         sql.append("  RI_RESULT.RESULT_MTSN, \n");
         sql.append("  RI_RESULT.CRIT_SN,  \n");
-        sql.append("  NONCONFORM.NC_STATUS \n");
+        sql.append("  NONCONFORM.NC_STATUS, \n");
+        sql.append("  RI_CRITERIA.CRIT_DESC, \n");
+        sql.append("  RI_COMM_CRIT.CRIT_DESC AS CRIT_DESC2 \n");  // 60
         sql.append("FROM RI_RESULT \n");
         sql.append("INNER JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE \n");
         sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RI_RESULT.CRIT_SN AND RI_CRITERIA.CRIT_REV = RI_RESULT.CRIT_REV AND RI_CRITERIA.BUSINESS_UNIT = RI_RESULT.ORIGINATING_BUSINESS_UNIT \n");
@@ -978,6 +980,9 @@ public class ReceivingDAO extends BaseDAO {
             }
             dto.setSkillLevel((String)item[21]);
             dto.setOperationStatus((String)item[27]);
+            if(item[30] != null) {
+                dto.setRevisionDate((Date)item[30]);
+            }
             dto.setSerialNum((String)item[38]);
             dto.setPiece((String)item[39]);
             if(item[40] != null) {
@@ -1002,9 +1007,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setComponentPartDesc((String)item[26]);
                 dto.setInstMtsn(((BigDecimal)item[28]).longValue());
                 dto.setMeasurementReq((String)item[29]);
-                if(item[30] != null) {
-                    dto.setCritDate((Date)item[30]);
-                }
+                
                 if(item[41] != null) {
                     dto.setSpecMin((BigDecimal)item[41]);
                 }
@@ -1018,6 +1021,7 @@ public class ReceivingDAO extends BaseDAO {
                 if(item[49] != null) {
                     dto.setMinDecimalPrecision((Long)item[49]);
                 }
+                dto.setCritDesc((String)item[59]);
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
@@ -1025,9 +1029,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setAttachmentGrpViewable(((BigDecimal)item[33]).longValue());
                 dto.setInstMtsn(((BigDecimal)item[35]).longValue());
                 dto.setMeasurementReq((String)item[36]);
-                if(item[37] != null) {
-                    dto.setCritDate((Date)item[37]);
-                }
+                
                 if(item[42] != null) {
                     dto.setSpecMin((BigDecimal)item[42]);
                 }
@@ -1041,6 +1043,7 @@ public class ReceivingDAO extends BaseDAO {
                 if(item[50] != null) {
                     dto.setMinDecimalPrecision((Long)item[50]);
                 }
+                dto.setCritDesc((String)item[60]);
             }
 
             response.add(dto);
@@ -2026,30 +2029,30 @@ public class ReceivingDAO extends BaseDAO {
         }
         if(!isNullorEmpty(request.getPartNumber())) {
             if(request.getPartNumber().contains("%") || request.getPartNumber().contains("_")) {
-                sb.append("  AND RI_PRIORITY.PART_NUMBER LIKE :partNumber");
+                sb.append("  AND RI_PRIORITY.PART_NUMBER LIKE :partNumber\n");
             } else {
-                sb.append("  AND RI_PRIORITY.PART_NUMBER = :partNumber");
+                sb.append("  AND RI_PRIORITY.PART_NUMBER = :partNumber\n");
             }
         }
         if(!isNullorEmpty(request.getPoNumber())) {
             if(request.getPoNumber().contains("%") || request.getPoNumber().contains("_")) {
-                sb.append("  AND RI_PRIORITY.PO_NUMBER LIKE :poNumber");
+                sb.append("  AND RI_PRIORITY.PO_NUMBER LIKE :poNumber\n");
             } else {
-                sb.append("  AND RI_PRIORITY.PO_NUMBER = :poNumber");
+                sb.append("  AND RI_PRIORITY.PO_NUMBER = :poNumber\n");
             }
         }
         if(!isNull(request.getLineNumber())) {
-            sb.append("  AND RI_PRIORITY.LINE_NUMBER = :lineNumber");
+            sb.append("  AND RI_PRIORITY.LINE_NUMBER = :lineNumber\n");
         }
         if(!isNullorEmpty(request.getProject())) {
             if(request.getProject().contains("%") || request.getProject().contains("_")) {
-                sb.append("  AND RI_PRIORITY.PROJECT LIKE :project");
+                sb.append("  AND RI_PRIORITY.PROJECT LIKE :project\n");
             } else {
-                sb.append("  AND RI_PRIORITY.PROJECT = :project");
+                sb.append("  AND RI_PRIORITY.PROJECT = :project\n");
             }
         }
         if(!isNull(request.getRiPrioritySn())) {
-            sb.append("  AND RI_PRIORITY.RI_PRIORITY_SN = :riPrioritySn ");
+            sb.append("  AND RI_PRIORITY.RI_PRIORITY_SN = :riPrioritySn\n");
         }
         sb.append("ORDER BY RI_PRIORITY.INSP_PRIORITY DESC,\n" +
                   "         RI_PRIORITY.PO_NUMBER,\n" +

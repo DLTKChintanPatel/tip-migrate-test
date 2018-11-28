@@ -1,4 +1,4 @@
-// LINT_TAG 1CD151FC5376F77B8E4F521E91595E1D02BC3FDE4FF0CBF45D1582A748603B97
+// LINT_TAG 7D1CAB64F9B27486029A150F080DDD912EBFAD631A97D5EB7E1B74287C7F2617
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -21,6 +21,8 @@ import com.tiptech.tipqaservices.dto.RINonTraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
+import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
+import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityListResponseDTO;
@@ -260,6 +262,21 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value="ri/saveRiTransactList", method = RequestMethod.PUT)
+    public RITransactListResponseDTO saveRiTransactList(@RequestBody RITransactListRequestDTO req) {
+        RITransactListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.saveRiTransactList(req);
+            }
+        } catch (Throwable e) {
+            response = new RITransactListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
