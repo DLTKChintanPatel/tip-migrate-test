@@ -1,4 +1,4 @@
-// LINT_TAG F7989C7C35C0022122C5B4CB68F7EB59E7CB3F69764977A9D1465A234D7E50D0
+// LINT_TAG 657DE922A6F232CE9AC97A9BD4B33ECD4376DD46614A92C3E080F9B83D10D0E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -190,16 +190,27 @@ class QueryBuilderController extends ComponentController {
             rindex++;
             this.newCriteriaRow(newRow.level, rindex);
         } else {
-            // first group for empty query
-            this.queryView = [];
-            this.counter = 1;
-            this.rowCounter = 1;
-            this.rows = [];
-            this.level = 0;
-            let newRow = this.buildGroupRow( this, "AND", 0);
-            this.rows.push(newRow);
-            this.newCriteriaRow(newRow.level, 1);
+            this.initializeEmptyQuery();
         }
+    }
+
+    initializeEmptyQuery() {
+        // first group for empty query
+        this.queryView = [];
+        this.counter = 1;
+        this.rowCounter = 1;
+        this.rows = [];
+        this.level = 0;
+        let newRow = this.buildGroupRow( this, "AND", 0);
+        this.rows.push(newRow);
+        this.newCriteriaRow(newRow.level, 1);
+        let ignoreProperties = ["column-1", "columns", "quickFields"];
+        //Clear criteria from query builder
+        Object.keys(this.colsrc).forEach((key) => ignoreProperties.includes(key) || delete this.colsrc[key]);
+        //Clear the operation value from query builder
+        Object.keys(this.opsrc).forEach((key) => !key.startsWith("operation") || delete this.opsrc[key]);
+        //Clear the criteria value from query builder
+        Object.keys(this.valsrc).forEach((key) => key.startsWith("op") || delete this.valsrc[key]);
     }
 
     addCriteria(row) {
