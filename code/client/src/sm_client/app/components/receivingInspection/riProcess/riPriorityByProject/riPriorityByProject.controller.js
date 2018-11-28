@@ -1,4 +1,4 @@
-// LINT_TAG 81BDF5D521AFE2205C5778B532061F10872260D9E78C411CEDF520CC2F7E14E7
+// LINT_TAG 5BF3A810AED292B8F95FDECACD4F59CF6BD60DB1A93FD2EA6CFA2504709D87AB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -42,7 +42,7 @@ class RiPriorityByProjectController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.RIfrmRiPriorityProject23 && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if(this.userData.menuAccessMap.RIfrmRiPriorityProject23 && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && (this.domain.newRecord || (this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit))) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;

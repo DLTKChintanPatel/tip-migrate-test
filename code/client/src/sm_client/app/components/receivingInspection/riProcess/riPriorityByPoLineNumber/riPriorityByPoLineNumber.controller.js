@@ -1,4 +1,4 @@
-// LINT_TAG BDC388E652650EBCE2FFF1D3C8C4C754D3BC8B14AB6F682DAE085BFD452B0835
+// LINT_TAG 9756EB4C9B1A8B755FACC16F2FC03D7A4A2A4CEA0547649AF254F72DA2E87AB3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -42,7 +42,7 @@ class RiPriorityByPoLineNumberController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.RIfrmRiPriorityPo23 && this.userData.menuAccessMap.RIfrmRiPriorityPo23.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if(this.userData.menuAccessMap.RIfrmRiPriorityPo23 && this.userData.menuAccessMap.RIfrmRiPriorityPo23.accessType == 'E' && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && (this.domain.newRecord || (this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit))) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
