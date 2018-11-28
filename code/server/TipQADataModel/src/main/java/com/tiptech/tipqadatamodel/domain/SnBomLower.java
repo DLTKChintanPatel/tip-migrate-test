@@ -66,6 +66,8 @@ public class SnBomLower  extends DomainBase {
      private String partDesc;
      private String externallyManaged;
      private String partCriticalityCode;
+     private String memoText;
+     private boolean memoTextEdited;
      
     public SnBomLower(Object[] element) {
         this.llPartNumber = (String)element[0];
@@ -464,6 +466,22 @@ public class SnBomLower  extends DomainBase {
 
     public void setPartCriticalityCode(String partCriticalityCode) {
         this.partCriticalityCode = partCriticalityCode;
+    }
+
+    public String getMemoText() {
+        return memoText;
+    }
+
+    public void setMemoText(String memoText) {
+        this.memoText = memoText;
+    }
+
+    public boolean isMemoTextEdited() {
+        return memoTextEdited;
+    }
+
+    public void setMemoTextEdited(boolean memoTextEdited) {
+        this.memoTextEdited = memoTextEdited;
     }
 
 }
