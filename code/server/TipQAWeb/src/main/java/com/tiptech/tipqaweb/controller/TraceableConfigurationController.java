@@ -1,4 +1,4 @@
-// LINT_TAG 6BB1E06E6FACC7A19433339F19E81952E22FC87EB7134D702AC43E9D728355C1
+// LINT_TAG D825C1A81417A6BBCD45B43A7F50544112A5581A9CC992B43DDD638D0C5D18AE
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
@@ -727,6 +728,36 @@ public class TraceableConfigurationController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TcBOMResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tc/updateTraceableBOM", method = RequestMethod.PUT)
+    public TcBOMResponseDTO updateTraceableBOM(@RequestBody TcBOMUpdateRequestDTO request) throws Exception {
+        TcBOMResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.updateTraceableBOM(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcBOMResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tc/getTraceableBOMAuditList", method = RequestMethod.PUT)
+    public TcBOMUpperResponseDTO getTraceableBOMAuditList(@RequestBody TcBOMRequestDTO request) throws Exception {
+        TcBOMUpperResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTraceableBOMAuditList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcBOMUpperResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

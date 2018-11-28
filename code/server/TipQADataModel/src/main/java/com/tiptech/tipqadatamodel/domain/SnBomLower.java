@@ -1,4 +1,4 @@
-// LINT_TAG DE492C04290CC4E49AEEE557B89DB250EA92FCA8EA33C378A11D5FDA38F025EC
+// LINT_TAG EA4F8C264599CEC0A035E9124F969A1D36AAD4B3C96B16CDF289928ADBA1EA6A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -66,6 +66,8 @@ public class SnBomLower  extends DomainBase {
      private String partDesc;
      private String externallyManaged;
      private String partCriticalityCode;
+     private String memoText;
+     private boolean memoTextEdited;
      
     public SnBomLower(Object[] element) {
         this.llPartNumber = (String)element[0];
@@ -464,6 +466,22 @@ public class SnBomLower  extends DomainBase {
 
     public void setPartCriticalityCode(String partCriticalityCode) {
         this.partCriticalityCode = partCriticalityCode;
+    }
+
+    public String getMemoText() {
+        return memoText;
+    }
+
+    public void setMemoText(String memoText) {
+        this.memoText = memoText;
+    }
+
+    public boolean isMemoTextEdited() {
+        return memoTextEdited;
+    }
+
+    public void setMemoTextEdited(boolean memoTextEdited) {
+        this.memoTextEdited = memoTextEdited;
     }
 
 }

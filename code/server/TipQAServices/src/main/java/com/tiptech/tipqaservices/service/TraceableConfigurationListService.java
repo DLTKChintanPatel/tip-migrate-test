@@ -1,4 +1,4 @@
-// LINT_TAG 284FB8F78D861B99495F1905E7E4F7F2950758204756192610AD6463BB517E83
+// LINT_TAG E2855B2F27939BDDF5CF7346DD06BA610FC97D18C29EC3802A6E09E9C2BC2482
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedChartView;
@@ -1798,6 +1799,113 @@ public class TraceableConfigurationListService {
             temp.setPartCriticalityCode(item.getPartCriticalityCode());
             response.addLowerLevels(temp);
         }
+        return response;
+    }
+    
+    public TcBOMResponseDTO updateTraceableBOM(TcBOMUpdateRequestDTO req) throws SQLException, Exception{
+        TcBOMResponseDTO response = new TcBOMResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
+        if(req.isIsNew()){
+            //set defaults
+            defaultTcBomCreate(req);
+                     
+            SnSetup snSetup = snSetupDAO.getSnSetup(req.getBusinessUnit());
+
+            //Validate Traceable Configuration
+            boolean isValid = validateTcBomCreate( req, response, snSetup, buList );
+            if (!isValid) {
+                return response;
+            }
+            
+            if(req.getCopyUlsn() != null){
+                TcBOMRequestDTO currentBomReq = new TcBOMRequestDTO();
+                currentBomReq.setUlsn(req.getCopyUlsn());
+                currentBomReq.setBusinessUnit(req.getBusinessUnit());
+                TcBOMResponseDTO currentBom = getTraceableBOM(currentBomReq);
+                SnBomUpper bomUpperLevel = currentBom.getUpperLevel();
+                //copy defaults over
+                BeanUtils.copyProperties(bomUpperLevel, req.getUpper());
+                //insert memo text update statement
+                
+                //set lower level
+                List<SnBomLower> bomLowerList = new ArrayList<>();
+                for(SnBomLower temp : currentBom.getLowerLevels()){
+                    temp.setUlRev(bomUpperLevel.getUlRev());
+                    bomLowerList.add(temp);
+                }
+                //save
+                itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, null);
+                
+            } else {
+                //insert memo text update statement
+                itemDAO.updateTraceableBom(req.getUpper(), null, null);  
+            }
+            
+        } else {
+            
+        }
+        
+        return response;
+    }
+    
+    private boolean validateTcBomCreate(TcBOMUpdateRequestDTO req, TcBOMResponseDTO response, SnSetup snSetup, List<String> buList){
+        boolean isSuccessful = true;
+        if("V".equals(snSetup.getPnValidate()) && !StringHelper.isNullorEmpty(req.getUpper().getUlPartNumber())){
+            GItemMaster item = itemDAO.getItemMaster(req.getUpper().getUlPartNumber(), buList);
+            if(item == null){
+                response.setMessage("INVALID_PART_NUMBER");
+                isSuccessful = false; 
+            }          
+        }
+        if("V".equals(snSetup.getWoValidate()) && !StringHelper.isNullorEmpty(req.getUpper().getWorkOrder())){
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getUpper().getWorkOrder(), buList);
+            if(workOrder == null){
+                response.setMessage("INVALID_WORK_ORDER");
+                isSuccessful = false; 
+            }         
+        }
+        if(isSuccessful){
+            SnBomUpper upper = itemDAO.getsnBomUpperLevel(req.getUpper().getUlPartNumber(), req.getUpper().getWorkOrder(), req.getUpper().getUlPartRev(), buList);
+            if(upper != null){
+                response.setMessage("SN_UPPER_BOM_EXISTS");
+                isSuccessful = false;
+            }
+        }
+        return isSuccessful;
+    }
+    
+    private void defaultTcBomCreate(TcBOMUpdateRequestDTO req) throws SQLException{
+        //set default upper level if left blank
+        if(!StringHelper.isNullorEmpty(req.getUpper().getWorkOrder())){
+            req.getUpper().setWorkOrder("N/A");
+        }
+        if(!StringHelper.isNullorEmpty(req.getUpper().getUlPartRev())){
+            req.getUpper().setUlPartRev("N/A");
+        }
+        
+        req.getUpper().setDateModified(dateUtils.getCurrentDBDate());
+        req.getUpper().setWhoModified(userInfo.getLoginId());
+        req.getUpper().setBusinessUnit(userInfo.getBusinessUnit());
+        req.getUpper().setRStatus("A");
+        req.getUpper().setUlRev(BigDecimal.ONE);
+        req.getUpper().setBomRevision(Long.valueOf(1));
+        req.getUpper().setUlsn(0);
+        
+        if(!StringHelper.isNullorEmpty(req.getUpper().getCustomerReportable()) && req.getCopyUlsn() == 0){
+            req.getUpper().setCustomerReportable("F");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getUpper().getLineReplaceableUnit()) && req.getCopyUlsn() == 0){
+            req.getUpper().setLineReplaceableUnit("F");
+        }
+        
+    }
+    
+    public TcBOMUpperResponseDTO getTraceableBOMAuditList(TcBOMRequestDTO req){
+        TcBOMUpperResponseDTO response = new TcBOMUpperResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        response.setSnBOMUpperList(itemDAO.getsnBomUpperLevelHist(req.getUlsn(), buList));
         return response;
     }
 }
