@@ -1,4 +1,4 @@
-// LINT_TAG E09FC3512353A2D5BCBDBF3C479B9CE2C4357EC72BEA7BCF2AB870A1C35A3E75
+// LINT_TAG E477BEA23F3B2DB52153BCA1E72BE1D9A5891969F9C2ED21EB2297FDE7C4C93E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -69,6 +69,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
@@ -2063,6 +2064,28 @@ public class ReceivingInspectionService {
         return response;
     }
     
+    private RiPriorityUpdateResponseDTO validateSaveRiPriority(RiPriorityUpdateRequestDTO request) {
+        RiPriorityUpdateResponseDTO response = new RiPriorityUpdateResponseDTO();
+        RiPriorityListRequestDTO listRequest = new RiPriorityListRequestDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRiPriorityRecord().getBusinessUnit());
+        List<RiPriorityWithNamesDTO> priorityList = receivingDAO.getRiPriorityList(listRequest, businessUnits);
+        for(RiPriorityWithNamesDTO dto : priorityList) {
+            if (!isNullorEmpty(request.getRiPriorityRecord().getPartNumber()) && !isNullorEmpty(dto.getPartNumber())
+                    && request.getRiPriorityRecord().getPartNumber().equals(dto.getPartNumber())) {
+                response.setMessage("DUPLICATE_PART_NUMBER_PRIORITY_RECORD");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            if (!isNullorEmpty(request.getRiPriorityRecord().getProject()) && !isNullorEmpty(dto.getProject())
+                    && request.getRiPriorityRecord().getProject().equals(dto.getProject())) {
+                response.setMessage("DUPLICATE_PROJECT_PRIORITY_RECORD");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+        return null;
+    }
+    
     public RiPriorityUpdateResponseDTO updateSaveRiPriority(RiPriorityUpdateRequestDTO request) throws Exception {
         RiPriorityUpdateResponseDTO response = new RiPriorityUpdateResponseDTO();
         RiPriority oldRecord;
@@ -2076,6 +2099,10 @@ public class ReceivingInspectionService {
             }
             PropertyHelper.copyProperties(oldRecord, newRecord);
         } else {
+            RiPriorityUpdateResponseDTO validateResponse = validateSaveRiPriority(request);
+            if(!isNull(validateResponse)) {
+                return validateResponse;
+            }
             newRecord.setDateAdded(currentDate);
             newRecord.setAddedBy(userInfo.getLoginId());
             newRecord.setBusinessUnit(request.getRiPriorityRecord().getBusinessUnit());
