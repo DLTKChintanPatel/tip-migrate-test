@@ -1,4 +1,4 @@
-// LINT_TAG 6BB0111F749355DA1C831F144158291B7830507D8CEAE1236576E3963BEA6FF9
+// LINT_TAG 32656BD256BCC38DAF725C192FC422E6732AFF052AAB8058CA34BC74C1A80CDF
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -822,55 +822,55 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     //     return fieldValue
     // }
 
-    // openIpCriteriaHistory(){
-    //     if(this.critRecord && this.critRecord.critSn > 0){
-    //         let params ={
-    //             critSn: this.critRecord.critSn,
-    //             businessUnit: this.critRecord.businessUnit
-    //         }
-    //         this.specificCriteriaDetailService.getIpCriteriaHistory(params).then(data =>{
-    //             if(data.message){
-    //                 this.warningMessage = data.message
-    //                 angular.element("#specCriteriaDetailWarningModal").modal("show");
-    //             }
-    //             else{
-    //                 angular.element("#criteriaAuditTrailModal").modal("show");
-    //                 this.specificCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
-    //                 this.specificCriteriaHistoryList = [];
-    //                 if(data.ipCriteriaHistList){
-    //                     this.specificCriteriaHistoryList = data.ipCriteriaHistList
-    //                 }
-    //             }
-    //         })
-    //     }
-
-    // }
-
     
-    // listGetGridConfig ( self ) {
-    //     let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-    //     gridConfig.columns = this.specificCriteriaDetailService.getListGridColumns( this.vari[0] );
-    //     gridConfig.height = 300;
-    //     gridConfig.pageSize = 10;
-    //     gridConfig.bindingOptions = {
-    //         'dataSource':            'vm.results',
-    //         'editing.allowUpdating': false,
-    //         'editing.allowDeleting': false,
-    //         'editing.allowAdding':   false,
-    //     };
-    //     let superOnContentReady = gridConfig.onContentReady;
-    //     gridConfig.onContentReady = ( e ) => {
-    //         $log.info( 'onContentReady', e );
-    //         superOnContentReady(e); 
-    //     };
-    //     gridConfig.stateStoring = initGridStateStoring( self, self.specificCriteriaHistoryListGridContainer, self.specificCriteriaHistoryListGenericName );
-    //     gridConfig.onToolbarPreparing = ( e ) => {
-    //         getToolBarConfig( e, self, self.specificCriteriaHistoryListGridContainer, self.specificCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );
-    //         //Add pivot grid button
-    //         activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.specificCriteriaHistoryList );
-    //     };
-    //     return gridConfig;
-    // }
+    listGetGridConfig ( self ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.height = 300;
+        gridConfig.pageSize = 10;
+        gridConfig.bindingOptions = {
+            'dataSource':            'vm.results',
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': false,
+            'editing.allowAdding':   false,
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
+        };
+        gridConfig.stateStoring = initGridStateStoring( self, self.riCommonCriteriaHistoryListGridContainer, self.riCommonCriteriaHistoryListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.riCommonCriteriaHistoryListGridContainer, self.riCommonCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );
+            //Add pivot grid button
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riCommonCriteriaHistoryList );
+        };
+        return gridConfig;
+    }
+
+    openRiCommonCriteriaHistory(){
+        if(this.domain.selectedListRow && this.domain.selectedListRow.riCommCritPk > 0)
+        {
+            let params = {
+                critCode: this.domain.selectedListRow.critCode,
+                businessUnit: this.domain.selectedListRow.businessUnit
+            }
+            this.riCommonCriteriaDetailService.getRiCommCritHistory(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
+                }
+                else{
+                    angular.element("#criteriaAuditTrailModal").modal("show");
+                    this.riCommonCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
+                    this.riCommonCriteriaHistoryList = [];
+                    if(data.riCommCritHistList){
+                        this.riCommonCriteriaHistoryList = data.riCommCritHistList
+                    }
+                }
+            })
+        }
+    }
     
 
     // cleanup ( eventType, event ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 2AECE67B9ABB0E3EC5ACCCB4D0C1152C0B3C7F7AF820C0D372E6FB5144CB944
+// LINT_TAG 446F86C70935F46679A299EFE363C38DAD27C8D8A4923380B50EED65ED0BAAF2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4468,6 +4468,9 @@ class DataService {
         return this.doPut("/ri/getCommonCritDetailDropDownInfo", params);
     }
 
+    getRiCommCritHistory(){
+        return this.doPut("/ri/getRiCommCritHistory", params);
+    }
 
     getPartFamilies(params) {
         return this.doPut("itemMaster/getPartFamilies", params);

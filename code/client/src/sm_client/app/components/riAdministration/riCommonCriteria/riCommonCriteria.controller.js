@@ -1,4 +1,4 @@
-// LINT_TAG 7B2089FF442F86277AF268304ED62839232838353D1EFB093BF5C314570E50BF
+// LINT_TAG 29C58091F38EDDFD41C2E54FB6A98B6FA9F3A6D4758B04BA19E77C74E5115BE8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -826,31 +826,31 @@ class RiCommonCriteriaController extends ComponentController {
                alignment: 'center',
                dataField: 'critCode',
                caption: lang.COMMON_CRITERIA_CODE,
-               visible: false,
+
            },
            {
                alignment: 'center',
                dataField: 'critDesc',
                caption: lang.CRITERIA_DESC,
-               visible: false,
+
            },
            {
                alignment: 'center',
                dataField: 'aql',
                caption: lang.AQL,
-               visible: false,
+
            },
            {
                alignment: 'center',
                dataField: 'measurementReq',
                caption: lang.MEASUREMENT_REQURED,
-               visible: false,
+  
            },
            {
                alignment: 'center',
                dataField: 'critDate',
                caption: lang.DATE_REVISED,
-               visible: false,
+
            },
            {            
                alignment: 'center',
