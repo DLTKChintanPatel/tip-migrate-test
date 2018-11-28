@@ -1,4 +1,4 @@
-// LINT_TAG D9DFCCAB6F8336D5EB94508555B642DA5260696EC8F86F0A3434600608014021
+// LINT_TAG C7BAA61C9CF1D21756D0DD9FFFAFB1B7F631084C5CFCC0EF5CFCE903F42DBBB8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1483,7 +1483,7 @@ public class ReceivingInspectionService {
             }
             if ( "V".equals(rec.getMeasurementType()) && (rec.getSpecMax() == null || rec.getSpecMin() == null) ) {
                 // pull min/max from criteria TODO
-                RiCommCrit commCrit = riCommCritDAO.getRiCommonCriteria(critCode, buList);
+                RiCommCrit commCrit = riCommCritDAO.getRiCommonCriteria(critCode, buList.get(0));
                 if ( commCrit != null) {
                     max = (max == null ? commCrit.getSpecMax() : max);
                     min = (min == null ? commCrit.getSpecMin() : min);
