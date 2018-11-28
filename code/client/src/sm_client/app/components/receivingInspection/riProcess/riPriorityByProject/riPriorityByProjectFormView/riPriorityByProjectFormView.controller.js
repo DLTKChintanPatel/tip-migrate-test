@@ -1,4 +1,4 @@
-// LINT_TAG 70E9A73772EA8133F0DB061FD87F26BCA1321DC07897FB40DD4F6F83B9DAEA43
+// LINT_TAG BB643F1BD40C799445114508C892382BC8F2184BD257E0E5B3E50CEFAC8ACC06
 'use strict';
 import $log from 'hlog';
 import RiPriorityByProjectController from '../riPriorityByProject.controller';
@@ -52,7 +52,7 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
 
     validationCheck(){
         let isValid = true;
-        if(!this.record.project) {
+        if(!this.record.project && this.domain.newRecord) {
             let warningMessage = this.vari[0]['ENTER_VALID_PROJECT_CODE'] ? this.vari[0]['ENTER_VALID_PROJECT_CODE'] : 'ENTER_VALID_PROJECT_CODE';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             isValid = false;

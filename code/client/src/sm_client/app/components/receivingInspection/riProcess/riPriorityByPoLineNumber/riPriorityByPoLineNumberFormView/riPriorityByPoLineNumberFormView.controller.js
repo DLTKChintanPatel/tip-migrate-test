@@ -1,4 +1,4 @@
-// LINT_TAG BBF836FE897F3CC747920E1965F946F3F1C331CB77B8F5ADC3FB4F7693033924
+// LINT_TAG 7B08FD9D4A0DC02AA3A2DA922685F5EFF39C2492C03A88764601EAF840E8280C
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller'
@@ -51,11 +51,11 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
 
     validationCheck(){
         let isValid = true;
-        if(!this.record.poNumber) {
+        if(!this.record.poNumber && this.domain.newRecord) {
             let warningMessage = this.vari[0]['PLEASE_ENTER_A_PO_NUMBER'] ? this.vari[0]['PLEASE_ENTER_A_PO_NUMBER'] : 'PLEASE_ENTER_A_PO_NUMBER';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             isValid = false;
-        } else if(!this.record.lineNumber) {
+        } else if(!this.record.lineNumber && this.domain.newRecord) {
             let warningMessage = this.vari[0]['PLEASE_ENTER_A_PO_LINE_NUMBER'] ? this.vari[0]['PLEASE_ENTER_A_PO_LINE_NUMBER'] : 'PLEASE_ENTER_A_PO_LINE_NUMBER';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             isValid = false;

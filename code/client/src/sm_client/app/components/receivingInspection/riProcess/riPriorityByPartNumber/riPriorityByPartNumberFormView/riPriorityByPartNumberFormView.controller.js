@@ -1,4 +1,4 @@
-// LINT_TAG 3A02772EEBF994DD01EC7459CF4460E8D6450ED6ACEC7061B9A887B15208C610
+// LINT_TAG FE4F864A41A5143AF65C2592D00B2A622761310929ED74E1A8301D60DEAE5852
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
@@ -52,7 +52,7 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
 
     validationCheck(){
         let isValid = true;
-        if(!this.record.partNumber) {
+        if(!this.record.partNumber && this.domain.newRecord) {
             let warningMessage = this.vari[0]['PARTNUM_REQUIRED'] ? this.vari[0]['PARTNUM_REQUIRED'] : 'PARTNUM_REQUIRED';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             isValid = false;
