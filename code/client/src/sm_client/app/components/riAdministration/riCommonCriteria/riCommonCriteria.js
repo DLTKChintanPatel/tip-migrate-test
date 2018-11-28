@@ -23,9 +23,9 @@ let riCommonCriteria = angular.module('app.ricommoncriteria', [
     'ui.bootstrap',
     riCommonCriteriaQuery.name,
     riCommonCriteriaDetail.name,
-    riCommonCriteriaList.name,
-    riCommonCriteriaReview.name,
-    riCommonCriteriaUsage.name
+    // riCommonCriteriaList.name,
+    // riCommonCriteriaReview.name,
+    // riCommonCriteriaUsage.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
