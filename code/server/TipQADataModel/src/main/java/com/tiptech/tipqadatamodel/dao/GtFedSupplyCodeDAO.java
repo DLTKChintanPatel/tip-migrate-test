@@ -1,4 +1,4 @@
-// LINT_TAG 60438DAA5BF1D2E754E650826F9EBDF9CBF7052AF37FAAFF1A30121C2747DF25
+// LINT_TAG B4D3FB1A3D05AB107DAD3D79C618D0EE9C206B3525539D4C66827503150D958
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,16 +40,16 @@ public class GtFedSupplyCodeDAO extends BaseDAO{
 
         if (!StringHelper.isNullorEmpty(req.getFedSupplyCode())) {
             if (req.getFedSupplyCode().contains("%") || req.getFedSupplyCode().contains("_")) {
-                cr.add(Restrictions.like("FedSupplyCode", req.getFedSupplyCode()));
+                cr.add(Restrictions.like("fedSupplyCode", req.getFedSupplyCode()));
             } else {
-                cr.add(Restrictions.eq("FedSupplyCode", req.getFedSupplyCode()));
+                cr.add(Restrictions.eq("fedSupplyCode", req.getFedSupplyCode()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getFedSupplyCodeDesc())) {
             if (req.getFedSupplyCodeDesc().contains("%") || req.getFedSupplyCodeDesc().contains("_")) {
-                cr.add(Restrictions.like("FedSupplyCodeDesc", req.getFedSupplyCodeDesc()));
+                cr.add(Restrictions.like("fedSupplyCodeDesc", req.getFedSupplyCodeDesc()));
             } else {
-                cr.add(Restrictions.eq("FedSupplyCodeDesc", req.getFedSupplyCodeDesc()));
+                cr.add(Restrictions.eq("fedSupplyCodeDesc", req.getFedSupplyCodeDesc()));
             }
         }
         
@@ -66,7 +66,7 @@ public class GtFedSupplyCodeDAO extends BaseDAO{
     public GtFedSupplyCode getFederalSupplyCode(String fedSupplyCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtFedSupplyCode.class);
-        cr.add(Restrictions.eq("CommRefNum", fedSupplyCode));
+        cr.add(Restrictions.eq("fedSupplyCode", fedSupplyCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         GtFedSupplyCode response = (GtFedSupplyCode) cr.uniqueResult();
         return response;

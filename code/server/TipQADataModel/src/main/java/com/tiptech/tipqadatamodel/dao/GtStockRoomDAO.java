@@ -1,4 +1,4 @@
-// LINT_TAG ED7A6C836DEAADF550183D5B645380210DB7002820421492102F91FC1E01FB74
+// LINT_TAG 1FC263861C36ACDF0ECA6E065E3E4F540C8F0EF6D3CBC97F17CA2F4E5D0C3E09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,41 +37,45 @@ public class GtStockRoomDAO extends BaseDAO {
         
         if (!StringHelper.isNullorEmpty(req.getStockRoom())) {
             if (req.getStockRoom().contains("%") || req.getStockRoom().contains("_")) {
-                cr.add(Restrictions.like("StockRoom", req.getStockRoom()));
+                cr.add(Restrictions.like("stockRoom", req.getStockRoom()));
             } else {
-                cr.add(Restrictions.eq("StockRoom", req.getStockRoom()));
+                cr.add(Restrictions.eq("stockRoom", req.getStockRoom()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getStockRoomDesc())) {
             if (req.getStockRoomDesc().contains("%") || req.getStockRoomDesc().contains("_")) {
-                cr.add(Restrictions.like("StockRoomDesc", req.getStockRoomDesc()));
+                cr.add(Restrictions.like("stockRoomDesc", req.getStockRoomDesc()));
             } else {
-                cr.add(Restrictions.eq("StockRoomDesc", req.getStockRoomDesc()));
+                cr.add(Restrictions.eq("stockRoomDesc", req.getStockRoomDesc()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getEmpNumScanOnly())) {
             if (req.getEmpNumScanOnly().contains("%") || req.getEmpNumScanOnly().contains("_")) {
-                cr.add(Restrictions.like("EmpNumScanOnly", req.getEmpNumScanOnly()));
+                cr.add(Restrictions.like("empNumScanOnly", req.getEmpNumScanOnly()));
             } else {
-                cr.add(Restrictions.eq("EmpNumScanOnly", req.getEmpNumScanOnly()));
+                cr.add(Restrictions.eq("empNumScanOnly", req.getEmpNumScanOnly()));
             }
         }
         
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        cr.add(Restrictions.eq("RStatus", "A"));
+         if (!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("status", req.getStatus()));
+        }
+
+
         
         List<GtStockRoom> list = cr.list();
         return list;
 
     }
 
-    public GtStockRoom getStockRoom(String StockRoom, List<String> businessUnits) {
+    public GtStockRoom getStockRoom(String stockRoom, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStockRoom.class);
-        cr.add(Restrictions.eq("StockRoom", StockRoom));
+        cr.add(Restrictions.eq("stockRoom", stockRoom));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", "A"));
         GtStockRoom response = (GtStockRoom) cr.uniqueResult();

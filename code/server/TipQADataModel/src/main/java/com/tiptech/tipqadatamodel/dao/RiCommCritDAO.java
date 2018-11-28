@@ -1,4 +1,4 @@
-// LINT_TAG 84F308FD563ADF25F0DF95109727EFA0F5696582FAC5C2D6D8FA667DDC8ED73E
+// LINT_TAG 42CE65A882523E319FA1ABC84EF121A45328BE9632A84DDF15923458E8DFDDED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 
 /**
  *
@@ -156,6 +157,28 @@ public class RiCommCritDAO {
         return response;
     }
     
+    public List<RiCommCritHist> getRiCommonCriteriaHistoryList(String critCode, String businessUnit){
+        List<RiCommCritHist> response = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<RiCommCritHist> criteria = builder.createQuery(RiCommCritHist.class);
+            Root<RiCommCritHist> root = criteria.from(RiCommCritHist.class);
+
+            /** Build Predicate List Begins */
+            final List<Predicate> predicates = new ArrayList<>();
+            predicates.add(builder.equal(root.get("critCode"), critCode));
+            predicates.add(builder.equal(root.get("businessUnit"),businessUnit));
+            
+            /** Build Predicate List Ends */
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            response = session.createQuery(criteria).list();
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
+        return response;
+    }
+    
     public RiCommCritHist getRiCommonCriteriaHistRecord(String critCode, String businessUnit){
         RiCommCritHist response = null;
         try {
@@ -224,6 +247,64 @@ public class RiCommCritDAO {
             session.close();
             throw e;
         }
+    }
+    
+    
+    public List<Object[]> getCommonCritUsageList(String critCode, List<String> businessUnitList){
+        List<Object[]> response = null;
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT 'C'            AS CRIT_TYPE,\n" +
+                "       C.CRIT_CODE,\n" +
+                "       C.COMM_REF_NUM AS CODE,\n" +
+                "       (SELECT COMM_DESC\n" +
+                "          FROM G_COMM_CODE\n" +
+                "         WHERE     COMM_REF_NUM = C.COMM_REF_NUM\n" +
+                "               AND BUSINESS_UNIT = C.BUSINESS_UNIT)\n" +
+                "           AS DESCRIPTION,\n" +
+                "       C.CRIT_CODE_ORDER,\n" +
+                "       C.BUSINESS_UNIT,\n" +
+                "       C.WAREHOUSE\n" +
+                "  FROM RI_COMM_TO_CRIT C\n" +
+                " WHERE     C.CRIT_CODE = :critCode \n" +
+                "       AND (C.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                "UNION ALL\n" +
+                "SELECT 'Q'           AS CRIT_TYPE,\n" +
+                "       C.CRIT_CODE,\n" +
+                "       C.CLAUSE_CODE AS CODE,\n" +
+                "       (SELECT CLAUSE_DESC\n" +
+                "          FROM G_CLAUSE_CODE\n" +
+                "         WHERE     CLAUSE_CODE = C.CLAUSE_CODE\n" +
+                "               AND BUSINESS_UNIT = C.BUSINESS_UNIT)\n" +
+                "           AS DESCRIPTION,\n" +
+                "       C.CRIT_CODE_ORDER,\n" +
+                "       C.BUSINESS_UNIT,\n" +
+                "       C.WAREHOUSE\n" +
+                "  FROM RI_CLAUSE_TO_CRIT C\n" +
+                " WHERE     C.CRIT_CODE = :critCode \n" +
+                "       AND (C.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                "UNION ALL\n" +
+                "SELECT 'P'          AS CRIT_TYPE,\n" +
+                "       C.CRIT_CODE,\n" +
+                "       C.PART_GROUP AS CODE,\n" +
+                "       (SELECT PART_GROUP_DESC\n" +
+                "          FROM G_PART_GROUP\n" +
+                "         WHERE PART_GROUP = C.PART_GROUP AND BUSINESS_UNIT = C.BUSINESS_UNIT)\n" +
+                "           AS DESCRIPTION,\n" +
+                "       C.CRIT_CODE_ORDER,\n" +
+                "       C.BUSINESS_UNIT,\n" +
+                "       C.WAREHOUSE\n" +
+                "  FROM RI_PGRP_TO_CRIT C\n" +
+                " WHERE     C.CRIT_CODE = :critCode \n" +
+                "       AND (C.BUSINESS_UNIT IN (:businessUnitList))");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("critCode", critCode);
+        response = query.list();
+        
+        return response;
     }
     
 }

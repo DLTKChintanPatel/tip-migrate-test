@@ -1,4 +1,4 @@
-// LINT_TAG AA940A396C4D0E3B44919FFA62527B6CF4668ECDF2B745C87082C48FF312ED1A
+// LINT_TAG 5D8543022717B9A79FB38324A6D74C3A931FE81652C4DB595EF92672E55F3A19
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -42,6 +42,10 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -1150,6 +1154,27 @@ public class InspectionDAO extends BaseDAO {
 
         List<GOperationStatus> gOperationStatusList = (List) cr.list();
         return gOperationStatusList;
+    }
+    
+    public GOperationStatus getGOperationsStatus(List<String> buList, String statusCode) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GOperationStatus> criteria = builder.createQuery(GOperationStatus.class);
+        Root<GOperationStatus> root = criteria.from(GOperationStatus.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.equal(root.get("statusCode"), statusCode));
+        // Build Predicate List Ends 
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GOperationStatus> opList = session.createQuery(criteria).getResultList();
+
+        if(opList.isEmpty()) {
+            return null;
+        }
+        return opList.get(0);
     }
 
     public IpType getIpType ( String typeCode, long typeRev, String businessUnit ) {

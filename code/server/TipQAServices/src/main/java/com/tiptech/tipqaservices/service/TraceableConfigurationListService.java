@@ -1,4 +1,4 @@
-// LINT_TAG A626C4C4A5D98204D322B472EE736EE83BF549CA462B3C55304B51BF7DDAE3A
+// LINT_TAG 67336CAF9116564B4044C246FDD58669C348521F1DD0FCBDFDD370AAC73599CA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -32,6 +32,8 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedChartView;
@@ -1774,7 +1776,28 @@ public class TraceableConfigurationListService {
     
     public TcBOMUpperResponseDTO getTraceableBOMUpperList(TcBOMUpperQueryRequestDTO req){
         TcBOMUpperResponseDTO response = new TcBOMUpperResponseDTO();
-        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        response.setSnBOMUpperList(itemDAO.getBOMUpperLevelQueryList(req, businessUnits));
+        return response;
+    }
+    
+    public TcBOMResponseDTO getTraceableBOM(TcBOMRequestDTO req){
+        TcBOMResponseDTO response = new TcBOMResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        SnBomUpper upper = itemDAO.getBomUpper(req.getUlsn(), req.getRev(), businessUnits);
+        GItemMaster upperItem = itemDAO.getItemMaster(upper.getUlPartNumber(), businessUnits);
+        upper.setPartDesc(upperItem.getPartDesc());
+        upper.setExternallyManaged(upperItem.getExternallyManaged());
+        upper.setPartCriticalityCode(upperItem.getPartCriticalityCode());
+        response.setUpperLevel(upper);
+        List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), businessUnits);
+        for(SnBomLower temp : lower){
+            GItemMaster item = itemDAO.getItemMaster(temp.getLlPartNumber(), businessUnits);
+            temp.setPartDesc(item.getPartDesc());
+            temp.setExternallyManaged(item.getExternallyManaged());
+            temp.setPartCriticalityCode(item.getPartCriticalityCode());
+            response.addLowerLevels(temp);
+        }
         return response;
     }
 }
