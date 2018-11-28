@@ -1,4 +1,4 @@
-// LINT_TAG 37372A68F6D8BEECAEC00F69668F5FA42FB51A8C928ADF513BB1D2C42173D0D6
+// LINT_TAG 5B1BF23AC3F201E639897F83D7015718CBEBCB9585AA7B426C6D9E39E39D9B8A
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -106,6 +106,7 @@ class FactoryCodeController extends CodeMaintenanceController {
 
     deleteSegment(){
 
+        
         let params = {
             isNew: false,
             factoryRecord: this.domain.currentSelectedRecord,

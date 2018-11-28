@@ -393,6 +393,8 @@ class Enums {
         this.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "partGroupClauseCodeRelationListGenericName";
         this.LOCATION_CODE_BIN_LOCATION_GRID_CONTAINER = "locationCodeBinLocationGridContainer";
         this.LOCATION_CODE_BIN_LOCATION_GENERIC_NAME = "locationCodeBinLocationGenericName";
+        this.KEYWORD_LIST_GRID_CONTAINER = "CodeMaintenanceKeywordListGridContainer";
+        this.KEYWORD_LIST_GENERIC_NAME = "CodeMaintenanceKeywordList";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
@@ -464,14 +466,51 @@ class Enums {
         this.RI_COMMON_PART_GROUP_REL_LIST_GENERIC_NAME = "riCommonPartGroupRelListGenericName";
         this.RI_COMMON_CLAUSE_REL_LIST_GRID_CONTAINER = "riCommonClauseRelListGridContainer";
         this.RI_COMMON_CLAUSE_REL_LIST_GENERIC_NAME = "riCommonClauseRelListGenericName";
+        this.RI_ADD_REMOVE_TRACEABILITY_GRID_CONTAINER = 'RIAddRemoveTraceabilityGridContainer';
 
         // RI Paramaters
         this.RI_PARAMS_REVISION_HISTORY_GRID_CONTAINER = "RIParamasRevisionHistoryGridContainer";
         this.RI_PARAMS_REVISION_HISTORY_GENERIC_NAME = "RIParamasRevisionHistoryGridGenericName";
 
+        //RI Priority
+        this.RI_PRIORITY_BY_PART_NUMBER_GRID_CONTAINER = "riPriorityByPartNumberGridContainer";
+        this.RI_PRIORITY_BY_PART_NUMBER_GRID_GENERIC_NAME = "riPriorityByPartNumberGridGenericName";
+        this.RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_CONTAINER = "riPriorityByPoLineNumberGridContainer";
+        this.RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_GENERIC_NAME = "riPriorityByPoLineNumberGridGenericName";
+        this.RI_PRIORITY_BY_PROJECT_GRID_CONTAINER = "riPriorityByProjectGridContainer";
+        this.RI_PRIORITY_BY_PROJECT_GRID_GENERIC_NAME = "riPriorityByProjectGridGenericName";
+
         // Corrective Action
         this.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER = "caActionHistoryGridContainer";
+        this.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME = "caActionHistoryGenericName";
         this.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME = "this.caActionHistoryGenericName";
+
+        // RI Priority by Inspection
+        this.RI_PRIORITY_BY_INSPECTION_LIST_GRID_CONTAINER = "riPriorityByInspectionGridContainer";
+        this.RI_PRIORITY_BY_INSPECTION_LIST_GENERIC_NAME = "riPriorityByInspectionGenericName";
+
+        // asset action
+        this.ASSET_STATUS_LIST_GENERIC_NAME = "assetStatusListGenericName";
+        this.ASSET_STATUS_LIST_GRID_CONTAINER = "assetStatusGridContainer";
+
+        // asset category action
+        this.ASSET_CATEGORY_LIST_GENERIC_NAME = "assetCategoryListGenericName";
+        this.ASSET_CATEGORY_LIST_GRID_CONTAINER = "assetCategoryGridContainer";
+
+        // asset classification action
+        this.ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName";
+        this.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer";
+
+        
+        // asset limitation action
+        this.ASSET_LIMITATION_LIST_GENERIC_NAME = "assetLimitationListGenericName";
+        this.ASSET_LIMITATION_LIST_GRID_CONTAINER = "assetLimitationGridContainer";
+
+        //Traceable BOM
+        this.TRACEABLE_BOM_UPPER_LIST_GRID_CONTAINER = "traceableBOMUpperListGridContainer";
+        this.TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME = "traceableBOMUpperListGridGenericName";
+        this.TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER = "traceableBOMUpperHistoryGridContainer";
+        this.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName";
     }
 }
 

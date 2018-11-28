@@ -1,4 +1,4 @@
-// LINT_TAG 216BD51F559121F1A238E0972F3341939098F68374668F7FFC2CAD283C087348
+// LINT_TAG 23A3496114BA524D9C345C74DCE851B17E6CFCDB5A15B96F534B220EBEF4F40E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -52,8 +52,11 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
 
         let params = {
             isNew: this.domain.newRecord,
-            federalSupplyClassificationRecord: record,
-            businessUnit: this.userData.businessUnit
+            //federalSupplyClassificationRecord: record,
+            fedSupplyClass : record.fedSupplyClass,
+            fedSupplyClassDesc: record.fedSupplyClassDesc,
+            businessUnit: this.userData.businessUnit,
+            RStatus : 'A'
         }
 
         this.saveUpdateFederalSupplyClassification( params )
@@ -108,8 +111,10 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            federalSupplyClassificationRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            fedSupplyClass : record.fedSupplyClass,
+            fedSupplyClassDesc: record.fedSupplyClassDesc,
+            businessUnit: this.userData.businessUnit,
+            RStatus : 'I'
         }
         params.federalSupplyClassificationRecord.RStatus = "I";
         
@@ -146,6 +151,7 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
             isNew: false,
             federalSupplyClassificationRecord: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit
+           
         }
         params.federalSupplyClassificationRecord.RStatus = "A";
 
@@ -217,15 +223,15 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
     }
 
     navToListTab(){
-        this.$state.go('app.codemaintenance.federalsupplyclassificationlist');
+        this.$state.go('app.codemaintenance.federalsupplyclassification.federalsupplyclassificationlist');
     }
 
     navToQueryTab(){
-        this.$state.go('app.codemaintenance.federalsupplyclassificationquery');
+        this.$state.go('app.codemaintenance.federalsupplyclassification.federalsupplyclassificationquery');
     }
 
     navToFormViewTab(){
-        this.$state.go('app.codemaintenance.federalsupplyclassificationformview');
+        this.$state.go('app.codemaintenance.federalsupplyclassification.federalsupplyclassificationformview');
     }
 
     convertCheckbox(value) {

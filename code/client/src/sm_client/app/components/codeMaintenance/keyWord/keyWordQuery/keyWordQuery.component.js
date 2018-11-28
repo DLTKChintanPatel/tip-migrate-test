@@ -1,9 +1,9 @@
-// LINT_TAG 9CAC8852194DAFA0F3CB583B160BD6DEB5B16A1F38542F0A01BC9FA26CFDB9E4
+// LINT_TAG 698CBF2C485B6BD4BAC610EF6EF1D9E0323113F37071D433CA5FB2D379959B20
 'use strict';
-import template from './keyWordQuery.html!text';
-import controller from './keyWordQuery.controller';
+import template from './keywordQuery.html!text';
+import controller from './keywordQuery.controller';
 
-let keyWordQueryComponent = function(){
+let keywordQueryComponent = function(){
 	return {
 		template,
 		controller,
@@ -14,4 +14,4 @@ let keyWordQueryComponent = function(){
 	};
 };
 
-export default keyWordQueryComponent;
+export default keywordQueryComponent;

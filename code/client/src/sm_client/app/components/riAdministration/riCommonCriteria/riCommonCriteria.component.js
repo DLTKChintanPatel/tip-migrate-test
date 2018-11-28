@@ -1,4 +1,4 @@
-// LINT_TAG CC6D4BE05902E74C233C466A09889242E63F26DBEAB866EFF4D62FB703864902
+// LINT_TAG 15CD49022CB7A7E86F8435459A87D0548A44B6BAA9EADDF23F15A3113D488AD9
 'use strict';
 import template from './riCommonCriteria.html!text';
 import controller from './riCommonCriteriaState.controller';

@@ -43,11 +43,6 @@
             <div class="fixed-length" style="width: 120px;">{{vm.vari[0].REVERSE }}</div>
         </button>
     </div>
-    <div id="initiate">
-        <button class="btn btn-primary" type="button" title="{{vm.vari[0].INITIATE }}" ng-attr-title="{{vm.vari[0].INITIATE }}" ng-click="vm.openInitiationModal()">
-            <div class="fixed-length" style="width: 120px;">{{vm.vari[0].INITIATE }}</div>
-        </button>
-    </div>
 
     <div id="initiate">
         <button class="btn btn-primary" type="button" title="{{vm.vari[0].PREVIEW_CRITERIA }}" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA }}" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="!vm.showPreviewCriteria()">
@@ -56,6 +51,10 @@
     </div>
 
     <div class="pull-right">
+        <button class="btn btn-primary" type="button" title="{{vm.vari[0].INITIATE }}" ng-attr-title="{{vm.vari[0].INITIATE }}"
+            ng-click="vm.openInitiationModal()">
+            <div class="fixed-length" style="width: 120px;">{{vm.vari[0].INITIATE }}</div>
+        </button>
         <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>

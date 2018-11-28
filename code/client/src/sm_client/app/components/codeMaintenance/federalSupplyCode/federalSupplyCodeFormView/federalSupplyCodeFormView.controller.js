@@ -1,4 +1,4 @@
-// LINT_TAG CA7A83B51F731C1AF440890F8ADBCBF6B3E0559EAA85978B8F6F1E7D1BC4A03D
+// LINT_TAG A76223237072D81EAD4B411EB596BB3C8E7DB08CEF610D1F5769B7A451EE1AFF
 'use strict';
 import FederalSupplyCodeController from '../federalSupplyCode.controller'
 
@@ -22,13 +22,9 @@ class FederalSupplyCodeFormViewController extends FederalSupplyCodeController {
 
         if(this.domain.recordEdited){
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+                fedSupplyCode: this.userData.fedSupplyCode,
+                fedSupplyCodeDesc: this.userData.fedSupplyCodeDesc,
+                businessUnit: this.userData.businessUnit
             }
         }
 
@@ -38,12 +34,12 @@ class FederalSupplyCodeFormViewController extends FederalSupplyCodeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.federalSupplyCode && self.record.federalSupplyCode != ""){
+            if(self.record.fedSupplyCode && self.record.fedSupplyCode != ""){
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#federalSupplyCode').focus(); }, 500);
+                    setTimeout(() => { $('#fedSupplyCode').focus(); }, 500);
                 }
                 angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
             }
@@ -53,15 +49,9 @@ class FederalSupplyCodeFormViewController extends FederalSupplyCodeController {
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
-            self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
-            }
+            // self.record = {
+            //     businessUnit: self.userData.businessUnit
+            // }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);

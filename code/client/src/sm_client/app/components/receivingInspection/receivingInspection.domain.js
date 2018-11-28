@@ -1,4 +1,4 @@
-// LINT_TAG A628DFB1727DB7DE6AC9A16277FF8278CDA06FB4442206070AF77678FA310A84
+// LINT_TAG 900B8E017640CFCC3E290F3FDDA18FF2B09852FA1101938190A98D7249691A8D
 'use strict';
 import $log from 'hlog';
 
@@ -51,6 +51,7 @@ class ReceivingInspectionDomain {
             partRevision: 'PART_REVISION'
         };
         this.savedDataConfirmMsgs = [];
+        this.suffixFocusId = '';
 
         // Criteria Tab
         this.RICriteriaListData = [];
@@ -72,6 +73,9 @@ class ReceivingInspectionDomain {
         this.currentRITraceableResultResults = [];
         this.firstRITraceableResultLoad = false;
         this.currentRITraceableResultIndex = 0;
+
+        // Initiation Modal
+        this.initiationData = {};
     }
 
     clearQueryCheckBoxData() {

@@ -1,4 +1,4 @@
-// LINT_TAG F88A4565F75BB92C1DA7F4A3BB4294A18DEE8230CEFB494AC74C5F6C0855A02C
+// LINT_TAG 5E06E94B2E7D5D7EB4C2C1F1D9895C271B0981D42AA10BFCBB9E254DCFCAD1AE
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -43,12 +43,23 @@ import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
 import assetStatus from './assetStatus/assetStatus';
+import keyword from './keyword/keyword';
+//import dmTaskCode from './dmTaskCode/dmTaskCode';
+
+// import assetStatus from './assetStatus/assetStatus';
+// import assetstatusQuery from './assetStatus/assetStatusQuery';
 import assetCategory from './assetCategory/assetCategory';
 import assetClassification from './assetClassification/assetClassification';
 import assetCriticalitycode from './assetCriticalitycode/assetCriticalitycode';
 import assetLimitation from './assetLimitation/assetLimitation';
 import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
 import federalSupplyCode from './federalSupplyCode/federalSupplyCode';
+import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
+import intervalType from './intervalType/intervalType';
+import procedureCode from './procedureCode/procedureCode';
+import stockRoom from './stockRoom/stockRoom';
+import stockRoomLocation from  './stockRoomLocation/stockRoomLocation';
+import repair from './repair/repair';
 import 'angular-ui-sortable';
 
 
@@ -89,12 +100,23 @@ let codemaintenance = angular.module('app.codemaintenance', [
         partGroup.name,
         exportLicense.name,
         assetStatus.name,
+        keyword.name,
         assetCategory.name,
         assetClassification.name,
         assetCriticalitycode.name,
         assetLimitation.name,
         federalSupplyClassification.name,
-        federalSupplyCode.name
+        federalSupplyCode.name,
+        industrialSecurityClassification.name,
+        intervalType.name,
+        procedureCode.name,
+        stockRoom.name,
+        stockRoomLocation.name,
+        repair.name
+        //dmTaskCode.name
+        
+        
+
 
 ])
     .config(($stateProvider, $urlRouterProvider) => {

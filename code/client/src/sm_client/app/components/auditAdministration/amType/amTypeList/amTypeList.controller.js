@@ -1,4 +1,4 @@
-// LINT_TAG 8DFF14258B2FB56EBD8FB48596B0B333E588F30D8C208EDBBA0F626500F8F840
+// LINT_TAG FA298DCB19C00F9EC09284519356F92504BC607855B0C8D0F5C5FAF0D3486371
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller'
@@ -23,9 +23,14 @@ class AmTypeListController extends AmTypeController {
         this.amTypeListGenericName = this.enums.AM_TYPE_LIST_GRID_GENERIC_NAME;
         this.amTypeHistoryGridContainer = this.enums.AM_TYPE_HISTORY_GRID_CONTAINER;
         this.amTypeHistoryGenericName = this.enums.AM_TYPE_HISTORY_GRID_GENERIC_NAME;
+        this.domain.amTypeGridData = [];
         let self = this;
 
-        this.loadAuditTypeListGridData();
+        
+        // if(!this.$state.previousState.name.includes("app.amtype")) {
+        //     this.loadAuditTypeListGridData();
+        // }
+        this.loadAuditTypeListGridData().then(() => this.loadData())
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "amTypeList tip:logout" );
@@ -40,6 +45,10 @@ class AmTypeListController extends AmTypeController {
                 self.springlogout();
             }
         } );
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            store: this.domain.amTypeGridData.slice(),
+            paginate: false
+        })
 
         this.scope.$on('AM_TYPE_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
@@ -54,7 +63,7 @@ class AmTypeListController extends AmTypeController {
         });
 
         this.domain.createMapSource();
-        this.loadData();
+        // this.loadData();
     }
 
     loadData() {

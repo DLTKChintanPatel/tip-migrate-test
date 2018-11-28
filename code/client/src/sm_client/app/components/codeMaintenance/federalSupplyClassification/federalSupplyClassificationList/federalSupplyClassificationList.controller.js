@@ -1,4 +1,4 @@
-// LINT_TAG 97B84DB2A43A79739F5C69D89BD1A1BDC64AA16B7E93F971F277C0222E7B3927
+// LINT_TAG 989DED545F80CC2F8B52CE6AF4B39F19276CD0F1944898668CC79339FFC877E5
 'use strict';
 import $log from 'hlog';
 import FederalSupplyClassificationController from '../federalSupplyClassification.controller'
@@ -91,63 +91,15 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'federalsupplyclassificationList',
-               caption: lang.FEDERAL_SUPPLY_CLASSIFICATION_List
+               dataField: 'fedSupplyClass',
+               caption: lang.FEDERAL_SUPPLY_CLASSIFICATION
            }, 
            {            
                 alignment: 'center',
-                dataField: 'federalsupplyclassificationListDesc',
+                dataField: 'fedSupplyClassDesc',
                 caption: lang.DESCRIPTION
 
-           },
-           {            
-            alignment: 'center',
-            dataField: 'Use/StandardToolonInspections',
-            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'PreventTransactionCheckout',
-                caption: lang.PREVENT_TRANSACTION_CHECKOUT
-
-           },
-           {            
-            alignment: 'center',
-            dataField: 'outbyEmployeeTransactions',
-            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'outtoSupplierTransactions',
-                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'transferOutTransactions',
-                caption: lang.TRANSFER_OUT_TRANSACTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'filterAssetpopulatingonsystemReports',
-                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
-
-            }
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'appliesToAm',
-            //     caption: lang.APPLIES_TO_AM,
-            //     calculateCellValue: function (data) {
-            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-            //         return cellvalue;
-            //     },
-            // },
-           
-            
+           }
         ]
         return columns;
     }

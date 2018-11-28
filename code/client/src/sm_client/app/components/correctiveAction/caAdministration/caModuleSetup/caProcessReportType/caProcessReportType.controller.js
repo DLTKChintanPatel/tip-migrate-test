@@ -1,4 +1,4 @@
-// LINT_TAG 876EC21448C3BCF829FD0854316F2AEFB43A818F944281431FCF43A51F5D08E0
+// LINT_TAG C28411EA8AE9A50A585CA52E236EDF4C80083D8A8425C8E4F0B91EC0309600D1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -233,6 +233,44 @@ class CaProcessReportTypeController extends ComponentController {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
         this.scope.$broadcast('CA_PROCESS_REPORT_TYPE_RECORD_CHANGED');
+    }
+
+    checkShouldPreventStateChange() {
+        let shouldPreventStateChange = false;
+        let goingToState = super.getGoingToState();
+        let caProcessReportTabList = [
+            'caProcessReportTypeIntroduction',
+            'caProcessReportTypeGeneral',
+            'caProcessReportTypeBodyAndClosing'
+        ];
+        if(caProcessReportTabList.indexOf(this.name) != -1) {
+            let allowedState = [
+                'app.caprocessreporttype.caprocessreporttypeintroduction',
+                'app.caprocessreporttype.caprocessreporttypegeneral',
+                'app.caprocessreporttype.caprocessreporttypebodyandclosing'
+            ];
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

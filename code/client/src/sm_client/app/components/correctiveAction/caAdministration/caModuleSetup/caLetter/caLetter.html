@@ -96,7 +96,7 @@
                         <label>{{vm.vari[0].SHOW_COMPLIMENTARY_CLOSE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <select ng-model="vm.currentSelectedRecord.compClose" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.complimentaryCloseList"></select>
+                        <select ng-model="vm.currentSelectedRecord.compClose" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.complimentaryCloseList"></select>
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].AUTHOR}}</label>

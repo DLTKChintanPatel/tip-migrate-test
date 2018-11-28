@@ -1,4 +1,4 @@
-// LINT_TAG 75631771978C93366F88828F4BEE9619AE03274478D33A9A997554AC03C48A6C
+// LINT_TAG 62DA47060D8021B39E9031220433B04FAF10991083EAF62D458FDED30E890F96
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,6 +19,8 @@ import amTypeIntegration from './amTypeIntegration/amTypeIntegration';
 import amTypeCriteria from './amTypeCriteria/amTypeCriteria';
 import amTypePopUp from './amTypePopUp/amTypePopUp';
 import amTypeCATypeRelation from './amTypeCATypeRelation/amTypeCATypeRelation';
+import amTypeEscalation from './amTypeEscalation/amTypeEscalation';
+import amTypeComments from './amTypeComments/amTypeComments';
 import amTypeUiConfig from './amTypeUiConfig/amTypeUiConfig';
 
 let amType = angular.module('app.amType', [
@@ -31,7 +33,9 @@ let amType = angular.module('app.amType', [
         amTypeIntegration.name,
         amTypeCriteria.name,
         amTypePopUp.name,
-        amTypeCATypeRelation.name
+        amTypeCATypeRelation.name,
+        amTypeEscalation.name,
+        amTypeComments.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

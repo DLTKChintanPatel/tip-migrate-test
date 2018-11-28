@@ -1,4 +1,4 @@
-// LINT_TAG 95EF5F2E12030079FD82C89041817BC661783288D57156AA85F0BC285B75F20E
+// LINT_TAG 5B1AD4E6F4B951336058DD77FB4E7B948A1B75CF006E16D9B2DC5A83E47BED66
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -50,11 +50,13 @@ class AssetCategoryController extends CodeMaintenanceController {
 
     saveData(record){
 
-        let params = {
-            isNew: this.domain.newRecord,
-            assetRecord: record,
-            businessUnit: this.userData.businessUnit
-        }
+         let params = {
+             isNew: this.domain.newRecord,
+             businessUnit: this.userData.businessUnit,
+             category : record.category,
+             categoryDesc : record.categoryDesc,
+             status : "A",
+         }
 
         this.saveUpdateAssetCategory( params )
             .then( data => {
@@ -108,14 +110,15 @@ class AssetCategoryController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
-        params.assetRecord.RStatus = "I";
+            businessUnit: this.userData.businessUnit,
+            category : this.domain.currentSelectedRecord.category,
+            categoryDesc : this.domain.currentSelectedRecord.categoryDesc,
+            status : "I",
+        }        
 
-        this.saveUpdateAssetCategory( params )
+        this.deleteAssetCategory( params )
             .then( data => {
-                $log.info( 'saveUpdateAssetCategory: ', data );
+                $log.info( 'deleteAssetCategory: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetCategory').modal('show');
@@ -143,10 +146,13 @@ class AssetCategoryController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            category : this.domain.currentSelectedRecord.category,
+            categoryDesc : this.domain.currentSelectedRecord.categoryDesc            
         }
-        params.assetRecord.RStatus = "A";
+
+        
+        params.assetRecord.status = "A";
 
         this.saveUpdateAssetCategory( params )
             .then( data => {
@@ -239,6 +245,10 @@ class AssetCategoryController extends CodeMaintenanceController {
 
     saveUpdateAssetCategory(params) {
         return this.dataService.saveUpdateAssetCategory(params).then(result => result.data);
+    }
+
+    deleteAssetCategory(params) {
+        return this.dataService.deleteAssetCategory(params).then(result => result.data);
     }
 }
 

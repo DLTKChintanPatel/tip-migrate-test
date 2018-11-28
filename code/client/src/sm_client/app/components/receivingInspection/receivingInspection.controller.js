@@ -1,4 +1,4 @@
-// LINT_TAG D917AEB05D045E59BF9D351C09F40D5AEBC02764DAA3DAEA7D5682A17526B136
+// LINT_TAG A42005D5C62A0980731BF17A5F6650168B2EACBEAA5F7FBEE57ED68BC9E8FAD2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -129,9 +129,28 @@ class ReceivingInspectionController extends ComponentController {
 
     doFocus() {
         if (this.domain.focusId) { //set focus for validation.
-            $('#' + this.domain.focusId).focus();
+            $('#' + this.domain.focusId + this.domain.suffixFocusId).focus();
             this.domain.focusId = "";
         }
+    }
+
+    getSiteCode(supplier) {
+        if (this.userData.restrictSupplier) {
+            let siteCodeList = [];
+            for (var i in this.userData.supplierSiteCodeMap[supplier]) {
+                siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
+            }
+            return siteCodeList;
+        }
+        return [];
+    }
+
+    isSerialized() {
+        return this.domain.modifiedRiIdentRec.riRecord && (this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T' || this.domain.modifiedRiIdentRec.riRecord.isLotSerial == 'T');
+    }
+
+    isTraceable() {
+        return this.isSerialized() || (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled);
     }
 
 }

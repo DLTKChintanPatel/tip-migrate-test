@@ -1,4 +1,4 @@
-// LINT_TAG 310F1481088EF38F344DE67A7AC74772176E5F79BD7BC9139A155250E83F491E
+// LINT_TAG DE7648D5F7349B380687BCCD26257073544C1B251D2F92ECA72ECCD0FC3465CB
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -38,21 +38,24 @@ class DMCategoryQueryController extends DMCategoryController {
     performQuery(){
         let params ={
             "dmCategory": this.domain.queryData.dmCategory,
-            "groupName": this.domain.queryData.groupName ? this.domain.queryData.groupName : "",
+            //"groupName": this.domain.queryData.groupName ? this.domain.queryData.groupName : "",
+            "dmCategoryDesc": this.domain.queryData.dmCategoryDesc,
             "businessUnit": this.userData.businessUnit,
-            "forceLoginidUse": this.domain.queryData.forceLoginidUse == true ? "T" : (this.domain.queryData.forceLoginidUse == false ? 'F' : this.domain.queryData.forceLoginidUse),
-            "sendReminderEmail": this.domain.queryData.sendReminderEmail == true ? "T" : (this.domain.queryData.sendReminderEmail == false ? 'F' : this.domain.queryData.sendReminderEmail),
+            "appliesToDmViewer": "",
+            //"forceLoginidUse": this.domain.queryData.forceLoginidUse == true ? "T" : (this.domain.queryData.forceLoginidUse == false ? 'F' : this.domain.queryData.forceLoginidUse),
+            //"sendReminderEmail": this.domain.queryData.sendReminderEmail == true ? "T" : (this.domain.queryData.sendReminderEmail == false ? 'F' : this.domain.queryData.sendReminderEmail),
             "rstatus": this.domain.active == true ? "A" : "I"
         };
-        this.dmCategoryQueryService.findDMCategory(params).then(data =>{
-            $log.info("findDMCategory: ", data);
+        this.dataService.getDmCategoryList(params).then(data =>{ 
+
+            $log.info("getDmCategoryList: ", data);
             if(data.message){
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element("#warningModal").modal("show");
             }
             else{
-                if(data.groupList){
-                    this.domain.dmCategoryGridData = data.groupList
+                if(data.data.dmCategoryList){
+                    this.domain.dmCategoryGridData = data.data.dmCategoryList;
                 } else{
                     this.domain.dmCategoryGridData = []
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9D8E03F2B8745B0EB536567BE1B983A62DCD1257BA4FE9DDC9F68766FDD1E2EE
+// LINT_TAG 8A93AF40EFA8C9D879205D1AB212BF14525F5B2D245111A0BACD02ACB0A5D906
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -22,6 +22,7 @@ class caReportsLateLetterController extends caReportsController {
         this.siteCodes = [''];
         this.setupReport();
         this.activate();
+        this.updateSiteCode();
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
         this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
         this.contractMRUValues = this.dataService.getMRUList('contractMRU');

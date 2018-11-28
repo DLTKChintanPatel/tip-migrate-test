@@ -111,6 +111,28 @@ class TransferController extends ComponentController {
 
         angular.element('#successForce').modal('hide');
 
+        //This is for redirecting to nonconformance identification from other app
+        let url = new URL(window.location.href);
+        if ((url.search !== "")  
+          && (this.userData.licenseInfo.nc
+          && this.userData.moduleId != this.enums.MODULE_NAME.SFE
+          && (this.userData.menuAccessMap.PSfrmNcProcess65 || !this.userData.restrictSupplier)
+          && (this.userData.menuAccessMap.NCfrmNcProcess65 || (!this.userData.isWebAdmin
+          && this.userData.restrictSupplier)))) {
+            let state = url.searchParams.get("state");
+            if (state.includes("app.nonconformance")) {
+                let params = {
+                    ncsn: url.searchParams.get("ncsn")
+                }
+                if (state !== "" && params.ncsn !== "") {
+                    //url.search = "";
+                    //window.location.replace(url.href);
+                    this.$state.go(state, params);
+                    return;
+                }
+            }
+        }
+
         if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.showDashboard ) {
             this.$state.go('app.dashboard');
             return;
