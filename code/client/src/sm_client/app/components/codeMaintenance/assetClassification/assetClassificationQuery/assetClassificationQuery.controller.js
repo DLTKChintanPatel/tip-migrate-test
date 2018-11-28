@@ -28,7 +28,7 @@ class AssetClassificationQueryController extends AssetClassificationController {
         let params = {
             toolClass: this.domain.queryData.toolClass,
             toolClassDesc: this.domain.queryData.toolClassDesc,
-            status: this.domain.status == true ? "A" : "I",
+            status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
         };
         this.listAssetClassification( params )

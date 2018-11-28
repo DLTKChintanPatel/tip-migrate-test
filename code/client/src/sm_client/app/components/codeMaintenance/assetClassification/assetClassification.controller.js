@@ -109,8 +109,8 @@ class AssetClassificationController extends CodeMaintenanceController {
         let params = {
             isNew: false,
             businessUnit: this.userData.businessUnit,
-            toolClass : record.toolClass,
-            toolClassDesc : record.toolClassDesc,
+            toolClass : this.domain.currentSelectedRecord.toolClass,
+            toolClassDesc : this.domain.currentSelectedRecord.toolClassDesc,
             status : "I",
         }
       //  params.classificationRecord.RStatus = "I";
@@ -145,15 +145,16 @@ class AssetClassificationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            currentSelectedRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            toolClass : this.domain.currentSelectedRecord.toolClass,
+            toolClassDesc : this.domain.currentSelectedRecord.toolClassDesc,
+            businessUnit: this.userData.businessUnit,
+            status : "A",
         }
-        params.classificationRecord.RStatus = "A";
 
-        this.saveUpdateAssetClassification( params )
+        this.deleteAssetClassification( params )
             .then( data => {
-                $log.info( 'saveUpdateAssetClassification: ', data );
-                if ( data.data.message ) {
+                $log.info( 'deleteAssetClassification: ', data );
+                if ( 1 === 0 ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetClassification').modal('show');
                 } else {
