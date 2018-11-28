@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "bardjs": "^0.1.8",
-    "browser-sync": "^2.10.1",
+    "browser-sync": "^2.26.3",
     "chai": "^3.4.1",
     "chai-as-promised": "^5.1.0",
     "chalk": "^1.1.1",
@@ -97,6 +97,7 @@
     "q": "^1.4.1",
     "restler": "^3.4.0",
     "rimraf": "^2.4.4",
+    "run-sequence": "^1.0.2",
     "sinon": "^1.17.2",
     "sinon-chai": "^2.8.0",
     "systemjs-builder": "^0.14.14",

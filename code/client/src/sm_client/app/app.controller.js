@@ -1,4 +1,4 @@
-// LINT_TAG DEABA6B40580E9E36051B3293574344AF7A77B38BE775B915C2B80874FB19DC8
+// LINT_TAG B0C7B581797E5B16F8617FAFBC039019CEC0769B8FE0C3A3AF37DEAB24203392
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2116,6 +2116,11 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('SNfrmGSerialAssignments5'),
                                         "name": lang.SERIALNUM_ASSIGNMENT,
                                         "url": "serialassign"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.TRACEABLE_BOM,
+                                        "url": "app.traceablebom.traceablebomquery"
                                     }
                                 ]
                             }
@@ -2216,22 +2221,22 @@ class AppController extends ComponentController {
                         "name": lang.PRIORITY_LIST,
                         "li": [
                             {
-                                "isVisible": true,
+                                "isVisible": this.userCanViewPage('RIfrmPriorityReceiver23'),
+                                "name": lang.BY_INSPECTION,
+                                "url": "app.riprioritybyinspection.riprioritybyinspectionquery"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRiPriorityPart23'),
                                 "name": lang.BY_PART_NUMBER,
                                 "url": "app.riprioritybypartnumber.riprioritybypartnumberquery",
                             },
                             {
-                                "isVisible": this.userCanViewPage('RIfrmPriorityReceiver23'),
-                                "name": lang.RI_PRIORITY_BY_INSPECTION,
-                                "url": "app.riprioritybyinspection.riprioritybyinspectionquery"
-                            },
-                            {
-                                "isVisible": true,
+                                "isVisible": this.userCanViewPage('RIfrmRiPriorityPo23'),
                                 "name": lang.BY_PO_LINE_NUMBER,
                                 "url": "app.riprioritybypolinenumber.riprioritybypolinenumberquery",
                             },
                             {
-                                "isVisible": true,
+                                "isVisible": this.userCanViewPage('RIfrmRiPriorityProject23'),
                                 "name": lang.BY_PROJECT,
                                 "url": "app.riprioritybyproject.riprioritybyprojectquery",
                             }

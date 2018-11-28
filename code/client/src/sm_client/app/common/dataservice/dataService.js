@@ -1,4 +1,4 @@
-// LINT_TAG 94AA9A553CA5D62A9F761C70EA468F9578C6F73CB8845D9302C0ED7B0D8C43BB
+// LINT_TAG 686F00D06216495D9216F0F37FA4870F842F297656F369EA17B030B343AA0164
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4459,8 +4459,17 @@ class DataService {
     getRiCriteriaList(params) {
         return this.doPut("ri/getRiCriteriaList", params);
     }
-    saveRiCriterialList(params) {
-        return this.doPut("ri/saveRiCriteriaList", params);
+
+    getRiCommonCriteriaUsageList(params) {
+        return this.doPut("/ri/getRiCommonCriteriaUsageList", params);
+    }
+
+    getCommCritDescriptionListsData(){
+        return this.doPut("/ri/getCommonCritDetailDropDownInfo", params);
+    }
+
+    getRiCommCritHistory(){
+        return this.doPut("/ri/getRiCommCritHistory", params);
     }
 
     getPartFamilies(params) {
@@ -4749,8 +4758,8 @@ class DataService {
         return this.doPut('ri/getRiPriorityByInspList', params);
     }
 
-    updateRiPriority(params) {
-        return this.doPut('ri/updateRiPriority', params);
+    updateRiRecordPriority(params) {
+        return this.doPut('ri/updateRiRecordPriority', params);
     }
 
     saveRiSetup(params) {
@@ -4900,6 +4909,26 @@ class DataService {
 
     deleteStockRoomLocation(params) {
         return this.doPut("cm/deleteStockRoomLocation", params);
+    }
+
+    getRiPriorityList(params) {
+        return this.doPut("ri/getRiPriorityList", params);
+    }
+
+    saveOrUpdateRiPriority(params) {
+        return this.doPut("ri/updateSaveRiPriority", params);
+    }
+
+    deleteRiPriority(params) {
+        return this.doPut("ri/deleteRiPriority", params);
+    }
+    
+    getTraceableBOMUpperList(params) {
+        return this.doPut('tc/getTraceableBOMUpperList', params);
+    }
+
+    getSystemProperties(qryParms) {
+        return this.doPut('authorize', qryParms);
     }
 
     static factory($q, $http, restService) {

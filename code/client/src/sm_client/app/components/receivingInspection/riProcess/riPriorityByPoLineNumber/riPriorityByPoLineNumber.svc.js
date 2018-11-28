@@ -1,4 +1,4 @@
-// LINT_TAG B540158585B794A57D491538B6DFD0317EFB46F8E781AE3207016875E0CFABB8
+// LINT_TAG B3515D4F7587576BB0AE3A40789B0DEECE55CF871D08DA09A877D1EEDB790C79
 'use strict';
 
 class RiPriorityByPoLineNumberService {
@@ -6,11 +6,8 @@ class RiPriorityByPoLineNumberService {
         this.dataService = dataService;
     }
 
-    deleteOrReactivateRiPriorityByPoLineNumberRecord(params) {
-        return new Promise((resolve, reject) => {
-            resolve([]);
-        });
-        // return this.dataService.saveOrUpdateRiPriorityByPoLineNumber(params).then(result => result.data);
+    deleteRiPriority(params) {
+        return this.dataService.deleteRiPriority(params).then(result => result.data);
     }
     
     static factory ( dataService ) {

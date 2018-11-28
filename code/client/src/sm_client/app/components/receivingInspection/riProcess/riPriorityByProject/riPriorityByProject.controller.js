@@ -1,4 +1,4 @@
-// LINT_TAG 4FA91C3E0096B000AA3C276D14B369C72FBA544FE57CAE0CC757CF92B0D58C04
+// LINT_TAG 3E109CFB014F6CB5E2025B6696C372FDA5D906C638198CF5DBB8F183AFF21051
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -93,34 +93,13 @@ class RiPriorityByProjectController extends ComponentController {
             });
     }
 
-    reactivateSelectedRecord() {
-        let params = {
-            riPriorityByProjectRecord: {
-                ...this.domain.currentSelectedRecord,
-                appliesToDmViewer: this.domain.currentSelectedRecord ? 'T' : 'F',
-                rstatus: 'A'
-            },
-            isNew: false
-        };
-
-        this.riPriorityByProjectService.deleteOrReactivateRiPriorityByProjectRecord(params).then(data => {
-            if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
-    }
-
     deleteSelectedRecord() {
         let params = {
-            riPriorityByProjectRecord: {
-                ...this.domain.currentSelectedRecord
-            }
+            riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.riPriorityByProjectService.deleteOrReactivateRiPriorityByProjectRecord(params).then(data => {
+        this.riPriorityByProjectService.deleteRiPriority(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -174,6 +153,12 @@ class RiPriorityByProjectController extends ComponentController {
 
     }
 
+    copyAndConvertDataForServer(item) {
+        let newItem = angular.copy(item);
+        delete newItem.addedByName;
+        delete newItem.editByName;
+        return newItem;
+    }
 }
 
 export default RiPriorityByProjectController;

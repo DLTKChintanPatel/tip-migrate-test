@@ -1,4 +1,4 @@
-// LINT_TAG 5F962E7FB4E99E7D68B0147B852C490B03526FF7DD6EE96AF74D2A14939457A8
+// LINT_TAG AF6DC4D562DF299B6C9B30D79A59411DE9CE2C6F05C76D443A06F4FAFD6940A0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -93,37 +93,13 @@ class RiPriorityByPartNumberController extends ComponentController {
             });
     }
 
-    reactivateSelectedRecord() {
-        let params = {
-            riPriorityByPartNumberRecord: {
-                ...this.domain.currentSelectedRecord,
-                appliesToDmViewer: this.domain.currentSelectedRecord ? 'T' : 'F',
-                rstatus: 'A'
-            },
-            isNew: false
-        };
-
-        this.riPriorityByPartNumberService.deleteOrReactivateRiPriorityByPartNumberRecord(params).then(data => {
-            if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
-    }
-
     deleteSelectedRecord() {
         let params = {
-            riPriorityByPartNumberRecord: {
-                ...this.domain.currentSelectedRecord,
-                appliesToDmViewer: this.domain.currentSelectedRecord ? 'T' : 'F',
-                rstatus: 'A'
-            },
-            isNew: false
+            riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.riPriorityByPartNumberService.deleteOrReactivateRiPriorityByPartNumberRecord(params).then(data => {
+        this.riPriorityByPartNumberService.deleteRiPriority(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -174,7 +150,13 @@ class RiPriorityByPartNumberController extends ComponentController {
     }
 
     convertDataForUI(item) {
+    }
 
+    copyAndConvertDataForServer(item) {
+        let newItem = angular.copy(item);
+        delete newItem.addedByName;
+        delete newItem.editByName;
+        return newItem;
     }
 
 }

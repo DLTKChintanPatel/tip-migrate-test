@@ -1,4 +1,4 @@
-// LINT_TAG C2AE5016CD0C5B05E64F0EF02F4B9AA72EC1BF8FDEF37C043133433AA8D819A2
+// LINT_TAG C4EA6E4182C449CBD6D4ED4DEAF506FE32F1E86E9B30CD52A8F86AC9F847FAF5
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller'
@@ -36,7 +36,7 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if(this.userData.menuAccessMap.RIfrmRiPriorityPo23 && this.userData.menuAccessMap.RIfrmRiPriorityPo23.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -53,18 +53,16 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
             return;
         }
         let params = {
-            riPriorityByPoLineNumberRecord: {
-                ...this.record
-            },
+            riPriorityRecord: this.copyAndConvertDataForServer(this.record),
             isNew: this.domain.newRecord
         };
 
-        this.riPriorityByPoLineNumberFormViewService.saveOrUpdateRecord(params).then(data => {
+        this.riPriorityByPoLineNumberFormViewService.saveOrUpdateRiPriority(params).then(data => {
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.riPriorityByPoLineNumberRecord){
-                this.domain.currentSelectedRecord = data.riPriorityByPoLineNumberRecord;
+                this.domain.currentSelectedRecord = data.riPriorityRecord;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
                 let index = this.domain.originalGridData.findIndex(item => item.poNumber == this.domain.currentSelectedRecord.poNumber);
                 if(index != -1) {

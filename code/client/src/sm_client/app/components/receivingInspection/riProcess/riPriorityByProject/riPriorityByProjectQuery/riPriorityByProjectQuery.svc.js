@@ -1,4 +1,4 @@
-// LINT_TAG 89D0428C8EC4223B82F6292570F69C69883C609842EFCC166864D77915D66930
+// LINT_TAG 2347FA19829A87AF4B5450C460B615E3D20274F1906F2D00A672F962F9A20DA8
 'use strict';
 
 class RiPriorityByProjectQueryService {
@@ -6,14 +6,8 @@ class RiPriorityByProjectQueryService {
         this.dataService = dataService;
     }
 
-    getRiPriorityByProjectList(params) {
-        return new Promise((resolve, reject) => {
-            resolve({riPriorityByProjectList:[
-                {project:"sdfsfd", businessUnit: "ORA"},
-                {project:"ABCD", businessUnit: "ORA"},
-                {project:"EFGH", businessUnit: "PRD"},
-            ]});
-        });
+    getRiPriorityList(params) {
+        return this.dataService.getRiPriorityList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

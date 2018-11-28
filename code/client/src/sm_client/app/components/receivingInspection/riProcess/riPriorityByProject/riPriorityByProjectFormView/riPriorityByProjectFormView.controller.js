@@ -1,4 +1,4 @@
-// LINT_TAG 80563D4A201654B20851E08D586AEB48B100E7660686041FEFA8465BA0C1A968
+// LINT_TAG 10115531B69BBF04661F26E29C4A0B23C2B2441E5BB1ED6867AC3914A148A23E
 'use strict';
 import $log from 'hlog';
 import RiPriorityByProjectController from '../riPriorityByProject.controller'
@@ -36,7 +36,7 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if(this.userData.menuAccessMap.RIfrmRiPriorityProject23 && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -53,18 +53,16 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
             return;
         }
         let params = {
-            riPriorityByProjectRecord: {
-                ...this.domain.record
-            },
+            riPriorityRecord: this.copyAndConvertDataForServer(this.record),
             isNew: this.domain.newRecord
         };
 
-        this.riPriorityByProjectFormViewService.saveOrUpdateRecord(params).then(data => {
+        this.riPriorityByProjectFormViewService.saveOrUpdateRiPriority(params).then(data => {
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.riPriorityByProjectRecord){
-                this.domain.currentSelectedRecord = data.riPriorityByProjectRecord;
+                this.domain.currentSelectedRecord = data.riPriorityRecord;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
                 let index = this.domain.originalGridData.findIndex(item => item.project == this.domain.currentSelectedRecord.project);
                 if(index != -1) {

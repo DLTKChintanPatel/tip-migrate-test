@@ -1,4 +1,4 @@
-// LINT_TAG A9DE19706084B08338BEF309D37F183938A2CEBE8A64D4920D432A6B30F9A540
+// LINT_TAG 9731830656FD1DB758DDF35133173F47FA3E8881633D488EF6243938F088096B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -18,6 +18,8 @@ from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import {
     showInfoDrilldown
 } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import {openRISerialNumberModal} from '../RISerialNumber/RISerialNumber.controller';
+import {openRITraceabilityModal} from '../RITraceability/RITraceability.controller';
 
 let childScope;
 class RIInitiationController extends ReceivingInspectionController {
@@ -38,7 +40,7 @@ class RIInitiationController extends ReceivingInspectionController {
         this.scope.$on('RECEIVING_INSPECTION_INITIALIZE_LAYOUT', () => {
             this.getDefaultUIConfig();
             this.assignUILayoutDataSources(this.criticalView);
-        })
+        });
         childScope = this;
     }
 
@@ -80,6 +82,27 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     initializeUILayout() {
+        if (this.objectIsEmpty(this.domain.modifiedRiIdentRec) && !this.objectIsEmpty(this.domain.currentSelectedRI)) {
+            let params = {};
+            params.risn = this.domain.currentSelectedRI.risn;
+            params.businessUnit = this.userData.businessUnit;
+            this.dataService.getRIIdent(params).then(result => {
+                let data = result.data;
+                $log.info("getRIIdent results: ", data);
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMessRiIdent').modal('show');
+                } else {
+                    data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
+                    data.partIsOnHold = data.partIsOnHold == 'T' ? true : false;
+                    data.riRecord.autoReceiver = data.riRecord.autoReceiver == 'T' ? true : false;
+                    data.riRecord.reinspect = data.riRecord.reinspect == 'T' ? true : false;
+                    this.domain.riIdentRec = data;
+                    this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                    this.initializeUILayout();
+                }
+            });
+        }
         this.setInspectParams();
         this.siteCodeList = this.getSiteCode(this.inspectionParams.supplier);
         this.getDefaultUIConfig();
@@ -299,6 +322,36 @@ class RIInitiationController extends ReceivingInspectionController {
             showInfoDrilldown(this, caption, params)
         }
     }
+    
+    // Other modals
+
+    openAddOrRemoveSerialModal() {
+        openRISerialNumberModal();
+    }
+
+    updateSerialList(data) {
+        this.domain.modifiedRiIdentRec.transactList = angular.copy(data);
+        this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
+        this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
+    }
+
+    reinspectRecord() {
+        this.domain.modifiedRiIdentRec.riRecord.reinspect = true;
+    }
+
+    openRITraceabilityModal() {
+        openRITraceabilityModal();
+    }
+
+    updateTransactList(data) {
+        this.domain.modifiedRiIdentRec.transactList = angular.copy(data);
+        this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
+    }
+
+    canAddOrRemoveTraceability() {
+        return this.isSerialized() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length;
+    }
+
 }
 
 export function openRIInitiationModal() {

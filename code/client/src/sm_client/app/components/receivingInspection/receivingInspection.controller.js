@@ -1,10 +1,10 @@
-// LINT_TAG A42005D5C62A0980731BF17A5F6650168B2EACBEAA5F7FBEE57ED68BC9E8FAD2
+// LINT_TAG 3B02826523109C7A089E1DBC508E310B10B5C5B54FE7F4031FBB4621CEDA477C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class ReceivingInspectionController extends ComponentController {
-    constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout) {
+    constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = receivingInspectionDomain;
         this.Scope = $scope.vm;
@@ -13,10 +13,11 @@ class ReceivingInspectionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.receivingInspectionService = receivingInspectionService;
         this.vari = this.dataService.returnLanguage();
+        this.timeout = $timeout;
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
+        this.messageDialogBoxService = messageDialogBoxService;
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -88,13 +89,16 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     checkNavigationValidity() {
-        // TODO:
+        let tabs = ["receivingInspectionIdentification", "receivingInspectionCriteria", "nonTraceableResult", "traceableResult"];
+        if (tabs.indexOf(this.name) > -1) {
+            return this.domain.recordIsEdited;
+        }
         return false;
     }
 
     openSaveCancelWarningModal() {
         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        // TODO: show warning modal
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     valueChanged() {
@@ -111,7 +115,7 @@ class ReceivingInspectionController extends ComponentController {
                 if (this.checkNavigationValidity()) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    // TODO: show warning modal
+                    this.openSaveCancelWarningModal();
                 }
                 doLogout = false;
                 break;

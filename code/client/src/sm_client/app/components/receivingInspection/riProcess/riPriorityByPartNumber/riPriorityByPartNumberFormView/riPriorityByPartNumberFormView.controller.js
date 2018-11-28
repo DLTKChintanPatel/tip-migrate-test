@@ -1,4 +1,4 @@
-// LINT_TAG 7FD3A078EDBC35A9B7996D3DC444026CD796ED577B3EE0B0BAA1AF8D959D35D6
+// LINT_TAG 5B05C95FF6FA015555221D47E1C723DFA6E7ABE92F42AF506B30FF0798D341FA
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
@@ -36,7 +36,7 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if(this.userData.menuAccessMap.RIfrmRiPriorityPart23 && this.userData.menuAccessMap.RIfrmRiPriorityPart23.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -53,18 +53,16 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
             return;
         }
         let params = {
-            riPriorityByPartNumberRecord: {
-                ...this.record
-            },
+            riPriorityRecord: this.copyAndConvertDataForServer(this.record),
             isNew: this.domain.newRecord
         };
 
-        this.riPriorityByPartNumberFormViewService.saveOrUpdateRecord(params).then(data => {
+        this.riPriorityByPartNumberFormViewService.saveOrUpdateRiPriority(params).then(data => {
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.riPriorityByPartNumberRecord){
-                this.domain.currentSelectedRecord = data.riPriorityByPartNumberRecord;
+                this.domain.currentSelectedRecord = data.riPriorityRecord;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
                 let index = this.domain.originalGridData.findIndex(item => item.partNumber == this.domain.currentSelectedRecord.partNumber);
                 if(index != -1) {

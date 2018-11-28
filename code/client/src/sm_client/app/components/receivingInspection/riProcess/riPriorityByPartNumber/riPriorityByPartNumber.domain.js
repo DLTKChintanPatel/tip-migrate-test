@@ -1,4 +1,4 @@
-// LINT_TAG 8518F46FB4086B7861C39E460E9657E9E3DAE48B0C7ABD285E367C976BB014D
+// LINT_TAG 77B8F1E76E6BB994541EDC2768EB59F20173B57209BA00E979CBC0891D24A4A2
 'use strict';
 import $log from 'hlog';
 
@@ -16,12 +16,9 @@ class RiPriorityByPartNumberDomain {
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.isScreenReadOnly =false;
-        this.queryData = {
-            includeChild: false,
-            active: true
-        };
+        this.query = {};
         this.mapSource = {};
-        this.priorityComboList = [0,1,2,3,4,5,6,7,8,9];
+        this.priorityComboList = ['0','1','2','3','4','5','6','7','8','9'];
     }
 
     createMapSource() {

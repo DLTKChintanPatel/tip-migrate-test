@@ -1,0 +1,141 @@
+// LINT_TAG DEFE54904DBB1D8E761715C8677DF4E728CD61D3F26EFC188A40A7209CB2A364
+'use strict';
+import $log from 'hlog';
+import TraceableBOMController from '../traceableBOM.controller';
+import GridController from './../../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    gridDoubleClick
+} from './../../../grid/grid.controller';
+
+class TraceableBOMUpperListController extends TraceableBOMController {
+	constructor ( traceableBOMUpperListService, traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'traceableBOMUpperList', traceableBOMService, dataService, traceablebomdomain, $state, $stateParams, $q, $scope, $location, $timeout );
+        let self = this;
+        this.scope = $scope;
+        this.parentScope = $scope.$parent.$parent;
+        this.domain = traceablebomdomain;
+        this.stateName = $state.current.name;
+        this.dataService = dataService
+        this.state = $state;
+        this.stateParams = $stateParams;
+        this.location = $location;
+        this.traceableBOMService = traceableBOMService;
+        this.traceableBOMUpperListService = traceableBOMUpperListService;
+        this.traceableBOMUpperListGridContainer = this.enums.TRACEABLE_BOM_UPPER_LIST_GRID_CONTAINER;
+        this.traceableBOMUpperListGenericName = this.enums.TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME;
+        this.traceableBOMUpperHistoryGridContainer = this.enums.TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER;
+        this.traceableBOMUpperHistoryGenericName = this.enums.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME;
+        this.userData = this.dataService.getUser().getUserData();
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "traceableBOMUpperList tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
+
+        this.loadData();
+    }
+
+    loadData() {
+        this.traceableBOMUpperListGridConfig = this.getTraceableBOMUpperListGridConfig(this);
+    }
+
+    getTraceableBOMUpperListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.traceableBOMUpperListService.getTraceableBOMUpperListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.traceableBOMUpperListGridContainer);
+
+            if (this.domain.traceableBOMUpperGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    self.traceableBOMUpperRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.traceableBOMUpperRowData) {
+                        this.domain.currentSelectedRecord = self.traceableBOMUpperRowData
+                        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    }
+                } else if (lastSelectedRow) {
+                    this.changeSelectedRow();
+                }
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.traceableBOMUpperGridResults = self.domain.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.traceableBOMUpperGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if(newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord(self.domain.traceableBOMUpperGridResults[self.domain.currentRecordIndex]);
+                                    self.changeSelectedRow();
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });  
+                }
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.traceableBOMUpperListGridContainer, self.traceableBOMUpperListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.traceableBOMUpperListGridContainer, self.traceableBOMUpperListGenericName, self.traceableBOMUpperListGridConfig, self.vari[0]);
+        };
+        gridConfig.onRowClick = (e) => {
+            if (gridDoubleClick(e)) {
+                this.$state.go('app.traceablebom.traceablebomlowerrel');
+            } else {
+                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.indexOf(e.data);
+                this.changeSelectedRow();
+            }
+        };
+
+        return gridConfig;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.traceableBOMUpperListGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+}
+
+
+export default TraceableBOMUpperListController;

@@ -1,8 +1,9 @@
-// LINT_TAG 4E6CF1456702CB754A495918709C6682F86FE852C197B696A52FD0576ED9228A
+// LINT_TAG 95BE83DDE1A0347B8800330EF82CC0C0ED9D5D5D8B62ED864EC488663C5CC5D4
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController from '../../../grid/grid.controller';
+let childScope;
 class RISerialNumberController extends ReceivingInspectionController {
     constructor(RISerialNumberService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
         super("RISerialNumber", RISerialNumberService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout)
@@ -17,27 +18,27 @@ class RISerialNumberController extends ReceivingInspectionController {
         this.serialNumberParams = {};
         this.currentSelectedSNRecord = {};
         this.RISerialGridContainer = this.enums.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER;
-         $scope.$on('INITIALIZE_SERIAL_MODAL', (event, arg) => {
-            this.loadSerialGrid();
-         });
+        childScope = this;
         this.loadSerialGrid();
     }
 
     loadSerialGrid() {
         this.serialGridConfig = this.getSerialGridConfig();
-        this.RISerialData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.serials) ? [] : angular.copy(this.domain.modifiedRiIdentRec.serials);
+        this.RISerialData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : angular.copy(this.domain.modifiedRiIdentRec.transactList);
         this.clearSerialFields();
     }
 
     clearSerialFields() {
-        this.serialNumberParams = {
-            lotQty: this.domain.currentSelectedRI.lotQty,
-            partNumber: this.domain.currentSelectedRI.partNumber,
-            numberOfSn: this.RISerialData.length,
-            serialPattern: '',
-            startSerialNum: '',
-            endSerialNum: ''
-        };
+        this.timeout(()=>{
+            this.serialNumberParams = {
+                lotQty: this.domain.currentSelectedRI.lotQty,
+                partNumber: this.domain.currentSelectedRI.partNumber,
+                numberOfSn: this.RISerialData.length,
+                serialPattern: '',
+                startSerialNum: '',
+                endSerialNum: ''
+            };
+        },0);
     }
 
     clickOK() {
@@ -162,6 +163,7 @@ class RISerialNumberController extends ReceivingInspectionController {
 
 export function openRISerialNumberModal() {
     angular.element('#riserialnumber').modal('show');
+    childScope.loadSerialGrid();
 }
 
 export default RISerialNumberController;

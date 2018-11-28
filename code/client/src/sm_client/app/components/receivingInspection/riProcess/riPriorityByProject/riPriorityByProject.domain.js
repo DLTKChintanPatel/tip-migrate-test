@@ -1,4 +1,4 @@
-// LINT_TAG 45A8AAD6165327D1338FAD23E826A05337CEBBF9302276A5B241A06BC82816E9
+// LINT_TAG 7647098AB7E616875F1A632D6C8861E6C380A176F5D33EF5159A41FAC529694
 'use strict';
 import $log from 'hlog';
 
@@ -16,12 +16,9 @@ class RiPriorityByProjectDomain {
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.isScreenReadOnly =false;
-        this.queryData = {
-            includeChild: false,
-            active: true
-        };
+        this.query = {};
         this.mapSource = {};
-        this.priorityComboList = [0,1,2,3,4,5,6,7,8,9];
+        this.priorityComboList = ['0','1','2','3','4','5','6','7','8','9'];
     }
 
     createMapSource() {

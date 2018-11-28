@@ -1,4 +1,4 @@
-// LINT_TAG 4E083D994EA58819FA8C01EAC63F9992DD43EE3856E01215FB82FDFE1EAFA0A5
+// LINT_TAG 4576A9DB0C5E22ADE715E3A03125DEC27F4EF67B1A12BB6664E08770840A4678
 'use strict';
 
 class RiPriorityByPartNumberService {
@@ -6,11 +6,8 @@ class RiPriorityByPartNumberService {
         this.dataService = dataService;
     }
 
-    deleteOrReactivateRiPriorityByPartNumberRecord(params) {
-        return new Promise((resolve, reject) => {
-            resolve([]);
-        });
-        // return this.dataService.saveOrUpdateRiPriorityByPartNumber(params).then(result => result.data);
+    deleteRiPriority(params) {
+        return this.dataService.deleteRiPriority(params).then(result => result.data);
     }
     
     static factory ( dataService ) {
