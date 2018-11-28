@@ -117,7 +117,7 @@ public class ReceivingInspectionCodeMaintenanceController {
         RiCommonCritListResponseDTO response = null;
         try {
             if(request.validate()){
-//                response = riCodeMaintenanceService.getRiCommCritHistoryList(request);
+                response = riCodeMaintenanceService.getRiCommCritHistoryList(request);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);

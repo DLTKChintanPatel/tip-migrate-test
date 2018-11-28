@@ -72,6 +72,8 @@ public class RiCommCrit  extends DomainBase implements RiCommCritIntfc{
      private Long minimumDecimalPrecision;
      // non DB fields
      private String isApprovedByModified;
+     private String isInstTextRevised;
+     private String instText;
 
     public RiCommCrit() {
     }
@@ -501,6 +503,22 @@ public class RiCommCrit  extends DomainBase implements RiCommCritIntfc{
 
     public void setIsApprovedByModified(String isApprovedByModified) {
         this.isApprovedByModified = isApprovedByModified;
+    }
+
+    public String getIsInstTextRevised() {
+        return isInstTextRevised;
+    }
+
+    public void setIsInstTextRevised(String isInstTextRevised) {
+        this.isInstTextRevised = isInstTextRevised;
+    }
+
+    public String getInstText() {
+        return instText;
+    }
+
+    public void setInstText(String instText) {
+        this.instText = instText;
     }
     
     

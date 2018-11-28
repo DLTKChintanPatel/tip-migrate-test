@@ -71,11 +71,10 @@ public class ReceivingInspectionCodeMaintenanceService {
 //    @Autowired
 //    private UserInfo userInfo;
 //    
-//    @Autowired
-//    private DateUtils dateUtils;
     
     @Autowired
     private RiCommCritDAO riCommCritDAO;
+    
     
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
@@ -161,15 +160,10 @@ public class ReceivingInspectionCodeMaintenanceService {
                 riCriteria.setRiCommCritPk(riCriteriaPk);
             }
             
-//            if(!isNull(riCriteria.getIsInstTextRevised()) && riCriteria.getIsInstTextRevised().equals("T")){
-//                long instMtsn = receivingInspectionService.saveMemoText(riCriteria.getInstText(), riCriteria.getBusinessUnit(), riCriteria.getInstMtsn());
-//                riCriteria.setInstMtsn(instMtsn);
-//            }
-            
-//            if(!isNull(riCriteria.getIsReviewTextRevised()) && riCriteria.getIsReviewTextRevised().equals("T")){
-//                long reviewMtsn = this.saveMemoText(ipCriteria.getReviewText(), ipCriteria.getBusinessUnit(), ipCriteria.getReviewCommentsMtsn());
-//                ipCriteria.setReviewCommentsMtsn(reviewMtsn);
-//            }
+            if(!isNull(riCriteria.getIsInstTextRevised()) && riCriteria.getIsInstTextRevised().equals("T")){
+                long instMtsn = receivingInspectionService.saveMemoText(riCriteria.getInstText(), riCriteria.getBusinessUnit(), riCriteria.getInstMtsn());
+                riCriteria.setInstMtsn(instMtsn);
+            }
            
             
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());
@@ -184,11 +178,6 @@ public class ReceivingInspectionCodeMaintenanceService {
                     riCriteria.setCritStatus("A");
                     riCriteria.setIsApprovedByModified("F");
                 }
-//                if(!isNull(ipCriteria.getIsCompletedByModified()) && ipCriteria.getIsCompletedByModified().equals("T")){
-//                    ipCriteria.setDateCompleted(dateUtils.getCurrentDBDate());
-//                    ipCriteria.setCritStatus("W");
-//                    ipCriteria.setIsCompletedByModified("F");
-//                }
                 riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, false);
             }
          //   riCriteria.setIsInstTextRevised("F");
