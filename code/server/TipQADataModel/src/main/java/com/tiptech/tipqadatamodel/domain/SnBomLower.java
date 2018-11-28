@@ -1,4 +1,4 @@
-// LINT_TAG 9A10EF8EDB911EA9666A87D8BF1526D5CC47179F8D23B8B973777AC5B5E87D40
+// LINT_TAG DE492C04290CC4E49AEEE557B89DB250EA92FCA8EA33C378A11D5FDA38F025EC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -64,6 +64,8 @@ public class SnBomLower  extends DomainBase {
      private Long stepOrder;
      //Non DB Field
      private String partDesc;
+     private String externallyManaged;
+     private String partCriticalityCode;
      
     public SnBomLower(Object[] element) {
         this.llPartNumber = (String)element[0];
@@ -446,6 +448,22 @@ public class SnBomLower  extends DomainBase {
 
     public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
+    }
+
+    public String getExternallyManaged() {
+        return externallyManaged;
+    }
+
+    public void setExternallyManaged(String externallyManaged) {
+        this.externallyManaged = externallyManaged;
+    }
+
+    public String getPartCriticalityCode() {
+        return partCriticalityCode;
+    }
+
+    public void setPartCriticalityCode(String partCriticalityCode) {
+        this.partCriticalityCode = partCriticalityCode;
     }
 
 }

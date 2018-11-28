@@ -1,8 +1,7 @@
-// LINT_TAG 8168415DBC4FFEAA569C67FC158353F7438C72595C7FB26105749B5883C81697
+// LINT_TAG 7ECCBDB2F1B2E9BA333C8456F1E74749356AE285355E8B25286B6A6ADD899FB8
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import java.util.List;
 
@@ -17,7 +16,7 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     private Long contractLineItem;
     private String priorityRating;
     private List<SrReceiver> deliveryDateDetail;
-    private List<RiTransact> transactList;
+    private List<RiTransactDTO> transactList;
 
     private List<String> userAcceptedWarnings;
 
@@ -104,11 +103,11 @@ public class RIIdentificationRecordDTO extends BaseDTO {
         this.userAcceptedWarnings = userAcceptedWarnings;
     }
 
-    public List<RiTransact> getTransactList() {
+    public List<RiTransactDTO> getTransactList() {
         return transactList;
     }
 
-    public void setTransactList(List<RiTransact> transactList) {
+    public void setTransactList(List<RiTransactDTO> transactList) {
         this.transactList = transactList;
     }
 

@@ -40,16 +40,16 @@ public class GtFedSupplyCodeDAO extends BaseDAO{
 
         if (!StringHelper.isNullorEmpty(req.getFedSupplyCode())) {
             if (req.getFedSupplyCode().contains("%") || req.getFedSupplyCode().contains("_")) {
-                cr.add(Restrictions.like("FedSupplyCode", req.getFedSupplyCode()));
+                cr.add(Restrictions.like("fedSupplyCode", req.getFedSupplyCode()));
             } else {
-                cr.add(Restrictions.eq("FedSupplyCode", req.getFedSupplyCode()));
+                cr.add(Restrictions.eq("fedSupplyCode", req.getFedSupplyCode()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getFedSupplyCodeDesc())) {
             if (req.getFedSupplyCodeDesc().contains("%") || req.getFedSupplyCodeDesc().contains("_")) {
-                cr.add(Restrictions.like("FedSupplyCodeDesc", req.getFedSupplyCodeDesc()));
+                cr.add(Restrictions.like("fedSupplyCodeDesc", req.getFedSupplyCodeDesc()));
             } else {
-                cr.add(Restrictions.eq("FedSupplyCodeDesc", req.getFedSupplyCodeDesc()));
+                cr.add(Restrictions.eq("fedSupplyCodeDesc", req.getFedSupplyCodeDesc()));
             }
         }
         
@@ -66,7 +66,7 @@ public class GtFedSupplyCodeDAO extends BaseDAO{
     public GtFedSupplyCode getFederalSupplyCode(String fedSupplyCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtFedSupplyCode.class);
-        cr.add(Restrictions.eq("CommRefNum", fedSupplyCode));
+        cr.add(Restrictions.eq("fedSupplyCode", fedSupplyCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         GtFedSupplyCode response = (GtFedSupplyCode) cr.uniqueResult();
         return response;
