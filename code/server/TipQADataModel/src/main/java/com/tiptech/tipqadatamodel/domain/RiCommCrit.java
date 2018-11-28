@@ -1,4 +1,4 @@
-// LINT_TAG 8CAF37AE8FD3325F349204BE5B7FCC1E222420E8A83577A13461FB7C198F3B8F
+// LINT_TAG 11D82978BE69346B4E6459111F0A9D31B23E9F539615797F05CA95682762FAEC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -70,6 +70,8 @@ public class RiCommCrit  extends DomainBase implements RiCommCritIntfc{
      private String allowAttributeSpecs;
      private String defectLocation;
      private Long minimumDecimalPrecision;
+     // non DB fields
+     private String isApprovedByModified;
 
     public RiCommCrit() {
     }
@@ -492,6 +494,16 @@ public class RiCommCrit  extends DomainBase implements RiCommCritIntfc{
     public void setDefectLocation(String defectLocation) {
         this.defectLocation = defectLocation;
     }
+
+    public String getIsApprovedByModified() {
+        return isApprovedByModified;
+    }
+
+    public void setIsApprovedByModified(String isApprovedByModified) {
+        this.isApprovedByModified = isApprovedByModified;
+    }
+    
+    
 
     @Override
     public long getPk() {

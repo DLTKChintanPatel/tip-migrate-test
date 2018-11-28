@@ -1,4 +1,4 @@
-// LINT_TAG CF7C76AC727B05D1FD0223C45849EB1A0269A80AA6383A35217BF459EEB62D1D
+// LINT_TAG 31FDE9A49D6D94AF47838169A404082CF1AA0611029220678728F1900D9E2B0F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -154,6 +154,28 @@ public class RiCommCritDAO {
             logger.error("Unable to load all fields from the database.", ex);
         }
 
+        return response;
+    }
+    
+    public List<RiCommCritHist> getRiCommonCriteriaHistoryList(String critCode, String businessUnit){
+        List<RiCommCritHist> response = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<RiCommCritHist> criteria = builder.createQuery(RiCommCritHist.class);
+            Root<RiCommCritHist> root = criteria.from(RiCommCritHist.class);
+
+            /** Build Predicate List Begins */
+            final List<Predicate> predicates = new ArrayList<>();
+            predicates.add(builder.equal(root.get("critCode"), critCode));
+            predicates.add(builder.equal(root.get("businessUnit"),businessUnit));
+            
+            /** Build Predicate List Ends */
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            response = session.createQuery(criteria).list();
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
         return response;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG F1ECF3E6E4A0C8458FA9E122904927C52D4AA1F78C09A7CA2EB51A9EBF2E1A07
+// LINT_TAG 5C77B5858EC5495C3EA5D9A4A2D06DBC5EA82689AA02572F0DC86C6FBA0E78DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionCodeMaintenanceService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -89,6 +90,38 @@ public class ReceivingInspectionCodeMaintenanceController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new RiCommonCritUsageListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ri/saveDeleteRiCommonCriteria", method = RequestMethod.PUT)
+    public @ResponseBody SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(@RequestBody SaveDeleteRiCommonCritRequestDTO request){
+        SaveDeleteRiCommonCritRequestDTO response = null;
+        try {
+            if(request.validate()){
+                response = riCodeMaintenanceService.saveDeleteRiCommonCriteria(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SaveDeleteRiCommonCritRequestDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ri/getRiCommCritHistory", method = RequestMethod.PUT)
+    public @ResponseBody RiCommonCritListResponseDTO getRiCommCritHistory(@RequestBody CriteriaBaseRequestDTO request){
+        RiCommonCritListResponseDTO response = null;
+        try {
+            if(request.validate()){
+//                response = riCodeMaintenanceService.getRiCommCritHistoryList(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new RiCommonCritListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

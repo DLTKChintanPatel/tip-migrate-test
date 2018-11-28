@@ -1,4 +1,4 @@
-// LINT_TAG 464A5151C0C43F144B60A0428F0F35041E716F210A282AEE4E24934F1F505FD5
+// LINT_TAG FD9C46B65DF794217E15EF2FC767A679A7C7C272A530ABB564BD0E9FA987A9CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,23 +14,12 @@ public class RiCommonCritUsageResponse {
     private String critType;
     private String critCode;
     private String commodityCode;
-    private String commodityDesc;
-    private Long commCritCodeOrder;
-    private String commodityBusinessUnit;
-    private String commodityWarehouse;
     private String partGroup;
-    private String partGroupDesc;
-    private Long partCritCodeOrder;
-    private String partBusinessUnit;
-    private String partWarehouse;
+    private String warehouse;
     private String clauseId;
-    private String clauseDesc;
-    private Long clauseCritCodeOrder;
-    private String clauseBusinessUnit;
-    private String clauseWarehouse;
-
-    public RiCommonCritUsageResponse() {
-    }
+    private String description;
+    private Long dsiplayOrder;
+    private String businessUnit;
 
     public String getCritType() {
         return critType;
@@ -56,38 +45,6 @@ public class RiCommonCritUsageResponse {
         this.commodityCode = commodityCode;
     }
 
-    public String getCommodityDesc() {
-        return commodityDesc;
-    }
-
-    public void setCommodityDesc(String commodityDesc) {
-        this.commodityDesc = commodityDesc;
-    }
-
-    public Long getCommCritCodeOrder() {
-        return commCritCodeOrder;
-    }
-
-    public void setCommCritCodeOrder(Long commCritCodeOrder) {
-        this.commCritCodeOrder = commCritCodeOrder;
-    }
-
-    public String getCommodityBusinessUnit() {
-        return commodityBusinessUnit;
-    }
-
-    public void setCommodityBusinessUnit(String commodityBusinessUnit) {
-        this.commodityBusinessUnit = commodityBusinessUnit;
-    }
-
-    public String getCommodityWarehouse() {
-        return commodityWarehouse;
-    }
-
-    public void setCommodityWarehouse(String commodityWarehouse) {
-        this.commodityWarehouse = commodityWarehouse;
-    }
-
     public String getPartGroup() {
         return partGroup;
     }
@@ -96,36 +53,12 @@ public class RiCommonCritUsageResponse {
         this.partGroup = partGroup;
     }
 
-    public String getPartGroupDesc() {
-        return partGroupDesc;
+    public String getWarehouse() {
+        return warehouse;
     }
 
-    public void setPartGroupDesc(String partGroupDesc) {
-        this.partGroupDesc = partGroupDesc;
-    }
-
-    public Long getPartCritCodeOrder() {
-        return partCritCodeOrder;
-    }
-
-    public void setPartCritCodeOrder(Long partCritCodeOrder) {
-        this.partCritCodeOrder = partCritCodeOrder;
-    }
-
-    public String getPartBusinessUnit() {
-        return partBusinessUnit;
-    }
-
-    public void setPartBusinessUnit(String partBusinessUnit) {
-        this.partBusinessUnit = partBusinessUnit;
-    }
-
-    public String getPartWarehouse() {
-        return partWarehouse;
-    }
-
-    public void setPartWarehouse(String partWarehouse) {
-        this.partWarehouse = partWarehouse;
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
     }
 
     public String getClauseId() {
@@ -136,41 +69,30 @@ public class RiCommonCritUsageResponse {
         this.clauseId = clauseId;
     }
 
-    public String getClauseDesc() {
-        return clauseDesc;
+    public String getDescription() {
+        return description;
     }
 
-    public void setClauseDesc(String clauseDesc) {
-        this.clauseDesc = clauseDesc;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
-    public Long getClauseCritCodeOrder() {
-        return clauseCritCodeOrder;
+    public Long getDsiplayOrder() {
+        return dsiplayOrder;
     }
 
-    public void setClauseCritCodeOrder(Long clauseCritCodeOrder) {
-        this.clauseCritCodeOrder = clauseCritCodeOrder;
+    public void setDsiplayOrder(Long dsiplayOrder) {
+        this.dsiplayOrder = dsiplayOrder;
     }
 
-    public String getClauseBusinessUnit() {
-        return clauseBusinessUnit;
+    public String getBusinessUnit() {
+        return businessUnit;
     }
 
-    public void setClauseBusinessUnit(String clauseBusinessUnit) {
-        this.clauseBusinessUnit = clauseBusinessUnit;
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
-    public String getClauseWarehouse() {
-        return clauseWarehouse;
-    }
-
-    public void setClauseWarehouse(String clauseWarehouse) {
-        this.clauseWarehouse = clauseWarehouse;
-    }
-    
-    
    
-    
-    
     
 }
