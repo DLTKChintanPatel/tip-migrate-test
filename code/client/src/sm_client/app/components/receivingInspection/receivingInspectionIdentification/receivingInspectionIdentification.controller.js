@@ -1,4 +1,4 @@
-// LINT_TAG 7FFA480F9C416E7F704BBEB134FEC5157D22BDFF5AE89B605FD092BBB43A913F
+// LINT_TAG CD71B6757069FC538B248A593BF75B98D459481E0D65F459AEDAE31DCC513EB8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -39,8 +39,8 @@ import {
 import {openRISerialNumberModal} from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import {openRITraceabilityModal} from '../receivingInspectionModals/RITraceability/RITraceability.controller';
 class ReceivingInspectionIdentificationController extends ReceivingInspectionController {
-    constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService) {
-        super("receivingInspectionIdentification", receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
+    constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
+        super("receivingInspectionIdentification", receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -48,7 +48,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.receivingInspectionIdentificationService = receivingInspectionIdentificationService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
-
+        this.messageDialogBoxService = messageDialogBoxService;
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus == 'W' || !this.editAccessBasedOnModuleSetup;
@@ -59,6 +59,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.initializeRiIdentificationFields();
         });
         $scope.$on('RECEIVING_INSPECTION_INITIALIZE_LAYOUT', (event, arg) => {
+            this.initializeUILayout();
+        });
+        $scope.$on('CANCEL_RECEIVING_INSPECTION_CHANGES', (event, arg) => {
             this.initializeUILayout();
         });
         this.initializeUILayout();
@@ -279,7 +282,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             },
             {
                 "id": "partIsOnHold",
-                "elementType": "uiquerycheckbox",
+                "elementType": "uicheckbox",
                 "displayLabelID": "ON_HOLD",
                 "isVisible": true,
                 "isReadOnly": false,
@@ -664,7 +667,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             },
             {
                 "id": "autoReceiver",
-                "elementType": "uiquerycheckbox",
+                "elementType": "uicheckbox",
                 "displayLabelID": "AUTOMATED_RECEIVER",
                 "isVisible": true,
                 "isReadOnly": false,
@@ -682,7 +685,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             }, 
             {
                 "id": "reinspect",
-                "elementType": "uiquerycheckbox",
+                "elementType": "uicheckbox",
                 "displayLabelID": "REINSPECTION",
                 "isVisible": true,
                 "isReadOnly": false,
@@ -1496,7 +1499,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     updateSerialList(data) {
-        this.domain.modifiedRiIdentRec.serials = data;
+        this.domain.modifiedRiIdentRec.transactList = data;
+        this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
+        this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
         this.valueChanged();
     }
 
@@ -1515,7 +1520,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     canAddOrRemoveTraceability() {
-        return this.isSerialized() // TODO:(No serial list in dto now) (this.isSerialized() && this.domain.modifiedRiIdentRec.serials && this.domain.modifiedRiIdentRec.serials.length)
+        return (this.isSerialized() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length)
             || (!this.isTraceable() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length);
     }
 
