@@ -1,4 +1,4 @@
-// LINT_TAG A63A95446DB6F864FDAA52A9A097850655C5836FE3C25CC20DC9D2DCB22DAF93
+// LINT_TAG B1BE9BFF444B761DCD30250C57520B7CC71C8EA63D8FFB2A9B338AC0BA64385D
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,21 @@ class RiCommonCriteriaDomain {
         this.saveDataDisable = false;
         this.recordCreationInProcess = false;
 
+        this.recordModified = false;
+
         this.mapSource = [];  
         this.criteriaGridData = []
         this.selectedListRow = null
+        this.originalRecord = null;
         this.currentCritRecordIndex = 0
         this.currentRecordIndex = 0
         this.currentGridResults = []
-        this.headerDisable = false
 
         this.modifiedCritRecord = null
 
-        this.ipSetup = null
+        this.riSetup = null
 
         this.headerData = {}
-        this.isFromSfeWorkIns = false
 
         this.queryObject = {}
     }
@@ -34,7 +35,8 @@ class RiCommonCriteriaDomain {
     clear () {
         this.mapSource = [];  
         this.criteriaGridData = []
-        this.selectedListRow = null
+        this.selectedListRow = null;
+        this.originalRecord = null;
         this.currentCritRecordIndex = 0
         this.currentRecordIndex = 0
         this.currentGridResults = []
@@ -45,6 +47,7 @@ class RiCommonCriteriaDomain {
     }
 
     setSelectedListRow(selectedListRow){
+        this.originalRecord = angular.copy(selectedListRow);
         this.selectedListRow = selectedListRow
     }
 

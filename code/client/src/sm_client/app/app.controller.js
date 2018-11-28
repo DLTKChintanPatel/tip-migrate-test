@@ -1,4 +1,4 @@
-// LINT_TAG 966E64DC8218C0B951DE40574B214D6A9664131C159D19B1DDAFC9FF7E0A7490
+// LINT_TAG 229D84697016BDC430299124B821D8A1ADDD5D8DF16AA3102D1EAA57280F6571
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2116,6 +2116,11 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('SNfrmGSerialAssignments5'),
                                         "name": lang.SERIALNUM_ASSIGNMENT,
                                         "url": "serialassign"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.TRACEABLE_BOM,
+                                        "url": "app.traceablebom.traceablebomquery"
                                     }
                                 ]
                             }

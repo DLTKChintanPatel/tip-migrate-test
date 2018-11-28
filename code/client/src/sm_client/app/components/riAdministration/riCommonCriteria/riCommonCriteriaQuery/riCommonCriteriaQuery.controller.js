@@ -1,4 +1,4 @@
-// LINT_TAG FCDDAFED304575A8EDE211728FCA7C917B1AB333CECB053E86449C6F55EB014B
+// LINT_TAG 2CA4BE9D27E143C7B4611F884880CFD756950D933F7D2A71DB0787AACCB84559
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -91,7 +91,7 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
                 this.domain.criteriaGridData = data.riCommCritList;
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
-                // this.$state.go( 'app.ricommoncriteria.ricommoncriterialist' );
+                this.$state.go( 'app.ricommoncriteria.ricommoncriterialist' );
             }
         })
     }

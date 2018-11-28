@@ -1,4 +1,4 @@
-// LINT_TAG 8E7E4408C289143DB7859CF86BF603160E990664DAFAD7E359D84D865D0FE1D1
+// LINT_TAG C76FE169D2CC86CDBB557EBE6C336090EC6E1DB95268F1F5A97C05347BECE28
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,6 +18,7 @@ import receivingInspectionDomain from './receivingInspection.domain';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import RIInitiation from './receivingInspectionModals/RIInitiation/RIInitiation.js';
 import RISerialNumber from './receivingInspectionModals/RISerialNumber/RISerialNumber';
+import RITraceability from './receivingInspectionModals/RITraceability/RITraceability';
 
 import partNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
 import partGroupFindForm from '../common/partGroupFindForm/partGroupFindForm';
@@ -47,7 +48,8 @@ let receivingInspection = angular.module('app.receivinginspection', [
     manufacturerFindForm.name,
     customerFindForm.name,
     warehouseFindForm.name,
-    partFamilyFindForm.name
+    partFamilyFindForm.name,
+    RITraceability.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

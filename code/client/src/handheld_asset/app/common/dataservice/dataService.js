@@ -1,3 +1,4 @@
+// LINT_TAG 3F50DE3AA0E887B7D80C48146484A085D021004ACA3F804A43EFA48E2F2F03E0
 ﻿'use strict';
 import $log from 'hlog';
 
@@ -368,6 +369,10 @@ class DataService {
         return this.doPut('j_spring_security_logout',{});
     }
 
+    getSystemProperties(qryParms) {
+        return this.doPut('authorize', qryParms);
+    }
+    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

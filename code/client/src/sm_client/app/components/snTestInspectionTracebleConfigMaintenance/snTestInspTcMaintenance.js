@@ -1,3 +1,4 @@
+// LINT_TAG FDA99F466987D4EEE09F72D50659C52B8785A6AB35924DD0C9552114FB735851
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,6 +10,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import snTestInspTcMaintenanceService from './snTestInspTcMaintenance.svc';
 import deviceApprovalMaintenance from './deviceApprovalMaintenance/deviceApprovalMaintenance';
+import traceableBOM from './traceableBOM/traceableBOM';
 import snTestInspTcMaintenanceDomain from './snTestInspTcMaintenance.domain';
 import 'angular-ui-sortable';
 
@@ -16,6 +18,7 @@ let snTestInspTcMaintenance = angular.module('app.sntestinsptcmaintenance', [
     'ui.router',
     'ui.bootstrap',
     deviceApprovalMaintenance.name,
+    traceableBOM.name
     //  caIdentification.name,
     //  caCauseCorrectiveAction.name,
     //  caClosure.name,

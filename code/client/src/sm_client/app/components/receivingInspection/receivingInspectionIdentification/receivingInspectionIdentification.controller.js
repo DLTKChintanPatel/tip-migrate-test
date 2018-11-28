@@ -1,4 +1,4 @@
-// LINT_TAG 2FF6FD9360E971027B23CA179B776259BD83C0F2F7DE5979AA538ECCF22A095A
+// LINT_TAG 7FFA480F9C416E7F704BBEB134FEC5157D22BDFF5AE89B605FD092BBB43A913F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -37,6 +37,7 @@ import {
 } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 import {openRISerialNumberModal} from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
+import {openRITraceabilityModal} from '../receivingInspectionModals/RITraceability/RITraceability.controller';
 class ReceivingInspectionIdentificationController extends ReceivingInspectionController {
     constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService) {
         super("receivingInspectionIdentification", receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
@@ -1501,6 +1502,21 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     reinspectRecord() {
         this.domain.modifiedRiIdentRec.riRecord.reinspect = true;
+    }
+
+    openRITraceabilityModal() {
+        openRITraceabilityModal();
+    }
+
+    updateTransactList(data) {
+        this.domain.modifiedRiIdentRec.transactList = angular.copy(data);
+        this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
+        this.valueChanged();
+    }
+
+    canAddOrRemoveTraceability() {
+        return this.isSerialized() // TODO:(No serial list in dto now) (this.isSerialized() && this.domain.modifiedRiIdentRec.serials && this.domain.modifiedRiIdentRec.serials.length)
+            || (!this.isTraceable() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length);
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C41269581F9869AFFB95D6DDC9C6AED7E7C9D56D72E945E370222AE6811AA7F8
+// LINT_TAG 446F86C70935F46679A299EFE363C38DAD27C8D8A4923380B50EED65ED0BAAF2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4459,8 +4459,17 @@ class DataService {
     getRiCriteriaList(params) {
         return this.doPut("ri/getRiCriteriaList", params);
     }
-    saveRiCriterialList(params) {
-        return this.doPut("ri/saveRiCriteriaList", params);
+
+    getRiCommonCriteriaUsageList(params) {
+        return this.doPut("/ri/getRiCommonCriteriaUsageList", params);
+    }
+
+    getCommCritDescriptionListsData(){
+        return this.doPut("/ri/getCommonCritDetailDropDownInfo", params);
+    }
+
+    getRiCommCritHistory(){
+        return this.doPut("/ri/getRiCommCritHistory", params);
     }
 
     getPartFamilies(params) {
@@ -4912,6 +4921,14 @@ class DataService {
 
     deleteRiPriority(params) {
         return this.doPut("ri/deleteRiPriority", params);
+    }
+    
+    getTraceableBOMUpperList(params) {
+        return this.doPut('tc/getTraceableBOMUpperList', params);
+    }
+
+    getSystemProperties(qryParms) {
+        return this.doPut('authorize', qryParms);
     }
 
     static factory($q, $http, restService) {

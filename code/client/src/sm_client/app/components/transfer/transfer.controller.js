@@ -1,4 +1,4 @@
-// LINT_TAG 4C1BF562BD821F79C8721C07DFD84CD4771E50F062220078D3E7B8289E29273D
+// LINT_TAG 67A685DC736A61A750FFB74D217B2CC080E985DEA7BB7FB3C057F5C49223DD51
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -110,6 +110,28 @@ class TransferController extends ComponentController {
         $log.info("doTransfer");
 
         angular.element('#successForce').modal('hide');
+
+        //This is for redirecting to nonconformance identification from other app
+        let url = new URL(window.location.href);
+        if ((url.search !== "")  
+          && (this.userData.licenseInfo.nc
+          && this.userData.moduleId != this.enums.MODULE_NAME.SFE
+          && (this.userData.menuAccessMap.PSfrmNcProcess65 || !this.userData.restrictSupplier)
+          && (this.userData.menuAccessMap.NCfrmNcProcess65 || (!this.userData.isWebAdmin
+          && this.userData.restrictSupplier)))) {
+            let state = url.searchParams.get("state");
+            if (state.includes("app.nonconformance")) {
+                let params = {
+                    ncsn: url.searchParams.get("ncsn")
+                }
+                if (state !== "" && params.ncsn !== "") {
+                    //url.search = "";
+                    //window.location.replace(url.href);
+                    this.$state.go(state, params);
+                    return;
+                }
+            }
+        }
 
         if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.showDashboard ) {
             this.$state.go('app.dashboard');
