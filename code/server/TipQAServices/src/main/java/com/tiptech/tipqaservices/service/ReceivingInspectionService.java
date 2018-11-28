@@ -1,4 +1,4 @@
-// LINT_TAG D0A6B48FFFD7594A0A0A0DD4DA50FBD651BD30BD910F5169CB4B1B6972BBE766
+// LINT_TAG 5B9ACBC412DD4BD7F292FC199E811764D0C6570F2E0ED11EAA909AAD8F19788C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -80,6 +80,8 @@ import com.tiptech.tipqaservices.dto.RIInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
 import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
+import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
+import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityDeleteRequestDTO;
@@ -966,6 +968,60 @@ public class ReceivingInspectionService {
         return sb.toString();
     }
     
+    private String validateByPartTrace(List<RiTransact> tList, GItemMaster part) {
+        StringBuilder fkey = new StringBuilder(256);
+        boolean found = true;
+        if("T".equals(part.getTraceBySerialNumber())) {
+            found = true;
+            for(RiTransact rt : tList) {
+                if(StringUtils.isEmpty(rt.getBeginningSn())) {
+                    found = false;
+                    break;
+                }
+            }
+            if(!found) {
+                fkey.append((fkey.length() > 0 ? ", " : "")).append("SERIAL_NUMBER");
+            }
+        }
+        if("T".equals(part.getTraceByLotCode())) {
+            found = true;
+            for(RiTransact rt : tList) {
+                if(StringUtils.isEmpty(rt.getLotCode())) {
+                    found = false;
+                    break;
+                }
+            }
+            if(!found) {
+                fkey.append((fkey.length() > 0 ? ", " : "")).append("LOT_CODE");
+            }
+        }
+        if("T".equals(part.getTraceByDateCode())) {
+            found = true;
+            for(RiTransact rt : tList) {
+                if(StringUtils.isEmpty(rt.getDateCode())) {
+                    found = false;
+                    break;
+                }
+            }
+            if(!found) {
+                fkey.append((fkey.length() > 0 ? ", " : "")).append("DATE_CODE");
+            }
+        }
+        if("T".equals(part.getTraceByHeatCode())) {
+            found = true;
+            for(RiTransact rt : tList) {
+                if(StringUtils.isEmpty(rt.getHeatCode())) {
+                    found = false;
+                    break;
+                }
+            }
+            if(!found) {
+                fkey.append((fkey.length() > 0 ? ", " : "")).append("HEAT_CODE");
+            }
+        }
+        return fkey.toString();
+    }
+    
     private String validateInitialization(RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
@@ -1075,53 +1131,11 @@ public class ReceivingInspectionService {
 
         // validate trace by if needed
         if(!"N".equals(riSetup.getInvokeTraceControl())) {
-            StringBuilder fkey = new StringBuilder(256);
+            
             GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList);
-            boolean found = true;
-            if("T".equals(part.getTraceBySerialNumber())) {
-                found = true;
-                for(RiTransact rt : req.getSerialList()) {
-                    if(StringUtils.isEmpty(rt.getBeginningSn())) {
-                        found = false;
-                    }
-                }
-                if(!found) {
-                    fkey.append((fkey.length() > 0 ? ", " : "")).append("SERIAL_NUMBER");
-                }
-            }
-            if("T".equals(part.getTraceByLotCode())) {
-                found = true;
-                for(RiTransact rt : req.getSerialList()) {
-                    if(StringUtils.isEmpty(rt.getLotCode())) {
-                        found = false;
-                    }
-                }
-                if(!found) {
-                    fkey.append((fkey.length() > 0 ? ", " : "")).append("LOT_CODE");
-                }
-            }
-            if("T".equals(part.getTraceByDateCode())) {
-                found = true;
-                for(RiTransact rt : req.getSerialList()) {
-                    if(StringUtils.isEmpty(rt.getDateCode())) {
-                        found = false;
-                    }
-                }
-                if(!found) {
-                    fkey.append((fkey.length() > 0 ? ", " : "")).append("DATE_CODE");
-                }
-            }
-            if("T".equals(part.getTraceByHeatCode())) {
-                found = true;
-                for(RiTransact rt : req.getSerialList()) {
-                    if(StringUtils.isEmpty(rt.getHeatCode())) {
-                        found = false;
-                    }
-                }
-                if(!found) {
-                    fkey.append((fkey.length() > 0 ? ", " : "")).append("HEAT_CODE");
-                }
-            }
+            
+            String fkey = validateByPartTrace(req.getSerialList(), part);
+
             if(fkey.length() > 0) {
                 resultPair = new ResultAndMessage();
                 resultPair.setIsSuccessful(false);
@@ -2264,6 +2278,92 @@ public class ReceivingInspectionService {
             response.setMessage("RI_PRIORITY_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
+    }
+    
+    public RITransactListResponseDTO saveRiTransactList(RITransactListRequestDTO req) throws Exception {
+        RITransactListResponseDTO response = new RITransactListResponseDTO();
+        
+        ResultAndMessage resultPair;
+        Map<String, String[]> fails = new HashMap();
+        List<String> warningsAccepted = req.getUserAcceptedWarnings();
+        
+        String businessUnit = req.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+        
+        RiSetup riSetup = riSetupDAO.getSiConfig(businessUnit);
+        
+        RiRecord riRecord = receivingDAO.getRiRecord(businessUnit, req.getRisn(), null);
+        
+        if(!"N".equals(riSetup.getInvokeTraceControl()) && !req.isSerialOnly()) {
+            
+            GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList);
+            
+            String fkey = validateByPartTrace(req.getTransactList(), part);
+
+            if(fkey.length() > 0) {
+                resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful(false);
+                if("M".equals(riSetup.getInvokeTraceControl())) {
+                    resultPair.setMessage("TRACE_MISSING_WARN");
+                    addThisFailure(fails, resultPair, ValidationType.Lookup, fkey, warningsAccepted);
+                } else {
+                    resultPair.setMessage("TRACEABLE_REQUIRED");
+                    addThisFailure(fails, resultPair, ValidationType.Validation, fkey, warningsAccepted);
+                }
+            }
+        }
+        
+        if(!"T".equals(riRecord.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
+            List<String> serialNumbers = getSerialList(req.getTransactList());
+            List<RiTransact> curList = receivingDAO.getRiTransactForList(riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+            if(!curList.isEmpty()) {
+                resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful(false);
+                if("M".equals(riSetup.getCheckDupPnSn())) {
+                    resultPair.setMessage("DUP_SN_FOR_INSPECT_WARN");
+                    addThisFailure(fails, resultPair, ValidationType.Lookup, "serialNum", warningsAccepted);
+                } else {
+                    resultPair.setMessage("DUP_SN_FOR_INSPECT");
+                    addThisFailure(fails, resultPair, ValidationType.Validation, "serialNum", warningsAccepted);
+                }
+                return response;
+            }
+        }
+        
+        String tempMessage = "";
+        if(fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+            response.setMessage(tempMessage.trim());
+            return response;
+        }
+        
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            for(RiTransact rt : req.getTransactList()) {
+                if(StringUtils.isEmpty(rt.getReceiverNum())) {
+                    rt.setReceiverNum(riRecord.getReceiverNum());
+                    rt.setBusinessUnit(riRecord.getBusinessUnit());
+                    rt.setUidConfirmed("F");
+                    rt.setUsedInReceipt("F");
+                }
+                riTransactDAO.saveRiTransact(session, rt);
+            }
+
+            tx.commit();
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw (e);
+        }
+        
+        List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), buList);
+        response.setTransactList(tlist);
+        
         return response;
     }
 }
