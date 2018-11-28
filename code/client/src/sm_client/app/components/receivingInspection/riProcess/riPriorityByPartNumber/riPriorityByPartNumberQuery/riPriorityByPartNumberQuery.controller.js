@@ -1,4 +1,4 @@
-// LINT_TAG 9E20FFFA33CB5A31625EF91DA2BF800780D6663304192A84206DFBF6408C3FC7
+// LINT_TAG FE29C65F755CD6A20001E4B0071B83C2C5F54F4F3F2D185BD1A4BC72D8CBA502
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
@@ -14,22 +14,17 @@ class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberContro
 
     clearQuery(){
         $log.info( 'clearQuery' );
-        this.domain.queryData = {
-            includeChild: false,
-            active: true
-        };
+        this.domain.query = {};
     }
 
-    queryData(){
-        $log.info( 'queryData' );
+    query(){
+        $log.info( 'query' );
         let params = {
-            partNumber: this.domain.queryData.partNumber,
-            priority: this.domain.queryData.priority,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.queryData.includeChild
+            partNumber: this.domain.query.partNumber,
+            inspPriority: this.domain.query.inspPriority,
+            businessUnit: this.userData.businessUnit
         };
-        this.riPriorityByPartNumberQueryService.getRiPriorityByPartNumberList( params )
+        this.riPriorityByPartNumberQueryService.getRiPriorityList( params )
             .then( data => {
                 $log.info( 'riPriorityByPartNumberList: ', data );
                 if ( data.message ) {

@@ -2,43 +2,43 @@
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-6">
             <label>{{vm.vari[0].PRIORITY}}</label>
-            <select ng-model="vm.record.compClose" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.domain.priorityComboList" style="width: 70px;"></select>
+            <select ng-model="vm.record.inspPriority" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.domain.priorityComboList" style="width: 70px;"></select>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-6">
-            <label>{{vm.vari[0].PRIORITY}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.project" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"/>
+            <label>{{vm.vari[0].PROJECT}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.project" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" ng-change="vm.dataModified()"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-6" >
             <label>{{vm.vari[0].DATE_PRIORITY_ENDS}}</label>
-            <input type="date" class="form-control" ng-model="vm.record.datePriorityEnds" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"/>
+            <input type="date" class="form-control" ng-model="vm.record.clearDate" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-6">
             <label>{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.dateAddedToSystem" ng-disabled='true' ng-change="vm.dataModified()"/>
+            <input type="text" class="form-control" ng-model="vm.record.dateAdded" ng-change="vm.dataModified()" readonly/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-6">
             <label>{{vm.vari[0].ADDED_BY}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.addedBy" ng-disabled='true' ng-change="vm.dataModified()"/>
+            <input type="text" class="form-control" ng-model="vm.record.addedBy" ng-change="vm.dataModified()" readonly/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-6">
             <label>{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.dateModified" ng-disabled='true' ng-change="vm.dataModified()"/>
+            <input type="text" class="form-control" ng-model="vm.record.editDate" ng-change="vm.dataModified()" readonly/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-6">
             <label>{{vm.vari[0].REVISED_BY}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.whoModified" ng-disabled='true' ng-change="vm.dataModified()"/>
+            <input type="text" class="form-control" ng-model="vm.record.editBy" ng-change="vm.dataModified()" readonly/>
         </div>
     </div>
 </div>

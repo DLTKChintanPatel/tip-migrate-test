@@ -1,4 +1,4 @@
-// LINT_TAG BDA80399F2791914CEBD4839A87E067E60757B51C43D0985B6650CDF54F83DC3
+// LINT_TAG 2ACD4B5EA6B7D347AB2EF4C4DEBA6F4962A5DA2F285982FC7B730ECBA0956C4F
 'use strict';
 import $log from 'hlog';
 import RiPriorityByProjectController from '../riPriorityByProject.controller'
@@ -14,22 +14,17 @@ class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
 
     clearQuery(){
         $log.info( 'clearQuery' );
-        this.domain.queryData = {
-            includeChild: false,
-            active: true
-        };
+        this.domain.query = {};
     }
 
-    queryData(){
-        $log.info( 'queryData' );
+    query(){
+        $log.info( 'query' );
         let params = {
-            project: this.domain.queryData.project,
-            priority: this.domain.queryData.priority,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.queryData.includeChild
+            project: this.domain.query.project,
+            inspPriority: this.domain.query.inspPriority,
+            businessUnit: this.userData.businessUnit
         };
-        this.riPriorityByProjectQueryService.getRiPriorityByProjectList( params )
+        this.riPriorityByProjectQueryService.getRiPriorityList( params )
             .then( data => {
                 $log.info( 'riPriorityByProjectList: ', data );
                 if ( data.message ) {

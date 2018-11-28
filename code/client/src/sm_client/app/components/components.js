@@ -1,4 +1,4 @@
-// LINT_TAG E5043E92D892AF4EFE2C852108E841FE5E14745C552A92ECC45FD78A791D370A
+// LINT_TAG 136EC9CD2DDA154C2C3E5A44AAD17CE3DA6E35484E1F9FFA6734411295FE0431
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -75,7 +75,10 @@ import './codeMaintenance/approvalGroup/approvalGroup';
 
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
-import './riAdministration/riPriorityByInspection/riPriorityByInspection';
+import './receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection';
+import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
+import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
+import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 //import './codeMaintenance/assetStatus/assetStatus';
 
 import DataService from '../common/dataservice/dataService';
@@ -85,9 +88,6 @@ import 'angularjs-dropdown-multiselect';
 
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 import keyword from './codeMaintenance/keyword/keyword';
-import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
-import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
-import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -162,6 +162,7 @@ export default angular.module( 'app.components', [
     'app.amspecificcriteria',
     'app.riparameters',
     'app.ricommoncriteria',
+    'app.riprioritybyinspection',
      riPriorityByPartNumber.name,
      riPriorityByPoLineNumber.name,
      riPriorityByProject.name,

@@ -1,4 +1,4 @@
-// LINT_TAG CCEE5D59F76661FE283A24A075BCC519E8F22856D1648D03E28CA7FCE2364177
+// LINT_TAG CC06653894DC0325FF3EFE20E9FD501827EF2246C6F6DE8A397C71AF50DCE8B7
 'use strict';
 
 class RiPriorityByPartNumberListService {
@@ -10,7 +10,7 @@ class RiPriorityByPartNumberListService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'priority',
+                dataField: 'inspPriority',
                 caption: lang.PRIORITY
             },
             {
@@ -20,12 +20,12 @@ class RiPriorityByPartNumberListService {
             },
             {
                 alignment: 'center',
-                dataField: 'datePrioriyEnds',
+                dataField: 'clearDate',
                 caption: lang.DATE_PRIORITY_ENDS
             },
             {
                 alignment: 'center',
-                dataField: 'dateAddedToSystem',
+                dataField: 'dateAdded',
                 caption: lang.DATE_ADDED_TO_SYSTEM
             },
             {
@@ -35,14 +35,24 @@ class RiPriorityByPartNumberListService {
             },
             {
                 alignment: 'center',
-                dataField: 'dateModified',
+                dataField: 'addedByName',
+                caption: lang.ADDED_BY_NAME
+            },
+            {
+                alignment: 'center',
+                dataField: 'editDate',
                 caption: lang.DATE_REVISED
             },
             {
                 alignment: 'center',
-                dataField: 'whoModified',
+                dataField: 'editBy',
                 caption: lang.REVISED_BY
             },
+            {
+                alignment: 'center',
+                dataField: 'editByName',
+                caption: lang.REVISED_BY_NAME
+            }
 
         ]
         return columns;

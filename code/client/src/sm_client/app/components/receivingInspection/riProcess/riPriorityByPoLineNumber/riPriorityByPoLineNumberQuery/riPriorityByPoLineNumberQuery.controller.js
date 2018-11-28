@@ -1,4 +1,4 @@
-// LINT_TAG 35D5AD61A136A6D71AC58BF6508FD38916910A4442408BAFF0C054C595A9BDC
+// LINT_TAG 8B02C09C5912469F5981541CF574D0A91F918E1B25545E7DBB6E9D0B7D9C0268
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller'
@@ -14,23 +14,18 @@ class RiPriorityByPoLineNumberQueryController extends RiPriorityByPoLineNumberCo
 
     clearQuery(){
         $log.info( 'clearQuery' );
-        this.domain.queryData = {
-            includeChild: false,
-            active: true
-        };
+        this.domain.query = {};
     }
 
-    queryData(){
-        $log.info( 'queryData' );
+    query(){
+        $log.info( 'query' );
         let params = {
-            poNumber: this.domain.queryData.poNumber,
-            poLineNumber: this.domain.queryData.poLineNumber,
-            priority: this.domain.queryData.priority,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.queryData.includeChild
+            poNumber: this.domain.query.poNumber,
+            lineNumber: this.domain.query.lineNumber,
+            inspPriority: this.domain.query.inspPriority,
+            businessUnit: this.userData.businessUnit
         };
-        this.riPriorityByPoLineNumberQueryService.getRiPriorityByPoLineNumberList( params )
+        this.riPriorityByPoLineNumberQueryService.getRiPriorityList( params )
             .then( data => {
                 $log.info( 'riPriorityByPoLineNumberList: ', data );
                 if ( data.message ) {

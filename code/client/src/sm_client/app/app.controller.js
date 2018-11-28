@@ -1,4 +1,4 @@
-// LINT_TAG DEABA6B40580E9E36051B3293574344AF7A77B38BE775B915C2B80874FB19DC8
+// LINT_TAG 966E64DC8218C0B951DE40574B214D6A9664131C159D19B1DDAFC9FF7E0A7490
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2216,22 +2216,22 @@ class AppController extends ComponentController {
                         "name": lang.PRIORITY_LIST,
                         "li": [
                             {
-                                "isVisible": true,
+                                "isVisible": this.userCanViewPage('RIfrmPriorityReceiver23'),
+                                "name": lang.BY_INSPECTION,
+                                "url": "app.riprioritybyinspection.riprioritybyinspectionquery"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRiPriorityPart23'),
                                 "name": lang.BY_PART_NUMBER,
                                 "url": "app.riprioritybypartnumber.riprioritybypartnumberquery",
                             },
                             {
-                                "isVisible": this.userCanViewPage('RIfrmPriorityReceiver23'),
-                                "name": lang.RI_PRIORITY_BY_INSPECTION,
-                                "url": "app.riprioritybyinspection.riprioritybyinspectionquery"
-                            },
-                            {
-                                "isVisible": true,
+                                "isVisible": this.userCanViewPage('RIfrmRiPriorityPo23'),
                                 "name": lang.BY_PO_LINE_NUMBER,
                                 "url": "app.riprioritybypolinenumber.riprioritybypolinenumberquery",
                             },
                             {
-                                "isVisible": true,
+                                "isVisible": this.userCanViewPage('RIfrmRiPriorityProject23'),
                                 "name": lang.BY_PROJECT,
                                 "url": "app.riprioritybyproject.riprioritybyprojectquery",
                             }

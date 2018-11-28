@@ -1,4 +1,4 @@
-// LINT_TAG 13F40E0B125FADC6A19FD6C159FFED608FB94D17767A8E8535591C098719CF1C
+// LINT_TAG 653275D774A76C0FBA9B0D1CC99A63E577C525502B6D4D57E74243BEAD6D7B6F
 'use strict';
 
 class RiPriorityByPoLineNumberFormViewService {
@@ -6,12 +6,8 @@ class RiPriorityByPoLineNumberFormViewService {
         this.dataService = dataService;
     }
 
-    saveOrUpdateRecord(params) {
-        return new Promise((resolve, reject) => {
-            resolve({riPriorityByPoLineNumberRecord:
-                {poNumber:"Added", businessUnit: "ORA"}
-            });
-        });
+    saveOrUpdateRiPriority(params) {
+        this.dataService.saveOrUpdateRiPriority(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

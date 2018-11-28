@@ -1,4 +1,4 @@
-// LINT_TAG C5AA7EB34DE8E135DBCFDBCDAD32661ADCB734422A08C30AC3541E6C4052A91F
+// LINT_TAG 8B52975AAB02E3639513CDE0B583DD54F30EB10B1684092DFED68BC19BD7CAD6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -93,34 +93,13 @@ class RiPriorityByPoLineNumberController extends ComponentController {
             });
     }
 
-    reactivateSelectedRecord() {
-        let params = {
-            riPriorityByPoLineNumberRecord: {
-                ...this.domain.currentSelectedRecord
-            }
-        };
-
-        this.riPriorityByPoLineNumberService.deleteOrReactivateRiPriorityByPoLineNumberRecord(params).then(data => {
-            if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
-    }
-
     deleteSelectedRecord() {
         let params = {
-            riPriorityByPoLineNumberRecord: {
-                ...this.domain.currentSelectedRecord,
-                appliesToDmViewer: this.domain.currentSelectedRecord ? 'T' : 'F',
-                rstatus: 'A'
-            },
-            isNew: false
+            riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.riPriorityByPoLineNumberService.deleteOrReactivateRiPriorityByPoLineNumberRecord(params).then(data => {
+        this.riPriorityByPoLineNumberService.deleteRiPriority(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -174,6 +153,12 @@ class RiPriorityByPoLineNumberController extends ComponentController {
 
     }
 
+    copyAndConvertDataForServer(item) {
+        let newItem = angular.copy(item);
+        delete newItem.addedByName;
+        delete newItem.editByName;
+        return newItem;
+    }
 }
 
 export default RiPriorityByPoLineNumberController;
