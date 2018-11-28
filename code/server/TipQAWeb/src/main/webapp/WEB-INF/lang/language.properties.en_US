@@ -6399,3 +6399,5 @@ COPY_BOM = Copy BOM
 UPPER_LEVEL = Upper Level
 UPPER_LEVEL_LIST = Upper Level List
 LOWER_LEVEL_RELATION = Lower Level Relation
+PLEASE_ENTER_A_PO_LINE_NUMBER = Please Enter a PO Line Number before continuing
+PLEASE_ENTER_A_PO_NUMBER = Please Enter a PO Number before continuing

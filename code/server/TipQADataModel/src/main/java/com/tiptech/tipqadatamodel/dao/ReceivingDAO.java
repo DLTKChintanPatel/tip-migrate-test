@@ -1,4 +1,4 @@
-// LINT_TAG 7D895B829A9CFE6280207BEC4F165E335EB2952CD6642E0EFAC70D6DAFDA72B3
+// LINT_TAG 3635A6622227112742478F4F6EB76B9BDDAC6A98E8656A9E683568C286A21C08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1994,9 +1994,9 @@ public class ReceivingDAO extends BaseDAO {
                   "       RI_PRIORITY.ADDED_BY,\n");
         
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sb.append("       SELECT AC_IDS_ADDED_BY.FIRSTNAME || ' ' || AC_IDS_ADDED_BY.LASTNAME,\n");
+            sb.append("       AC_IDS_ADDED_BY.FIRSTNAME || ' ' || AC_IDS_ADDED_BY.LASTNAME,\n");
         } else {
-            sb.append("       SELECT ISNULL(AC_IDS_ADDED_BY.FIRSTNAME, '') + ' ' + ISNULL(AC_IDS_ADDED_BY.LASTNAME, '') \n");
+            sb.append("       ISNULL(AC_IDS_ADDED_BY.FIRSTNAME, '') + ' ' + ISNULL(AC_IDS_ADDED_BY.LASTNAME, '') \n");
         }
         
         sb.append("       RI_PRIORITY.CLEAR_DATE,\n" +
@@ -2004,9 +2004,9 @@ public class ReceivingDAO extends BaseDAO {
                   "       RI_PRIORITY.EDIT_BY,\n");
         
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sb.append("       SELECT AC_IDS_EDIT_BY.FIRSTNAME || ' ' || AC_IDS_EDIT_BY.LASTNAME,\n");
+            sb.append("       AC_IDS_EDIT_BY.FIRSTNAME || ' ' || AC_IDS_EDIT_BY.LASTNAME,\n");
         } else {
-            sb.append("       SELECT ISNULL(AC_IDS_EDIT_BY.FIRSTNAME, '') + ' ' + ISNULL(AC_IDS_EDIT_BY.LASTNAME, '') \n");
+            sb.append("       ISNULL(AC_IDS_EDIT_BY.FIRSTNAME, '') + ' ' + ISNULL(AC_IDS_EDIT_BY.LASTNAME, '') \n");
         }
         
         sb.append("       RI_PRIORITY.INSP_PRIORITY,\n" +
@@ -2015,11 +2015,11 @@ public class ReceivingDAO extends BaseDAO {
                   "       RI_PRIORITY.PROJECT\n" +
                   "FROM RI_PRIORITY RI_PRIORITY\n" +
                   "      LEFT JOIN AC_IDS AC_IDS_ADDED_BY\n" +
-                  "          ON     (RI_PRIORITY.ADDED_BY = AC_IDS_ADDED_BY.LOGINID)n" +
-                  "             AND (AC_IDS_ADDED_BY.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                  "          ON     (RI_PRIORITY.ADDED_BY = AC_IDS_ADDED_BY.LOGINID)\n" +
+                  //"             --AND (AC_IDS_ADDED_BY.BUSINESS_UNIT IN (:businessUnitList))\n" +
                   "      LEFT JOIN AC_IDS AC_IDS_EDIT_BY\n" +
-                  "          ON     (RI_PRIORITY.ADDED_BY = AC_IDS_EDIT_BY.LOGINID)n" +
-                  "             AND (AC_IDS_EDIT_BY.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                  "          ON     (RI_PRIORITY.ADDED_BY = AC_IDS_EDIT_BY.LOGINID)\n" +
+                  //"             --AND (AC_IDS_EDIT_BY.BUSINESS_UNIT IN (:businessUnitList))\n" +
                   "WHERE RI_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)\n");
         if(!isNullorEmpty(request.getInspPriority())) {
             sb.append("  AND RI_PRIORITY.INSP_PRIORITY = :inspPriority\n");
@@ -2049,7 +2049,7 @@ public class ReceivingDAO extends BaseDAO {
             }
         }
         if(!isNull(request.getRiPrioritySn())) {
-            sb.append("  AND RI_PRIORITY.RI_PRIORITY_SN = :riPrioritySn");
+            sb.append("  AND RI_PRIORITY.RI_PRIORITY_SN = :riPrioritySn ");
         }
         sb.append("ORDER BY RI_PRIORITY.INSP_PRIORITY DESC,\n" +
                   "         RI_PRIORITY.PO_NUMBER,\n" +
