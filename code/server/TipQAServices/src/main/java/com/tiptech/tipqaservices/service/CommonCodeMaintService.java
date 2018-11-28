@@ -1479,7 +1479,7 @@ public class CommonCodeMaintService {
         GtCategoryResponseDTO response = new GtCategoryResponseDTO();
         GtCategory gtCategory = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtCategory = gtCategoryDAO.getAssetCategory(req.getCategory(), businessUnits);
+        gtCategory = gtCategoryDAO.getAssetCategory(req.getCategory(),req.getStatus(), businessUnits);
 
         if (gtCategory != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_CATEGORY_CODE");
@@ -1501,7 +1501,7 @@ public class CommonCodeMaintService {
     public GtCategoryResponseDTO deleteOrReActivateAssetCategory(GtCategoryRequestDTO req) throws Exception {
         GtCategoryResponseDTO response = new GtCategoryResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtCategory gtCategory = gtCategoryDAO.getAssetCategory(req.getCategory(), businessUnits);
+        GtCategory gtCategory = gtCategoryDAO.getAssetCategory(req.getCategory(),req.getStatus(), businessUnits);
         if (gtCategory != null) {
             gtCategory.setRStatus(req.getStatus());
             gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, req.isIsNew());

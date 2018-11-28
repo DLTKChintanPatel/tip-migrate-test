@@ -50,7 +50,7 @@ public class GtCategoryDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
         if (!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("status", req.getStatus()));
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
         
         List<GtCategory> list = cr.list();
@@ -58,12 +58,12 @@ public class GtCategoryDAO extends BaseDAO{
 
     }
 
-    public GtCategory getAssetCategory(String category, List<String> businessUnits) {
+    public GtCategory getAssetCategory(String category,String rstatus,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCategory.class);
         cr.add(Restrictions.eq("category", category));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rstatus));
         GtCategory response = (GtCategory) cr.uniqueResult();
         return response;
     }
