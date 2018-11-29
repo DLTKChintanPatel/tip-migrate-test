@@ -1,4 +1,4 @@
-// LINT_TAG 5491AC2528EFA8C9C1043EC77EC27A428277A5F1219F94963D65BC953A9C93B0
+// LINT_TAG EF502EAAE81B2CB2F04F54FF8738F5C53D895667AF30626FDF9406405DA78B1A
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.RiCommCritDAO.logger;
@@ -40,14 +40,14 @@ public class RiCriteriaDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public RiCriteria getRiCriteria(long critSn, long critRev, String busUnit) {
+    public RiCriteria getRiCriteria(long critSn, long critRev, List<String> busUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiCriteria> criteria = builder.createQuery(RiCriteria.class);
         Root<RiCriteria> root = criteria.from(RiCriteria.class);
         criteria.select(root).where(
-                builder.equal(root.get("businessUnit"), busUnit),
+                builder.in(root.get("businessUnit")).value(busUnit),
                 builder.equal(root.get("critSn"), critSn),
                 builder.equal(root.get("critRev"), critRev)
         );
