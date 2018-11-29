@@ -263,12 +263,12 @@ public class ReceivingInspectionCodeMaintenanceService {
         long riCriteriaPk = 0;
 //        RiCommCritHist maxRevCritHist = null;
         if(request.isIsDeleting()){
-            riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+            riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit(), requestData.getRiCriteriaPk());
             riCriteria.setRStatus("I");
             riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
         }
         else if(request.isIsUpdating()){
-            riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+            riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit(), requestData.getRiCriteriaPk());
             if(!isNull(riCriteria)){
                 riCriteriaPk = riCriteria.getRiCriteriaPk();
                 requestData.setCritRev(riCriteria.getCritRev()+1);
@@ -280,19 +280,19 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
         }
         else if(request.isIsCreating()){
-            riCriteria = riCriteriaDAO.getRiSpecCriteriaMaxRevRecord(requestData.getCritCode(), requestData.getBusinessUnit());
+            riCriteria = riCriteriaDAO.getRiSpecificCrit(requestData.getCritCode(),requestData.getPartNumber(), requestData.getSupplier(), requestData.getPartRevision(), requestData.getCustomerNumber(), requestData.getSiteCode(), requestData.getManufacturer(), requestData.getPoNumber(), requestData.getPoLine(), requestData.getBusinessUnit());
             if(!isNull(riCriteria)){
-                if(riCriteria.getRStatus().equals("A")){
-                    request.setMessage("ACTIVE_RI_SPEC_CRIT_EXIST");
+//                if(riCriteria.getRStatus().equals("A")){
+                    request.setMessage("RI_SPEC_CRIT_EXIST");
                     request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return request;
-                }
-                else{
-                    request.setMessage("DEACTIVE_RI_SPEC_CRIT_EXIST");
-                    request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    request.setCritRecord(riCriteria);
-                    return request;
-                }
+//                }
+//                else{
+//                    request.setMessage("DEACTIVE_RI_SPEC_CRIT_EXIST");
+//                    request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//                    request.setCritRecord(riCriteria);
+//                    return request;
+//                }
 
             }
             riCriteria = new RiCriteria();

@@ -59,7 +59,7 @@ public class RiCriteriaDAO {
         return null;
     }
     
-    public RiCriteria getRiSpecCriteria(String critCode, String busUnit) {
+    public RiCriteria getRiSpecCriteria(String critCode, String busUnit, long riCriteriaPk) {
         Session session = sessionFactory.getCurrentSession();
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -68,7 +68,8 @@ public class RiCriteriaDAO {
         criteria.select(root).where(
                 builder.equal(root.get("businessUnit"), busUnit),
                 builder.equal(root.get("critCode"), critCode),
-                builder.equal(root.get("RStatus"), "A")
+                builder.equal(root.get("RStatus"), "A"),
+                builder.equal(root.get("riCriteriaPk"), riCriteriaPk)
         );
         List<RiCriteria> critList = session.createQuery(criteria).getResultList();
         
@@ -276,6 +277,135 @@ public class RiCriteriaDAO {
         response = query.list();
         
         return response;
+    }
+    
+    
+    public RiCriteria getRiSpecificCrit(String critCode, String partNumber, String supplier, String partRevision, String customerNumber, String siteCode, String manufacturer, String poNumber, Long poLine, String businessUnit){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT * \n");
+//        if(useHistory){
+//            sql.append( " FROM IP_CRITERIA_HIST WHERE CRIT_CODE <> 'DFLT' \n" );
+//        }
+//        else{
+            sql.append( " FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n" );
+//        }
+        
+
+        sql.append(" AND  ((CRIT_CODE = :critCode))  AND ");
+
+  
+
+        if(!isNullorEmpty(partNumber)){
+            sql.append(" ((PART_NUMBER = :partNumber) or ");
+        }
+        else{
+            sql.append(" ( ");
+        }
+        sql.append(" (PART_NUMBER is null)  or  (PART_NUMBER = '')) AND ");
+
+        if(!isNullorEmpty(supplier)){
+            sql.append(" ( (SUPPLIER = :supplier) or ");
+        }
+        else{
+            sql.append(" ( ");
+        }
+        sql.append(" (SUPPLIER is null)  or  (SUPPLIER = '')) AND ");
+
+        if(!isNullorEmpty(partRevision)){
+            sql.append(" ((PART_REVISION = :partRevision) or ");
+        }
+        else{
+            sql.append(" ( ");
+        }
+        sql.append(" (PART_REVISION is null)  or  (PART_REVISION = '')) AND ");
+        
+        if(!isNullorEmpty(customerNumber)){
+            sql.append(" ((CUSTOMER_NUMBER = :customerNumber) or ");
+        }
+        else{
+            sql.append(" ( ");
+        }
+        sql.append(" (CUSTOMER_NUMBER is null)  or  (CUSTOMER_NUMBER = '')) AND ");
+        
+        if(!isNullorEmpty(siteCode)){
+            sql.append(" ((SITE_CODE = :siteCode) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (SITE_CODE is null)  or  (SITE_CODE = '')) AND");
+        
+        if(!isNullorEmpty(manufacturer)){
+            sql.append(" ((MANUFACTURER = :manufacturer) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (MANUFACTURER is null)  or  (MANUFACTURER = '')) AND");
+        
+        if(poLine != null){
+            sql.append(" ((PO_LINE = :poLine) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (PO_LINE is null)  or  (PO_LINE = 0)) AND");
+        
+        if(!isNullorEmpty(poNumber)){
+            sql.append(" ((PO_NUMBER = :poNumber) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (PO_NUMBER is null)  or  (PO_NUMBER = '')) AND");
+        
+        
+        sql.append("  BUSINESS_UNIT = :businessUnit  \n");
+        
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        //Add parameters in:
+        query.setParameter("businessUnit", businessUnit);
+         if ( !isNullorEmpty( supplier ) ) {
+            query.setParameter( "supplier", supplier );
+        }
+        if ( poLine != null && poLine != 0 ) {
+            query.setParameter( "poLine", poLine );
+        }
+        if ( !isNullorEmpty(poNumber) ) {
+            query.setParameter( "poNumber", poNumber );
+        }
+        if ( !isNullorEmpty( partNumber ) ) {
+            query.setParameter( "partNumber", partNumber);
+        }
+        if ( !isNullorEmpty( partRevision ) ) {
+            query.setParameter( "partRevision", partRevision );
+        }
+        if ( !isNullorEmpty( critCode ) ) {
+            query.setParameter( "critCode", critCode );
+        }
+        if ( !isNullorEmpty( customerNumber ) ) {
+            query.setParameter( "customerNumber", customerNumber );
+        }
+        if ( !isNullorEmpty( siteCode) ) {
+            query.setParameter( "siteCode", siteCode );
+        }
+        if ( !isNullorEmpty( manufacturer) ) {
+            query.setParameter( "manufacturer", manufacturer );
+        }
+
+        //Execute query and get response:
+//        if(useHistory){
+//            List<IpCriteriaHi> ipCritListHist = query.list();
+//            response.setIpCriteriaHistList(ipCritListHist);
+//        }
+//        else{
+            RiCriteria riCriteria = (RiCriteria) query.uniqueResult();
+//        }
+        
+        return riCriteria;
     }
     
 }
