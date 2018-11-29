@@ -15,8 +15,15 @@ import java.util.List;
  * @author SriHarsha
  */
 public class AssetLimitationResponseDTO extends BaseDTO {
-
-    private List<GtToolLimitations> gtToolLimitationsList;
+    
+    private String toolLimitationCode;
+     private String toolLimitationDesc;
+     private String businessUnit;
+     private String status;
+     
+     
+     
+    /*private List<GtToolLimitations> gtToolLimitationsList;
     private GtToolLimitations gtToolLimitations;
 
     public List<GtToolLimitations> getGtToolLimitationsList() {
@@ -33,6 +40,38 @@ public class AssetLimitationResponseDTO extends BaseDTO {
 
     public void setGtToolLimitations(GtToolLimitations gtToolLimitations) {
         this.gtToolLimitations = gtToolLimitations;
+    }*/
+
+    public String getToolLimitationCode() {
+        return toolLimitationCode;
+    }
+
+    public void setToolLimitationCode(String toolLimitationCode) {
+        this.toolLimitationCode = toolLimitationCode;
+    }
+
+    public String getToolLimitationDesc() {
+        return toolLimitationDesc;
+    }
+
+    public void setToolLimitationDesc(String toolLimitationDesc) {
+        this.toolLimitationDesc = toolLimitationDesc;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
 }
