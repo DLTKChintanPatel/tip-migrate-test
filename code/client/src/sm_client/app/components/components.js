@@ -1,4 +1,4 @@
-// LINT_TAG 3F9E790BC90641CAEF9455A57601313A35D3B675545A6B333E353FB2CED79B65
+// LINT_TAG EB9100E85E327E7134252E344D2EC171EC085C910AEA87305FE2A37BE7727E80
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -80,6 +80,7 @@ import './receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspe
 import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
 import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
+import riClause from './riAdministration/riClause/riClause';
 //import './codeMaintenance/assetStatus/assetStatus';
 
 import DataService from '../common/dataservice/dataService';
@@ -172,7 +173,8 @@ export default angular.module( 'app.components', [
     'app.dmtaskplantemplate',
     'app.dmescalation',
     'app.dmvoiddocument',
-    'app.approvalgroup'
+    'app.approvalgroup',
+    riClause.name
 ] )
     .controller( 'ComponentController', ComponentController );
 

@@ -1,4 +1,4 @@
-// LINT_TAG CA4A74097F03AEF133D6420340EB60B0D2A97A223421052A9C52DB4AFAAB36EB
+// LINT_TAG 9FF681CF32E5BA7841F44E28E7C73DB36C43334B7735CE4DD641CB7A6C7C326F
 'use strict';
 
 class Enums {
@@ -511,6 +511,10 @@ class Enums {
         this.TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME = "traceableBOMUpperListGridGenericName";
         this.TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER = "traceableBOMUpperHistoryGridContainer";
         this.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName";
+
+        //RI Code Maint RI Clause
+        this.RI_CLAUSE_LIST_GRID_CONTAINER = "riClauseGridContainer";
+        this.RI_CLAUSE_LIST_GRID_GENERIC_NAME = "riClauseListGridGenericName";
     }
 }
 

@@ -1,0 +1,156 @@
+// LINT_TAG C6B4FFEAD348CE93189EB5427EF81A3925C2738C8240F155FDEB6AA384C7896B
+'use strict';
+import $log from 'hlog';
+import RiClauseController from '../riClause.controller'
+
+class RiClauseFormViewController extends RiClauseController {
+    constructor(riClauseFormViewService, dataService, $state, riClauseDomain, $stateParams, $q, $scope, $location, $timeout, riClauseService, messageDialogBoxService) {
+        super("riClauseFormView", riClauseService, dataService, $state, riClauseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        this.scope = $scope;
+        this.location = $location;
+        this.riClauseFormViewService = riClauseFormViewService;
+        let self = this;
+
+        this.commentLoading = false;
+        let editable = document.getElementById('clauseMemo');
+        editable.addEventListener('input', () => { this.updateClauseCommentsText(); });
+
+        if (this.domain.newRecord) {
+            this.changeRecordTo(this.getNewRiClauseRecord())
+        } else {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        }
+
+        $scope.$on('RI_CLAUSE_RECORD_CHANGED', function (event, arg) {
+            if(self.domain.newRecord) {
+                self.changeRecordTo(self.getNewRiClauseRecord())
+            } else {
+                self.changeRecordTo(self.domain.currentSelectedRecord);
+            }
+        });
+        
+        $scope.$on('SAVE_RI_CLAUSE_CHANGES', (event) => {
+            this.saveData();
+        });
+    }
+
+    changeRecordTo(record) {
+        this.timeout(() => {
+            this.record = angular.copy(record);
+            if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+                this.domain.isScreenReadOnly = false;
+            } else {
+                this.domain.isScreenReadOnly = true;
+            }
+            this.initializeAttachmentBar();
+            this.loadClauseComments();
+        }, 0);
+    }
+
+    updateClauseCommentsText() {
+        if(!this.commentLoading && $('#clauseMemo').html() != this.record.clauseCommentsText) {
+            this.record.clauseCommentsUpdated = true;
+            this.record.clauseCommentsText = $('#clauseMemo').html();
+            setTimeout(() => { this.dataModified(); }, 0);
+        }
+    }
+
+    loadClauseComments() {
+        $('#clauseMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
+        if (this.record && !this.record.clauseCommentsUpdated) {
+            let clauseCommentsRequestDto = {
+                "moduleType":   "RI",
+                "rStatus":      "A",
+                "mtsn":         this.record.clauseMtsn,
+                "businessUnit": this.record.businessUnit
+            };
+            if (clauseCommentsRequestDto.mtsn != null && clauseCommentsRequestDto.mtsn != 0) {
+                this.riClauseFormViewService.getMemoText( clauseCommentsRequestDto ).then( data => {
+                    if(data.message) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.commentLoading = true;
+                        this.record.clauseCommentsUpdated = false;
+                        this.record.clauseCommentsText = data.memoHtml;
+                        $('#clauseMemo').html(data.memoHtml);
+                        setTimeout(() => { this.commentLoading = false; }, 300);
+                    }
+                });
+            } else {
+                this.record.clauseCommentsUpdated = false;
+                this.record.clauseCommentsText = '';
+                $('#clauseMemo').html('');
+            }
+        }
+    }
+        
+    getNewRiClauseRecord() {
+        return {
+            businessUnit: this.userData.businessUnit
+        }
+    }
+
+    initializeAttachmentBar() {
+        this.clauseAttachmentSettings = {
+            "isViewOnly":          this.domain.isScreenReadOnly,
+            "moduleType":          "RI",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.record.attachmentGrp,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.clauseAttachmentSettings);
+    }
+
+    validationCheck(){
+        return false;
+    }
+
+    saveClauseAttachment(attachmentGrp) {
+        this.record.attachmentGrp = attachmentGrp;
+        this.dataModified();
+    }
+
+    saveData(){
+        if (this.validationCheck()) {
+            return;
+        }
+        let params = {
+            riClauseRecord: {
+                ...this.record
+            },
+            isNew: this.domain.newRecord
+        };
+
+        this.riClauseFormViewService.saveOrUpdateRecord(params).then(data => {
+            if(data.message){
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.riClauseRecord){
+                this.domain.currentSelectedRecord = data.riClauseRecord;
+                let index = this.domain.originalGridData.findIndex(item => item.clauseCode == this.domain.currentSelectedRecord.clauseCode);
+                if(index != -1) {
+                    this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
+                } else {
+                    this.domain.originalGridData.push(this.domain.currentSelectedRecord);
+                }
+
+                index = this.domain.originalGridDataResults.findIndex(item => item.clauseCode == this.domain.currentSelectedRecord.clauseCode);
+                if(index != -1) {
+                    this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
+                } else {
+                    this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
+                }
+                this.domain.createMapSource();
+                this.clearFlags();
+                this.Scope.$broadcast('RI_CLAUSE_RECORD_CHANGED');
+            }
+        })
+    }
+}
+
+export default RiClauseFormViewController;
