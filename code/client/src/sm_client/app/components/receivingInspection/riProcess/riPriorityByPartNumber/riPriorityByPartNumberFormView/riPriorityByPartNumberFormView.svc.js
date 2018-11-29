@@ -1,4 +1,4 @@
-// LINT_TAG 5D121DCC771C144DAD76B8FA64A6151C041C6AE589A465A64CB8880A35ADD042
+// LINT_TAG 9DC38FA2A17FC72697D02388CB556A657ADE837E992E80142B647F8F929C4707
 'use strict';
 
 class RiPriorityByPartNumberFormViewService {
@@ -7,7 +7,7 @@ class RiPriorityByPartNumberFormViewService {
     }
 
     saveOrUpdateRiPriority(params) {
-        this.dataService.saveOrUpdateRiPriority(params).then(result => result.data);
+        return this.dataService.saveOrUpdateRiPriority(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

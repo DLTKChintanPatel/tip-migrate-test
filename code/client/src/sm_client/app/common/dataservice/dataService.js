@@ -1,4 +1,4 @@
-// LINT_TAG 686F00D06216495D9216F0F37FA4870F842F297656F369EA17B030B343AA0164
+// LINT_TAG D8FAFBE28FBB1E867CE751FD2543CFD23A914EB53B62F165093469CD9C59C28F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4452,6 +4452,10 @@ class DataService {
         return this.doPut("ri/getRiIdentRecord", params);
     }
 
+    saveRITransactList(params) {
+        return this.doPut("ri/saveRiTransactList", params);
+    }
+
     updateRiIdentificationRecord(params) {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
@@ -4464,11 +4468,11 @@ class DataService {
         return this.doPut("/ri/getRiCommonCriteriaUsageList", params);
     }
 
-    getCommCritDescriptionListsData(){
+    getCommCritDescriptionListsData() {
         return this.doPut("/ri/getCommonCritDetailDropDownInfo", params);
     }
 
-    getRiCommCritHistory(){
+    getRiCommCritHistory() {
         return this.doPut("/ri/getRiCommCritHistory", params);
     }
 
@@ -4760,6 +4764,14 @@ class DataService {
 
     updateRiRecordPriority(params) {
         return this.doPut('ri/updateRiRecordPriority', params);
+    }
+
+    getRiMaintainLocByInspList(params) {
+        return this.doPut('ri/getRiMaintainLocByInspList', params);
+    }
+
+    updateRiRecordLocation(params) {
+        return this.doPut('ri/updateRiRecordLocation', params);
     }
 
     saveRiSetup(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG EA84CECC5A8CC11DCD755200B4A1F37E647E36C8B6A0E98F66E6AA67A475790D
+// LINT_TAG AC907ED0FFB2B5435F2248F4E81B79E9906ECFB018B5FE11DA9CB5DB28C40E6
 'use strict';
 
 class RiPriorityByPartNumberListService {
@@ -20,7 +20,7 @@ class RiPriorityByPartNumberListService {
             },
             {
                 alignment: 'center',
-                dataField: 'clearDate',
+                dataField: 'clearDateText',
                 caption: lang.DATE_PRIORITY_ENDS
             },
             {

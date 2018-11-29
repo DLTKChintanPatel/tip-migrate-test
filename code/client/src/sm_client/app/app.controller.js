@@ -1,4 +1,4 @@
-// LINT_TAG B0C7B581797E5B16F8617FAFBC039019CEC0769B8FE0C3A3AF37DEAB24203392
+// LINT_TAG 4F76CF04424569849268176C91BB089B32E36730457D55340E31F83E9ABF9906
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2214,6 +2214,11 @@ class AppController extends ComponentController {
                                 "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
                                 "name": lang.RECEIVING_INSPECTION,
                                 "url": "app.receivinginspection.receivinginspectionlist"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmLocationField2'),
+                                "name": lang.MAINTAIN_LOCATION_BY_INSPECTION,
+                                "url": "app.rimaintainlocbyinspection.rimaintainlocbyinspectionquery"
                             }
                         ]
                     },
@@ -2262,6 +2267,12 @@ class AppController extends ComponentController {
                                 "name": lang.COMMON_CRITERIA,
                                 "url": "app.ricommoncriteria.ricommoncriteriaquery",
                                 "accessType": this.userData.menuAccessMap["RIfrmRICommCrit70"] ? this.userData.menuAccessMap["RIfrmRICommCrit70"].accessType : "N"
+                            },
+                            {
+                                "isVisible": true,//this.userCanViewPage('RIfrmRICommCrit70'),
+                                "name": lang.CLAUSE,
+                                "url": "app.riclause.riclausequery",
+                                //"accessType": this.userData.menuAccessMap["RIfrmRICommCrit70"] ? this.userData.menuAccessMap["RIfrmRICommCrit70"].accessType : "N"
                             }
                         ]
                     }]

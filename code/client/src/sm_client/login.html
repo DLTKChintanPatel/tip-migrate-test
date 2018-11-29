@@ -212,7 +212,8 @@ License: You must have a valid license purchased only from themeforest(the above
 								console.log('showDashboard: ' + result.showDashboard);
 								
 								let url = new URL(window.location.href);
-								url.pathname = "/index.spa.html";
+								let pathName = url.pathname.replace("login", "index.spa");
+								url.pathname = pathName;
 								url.hash = "#!/app/transfer";
 								window.location.replace(url.href);
 								

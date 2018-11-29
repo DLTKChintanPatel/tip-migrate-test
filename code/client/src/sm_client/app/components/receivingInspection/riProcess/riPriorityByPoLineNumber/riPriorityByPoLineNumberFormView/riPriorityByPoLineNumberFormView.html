@@ -8,13 +8,13 @@
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].PO_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.poNumber" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()"/>
+            <input type="text" class="form-control" ng-model="vm.record.poNumber" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" maxlength="16" capitalize="true"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
-            <input type="number" step="1" class="form-control" ng-model="vm.record.lineNumber" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()"/>
+            <input type="number" step="1" class="form-control" ng-model="vm.record.lineNumber" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;"/>
         </div>
     </div>
     <div class="row equal-margin">

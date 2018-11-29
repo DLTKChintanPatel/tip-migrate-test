@@ -1,7 +1,8 @@
-// LINT_TAG 7D08D85448CF1904C725F48CFE6CD2BC18A679556D727CCAA75E85FD11EAEDF2
+// LINT_TAG FAC088EB6ED5AE9CE52E7EE6E0FC6E230D7E01BD864250EF654129293A0BB8D4
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
+import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberController {
     constructor(riPriorityByPartNumberQueryService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPartNumberService, messageDialogBoxService) {
@@ -10,6 +11,7 @@ class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberContro
         this.location = $location;
         this.riPriorityByPartNumberQueryService = riPriorityByPartNumberQueryService;
         this.parentScope = $scope.$parent.$parent;
+        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
     } 
 
     clearQuery(){
@@ -26,12 +28,12 @@ class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberContro
         };
         this.riPriorityByPartNumberQueryService.getRiPriorityList( params )
             .then( data => {
-                $log.info( 'riPriorityByPartNumberList: ', data );
+                $log.info( 'riPriorityList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let modifiedData = data.riPriorityByPartNumberList.map(row => {
+                    let modifiedData = data.riPriorityList.map(row => {
                         this.convertDataForUI(row);
                         return row;
                     });
@@ -42,6 +44,18 @@ class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberContro
                     this.$state.go('app.riprioritybypartnumber.riprioritybypartnumberlist');
                 }
             } );
+    }
+
+    partNumberFindFormGridClickOK ( rows ) {
+        angular.element('#partNumberQuery').modal('hide');
+        if ( rows && rows.length > 0 ) {
+            this.domain.query.partNumber = rows[0].partNumber;
+        }
+    }
+
+    openPartNumberFindForm () {
+        angular.element('#partNumberQuery').modal('show')
+        openPartNumberFindForm(this, false);
     }
   
 }

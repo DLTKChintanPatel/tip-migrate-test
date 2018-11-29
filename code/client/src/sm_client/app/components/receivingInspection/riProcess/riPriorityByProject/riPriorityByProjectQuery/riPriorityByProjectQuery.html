@@ -4,7 +4,15 @@
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vm.vari[0].PROJECT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.query.project"/>
+                    <div class="input-group add-on" style="width: 100%;">
+                        <input type="text" class="form-control" list="projectMRUList" ng-model="vm.domain.query.project" capitalize="true"/>
+                        <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                        <datalist id="projectMRUList">
+                            <option ng-repeat="mruData in vm.projectMRUValues" value="{{mruData}}"></option>
+                        </datalist>
+                    </div>
                 </div>
             </div>
             <div class="row equal-margin">
@@ -17,8 +25,10 @@
         <div class="col-sm-6">
             <div class="pull-right">
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.query()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
+
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>

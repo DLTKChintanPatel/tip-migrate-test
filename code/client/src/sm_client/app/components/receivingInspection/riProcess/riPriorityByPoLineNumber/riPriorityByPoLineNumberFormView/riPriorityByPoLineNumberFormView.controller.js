@@ -1,4 +1,4 @@
-// LINT_TAG C4EA6E4182C449CBD6D4ED4DEAF506FE32F1E86E9B30CD52A8F86AC9F847FAF5
+// LINT_TAG 5A953CAAD0752F45C53BB804E50AB2E284447ABE8D3B308C089A890799A80E3B
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller'
@@ -16,9 +16,13 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
-
+        
         $scope.$on('RI_PRIORITY_BY_PO_LINE_NUMBER_RECORD_CHANGED', function (event, arg) {
-            self.changeRecordTo(self.domain.currentSelectedRecord);
+            if(self.domain.newRecord) {
+                self.changeRecordTo(self.getNewRiPriorityByPoLineNumberRecord())
+            } else {
+                self.changeRecordTo(self.domain.currentSelectedRecord);
+            }
         });
         
         $scope.$on('SAVE_RI_PRIORITY_BY_PO_LINE_NUMBER_CHANGES', (event) => {
@@ -28,8 +32,9 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
         
     getNewRiPriorityByPoLineNumberRecord() {
         return {
-            poNumber:"fdasfga",
-            businessUnit: this.userData.businessUnit
+            poNumber: null,
+            businessUnit: this.userData.businessUnit,
+            clearDate: new Date()
         }
     }
 
@@ -45,11 +50,22 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
     }
 
     validationCheck(){
-        return false;
+        let isValid = true;
+        if(!this.record.poNumber && this.domain.newRecord) {
+            let warningMessage = this.vari[0]['PLEASE_ENTER_A_PO_NUMBER'] ? this.vari[0]['PLEASE_ENTER_A_PO_NUMBER'] : 'PLEASE_ENTER_A_PO_NUMBER';
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            isValid = false;
+        } else if(!this.record.lineNumber && this.domain.newRecord) {
+            let warningMessage = this.vari[0]['PLEASE_ENTER_A_PO_LINE_NUMBER'] ? this.vari[0]['PLEASE_ENTER_A_PO_LINE_NUMBER'] : 'PLEASE_ENTER_A_PO_LINE_NUMBER';
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            isValid = false;
+        }
+
+        return isValid;
     }
 
     saveData(){
-        if (this.validationCheck()) {
+        if (!this.validationCheck()) {
             return;
         }
         let params = {
@@ -61,7 +77,7 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.riPriorityByPoLineNumberRecord){
+            } else if (data.riPriorityRecord){
                 this.domain.currentSelectedRecord = data.riPriorityRecord;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
                 let index = this.domain.originalGridData.findIndex(item => item.poNumber == this.domain.currentSelectedRecord.poNumber);
@@ -82,6 +98,24 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
                 this.clearFlags();
             }
         })
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG BB2D09542C6E2B1B8E328D7191E74FB929AC6E2DEBC4CA9720433901326FE912
+// LINT_TAG F75AD0035315ED0F22CB926D9BD7A87D3010FCE243F33CCCA6B27BD8DC7A94F3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -42,7 +42,7 @@ class RiPriorityByPoLineNumberController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if(this.userData.menuAccessMap.RIfrmRiPriorityPo23 && this.userData.menuAccessMap.RIfrmRiPriorityPo23.accessType == 'E' && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && (this.domain.newRecord || (this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit))) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -128,6 +128,7 @@ class RiPriorityByPoLineNumberController extends ComponentController {
     createNewRiPriorityByPoLineNumber() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
+        this.Scope.$broadcast('RI_PRIORITY_BY_PO_LINE_NUMBER_RECORD_CHANGED');
         this.$state.go('app.riprioritybypolinenumber.riprioritybypolinenumberformview');
     }
 
@@ -150,11 +151,13 @@ class RiPriorityByPoLineNumberController extends ComponentController {
     }
 
     convertDataForUI(item) {
-
+        item.clearDateText = item.clearDate;
+        item.clearDate = new Date(item.clearDate);
     }
 
     copyAndConvertDataForServer(item) {
         let newItem = angular.copy(item);
+        newItem.clearDate = this.dateToFrmtDateDetailed(item.clearDate);
         delete newItem.addedByName;
         delete newItem.editByName;
         return newItem;

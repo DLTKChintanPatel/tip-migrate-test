@@ -1,7 +1,8 @@
-// LINT_TAG 5B05C95FF6FA015555221D47E1C723DFA6E7ABE92F42AF506B30FF0798D341FA
+// LINT_TAG C7BDE3296BEBF32EF6E5C2D939BF5329682C5D6CF37235236BC1EB731ACF976D
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
+import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberController {
     constructor(riPriorityByPartNumberFormViewService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPartNumberService, messageDialogBoxService) {
@@ -18,7 +19,11 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
         }
 
         $scope.$on('RI_PRIORITY_BY_PART_NUMBER_RECORD_CHANGED', function (event, arg) {
-            self.changeRecordTo(self.domain.currentSelectedRecord);
+            if(self.domain.newRecord) {
+                self.changeRecordTo(self.getNewRiPriorityByPartNumberRecord())
+            } else {
+                self.changeRecordTo(self.domain.currentSelectedRecord);
+            }
         });
         
         $scope.$on('SAVE_RI_PRIORITY_BY_PART_NUMBER_CHANGES', (event) => {
@@ -28,7 +33,8 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
         
     getNewRiPriorityByPartNumberRecord() {
         return {
-            partNumber: "",
+            partNumber: null,
+            clearDate: new Date(),
             businessUnit: this.userData.businessUnit
         }
     }
@@ -45,11 +51,18 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
     }
 
     validationCheck(){
-        return false;
+        let isValid = true;
+        if(!this.record.partNumber && this.domain.newRecord) {
+            let warningMessage = this.vari[0]['PARTNUM_REQUIRED'] ? this.vari[0]['PARTNUM_REQUIRED'] : 'PARTNUM_REQUIRED';
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            isValid = false;
+        }
+
+        return isValid;
     }
 
     saveData(){
-        if (this.validationCheck()) {
+        if (!this.validationCheck()) {
             return;
         }
         let params = {
@@ -61,7 +74,7 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.riPriorityByPartNumberRecord){
+            } else if (data.riPriorityRecord){
                 this.domain.currentSelectedRecord = data.riPriorityRecord;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
                 let index = this.domain.originalGridData.findIndex(item => item.partNumber == this.domain.currentSelectedRecord.partNumber);
@@ -82,6 +95,37 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
                 this.clearFlags();
             }
         })
+    }
+
+    partNumberFindFormGridClickOK ( rows ) {
+        angular.element('#partNumberQuery').modal('hide');
+        if ( rows && rows.length > 0 ) {
+            this.record.partNumber = rows[0].partNumber;
+            this.dataModified();
+        }
+    }
+
+    openPartNumberFindForm () {
+        angular.element('#partNumberQuery').modal('show')
+        openPartNumberFindForm(this, false);
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

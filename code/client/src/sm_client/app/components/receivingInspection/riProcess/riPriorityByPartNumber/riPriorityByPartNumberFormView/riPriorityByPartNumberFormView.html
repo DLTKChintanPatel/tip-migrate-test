@@ -6,9 +6,9 @@
         </div>
     </div>
     <div class="row equal-margin">
-        <div class="col-md-6 col-sm-12">
+        <div class="col-md-6 col-sm-12 has-feedback">
             <label>{{vm.vari[0].PART_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" ng-change="vm.dataModified()"/>
+            <input type="text" class="form-control" ng-model="vm.record.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" ng-change="vm.dataModified()" capitalize="true"/><span ng-click="vm.openPartNumberFindForm()" ng-hide="!vm.domain.newRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
     <div class="row equal-margin">
@@ -43,3 +43,5 @@
     </div>
 
 </div>
+
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>

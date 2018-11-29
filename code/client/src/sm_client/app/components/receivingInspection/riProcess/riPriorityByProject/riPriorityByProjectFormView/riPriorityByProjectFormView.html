@@ -6,9 +6,9 @@
         </div>
     </div>
     <div class="row equal-margin">
-        <div class="col-sm-12 col-md-6">
+        <div class="col-sm-12 col-md-6 has-feedback">
             <label>{{vm.vari[0].PROJECT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.project" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" ng-change="vm.dataModified()"/>
+            <input type="text" class="form-control" ng-model="vm.record.project" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" ng-change="vm.dataModified()" capitalize="true"/><span ng-click="vm.openProjectFindForm()" ng-hide="!vm.domain.newRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
     <div class="row equal-margin">
@@ -42,3 +42,5 @@
         </div>
     </div>
 </div>
+
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
