@@ -1,4 +1,4 @@
-// LINT_TAG 9F6A426B23A440AB781202CEFE25A7550A2DC064A6967EDD2CDB1AD03E6CE52D
+// LINT_TAG F4039C6AC4CA19F4CCB0CEC9128DFC4FD330C2D094353019F53467B1ACCBD599
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -29,7 +29,7 @@ class AppController extends ComponentController {
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
 
-        this.module = ["AC", "AM", "CA", "CH", "DM", "GT", "IP", "NC", "SN", "SPC", "SM", "TM"];
+        this.module = ["AC", "AM", "CA", "CH", "DM", "GT", "IP", "MD", "NC", "SN", "SPC", "SM", "TM"];
         this.selectedModule = this.module[0];
 
         this.getFavoriteTreeView = function (selectedModule) {
@@ -1077,7 +1077,7 @@ class AppController extends ComponentController {
         gridConfig.keyExpr = "keyId";
         gridConfig.parentIdExpr = "parentID";
         gridConfig.showRowLines = true;
-
+        gridConfig.autoExpandAll = true;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
         };
@@ -1103,7 +1103,7 @@ class AppController extends ComponentController {
     getFavoriteGridColumns(lang) {
         let columns = [
             {
-                "dataField": "menuHeading",
+                "dataField": "name",
                 "caption": "MenuItem",
                 "alignment": "center",
                 "allowEditing": false
@@ -1176,24 +1176,26 @@ class AppController extends ComponentController {
     }
 
     getDefaultFavoriteMenu() {
-        this.favorite.acMenu = this.getACMenu(this.vari[0]);
-        this.favorite.amMenu = this.getAMMenu(this.vari[0]);
-        this.favorite.caMenu = this.getCAMenu(this.vari[0]);
-        this.favorite.chMenu = this.getCHMenu(this.vari[0]);
-        this.favorite.dmMenu = this.getDMMenu(this.vari[0]);
-        this.favorite.gtMenu = this.getGTMenu(this.vari[0]);
-        this.favorite.ipMenu = this.getIPMenu(this.vari[0]);
-        this.favorite.ncMenu = this.getNCMenu(this.vari[0]);
-        this.favorite.smMenu = this.getSMMenu(this.vari[0]);
-        this.favorite.snMenu = this.getSNMenu(this.vari[0]);
-        this.favorite.spcMenu = this.getSPCMenu(this.vari[0]);
-        this.favorite.tmMenu = this.getTMMenu(this.vari[0]);
+        this.favorite.acMenu = this.getACMenu();
+        this.favorite.amMenu = this.getAMMenu();
+        this.favorite.caMenu = this.getCAMenu();
+        this.favorite.chMenu = this.getCHMenu();
+        this.favorite.dmMenu = this.getDMMenu();
+        this.favorite.gtMenu = this.getGTMenu();
+        this.favorite.ipMenu = this.getIPMenu();
+        this.favorite.ncMenu = this.getNCMenu();
+        this.favorite.smMenu = this.getSMMenu();
+        this.favorite.snMenu = this.getSNMenu();
+        this.favorite.spcMenu = this.getSPCMenu();
+        this.favorite.tmMenu = this.getTMMenu();
+        this.favorite.mdMenu = this.getMDMenu();
     }
 
-    isAccessForMenuItem(isAMIAccess, url) {
-        if (isAMIAccess) {
+    isAccessForMenuItem(clickedItem) {
+        if (clickedItem.isAMIAccess) {
             console.log("You have permission to launch the selected link!");
-            this.$state.go(url);
+            this.$state.go(clickedItem.url);
+            this.updateOpenItems(clickedItem);
             return true;
         } else {
             console.log("You don't have permission to launch the selected link!");
@@ -1204,633 +1206,117 @@ class AppController extends ComponentController {
         }
     }
 
-    getTMMenu(lang) {
-        return [{
-            "keyId": 1,
-            "menuHeading": lang.PROCESS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 2,
-            "menuHeading": lang.REPORTS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 3,
-            "menuHeading": lang.ADMINISTRATION,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 4,
-            "menuHeading": lang.SET_UP,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }];
+    getMDMenu() {
+        let menu = this.getMasterDataManagement(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
     }
 
-    getSPCMenu(lang) {
-        return [{
-            "keyId": 1,
-            "menuHeading": lang.PROCESS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 2,
-            "menuHeading": lang.REPORTS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 3,
-            "menuHeading": lang.ADMINISTRATION,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 4,
-            "menuHeading": lang.SET_UP,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }];
+    getTMMenu() {
+        let menu = this.getTrainingManagement(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
     }
 
-    getSNMenu(lang) {
-        return [{
-            "keyId": 1,
-            "menuHeading": lang.PROCESS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 2,
-            "menuHeading": lang.SERIALNUM_ASSIGNMENT,
-            "markedFavorite": false,
-            "url": "serialassign",
-            "isAMIAccess": this.userCanViewPage('SNfrmGSerialAssignments5'),
-            "parentID": 1,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 3,
-            "menuHeading": lang.REPORTS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 4,
-            "menuHeading": lang.ADMINISTRATION,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 5,
-            "menuHeading": lang.CODE_MAINTENANCE,
-            "markedFavorite": false,
-            "parentID": 4,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 6,
-            "menuHeading": lang.SPECIFIC_INSTRUCTIONS,
-            "markedFavorite": false,
-            "url": "app.codemaintenance.specificinstruction.specificinstructionquery",
-            "isAMIAccess": this.userCanViewPage('SNfrmSnSpecInstruct218'),
-            "parentID": 5,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 7,
-            "menuHeading": lang.GENERAL,
-            "markedFavorite": false,
-            "parentID": 4,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 8,
-            "menuHeading": lang.SET_UP,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 9,
-            "menuHeading": lang.SUPPLIER_CATEGORY,
-            "markedFavorite": false,
-            "url": "app.suppliercategory",
-            "isAMIAccess": this.userCanViewPage('SNfrmSnSetup482'),
-            "parentID": 8,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 10,
-            "menuHeading": lang.SUPPLIER_LETTER_TYPE,
-            "markedFavorite": false,
-            "url": "app.suppliermanagement.suppliercommadmin.letterlist",
-            "isAMIAccess": true,//TODO: need to update
-            "parentID": 8,
-            "checkBoxVisible": true
-        }];
+    getSPCMenu() {
+        let menu = this.getStatisticalProcessControl(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
     }
 
-    getSMMenu(lang) {
-        return [{
-            "keyId": 1,
-            "menuHeading": lang.PROCESS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 2,
-            "menuHeading": lang.BID_CALCULATOR,
-            "markedFavorite": false,
-            "url": "app.suppliermanagement.bidcalculator",
-            "isAMIAccess": this.userCanViewPage('SRfrmSRBidCalc3'),
-            "parentID": 1,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 3,
-            "menuHeading": lang.LETTER_DISTRIBUTION,
-            "markedFavorite": false,
-            "url": "app.suppliermanagement.letterdistribution",
-            "isAMIAccess": this.userCanViewPage('SRfrmSRMonthlyLetter35'),
-            "parentID": 1,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 4,
-            "menuHeading": lang.PROCESS_MONTHLY_RESULTS,
-            "markedFavorite": false,
-            "url": "app.processmonthlyresults.receivingdelivery",
-            "isAMIAccess": this.userCanViewPage('SRfrmCalcRating3'),
-            "parentID": 1,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 5,
-            "menuHeading": lang.SM,
-            "markedFavorite": false,
-            "url": "app.suppliermaster.supplierquery",
-            "isAMIAccess": this.userCanViewPage('SRfrmSupplier3'),
-            "parentID": 1,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 6,
-            "menuHeading": lang.SM_SUPPLIER_RECOVERY,
-            "markedFavorite": false,
-            "url": "app.suppliermanagement.supplierrecovery",
-            "isAMIAccess": this.userCanViewPage('SRfrmSrSupplierRecovery3'),
-            "parentID": 1,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 7,
-            "menuHeading": lang.VIEW_MONTHLY_RESULTS,
-            "markedFavorite": false,
-            "url": "app.suppliermanagement.viewmonthlyresults.suppliergridview",
-            "isAMIAccess": this.userCanViewPage('SRfrmViewMonthly3'),
-            "parentID": 1,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 8,
-            "menuHeading": lang.REPORTS,
-            "markedFavorite": false,
-            "parentID": 1,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 9,
-            "menuHeading": lang.ADMINISTRATION,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 10,
-            "menuHeading": lang.CODE_MAINTENANCE,
-            "markedFavorite": false,
-            "parentID": 9,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 11,
-            "menuHeading": lang.CAPABILITY_CODE,
-            "markedFavorite": false,
-            "url": "app.codemaintenance.capabilitycode",
-            "isAMIAccess": this.userCanViewPage('SRfrmSrPCodeStatus467'),
-            "parentID": 10,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 12,
-            "menuHeading": lang.QUALITATIVE_INDICATOR,
-            "markedFavorite": false,
-            "url": "app.codemaintenance.qualitativeindicator",
-            "isAMIAccess": true,//TODO: need to update
-            "parentID": 10,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 13,
-            "menuHeading": lang.SUPPLIER_TYPE,
-            "markedFavorite": false,
-            "url": "app.codemaintenance.suppliertype",
-            "isAMIAccess": true,//TODO: need to update
-            "parentID": 10,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 14,
-            "menuHeading": lang.SM_SUPPLIER_STATUS,
-            "markedFavorite": false,
-            "url": "app.codemaintenance.supplierstatus",
-            "isAMIAccess": this.userCanViewPage('SRfrmSrStatus467'),
-            "parentID": 10,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 15,
-            "menuHeading": lang.SURVEY_APPROVAL_CLASS,
-            "markedFavorite": false,
-            "url": "app.codemaintenance.surveyapproval",
-            "isAMIAccess": this.userCanViewPage('SRfrmGApprClass467'),
-            "parentID": 10,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 16,
-            "menuHeading": lang.GENERAL,
-            "markedFavorite": false,
-            "parentID": 9,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 17,
-            "menuHeading": lang.SET_UP,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 18,
-            "menuHeading": lang.SUPPLIER_CATEGORY,
-            "markedFavorite": false,
-            "url": "app.suppliercategory",
-            "isAMIAccess": this.userCanViewPage('SRfrmSrSetup468'),
-            "parentID": 17,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 19,
-            "menuHeading": lang.SUPPLIER_LETTER_TYPE,
-            "markedFavorite": false,
-            "url": "app.suppliermanagement.suppliercommadmin.letterlist",
-            "isAMIAccess": true,//TODO: need to update
-            "parentID": 17,
-            "checkBoxVisible": true
-        }];
+    getSNMenu() {
+        let menu = this.getConfigurationManagement(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
     }
 
-    getNCMenu(lang) {
-        return [{
-            "keyId": 1,
-            "menuHeading": lang.PROCESS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 2,
-            "menuHeading": lang.NONCONFORMANCE,
-            "markedFavorite": false,
-            "url": "app.nonconformance.nclist",
-            "isAMIAccess": true,//TODO: need to update
-            "parentID": 1,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 3,
-            "menuHeading": lang.REPORTS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 4,
-            "menuHeading": lang.ADMINISTRATION,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 5,
-            "menuHeading": lang.SET_UP,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }];
+    getSMMenu() {
+        let menu = this.getSupplierManagement(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
     }
 
-    getIPMenu(lang) {
-        return [{
-            "keyId": 1,
-            "menuHeading": lang.PROCESS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 2,
-            "menuHeading": lang.REPORTS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 3,
-            "menuHeading": lang.ADMINISTRATION,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 4,
-            "menuHeading": lang.CODE_MAINTENANCE,
-            "markedFavorite": false,
-            "parentID": 3,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 5,
-            "menuHeading": lang.GENERAL,
-            "markedFavorite": false,
-            "parentID": 3,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 6,
-            "menuHeading": lang.COMMODITY_TO_COMMON_RELATION,
-            "markedFavorite": false,
-            "url": "app.ipcommoditytocommonrelation.commoditytocommonquery",
-            "isAMIAccess": this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
-            "parentID": 5,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 7,
-            "menuHeading": lang.COMMON_CRITERIA,
-            "markedFavorite": false,
-            "url": "app.ipcommoncriteria.ipcommoncriteriaquery",
-            "isAMIAccess": this.userCanViewPage('IPfrmIpCommCrit121'),
-            "parentID": 5,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 8,
-            "menuHeading": lang.FAI_INSPECT,
-            "markedFavorite": false,
-            "url": "app.fai.faiquery",
-            "isAMIAccess": this.userCanViewPage('IPfrmIpFirstReceipt121'),
-            "parentID": 5,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 9,
-            "menuHeading": lang.OPERATION_COMMON_RELATION,
-            "markedFavorite": false,
-            "url": "app.operationtocommonrelation.operationtocommonquery",
-            "isAMIAccess": this.userCanViewPage('IPfrmIpOperationToCrit121'),
-            "parentID": 5,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 10,
-            "menuHeading": lang.PART_GROUP_TO_COMMON_RELATION,
-            "markedFavorite": false,
-            "url": "app.partgrouptocommonrelation.partgrouptocommonquery",
-            "isAMIAccess": this.userCanViewPage('IPfrmIpPgrpToCrit121'),
-            "parentID": 5,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 11,
-            "menuHeading": lang.PROCESS_TO_COMMON_RELATION,
-            "markedFavorite": false,
-            "url": "app.processtocommonrelation.processtocommonquery",
-            "isAMIAccess": this.userCanViewPage('IPfrmIpProcessToCrit121'),
-            "parentID": 5,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 12,
-            "menuHeading": lang.SPECIFIC_CRITERIA,
-            "markedFavorite": false,
-            "url": "app.specificcriteria.specificcriteriaquery",
-            "isAMIAccess": this.userCanViewPage('IPfrmIpCriteria121'),
-            "parentID": 5,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 13,
-            "menuHeading": lang.SET_UP,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }];
+    getNCMenu() {
+        let menu = this.getNonconformance(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
     }
 
-    getGTMenu(lang) {
-        return [{
-            "keyId": 1,
-            "menuHeading": lang.PROCESS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 2,
-            "menuHeading": lang.REPORTS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 3,
-            "menuHeading": lang.ADMINISTRATION,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 4,
-            "menuHeading": lang.SET_UP,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }];
+    getIPMenu() {
+        let menu = this.getInProcessInspection(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
     }
 
-    getDMMenu(lang) {
-        return [{
-            "keyId": 1,
-            "menuHeading": lang.PROCESS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 2,
-            "menuHeading": lang.DOCUMENT_MANAGEMENT,
-            "markedFavorite": false,
-            "url": "#",//TODO: need to update
-            "isAMIAccess": true,//TODO: need to update
-            "parentID": 1,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 3,
-            "menuHeading": lang.REPORTS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 4,
-            "menuHeading": lang.ADMINISTRATION,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 5,
-            "menuHeading": lang.CODE_MAINTENANCE,
-            "markedFavorite": false,
-            "parentID": 4,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 6,
-            "menuHeading": lang.TASK_CODE,
-            "markedFavorite": false,
-            "url": "#",//TODO: need to update
-            "isAMIAccess": true,//TODO: need to update
-            "parentID": 5,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 7,
-            "menuHeading": lang.GENERAL,
-            "markedFavorite": false,
-            "parentID": 4,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 8,
-            "menuHeading": lang.TASK_PLAN_TEMPLATE,
-            "markedFavorite": false,
-            "url": "#",//TODO: need to update
-            "isAMIAccess": true,//TODO: need to update
-            "parentID": 7,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 9,
-            "menuHeading": lang.SET_UP,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }];
+    getGTMenu() {
+        let menu = this.getGageTool(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
     }
 
-    getCHMenu(lang) {
-        return [{
-            "keyId": 1,
-            "menuHeading": lang.PROCESS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 2,
-            "menuHeading": lang.REPORTS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 3,
-            "menuHeading": lang.ADMINISTRATION,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 4,
-            "menuHeading": lang.SET_UP,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }];
+    getDMMenu() {
+        let menu = this.getDocumentManagement(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
     }
 
-    getCAMenu(lang) {
-        return [{
-            "keyId": 1,
-            "menuHeading": lang.PROCESS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 2,
-            "menuHeading": lang.CORRECTIVE_ACTION,
-            "markedFavorite": false,
-            "url": "app.correctiveaction.calist",
-            "isAMIAccess": true,//TODO: need to update
-            "parentID": 1,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 3,
-            "menuHeading": lang.REPORTS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 4,
-            "menuHeading": lang.ADMINISTRATION,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 5,
-            "menuHeading": lang.SET_UP,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }];
+    getCHMenu() {
+        let menu = this.getComplaintHandling(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
     }
 
-    getAMMenu(lang) {
-        return [{
-            "keyId": 1,
-            "menuHeading": lang.PROCESS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 2,
-            "menuHeading": lang.AUDIT_MANAGEMENT,
-            "markedFavorite": false,
-            "url": "app.auditprocess.auditlist",
-            "isAMIAccess": this.userCanViewPage('AMfrmAMAudit384'),
-            "parentID": 1,
-            "checkBoxVisible": true
-        }, {
-            "keyId": 3,
-            "menuHeading": lang.REPORTS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 4,
-            "menuHeading": lang.ADMINISTRATION,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 5,
-            "menuHeading": lang.SET_UP,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }];
+    getCAMenu() {
+        let menu = this.getCorrectiveAction(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
     }
+
+    getAMMenu() {
+        let menu = this.getAuditManagement(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
+    }
+
+    buildFavoritesMenu( acMenu ) {
+        let acFavs = [];
+        let keyId = 1;
+        for( let i = 0; i < acMenu.length; i++ ) {
+            let parentId = 0;
+            if(acMenu[i].menuName) {
+                parentId = keyId;
+                let heading = {
+                    "keyId" : keyId++,
+                    "name" : acMenu[i].menuName,
+                    "markedFavorite" : false,
+                    "parentId" : 0,
+                    "checkBoxVisible": false
+                }
+                acFavs.push( heading );
+                let menuItem = acMenu[i].ul && acMenu[i].ul[0]? acMenu[i].ul[0] : null;
+                if (menuItem) {
+                    if(menuItem.name) {
+                        parentId = keyId;
+                        let subHeading = {
+                            "keyId" : keyId++,
+                            "name" : menuItem.name,
+                            "markedFavorite" : false,
+                            "parentId" : parentId,
+                            "checkBoxVisible": false
+                        }
+                        acFavs.push( subHeading );
+                    }
+                    if(menuItem.li) {
+                        for( let j = 0; j < menuItem.li.length; j++ ) {
+                            let rowItem = {
+                                "keyId": keyId++,
+                                "name": menuItem.li[j].name,
+                                "markedFavorite": false,
+                                "url": menuItem.li[j].url,
+                                "isAMIAccess": (menuItem.li[j].accessType == "E" || menuItem.li[j].accessType == "V")? true : false,
+                                "parentID": parentId,
+                                "checkBoxVisible": true
+                            }
+                            acFavs.push( rowItem );
+                        }
+                    }
+                }
+            } 
+        }
+        return acFavs;
+    }
+
     getACMenu(lang) {
-        return [{
-            "keyId": 1,
-            "menuHeading": lang.PROCESS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 2,
-            "menuHeading": lang.REPORTS,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 3,
-            "menuHeading": lang.ADMINISTRATION,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 4,
-            "menuHeading": lang.SET_UP,
-            "markedFavorite": false,
-            "parentID": 0,
-            "checkBoxVisible": false
-        }, {
-            "keyId": 5,
-            "menuHeading": lang.CODE_MAINTENANCE,
-            "markedFavorite": false,
-            "parentID": 3,
-            "checkBoxVisible": false
-        }];
+        let acMenu = this.getAccessControl(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(acMenu);
     }
 
     modifyOpenItemsArray(toState) {
@@ -2749,7 +2235,7 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getAccessControl(lang) {
+    getAccessControl(lang) {////
         let megaMenu = {
             "megaMenu": {
                 "heading": lang.ACCESS_CONTROL,

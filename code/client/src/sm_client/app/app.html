@@ -376,8 +376,8 @@
                         <div class="col-md-12" style="min-height: 400px;">
                             <a ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> &lt; Manage Favorites &gt; </a>
                             <ul>
-                                <li ng-repeat="fm in vm.selectedFavoriteMenu">
-                                    <a data-dismiss="modal" class="nav-link nav-toggle" ng-click="vm.isAccessForMenuItem(fm.isAMIAccess,fm.url)" href="#"> {{fm.menuHeading}} </a>
+                                <li ng-repeat="fm in vm.selectedFavoriteMenu" ng-if="fm.isAMIAccess">
+                                    <a data-dismiss="modal" class="nav-link nav-toggle" ng-click="vm.isAccessForMenuItem(fm)" href="#"> {{fm.name}} </a>
                                 </li>
                             </ul>
                         </div>
