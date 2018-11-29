@@ -1,4 +1,4 @@
-// LINT_TAG A495FAC018EE88992D2A1BDCCCAE51021C68E174176F2EF93EFFFC87DFED936B
+// LINT_TAG 25E6A2E0D7CDA715185EE242A30FCE25AFF6B760CF692F84BBFC85E193F4B7A8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -130,13 +130,122 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     updateRiSetup(scope) {
         let self = scope;
-        // self.riSetup.supplierValidate = self.lookUpUIElementById.supplier.validationType;
+
+        self.domain.riSetup.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? 'T' : 'F';
+        self.domain.riSetup.lockPoFld = self.lookUpUIElementById.poNumber.isLocked ? 'T' : 'F';
+        self.domain.riSetup.lockPoLineFld = self.lookUpUIElementById.lineNumber.isLocked ? 'T' : 'F';
+        self.domain.riSetup.lockProjectFld = self.lookUpUIElementById.wdsProject.isLocked ? 'T' : 'F';
+        self.domain.riSetup.lockContractFld = self.lookUpUIElementById.contract.isLocked ? 'T' : 'F';
+
+        self.domain.riSetup.supplierValidate = self.lookUpUIElementById.supplier.validationType;
+        self.domain.riSetup.poNumberValidate = self.lookUpUIElementById.poNumber.validationType;
+        self.domain.riSetup.commCodeValidate = self.lookUpUIElementById.commRefNum.validationType;
+        self.domain.riSetup.projectValidate = self.lookUpUIElementById.wdsProject.validationType;
+        self.domain.riSetup.contractValidate = self.lookUpUIElementById.contract.validationType;
+        self.domain.riSetup.partGroupValidate = self.lookUpUIElementById.partGroup.validationType;
+        self.domain.riSetup.hostOrderNumValidate = self.lookUpUIElementById.hostOrderNumber.validationType;
+        self.domain.riSetup.factoryValidate = self.lookUpUIElementById.factoryCode.validationType;
+        self.domain.riSetup.programValidate = self.lookUpUIElementById.programCode.validationType;
+        self.domain.riSetup.locationValidate = self.lookUpUIElementById.location.validationType;
+        self.domain.riSetup.warehouseValidate = self.lookUpUIElementById.warehouse.validationType;
+        self.domain.riSetup.supplierPartNumValidate = self.lookUpUIElementById.supplierPartNumber.validationType;
+        self.domain.riSetup.manufactrValidate = self.lookUpUIElementById.manufacturer.validationType;
+        self.domain.riSetup.salesOrdNumValidate = self.lookUpUIElementById.salesOrderNumber.validationType;
+        self.domain.riSetup.salesOrdLineNumValidate = self.lookUpUIElementById.salesOrderLineNumber.validationType;
+        self.domain.riSetup.manProcessRefValidate = self.lookUpUIElementById.mfgProcessRef.validationType;
+        self.domain.riSetup.manPartNumValidate = self.lookUpUIElementById.mfgPartNumber.validationType;
+        self.domain.riSetup.partFamilyValidate = self.lookUpUIElementById.partFamily.validationType;
+    }
+
+    loadUILayout() {
+        let self = this;
+        this.getDefaultUIConfig();
+        let params = {
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": null,
+            "typeRev": null,
+            "businessUnit": this.userData.businessUnit
+        };
+        super.loadUILayout(params).then(result => {
+            if (result && angular.isString(result.layoutObject)) {
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if (uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.RIDrawerView, uiLayoutObj.revisionView, uiLayoutObj.criticalView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.RIDrawerView, this.revisionView, this.criticalView]);
+                    if (uiLayoutObj.RIDrawerView) {
+                        this.RIDrawerView = this.mergeUiLayout(uiLayoutObj.RIDrawerView, this.RIDrawerView, allSavedElements, allDefaultElements);
+                    }
+                    if (uiLayoutObj.revisionView) {
+                        this.revisionView = this.mergeUiLayout(uiLayoutObj.revisionView, this.revisionView, allSavedElements, allDefaultElements);
+                    }
+                    if (uiLayoutObj.criticalView) {
+                        this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                    }
+                }
+            } else {
+                if (result && result.message) {
+                    $log.warn("Error from server on uiLoad: ", result.message);
+                }
+            }
+            this.assignViewDataSources(this.RIDrawerView, this.revisionView, this.criticalView);
+            let combinedArrayOfAllSection = [this.RIDrawerView, this.revisionView, this.criticalView];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            if (this.isFromRiUIConfig) {
+                this.uiConfigSetup(); //Only for NcType maintenance
+            }
+        });
     }
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        // TODO: 
+        let params = {
+            riSetup: this.domain.riSetup,
+            commentsText: this.domain.riSetup.commentsText,
+            pageHeaderText: this.domain.riSetup.pageHeaderText,
+            pageFooterText: this.domain.riSetup.pageFooterText,
+        };
+        this.dataService.saveRiSetup(params).then(res => {
+            let data = res.data;
+            if(data.message) {
+                let message = this.vari[0][data.message] ? this.vari[0][data.message]: data.message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let typeCode = null; // TODO:
+                let typeRev = null; // TODO:
+                let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
+                let revisionView = this.getViewWithoutDataSources(this.revisionView);
+                let criticalView = this.getViewWithoutDataSources(this.criticalView);
+
+                let uiLayout = {
+                    "RIDrawerView": RIDrawerView,
+                    "revisionView": revisionView,
+                    "criticalView": criticalView,
+                };
+                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+
+                params = {
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": typeCode,
+                    "typeRev": typeRev,
+                    "businessUnit": this.userData.businessUnit,
+                    "layoutObject": uiLayoutString
+                };
+                $log.info("UI Layout save obj:", params);
+                super.saveUILayout(params).then(result => {
+                    if (result.message) {
+                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        
+                    }
+                });
+            }
+        });
     }
+
 
     initUISortingOptions() {
         let self = this;
@@ -359,9 +468,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true,
                 "isDrilldown": true,
                 "drilldownClickEventName": "supplierDrillDownOpen"
             },
@@ -395,7 +504,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "maxlength": 255,
                 "bindValue": "siteCode",
                 "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
+                "isLockIconVisible": true,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
@@ -451,11 +560,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "maxlength": 255,
                 "bindValue": "poNumber",
                 "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
+                "isLockIconVisible": true,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
             {
                 "id": "releaseNum",
@@ -505,7 +614,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "maxlength": 255,
                 "bindValue": "lineNumber",
                 "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
+                "isLockIconVisible": true,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
@@ -687,9 +796,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true,
                 "isDrilldown": true,
                 "drilldownClickEventName": "commRefNumDrillDownOpen"
             },
@@ -705,11 +814,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "maxlength": 255,
                 "bindValue": "wdsProject",
                 "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
+                "isLockIconVisible": true,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true,
                 "ngClickEventName": "openProjectFindForm"
             },
             {
@@ -760,11 +869,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "maxlength": 255,
                 "bindValue": "contract",
                 "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
+                "isLockIconVisible": true,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true,
                 "ngClickEventName": "openContractFindForm"
             },
             {
@@ -963,9 +1072,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
             {
                 "id": "hostOrderNumber",
@@ -981,9 +1090,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
             {
                 "id": "partRevision",
@@ -1053,9 +1162,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true,
                 "ngClickEventName": "openFactoryFindForm"
             },
             {
@@ -1072,9 +1181,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true,
                 "ngClickEventName": "openProgramFindForm"
             },
             {
@@ -1091,9 +1200,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true,
                 "ngClickEventName": "openLocationFindForm"
             },
             {
@@ -1130,9 +1239,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true,
                 "ngClickEventName": "openWarehouseFindForm"
             },
             {
@@ -1257,9 +1366,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
             {
                 "id": "priorityRating",
@@ -1293,9 +1402,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true,
                 "isDrilldown": true,
                 "drilldownClickEventName": "manufacturerDrillDownOpen"
             },
@@ -1313,9 +1422,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
             {
                 "id": "salesOrderLineNumber",
@@ -1331,9 +1440,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
             {
                 "id": "mfgProcessRef",
@@ -1349,9 +1458,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
             {
                 "id": "mfgPartNumber",
@@ -1367,9 +1476,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
             {
                 "id": "customerNumber",
@@ -1405,9 +1514,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
         ];
     }
