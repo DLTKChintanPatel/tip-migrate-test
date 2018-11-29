@@ -1,4 +1,4 @@
-// LINT_TAG 31AA673BCBBC2163A5F979F41F76C28D64AA53CE8FD031FE1202AB955E7F9357
+// LINT_TAG EF4F79177861AE1F79A51E962A67BE05099C702572FF5A414F5DA3B65C4E3264
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -219,7 +219,7 @@ class ReceivingInspectionController extends ComponentController {
                         self.validData = false;
                         ekey = errors[key][1];
                         str = self.vari[0][ekey];
-                        dkey = self.domain.displayLabelID[key];
+                        dkey = key;
                         errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
                     } else {
                         ekey = errors[key][1];
@@ -254,7 +254,7 @@ class ReceivingInspectionController extends ComponentController {
           if (this.domain.savedDataConfirmMsgs.length) {
               let key = this.domain.savedDataConfirmMsgs[0][0];
               let ekey = this.domain.savedDataConfirmMsgs[0][1];
-              let dkey = this.domain.displayLabelID[key];
+              let dkey = key;
 
               this.domain.focusId = key;
               let createWarningMessage = this.vari[0][ekey];
