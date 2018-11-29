@@ -1,4 +1,4 @@
-// LINT_TAG CD71B6757069FC538B248A593BF75B98D459481E0D65F459AEDAE31DCC513EB8
+// LINT_TAG 978C10B967FB9044AA5276443AA3E2AAC330324666783620EE19CBBC4176DDC9
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -81,9 +81,6 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 angular.element('#warningMessRiIdent').modal('show');
             } else {
                 data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
-                data.partIsOnHold = data.partIsOnHold == 'T' ? true : false;
-                data.riRecord.autoReceiver = data.riRecord.autoReceiver == 'T' ? true : false;
-                data.riRecord.reinspect = data.riRecord.reinspect == 'T' ? true : false;
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 this.initializeUILayout();
@@ -285,7 +282,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "elementType": "uicheckbox",
                 "displayLabelID": "ON_HOLD",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec",
@@ -670,7 +667,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "elementType": "uicheckbox",
                 "displayLabelID": "AUTOMATED_RECEIVER",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -688,7 +685,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "elementType": "uicheckbox",
                 "displayLabelID": "REINSPECTION",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1499,14 +1496,31 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     updateSerialList(data) {
-        this.domain.modifiedRiIdentRec.transactList = data;
-        this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
-        this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
-        this.valueChanged();
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(true).then(res => {
+            if (res.yes) {
+                this.reinspectRecord();
+            }
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
+            angular.element('#riserialnumber').modal('hide');
+            this.valueChanged();
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                angular.element('#riserialnumber').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                this.reinspectRecord();
+            }
+        });
     }
 
     reinspectRecord() {
-        this.domain.modifiedRiIdentRec.riRecord.reinspect = true;
+        this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
+        this.criticalView.forEach(obj => {
+            if (obj.bindValue == 'reinspect') obj.isReadOnly = true;
+        });
+        this.assignUILayoutDataSources(this.criticalView);
     }
 
     openRITraceabilityModal() {
@@ -1514,9 +1528,19 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     updateTransactList(data) {
-        this.domain.modifiedRiIdentRec.transactList = angular.copy(data);
-        this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
-        this.valueChanged();
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(false).then(res => {
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
+            angular.element('#riTraceabilityModal').modal('hide');
+            this.valueChanged();
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            }
+        });
     }
 
     canAddOrRemoveTraceability() {

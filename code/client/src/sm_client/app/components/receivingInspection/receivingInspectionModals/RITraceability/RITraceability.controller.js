@@ -1,4 +1,4 @@
-// LINT_TAG 6D2E854C9EC1FCF5D8D01148795AE64AE7EF6A6028773257DE532544320F9586
+// LINT_TAG 5BD61ECF6E55F4630CAE0877F30145F18687718259FC912003B5C92BC57670FE
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -40,7 +40,6 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     clickOK() {
         this.parentscope[this.saveevent](angular.copy(this.riTraceGridData));
-        angular.element('#riTraceabilityModal').modal('hide');
     }
 
     defaultTraceable() {

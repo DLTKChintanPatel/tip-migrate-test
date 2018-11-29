@@ -1,4 +1,4 @@
-// LINT_TAG 5E5A309E61512F51D89606795B1225EB0331DB9154D5958783A5F8D48D56EEC4
+// LINT_TAG 14005A09E123414EB73D2E0CCF8C62B0678AF548A2DA6F8D5ADC419509AC0112
 'use strict';
 
 class ReceivingInspectionIdentificationService {
@@ -8,6 +8,10 @@ class ReceivingInspectionIdentificationService {
 
     getRIIdent(params) {
         return this.dataService.getRIIdent(params).then(result => result.data);
+    }
+    
+    saveRITransactList(params) {
+        return this.dataService.saveRITransactList(params).then(result => result.data);
     }
 
     getListGridColumns(lang){

@@ -1,4 +1,4 @@
-// LINT_TAG 9B0568B53AF4766037D923A50D2ED1F7DD700D26080DE016C5A976BC29E2F5CE
+// LINT_TAG 3DF3D936A146D5567049937AA556E303AC999BB461A1D756BD2FFA5BFBEE8780
 'use strict';
 
 class ReceivingInspectionService {
@@ -12,6 +12,14 @@ class ReceivingInspectionService {
 
     getRiCriteriaPreview(params) {
         return this.dataService.getRiCriteriaPreview(params).then(result => result.data);
+    }
+
+    saveRITransactList(params) {
+        return this.dataService.saveRITransactList(params).then(result => result.data);
+    }
+
+    getRiCriteriaList(params) {
+        return this.dataService.getRiCriteriaList(params).then(result =>  result.data);
     }
 
     static factory ( dataService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG C533F16F99500854CDCE46CA8E461C0ABE3B9BF8B3E4151E31BF0E75DF032E3C
+// LINT_TAG 23976CF9FDAC03538B4EE5101968AC04D6BEA9F69C503D03D3732171E0BD3F59
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
 import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
@@ -120,9 +120,6 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             this.domain.suffixFocusId = '';
             this.saveFunction = this.saveChanges;
             params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
-            params.partIsOnHold = params.partIsOnHold == true ? 'T' : 'F';
-            params.riRecord.autoReceiver = params.riRecord.autoReceiver == true ? 'T' : 'F';
-            params.riRecord.reinspect = params.riRecord.reinspect == true ? 'T' : 'F';
             let promise = this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
                 if(data.message) {
                     this.handleValidationErrors(data.message);
@@ -150,12 +147,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     RIInitiationClickOK() {
         this.domain.suffixFocusId = 'Initiation';
         let params = {
-            riRecord: this.domain.initiationData,
-            initialize: true
+            ...this.domain.initiationData,
+            serialList: this.domain.modifiedRiIdentRec.transactList,
+            initialize: true,
+            businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+            userAcceptedWarnings: this.domain.modifiedRiIdentRec.userAcceptedWarnings
         };
         this.saveFunction = this.RIInitiationClickOK;
-        params.riRecord.reinspect = params.riRecord.reinspect == true ? 'T' : 'F';
-        return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
+        return this.receivingInspectionService.getRiCriteriaList(params).then(data => {
             if (data.message) {
                 this.handleValidationErrors(data.message);
             } else {

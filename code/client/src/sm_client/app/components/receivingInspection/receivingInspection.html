@@ -52,7 +52,7 @@
 
     <div class="pull-right">
         <button class="btn btn-primary" type="button" title="{{vm.vari[0].INITIATE }}" ng-attr-title="{{vm.vari[0].INITIATE }}"
-            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.currentSelectedRI.inspStatus != 'W' || vm.domain.currentSelectedRI.inspOrigin != 'R'"
+            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.domain.currentSelectedRI.inspStatus != 'W' || vm.domain.currentSelectedRI.inspOrigin != 'R'"
             ng-click="vm.openInitiationModal()">
             <div class="fixed-length" style="width: 120px;">{{vm.vari[0].INITIATE }}</div>
         </button>

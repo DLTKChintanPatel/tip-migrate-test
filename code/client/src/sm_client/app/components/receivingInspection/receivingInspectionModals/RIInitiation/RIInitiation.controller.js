@@ -1,4 +1,4 @@
-// LINT_TAG E7C07D30545FAE7CD544DE58339C65319DF3537806F81EC84305E29776C253C9
+// LINT_TAG 97A764489EE7C50A71A36595317415B06C47078990B57B44721E0A2910EB7825
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -94,9 +94,6 @@ class RIInitiationController extends ReceivingInspectionController {
                     angular.element('#warningMessRiIdent').modal('show');
                 } else {
                     data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
-                    data.partIsOnHold = data.partIsOnHold == 'T' ? true : false;
-                    data.riRecord.autoReceiver = data.riRecord.autoReceiver == 'T' ? true : false;
-                    data.riRecord.reinspect = data.riRecord.reinspect == 'T' ? true : false;
                     this.domain.riIdentRec = data;
                     this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                     this.initializeUILayout();
@@ -121,6 +118,10 @@ class RIInitiationController extends ReceivingInspectionController {
             iitype: this.domain.currentSelectedRI.iitype,
             reinspect: this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
         };
+    }
+
+    cancelChanges(){
+        this.domain.cancelChanges();
     }
 
     getDefaultUIConfig() {
@@ -260,7 +261,7 @@ class RIInitiationController extends ReceivingInspectionController {
             },
             {
                 "id": "reinspectInitiation",
-                "elementType": "uiquerycheckbox",
+                "elementType": "uicheckbox",
                 "displayLabelID": "REINSPECTION",
                 "isVisible": true,
                 "isReadOnly": false,
@@ -330,13 +331,31 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     updateSerialList(data) {
-        this.domain.modifiedRiIdentRec.transactList = angular.copy(data);
-        this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
-        this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(true).then(res => {
+            if (res.yes) {
+                this.reinspectRecord();
+            }
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
+            angular.element('#riserialnumber').modal('hide');
+            this.valueChanged();
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                angular.element('#riserialnumber').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                this.reinspectRecord();
+            }
+        });
     }
 
     reinspectRecord() {
-        this.domain.modifiedRiIdentRec.riRecord.reinspect = true;
+        this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
+        this.criticalView.forEach(obj => {
+            if (obj.bindValue == 'reinspect') obj.isReadOnly = true;
+        });
+        this.assignUILayoutDataSources(this.criticalView);
     }
 
     openRITraceabilityModal() {
@@ -344,8 +363,19 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     updateTransactList(data) {
-        this.domain.modifiedRiIdentRec.transactList = angular.copy(data);
-        this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(false).then(res => {
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
+            angular.element('#riTraceabilityModal').modal('hide');
+            this.valueChanged();
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            }
+        });
     }
 
     canAddOrRemoveTraceability() {
