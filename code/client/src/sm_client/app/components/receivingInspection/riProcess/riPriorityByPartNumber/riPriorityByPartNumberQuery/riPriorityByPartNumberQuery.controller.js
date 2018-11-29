@@ -1,4 +1,4 @@
-// LINT_TAG 72F023D38C546BAE477187473BBA24F8AD7B222FAF5D8A8119C1D6FB574E5E07
+// LINT_TAG 1A8847774B0131E519507480826CC1E4BD01D5E75461E2E8CBC7EB1328AC242F
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
@@ -11,6 +11,7 @@ class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberContro
         this.location = $location;
         this.riPriorityByPartNumberQueryService = riPriorityByPartNumberQueryService;
         this.parentScope = $scope.$parent.$parent;
+        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
     } 
 
     clearQuery(){
