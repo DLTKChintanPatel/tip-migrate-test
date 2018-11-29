@@ -1,4 +1,4 @@
-// LINT_TAG 2579DFFB32790DAD74ACE2C34D8F6643D46CCEF960F0DC5B27C3C0EC2C75ECD
+// LINT_TAG 7A7A9B8E0E3059929BAC13C180989438BE101897631F245998FBE49255FB41D
 'use strict';
 
 class RiPriorityByProjectListService {
@@ -10,7 +10,7 @@ class RiPriorityByProjectListService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'priority',
+                dataField: 'inspPriority',
                 caption: lang.PRIORITY
             },
             {
@@ -20,12 +20,12 @@ class RiPriorityByProjectListService {
             },
             {
                 alignment: 'center',
-                dataField: 'datePrioriyEnds',
+                dataField: 'clearDateText',
                 caption: lang.DATE_PRIORITY_ENDS
             },
             {
                 alignment: 'center',
-                dataField: 'dateAddedToSystem',
+                dataField: 'dateAdded',
                 caption: lang.DATE_ADDED_TO_SYSTEM
             },
             {
@@ -40,17 +40,17 @@ class RiPriorityByProjectListService {
             },
             {
                 alignment: 'center',
-                dataField: 'dateModified',
+                dataField: 'editDate',
                 caption: lang.DATE_REVISED
             },
             {
                 alignment: 'center',
-                dataField: 'whoModified',
+                dataField: 'editBy',
                 caption: lang.REVISED_BY
             },
             {
                 alignment: 'center',
-                dataField: 'revisedByName',
+                dataField: 'editByName',
                 caption: lang.REVISED_BY_NAME
             }
         ]

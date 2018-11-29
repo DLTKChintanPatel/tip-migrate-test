@@ -1,4 +1,4 @@
-// LINT_TAG 9F848FF356F8CAD5AE53ED6720ABB0C38CB1A3C7E7FDBAC4462DBC0A6CDAD21D
+// LINT_TAG 3E4F222CE524BE2938159E591237C52D85A246611D37B9CDA747074357B482C9
 'use strict';
 
 class RiPriorityByProjectService {
@@ -6,11 +6,8 @@ class RiPriorityByProjectService {
         this.dataService = dataService;
     }
 
-    deleteOrReactivateRiPriorityByProjectRecord(params) {
-        return new Promise((resolve, reject) => {
-            resolve([]);
-        });
-        // return this.dataService.saveOrUpdateRiPriorityByProject(params).then(result => result.data);
+    deleteRiPriority(params) {
+        return this.dataService.deleteRiPriority(params).then(result => result.data);
     }
     
     static factory ( dataService ) {

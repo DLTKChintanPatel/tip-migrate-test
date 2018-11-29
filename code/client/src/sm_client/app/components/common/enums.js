@@ -1,4 +1,4 @@
-// LINT_TAG BE5E8DBA61DE45D3242EE9A7B8E537B9829407B3F9D2FA5AEF0C104EB2F51E94
+// LINT_TAG 5BF60640E334F256AED2082ECA3739B67921AD4DA69F199281A8EB23FBDB487
 'use strict';
 
 class Enums {
@@ -460,6 +460,12 @@ class Enums {
         this.RI_COMMON_CRIT_LIST_GENERIC_NAME = "riCommonCriteriaListGenericName";
         this.RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riCommonCriteriaHistListGridContainer";
         this.RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riCommonCriteriaHistListGenericName";
+        this.RI_COMMON_COMMODITY_REL_LIST_GRID_CONTAINER = "riCommonCommodityRelListGridContainer";
+        this.RI_COMMON_COMMODITY_REL_LIST_GENERIC_NAME = "riCommonCommodityRelListGenericName";
+        this.RI_COMMON_PART_GROUP_REL_LIST_GRID_CONTAINER = "riCommonPartGroupRelListGridContainer";
+        this.RI_COMMON_PART_GROUP_REL_LIST_GENERIC_NAME = "riCommonPartGroupRelListGenericName";
+        this.RI_COMMON_CLAUSE_REL_LIST_GRID_CONTAINER = "riCommonClauseRelListGridContainer";
+        this.RI_COMMON_CLAUSE_REL_LIST_GENERIC_NAME = "riCommonClauseRelListGenericName";
         this.RI_ADD_REMOVE_TRACEABILITY_GRID_CONTAINER = 'RIAddRemoveTraceabilityGridContainer';
 
         // RI Paramaters
@@ -505,6 +511,10 @@ class Enums {
         this.TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME = "traceableBOMUpperListGridGenericName";
         this.TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER = "traceableBOMUpperHistoryGridContainer";
         this.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName";
+
+        //RI Code Maint RI Clause
+        this.RI_CLAUSE_LIST_GRID_CONTAINER = "riClauseGridContainer";
+        this.RI_CLAUSE_LIST_GRID_GENERIC_NAME = "riClauseListGridGenericName";
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9D47579D1FB9C8337964912680D3599E5C1B75FBBD9296B47AE6303C17FB7F43
+// LINT_TAG 260C3C3C9CA5AEAC2A1CFFCEBFADBBBC0E9AE237BAF3508E3DB00034FF3F88F9
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,9 +8,11 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import riPriorityByPartNumberFormViewComponent from './riPriorityByPartNumberFormView.component';
 import riPriorityByPartNumberFormViewService from './riPriorityByPartNumberFormView.svc';
+import partNumberFindForm from '../../../../common/partNumberFindForm/partNumberFindForm';
 
 let riPriorityByPartNumberFormView = angular.module('riPriorityByPartNumberFormView', [
-	'ui.router','dx','ngSanitize','app.common'
+    'ui.router','dx','ngSanitize','app.common',
+    partNumberFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

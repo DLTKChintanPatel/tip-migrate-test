@@ -1,4 +1,4 @@
-// LINT_TAG 969FBACD9BB0A5F119E5EBFD29BC7CF543EE2738D02BAD133E7D46F79DFC58F3
+// LINT_TAG D8FAFBE28FBB1E867CE751FD2543CFD23A914EB53B62F165093469CD9C59C28F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4452,6 +4452,10 @@ class DataService {
         return this.doPut("ri/getRiIdentRecord", params);
     }
 
+    saveRITransactList(params) {
+        return this.doPut("ri/saveRiTransactList", params);
+    }
+
     updateRiIdentificationRecord(params) {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
@@ -4459,8 +4463,17 @@ class DataService {
     getRiCriteriaList(params) {
         return this.doPut("ri/getRiCriteriaList", params);
     }
-    saveRiCriterialList(params) {
-        return this.doPut("ri/saveRiCriteriaList", params);
+
+    getRiCommonCriteriaUsageList(params) {
+        return this.doPut("/ri/getRiCommonCriteriaUsageList", params);
+    }
+
+    getCommCritDescriptionListsData() {
+        return this.doPut("/ri/getCommonCritDetailDropDownInfo", params);
+    }
+
+    getRiCommCritHistory() {
+        return this.doPut("/ri/getRiCommCritHistory", params);
     }
 
     getPartFamilies(params) {
@@ -4749,8 +4762,16 @@ class DataService {
         return this.doPut('ri/getRiPriorityByInspList', params);
     }
 
-    updateRiPriority(params) {
-        return this.doPut('ri/updateRiPriority', params);
+    updateRiRecordPriority(params) {
+        return this.doPut('ri/updateRiRecordPriority', params);
+    }
+
+    getRiMaintainLocByInspList(params) {
+        return this.doPut('ri/getRiMaintainLocByInspList', params);
+    }
+
+    updateRiRecordLocation(params) {
+        return this.doPut('ri/updateRiRecordLocation', params);
     }
 
     saveRiSetup(params) {
@@ -4902,6 +4923,18 @@ class DataService {
         return this.doPut("cm/deleteStockRoomLocation", params);
     }
 
+    getRiPriorityList(params) {
+        return this.doPut("ri/getRiPriorityList", params);
+    }
+
+    saveOrUpdateRiPriority(params) {
+        return this.doPut("ri/updateSaveRiPriority", params);
+    }
+
+    deleteRiPriority(params) {
+        return this.doPut("ri/deleteRiPriority", params);
+    }
+    
     getTraceableBOMUpperList(params) {
         return this.doPut('tc/getTraceableBOMUpperList', params);
     }

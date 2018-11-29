@@ -1,4 +1,4 @@
-// LINT_TAG C53EE05A303856C75DC26DF91AE73D200781CCC7C2EFCDC941D1C387C49FDDF1
+// LINT_TAG 9DC38FA2A17FC72697D02388CB556A657ADE837E992E80142B647F8F929C4707
 'use strict';
 
 class RiPriorityByPartNumberFormViewService {
@@ -6,14 +6,9 @@ class RiPriorityByPartNumberFormViewService {
         this.dataService = dataService;
     }
 
-    saveOrUpdateRecord(params) {
-        return new Promise((resolve, reject) => {
-            resolve({riPriorityByPartNumberRecord:
-                {partNumber:"Added", businessUnit: "ORA"}
-            });
-        });
+    saveOrUpdateRiPriority(params) {
+        return this.dataService.saveOrUpdateRiPriority(params).then(result => result.data);
     }
-
 
     static factory ( dataService ) {
         return new RiPriorityByPartNumberFormViewService( dataService );

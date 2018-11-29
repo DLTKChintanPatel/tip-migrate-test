@@ -1,4 +1,4 @@
-// LINT_TAG 5F962E7FB4E99E7D68B0147B852C490B03526FF7DD6EE96AF74D2A14939457A8
+// LINT_TAG AA673089DCC4AF8B100E68320C61CD5217620ACA7980EE6B70EB6144A610716B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -42,7 +42,7 @@ class RiPriorityByPartNumberController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if(this.userData.menuAccessMap.RIfrmRiPriorityPart23 && this.userData.menuAccessMap.RIfrmRiPriorityPart23.accessType == 'E' && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && (this.domain.newRecord || (this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit))) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -93,37 +93,13 @@ class RiPriorityByPartNumberController extends ComponentController {
             });
     }
 
-    reactivateSelectedRecord() {
-        let params = {
-            riPriorityByPartNumberRecord: {
-                ...this.domain.currentSelectedRecord,
-                appliesToDmViewer: this.domain.currentSelectedRecord ? 'T' : 'F',
-                rstatus: 'A'
-            },
-            isNew: false
-        };
-
-        this.riPriorityByPartNumberService.deleteOrReactivateRiPriorityByPartNumberRecord(params).then(data => {
-            if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
-    }
-
     deleteSelectedRecord() {
         let params = {
-            riPriorityByPartNumberRecord: {
-                ...this.domain.currentSelectedRecord,
-                appliesToDmViewer: this.domain.currentSelectedRecord ? 'T' : 'F',
-                rstatus: 'A'
-            },
-            isNew: false
+            riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.riPriorityByPartNumberService.deleteOrReactivateRiPriorityByPartNumberRecord(params).then(data => {
+        this.riPriorityByPartNumberService.deleteRiPriority(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -152,6 +128,7 @@ class RiPriorityByPartNumberController extends ComponentController {
     createNewRiPriorityByPartNumber() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
+        this.Scope.$broadcast('RI_PRIORITY_BY_PART_NUMBER_RECORD_CHANGED');
         this.$state.go('app.riprioritybypartnumber.riprioritybypartnumberformview');
     }
 
@@ -174,7 +151,16 @@ class RiPriorityByPartNumberController extends ComponentController {
     }
 
     convertDataForUI(item) {
+        item.clearDateText = item.clearDate;
+        item.clearDate = new Date(item.clearDate);
+    }
 
+    copyAndConvertDataForServer(item) {
+        let newItem = angular.copy(item);
+        newItem.clearDate = this.dateToFrmtDateDetailed(item.clearDate);
+        delete newItem.addedByName;
+        delete newItem.editByName;
+        return newItem;
     }
 
 }

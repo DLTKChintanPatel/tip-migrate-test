@@ -1,10 +1,10 @@
-// LINT_TAG A42005D5C62A0980731BF17A5F6650168B2EACBEAA5F7FBEE57ED68BC9E8FAD2
+// LINT_TAG 98ACC9E1B20126E10260E623EF6F97F036612E8CD9B839066948ED821A87FD37
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class ReceivingInspectionController extends ComponentController {
-    constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout) {
+    constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = receivingInspectionDomain;
         this.Scope = $scope.vm;
@@ -13,10 +13,11 @@ class ReceivingInspectionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.receivingInspectionService = receivingInspectionService;
         this.vari = this.dataService.returnLanguage();
+        this.timeout = $timeout;
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
+        this.messageDialogBoxService = messageDialogBoxService;
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -88,13 +89,16 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     checkNavigationValidity() {
-        // TODO:
+        let tabs = ["receivingInspectionIdentification", "receivingInspectionCriteria", "nonTraceableResult", "traceableResult"];
+        if (tabs.indexOf(this.name) > -1) {
+            return this.domain.recordIsEdited;
+        }
         return false;
     }
 
     openSaveCancelWarningModal() {
         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        // TODO: show warning modal
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     valueChanged() {
@@ -111,7 +115,7 @@ class ReceivingInspectionController extends ComponentController {
                 if (this.checkNavigationValidity()) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    // TODO: show warning modal
+                    this.openSaveCancelWarningModal();
                 }
                 doLogout = false;
                 break;
@@ -151,6 +155,123 @@ class ReceivingInspectionController extends ComponentController {
 
     isTraceable() {
         return this.isSerialized() || (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled);
+    }
+    
+    saveRITransactList(serialOnly = false) {
+        return new Promise((resolve, reject) => {
+          let params = {
+              serialOnly: !!serialOnly,
+              businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+              risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+              transactList: this.transactList,
+              userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+          };
+          this.receivingInspectionService.saveRITransactList(params).then(data => {
+              if (data.message) {
+                  return this.handleTransactListValidation(data.message).then(res => {
+                      res.yes = true;
+                      resolve(res);
+                    }).catch(err => reject(err));
+              } else {
+                  this.domain.modifiedRiIdentRec.transactList = data.transactList;
+                  resolve(data);
+              }
+          });
+        });
+    }
+
+    // Transaction Validation part
+
+    handleTransactListValidation(message, serialOnly) {
+        return new Promise((resolve, reject) => {
+            let errors;
+            let isJson = true;
+            let self = this;
+            try {
+                errors = JSON.parse(message);
+            } catch (e) {
+                isJson = false;
+            }
+            if (message.indexOf("exception") >= 0 || !isJson) {
+                if (this.vari[0][message]) {
+                    this.warningMessage = this.vari[0][message];
+                } else {
+                    this.warningMessage = message;
+                }
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        reject(response);
+                    }
+                });
+            } else {
+                this.validData = true;
+                this.domain.savedDataConfirmMsgs = [];
+                this.userAcceptedWarnings = [];
+
+                let str = "";
+                let errorMsg = "";
+                let ekey = "";
+                let dkey = "";
+
+                Object.keys(errors).forEach(key => {
+                    let valType = errors[key][0];
+                    if (valType == 'V' || valType == 'N') {
+                        self.validData = false;
+                        ekey = errors[key][1];
+                        str = self.vari[0][ekey];
+                        dkey = key;
+                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                    } else {
+                        ekey = errors[key][1];
+                        let pair = [key, ekey];
+                        self.domain.savedDataConfirmMsgs.push(pair);
+                    }
+                });
+
+                if (!this.validData) {
+                    // If there are Errors, user cannot continue.
+                    this.domain.savedDataConfirmMsgs = [];
+                    this.warningMessage = errorMsg;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                            reject(response);
+                        }
+                    });
+                } else {
+                    // If there are Warnings, user must accept them to continue
+                    if (this.domain.savedDataConfirmMsgs != []) {
+                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                    } else {
+                        resolve();
+                    }
+                }
+            }
+        });
+    }
+
+    showNextTransactionWarningMessage(serialOnly) {
+        return new Promise((resolve, reject) => {
+          if (this.domain.savedDataConfirmMsgs.length) {
+              let key = this.domain.savedDataConfirmMsgs[0][0];
+              let ekey = this.domain.savedDataConfirmMsgs[0][1];
+              let dkey = key;
+
+              this.domain.focusId = key;
+              let createWarningMessage = this.vari[0][ekey];
+              createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+              this.confirmMessage = createWarningMessage;
+              this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                  if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                      reject(response);
+                  } else {
+                      this.userAcceptedWarnings.push(this.domain.focusId);
+                      this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                  }
+              });
+          } else {
+              this.saveFunction(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+          }
+        });
     }
 
 }

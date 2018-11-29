@@ -1,4 +1,4 @@
-// LINT_TAG 4FA91C3E0096B000AA3C276D14B369C72FBA544FE57CAE0CC757CF92B0D58C04
+// LINT_TAG 13FE5ABE8DCFBBF00A3DFF41F6028AA49DF4CAACE9C924133D336BD2A1375F59
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -42,7 +42,7 @@ class RiPriorityByProjectController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if(this.userData.menuAccessMap.RIfrmRiPriorityProject23 && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && (this.domain.newRecord || (this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit))) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -93,34 +93,13 @@ class RiPriorityByProjectController extends ComponentController {
             });
     }
 
-    reactivateSelectedRecord() {
-        let params = {
-            riPriorityByProjectRecord: {
-                ...this.domain.currentSelectedRecord,
-                appliesToDmViewer: this.domain.currentSelectedRecord ? 'T' : 'F',
-                rstatus: 'A'
-            },
-            isNew: false
-        };
-
-        this.riPriorityByProjectService.deleteOrReactivateRiPriorityByProjectRecord(params).then(data => {
-            if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
-    }
-
     deleteSelectedRecord() {
         let params = {
-            riPriorityByProjectRecord: {
-                ...this.domain.currentSelectedRecord
-            }
+            riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.riPriorityByProjectService.deleteOrReactivateRiPriorityByProjectRecord(params).then(data => {
+        this.riPriorityByProjectService.deleteRiPriority(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -149,6 +128,7 @@ class RiPriorityByProjectController extends ComponentController {
     createNewRiPriorityByProject() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
+        this.Scope.$broadcast('RI_PRIORITY_BY_PROJECT_RECORD_CHANGED');
         this.$state.go('app.riprioritybyproject.riprioritybyprojectformview');
     }
 
@@ -171,9 +151,17 @@ class RiPriorityByProjectController extends ComponentController {
     }
 
     convertDataForUI(item) {
-
+        item.clearDateText = item.clearDate;
+        item.clearDate = new Date(item.clearDate);
     }
 
+    copyAndConvertDataForServer(item) {
+        let newItem = angular.copy(item);
+        newItem.clearDate = this.dateToFrmtDateDetailed(item.clearDate);
+        delete newItem.addedByName;
+        delete newItem.editByName;
+        return newItem;
+    }
 }
 
 export default RiPriorityByProjectController;

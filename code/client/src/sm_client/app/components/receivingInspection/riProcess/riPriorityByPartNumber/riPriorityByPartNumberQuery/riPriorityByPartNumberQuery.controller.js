@@ -1,7 +1,8 @@
-// LINT_TAG 9E20FFFA33CB5A31625EF91DA2BF800780D6663304192A84206DFBF6408C3FC7
+// LINT_TAG A1C74B926D434383BF9E44C812E771F7267300E54EB42417389C9A7D297D94E5
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
+import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberController {
     constructor(riPriorityByPartNumberQueryService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPartNumberService, messageDialogBoxService) {
@@ -10,33 +11,30 @@ class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberContro
         this.location = $location;
         this.riPriorityByPartNumberQueryService = riPriorityByPartNumberQueryService;
         this.parentScope = $scope.$parent.$parent;
+        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
     } 
 
     clearQuery(){
         $log.info( 'clearQuery' );
-        this.domain.queryData = {
-            includeChild: false,
-            active: true
-        };
+        this.domain.query = {};
     }
 
-    queryData(){
-        $log.info( 'queryData' );
+    query(){
+        $log.info( 'query' );
         let params = {
-            partNumber: this.domain.queryData.partNumber,
-            priority: this.domain.queryData.priority,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.queryData.includeChild
+            partNumber: this.domain.query.partNumber,
+            inspPriority: this.domain.query.inspPriority,
+            businessUnit: this.userData.businessUnit
         };
-        this.riPriorityByPartNumberQueryService.getRiPriorityByPartNumberList( params )
+        this.updateMRUs();
+        this.riPriorityByPartNumberQueryService.getRiPriorityList( params )
             .then( data => {
-                $log.info( 'riPriorityByPartNumberList: ', data );
+                $log.info( 'riPriorityList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let modifiedData = data.riPriorityByPartNumberList.map(row => {
+                    let modifiedData = data.riPriorityList.map(row => {
                         this.convertDataForUI(row);
                         return row;
                     });
@@ -47,6 +45,24 @@ class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberContro
                     this.$state.go('app.riprioritybypartnumber.riprioritybypartnumberlist');
                 }
             } );
+    }
+    
+    updateMRUs () {
+        if(this.domain.query.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.query.partNumber);
+        }
+    }
+
+    partNumberFindFormGridClickOK ( rows ) {
+        angular.element('#partNumberQuery').modal('hide');
+        if ( rows && rows.length > 0 ) {
+            this.domain.query.partNumber = rows[0].partNumber;
+        }
+    }
+
+    openPartNumberFindForm () {
+        angular.element('#partNumberQuery').modal('show')
+        openPartNumberFindForm(this, false);
     }
   
 }
