@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
+import com.tiptech.tipqadatamodel.domain.RiMaintainLocByInspDTO;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -34,6 +35,7 @@ import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
@@ -1858,15 +1860,10 @@ public class ReceivingDAO extends BaseDAO {
                   "       RI_RECORD.SITE_CODE,\n" +
                   "       RI_RECORD.RISN,\n" +
                   "       RI_RECORD.BUSINESS_UNIT\n" +
-//                  "       G_ITEM_MASTER.PROPRIETARY,\n" +
-//                  "       G_ITEM_MASTER.COUNTRY_CODE\n" +
                   "FROM RI_RECORD RI_RECORD\n" +
                   "      LEFT JOIN G_VENDOR G_VENDOR\n" +
                   "          ON     (RI_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n" +
                   "             AND (G_VENDOR.BUSINESS_UNIT IN (:businessUnitList))\n" +
-//                  "      LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" +
-//                  "          ON     (RI_RECORD.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" +
-//                  "             AND (G_ITEM_MASTER.BUSINESS_UNIT IN ('PRD', ''))\n" +
                   "WHERE RI_RECORD.R_STATUS = 'A'\n" +
                   "      AND RI_RECORD.RISN > 0\n" +
                   "      AND RI_RECORD.INSP_ORIGIN <> 'S'\n" +
@@ -1979,6 +1976,156 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setSiteCode((String)result[13]);
                 dto.setRisn(result[14] != null ? Long.parseLong(((Number)result[14]).toString()) : 0);
                 dto.setBusinessUnit((String)result[15]);
+                response.add(dto);
+            }
+        }
+
+        return response;
+    }
+    
+    public List<RiMaintainLocByInspDTO> getRiMaintainLocByInspList(RiMaintainLocByInspListRequestDTO request, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder(2048);
+        
+        sb.append("SELECT RI_RECORD.RECEIVER_NUM,\n" +
+                  "       RI_RECORD.PO_NUMBER,\n" +
+                  "       RI_RECORD.LOCATION,\n" +
+                  "       RI_RECORD.PART_NUMBER,\n" +
+                  "       RI_RECORD.SUPPLIER,\n" +
+                  "       G_VENDOR.V_NAME,\n" +
+                  "       RI_RECORD.DATE_REC,\n" +
+                  "       RI_RECORD.SITE_CODE,\n" +
+                  "       RI_RECORD.RISN,\n" +
+                  "       RI_RECORD.BUSINESS_UNIT,\n" +
+                  "       RI_RECORD.WDS_PROJECT,\n" +
+                  "       RI_RECORD.WAREHOUSE,\n" +
+                  "       RI_RECORD.FACTORY_CODE\n" +
+                  "FROM RI_RECORD RI_RECORD\n" +
+                  "      LEFT JOIN G_VENDOR G_VENDOR\n" +
+                  "          ON     (RI_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n" +
+                  "             AND (G_VENDOR.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                  "WHERE RI_RECORD.R_STATUS = 'A'\n" +
+                  "      AND RI_RECORD.RISN > 0\n" +
+                  "      AND RI_RECORD.INSP_ORIGIN <> 'S'\n" +
+                  "      AND RI_RECORD.DATE_COMPLETED IS NULL\n" +
+                  "      AND RI_RECORD.BUSINESS_UNIT IN (:businessUnitList)\n");
+        if(!isNullorEmpty(request.getReceiverNum())) {
+            if(request.getReceiverNum().contains("%") || request.getReceiverNum().contains("_")) {
+                sb.append("      AND (RI_RECORD.RECEIVER_NUM LIKE :receiverNum)\n");
+            } else {
+                sb.append("      AND (RI_RECORD.RECEIVER_NUM = :receiverNum)\n");
+            }
+        }
+        if(!isNullorEmpty(request.getPoNumber())) {
+            if(request.getPoNumber().contains("%") || request.getPoNumber().contains("_")) {
+                sb.append("      AND (RI_RECORD.PO_NUMBER LIKE :poNumber)\n");
+            } else {
+                sb.append("      AND (RI_RECORD.PO_NUMBER = :poNumber)\n");
+            }
+        }
+        if(!isNullorEmpty(request.getSupplier())) {
+            if(request.getSupplier().contains("%") || request.getSupplier().contains("_")) {
+                sb.append("      AND (RI_RECORD.SUPPLIER LIKE :supplier)\n");
+            } else {
+                sb.append("      AND (RI_RECORD.SUPPLIER = :supplier)\n");
+            }
+        }
+        if(!isNullorEmpty(request.getPartNumber())) {
+            if(request.getPartNumber().contains("%") || request.getPartNumber().contains("_")) {
+                sb.append("      AND (RI_RECORD.PART_NUMBER LIKE :partNumber)\n");
+            } else {
+                sb.append("      AND (RI_RECORD.PART_NUMBER = :partNumber)\n");
+            }
+        }
+        if(!isNullorEmpty(request.getSiteCode())) {
+            if(request.getSiteCode().contains("%") || request.getSiteCode().contains("_")) {
+                sb.append("      AND (RI_RECORD.SITE_CODE LIKE :siteCode)\n");
+            } else {
+                sb.append("      AND (RI_RECORD.SITE_CODE = :siteCode)\n");
+            }
+        }
+        if(!isNullorEmpty(request.getLocation())) {
+            if(request.getLocation().contains("%") || request.getLocation().contains("_")) {
+                sb.append("      AND (RI_RECORD.LOCATION LIKE :location)\n");
+            } else {
+                sb.append("      AND (RI_RECORD.LOCATION = :location)\n");
+            }
+        }
+        if(!isNullorEmpty(request.getWarehouse())) {
+            if(request.getWarehouse().contains("%") || request.getWarehouse().contains("_")) {
+                sb.append("      AND (RI_RECORD.WAREHOUSE LIKE :warehouse)\n");
+            } else {
+                sb.append("      AND (RI_RECORD.WAREHOUSE = :warehouse)\n");
+            }
+        }
+        if(!isNullorEmpty(request.getFactoryCode())) {
+            if(request.getFactoryCode().contains("%") || request.getFactoryCode().contains("_")) {
+                sb.append("      AND (RI_RECORD.FACTORY_CODE LIKE :factoryCode)\n");
+            } else {
+                sb.append("      AND (RI_RECORD.FACTORY_CODE = :factoryCode)\n");
+            }
+        }
+        if(!isNull(request.getDateRecFrom())) {
+            sb.append("     AND (RI_RECORD.DATE_REC >= :dateRecFrom)");
+        }
+        if(!isNull(request.getDateRecTo())) {
+            sb.append("     AND (RI_RECORD.DATE_REC <= :dateRecTo)");
+        }
+
+        sb.append("ORDER BY RI_RECORD.RECEIVER_NUM");
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(request.getReceiverNum())) {
+            query.setParameter("receiverNum", request.getReceiverNum());
+        }
+        if(!isNullorEmpty(request.getPoNumber())) {
+            query.setParameter("poNumber", request.getPoNumber());
+        }
+        if(!isNullorEmpty(request.getSupplier())) {
+            query.setParameter("supplier", request.getSupplier());
+        }
+        if(!isNullorEmpty(request.getPartNumber())) {
+            query.setParameter("partNumber", request.getPartNumber());
+        }
+        if(!isNullorEmpty(request.getSiteCode())) {
+            query.setParameter("siteCode", request.getSiteCode());
+        }
+        if(!isNullorEmpty(request.getLocation())) {
+            query.setParameter("location", request.getLocation());
+        }
+        if(!isNullorEmpty(request.getWarehouse())) {
+            query.setParameter("warehouse", request.getWarehouse());
+        }
+        if(!isNullorEmpty(request.getFactoryCode())) {
+            query.setParameter("factoryCode", request.getFactoryCode());
+        }
+        if(!isNull(request.getDateRecFrom())) {
+            query.setParameter("dateRecFrom", request.getDateRecFrom());
+        }
+        if(!isNull(request.getDateRecTo())) {
+            query.setParameter("dateRecTo", request.getDateRecTo());
+        }
+        
+        List<Object[]> results = query.list();
+        List<RiMaintainLocByInspDTO> response = new ArrayList<>();
+        
+        if(!isNull(results) && !results.isEmpty()) {
+            for(Object[] result : results) {
+                RiMaintainLocByInspDTO dto = new RiMaintainLocByInspDTO();
+                dto.setReceiverNum((String)result[0]);
+                dto.setPoNumber((String)result[1]);
+                dto.setLocation((String)result[2]);
+                dto.setPartNumber((String)result[3]);
+                dto.setSupplier((String)result[4]);
+                dto.setSupplierName((String)result[5]);
+                dto.setDateRec((Date)result[6]);
+                dto.setSiteCode((String)result[7]);
+                dto.setRisn(result[8] != null ? Long.parseLong(((Number)result[8]).toString()) : 0);
+                dto.setBusinessUnit((String)result[9]);
+                dto.setWdsProject((String)result[10]);
+                dto.setWarehouse((String)result[11]);
+                dto.setFactoryCode((String)result[12]);
                 response.add(dto);
             }
         }

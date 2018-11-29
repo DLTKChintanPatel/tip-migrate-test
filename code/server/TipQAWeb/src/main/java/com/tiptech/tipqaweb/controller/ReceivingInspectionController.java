@@ -4,6 +4,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
+import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
@@ -21,6 +22,7 @@ import com.tiptech.tipqaservices.dto.RINonTraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMaintainLocByInspListResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
@@ -28,8 +30,9 @@ import com.tiptech.tipqaservices.dto.RiPriorityDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiRecordUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -209,14 +212,44 @@ public class ReceivingInspectionController {
     }
     
     @RequestMapping(value="ri/updateRiRecordPriority", method = RequestMethod.PUT)
-    public RiRecordPriorityUpdateResponseDTO updateRiRecordPriority(@RequestBody RiRecordPriorityUpdateRequestDTO req) {
-        RiRecordPriorityUpdateResponseDTO response = null;
+    public RiRecordUpdateResponseDTO updateRiRecordPriority(@RequestBody RiRecordPriorityUpdateRequestDTO req) {
+        RiRecordUpdateResponseDTO response = null;
         try {
             if(req != null) {
                 response = receivingInspectionService.updateRiRecordPriority(req);
             }
         } catch (Throwable e) {
-            response = new RiRecordPriorityUpdateResponseDTO();
+            response = new RiRecordUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value="ri/getRiMaintainLocByInspList", method = RequestMethod.PUT)
+    public RiMaintainLocByInspListResponseDTO getRiMaintainLocByInspList(@RequestBody RiMaintainLocByInspListRequestDTO req) {
+        RiMaintainLocByInspListResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = receivingInspectionService.getRiMaintainLocByInspList(req);
+            }
+        } catch (Throwable e) {
+            response = new RiMaintainLocByInspListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value="ri/updateRiRecordLocation", method = RequestMethod.PUT)
+    public RiRecordUpdateResponseDTO updateRiRecordLocation(@RequestBody RiRecordLocationUpdateRequestDTO req) {
+        RiRecordUpdateResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = receivingInspectionService.updateRiRecordLocation(req);
+            }
+        } catch (Throwable e) {
+            response = new RiRecordUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

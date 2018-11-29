@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.GSampleLetters;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.RiMaintainLocByInspDTO;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -56,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
@@ -83,13 +85,15 @@ import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMaintainLocByInspListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiRecordUpdateResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -2185,8 +2189,8 @@ public class ReceivingInspectionService {
         return response;
     }
     
-    public RiRecordPriorityUpdateResponseDTO updateRiRecordPriority(RiRecordPriorityUpdateRequestDTO request) throws Exception {
-        RiRecordPriorityUpdateResponseDTO response = new RiRecordPriorityUpdateResponseDTO();
+    public RiRecordUpdateResponseDTO updateRiRecordPriority(RiRecordPriorityUpdateRequestDTO request) throws Exception {
+        RiRecordUpdateResponseDTO response = new RiRecordUpdateResponseDTO();
         RiRecord record = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
         if(!isNull(record)) {
             record.setInspPriority(request.getInspPriority());
@@ -2202,10 +2206,41 @@ public class ReceivingInspectionService {
         return response;
     }
     
+    public RiMaintainLocByInspListResponseDTO getRiMaintainLocByInspList(RiMaintainLocByInspListRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<RiMaintainLocByInspDTO> records = receivingDAO.getRiMaintainLocByInspList(request, businessUnitList);
+        List<RiMaintainLocByInspDTO> result = records.stream()
+                .filter(record -> !exportLicenseSvc.exportRestricted(record.getPartNumber(), "", Boolean.TRUE))
+                .collect(Collectors.toList());
+        RiMaintainLocByInspListResponseDTO response = new RiMaintainLocByInspListResponseDTO();
+        response.setRiMaintainLocByInspList(result);
+        return response;
+    }
+    
+    public RiRecordUpdateResponseDTO updateRiRecordLocation(RiRecordLocationUpdateRequestDTO request) throws Exception {
+        RiRecordUpdateResponseDTO response = new RiRecordUpdateResponseDTO();
+        RiRecord record = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
+        if(!isNull(record)) {
+            record.setLocation(request.getLocation());
+            record.setWarehouse(request.getWarehouse());
+            record.setWhoModified(userInfo.getLoginId());
+            record.setRevision(record.getRevision() + 1);
+            receivingDAO.saveRiRecord(record);
+            record = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
+            response.setRiRecord(record);
+        } else {
+            response.setMessage("RI_RECORD_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     public RiPriorityListResponseDTO getRiPriorityList(RiPriorityListRequestDTO request) throws Exception {
         RiPriorityListResponseDTO response = new RiPriorityListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<RiPriorityWithNamesDTO> priorityList = receivingDAO.getRiPriorityList(request, businessUnits);
+        List<RiPriorityWithNamesDTO> priorityList = receivingDAO.getRiPriorityList(request, businessUnits).stream()
+                .filter(record -> !exportLicenseSvc.exportRestricted(record.getPartNumber(), "", Boolean.TRUE))
+                .collect(Collectors.toList());
         response.setRiPriorityList(priorityList);
         return response;
     }

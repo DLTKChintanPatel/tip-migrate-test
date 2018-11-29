@@ -13,7 +13,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
  *
  * @author tab
  */
-public class RiRecordPriorityUpdateResponseDTO extends BaseRequestDTO {
+public class RiRecordUpdateResponseDTO extends BaseRequestDTO {
     private RiRecord riRecord;
 
     public RiRecord getRiRecord() {
