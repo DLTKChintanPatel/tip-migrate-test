@@ -32,26 +32,24 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "DMCategoryDAO")
 @Transactional
-public class DMCategoryDAO extends BaseDAO{
-    
-    
+public class DMCategoryDAO extends BaseDAO {
+
     @Autowired
     private SessionFactory sessionFactory;
-    
-    
+
     public boolean saveDMCategory(DmCategory group, boolean isNew) throws Throwable {
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            if(isNew) {
+            if (isNew) {
                 session.persist(group);
             } else {
                 session.update(group);
             }
             tx.commit();
         } catch (Throwable e) {
-            if(tx != null) {
+            if (tx != null) {
                 tx.rollback();
             }
             logger.error(e.getMessage());
@@ -59,9 +57,7 @@ public class DMCategoryDAO extends BaseDAO{
         }
         return true;
     }
-    
-    
-    
+
     public DmCategory getDMCategory(List<String> businessUnitList, long dmCategoryPk, String rstatus) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(DmCategory.class);
@@ -71,14 +67,14 @@ public class DMCategoryDAO extends BaseDAO{
         }
         cr.add(Restrictions.eq("dmCategoryPk", dmCategoryPk));
         DmCategory dmCategoryRecord = (DmCategory) cr.uniqueResult();
-        if(isNull(dmCategoryRecord)){
+        if (isNull(dmCategoryRecord)) {
             return null;
         }
         return dmCategoryRecord;
     }
-    
+
     public List<DmCategory> getDMCategory(
-            List<String> businessUnitList, 
+            List<String> businessUnitList,
             String dmCategory,
             String dmCategoryDesc,
             String appliesToDmViewer,
@@ -91,7 +87,9 @@ public class DMCategoryDAO extends BaseDAO{
             CriteriaQuery<DmCategory> criteria = builder.createQuery(DmCategory.class);
             Root<DmCategory> root = criteria.from(DmCategory.class);
 
-            /** Build Predicate List Begins */
+            /**
+             * Build Predicate List Begins
+             */
             final List<Predicate> predicates = new ArrayList<>(6);
             if (!StringHelper.isNullorEmpty(dmCategory)) {
                 if (dmCategory.contains("%") || dmCategory.contains("_")) {
@@ -109,7 +107,6 @@ public class DMCategoryDAO extends BaseDAO{
                 }
             }
 
-            
             if (!StringHelper.isNullorEmpty(rStatus)) {
                 predicates.add(builder.equal(root.get("RStatus"), rStatus));
             }
@@ -117,7 +114,9 @@ public class DMCategoryDAO extends BaseDAO{
             if (businessUnitList != null && !businessUnitList.isEmpty()) {
                 predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
             }
-            /** Build Predicate List Ends */
+            /**
+             * Build Predicate List Ends
+             */
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
             dmCategoryList = session.createQuery(criteria).getResultList();
         } catch (Exception ex) {
@@ -126,22 +125,21 @@ public class DMCategoryDAO extends BaseDAO{
 
         return dmCategoryList;
     }
-    
+
     public List<DmCategory> getDMCategoryList() {
 
         List<DmCategory> dmCategoryList = null;
         try {
             Session session = sessionFactory.getCurrentSession();
-           dmCategoryList = session.createQuery("from DmCategory").list();
+            dmCategoryList = session.createQuery("from DmCategory").list();
         } catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
         }
 
         return dmCategoryList;
     }
-    
-    
-    public List<DmCategory> deleteDmCategory(long dmCategoryPk) throws Exception{
+
+    public List<DmCategory> deleteDmCategory(long dmCategoryPk) throws Exception {
         Transaction tx = null;
         List<DmCategory> dmCategoryList = null;
         Session session = sessionFactory.openSession();
@@ -162,5 +160,5 @@ public class DMCategoryDAO extends BaseDAO{
         }
         return dmCategoryList;
     }
-    
+
 }

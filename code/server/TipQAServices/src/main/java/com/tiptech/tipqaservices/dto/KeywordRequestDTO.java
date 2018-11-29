@@ -14,13 +14,13 @@ import org.apache.commons.lang3.StringUtils;
  * @author Ryali
  */
 public class KeywordRequestDTO extends RequestDTO {
-    
-     private long gKeywordPk;
-     private String keyword;
-     private String appliesToDm;
-     private String businessUnit;
-     private String appliesToDmViewer;
-     private String RStatus;
+
+    private long gKeywordPk;
+    private String keyword;
+    private String appliesToDm;
+    private String businessUnit;
+    private String appliesToDmViewer;
+    private String rstatus;
 
     public long getgKeywordPk() {
         return gKeywordPk;
@@ -62,27 +62,22 @@ public class KeywordRequestDTO extends RequestDTO {
         this.appliesToDmViewer = appliesToDmViewer;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getRstatus() {
+        return rstatus;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setRstatus(String rstatus) {
+        this.rstatus = rstatus;
     }
-    
-    
-    
-    
-    
-    
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
-        if(StringUtils.isEmpty(businessUnit)) {
+        if (StringUtils.isEmpty(businessUnit)) {
             message = addMessage(message, "\nBusiness Unit : ");
             message.append(businessUnit);
         }
         return message;
     }
-    
+
 }

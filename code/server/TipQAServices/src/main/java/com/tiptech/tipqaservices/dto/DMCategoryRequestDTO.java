@@ -19,7 +19,7 @@ public class DMCategoryRequestDTO extends RequestDTO {
     private String dmCategoryDesc;
     private String forceLoginidUse;
     private String appliesToDmViewer;
-    private String RStatus;
+    private String rstatus;
 
     public long getDmCategoryPk() {
         return dmCategoryPk;
@@ -69,12 +69,12 @@ public class DMCategoryRequestDTO extends RequestDTO {
         this.appliesToDmViewer = appliesToDmViewer;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getRstatus() {
+        return rstatus;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setRstatus(String rstatus) {
+        this.rstatus = rstatus;
     }
     
     
