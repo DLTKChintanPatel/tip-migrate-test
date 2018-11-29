@@ -1,14 +1,10 @@
-// LINT_TAG 35F56816D1617A0A367F3B778696A059236501932A807E8C0C5059629EF041A5
+// LINT_TAG 90498435836D28D11122E3036C15072B4A9DC3357BEC06022AE5B0DC33D84A2D
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiPriorityByInspDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
-/**
- *
- * @author Paul
- */
 public class RiPriorityByInspListResponseDTO extends BaseDTO {
 
     private List<RiPriorityByInspDTO> riPriorityByInspList;
