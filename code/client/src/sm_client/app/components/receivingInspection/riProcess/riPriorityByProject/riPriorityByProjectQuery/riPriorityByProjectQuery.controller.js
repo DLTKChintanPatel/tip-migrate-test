@@ -1,4 +1,4 @@
-// LINT_TAG F5D71E4E4D85F8137537E9E8127E68A1063AE3977478AA2281039F28D7BB5B87
+// LINT_TAG 148077653CE8BF23B4A2C2132ECAF49AA6868B676A03ED2BC9848AAC1943B03C
 'use strict';
 import $log from 'hlog';
 import RiPriorityByProjectController from '../riPriorityByProject.controller'
@@ -11,6 +11,7 @@ class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
         this.location = $location;
         this.riPriorityByProjectQueryService = riPriorityByProjectQueryService;
         this.parentScope = $scope.$parent.$parent;
+        this.projectMRUValues = this.dataService.getMRUList('projectMRU');
     } 
 
     clearQuery(){
