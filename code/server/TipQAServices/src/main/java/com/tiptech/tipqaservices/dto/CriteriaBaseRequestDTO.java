@@ -1,4 +1,4 @@
-// LINT_TAG DFA910ADD591BED542B07C831B7D543D38D019E6FA13C6D4EC0F66CB0C486E8A
+// LINT_TAG A0BA9B62B08D8FAE37DB4A9519DE47674B06026175289B358B0D66BF77EF97FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ package com.tiptech.tipqaservices.dto;
 public class CriteriaBaseRequestDTO {
     private String businessUnit;
     private String critCode;
+    private Long critSn;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -29,6 +30,16 @@ public class CriteriaBaseRequestDTO {
     public void setCritCode(String critCode) {
         this.critCode = critCode;
     }
+
+    public Long getCritSn() {
+        return critSn;
+    }
+
+    public void setCritSn(Long critSn) {
+        this.critSn = critSn;
+    }
+    
+    
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

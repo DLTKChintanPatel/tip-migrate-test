@@ -1,4 +1,4 @@
-// LINT_TAG E34E3324ED5FA56BE7E9A14E3C3A07FF35B60019687699B2786DB101346101F0
+// LINT_TAG BDD0230640819B3142083F3531AA4A4E77D6C79F6542C291081483313FE974D1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -24,6 +24,7 @@ import java.io.BufferedReader;
 import java.sql.Clob;
 import java.util.HashMap;
 import java.util.Map;
+import javax.sql.rowset.serial.SerialClob;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -134,15 +135,19 @@ public class MemosDAO extends BaseDAO {
         MemoTextIntfc memoBase = (MemoTextIntfc) query.uniqueResult();
         return memoBase;
     }
-
+    
     public void deleteMemo(String moduleType, String businessUnit, long mtsn) {
+        Session session = sessionFactory.getCurrentSession();
+        deleteMemo(session, moduleType, businessUnit, mtsn);
+    }
+
+    public void deleteMemo(Session session, String moduleType, String businessUnit, long mtsn) {
         StringBuilder sb = new StringBuilder(200);
         sb.append("UPDATE ").append(moduleType).append("_MEMO_TEXT SET r_status = 'I' ");
         sb.append("	WHERE (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
         sb.append("	and (mtsn = :MTSN)");
 
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("MTSN", mtsn);
 
@@ -193,6 +198,26 @@ public class MemosDAO extends BaseDAO {
             memoSN = getMemoSN(moduleType, "", businessUnit);
             //Next insert the memo
             insertMemo(moduleType, businessUnit, text, memoSN);
+        }
+
+        //Based on the specs we don't do anything if the text is empty
+        return memoSN;
+    }
+    
+    public long updateMemo(Session session, String moduleType, String text, String businessUnit, long mtsn) throws Exception {
+        //First delete the memo, if there is one
+        if (mtsn > 0) {
+            deleteMemo(session, moduleType, businessUnit, mtsn);
+        }
+
+        long memoSN = 0;
+
+        if (StringUtils.isNotEmpty(text)) {
+            //Get a new memo sequence number
+            memoSN = getMemoSN(moduleType, "", businessUnit);
+            //Next insert the memo
+            Clob clob = new SerialClob(text.toCharArray());
+            insertMemo(session, moduleType, businessUnit, clob, memoSN);
         }
 
         //Based on the specs we don't do anything if the text is empty

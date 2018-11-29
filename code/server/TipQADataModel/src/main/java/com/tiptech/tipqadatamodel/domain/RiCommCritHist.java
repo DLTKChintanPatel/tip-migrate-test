@@ -1,9 +1,13 @@
-// LINT_TAG 568C752A417DCC919FA962A74E3776410035036C67DC444C907E9DC8C59B1393
+// LINT_TAG FC4080485620FD9CBE6838964492157B59BD7D2FD15A4D19DB6A7F4B11E27EBC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -19,6 +23,8 @@ public class RiCommCritHist  extends DomainBase implements RiCommCritIntfc {
      private String critDesc;
      private BigDecimal aql;
      private String measurementReq;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date critDate;
      private String whoModified;
      private BigDecimal specMin;
@@ -42,6 +48,8 @@ public class RiCommCritHist  extends DomainBase implements RiCommCritIntfc {
      private long attachmentGrp;
      private String businessUnit;
      private String approvedBy;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateApproved;
      private String critStatus;
      private String accountability;

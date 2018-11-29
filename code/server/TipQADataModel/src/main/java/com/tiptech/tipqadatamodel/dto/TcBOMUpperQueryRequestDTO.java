@@ -1,4 +1,4 @@
-// LINT_TAG 184C743E2144DCD3C650FCAFEDB0F1A67F4C4A03C226D438628E19053D778E3A
+// LINT_TAG 6FDE9541B9D537A5CF576C91859605E3305F8BD47C6D1FFB4363BC436E7F09D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,16 @@ public class TcBOMUpperQueryRequestDTO extends BaseRequestDTO{
     private String llPhantomNextAssembly;
     private String llEcpNumber;
     private String llExternallyManaged;
+    
+    private Boolean active;
+
+    public Boolean getActive() {
+        return active;
+    }
+
+    public void setActive(Boolean active) {
+        this.active = active;
+    }
 
     public List<String> getLlItemType() {
         return llItemType;

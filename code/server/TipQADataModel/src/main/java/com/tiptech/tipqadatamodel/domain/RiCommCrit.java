@@ -1,4 +1,4 @@
-// LINT_TAG AB24CE9C7A58E8770368A4655EC153D1C744F144E14DF2F8ADA8D9B6BAA58712
+// LINT_TAG 1CA06FE75781312F22AA9AF01F571484BEF87E5432791283D6B12789F8A4C667
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -72,6 +72,8 @@ public class RiCommCrit  extends DomainBase implements RiCommCritIntfc{
      private Long minimumDecimalPrecision;
      // non DB fields
      private String isApprovedByModified;
+     private String isInstTextRevised;
+     private String instText;
 
     public RiCommCrit() {
     }
@@ -501,6 +503,22 @@ public class RiCommCrit  extends DomainBase implements RiCommCritIntfc{
 
     public void setIsApprovedByModified(String isApprovedByModified) {
         this.isApprovedByModified = isApprovedByModified;
+    }
+
+    public String getIsInstTextRevised() {
+        return isInstTextRevised;
+    }
+
+    public void setIsInstTextRevised(String isInstTextRevised) {
+        this.isInstTextRevised = isInstTextRevised;
+    }
+
+    public String getInstText() {
+        return instText;
+    }
+
+    public void setInstText(String instText) {
+        this.instText = instText;
     }
     
     

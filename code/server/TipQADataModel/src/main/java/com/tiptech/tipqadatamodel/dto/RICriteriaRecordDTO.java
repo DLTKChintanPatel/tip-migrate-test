@@ -1,4 +1,4 @@
-// LINT_TAG BB8E798797F831F382B78984BF52848C0555CF2E58088345DE79C2F8152646AD
+// LINT_TAG D355AF51B088D84C2157BD1874C0698C62688A5F52A450FDA622391D97FAC9AF
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -19,7 +19,7 @@ public class RICriteriaRecordDTO {
     private String componentPartNumber;
     private String referenceLocation;
     private String whoModified;
-    private Date critDate;
+    private Date revisionDate;
     private Long critSn;
     private Long critRev;
     private long instMtsn;
@@ -43,9 +43,9 @@ public class RICriteriaRecordDTO {
     private String resultText;
 
     //TODO: Data Source unknown for the following properties
-    private String loginId; // unknown
+    private String loginId; // ri_result.
     private String componentPartDesc; // unknown
-    private String ncStatus; // from nonconform via chileNcsn
+    private String ncStatus; // from nonconform via childNcsn
 
     // fields added to list
     private String serialNum;
@@ -209,12 +209,12 @@ public class RICriteriaRecordDTO {
         this.whoModified = whoModified;
     }
 
-    public Date getCritDate() {
-        return critDate;
+    public Date getRevisionDate() {
+        return revisionDate;
     }
 
-    public void setCritDate(Date critDate) {
-        this.critDate = critDate;
+    public void setRevisionDate(Date critDate) {
+        this.revisionDate = critDate;
     }
 
     public Long getCritSn() {

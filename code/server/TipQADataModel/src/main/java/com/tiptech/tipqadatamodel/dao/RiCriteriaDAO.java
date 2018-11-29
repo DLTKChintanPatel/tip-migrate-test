@@ -1,15 +1,29 @@
-// LINT_TAG 2C73F82BC6747B27F47797E53DBC82FAD38F63B9F8BDD0662C51E1D48D6FBC27
+// LINT_TAG 5491AC2528EFA8C9C1043EC77EC27A428277A5F1219F94963D65BC953A9C93B0
 package com.tiptech.tipqadatamodel.dao;
 
+import static com.tiptech.tipqadatamodel.dao.RiCommCritDAO.logger;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projection;
+import org.hibernate.criterion.Projections;
+import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,6 +57,225 @@ public class RiCriteriaDAO {
             return critList.get(0);
         }
         return null;
+    }
+    
+    public RiCriteria getRiSpecCriteria(String critCode, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiCriteria> criteria = builder.createQuery(RiCriteria.class);
+        Root<RiCriteria> root = criteria.from(RiCriteria.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), busUnit),
+                builder.equal(root.get("critCode"), critCode),
+                builder.equal(root.get("RStatus"), "A")
+        );
+        List<RiCriteria> critList = session.createQuery(criteria).getResultList();
+        
+        if(!critList.isEmpty()) {
+            return critList.get(0);
+        }
+        return null;
+    }
+    
+    public List<RiCriteria> getRiSpecificCriteriaList(String critCode, Date revisedDateFrom, Date revisedDateTo, String partNumber, String partRevision, String supplier, String siteCode, String manufacturer, String poNumber, Long poLine, String customer, String rStatus,
+            String revisedBy, String skillLevel, String accountability, List<String> businessUnitList){
+        List<RiCriteria> responseList = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<RiCriteria> criteria = builder.createQuery(RiCriteria.class);
+            Root<RiCriteria> root = criteria.from(RiCriteria.class);
+
+            /** Build Predicate List Begins */
+            final List<Predicate> predicates = new ArrayList<>();
+            if (!isNullorEmpty(critCode)) {
+                if (critCode.contains("%") || critCode.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("critCode"), critCode));
+                } else {
+                    predicates.add(builder.equal(root.get("critCode"), critCode));
+                }
+            }
+
+            if (!isNullorEmpty(partNumber)) {
+                if (partNumber.contains("%") || partNumber.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("partNumber"), partNumber));
+                } else {
+                    predicates.add(builder.equal(root.get("partNumber"), partNumber));
+                }
+            }
+            
+            if (!isNullorEmpty(partRevision)) {
+                if (partRevision.contains("%") || partRevision.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("partRevision"), partRevision));
+                } else {
+                    predicates.add(builder.equal(root.get("partRevision"), partRevision));
+                }
+            }
+            
+            if (!isNullorEmpty(supplier)) {
+                if (supplier.contains("%") || supplier.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("supplier"), supplier));
+                } else {
+                    predicates.add(builder.equal(root.get("supplier"), supplier));
+                }
+            }
+            
+            if (!isNullorEmpty(siteCode)) {
+                if (siteCode.contains("%") || siteCode.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("siteCode"), siteCode));
+                } else {
+                    predicates.add(builder.equal(root.get("siteCode"), siteCode));
+                }
+            }
+            
+            if (!isNullorEmpty(manufacturer)) {
+                if (manufacturer.contains("%") || manufacturer.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("manufacturer"), manufacturer));
+                } else {
+                    predicates.add(builder.equal(root.get("manufacturer"), manufacturer));
+                }
+            }
+            
+            if (!isNullorEmpty(poNumber)) {
+                if (poNumber.contains("%") || poNumber.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("poNumber"), poNumber));
+                } else {
+                    predicates.add(builder.equal(root.get("poNumber"), poNumber));
+                }
+            }
+            
+            if (!isNull(poLine)) {
+                predicates.add(builder.equal(root.get("poLine"), poLine));
+            }
+            
+            
+            if (!isNullorEmpty(revisedBy)) {
+                if (revisedBy.contains("%") || revisedBy.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("whoModified"), revisedBy));
+                } else {
+                    predicates.add(builder.equal(root.get("whoModified"), revisedBy));
+                }
+            }
+            
+            if (!isNullorEmpty(skillLevel)) {
+                if (skillLevel.contains("%") || skillLevel.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("skillLevel"), skillLevel));
+                } else {
+                    predicates.add(builder.equal(root.get("skillLevel"), skillLevel));
+                }
+            }
+            
+            if (!isNullorEmpty(rStatus)) {
+                predicates.add(builder.equal(root.get("RStatus"), rStatus));
+            }
+            
+            if (businessUnitList != null && !businessUnitList.isEmpty()) {
+                predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+            }
+            
+            if(!isNullorEmpty((accountability))) {
+                predicates.add(builder.equal(root.get("accountability"), accountability));
+            }
+                        
+            if(revisedDateFrom != null) {
+                predicates.add(builder.greaterThanOrEqualTo(root.<Date>get("critDate"), revisedDateFrom));
+            }
+            
+            if(revisedDateTo != null){
+                predicates.add(builder.lessThanOrEqualTo(root.<Date>get("critDate"), revisedDateTo));
+            }
+            
+            /** Build Predicate List Ends */
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            responseList = session.createQuery(criteria).getResultList();
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
+
+        return responseList;
+
+    }
+    
+    
+    public RiCriteria getRiSpecCriteriaMaxRevRecord(String critCode, String businessUnit){
+        RiCriteria response = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(RiCriteria.class);
+            Projection proj = Projections.max("critRev");
+            maxRevisionQuery.add(Restrictions.eq("critCode", critCode));
+            maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+            maxRevisionQuery.setProjection(proj);
+
+            Criteria cr = session.createCriteria(RiCriteria.class);
+            cr.add(Restrictions.eq("critCode", critCode));
+            cr.add(Restrictions.le("businessUnit", businessUnit));
+            cr.add(Subqueries.propertyEq("critRev", maxRevisionQuery));
+            response = (RiCriteria) cr.uniqueResult();
+            return response;
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
+
+        return response;
+    }
+    
+    public void saveUpdateRiSpecCriteria( RiCriteria riSpecCriteria, boolean isNew) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            if(isNew){
+                session.save( riSpecCriteria );
+            }
+            else{
+                session.update( riSpecCriteria );
+            }
+            tx.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public List<Object[]> getSpecCritUsageList(String critCode, long critSn, List<String> businessUnitList){
+        List<Object[]> response = null;
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT DISTINCT RI_RECORD.RISN,\n" +
+            "                RI_RECORD.RECEIVER_NUM,\n" +
+            "                RI_RECORD.INSP_STATUS,\n" +
+            "                RI_RECORD.DATE_REC,\n" +
+            "                RI_RECORD.DATE_INSP,\n" +
+            "                RI_RECORD.DATE_COMPLETED,\n" +
+            "                RI_RECORD.INSP_BY,\n" +
+            "                RI_RECORD.SUPPLIER,\n" +
+            "                RI_RECORD.SITE_CODE,\n" +
+            "                RI_RECORD.PART_NUMBER,\n" +
+            "                RI_RESULT.ORIGINATING_BUSINESS_UNIT,\n" +
+            "                RI_RESULT.CRIT_CODE,\n" +
+            "                RI_RESULT.CRIT_REV\n" +
+            "  FROM RI_RECORD, RI_RESULT\n" +
+            " WHERE     RI_RECORD.RISN = RI_RESULT.RISN\n" +
+            "       AND RI_RECORD.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT\n" +
+            "       AND RI_RESULT.crit_code = :critCode \n" +
+            "       AND RI_RESULT.crit_sn = :critSn \n" +
+            "       AND (RI_RESULT.BUSINESS_UNIT IN (:businessUnitList))");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("critSn", critSn);
+        query.setParameter("critCode", critCode);
+        response = query.list();
+        
+        return response;
     }
     
 }

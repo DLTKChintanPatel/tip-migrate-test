@@ -1,4 +1,4 @@
-// LINT_TAG 92043AE3D6F21EB2FBCBAC191721A0B732231D3D7E8EAC0D449ECE7A85D07628
+// LINT_TAG AFB74D2B50A250BFF39CA674F363A39AAC73AC9C2DD6433CC5E78FFC6C213777
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,11 @@ import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSpecCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSpecCritQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionCodeMaintenanceService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -37,7 +41,7 @@ public class ReceivingInspectionCodeMaintenanceController {
     
     @RequestMapping(value = "/ri/commonCriteriaQuery", method = RequestMethod.PUT)
     public @ResponseBody
-    RiCommonCritListResponseDTO createNonconformanceFromLinked(@RequestBody RiCommonCritQueryRequestDTO aRequest) {
+    RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(@RequestBody RiCommonCritQueryRequestDTO aRequest) {
         RiCommonCritListResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
@@ -53,7 +57,7 @@ public class ReceivingInspectionCodeMaintenanceController {
     }
     
     @RequestMapping(value = "/ri/getCommonCritDetailDropDownInfo", method = RequestMethod.PUT)
-    public @ResponseBody RiCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(){
+    public @ResponseBody RiCriteriaDetailDropDownInfoResponseDTO getRiCritDetailDropDownInfo(){
         RiCriteriaDetailDropDownInfoResponseDTO response = null;
         try {
             response = riCodeMaintenanceService.getRiCritDetailDropDownInfo();
@@ -65,23 +69,9 @@ public class ReceivingInspectionCodeMaintenanceController {
         }
         return response;
     }
-//    
-//    @RequestMapping(value = "/ri/getCommonCritDetailDropDownInfo", method = RequestMethod.PUT)
-//    public @ResponseBody SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(@RequestBody SaveDeleteRiCommonCritRequestDTO request){
-//        SaveDeleteRiCommonCritRequestDTO response = null;
-//        try {
-//            response = riCodeMaintenanceService.saveDeleteRiCommonCriteria(request);
-//        } catch (Exception e) {
-//            logger.error("Exception Occured : " + e.getMessage(), e);
-//            response = new SaveDeleteRiCommonCritRequestDTO();
-//            response.setMessage(e.getMessage());
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//        }
-//        return response;
-//    }
     
     @RequestMapping(value = "/ri/getRiCommonCriteriaUsageList", method = RequestMethod.PUT)
-    public @ResponseBody RiCommonCritUsageListResponseDTO getSpecCritDetailDropDownInfo(@RequestBody CriteriaBaseRequestDTO request){
+    public @ResponseBody RiCommonCritUsageListResponseDTO getRiCommonCriteriaUsageList(@RequestBody CriteriaBaseRequestDTO request){
         RiCommonCritUsageListResponseDTO response = null;
         try {
             if(request.validate()){
@@ -117,7 +107,7 @@ public class ReceivingInspectionCodeMaintenanceController {
         RiCommonCritListResponseDTO response = null;
         try {
             if(request.validate()){
-//                response = riCodeMaintenanceService.getRiCommCritHistoryList(request);
+                response = riCodeMaintenanceService.getRiCommCritHistoryList(request);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -127,4 +117,85 @@ public class ReceivingInspectionCodeMaintenanceController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/ri/specificCriteriaQuery", method = RequestMethod.PUT)
+    public @ResponseBody
+    RiSpecCritListResponseDTO getRiSpecCriteriaQueryResult(@RequestBody RiSpecCritQueryRequestDTO aRequest) {
+        RiSpecCritListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = riCodeMaintenanceService.getRiSpecificCriteriaQueryResult(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RiSpecCritListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    
+//    @RequestMapping(value = "/ri/getCommonCritDetailDropDownInfo", method = RequestMethod.PUT)
+//    public @ResponseBody RiCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(){
+//        RiCriteriaDetailDropDownInfoResponseDTO response = null;
+//        try {
+//            response = riCodeMaintenanceService.getRiCritDetailDropDownInfo();
+//        } catch (Exception e) {
+//            logger.error("Exception Occured : " + e.getMessage(), e);
+//            response = new RiCriteriaDetailDropDownInfoResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
+    
+    @RequestMapping(value = "/ri/getRiSpecificCriteriaUsageList", method = RequestMethod.PUT)
+    public @ResponseBody RiSpecCritUsageResponseListDTO getSpecCritDetailDropDownInfo(@RequestBody CriteriaBaseRequestDTO request){
+        RiSpecCritUsageResponseListDTO response = null;
+        try {
+            if(request.validate()){
+                response = riCodeMaintenanceService.getRiSpecCriteriaUsageList(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new RiSpecCritUsageResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ri/saveDeleteRiSpecificCriteria", method = RequestMethod.PUT)
+    public @ResponseBody SaveDeleteRiSpecCritRequestDTO saveUpdateDeleteRiSpecificCriteria(@RequestBody SaveDeleteRiSpecCritRequestDTO request){
+        SaveDeleteRiSpecCritRequestDTO response = null;
+        try {
+            if(request.validate()){
+                response = riCodeMaintenanceService.saveUpdateDeleteRiSpecCriteria(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SaveDeleteRiSpecCritRequestDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ri/getRiSpecifcCritHistory", method = RequestMethod.PUT)
+    public @ResponseBody RiSpecCritListResponseDTO getRiSpecCritHistory(@RequestBody CriteriaBaseRequestDTO request){
+        RiSpecCritListResponseDTO response = null;
+        try {
+            if(request.validate()){
+                response = riCodeMaintenanceService.getRiSpecCritHistoryList(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new RiSpecCritListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
 }
