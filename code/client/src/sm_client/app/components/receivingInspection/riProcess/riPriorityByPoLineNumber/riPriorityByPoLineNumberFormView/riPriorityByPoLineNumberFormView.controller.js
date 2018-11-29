@@ -1,7 +1,8 @@
-// LINT_TAG 5A953CAAD0752F45C53BB804E50AB2E284447ABE8D3B308C089A890799A80E3B
+// LINT_TAG E88CC7C7CD0CC82E83E4D47E17D4CB6FEAA6EF759B1B3E52C60CA8291F031A54
 'use strict';
 import $log from 'hlog';
-import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller'
+import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller';
+import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumberController {
     constructor(riPriorityByPoLineNumberFormViewService, dataService, $state, riPriorityByPoLineNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPoLineNumberService, messageDialogBoxService) {
@@ -10,6 +11,7 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
         this.location = $location;
         this.riPriorityByPoLineNumberFormViewService = riPriorityByPoLineNumberFormViewService;
         let self = this;
+        this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewRiPriorityByPoLineNumberRecord())
@@ -68,6 +70,7 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
         if (!this.validationCheck()) {
             return;
         }
+        this.updateMRUs();
         let params = {
             riPriorityRecord: this.copyAndConvertDataForServer(this.record),
             isNew: this.domain.newRecord
@@ -97,7 +100,26 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
-        })
+        });
+    }
+
+    updateMRUs () {
+        if(this.record.poNumber) {
+            this.dataService.addMRUEntry('poNumberMRU', this.record.poNumber);
+        }
+    }
+
+    openPoNumberFindForm () {
+        angular.element( '#poNumberQuery' ).modal( 'show' );
+        openPoNumberFindForm( this );
+    }
+
+    poNumberFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#poNumberQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0] && selectedRow[0].poNumber) {
+            this.record.poNumber = selectedRow[0].poNumber;
+            this.dataModified();
+        }
     }
 
     cleanup ( eventType, event ) {

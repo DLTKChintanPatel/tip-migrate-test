@@ -1,4 +1,4 @@
-// LINT_TAG D3424FA6F2DBB93BEE802D1C38638AFF2F30829ACA4BE30C93F04C71B6A9B8E9
+// LINT_TAG 23B7FEAA7829EF716D604D0188DFCF613573C79272A549E0B52FF4757545CDFA
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -15,6 +15,8 @@ class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectio
         this.parentScope = $scope.$parent.$parent.vm;
         this.riMaintainLocByInspectionService = rimaintainlocbyinspectionservice;
         this.domain = rimaintainlocbyinspectiondomain
+        this.locationMRUValues = this.dataService.getMRUList('locationMRU');
+        this.warehouseMRUValues = this.dataService.getMRUList('warehouseMRU');
         super.activate();
         this.inspPriorities = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
         $scope.$on( 'LANGUAGE_READY', ( event, arg ) => {
@@ -39,6 +41,7 @@ class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectio
     }
 
     saveChanges () {
+        this.updateMRUs();
         let params = {
             risn: this.domain.currentSelectedRecord.risn,
             businessUnit: this.domain.currentSelectedRecord.businessUnit,
@@ -49,8 +52,8 @@ class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectio
             if(data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningModal').modal('show');
-            } else {
-                let newRecord = angular.copy(this.domain.currentSelectedRecord);
+            } else if(data.riMaintainLocByInsp) {
+                let newRecord = angular.copy(data.riMaintainLocByInsp);
                 for(let i = 0; i < this.domain.riMaintainLocByInspectionGridData.length; i++) {
                     if(this.domain.riMaintainLocByInspectionGridData[i].risn == this.domain.currentSelectedRecord.risn) {
                         this.domain.riMaintainLocByInspectionGridData.splice(i, 1, newRecord);
@@ -65,6 +68,15 @@ class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectio
                 this.domain.saveDataDisable = true;
             }
         });
+    }
+    
+    updateMRUs () {
+        if(this.domain.query.location) {
+            this.dataService.addMRUEntry('locationMRU', this.domain.query.location);
+        }
+        if(this.domain.query.warehouse) {
+            this.dataService.addMRUEntry('warehouseMRU', this.domain.query.warehouse);
+        }
     }
 
     cancelChanges () {

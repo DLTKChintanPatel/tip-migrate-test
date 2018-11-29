@@ -1,4 +1,4 @@
-// LINT_TAG C7BDE3296BEBF32EF6E5C2D939BF5329682C5D6CF37235236BC1EB731ACF976D
+// LINT_TAG 8BE432DAEC0A2362AC1D1BC9DC53D5927BA03DAA93CC530D98474FF77950EC58
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
@@ -11,6 +11,7 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
         this.location = $location;
         this.riPriorityByPartNumberFormViewService = riPriorityByPartNumberFormViewService;
         let self = this;
+        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewRiPriorityByPartNumberRecord())
@@ -65,6 +66,7 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
         if (!this.validationCheck()) {
             return;
         }
+        this.updateMRUs();
         let params = {
             riPriorityRecord: this.copyAndConvertDataForServer(this.record),
             isNew: this.domain.newRecord
@@ -94,7 +96,13 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
-        })
+        });
+    }
+
+    updateMRUs () {
+        if(this.record.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+        }
     }
 
     partNumberFindFormGridClickOK ( rows ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 690E3B98DD61E09EBBE1DBC9639BEFB22A08C966F3FE568B68F2CD1A806BF998
+// LINT_TAG BBBA91CB6134B2E604A94BC256138DA4A820E249094FF00F2A938A93A249D44B
 'use strict';
 import $log from 'hlog';
 import RiPriorityByInspectionController from './../riPriorityByInspection.controller';
@@ -43,12 +43,12 @@ class RiPriorityByInspectionDetailController extends RiPriorityByInspectionContr
             businessUnit: this.domain.currentSelectedRecord.businessUnit,
             inspPriority: this.domain.currentSelectedRecord.inspPriority
         };
-        this.riPriorityByInspectionDetailService.updateRiPriority(params).then(data => {
+        this.riPriorityByInspectionDetailService.updateRiRecordPriority(params).then(data => {
             if(data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningModal').modal('show');
-            } else {
-                let newRecord = angular.copy(this.domain.currentSelectedRecord);
+            } else if(data.riPriorityByInsp) {
+                let newRecord = angular.copy(data.riPriorityByInsp);
                 for(let i = 0; i < this.domain.riPriorityByInspectionGridData.length; i++) {
                     if(this.domain.riPriorityByInspectionGridData[i].risn == this.domain.currentSelectedRecord.risn) {
                         this.domain.riPriorityByInspectionGridData.splice(i, 1, newRecord);

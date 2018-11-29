@@ -1,4 +1,4 @@
-// LINT_TAG 69AC316DA5CBE9334392225825BE4F86BCF9CCA175EAD93E5A2739328559EBF6
+// LINT_TAG F6364B5ECAA669B40451553FF72A8657BA2B085E5F33DD99CB61AE875F8E7D38
 'use strict';
 import $log from 'hlog';
 import RiPriorityByProjectController from '../riPriorityByProject.controller'
@@ -26,6 +26,7 @@ class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
             inspPriority: this.domain.query.inspPriority,
             businessUnit: this.userData.businessUnit
         };
+        this.updateMRUs();
         this.riPriorityByProjectQueryService.getRiPriorityList( params )
             .then( data => {
                 $log.info( 'riPriorityList: ', data );
@@ -44,6 +45,12 @@ class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
                     this.$state.go('app.riprioritybyproject.riprioritybyprojectlist');
                 }
             } );
+    }
+
+    updateMRUs () {
+        if(this.domain.query.project) {
+            this.dataService.addMRUEntry('projectMRU', this.domain.query.project);
+        }
     }
 
     openProjectFindForm() {

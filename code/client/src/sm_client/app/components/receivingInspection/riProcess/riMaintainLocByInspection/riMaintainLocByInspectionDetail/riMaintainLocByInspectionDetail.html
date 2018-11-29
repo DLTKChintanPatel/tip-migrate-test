@@ -5,7 +5,7 @@
                 <div class="col-md-2 col-sm-4">
                     <label class="pull-right">{{ vm.vari[0].RECEIVER_NUMBER }}</label>
                 </div>
-                <div class="col-md-8 col-sm-8 has-feedback">
+                <div class="col-md-6 col-sm-6 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.receiverNum" readonly/>
                 </div>
             </div>
@@ -13,7 +13,7 @@
                 <div class="col-md-2 col-sm-4">
                     <label class="pull-right">{{ vm.vari[0].PART_NUMBER }}</label>
                 </div>
-                <div class="col-md-8 col-sm-8 has-feedback">
+                <div class="col-md-4 col-sm-4 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber" readonly/>
                 </div>
             </div>
@@ -21,7 +21,7 @@
                 <div class="col-md-2 col-sm-4">
                     <label class="pull-right">{{ vm.vari[0].DATE_RECEIVED }}</label>
                 </div>
-                <div class="col-md-4 col-sm-4 has-feedback">
+                <div class="col-md-2 col-sm-4 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.dateRec" readonly/>
                 </div>
             </div>
@@ -29,7 +29,7 @@
                 <div class="col-md-2 col-sm-4">
                     <label class="pull-right">{{ vm.vari[0].SUPPLIER }}</label>
                 </div>
-                <div class="col-md-8 col-sm-8 has-feedback">
+                <div class="col-md-6 col-sm-6 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.supplier" readonly/>
                 </div>
             </div>
@@ -37,7 +37,7 @@
                 <div class="col-md-2 col-sm-4">
                     <label class="pull-right">{{ vm.vari[0].SITE_CODE }}</label>
                 </div>
-                <div class="col-md-4 col-sm-4 has-feedback">
+                <div class="col-md-2 col-sm-4 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.siteCode" readonly/>
                 </div>
             </div>
@@ -45,7 +45,7 @@
                 <div class="col-md-2 col-sm-4">
                     <label class="pull-right">{{ vm.vari[0].PO_NUMBER }}</label>
                 </div>
-                <div class="col-md-6 col-sm-6 has-feedback">
+                <div class="col-md-4 col-sm-4 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.poNumber" readonly/>
                 </div>
             </div>
@@ -53,12 +53,15 @@
                 <div class="col-md-2 col-sm-4">
                     <label class="pull-right">{{ vm.vari[0].LOCATION_CODE }}</label>
                 </div>
-                <div class="col-md-6 col-sm-6 has-feedback">
+                <div class="col-md-4 col-sm-4 has-feedback">
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.location" ng-change="vm.dataChanged()" ng-disabled="vm.domain.readOnly" capitalize="true"/>
+                        <input type="text" class="form-control" list="locationMRUList" ng-model="vm.domain.currentSelectedRecord.location" ng-change="vm.dataChanged()" ng-disabled="vm.domain.readOnly" capitalize="true"/>
                         <span ng-click="vm.openLocationFindForm()" ng-hide="vm.domain.readOnly" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
+                        <datalist id="locationMRUList">
+                            <option ng-repeat="mruData in vm.locationMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                     </div>
                 </div>
             </div>
@@ -66,12 +69,15 @@
                 <div class="col-md-2 col-sm-4">
                     <label class="pull-right">{{ vm.vari[0].WAREHOUSE }}</label>
                 </div>
-                <div class="col-md-6 col-sm-6 has-feedback">
+                <div class="col-md-4 col-sm-4 has-feedback">
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.warehouse" ng-change="vm.dataChanged()" ng-disabled="vm.domain.readOnly" capitalize="true"/>
+                        <input type="text" class="form-control" list="warehouseMRUList" ng-model="vm.domain.currentSelectedRecord.warehouse" ng-change="vm.dataChanged()" ng-disabled="vm.domain.readOnly" capitalize="true"/>
                         <span ng-click="vm.openWarehouseFindForm()" ng-hide="vm.domain.readOnly" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
+                        <datalist id="warehouseMRUList">
+                            <option ng-repeat="mruData in vm.warehouseMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                     </div>
                 </div>
             </div>

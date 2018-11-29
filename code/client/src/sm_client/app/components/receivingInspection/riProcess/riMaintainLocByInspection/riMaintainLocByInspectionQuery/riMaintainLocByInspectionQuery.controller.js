@@ -1,4 +1,4 @@
-// LINT_TAG 24A5874C665A3F24C0758C77B93446330435C00BF084C75EB1CEEBE11A577581
+// LINT_TAG D6BBCE47910B439C6087068B2C61A1A158FCB1AC6FF10256A29E5EB8033C332C
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -32,6 +32,9 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
         this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
         this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
+        this.locationMRUValues = this.dataService.getMRUList('locationMRU');
+        this.warehouseMRUValues = this.dataService.getMRUList('warehouseMRU');
+        this.factoryCodeMRUValues = this.dataService.getMRUList('factoryCodeMRU');
         $scope.$on('LANGUAGE_READY', (event, arg) => {
             this.vari = this.dataService.returnLanguage();
         });
@@ -91,6 +94,15 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
         }
         if(this.domain.query.poNumber) {
             this.dataService.addMRUEntry('poNumberMRU', this.domain.query.poNumber);
+        }
+        if(this.domain.query.location) {
+            this.dataService.addMRUEntry('locationMRU', this.domain.query.location);
+        }
+        if(this.domain.query.warehouse) {
+            this.dataService.addMRUEntry('warehouseMRU', this.domain.query.warehouse);
+        }
+        if(this.domain.query.factoryCode) {
+            this.dataService.addMRUEntry('factoryCodeMRU', this.domain.query.factoryCode);
         }
     }
 

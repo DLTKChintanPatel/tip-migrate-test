@@ -1,4 +1,4 @@
-// LINT_TAG FABA228F0ACEF34FC84F182ECEA8425CDF640823D03A79AC419A8802D27D8FA4
+// LINT_TAG A4E6FDE279E8ECEDBFED2A8CB21383EC7C493FC23DED2E21CEAE54BE2FA58F6A
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,9 +8,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import riPriorityByPoLineNumberQueryComponent from './riPriorityByPoLineNumberQuery.component';
 import riPriorityByPoLineNumberQueryService from './riPriorityByPoLineNumberQuery.svc';
+import poNumberFindForm from '../../../../common/poNumberFindForm/poNumberFindForm';
 
 let riPriorityByPoLineNumberQuery = angular.module('riPriorityByPoLineNumberQuery', [
-	'ui.router','dx','ngSanitize','app.common'
+	'ui.router','dx','ngSanitize','app.common', poNumberFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

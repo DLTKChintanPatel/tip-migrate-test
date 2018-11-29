@@ -1,4 +1,4 @@
-// LINT_TAG 3012682AD6BD145629D11F4C8AF30BEDAD4B0DB49846762CA9224A73EB08C05D
+// LINT_TAG 5CA1782BC125358DEF50003A791C749D2D386D353EB8A8AF84E55BD67A79F292
 'use strict';
 import $log from 'hlog';
 import RiPriorityByProjectController from '../riPriorityByProject.controller';
@@ -10,6 +10,7 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
         this.scope = $scope;
         this.location = $location;
         this.riPriorityByProjectFormViewService = riPriorityByProjectFormViewService;
+        this.projectMRUValues = this.dataService.getMRUList('projectMRU');
         let self = this;
 
         if (this.domain.newRecord) {
@@ -64,12 +65,12 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
         if (!this.validationCheck()) {
             return;
         }
+        this.updateMRUs();
         let params = {
             riPriorityRecord: this.copyAndConvertDataForServer(this.record),
             businessUnit: this.record.businessUnit,
             isNew: this.domain.newRecord
         };
-
         this.riPriorityByProjectFormViewService.saveOrUpdateRiPriority(params).then(data => {
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -94,7 +95,13 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
-        })
+        });
+    }
+
+    updateMRUs () {
+        if(this.record.project) {
+            this.dataService.addMRUEntry('projectMRU', this.record.project);
+        }
     }
 
     openProjectFindForm() {
