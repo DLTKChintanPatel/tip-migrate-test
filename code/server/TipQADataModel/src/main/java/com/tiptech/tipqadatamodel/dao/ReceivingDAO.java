@@ -1,4 +1,4 @@
-// LINT_TAG D61C96DACC5FA4D7EB3D4D9BCC3312D7BABC72E5F80B835E9B807F6A4C08FFBE
+// LINT_TAG 51414DD42B3E5E458AAD2AAF138A971714620F59D8BEB9D3646D8EE2AF23CF15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1921,6 +1921,9 @@ public class ReceivingDAO extends BaseDAO {
                 sb.append("      AND (RI_RECORD.SITE_CODE = :siteCode)\n");
             }
         }
+        if(!isNull(request.getRisn())) {
+            sb.append("     AND (RI_RECORD.RISN = :risn)\n");
+        }
 
         sb.append("ORDER BY RI_RECORD.INSP_PRIORITY DESC,\n" +
                   "         RI_RECORD.DUE_DATE,\n" +
@@ -1952,6 +1955,9 @@ public class ReceivingDAO extends BaseDAO {
         }
         if(!isNullorEmpty(request.getSiteCode())) {
             query.setParameter("siteCode", request.getSiteCode());
+        }
+        if(!isNull(request.getRisn())) {
+            query.setParameter("risn", request.getRisn());
         }
         
         List<Object[]> results = query.list();
@@ -2066,10 +2072,13 @@ public class ReceivingDAO extends BaseDAO {
             }
         }
         if(!isNull(request.getDateRecFrom())) {
-            sb.append("     AND (RI_RECORD.DATE_REC >= :dateRecFrom)");
+            sb.append("     AND (RI_RECORD.DATE_REC >= :dateRecFrom)\n");
         }
         if(!isNull(request.getDateRecTo())) {
-            sb.append("     AND (RI_RECORD.DATE_REC <= :dateRecTo)");
+            sb.append("     AND (RI_RECORD.DATE_REC <= :dateRecTo)\n");
+        }
+        if(!isNull(request.getRisn())) {
+            sb.append("     AND (RI_RECORD.RISN = :risn)\n");
         }
 
         sb.append("ORDER BY RI_RECORD.RECEIVER_NUM");
@@ -2106,7 +2115,10 @@ public class ReceivingDAO extends BaseDAO {
         if(!isNull(request.getDateRecTo())) {
             query.setParameter("dateRecTo", request.getDateRecTo());
         }
-        
+        if(!isNull(request.getRisn())) {
+            query.setParameter("risn", request.getRisn());
+        }
+       
         List<Object[]> results = query.list();
         List<RiMaintainLocByInspDTO> response = new ArrayList<>();
         
