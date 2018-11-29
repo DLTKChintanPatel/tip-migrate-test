@@ -81,5 +81,21 @@ public class KeywordController {
         return response;
     }
     
+    @RequestMapping(value = "dm/getGKeyword", method = RequestMethod.PUT)
+    public KeywordListResponseDTO getGKeyword(@RequestBody KeywordRequestDTO req) {
+        KeywordListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = keywordService.getGKeyword(req);
+            } 
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new KeywordListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     
 }
