@@ -28,7 +28,7 @@ class AssetLimitationQueryController extends AssetLimitationController {
         let params = {
             toolLimitationCode: this.domain.queryData.toolLimitationCode,
             toolLimitationDesc: this.domain.queryData.toolLimitationDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
+            status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit
         };
         this.listAssetLimitation( params )

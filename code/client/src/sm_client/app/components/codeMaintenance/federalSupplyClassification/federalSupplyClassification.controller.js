@@ -55,6 +55,7 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
             //federalSupplyClassificationRecord: record,
             fedSupplyClass : record.fedSupplyClass,
             fedSupplyClassDesc: record.fedSupplyClassDesc,
+            
             businessUnit: this.userData.businessUnit,
             status : 'A'
         }
@@ -155,10 +156,10 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
         }
         params.federalSupplyClassificationRecord.RStatus = "A";
 
-        this.saveUpdateFederalSupplyClassification( params )
+        this.deleteFederalSupplyClassification( params )
             .then( data => {
-                $log.info( 'saveUpdateFederalSupplyClassification: ', data );
-                if ( data.data.message ) {
+                $log.info( 'deleteFederalSupplyClassification: ', data );
+                if (1===0 ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessFederalSupplyClassification').modal('show');
                 } else {

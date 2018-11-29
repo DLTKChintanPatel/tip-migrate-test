@@ -49,10 +49,10 @@ class AssetCategoryFormViewController extends AssetCategoryController {
         });
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
-            self.record = {
-                businessUnit: this.userData.businessUnit,
+             self.record = {
+                 businessUnit: this.userData.businessUnit,
                 
-            }
+             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);

@@ -108,9 +108,10 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
         let params = {
             isNew: false,
             assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            status : "I"
         }
-        params.assetRecord.RStatus = "I";
+        
 
         this.saveUpdateAssetCriticalitycode( params )
             .then( data => {
@@ -145,7 +146,7 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
             assetRecord: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit
         }
-        params.assetRecord.RStatus = "A";
+        params.assetRecord.status = "A";
 
         this.saveUpdateAssetCriticalitycode( params )
             .then( data => {

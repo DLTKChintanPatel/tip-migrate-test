@@ -118,7 +118,7 @@ class AssetClassificationController extends CodeMaintenanceController {
         this.deleteAssetClassification( params )
             .then( data => {
                 $log.info( 'deleteAssetClassification: ', data );
-                if ( data.message ) {
+                if ( data.data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetClassification').modal('show');
                 } else {

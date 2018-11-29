@@ -96,6 +96,7 @@ class AssetCategoryController extends CodeMaintenanceController {
     }
 
     createNewSegment(){
+        debugger;
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');

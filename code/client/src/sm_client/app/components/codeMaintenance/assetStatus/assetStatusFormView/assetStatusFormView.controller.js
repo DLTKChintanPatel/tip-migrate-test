@@ -30,7 +30,7 @@ class AssetStatusFormViewController extends AssetStatusController {
             recalcCalDueChkOutEmp : this.convertCheckbox(this.domain.queryData.recalcCalDueChkOutEmp),
             recalcCalDueChkOutSup : this.convertCheckbox(this.domain.queryData.recalcCalDueChkOutSup),
             recalcCalDueTransOut : this.convertCheckbox(this.domain.queryData.recalcCalDueTransOut),
-            RStatus: this.domain.active == true ? "A" : "I",
+            status: this.domain.active == true ? "A" : "I",
             preventToolsFromReport : this.convertCheckbox(this.domain.queryData.preventToolsFromReport),
             isNew : this.domain.isNew
             }
