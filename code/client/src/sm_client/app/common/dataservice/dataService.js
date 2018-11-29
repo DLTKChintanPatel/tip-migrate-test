@@ -1,4 +1,4 @@
-// LINT_TAG 446F86C70935F46679A299EFE363C38DAD27C8D8A4923380B50EED65ED0BAAF2
+// LINT_TAG 4FA38E3512B095A46613D5AC9A6C3EF077F5707CD5A264974CA1169C2A3C132E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4760,6 +4760,14 @@ class DataService {
 
     updateRiRecordPriority(params) {
         return this.doPut('ri/updateRiRecordPriority', params);
+    }
+
+    getRiMaintainLocByInspList(params) {
+        return this.doPut('ri/getRiMaintainLocByInspList', params);
+    }
+
+    updateRiRecordLocation(params) {
+        return this.doPut('ri/updateRiRecordLocation', params);
     }
 
     saveRiSetup(params) {

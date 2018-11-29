@@ -1,4 +1,4 @@
-// LINT_TAG 45981483F73D0CBBF4C4F8EA84B89D595D7EDB4F1F7F2C6450B19A9FBBFE4266
+// LINT_TAG 3F9E790BC90641CAEF9455A57601313A35D3B675545A6B333E353FB2CED79B65
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -75,6 +75,7 @@ import './codeMaintenance/approvalGroup/approvalGroup';
 
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
+import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
 import './receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection';
 import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
 import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
@@ -162,6 +163,7 @@ export default angular.module( 'app.components', [
     'app.amspecificcriteria',
     'app.riparameters',
     'app.ricommoncriteria',
+    'app.rimaintainlocbyinspection',
     'app.riprioritybyinspection',
      riPriorityByPartNumber.name,
      riPriorityByPoLineNumber.name,

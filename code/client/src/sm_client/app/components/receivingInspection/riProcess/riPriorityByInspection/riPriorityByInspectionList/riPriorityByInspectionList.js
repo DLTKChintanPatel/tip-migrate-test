@@ -1,0 +1,28 @@
+// LINT_TAG F234946C9CAF74A21C01405CADD3B24CFABFD16AC5B65980EC3E17CAEDDD849
+'use strict';
+import angular from 'angular';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from './../../../../grid/grid';
+import riPriorityByInspectionListComponent from './riPriorityByInspectionList.component';
+import riPriorityByInspectionListService from './riPriorityByInspectionList.svc';
+
+let riPriorityByInspectionList = angular.module('riPriorityByInspectionList', [
+	'ui.router','dx','ngSanitize','app.common', 'grid'
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.riprioritybyinspection.riprioritybyinspectionlist', {
+                url: '/riprioritybyinspectionlist',
+                template: '<riprioritybyinspectionlist></riprioritybyinspectionlist>'
+            });
+    })
+.directive('riprioritybyinspectionlist', riPriorityByInspectionListComponent)
+.factory('riPriorityByInspectionListService', riPriorityByInspectionListService.factory);
+
+export default riPriorityByInspectionList;

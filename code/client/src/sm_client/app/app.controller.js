@@ -1,4 +1,4 @@
-// LINT_TAG 229D84697016BDC430299124B821D8A1ADDD5D8DF16AA3102D1EAA57280F6571
+// LINT_TAG C00C01ADE25F68E6FD32F9DC0CB8136F0313CE6738B19A598AE7308193C2EAC0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2214,6 +2214,11 @@ class AppController extends ComponentController {
                                 "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
                                 "name": lang.RECEIVING_INSPECTION,
                                 "url": "app.receivinginspection.receivinginspectionlist"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmLocationField2'),
+                                "name": lang.MAINTAIN_LOCATION_BY_INSPECTION,
+                                "url": "app.rimaintainlocbyinspection.rimaintainlocbyinspectionquery"
                             }
                         ]
                     },
