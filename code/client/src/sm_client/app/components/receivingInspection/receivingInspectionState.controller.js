@@ -1,4 +1,4 @@
-// LINT_TAG 16DB126BC72393B3FAEB3CD91E55AB67BB226FDC9B90B70B1289730BD12D5CF6
+// LINT_TAG B217BAE841DDA234066C2D7D6DEB2FC3EF776FCCBDB713A858AD64BCD577E56C
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
 import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
@@ -27,8 +27,8 @@ import {
     openPartFamilyFindForm
 } from '../common/partFamilyFindForm/partFamilyFindForm.controller';
 class ReceivingInspectionStateController extends ReceivingInspectionController {
-    constructor(dataService, receivingInspectionDomain, receivingInspectionService, $state, $stateParams, $q, $scope, $timeout){
-        super('receivingInspection', receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout);
+    constructor(dataService, receivingInspectionDomain, receivingInspectionService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('receivingInspection', receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.timeout = $timeout;
         this.inspectionTypeList = ['F', 'L', 'P', 'E'];
@@ -40,7 +40,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     prevRecord() {
-        if (this.checkNavigationValidity()) return;
+        if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1 && this.domain.currentRIIndex > 0) {
             this.domain.currentRIIndex--;
@@ -49,7 +49,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     nextRecord() {
-        if (this.checkNavigationValidity()) return;
+        if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1 && this.domain.currentRIIndex < this.domain.currentReceivingInspectionGridResults.length - 1) {
             this.domain.currentRIIndex++;
@@ -58,7 +58,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     firstRecord() {
-        if (this.checkNavigationValidity()) return;
+        if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1) {
             this.domain.currentRIIndex = 0;
@@ -67,7 +67,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     lastRecord() {
-        if (this.checkNavigationValidity()) return;
+        if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1) {
             this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.length - 1;
@@ -81,19 +81,19 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     allowFirst(){
-        return this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
     }
     
     allowPrev(){
-        return this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
     }
     
     allowNext(){
-        return this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length-1 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length-1 && this.domain.currentReceivingInspectionGridResults.length;
     }
 
     allowLast() {
-        return this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length-1 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length-1 && this.domain.currentReceivingInspectionGridResults.length;
     }
 
     canSave() {
@@ -110,7 +110,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     cancelChanges() {
         this.domain.cancelChanges();
-        // TODO: this.segmentScope.$broadcast('CANCEL_RECEIVING_INSPECTION_CHANGES');
+        this.segmentScope.$broadcast('CANCEL_RECEIVING_INSPECTION_CHANGES');
     }
 
     saveChanges() {
@@ -120,9 +120,6 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             this.domain.suffixFocusId = '';
             this.saveFunction = this.saveChanges;
             params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
-            params.partIsOnHold = params.partIsOnHold == true ? 'T' : 'F';
-            params.riRecord.autoReceiver = params.riRecord.autoReceiver == true ? 'T' : 'F';
-            params.riRecord.reinspect = params.riRecord.reinspect == true ? 'T' : 'F';
             let promise = this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
                 if(data.message) {
                     this.handleValidationErrors(data.message);
@@ -150,12 +147,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     RIInitiationClickOK() {
         this.domain.suffixFocusId = 'Initiation';
         let params = {
-            riRecord: this.domain.initiationData,
-            initialize: true
+            ...this.domain.initiationData,
+            serialList: this.domain.modifiedRiIdentRec.transactList,
+            initialize: true,
+            businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+            userAcceptedWarnings: this.domain.modifiedRiIdentRec.userAcceptedWarnings
         };
         this.saveFunction = this.RIInitiationClickOK;
-        params.riRecord.reinspect = params.riRecord.reinspect == true ? 'T' : 'F';
-        return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
+        return this.receivingInspectionService.getRiCriteriaList(params).then(data => {
             if (data.message) {
                 this.handleValidationErrors(data.message);
             } else {

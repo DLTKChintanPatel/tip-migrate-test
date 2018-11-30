@@ -1,4 +1,4 @@
-// LINT_TAG E5043E92D892AF4EFE2C852108E841FE5E14745C552A92ECC45FD78A791D370A
+// LINT_TAG FBA725D469FD2803F0E0E5168B08C1D2A91D5F243DCC9162C03B02D0A991C0F7
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -75,7 +75,12 @@ import './codeMaintenance/approvalGroup/approvalGroup';
 
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
-import './riAdministration/riPriorityByInspection/riPriorityByInspection';
+import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
+import './receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection';
+import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
+import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
+import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
+import riClause from './riAdministration/riClause/riClause';
 //import './codeMaintenance/assetStatus/assetStatus';
 
 import DataService from '../common/dataservice/dataService';
@@ -85,9 +90,6 @@ import 'angularjs-dropdown-multiselect';
 
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 import keyword from './codeMaintenance/keyword/keyword';
-import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
-import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
-import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -162,6 +164,8 @@ export default angular.module( 'app.components', [
     'app.amspecificcriteria',
     'app.riparameters',
     'app.ricommoncriteria',
+    'app.rimaintainlocbyinspection',
+    'app.riprioritybyinspection',
      riPriorityByPartNumber.name,
      riPriorityByPoLineNumber.name,
      riPriorityByProject.name,
@@ -169,7 +173,8 @@ export default angular.module( 'app.components', [
     'app.dmtaskplantemplate',
     'app.dmescalation',
     'app.dmvoiddocument',
-    'app.approvalgroup'
+    'app.approvalgroup',
+    riClause.name
 ] )
     .controller( 'ComponentController', ComponentController );
 

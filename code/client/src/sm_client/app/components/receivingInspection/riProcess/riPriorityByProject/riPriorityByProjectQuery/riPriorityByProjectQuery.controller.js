@@ -1,7 +1,8 @@
-// LINT_TAG BDA80399F2791914CEBD4839A87E067E60757B51C43D0985B6650CDF54F83DC3
+// LINT_TAG F6364B5ECAA669B40451553FF72A8657BA2B085E5F33DD99CB61AE875F8E7D38
 'use strict';
 import $log from 'hlog';
 import RiPriorityByProjectController from '../riPriorityByProject.controller'
+import {openProjectFindForm} from '../../../../common/projectFindForm/projectFindForm.controller';
 
 class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
     constructor(riPriorityByProjectQueryService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByProjectService, messageDialogBoxService) {
@@ -10,33 +11,30 @@ class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
         this.location = $location;
         this.riPriorityByProjectQueryService = riPriorityByProjectQueryService;
         this.parentScope = $scope.$parent.$parent;
+        this.projectMRUValues = this.dataService.getMRUList('projectMRU');
     } 
 
     clearQuery(){
         $log.info( 'clearQuery' );
-        this.domain.queryData = {
-            includeChild: false,
-            active: true
-        };
+        this.domain.query = {};
     }
 
-    queryData(){
-        $log.info( 'queryData' );
+    query(){
+        $log.info( 'query' );
         let params = {
-            project: this.domain.queryData.project,
-            priority: this.domain.queryData.priority,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.queryData.includeChild
+            project: this.domain.query.project,
+            inspPriority: this.domain.query.inspPriority,
+            businessUnit: this.userData.businessUnit
         };
-        this.riPriorityByProjectQueryService.getRiPriorityByProjectList( params )
+        this.updateMRUs();
+        this.riPriorityByProjectQueryService.getRiPriorityList( params )
             .then( data => {
-                $log.info( 'riPriorityByProjectList: ', data );
+                $log.info( 'riPriorityList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let modifiedData = data.riPriorityByProjectList.map(row => {
+                    let modifiedData = data.riPriorityList.map(row => {
                         this.convertDataForUI(row);
                         return row;
                     });
@@ -48,7 +46,24 @@ class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
                 }
             } );
     }
-  
+
+    updateMRUs () {
+        if(this.domain.query.project) {
+            this.dataService.addMRUEntry('projectMRU', this.domain.query.project);
+        }
+    }
+
+    openProjectFindForm() {
+        angular.element('#projectQuery').modal('show');
+        openProjectFindForm(this);
+    }
+
+    projectFindFormGridClickOK(selectedRows) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.domain.query.project = selectedRows[0].project;
+        }
+        angular.element('#projectQuery').modal('hide');
+    }
 }
 
 export default RiPriorityByProjectQueryController;

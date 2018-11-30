@@ -1,4 +1,4 @@
-// LINT_TAG 446F86C70935F46679A299EFE363C38DAD27C8D8A4923380B50EED65ED0BAAF2
+// LINT_TAG D8FAFBE28FBB1E867CE751FD2543CFD23A914EB53B62F165093469CD9C59C28F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4452,6 +4452,10 @@ class DataService {
         return this.doPut("ri/getRiIdentRecord", params);
     }
 
+    saveRITransactList(params) {
+        return this.doPut("ri/saveRiTransactList", params);
+    }
+
     updateRiIdentificationRecord(params) {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
@@ -4464,11 +4468,11 @@ class DataService {
         return this.doPut("/ri/getRiCommonCriteriaUsageList", params);
     }
 
-    getCommCritDescriptionListsData(){
+    getCommCritDescriptionListsData() {
         return this.doPut("/ri/getCommonCritDetailDropDownInfo", params);
     }
 
-    getRiCommCritHistory(){
+    getRiCommCritHistory() {
         return this.doPut("/ri/getRiCommCritHistory", params);
     }
 
@@ -4758,8 +4762,16 @@ class DataService {
         return this.doPut('ri/getRiPriorityByInspList', params);
     }
 
-    updateRiPriority(params) {
-        return this.doPut('ri/updateRiPriority', params);
+    updateRiRecordPriority(params) {
+        return this.doPut('ri/updateRiRecordPriority', params);
+    }
+
+    getRiMaintainLocByInspList(params) {
+        return this.doPut('ri/getRiMaintainLocByInspList', params);
+    }
+
+    updateRiRecordLocation(params) {
+        return this.doPut('ri/updateRiRecordLocation', params);
     }
 
     saveRiSetup(params) {
@@ -4911,6 +4923,18 @@ class DataService {
         return this.doPut("cm/deleteStockRoomLocation", params);
     }
 
+    getRiPriorityList(params) {
+        return this.doPut("ri/getRiPriorityList", params);
+    }
+
+    saveOrUpdateRiPriority(params) {
+        return this.doPut("ri/updateSaveRiPriority", params);
+    }
+
+    deleteRiPriority(params) {
+        return this.doPut("ri/deleteRiPriority", params);
+    }
+    
     getTraceableBOMUpperList(params) {
         return this.doPut('tc/getTraceableBOMUpperList', params);
     }

@@ -1,7 +1,8 @@
-// LINT_TAG 7FD3A078EDBC35A9B7996D3DC444026CD796ED577B3EE0B0BAA1AF8D959D35D6
+// LINT_TAG 8BE432DAEC0A2362AC1D1BC9DC53D5927BA03DAA93CC530D98474FF77950EC58
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
+import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberController {
     constructor(riPriorityByPartNumberFormViewService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPartNumberService, messageDialogBoxService) {
@@ -10,6 +11,7 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
         this.location = $location;
         this.riPriorityByPartNumberFormViewService = riPriorityByPartNumberFormViewService;
         let self = this;
+        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewRiPriorityByPartNumberRecord())
@@ -18,7 +20,11 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
         }
 
         $scope.$on('RI_PRIORITY_BY_PART_NUMBER_RECORD_CHANGED', function (event, arg) {
-            self.changeRecordTo(self.domain.currentSelectedRecord);
+            if(self.domain.newRecord) {
+                self.changeRecordTo(self.getNewRiPriorityByPartNumberRecord())
+            } else {
+                self.changeRecordTo(self.domain.currentSelectedRecord);
+            }
         });
         
         $scope.$on('SAVE_RI_PRIORITY_BY_PART_NUMBER_CHANGES', (event) => {
@@ -28,7 +34,8 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
         
     getNewRiPriorityByPartNumberRecord() {
         return {
-            partNumber: "",
+            partNumber: null,
+            clearDate: new Date(),
             businessUnit: this.userData.businessUnit
         }
     }
@@ -36,7 +43,7 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if(this.userData.menuAccessMap.RIfrmRiPriorityPart23 && this.userData.menuAccessMap.RIfrmRiPriorityPart23.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -45,26 +52,32 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
     }
 
     validationCheck(){
-        return false;
+        let isValid = true;
+        if(!this.record.partNumber && this.domain.newRecord) {
+            let warningMessage = this.vari[0]['PARTNUM_REQUIRED'] ? this.vari[0]['PARTNUM_REQUIRED'] : 'PARTNUM_REQUIRED';
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            isValid = false;
+        }
+
+        return isValid;
     }
 
     saveData(){
-        if (this.validationCheck()) {
+        if (!this.validationCheck()) {
             return;
         }
+        this.updateMRUs();
         let params = {
-            riPriorityByPartNumberRecord: {
-                ...this.record
-            },
+            riPriorityRecord: this.copyAndConvertDataForServer(this.record),
             isNew: this.domain.newRecord
         };
 
-        this.riPriorityByPartNumberFormViewService.saveOrUpdateRecord(params).then(data => {
+        this.riPriorityByPartNumberFormViewService.saveOrUpdateRiPriority(params).then(data => {
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.riPriorityByPartNumberRecord){
-                this.domain.currentSelectedRecord = data.riPriorityByPartNumberRecord;
+            } else if (data.riPriorityRecord){
+                this.domain.currentSelectedRecord = data.riPriorityRecord;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
                 let index = this.domain.originalGridData.findIndex(item => item.partNumber == this.domain.currentSelectedRecord.partNumber);
                 if(index != -1) {
@@ -83,7 +96,44 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
-        })
+        });
+    }
+
+    updateMRUs () {
+        if(this.record.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+        }
+    }
+
+    partNumberFindFormGridClickOK ( rows ) {
+        angular.element('#partNumberQuery').modal('hide');
+        if ( rows && rows.length > 0 ) {
+            this.record.partNumber = rows[0].partNumber;
+            this.dataModified();
+        }
+    }
+
+    openPartNumberFindForm () {
+        angular.element('#partNumberQuery').modal('show')
+        openPartNumberFindForm(this, false);
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

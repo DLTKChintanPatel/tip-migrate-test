@@ -1,4 +1,4 @@
-// LINT_TAG E6FC7E24FD56618002A2EB5F52DD7A94121430B7B63021CB199007A157D377B2
+// LINT_TAG C0D3BCF3B79B1ED4780E1D803CC5C7E064F2BE5FA2EDA63A489DE8B634FB2F00
 'use strict';
 
 class RiPriorityByPoLineNumberQueryService {
@@ -6,14 +6,8 @@ class RiPriorityByPoLineNumberQueryService {
         this.dataService = dataService;
     }
 
-    getRiPriorityByPoLineNumberList(params) {
-        return new Promise((resolve, reject) => {
-            resolve({riPriorityByPoLineNumberList:[
-                {poNumber:"sdfsfd", businessUnit: "ORA"},
-                {poNumber:"ABCD", businessUnit: "PRD"},
-                {poNumber:"EFGH", businessUnit: "ORA"},
-            ]});
-        });
+    getRiPriorityList(params) {
+        return this.dataService.getRiPriorityList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

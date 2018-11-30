@@ -15,16 +15,16 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-sm-2">
-                        <button type="button" class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.isSerialized()"
-                            ng-click="vm.openSerial()">{{vm.vari[0].ADD_SERIALS}}</button>
+                        <button type="button" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.traceFromHost == 'T'"
+                            ng-click="vm.openAddOrRemoveSerialModal()">{{vm.vari[0].ADD_SERIALS}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button type="button" class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.isTraceable()"
-                            ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
+                        <button type="button" class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canAddOrRemoveTraceability()"
+                            ng-click="vm.openRITraceabilityModal()">{{vm.vari[0].TRACEABILITY}}</button>
                     </div>
                     <div class="col-sm-2"></div>
                     <div class="col-sm-4">
-                        <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                        <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.cancelChanges()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                         <button type="submit" class="btn btn-md btn-sm btn-primary" ng-click="vm.clickOK()">{{vm.vari[0].OK}}</button>
                     </div>
                 </div>
@@ -37,3 +37,6 @@
 <tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm"></tipmanufacturerfindform>
 <tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
 <tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>
+<riserialnumbermodal parentscope="vm" saveevent="updateSerialList" confirmModalYesEvent="reinspectRecord"
+    confirmModalNoEvent="" warningModalOkEvent="reinspectRecord"></riserialnumbermodal>
+<ritraceabilitymodal parentscope="vm" saveevent="updateTransactList"></ritraceabilitymodal>

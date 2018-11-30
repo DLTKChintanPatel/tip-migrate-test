@@ -1,4 +1,4 @@
-// LINT_TAG 229D84697016BDC430299124B821D8A1ADDD5D8DF16AA3102D1EAA57280F6571
+// LINT_TAG 4F76CF04424569849268176C91BB089B32E36730457D55340E31F83E9ABF9906
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2214,6 +2214,11 @@ class AppController extends ComponentController {
                                 "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
                                 "name": lang.RECEIVING_INSPECTION,
                                 "url": "app.receivinginspection.receivinginspectionlist"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmLocationField2'),
+                                "name": lang.MAINTAIN_LOCATION_BY_INSPECTION,
+                                "url": "app.rimaintainlocbyinspection.rimaintainlocbyinspectionquery"
                             }
                         ]
                     },
@@ -2221,22 +2226,22 @@ class AppController extends ComponentController {
                         "name": lang.PRIORITY_LIST,
                         "li": [
                             {
-                                "isVisible": true,
+                                "isVisible": this.userCanViewPage('RIfrmPriorityReceiver23'),
+                                "name": lang.BY_INSPECTION,
+                                "url": "app.riprioritybyinspection.riprioritybyinspectionquery"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRiPriorityPart23'),
                                 "name": lang.BY_PART_NUMBER,
                                 "url": "app.riprioritybypartnumber.riprioritybypartnumberquery",
                             },
                             {
-                                "isVisible": this.userCanViewPage('RIfrmPriorityReceiver23'),
-                                "name": lang.RI_PRIORITY_BY_INSPECTION,
-                                "url": "app.riprioritybyinspection.riprioritybyinspectionquery"
-                            },
-                            {
-                                "isVisible": true,
+                                "isVisible": this.userCanViewPage('RIfrmRiPriorityPo23'),
                                 "name": lang.BY_PO_LINE_NUMBER,
                                 "url": "app.riprioritybypolinenumber.riprioritybypolinenumberquery",
                             },
                             {
-                                "isVisible": true,
+                                "isVisible": this.userCanViewPage('RIfrmRiPriorityProject23'),
                                 "name": lang.BY_PROJECT,
                                 "url": "app.riprioritybyproject.riprioritybyprojectquery",
                             }
@@ -2262,6 +2267,12 @@ class AppController extends ComponentController {
                                 "name": lang.COMMON_CRITERIA,
                                 "url": "app.ricommoncriteria.ricommoncriteriaquery",
                                 "accessType": this.userData.menuAccessMap["RIfrmRICommCrit70"] ? this.userData.menuAccessMap["RIfrmRICommCrit70"].accessType : "N"
+                            },
+                            {
+                                "isVisible": true,//this.userCanViewPage('RIfrmRICommCrit70'),
+                                "name": lang.CLAUSE,
+                                "url": "app.riclause.riclausequery",
+                                //"accessType": this.userData.menuAccessMap["RIfrmRICommCrit70"] ? this.userData.menuAccessMap["RIfrmRICommCrit70"].accessType : "N"
                             }
                         ]
                     }]

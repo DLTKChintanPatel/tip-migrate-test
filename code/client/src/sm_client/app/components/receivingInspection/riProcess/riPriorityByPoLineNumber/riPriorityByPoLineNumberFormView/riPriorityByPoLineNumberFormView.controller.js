@@ -1,7 +1,8 @@
-// LINT_TAG C2AE5016CD0C5B05E64F0EF02F4B9AA72EC1BF8FDEF37C043133433AA8D819A2
+// LINT_TAG E88CC7C7CD0CC82E83E4D47E17D4CB6FEAA6EF759B1B3E52C60CA8291F031A54
 'use strict';
 import $log from 'hlog';
-import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller'
+import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller';
+import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumberController {
     constructor(riPriorityByPoLineNumberFormViewService, dataService, $state, riPriorityByPoLineNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPoLineNumberService, messageDialogBoxService) {
@@ -10,15 +11,20 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
         this.location = $location;
         this.riPriorityByPoLineNumberFormViewService = riPriorityByPoLineNumberFormViewService;
         let self = this;
+        this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewRiPriorityByPoLineNumberRecord())
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
-
+        
         $scope.$on('RI_PRIORITY_BY_PO_LINE_NUMBER_RECORD_CHANGED', function (event, arg) {
-            self.changeRecordTo(self.domain.currentSelectedRecord);
+            if(self.domain.newRecord) {
+                self.changeRecordTo(self.getNewRiPriorityByPoLineNumberRecord())
+            } else {
+                self.changeRecordTo(self.domain.currentSelectedRecord);
+            }
         });
         
         $scope.$on('SAVE_RI_PRIORITY_BY_PO_LINE_NUMBER_CHANGES', (event) => {
@@ -28,15 +34,16 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
         
     getNewRiPriorityByPoLineNumberRecord() {
         return {
-            poNumber:"fdasfga",
-            businessUnit: this.userData.businessUnit
+            poNumber: null,
+            businessUnit: this.userData.businessUnit,
+            clearDate: new Date()
         }
     }
 
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if(this.userData.menuAccessMap.RIfrmRiPriorityPo23 && this.userData.menuAccessMap.RIfrmRiPriorityPo23.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -45,26 +52,36 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
     }
 
     validationCheck(){
-        return false;
+        let isValid = true;
+        if(!this.record.poNumber && this.domain.newRecord) {
+            let warningMessage = this.vari[0]['PLEASE_ENTER_A_PO_NUMBER'] ? this.vari[0]['PLEASE_ENTER_A_PO_NUMBER'] : 'PLEASE_ENTER_A_PO_NUMBER';
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            isValid = false;
+        } else if(!this.record.lineNumber && this.domain.newRecord) {
+            let warningMessage = this.vari[0]['PLEASE_ENTER_A_PO_LINE_NUMBER'] ? this.vari[0]['PLEASE_ENTER_A_PO_LINE_NUMBER'] : 'PLEASE_ENTER_A_PO_LINE_NUMBER';
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            isValid = false;
+        }
+
+        return isValid;
     }
 
     saveData(){
-        if (this.validationCheck()) {
+        if (!this.validationCheck()) {
             return;
         }
+        this.updateMRUs();
         let params = {
-            riPriorityByPoLineNumberRecord: {
-                ...this.record
-            },
+            riPriorityRecord: this.copyAndConvertDataForServer(this.record),
             isNew: this.domain.newRecord
         };
 
-        this.riPriorityByPoLineNumberFormViewService.saveOrUpdateRecord(params).then(data => {
+        this.riPriorityByPoLineNumberFormViewService.saveOrUpdateRiPriority(params).then(data => {
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.riPriorityByPoLineNumberRecord){
-                this.domain.currentSelectedRecord = data.riPriorityByPoLineNumberRecord;
+            } else if (data.riPriorityRecord){
+                this.domain.currentSelectedRecord = data.riPriorityRecord;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
                 let index = this.domain.originalGridData.findIndex(item => item.poNumber == this.domain.currentSelectedRecord.poNumber);
                 if(index != -1) {
@@ -83,7 +100,44 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
-        })
+        });
+    }
+
+    updateMRUs () {
+        if(this.record.poNumber) {
+            this.dataService.addMRUEntry('poNumberMRU', this.record.poNumber);
+        }
+    }
+
+    openPoNumberFindForm () {
+        angular.element( '#poNumberQuery' ).modal( 'show' );
+        openPoNumberFindForm( this );
+    }
+
+    poNumberFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#poNumberQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0] && selectedRow[0].poNumber) {
+            this.record.poNumber = selectedRow[0].poNumber;
+            this.dataModified();
+        }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

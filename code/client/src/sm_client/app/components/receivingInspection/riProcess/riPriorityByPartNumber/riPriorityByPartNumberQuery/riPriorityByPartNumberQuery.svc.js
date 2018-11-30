@@ -1,4 +1,4 @@
-// LINT_TAG 9C44B22F5276A2C4EBE6303BBE838018803D65641374C3774A59B5E6AFE4B4F7
+// LINT_TAG A3F71CB979076F228D4250E0CBD96061C1860221D8C80D2476257EAB43F12EE6
 'use strict';
 
 class RiPriorityByPartNumberQueryService {
@@ -6,14 +6,8 @@ class RiPriorityByPartNumberQueryService {
         this.dataService = dataService;
     }
 
-    getRiPriorityByPartNumberList(params) {
-        return new Promise((resolve, reject) => {
-            resolve({riPriorityByPartNumberList:[
-                {partNumber:"sdfsfd", businessUnit: "ORA"},
-                {partNumber:"ABCD", businessUnit: "ORA"},
-                {partNumber:"EFGH", businessUnit: "ORA"},
-            ]});
-        });
+    getRiPriorityList(params) {
+        return this.dataService.getRiPriorityList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

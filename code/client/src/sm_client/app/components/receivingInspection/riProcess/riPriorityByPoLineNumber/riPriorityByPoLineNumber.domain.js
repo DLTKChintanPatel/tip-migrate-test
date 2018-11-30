@@ -1,4 +1,4 @@
-// LINT_TAG 1C6DE805B87EF23FD981FC97C40195174F7184DAF881F190FAB5DE7434BF8A45
+// LINT_TAG 320ED0EEC4D9FC9B75D9BCB98CF96BC60F6405CB3A6F5A43628CCEF44317D948
 'use strict';
 import $log from 'hlog';
 
@@ -16,12 +16,9 @@ class RiPriorityByPoLineNumberDomain {
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.isScreenReadOnly =false;
-        this.queryData = {
-            includeChild: false,
-            active: true
-        };
+        this.query = {};
         this.mapSource = {};
-        this.priorityComboList = [0,1,2,3,4,5,6,7,8,9];
+        this.priorityComboList = ['0','1','2','3','4','5','6','7','8','9'];
     }
 
     createMapSource() {

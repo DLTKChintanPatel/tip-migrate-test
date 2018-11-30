@@ -1,4 +1,4 @@
-// LINT_TAG D6F7A073EEF1379E3D96D22674A185E273BD361BBC4B5A8C6F1DFFCE0ED0FA5
+// LINT_TAG A3DDFE8828FEC18D6FEEAB6456E42B31BB4323E34BE07CF67771BDD3D45DAE02
 'use strict';
 
 class RiPriorityByProjectFormViewService {
@@ -6,12 +6,8 @@ class RiPriorityByProjectFormViewService {
         this.dataService = dataService;
     }
 
-    saveOrUpdateRecord(params) {
-        return new Promise((resolve, reject) => {
-            resolve({riPriorityByProjectRecord:
-                {project:"Added", businessUnit: "ORA"}
-            });
-        });
+    saveOrUpdateRiPriority(params) {
+        return this.dataService.saveOrUpdateRiPriority(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

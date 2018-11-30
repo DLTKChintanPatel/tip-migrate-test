@@ -1,4 +1,4 @@
-// LINT_TAG BC91B84E5E68B568C1EA623076AE9F83BE20550D6777FFD24676EF862F7DB2CC
+// LINT_TAG C38605BA8D567513461EF19CD8ED5CBF75672E78081D0B1D339B8D246F6EFC98
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,6 +21,7 @@ import sampling from './sampling/sampling';
 import defaultTab from './default/default';
 import comments from './comments/comments';
 import reportSetup from './reportSetup/reportSetup';
+import uiConfiguration from './uiConfiguration/uiConfiguration';
 
 import 'angular-ui-sortable';
 let riParameters = angular.module('app.riparameters', [
@@ -37,6 +38,7 @@ let riParameters = angular.module('app.riparameters', [
     defaultTab.name,
     comments.name,
     reportSetup.name,
+    uiConfiguration.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

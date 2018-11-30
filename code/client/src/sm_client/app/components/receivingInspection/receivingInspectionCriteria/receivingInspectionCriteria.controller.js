@@ -1,4 +1,4 @@
-// LINT_TAG 70907F2D6BBC3DE9A0F3405FCAE50D16EB00D5F1731CEBA8AA1490AE404BFE82
+// LINT_TAG 22816750749E47F26DFDA6FC65BD90D03E132E53782B10DD6390E1663866056A
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -12,8 +12,8 @@ import {
 } from '../../grid/grid.controller';
 
 class ReceivingInspectionCriteriaController extends ReceivingInspectionController {
-    constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService) {
-        super("receivingInspectionCriteria",receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout)
+    constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
+        super("receivingInspectionCriteria",receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -21,7 +21,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.receivingInspectionCriteriaService = receivingInspectionCriteriaService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
-
+        this.messageDialogBoxService = messageDialogBoxService;
         this.RICriteriaGridContainer = this.enums.RECEIVING_INSPECTION_CRITERIA_LIST_GRID_CONTAINER;
         this.RICriteriaGenericName = this.enums.RECEIVING_INSPECTION_CRITERIA_LIST_GENERIC_NAME;
 

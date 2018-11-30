@@ -1,3 +1,4 @@
+// LINT_TAG F7E63C55CFB87DEEC82D190E0D5DB30695328E99DFE61A2C799627D0C586A2EE
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';

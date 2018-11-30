@@ -1,4 +1,4 @@
-// LINT_TAG 686853636C812CF796E3E4D2B1D706CBCC2815AFE7751E3AC8C4153D2F7220A2
+// LINT_TAG 46808078404603975A9F1CAA2833AC61C7CC985C7D80F8DE88927C8B08FFEB6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller'
@@ -12,8 +12,8 @@ import {
 } from '../../../grid/grid.controller';
 
 class TraceableResultController extends ReceivingInspectionController {
-    constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService) {
-        super("traceableResult",traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout)
+    constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
+        super("traceableResult",traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -21,7 +21,7 @@ class TraceableResultController extends ReceivingInspectionController {
         this.traceableResultService = traceableResultService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
-
+        this.messageDialogBoxService = messageDialogBoxService;
         this.RITraceableResultGridContainer = this.enums.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
         this.RITraceableResultGenericName = this.enums.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME;
 
