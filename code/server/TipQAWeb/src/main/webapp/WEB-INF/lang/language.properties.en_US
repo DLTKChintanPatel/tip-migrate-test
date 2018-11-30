@@ -6404,4 +6404,5 @@ PLEASE_ENTER_A_PO_NUMBER = Please Enter a PO Number before continuing
 DUPLICATE_PART_NUMBER_PRIORITY_RECORD = A Duplicate Part Number Priority record exists.
 DUPLICATE_PROJECT_PRIORITY_RECORD = A Duplicate Project Priority record exists.
 CLAUSE_CODE_NOT_FOUND = Clause Code Not Found
-DUPLICATE_CLAUSE_CODE = Duplicate Clause Code
+DUPLICATE_CLAUSE_CODE = A duplicate Clause ID exists. Please re-enter
+MISSING_CLAUSE_CODE = Please enter a Clause ID before continuing.
