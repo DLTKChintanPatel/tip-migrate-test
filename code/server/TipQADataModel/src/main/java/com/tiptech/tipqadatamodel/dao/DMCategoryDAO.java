@@ -72,6 +72,18 @@ public class DMCategoryDAO extends BaseDAO {
         }
         return dmCategoryRecord;
     }
+    
+    public DmCategory dmCategoryCheck(String dmCategory) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmCategory.class);
+        cr.add(Restrictions.eq("dmCategory", dmCategory));
+        
+        DmCategory dmCategoryRecord = (DmCategory) cr.uniqueResult();
+        if (isNull(dmCategoryRecord)) {
+            return null;
+        }
+        return dmCategoryRecord;
+    }
 
     public List<DmCategory> getDMCategory(
             List<String> businessUnitList,
