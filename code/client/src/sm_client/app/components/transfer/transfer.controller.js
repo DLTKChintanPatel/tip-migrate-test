@@ -133,7 +133,7 @@ class TransferController extends ComponentController {
             }
         }
 
-        if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.showDashboard ) {
+        if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || this.userData.moduleId != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
             this.$state.go('app.dashboard');
             return;
         }

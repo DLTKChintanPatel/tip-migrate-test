@@ -1,7 +1,10 @@
-// LINT_TAG CC7814D15C73F6BECA5E3144A5C4C2610A6C17AAD08B22F18147D7B67C0A4DA7
+// LINT_TAG 88B4537A4766F121E71F40CEE754BA6BFBC12B042BA0C22B6358474F9CF44098
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
+
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class BusinessUnitIntegrationController extends BusinessUnitSetupController {
     constructor(dataService, businessUnitSetupDomain, businessUnitIntegrationService, $state, $stateParams, $q, $scope, $timeout) {
@@ -26,6 +29,7 @@ class BusinessUnitIntegrationController extends BusinessUnitSetupController {
         } );
 
         this.contractTypeArray = ["O","L","V"]
+        this.limitArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
     }
 
     // initAttachmentBars () {
@@ -68,27 +72,39 @@ class BusinessUnitIntegrationController extends BusinessUnitSetupController {
         }
     }
 
-    // getCommentText(){
-    //     if(this.domain.currentBuRecord && this.domain.currentBuRecord){
-    //         let memoRequestDto = {
-    //             "moduleType":   "AC",
-    //             "rStatus":      "A",
-    //             "mtsn":         this.domain.currentBuRecord.homescreenCommentsMtsn,
-    //             "businessUnit": this.domain.currentBuRecord.businessUnit
-    //         };
-    //         if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-    //             this.dataService.getMemo( memoRequestDto )
-    //                 .then( data => {
-    //                     $("#homeScreenComments").html(data.data.memoHtml);
-    //                 } );
-    //         } else {
-    //             $("#homeScreenComments").html("");
-    //         }
-    //     }
-    //     else{
-    //         $("#homeScreenComments").html("");
-    //     }
-    // }
+    showWarningMessage(){
+        if(this.domain.currentBuRecord.activateSnSpecialChars == 'T'){
+            this.warningMessage = this.vari[0].SPECIAL_CHARACTER_CHANGE_WARNING;
+            angular.element("#businessIntegrationWarningModal").modal("show");
+        }
+    }
+
+    //Find Form Start
+    openApprovalGroupFindForm() {
+        if(!this.screenIsViewOnly){
+            openPersonApprovalGroupModal(this, "LOGIN_ID", false);
+        }
+    }
+
+    approvalGroupClickOk(loginId) {
+        if(loginId){
+            this.domain.currentBuRecord.adminEmailLoginid = loginId;
+            this.dataModified();
+        }
+    }
+
+    openSkillLevelFindFormModal(){
+        angular.element("#skillLevelQuery").modal("show");
+        openSkillLevelFindForm(this);
+    }
+
+    skillLevelFindFormGridClickOK(selectedRowData){
+        if(selectedRowData){
+            this.domain.currentBuRecord.skillLevelWoClose = selectedRowData.skillLevel;
+            this.dataModified();
+        }
+    }
+
 
 }
 

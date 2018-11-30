@@ -1,4 +1,4 @@
-// LINT_TAG 9D43C329BE5EF1B7A508451B525947A78B274445AC5AB18493736F71A89B2E5A
+// LINT_TAG 4F36FC9E696463E29DCA438D9D7714769CF229E016167F6309F4FE0FC728DF9
 'use strict';
 
 class BusinessUnitListService {
@@ -10,7 +10,8 @@ class BusinessUnitListService {
         let columns = [{
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                caption: lang.BUSINESS_UNIT,
+                allowReordering: false
             },
             {
                 alignment: 'center',
@@ -40,18 +41,13 @@ class BusinessUnitListService {
             {
                 alignment: 'center',
                 dataField: 'dateRevised',
-                caption: lang.DATE_REVISED
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
                 dataType: 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'buIsMasterBu',
-                caption: lang.SET_THIS_BU_AS_MBU,
+                caption: lang.MASTER_BUSINESS_UNIT,
                 dataType: 'boolean',
                 "calculateCellValue": function ( data ) {
                      let cellvalue = ( data.buIsMasterBu == 'T' || data.buIsMasterBu == true ) ? true : false;

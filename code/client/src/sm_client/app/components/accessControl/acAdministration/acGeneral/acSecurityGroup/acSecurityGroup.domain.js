@@ -31,7 +31,14 @@ class acSecurityGroupDomain{
     }
 
     clear () {
-        AP.set( this, {} );
+        this.active = true;
+        this.queryData = {};
+        this.securityGroupList = [];
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+        this.originalGridData = [];
+        this.currentSelectedRecord = {};
         
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F51783014ACA01AF42EE4F66483473673C9B1BD51FEF46795074E3A892F90E35
+// LINT_TAG 96A1946CCC5808C8735CA6E37B96D76EF601D691A1570B72CE095A87414EAA63
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,8 @@ class SubscriptionIdentifierDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentSubscriptionIdentifierGridResults = [];
+        this.accessType = "";
+        this.readOnly = false;
     }
 
     dumpToLog() {

@@ -1,4 +1,4 @@
-// LINT_TAG DE2906F9B816615533424BE65670BE34DDC80CCAC5698FF08BF3CC841B2ED4C
+// LINT_TAG D52A74C2CF424184ED1DE09AA9EFCF5833D8DE5C4453AB0183B3AC528268FD19
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -144,12 +144,11 @@ class SerialAssignController extends ComponentController {
         this.buildUid = true;
         if ( this.userData.businessUnitObj.generateUidSnAssign != "T" ) {
             this.buildUid = false;
-            return;
-        }
+        } else
         if ( this.userData.businessUnitObj.genUidOnlyUidTraceParts == "T" &&
                 ( !this.itemMaster || this.itemMaster.traceByUid != "T" ) ) {
             this.buildUid = false;
-            return;
+            
         }
     }
 
@@ -944,7 +943,7 @@ class SerialAssignController extends ComponentController {
             this.loadItemMaster().then( () => {
                 self.loadSerialAssign();
                 self.getBuildUid();
-            } );
+            });
         }
     }
 
@@ -1071,7 +1070,7 @@ class SerialAssignController extends ComponentController {
                 this.focusId = 'workOrder';
                 this.doFocus();
             }
-        } );
+        }); 
     }
 
     assignPhantomPart () {

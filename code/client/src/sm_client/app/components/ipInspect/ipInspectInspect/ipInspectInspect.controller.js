@@ -1,4 +1,4 @@
-// LINT_TAG 4EBD8793A87EEFAEBF8F597C7A9736095F6D3939954467485ED8195DA47416B1
+// LINT_TAG 7A692741E6DE945B1BFE4D63AEF98749C41135ACE401A5720274A3DC28E3931B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -101,6 +101,7 @@ class IpInspectInspectController extends IpInspectController {
         } );
 
         this.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
+        $('#resultRemarks').attr('contenteditable',!(this.domain.inspectDetails.ipRec.inspStatus == 'C')); 
         this.ipFaiDetailGridData = [];
         //this.selectedRowIndex = 0;
         this.ipType = this.inspectionData.ipTypeObj;
@@ -264,14 +265,14 @@ class IpInspectInspectController extends IpInspectController {
                 this.selectedCriteria = this.ipInspectInspectionGridData[this.selectedRowIndex];
                 e.component.selectRowsByIndexes( this.selectedRowIndex );
             }
-            $( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
+            //$( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if ( this.reqSerialMeasurement() && this.domain.getFlagChange() == false && e.selectedRowsData.length > 0 ) {
                 let currentRow = this.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
                 this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
-                $( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
+                //$( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
                 this.selectedRowIndex = currentRow;
                 this.loadInspectionData();
             } else if ( e.selectedRowsData.length > 0 ) {
@@ -293,7 +294,7 @@ class IpInspectInspectController extends IpInspectController {
                                 saveDefer.then( () => {
                                     let currentRow = this.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
                                     this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
-                                    $( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
+                                    //$( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
                                     this.selectedRowIndex = currentRow;
                                     e.component.selectRowsByIndexes( this.selectedRowIndex );
                                     this.loadInspectionData();
@@ -315,6 +316,9 @@ class IpInspectInspectController extends IpInspectController {
                         });    
                     }
                 }
+            }
+            if(e.row.data) {
+                self.calculatePassFailQty(e.row.data);
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -1613,10 +1617,13 @@ class IpInspectInspectController extends IpInspectController {
                     let multiComplete = 0;
                     let multiFailed = 0;
                     for (var i=0;i<dupRows.length;i++){
-                        if(dupRows[i].measure != null && dupRows[i].measure >= dupRows[i].specMin && dupRows[i].measure <= dupRows[i].specMax){
+                        if(dupRows[i].measure != null && this.isMeasurementPass(dupRows[i].measure, dupRows[i].specMin, dupRows[i].specMax, dupRows[i].specMax.toleranceType) ){
                             multiComplete++;
+                            data.isMesurementFailed = false;
                         }else if(dupRows[i].measure != null){
                             multiFailed++;
+                            data.isMesurementFailed = true;
+                            // this.setFailedMeasurementToRed(dupRows[i]);
                         }
                     }
                     data.passQty = multiComplete;
@@ -1631,10 +1638,13 @@ class IpInspectInspectController extends IpInspectController {
                         }
                     }
                     if(totalDone < 2){
-                        if(data.measure != null && data.measure >= data.specMin && data.measure <= data.specMax){
+                        if(data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.specMax.toleranceType) ){
                             data.passQty++;
+                            data.isMesurementFailed = false;
                         }else if(data.measure != null){
                             data.failQty++;
+                            data.isMesurementFailed = true;
+                            // this.setFailedMeasurementToRed(data);
                         }
                     }
                  }
@@ -1644,9 +1654,12 @@ class IpInspectInspectController extends IpInspectController {
                 if(data.measure >= data.specMin && data.measure <= data.specMax){
                     data.passQty = data.sampleSize;
                     data.failQty = 0;
+                    data.isMesurementFailed = false;
                 }else{
                     data.passQty = 0;
                     data.failQty = data.sampleSize;
+                    data.isMesurementFailed = true;
+                    // this.setFailedMeasurementToRed(data);
                 }
             }
         }
@@ -1716,6 +1729,39 @@ class IpInspectInspectController extends IpInspectController {
         }
 
     }
+
+    isMeasurementPass(measure, specMin, specMax, toleranceType) {
+        let measurementPass = true;
+        if (toleranceType == null) toleranceType = "T";  //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
+        switch (toleranceType.toUpperCase()) {
+            case "B":
+            case "U":
+            case "M": // Strict
+                measurementPass = ((specMin <= measure) && (measure <= specMax));
+                break;
+            case "N":  //Min only
+                measurementPass = (measure >= specMin);
+                break;
+            case "X":  //Max only
+                measurementPass = (measure <= specMax);
+                break;
+            case "T":
+            case "D":
+                measurementPass = true;
+                break;
+            default:
+                $log.warn("Unknown Tolernace type when evaluating new measurement.");
+        }
+        return measurementPass;
+    }
+
+    // setFailedMeasurementToRed(rowData) {
+    //     let dataGrid = getGridInstance( this.ipInspectInspectionGridContainer );
+    //     let rowIndex = dataGrid.getRowIndexByKey( rowData );
+    //     if ( dataGrid.getCellElement( rowIndex, 'measure' ) ) {
+    //         dataGrid.getCellElement( rowIndex, 'measure' ).addClass( "tip-red-background" );
+    //     }
+    // }
 
     expandIPInspectGrid() {
         this.showInspectionText = false;

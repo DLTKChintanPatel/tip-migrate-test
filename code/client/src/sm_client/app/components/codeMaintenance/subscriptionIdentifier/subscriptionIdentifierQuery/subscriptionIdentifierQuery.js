@@ -1,4 +1,4 @@
-// LINT_TAG 4624AB9676E23FFF322B7CB0365122ACC7C8FC43F42F9ED8A0F79C74C9AD3AD8
+// LINT_TAG 4A6BF929B5505FB09CAA1C9872CC770BC05DF426D7E67296B972F6F53E2BF0D8
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -19,7 +19,10 @@ let subscriptionIdentifierQuery = angular.module('subscriptionIdentifierQuery', 
         $stateProvider
             .state('app.codemaintenance.subscriptionidentifier.subscriptionidentifierquery', {
                 url: '/subscriptionidentifierquery',
-                template: '<subscriptionidentifierquery></subscriptionidentifierquery>'
+                template: '<subscriptionidentifierquery></subscriptionidentifierquery>',
+                params: {
+                    accessType: null
+                },
             });
     })
     .directive('subscriptionidentifierquery', subscriptionIdentifierQueryComponent)

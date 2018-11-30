@@ -1,4 +1,4 @@
-// LINT_TAG 1B4D75B0DDB9B66C38604F19352304CC10E70292B5799E3FCF3E75A431C40B54
+// LINT_TAG FBA73A1DABC7BA765074E12537CDD802047A0EA8B4E11E43F2D35813129518DE
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -406,14 +406,14 @@ class ncTypeSetupDomain{
         this.saveDataDisable = true;
     }
     
-    resetNcType(){
+    resetNcType(userData){
         if(this.originalNcType.typeCode != null){
             this.ncType = angular.copy(this.originalNcType);
         }else{
             this.ncType = {
                 autoAssignTaskplanWcl: 'F'
             };
-            this.setDefaults();
+            this.setDefaults(userData);
         }
         this.editedNcType = {};
         this.edited = false;

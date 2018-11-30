@@ -1,4 +1,4 @@
-// LINT_TAG CAC3DFF5111CA7DE0017F309AB127CF8B4DB06E3D34E2D1B549091B032C366C9
+// LINT_TAG DCBA45EE927A40762232946A1F73EA26F339BB3D77963F1C8C657341C298DD5C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -157,7 +157,7 @@ class NcTaskPlanController extends NonconformanceController {
 
     getTaskPlanGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns( this.vari[0], self );
+        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns( this.vari[0], self);
         gridConfig.editing = {
             "mode": 'cell'
         };
@@ -416,6 +416,9 @@ class NcTaskPlanController extends NonconformanceController {
                     } else if ( e.column.dataField === 'dateActionDue' || e.column.dataField === 'dateExtended' && ( this.ncRecord.ncStatus != 'WCL' || ( this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL' ) ) ) {
                         e.cancel = false;
                     } else if ( e.column.dataField === 'assignTo' && ( this.ncRecord.ncStatus != 'WCL' || ( this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL' ) ) ) {
+                        e.cancel = false;
+                    }
+                    else if (( this.ncRecord.ncStatus != 'WCL' || ( self.ncPwadmin.allowEditDescTaskPlanTemp == 'T' ))) {
                         e.cancel = false;
                     }
                 }
@@ -804,7 +807,7 @@ class NcTaskPlanController extends NonconformanceController {
         let row = this.getSelectedRow();
         if ( row != null ) {
             row.isTaskPlanTextRevised = 'T';
-            row.taskPlanText = this.taskPlanText;
+            row.taskPlanText = angular.copy(this.taskPlanText);
         }
     }
 
@@ -813,7 +816,7 @@ class NcTaskPlanController extends NonconformanceController {
         let row = this.getSelectedRow();
         if ( row != null ) {
             row.isResultTextRevised = 'T';
-            row.resultsText = this.resultsText;
+            row.resultsText = angular.copy(this.resultsText);
         }
     }
 

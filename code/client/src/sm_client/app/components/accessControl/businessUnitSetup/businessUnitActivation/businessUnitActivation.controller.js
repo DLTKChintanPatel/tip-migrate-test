@@ -1,4 +1,4 @@
-// LINT_TAG 46F092A182E97A94759A4AAEA6D5B4D6019A585D12FAFB88463E5A1B007A0A63
+// LINT_TAG 7558704075A6EF3B2BDEC8368BDD5C3032D0612634EC08505599AE2381CE271C
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -12,7 +12,8 @@ import {
     initGridStateStoring
 } from '../../../grid/grid.controller';
 
-import TreeListController from '../../../treeList/treeList.controller';
+// import TreeListController from '../../../treeList/treeList.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class BusinessUnitActivationController extends BusinessUnitSetupController {
     constructor(dataService, businessUnitSetupDomain, businessUnitActivationService, $state, $stateParams, $q, $scope, $timeout) {
@@ -57,7 +58,25 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
     }
     
     loadInit(){
-        this.agencyCodeList = [ "D","lB","LD","LH","UN","0","1","2","3","4","5","6","7","8","9"];
+        // this.agencyCodeList = [ "D","LB","LD","LH","UN","0","1","2","3","4","5","6","7","8","9"];
+        this.agencyCodeList = {
+            '':"",
+            "D":"D (Code Cage)",
+            "LB": "LB (ANSI TI.220)",
+            "LD": "LD (DoDAAC)",
+            "LH": "LH (EHIBCC)",
+            "UN": "UN (DUNS)",
+            "0": "0 (EAN.UCC)",
+            "1": "1 (EAN.UCC)",
+            "2": "2 (EAN.UCC)",
+            "3": "3 (EAN.UCC)",
+            "4": "4 (EAN.UCC)",
+            "5": "5 (EAN.UCC)",
+            "6": "6 (EAN.UCC)",
+            "7": "7 (EAN.UCC)",
+            "8": "8 (EAN.UCC)",
+            "9": "9 (EAN.UCC)"
+        };
 
         if(this.domain.currentBuRecord){
             if(this.domain.currentBuRecord.buIsMasterBu && this.domain.currentBuRecord.buIsMasterBu == "T"){
@@ -70,6 +89,18 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
             }
         }
          
+    }
+
+    //Find Form Start
+    openApprovalGroupFindForm() {
+        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
+    }
+
+    approvalGroupClickOk(selectedRowData) {
+        if(selectedRowData && selectedRowData.apprGrp){
+            this.domain.currentBuRecord.approvalGroup = selectedRowData.apprGrp
+            this.dataModified();
+        }
     }
 
 }

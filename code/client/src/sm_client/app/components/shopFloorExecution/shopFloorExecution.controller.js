@@ -145,7 +145,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.laborTypeDisable = false;
         // this.disableSubMenu();
         // this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig( this );
-        this.sfeOperationQuickGridData = [];
+        this.sfeOperationQuickGridData = this.domain.originalOperationGridData && this.domain.originalOperationGridData.length > 0 ? this.domain.originalOperationGridData : [];
         this.witnessCommentsTextElement = {
             "id":         "witComText",
             "isReadOnly": true,
@@ -1859,8 +1859,10 @@ class ShopFloorExecutionController extends ComponentController {
         //document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
         showFirstPane('ShopFloorSplitter');
         let dataGrid = getGridInstance( this.sfeOperationQuickGridContainer );
+        if( dataGrid ) {
         dataGrid.selectRows( this.domain.currentOperationInfo.woOperationStepRecord, false );
         dataGrid.refresh();
+    }
     }
 
     hideSideBar () {
@@ -3303,7 +3305,7 @@ class ShopFloorExecutionController extends ComponentController {
             "mode":          'row',
             'allowUpdating': 'vm.gridcanedit'
         };
-        gridConfig.height = 280;
+        gridConfig.height = 440;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if ( e.selectedRowsData.length > 0 ) {

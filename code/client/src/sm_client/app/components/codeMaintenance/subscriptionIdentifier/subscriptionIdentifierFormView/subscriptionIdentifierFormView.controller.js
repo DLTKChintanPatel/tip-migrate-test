@@ -1,4 +1,4 @@
-// LINT_TAG 79278BA2EB95909122B6B28A45F5595ED1439512A5D613F1F73BD179F0975FE4
+// LINT_TAG 5A55854CF3E1C64754E3EF195BB9420AFE5A0024A4271067FAE2AAC79A01690F
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'
@@ -51,6 +51,11 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
         $scope.$on('SAVE_SUBSCRIPTION_IDENTIFIER_CHANGES', (event) => {
             this.saveData();
         });
+
+        this.readOnly = false;
+        if(this.domain.accessType != "E"){
+            this.readOnly = true;
+        }
     }
 
     changeRecordTo(record) {
@@ -113,7 +118,7 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
                     this.record = data.subscriptionIdentifierRecord;
                 } else {
                     this.record = Object.assign(data.subscriptionIdentifierRecord,
-                        {tipDefault: data.subscriptionIdentifierRecord === "T"});
+                        {tipDefault: data.subscriptionIdentifierRecord.tipDefault == "T"});
                     this.domain.currentSubscriptionIdentifierGridResults.push(angular.copy(this.record));
                     this.domain.originalGridData.push(angular.copy(this.record));
                     this.domain.currentSelectedRecord = angular.copy(this.record);

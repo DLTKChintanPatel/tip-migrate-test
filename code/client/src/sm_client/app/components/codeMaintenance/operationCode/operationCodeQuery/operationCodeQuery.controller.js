@@ -1,4 +1,4 @@
-// LINT_TAG BD3CCEC562A9FA68A4A1F5AB0D7B53AEDFB5FD1347CFA06FCA6E82702A75931C
+// LINT_TAG 7C47AD357C8B34583AB7DF1869248FD91B9536AF53386F2DD880A293E6D1C670
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -16,6 +16,9 @@ class OperationCodeQueryController extends OperationCodeController {
         this.warningMessage = ""
         if(!this.$state.previousState.name.includes("app.operationcode")){
             this.domain.clearDomain();
+        }
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
         }
         this.initializeVariables();
         let self1= this;

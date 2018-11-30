@@ -1,4 +1,4 @@
-// LINT_TAG CA1BEBCA3F687C6E1714C08F436300755C885759F110CDDA568285C0E1AC3933
+// LINT_TAG 108D9F5F6942ADB4D7254EBA71668EE10D2CF4C705B411857351BF9592FB98E9
 'use strict';
 import $log from 'hlog';
 
@@ -35,7 +35,8 @@ class acSecurityGroupApprovalRelService {
                 "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass":     'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 "alignment":    'center',

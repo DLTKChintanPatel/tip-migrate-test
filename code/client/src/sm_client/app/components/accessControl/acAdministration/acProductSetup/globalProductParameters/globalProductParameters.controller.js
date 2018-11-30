@@ -1,4 +1,4 @@
-// LINT_TAG 46BB676B4CB4A5657C20A9792B2047DB62F9063ABD78C6F8B61D459733B28CE4
+// LINT_TAG E871E54814D907C6EFFD3B79C022E893E7D12935DCB4549E30FCE1D4A01D9200
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,12 +15,6 @@ class GlobalProductParametersController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
         let self = this;
-
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
-            this.domain.viewOnly = false;
-        }else{
-            this.domain.viewOnly = true;
-        }
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
