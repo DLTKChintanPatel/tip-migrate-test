@@ -1,4 +1,4 @@
-// LINT_TAG 7FB26B834AA2B840149ECE9815265C93EE82294DCA6AB9517BA623BD95B6DEFF
+// LINT_TAG 2880A356489FDC187369CAF73C774C444131541FCB48318C09EB3DC30FBB7683
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ public class RiPriorityByInspListRequestDTO extends BaseRequestDTO {
     String inspStatus;
     String partNumber;
     String siteCode;
+    Long risn;
 
     public String getReceiverNum() {
         return receiverNum;
@@ -82,5 +83,13 @@ public class RiPriorityByInspListRequestDTO extends BaseRequestDTO {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+    }
+
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
     }
 }
