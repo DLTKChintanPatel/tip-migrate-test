@@ -1,4 +1,4 @@
-// LINT_TAG E1334F208A78F1F3E660EF52BE64D2A3FF34AA3B44B6DE277232E2C413B10842
+// LINT_TAG C8054125D5487A46492ADA6D964ED2F46786CE95FF9EFFFE2186D9815F19E2C9
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -133,7 +133,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         };
 
         this.instructionAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.isScreenReadOnly,
             "moduleType":          "IP",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,

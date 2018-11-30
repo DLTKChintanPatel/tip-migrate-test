@@ -1,4 +1,4 @@
-// LINT_TAG 823B6CE4B49EEC8A92EB4D939615839E4F0A8D58421C3DE0020AA1B145BDBBE8
+// LINT_TAG 904486F35C26E387DFEA6A0F1F01C134D11C5F2A6878E94C60B6621FB0B79187
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -11,6 +11,9 @@ class acSecurityGroupQueryController extends acSecurityGroupController {
         this.domain = acsecuritygroupdomain;
         this.acSecurityGroupQueryService = acSecurityGroupQueryService;
         this.userData = this.dataService.getUser().getUserData();
+        if(!$state.previousState.name.includes("app.accesscontrol.acsecuritygroup")){
+            this.domain.clear();
+        }
     }
 
     clearQuery(){

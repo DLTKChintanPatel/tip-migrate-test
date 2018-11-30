@@ -1,4 +1,4 @@
-// LINT_TAG 2617F4D42AAE3CE7E29C3BD5AC5E68C6953A8EF914355397210C4B4CC07C253D
+// LINT_TAG 94700F082FBDE95D4BEB5EE35200BE82A2932C110D45ED31112BEB2B75FCD7CC
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -36,6 +36,7 @@ class DepartmentListController extends DepartmentController {
             self.changeSelectedRow();
         });
         $scope.$on('DELETE_DEPARTMENT_RECORD', function (event, arg) {
+            self.loadData();
             self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({

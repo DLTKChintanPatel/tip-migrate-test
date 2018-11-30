@@ -68,7 +68,7 @@ class loginIdProjectAccessService {
             },
             {
                 alignment: 'center',
-                dataField: 'priorityRating',
+                dataField: 'priority',
                 caption: lang.PRIORITY
             },
             {

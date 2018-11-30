@@ -10,14 +10,30 @@
         <div class="col-sm-3" ng-if="vm.domain.allowDashboardConfig">
             <button class="btn btn-primary ng-binding" ng-click="vm.navToChartWizard();">{{vm.vari[0].CHART_WIZARD}}</button>
         </div>
-        
-        <!--<div class="col-sm-2">
-            <button class="btn btn-primary ng-binding" ng-click="vm.testNC();">NC Test</button>
-        </div> -->
     </div>
 </div>
+<div role="tabpanel" class="tab-pane active white-bk" ng-show="vm.vari[0].DEMO_ENVIRONMENT == 'TRUE' && !vm.userData.isSupplier && vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
+    <div class="row">
+        </br>   
+        <div class="col-sm-12">
+            <tipgrid 
+                gridcontainer="vm.sfeDashboardGridContainer" 
+                gridconfig="vm.sfeDashboardGridConfig" 
+                results="vm.sfeDashboardGridData" 
+                gridcanedit="vm.sfeDashboardGridCanDelete"
+                stategenericname="vm.domain.sfeDashboardGridGenericName"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.sfeDashboardGridContainer]"
+                lang="vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                savestate="vm.saveGridConfigOkClick"
+                deletestate="vm.onGridConfigDeleteClick"
+                pagescope="vm">
+            </tipgrid> 
+        </div>
+    </div>
+</div> 
 </br>
-<div class="col-md-6 dashboard-chart-{{$index+1}}" ng-repeat="item in vm.dashboardLayout"  ng-show="!vm.userData.isSupplier" ng-if="vm.vari && vm.vari.length">
+<div class="col-md-6 dashboard-chart-{{$index+1}}" ng-repeat="item in vm.dashboardLayout"  ng-show="!vm.userData.isSupplier && vm.userData.moduleId != vm.enums.MODULE_NAME.SFE" ng-if="vm.vari && vm.vari.length">
     <a ng-click="vm.getDataForDashboardChart(item);" class="refresh-chart-control">
         <icon class="fa fa-refresh"></icon>
     </a>
@@ -30,7 +46,7 @@
     </div>
 </div>
 
-<div class="col-md-12" ng-repeat="item in vm.allSupplierCharts" ng-show="vm.userData.isSupplier">
+<div class="col-md-12" ng-repeat="item in vm.allSupplierCharts" ng-show="vm.userData.isSupplier && vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
     <div class="col-md-6"  ng-if="vm.vari && vm.vari.length">
         <div class="widget widget-chart white-bg padding-0 red-border-top">
             <div id="bar" dx-chart="vm.getSupplierPerformanceChartOptions(item.chartId, 'quality', item);"></div>

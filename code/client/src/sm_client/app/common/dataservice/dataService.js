@@ -979,7 +979,11 @@ class DataService {
         if (gridSetting.selectedRowKeys) {
             delete gridSetting.selectedRowKeys;
         }
+        if(gridSetting.filterValue) {
+            delete gridSetting.filterValue;
+        }
         var settings = JSON.stringify(gridSetting);
+        
         const params = {
             "loginId": user.getLoginId(),
             "moduleId": 'WEB',

@@ -1,4 +1,4 @@
-// LINT_TAG 5BC3ED0FB0512401BF925817896DFA63861C8CC349747C7B68DE1C814ADEEC8D
+// LINT_TAG 999D7A8B6E02DF3FB1C8342D421EB02BE791F92F65D1AB3749D2463162746132
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -13,7 +13,7 @@ class BinLocationFindFormController {
         this.name = 'binLocationFindForm';
         this.dataService = dataService;
         this.scope = $scope;
-        this.customerListGridContainer = 'binLocListGridContainer';
+        this.binLocListGridContainer = 'binLocListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -34,7 +34,6 @@ class BinLocationFindFormController {
     }
 
     findBinLocs () {
-        angular.element( '#binLoc_List' ).trigger( 'click' );
         this.binLocListGridData = [];
         let params = {
             "binLocationCode": this.findForm.binLocationCode,
@@ -55,6 +54,7 @@ class BinLocationFindFormController {
                 }
             }
         } );
+        angular.element('#bLocationListTab').trigger( 'click' );
     }
 
     getBinLocListGridConfig () {
@@ -71,10 +71,12 @@ class BinLocationFindFormController {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
             var dataGrid = getGridInstance( this.binLocListGridContainer );
-            var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
-                this.binLocRowData = e.component.getSelectedRowsData( 0 )[0];
+            if( dataGrid ) {
+                var keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    this.binLocRowData = e.component.getSelectedRowsData( 0 )[0];
+                }
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -121,7 +123,7 @@ class BinLocationFindFormController {
 }
 
 export function openBinLocationFindForm ( pageScope ) {
-    angular.element( '#binLoc_Query' ).trigger( 'click' );
+    angular.element( '#bLocationQueryTab' ).trigger( 'click' );
     parentScope = pageScope;
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG C5946A48C051FB9CD72C1C90436308BDB87E9352F501357812C397FC998DF515
+// LINT_TAG 399435CB8F3DB0DA08FBD6F9BEB810C507E8D74DEC4DACF041A6C5B958E7CF4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -48,34 +48,35 @@ class LocationCodeController extends CodeMaintenanceController {
     triggerSave(){
         this.segmentScope.$broadcast('SAVE_DATA');
     }
+    
 
     saveData(record){
+        if(record && record.locateCode){
+            let params = {
+                isNew: this.domain.newRecord,
+                locCode: record,
+                businessUnit: this.userData.businessUnit
+            };
 
-        let params = {
-            isNew: this.domain.newRecord,
-            locCode: record,
-            businessUnit: this.userData.businessUnit
-        };
-
-        this.saveUpdateLocationCode( params )
-            .then( data => {
-                $log.info( 'saveUpdateLocationCode: ', data );
-                if ( data.message ) {
-                    // this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    // angular.element('#warningMessLocationCode').modal('show');
-                } else {
-                    this.domain.currentSelectedRecord = data.locCode;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.locCode );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+            this.saveUpdateLocationCode( params )
+                .then( data => {
+                    $log.info( 'saveUpdateLocationCode: ', data );
+                    if ( data.message ) {
+                        this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element("#warningMessLocationCode").modal("show");
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.locCode;
+                        this.domain.currentSelectedRecord = data.locCode;
+                        if ( this.domain.newRecord == true ) {
+                            this.domain.originalGridData.push( data.locCode );
+                            this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        } else {
+                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.locCode;
+                        }
+                        this.domain.saveCancel();
+                        this.segmentScope.$broadcast('RECORD_CHANGED');
                     }
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
-                }
-            } );
-        
+                } );
+        }
     }
 
     cancelData(){

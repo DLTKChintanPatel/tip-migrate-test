@@ -1,4 +1,4 @@
-// LINT_TAG C651309FC70F10C06244042BBAFB460118A52647F2D349D52A97B9F82842DE13
+// LINT_TAG B5DB69EE08E2E4CB0800C7D566123F3EA0D9FBE61C9C6F9A98A118880ED4D863
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,10 +11,12 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
+import reassigneeFIndForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
+import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
 
 let businessUnitIntegration = angular.module('businessUnitIntegration', [
         'ui.router',
-        'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable'
+        'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable','reassigneefindform','skilllevelfindform'
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

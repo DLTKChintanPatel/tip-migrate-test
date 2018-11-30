@@ -77,7 +77,8 @@ class ExportLicenseController extends ComponentController {
         this.domain.currentSelectedRecord.exportType = "P";
         this.domain.currentSelectedRecord.exportLicense = "";
         this.domain.currentSelectedRecord.exportLicenseDesc = "";
-        this.navToFormViewTab();
+        this.domain.currentSelectedRecord.exportCommentMtsn = 0;
+        this.$state.go( 'app.exportlicense.exportlicenseformview', {}, { "reload": 'app.exportlicense.exportlicenseformview' } );
         // this.scope.$broadcast('CREATE_EXPORT_LICENSE_DATA');
     }
 
@@ -118,10 +119,10 @@ class ExportLicenseController extends ComponentController {
                             angular.element('#elWarningModal').modal('show');
                         }
                         else {
-                            this.warningMessage = data.data.message;
+                            this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                             angular.element('#elWarningModal').modal('show');
                         }
-
+                        this.isDeleting = false;
                     } else {
                         this.domain.currentSelectedRecord = data.data.exportLicenseRecord;
                         this.domain.exportLicenseRelations = data.data.exportLicenseRelations;
@@ -172,6 +173,12 @@ class ExportLicenseController extends ComponentController {
 
         }
 
+    }
+
+    deleteWarning(){
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element("#elWarningYesNoMess").modal("show");
+        this.clickYesSoftWarning = this.deleteRecord;
     }
 
     deleteRecord() {

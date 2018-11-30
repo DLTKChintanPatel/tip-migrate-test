@@ -1,4 +1,4 @@
-// LINT_TAG 26C8F47699287708C12590AE7596254A3B3F36F1F704ABADEFFA58048EA7C180
+// LINT_TAG A931AD83D1177607223E2E68200155AC5F25F02B92BA85E516155AD99DC23B83
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -63,10 +63,10 @@ class BusinessUnitSetupDomain {
             useEmailForNc: 'T',
             useEmailForCa: 'T',
             attachmentInsert: 'T',
-            attachmentLink: 'T',
+            attachmentLink: 'F',
             attachmentRemove: 'T',
-            attachmentWeb: 'T',
-            printCsvLblFile: 'T',
+            attachmentWeb: 'F',
+            printCsvLblFile: 'F',
             activateProjAccs: 'F',
             sigNumOfPrjCh: null,
             inclNullProjects: "T",
@@ -117,7 +117,7 @@ class BusinessUnitSetupDomain {
             reasonCdDestroy: null,
             activateOutboundPoRouting: 'F',
             activateClassKLevelQa: 'F',
-            dfltItemMasterDefectLimit: 3,
+            dfltItemMasterDefectLimit: 0,
             attachmentObtainTemplate: 'T',
             allowAttachLinkTemplate: 'T',
             reportHeaderImage: null,
@@ -134,8 +134,8 @@ class BusinessUnitSetupDomain {
             prvntWoCloseRoutedQty: 'F',
             activateExcessiveRework: 'F',
             activateExcessiveDelidding: 'F',
-            dfltItemMasterReworkLimit: 4,
-            dfltItemMasterDelidLimit: 3,
+            dfltItemMasterReworkLimit: 0,
+            dfltItemMasterDelidLimit: 0,
             allowAdhocMeasurements: 'T',
             includeChildSuppliers: 'F',
             autoProcessRiCertNotPnF: 'F',

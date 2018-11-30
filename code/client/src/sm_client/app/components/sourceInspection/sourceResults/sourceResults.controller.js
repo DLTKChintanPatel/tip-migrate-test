@@ -1,4 +1,4 @@
-// LINT_TAG DAEE218D788C0BE731BB8E79F9705E5DE950D678EAFEA1B6FAD52E879A4B98D5
+// LINT_TAG 38E4916819E80BCFD4EE689A6F0F3AF0E11B56D22E592A1828374ED2145DDED5
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -2369,10 +2369,10 @@ class SourceResultsController extends SourceInspectionController {
 
     notifyUser(){
         this.errorMessage = this.vari[0].CONTACT_ADMINISTRATION;
-        if(this.siConfigData.dfltContact1 != ""){
+        if(this.siConfigData.dfltContact1){
             this.errorMessage = this.siConfigData.dfltContact1;
         }
-        if(this.siConfigData.dfltContact2 != ""){
+        if(this.siConfigData.dfltContact2){
             this.errorMessage = this.errorMessage + this.siConfigData.dfltContact2;
                     
         }

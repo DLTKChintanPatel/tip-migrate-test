@@ -1,4 +1,4 @@
-// LINT_TAG C9809EE713265D5FE9FFD83137628D23F5B1BBCF20EEC1522CC878EB1E8C3124
+// LINT_TAG 97A2DE5312848BEDF2AFFCBFD938E4C1F2AE3E9AF025F49895B7F9B7B60C5D04
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -45,7 +45,7 @@ class RecordLockQueryController extends RecordLockController {
             recordLocked: this.domain.queryData.recordLocked == null ? null : (this.domain.queryData.recordLocked ? 'T' : 'F'),
             lockedForOffline: this.domain.queryData.lockedForOffline == null ? null : (this.domain.queryData.lockedForOffline ? 'T' : 'F'),
             businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.includeChild
+            includeChildBU: this.domain.queryData.includeChild
         };
 
         this.recordLockQueryService.getRecordLockQueryResult( params ).then( data => {

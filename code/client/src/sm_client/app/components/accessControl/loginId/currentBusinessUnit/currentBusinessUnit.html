@@ -103,6 +103,10 @@
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.mdAccessValue"></div>
                             <label>MD</label>
                         </div>
+                        <div class="col-sm-2 col-md-2">
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.tmTraceValue"></div>
+                            <label>TM</label>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -146,7 +150,7 @@
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
                             <input type="text" class="form-control" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisor"><span ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
-                        <div class="col-sm-1 col-md-1 text-right">
+                        <div class="col-sm-1 col-md-1">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
