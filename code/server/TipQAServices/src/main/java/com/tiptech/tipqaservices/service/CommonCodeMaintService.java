@@ -1,4 +1,4 @@
-// LINT_TAG A29E21741ED55239EDAE25FEE0A6D6ED2DA05F10A608893C24105592E3F8DE2D
+// LINT_TAG 2A2DF597F0B852821ECE13752BCA210739CF336CD1DBEC68C9B2C7CF29FE823A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -847,9 +847,10 @@ public class CommonCodeMaintService {
         return response;
     }
     
-        public ClauseCodeUpdateResponseDTO updateSaveClauseCode(ClauseCodeUpdateRequestDTO request) throws Exception {
+    public ClauseCodeUpdateResponseDTO updateSaveClauseCode(ClauseCodeUpdateRequestDTO request) throws Exception {
         ClauseCodeUpdateResponseDTO response = new ClauseCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
         ClauseCodeListRequestDTO listRequest = new ClauseCodeListRequestDTO();
         listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
         listRequest.setClauseCode(request.getClauseCode().getClauseCode());

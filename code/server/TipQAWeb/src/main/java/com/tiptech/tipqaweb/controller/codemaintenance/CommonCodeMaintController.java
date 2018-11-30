@@ -1,4 +1,4 @@
-// LINT_TAG 243AFD8BA17FA832732BC5C896B2A85B92F8922E18AB11CA4D518276C8791615
+// LINT_TAG AEA3AC91480899113491E90F204FB5A19B0D059F8DB13D4D8B64396677EDA61C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -136,6 +136,8 @@ import com.tiptech.tipqaservices.dto.BinLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ClauseCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ClauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
@@ -264,6 +266,22 @@ public class CommonCodeMaintController {
             response = new ClauseCodeListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveClauseCode", method = RequestMethod.PUT)
+    public ClauseCodeUpdateResponseDTO updateSaveCauseCode(@RequestBody ClauseCodeUpdateRequestDTO request) {
+        ClauseCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveClauseCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ClauseCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 9E71FFFBD314EFD542829312A94C6DD45146296637040ADB29949A4DA1E9AA7E
+// LINT_TAG 73D6B144E4BF03B989E97AC9373DE9A0281A4E5685E3C1EC6629EE738315E53B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +70,7 @@ public class GClauseCodeDAO {
     public void updateSaveClauseCode(GClauseCode clauseCode, boolean isNew) {
         Session session = sessionFactory.getCurrentSession();
         if(isNew) {
+            clauseCode.setRStatus("A");
             session.save(clauseCode);
         } else {
             session.update(clauseCode);
@@ -86,7 +87,6 @@ public class GClauseCodeDAO {
         predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
         predicates.add(builder.equal(root.get("clauseCode"), request.getClauseCode()));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        criteria.orderBy(builder.desc(root.get("typeRev")));
         List<GClauseCode> recordList = session.createQuery(criteria).getResultList();
         if(!isNull(recordList) && !recordList.isEmpty()) {
             GClauseCode record = recordList.get(0);
