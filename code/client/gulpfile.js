@@ -1,3 +1,4 @@
+// LINT_TAG 1413CCBBDBB8935969C401DE2AA451FAB49DD0657B48F99DBD8B32AE09523549
 'use strict';
 
 var args = require('yargs').argv;
@@ -584,6 +585,9 @@ function startBrowserSync(isDev, specRunner) {
             location: false,
             forms: true,
             scroll: true
+        },
+        socket: {
+            clients: { heartbeatTimeout: 3600000 }
         },
         injectChanges: true,
         logFileChanges: true,
