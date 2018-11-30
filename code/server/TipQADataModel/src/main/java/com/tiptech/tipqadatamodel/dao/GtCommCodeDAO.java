@@ -38,35 +38,37 @@ public class GtCommCodeDAO {
 
         if (!StringHelper.isNullorEmpty(req.getCommRefNum())) {
             if (req.getCommRefNum().contains("%") || req.getCommRefNum().contains("_")) {
-                cr.add(Restrictions.like("CommRefNum", req.getCommRefNum()));
+                cr.add(Restrictions.like("commRefNum", req.getCommRefNum()));
             } else {
-                cr.add(Restrictions.eq("CommRefNum", req.getCommRefNum()));
+                cr.add(Restrictions.eq("commRefNum", req.getCommRefNum()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getCommDesc())) {
             if (req.getCommDesc().contains("%") || req.getCommDesc().contains("_")) {
-                cr.add(Restrictions.like("CommDesc", req.getCommDesc()));
+                cr.add(Restrictions.like("commDesc", req.getCommDesc()));
             } else {
-                cr.add(Restrictions.eq("CommDesc", req.getCommDesc()));
+                cr.add(Restrictions.eq("commDesc", req.getCommDesc()));
             }
         }
         
-        if (!StringHelper.isNullorEmpty(req.getAppliesToCalibration())) {
-            if (req.getAppliesToCalibration().contains("%") || req.getAppliesToCalibration().contains("_")) {
-                cr.add(Restrictions.like("AppliesToCalibration", req.getAppliesToCalibration()));
-            } else {
-                cr.add(Restrictions.eq("AppliesToCalibration", req.getAppliesToCalibration()));
-            }
+         if("T".equals(req.getAppliesToCalibration())) {
+            cr.add(Restrictions.eq("appliesToCalibration", "T"));
+        } else if("F".equals(req.getAppliesToCalibration())) {
+            cr.add(Restrictions.eq("appliesToCalibration", "F"));
         }
         
-         if (!StringHelper.isNullorEmpty(req.getAppliesToPm())) {
-            if (req.getAppliesToPm().contains("%") || req.getAppliesToPm().contains("_")) {
-                cr.add(Restrictions.like("AppliesToPm", req.getAppliesToPm()));
-            } else {
-                cr.add(Restrictions.eq("AppliesToPm", req.getAppliesToPm()));
-            }
+         if("T".equals(req.getAppliesToPm())) {
+            cr.add(Restrictions.eq("appliesToPm", "T"));
+        } else if("F".equals(req.getAppliesToPm())) {
+            cr.add(Restrictions.eq("appliesToPm", "F"));
         }
+        
+         
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        
+         if(!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        }
         // RStaus & priority   
         //  cr.add(Restrictions.eq("RStatus", req.getRStatus()));       
 
@@ -75,11 +77,12 @@ public class GtCommCodeDAO {
 
     }
 
-    public GtCommCode getProcedureCode(String CommRefNum, List<String> businessUnits) {
+    public GtCommCode getProcedureCode(String CommRefNum,String rstatus, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCommCode.class);
         cr.add(Restrictions.eq("CommRefNum", CommRefNum));
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", rstatus));
         GtCommCode response = (GtCommCode) cr.uniqueResult();
         return response;
     }

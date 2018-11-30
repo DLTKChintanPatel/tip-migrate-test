@@ -68,7 +68,7 @@ public class GtIntervalDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
          if(!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("status", req.getStatus()));
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
         
         List<GtInterval> list = cr.list();
@@ -76,12 +76,12 @@ public class GtIntervalDAO {
 
     }
 
-    public GtInterval getIntervalType(String intervalType, List<String> businessUnits) {
+    public GtInterval getIntervalType(String intervalType, String rstatus,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtInterval.class);
         cr.add(Restrictions.eq("intervalType", intervalType));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rstatus));
         GtInterval response = (GtInterval) cr.uniqueResult();
         return response;
     }

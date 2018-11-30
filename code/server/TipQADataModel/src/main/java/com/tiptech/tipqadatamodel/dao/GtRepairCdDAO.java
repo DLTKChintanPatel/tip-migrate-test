@@ -47,7 +47,7 @@ public class GtRepairCdDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
          if(!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("status", req.getStatus()));
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
         
         List<GtRepairCd> list = cr.list();
@@ -55,12 +55,12 @@ public class GtRepairCdDAO {
 
     }
 
-    public GtRepairCd getRepair(String repairCode, List<String> businessUnits) {
+    public GtRepairCd getRepair(String repairCode, String rstatus,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCategory.class);
         cr.add(Restrictions.eq("repairCode", repairCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rstatus));
         GtRepairCd response = (GtRepairCd) cr.uniqueResult();
         return response;
     }

@@ -18,7 +18,7 @@ public class GtCommCodeRequestDTO extends BaseRequestDTO{
      private String businessUnit;
      private String appliesToCalibration;
      private String appliesToPm;
-     private String RStatus;
+     private String status;
      private boolean isNew;
 
     public long getGtCommCodePk() {
@@ -69,13 +69,15 @@ public class GtCommCodeRequestDTO extends BaseRequestDTO{
         this.appliesToPm = appliesToPm;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
+
+    
 
     public boolean isIsNew() {
         return isNew;

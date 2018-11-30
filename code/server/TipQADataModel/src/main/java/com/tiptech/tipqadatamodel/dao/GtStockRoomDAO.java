@@ -62,7 +62,7 @@ public class GtStockRoomDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
          if (!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("status", req.getStatus()));
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
 
 
@@ -72,12 +72,12 @@ public class GtStockRoomDAO extends BaseDAO {
 
     }
 
-    public GtStockRoom getStockRoom(String stockRoom, List<String> businessUnits) {
+    public GtStockRoom getStockRoom(String stockRoom, String rstatus,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStockRoom.class);
         cr.add(Restrictions.eq("stockRoom", stockRoom));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rstatus));
         GtStockRoom response = (GtStockRoom) cr.uniqueResult();
         return response;
     }
