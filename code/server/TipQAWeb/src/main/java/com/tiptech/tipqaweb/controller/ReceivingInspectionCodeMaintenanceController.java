@@ -1,4 +1,4 @@
-// LINT_TAG AFB74D2B50A250BFF39CA674F363A39AAC73AC9C2DD6433CC5E78FFC6C213777
+// LINT_TAG 94059E1F141678C55D8C98D18110668ABD6249C4625A90BA27ABA374B383DBA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqaservices.dto.RiSpecCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionCodeMaintenanceService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -192,6 +193,22 @@ public class ReceivingInspectionCodeMaintenanceController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new RiSpecCritListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ipMaintenance/createMultipleRiCriteriaFromCopyWiz", method = RequestMethod.PUT)
+    public SaveMultipleRiSpecCritRequestDTO createMultipleRiCriteriaFromCopyWiz(@RequestBody SaveMultipleRiSpecCritRequestDTO request){
+        SaveMultipleRiSpecCritRequestDTO response = null;
+        try {
+            if ( request != null && request.validate() ) {
+                response = riCodeMaintenanceService.saveMultipleRiSpecCritViaCopyWiz(request);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SaveMultipleRiSpecCritRequestDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

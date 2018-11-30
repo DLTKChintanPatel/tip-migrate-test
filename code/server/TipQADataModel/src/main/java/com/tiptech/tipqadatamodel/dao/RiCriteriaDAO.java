@@ -1,8 +1,8 @@
-// LINT_TAG EF502EAAE81B2CB2F04F54FF8738F5C53D895667AF30626FDF9406405DA78B1A
+// LINT_TAG 6EE645876ED4A999FF47CAFB0D6811BFB814DF732F890660A297E4E5553C4A75
 package com.tiptech.tipqadatamodel.dao;
 
-import static com.tiptech.tipqadatamodel.dao.RiCommCritDAO.logger;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
@@ -34,7 +34,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "RiCriteriaDAO")
 @Transactional
-public class RiCriteriaDAO {
+public class RiCriteriaDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(RiCriteriaDAO.class);
     
     @Autowired
@@ -223,6 +223,12 @@ public class RiCriteriaDAO {
     }
     
     public void saveUpdateRiSpecCriteria( RiCriteria riSpecCriteria, boolean isNew) throws Exception {
+        ZNextId zNextIdRiCrit = null;
+        if (isNew) {
+            zNextIdRiCrit = getNext("RI_CRITERIA", riSpecCriteria.getBusinessUnit(), "CRIT_SN");
+            riSpecCriteria.setCritSn(zNextIdRiCrit.getNextId());
+        }
+        
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -287,7 +293,59 @@ public class RiCriteriaDAO {
 //            sql.append( " FROM IP_CRITERIA_HIST WHERE CRIT_CODE <> 'DFLT' \n" );
 //        }
 //        else{
-            sql.append( " FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n" );
+        sql.append( " FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n" );
+        sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine));
+        sql.append(" AND CRIT_REV = (").append("SELECT MAX(REIT_REV) FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n");
+        sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine)).append(")");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        //Add parameters in:
+        query.setParameter("businessUnit", businessUnit);
+         if ( !isNullorEmpty( supplier ) ) {
+            query.setParameter( "supplier", supplier );
+        }
+        if ( poLine != null ) {
+            query.setParameter( "poLine", poLine );
+        }
+        if ( !isNullorEmpty(poNumber) ) {
+            query.setParameter( "poNumber", poNumber );
+        }
+        if ( !isNullorEmpty( partNumber ) ) {
+            query.setParameter( "partNumber", partNumber);
+        }
+        if ( !isNullorEmpty( partRevision ) ) {
+            query.setParameter( "partRevision", partRevision );
+        }
+        if ( !isNullorEmpty( critCode ) ) {
+            query.setParameter( "critCode", critCode );
+        }
+        if ( !isNullorEmpty( customerNumber ) ) {
+            query.setParameter( "customerNumber", customerNumber );
+        }
+        if ( !isNullorEmpty( siteCode) ) {
+            query.setParameter( "siteCode", siteCode );
+        }
+        if ( !isNullorEmpty( manufacturer) ) {
+            query.setParameter( "manufacturer", manufacturer );
+        }
+
+        //Execute query and get response:
+//        if(useHistory){
+//            List<IpCriteriaHi> ipCritListHist = query.list();
+//            response.setIpCriteriaHistList(ipCritListHist);
+//        }
+//        else{
+            RiCriteria riCriteria = (RiCriteria) query.uniqueResult();
+//        }
+        
+        return riCriteria;
+    }
+    
+    private StringBuilder getRiSpecCritQueryString(String partNumber, String supplier, String partRevision, String customerNumber, String siteCode, String manufacturer, String poNumber, Long poLine){
+        StringBuilder sql = new StringBuilder(2048);
+
 //        }
         
 
@@ -362,50 +420,7 @@ public class RiCriteriaDAO {
         
         sql.append("  BUSINESS_UNIT = :businessUnit  \n");
         
-        //Get current session and create query:
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-
-        //Add parameters in:
-        query.setParameter("businessUnit", businessUnit);
-         if ( !isNullorEmpty( supplier ) ) {
-            query.setParameter( "supplier", supplier );
-        }
-        if ( poLine != null && poLine != 0 ) {
-            query.setParameter( "poLine", poLine );
-        }
-        if ( !isNullorEmpty(poNumber) ) {
-            query.setParameter( "poNumber", poNumber );
-        }
-        if ( !isNullorEmpty( partNumber ) ) {
-            query.setParameter( "partNumber", partNumber);
-        }
-        if ( !isNullorEmpty( partRevision ) ) {
-            query.setParameter( "partRevision", partRevision );
-        }
-        if ( !isNullorEmpty( critCode ) ) {
-            query.setParameter( "critCode", critCode );
-        }
-        if ( !isNullorEmpty( customerNumber ) ) {
-            query.setParameter( "customerNumber", customerNumber );
-        }
-        if ( !isNullorEmpty( siteCode) ) {
-            query.setParameter( "siteCode", siteCode );
-        }
-        if ( !isNullorEmpty( manufacturer) ) {
-            query.setParameter( "manufacturer", manufacturer );
-        }
-
-        //Execute query and get response:
-//        if(useHistory){
-//            List<IpCriteriaHi> ipCritListHist = query.list();
-//            response.setIpCriteriaHistList(ipCritListHist);
-//        }
-//        else{
-            RiCriteria riCriteria = (RiCriteria) query.uniqueResult();
-//        }
-        
-        return riCriteria;
+        return sql;
     }
     
 }
