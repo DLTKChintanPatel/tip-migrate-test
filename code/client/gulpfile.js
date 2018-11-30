@@ -1,4 +1,4 @@
-// LINT_TAG DF5DB93EACC3D20E35619FF15169AFEA32EF51E21A79202991CE85B2220CEE66
+// LINT_TAG 7B99B5337597EA384986DC38950240E0017AB041AD74073E41D9AC27ADD86A3
 /* eslint-disable */
 'use strict';
 
@@ -123,6 +123,9 @@ function startBrowserSync() {
             location: false,
             forms: true,
             scroll: true
+        },
+        socket: {
+            clients: { heartbeatTimeout: 3600000 }
         },
         injectChanges: true,
         logFileChanges: true,
