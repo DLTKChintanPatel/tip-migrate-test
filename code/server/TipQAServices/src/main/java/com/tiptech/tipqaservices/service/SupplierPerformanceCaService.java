@@ -1,3 +1,4 @@
+// LINT_TAG B64C8549BD20A657137882AED1D630E8F8DF2B74F7D4BCFE9DBEFA3E29F615FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,11 +16,13 @@ import com.tiptech.tipqadatamodel.domain.SpRatingResult;
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SupplierCaTransaction;
+import com.tiptech.tipqadatamodel.dto.CaTransactionsByPenaltyType;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
@@ -46,22 +49,25 @@ public class SupplierPerformanceCaService {
     
     public List<SupplierCaTransaction> getSupplierCaRecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth) {
+            Date startDateOfMonth, Date endDateOfMonth, EnumTypes.CA_PENALTY_TYPES penaltyType) {
         
         List<SupplierCaTransaction> resultList = null;
-        if ((srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0) || (srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0) || (srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
             resultList = supplierPerformanceCaDAO.getSupplierCaRecords(
-                 spSupplierSearch, srSetup, startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList);
-        }
+                 spSupplierSearch, srSetup, startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList, penaltyType);
+        
         return resultList;
     }
     
-    private void calculateCaResult(SrSetup srSetup, SpCaRate caRating, 
-            List<SupplierCaTransaction> caTransactions) {
+    private void calculateCaResult(SrSetup srSetup, 
+            SpCaRate caRating, 
+            List<SupplierCaTransaction> resultListCaCreated, 
+            List<SupplierCaTransaction> resultListLateResponse, 
+            List<SupplierCaTransaction> resultListLateAction, 
+            List<SupplierCaTransaction> resultListLateActionInTask) {
 
         SpCaDemerit demerit = caRating.getDemerit();
         /* Demerit Total Qty = size of caTransactions (List<SupplierCaTransaction>) */
-        demerit.setTotalQty(new BigDecimal(caTransactions.stream().count()));
+        demerit.setTotalQty(new BigDecimal(resultListCaCreated.stream().count()));
         
                 
         /* Late Action-
@@ -69,7 +75,7 @@ public class SupplierPerformanceCaService {
             1. SR Setup parameter is setup for Late Action Points (ca_late_flw_pnts).
             2. If CA's Followup Date is past Followup Action Due Date */
         if (srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0) {
-            demerit.setLateAction(new BigDecimal(caTransactions.stream()
+            demerit.setLateAction(new BigDecimal(resultListLateAction.stream()
                                 .filter(d -> (!isNull(d.getCaFlwDate()) && !isNull(d.getCaFlwActionDue()) 
                                         && DateUtils.truncate(d.getCaFlwDate()).after(DateUtils.truncate(d.getCaFlwActionDue()))))
                                 .count()));
@@ -77,7 +83,7 @@ public class SupplierPerformanceCaService {
             if ("T".equals(srSetup.getIncludeLateTasks())) {
                 /* Task Planning */
                 int tpLateAction = 0;
-                for (SupplierCaTransaction caTransaction : caTransactions) {
+                for (SupplierCaTransaction caTransaction : resultListLateActionInTask) {
                     List<CalineCaCo> caLines = supplierPerformanceCaDAO.getCALineCaCoWithAssociatedTaskPlan(caTransaction.getCasn());
 
                     if (!isNull(caLines) && !caLines.isEmpty()) {
@@ -85,7 +91,7 @@ public class SupplierPerformanceCaService {
                         if (!isNull(taskPlans) && !taskPlans.isEmpty()) {
                             for (CaTaskPlan taskPlan : taskPlans) {
                                 if (!isNull(taskPlan.getDateVerified())) {
-                                    if ((!isNull(taskPlan.getDateActionDue()) && DateUtils.truncate(taskPlan.getDateVerified()).after(DateUtils.truncate(taskPlan.getDateActionDue())))
+                                    if ((!isNull(taskPlan.getDateActionDue()) && DateUtils.truncate(taskPlan.getDateVerified()).after(DateUtils.truncate(taskPlan.getDateActionDue())))//NOPMD
                                             || (!isNull(taskPlan.getDateExtended()) && DateUtils.truncate(taskPlan.getDateVerified()).after(DateUtils.truncate(taskPlan.getDateExtended())))) { 
                                         tpLateAction++;
                                     }
@@ -106,7 +112,7 @@ public class SupplierPerformanceCaService {
         
         /* Demerit Total Qty = size of caTransactions with isLateResponse = true (List<SupplierCaTransaction>) */
         if (srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0) {
-            demerit.setLateResponse(new BigDecimal(caTransactions.stream()
+            demerit.setLateResponse(new BigDecimal(resultListLateResponse.stream()
                     .filter(lr -> lr.isLateResponse())
                     .count()));
         }
@@ -121,21 +127,35 @@ public class SupplierPerformanceCaService {
         }
     }
     
-    private List<SupplierCaTransaction> calculateCaRating(SpSupplierSearch spSupplierSearch,
+    private CaTransactionsByPenaltyType calculateCaRating(SpSupplierSearch spSupplierSearch,
             SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
 
+        CaTransactionsByPenaltyType caTransactions = new CaTransactionsByPenaltyType();
         SpCaRate caRating = spSupplierRatingResult.getCaRate();
         SpCaDemerit caDemerit = caRating.getDemerit();
 
-                    
-        List<SupplierCaTransaction> resultList = getSupplierCaRecords(spSupplierSearch, 
-                srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+        List<SupplierCaTransaction> resultListCaCreated = new ArrayList<>();
+        if ((srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)) {
+            resultListCaCreated = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.CA_CREATED);
+        }
+        List<SupplierCaTransaction> resultListLateResponse = new ArrayList<>();
+        if ((srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0)) {
+            resultListLateResponse = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.LATE_RESPONSE);
+        }
+        List<SupplierCaTransaction> resultListLateAction = new ArrayList<>();
+        if((srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
+            resultListLateAction = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION); 
+        }
+        List<SupplierCaTransaction> resultListLateActionInTask = new ArrayList<>();
+        if("T".equals(srSetup.getIncludeLateTasks())) {
+            resultListLateActionInTask = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION_IN_TASK);
+        }
         
-        if (!Objects.isNull(resultList) && !resultList.isEmpty()) {
+        if (!resultListCaCreated.isEmpty() || !resultListLateResponse.isEmpty() || !resultListLateAction.isEmpty() || !resultListLateActionInTask.isEmpty()) {
 
-            calculateCaResult(srSetup, caRating, resultList);
+            calculateCaResult(srSetup, caRating, resultListCaCreated, resultListLateResponse, resultListLateAction, resultListLateActionInTask);
             
             /* Base CA Calc results */
             
@@ -146,16 +166,19 @@ public class SupplierPerformanceCaService {
             logger.debug("CA_PENALTY: " + caDemerit.getResult());
             logger.debug("CA_RATE: " + caRating.getResult());
         }    
-            
-        return resultList;
+        caTransactions.setCaCreated(resultListCaCreated);
+        caTransactions.setLateResponse(resultListLateResponse);
+        caTransactions.setLateAction(resultListLateAction);
+        caTransactions.setLateActionInTask(resultListLateActionInTask);
+        return caTransactions;
     }
     
-    public List<SupplierCaTransaction> executeCaRating(SpSupplierSearch spSupplierSearch,
+    public CaTransactionsByPenaltyType executeCaRating(SpSupplierSearch spSupplierSearch,
             SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
         
-        List<SupplierCaTransaction> caTransactions = null;
+        CaTransactionsByPenaltyType caTransactions = new CaTransactionsByPenaltyType();
         if ((srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)
                 || (srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0
                 ) || (srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
@@ -166,18 +189,30 @@ public class SupplierPerformanceCaService {
         return caTransactions;
     }
 
-    public void executeCaSiteRating (SrSetup srSetup, List<SupplierCaTransaction> caTransactions, 
-            String supplierSite, SpRatingResult spSiteRatingResult) throws Exception {
-        
-            SpCaRate caRating = spSiteRatingResult.getCaRate();
-            //Resuse the caTransactions from the parent and filter for each supplier site
-            List<SupplierCaTransaction> caSiteTransactions = caTransactions.stream().filter(ca ->
-                                        !isNull(ca.getSiteCode()) && ca.getSiteCode().equals(supplierSite))
-                                    .collect(Collectors.toList());
-            if ((!isNull(caSiteTransactions)) && (caSiteTransactions.size() > 0)) {
-                calculateCaResult(srSetup, caRating, caSiteTransactions);
+    public void executeCaSiteRating (SrSetup srSetup, CaTransactionsByPenaltyType allCaTransactions, 
+        String supplierSite, SpRatingResult spSiteRatingResult) throws Exception {
 
-            }
+        SpCaRate caRating = spSiteRatingResult.getCaRate();
+        List<SupplierCaTransaction> caCreated = allCaTransactions.getCaCreated();
+        List<SupplierCaTransaction> lateResponse = allCaTransactions.getLateResponse();
+        List<SupplierCaTransaction> lateAction = allCaTransactions.getLateAction();
+        List<SupplierCaTransaction> lateActionInTask = allCaTransactions.getLateActionInTask();
+        //Resuse the caTransactions from the parent and filter for each supplier site
+        List<SupplierCaTransaction> caCreatedBySite = caCreated.stream().filter(ca ->
+                                    !isNull(ca.getSiteCode()) && ca.getSiteCode().equals(supplierSite))
+                                .collect(Collectors.toList());
+        List<SupplierCaTransaction> lateResponseBySite = lateResponse.stream().filter(ca ->
+                                    !isNull(ca.getSiteCode()) && ca.getSiteCode().equals(supplierSite))
+                                .collect(Collectors.toList());
+        List<SupplierCaTransaction> lateActionBySite = lateAction.stream().filter(ca ->
+                                    !isNull(ca.getSiteCode()) && ca.getSiteCode().equals(supplierSite))
+                                .collect(Collectors.toList());
+        List<SupplierCaTransaction> lateActionInTaskBySite = lateActionInTask.stream().filter(ca ->
+                                    !isNull(ca.getSiteCode()) && ca.getSiteCode().equals(supplierSite))
+                                .collect(Collectors.toList());
+        if ((caCreatedBySite.size() > 0) || (lateResponseBySite.size() > 0) || (lateActionBySite.size() > 0) || (lateActionInTaskBySite.size() > 0)) {
+            calculateCaResult(srSetup, caRating, caCreatedBySite, lateResponseBySite, lateActionBySite, lateActionInTaskBySite);
+        }
     }
     
 }

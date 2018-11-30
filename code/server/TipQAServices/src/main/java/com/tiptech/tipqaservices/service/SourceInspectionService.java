@@ -332,7 +332,7 @@ public class SourceInspectionService {
         boolean notNotify = false;
         String supplierStatus = null;
         List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
-        if(status == null){
+        if(status == null || status.isEmpty()){
             notNotify = false;
         }else{
             SupplierStatusDTO supplierDetail = status.get(0);
@@ -507,8 +507,10 @@ public class SourceInspectionService {
         
         //get supplier status
         List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
+        if(!status.isEmpty()) {
         SupplierStatusDTO supplierStatus = status.get(0);
         response.setSupplierStatus(supplierStatus);
+        }
         
         String allowRiUseCriteriaStatus = request.getAllowRiUseCriteriaStatus();
         List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatusForRI(businessUnits, allowRiUseCriteriaStatus);
@@ -837,8 +839,10 @@ public class SourceInspectionService {
         List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatusForRI(businessUnits, allowRiUseCriteriaStatus);
         //get supplier status
         List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
+        if(!status.isEmpty()) {
         SupplierStatusDTO supplierStatus = status.get(0);
         response.setSupplierStatus(supplierStatus);
+        }
         response.setgOperationStatusList(gOperationStatusList);
         response.setBusinessUnit(request.getBusinessUnit());
         response.setWhoModified(request.getWhoModified());

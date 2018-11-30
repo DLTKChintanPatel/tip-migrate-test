@@ -1,4 +1,4 @@
-// LINT_TAG 3B01F9853977436258149EB68CB809C5BB4C0C3005E006BC0E11D8ABC25E4796
+// LINT_TAG 79239E82119226C6827465199CE4759EB45981DFA657E2B693E3BB975D5E8DE0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.nio.charset.Charset;
+import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -229,6 +231,14 @@ public class BusinessUnitDAO extends BaseDAO {
         query.setParameter("loginId", loginId);
         List<Object[]> queryResult = query.list();
         
+//        Set<String> mbuList = new HashSet<>();
+//        
+//        for(Object[] record : queryResult){
+//            if(!isNullorEmpty((String)record[2])  && ((String)record[0]).equals((String)record[2])){
+//                mbuList.add((String)record[0]);
+//            }
+//        }
+        
         HashMap<String, MasterBUDTO> masterBuHashMap = new HashMap<>();
         MasterBUDTO mstrBUDTO = null;
         for(Object[] record : queryResult){
@@ -239,7 +249,7 @@ public class BusinessUnitDAO extends BaseDAO {
                     masterBUDTO.setParentBu("");
                 }
                 else{
-                    masterBUDTO.setParentBu((String)record[0]);
+                    masterBUDTO.setParentBu((String)record[2]);
                 }
                 masterBUDTO.setBusinessUnitDesc((String)record[3]);
                 masterBUDTO.setBuIsMasterBu((String)record[1]);
@@ -306,7 +316,7 @@ public class BusinessUnitDAO extends BaseDAO {
                     "                   FROM G_BUSINESS_UNIT\n" +
                     "                  WHERE     BUSINESS_UNIT = BU.BUSINESS_UNIT\n" +
                     "                        AND (R_STATUS = BU.R_STATUS)))\n" +
-                    "       AND (BU.R_STATUS = 'A')");          
+                    "       AND (BU.R_STATUS = 'A') ORDER BY BU.BUSINESS_UNIT ASC ");          
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GBusinessUnit.class);
@@ -314,15 +324,22 @@ public class BusinessUnitDAO extends BaseDAO {
         return result;
     }
     
-    public boolean updateBusinessUnit(GBusinessUnit businessUnitObj, GBusinessUnit businessUnitObjOld) throws Exception {
+    public boolean updateBusinessUnit(GBusinessUnit businessUnitObj, String lData, GBusinessUnit businessUnitObjOld) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean success = false;
         try{
            tx = session.beginTransaction();
            tx.setTimeout(1000);
-
+           if(!isNullorEmpty(lData)){
+                //Blob blob = new javax.sql.rowset.serial.SerialBlob(lData.getBytes());
+               Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(lData.getBytes(Charset.forName("UTF-8")));
+               businessUnitObj.setReportHeaderImage(blob);
+            }
+           long oldPk = Long.parseLong((String.valueOf(businessUnitObjOld.getGBusinessUnitPk())));
+           businessUnitObj.setGBusinessUnitPk(0);
            session.save(businessUnitObj);
+           businessUnitObjOld.setGBusinessUnitPk(oldPk);
            session.update(businessUnitObjOld);
            
            AcIdsBum acIdsBum = getAcIdsBumByBusinessUnitAndLoginId(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator(), businessUnitObj.getRevisedBy());

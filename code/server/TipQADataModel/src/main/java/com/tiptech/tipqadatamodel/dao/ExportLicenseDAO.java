@@ -1,4 +1,4 @@
-// LINT_TAG F2C7B924DD38225C4C0FCAF25779AA3B5743E969BB49E964A1A62104399AD7AF
+// LINT_TAG 186A1F40A118BD237AE5C2378026DA25B441EA66EEC3A7600DB4E6930570CAC6
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -9,7 +9,7 @@ import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetailAudit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AcExportLicenseDetailDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -194,7 +194,7 @@ public class ExportLicenseDAO extends BaseDAO {
 
             /** Build Predicate List Begins */
             final List<Predicate> predicates = new ArrayList<>();
-            if (!StringHelper.isNullorEmpty(exportLicense)) {
+            if (!isNullorEmpty(exportLicense)) {
                 if (exportLicense.contains("%")) {
                     predicates.add(builder.like(root.<String>get("exportLicense"), exportLicense));
                 } else {
@@ -202,21 +202,21 @@ public class ExportLicenseDAO extends BaseDAO {
                 }
             }
 
-            if (!StringHelper.isNullorEmpty(exportLicenseDesc)) {
+            if (!isNullorEmpty(exportLicenseDesc)) {
                 if (exportLicenseDesc.contains("%")) {
                     predicates.add(builder.like(root.<String>get("exportLicenseDesc"), exportLicenseDesc));
                 } else {
                     predicates.add(builder.equal(root.get("exportLicenseDesc"), exportLicenseDesc));
                 }
             }
-            if (!StringHelper.isNullorEmpty(exportAgency)) {
+            if (!isNullorEmpty(exportAgency)) {
                 if (exportAgency.contains("%")) {
                     predicates.add(builder.like(root.<String>get("exportAgency"), exportAgency));
                 } else {
                     predicates.add(builder.equal(root.get("exportAgency"), exportAgency));
                 }
             }
-            if (!StringHelper.isNullorEmpty(exportDestCountry)) {
+            if (!isNullorEmpty(exportDestCountry)) {
                 if (exportDestCountry.contains("%")) {
                     predicates.add(builder.like(root.<String>get("exportDestCountry"), exportDestCountry));
                 } else {
@@ -224,18 +224,18 @@ public class ExportLicenseDAO extends BaseDAO {
                 }
             }
             
-            if (!StringHelper.isNullorEmpty(exportType) && !exportType.equals("A")) {//P, T, I
+            if (!isNullorEmpty(exportType) && (!"A".equals(exportType))) {  //P, T, I
                 predicates.add(builder.equal(root.get("exportType"), exportType));
             }
             
-            if (!StringHelper.isNullorEmpty(pmddtcCode)) {
+            if (!isNullorEmpty(pmddtcCode)) {
                 if (pmddtcCode.contains("%")) {
                     predicates.add(builder.like(root.<String>get("pmddtcCode"), pmddtcCode));
                 } else {
                     predicates.add(builder.equal(root.get("pmddtcCode"), pmddtcCode));
                 }
             }
-            if (!StringHelper.isNullorEmpty(rStatus)) {
+            if (!isNullorEmpty(rStatus)) {
                 predicates.add(builder.equal(root.get("RStatus"), rStatus));
             }
             
@@ -285,6 +285,17 @@ public class ExportLicenseDAO extends BaseDAO {
         AcExportLicense record = (AcExportLicense) cr.uniqueResult();
         return record;
     }
+    
+    public AcExportLicense getExportLicenseRecordByName ( String exportLicense, List<String> businessUnitList ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( AcExportLicense.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        cr.add( Restrictions.eq( "exportLicense", exportLicense ) );
+        AcExportLicense record = (AcExportLicense) cr.uniqueResult();
+        return record;
+    }
+    
+    
     
     public List<AcExportLicenseDetail> getExportLicenseRelation( long elsn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
