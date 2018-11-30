@@ -1,4 +1,4 @@
-// LINT_TAG E4FDC9037F0E20D5FCF2F010D1C5DF7F21EB61F687BD00D8C3F79CFDEC1EFB37
+// LINT_TAG 95013CFCE7F7B7E8B8DE213AD1E0D717D28A6CF79733545649925FC4CF12D026
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ public class CommCodeClauseCodeRelationUpdateRequestDTO extends BaseRequestDTO{
     private boolean isDelete;
     private String commRefNum;
     private String clauseCode;
+    private long GCommCodeToClauseRelPk;
     private String origBusinessUnit;
 
     public boolean isIsNew() {
@@ -64,5 +65,13 @@ public class CommCodeClauseCodeRelationUpdateRequestDTO extends BaseRequestDTO{
 
     public void setOrigBusinessUnit(String origBusinessUnit) {
         this.origBusinessUnit = origBusinessUnit;
+    }
+
+    public long getGCommCodeToClauseRelPk() {
+        return GCommCodeToClauseRelPk;
+    }
+
+    public void setGCommCodeToClauseRelPk(long GCommCodeToClauseRelPk) {
+        this.GCommCodeToClauseRelPk = GCommCodeToClauseRelPk;
     }
 }

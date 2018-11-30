@@ -1,4 +1,4 @@
-// LINT_TAG 5931D7DE3A9B1CEC6959DA6B0B22E07CF8B191A630A6AB251EC995360AE28833
+// LINT_TAG B7AEC88E4845C23F830D3A4F07DA8814514D5D562DD623AA38ACF775DA9BBB14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
 import java.math.BigDecimal;
 import java.util.Date;
+import static java.util.Objects.isNull;
 
 
 public class AcExportLicenseDetailDTO extends AcExportLicenseDetail{
@@ -36,7 +37,7 @@ public class AcExportLicenseDetailDTO extends AcExportLicenseDetail{
         this.setBusinessUnit((String) result[9]);
         this.setDateModified((Date) result[10]);
         this.setWhoModified((String) result[11]);
-        this.setAcExportLicenseDetailPk(((BigDecimal) result[12]).longValue());
+        this.setAcExportLicenseDetailPk( !isNull(result[12]) ? ((BigDecimal) result[12]).longValue(): 0);
         this.setPartDesc((String) result[13]);
         this.setCountryName((String) result[14]);
         this.setFirstname((String) result[15]);

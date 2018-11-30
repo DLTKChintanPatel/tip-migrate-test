@@ -405,13 +405,15 @@ public class NonconformanceGeneralService extends BaseDAO {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
         
-        List<NcTaskPlanTemplateUpper> entries = nonconformanceGeneralDAO.getTemplateNameList(request.getTemplateName(), null, businessUnits);
-        if(!entries.isEmpty()) {
-            response.setMessage("DUPLICATE_RECORD");
-            response.setMessageType(MESSAGE_TYPE.ERROR);
-            return response;
+        if(request.getTemplateUlsn() == 0) {
+            //If new
+            List<NcTaskPlanTemplateUpper> entries = nonconformanceGeneralDAO.getTemplateNameList(request.getTemplateName(), null, businessUnits);
+            if(!entries.isEmpty()) {
+                response.setMessage("DUPLICATE_RECORD");
+                response.setMessageType(MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
-        
         PropertyHelper.copyProperties(request, obj);
         if (obj.getTemplateUlsn() == 0) {
             ncTaskPlanTemplateUpperNext = getNext("NC_TASK_PLAN_TEMPLATE_UPPER", obj.getBusinessUnit(), "TEMPLATE_ULSN");

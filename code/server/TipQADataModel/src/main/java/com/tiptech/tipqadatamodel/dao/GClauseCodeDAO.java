@@ -22,6 +22,7 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -62,6 +63,7 @@ public class GClauseCodeDAO {
                 cr.add(Restrictions.eq("clauseCode", req.getClauseCode()));
             }
         }
+        cr.addOrder(Order.asc("clauseCode"));
     
         List<GClauseCode> clauseCodes = cr.list();
         return clauseCodes;    
