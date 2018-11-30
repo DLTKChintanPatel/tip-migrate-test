@@ -72,10 +72,19 @@ public class DMCategoryController {
 
     @RequestMapping(value = "dm/updateDMCategory", method = RequestMethod.PUT)
     public ResultDTO updateDMCategory(@RequestBody DMCategoryRequestDTO req) {
-        ResultDTO response = null;
+        ResultDTO response = new ResultDTO();
         try {
-            
+
             if (req != null && req.validate()) {
+                if (req.getDmCategoryPk() == 0) {
+                    if (dMCategoryDAO.dmCategoryCheck(req.getDmCategory())!=null) {
+                            response.setMessage("DUPLICATE");
+                            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                    }
+                    else {
+                    response = dmCategoryService.updateDMCategory(req);
+                } 
+                }
                 response = dmCategoryService.updateDMCategory(req);
             }
         } catch (Throwable e) {

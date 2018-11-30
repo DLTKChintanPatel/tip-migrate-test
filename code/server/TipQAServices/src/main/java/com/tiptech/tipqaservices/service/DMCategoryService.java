@@ -99,14 +99,22 @@ public class DMCategoryService {
                 if(req.isIsDeleted()){
                     if(req.getRstatus().equals("I")){
                         response.setMessage("RECORD_RE_ACTIVE");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                        response.setSuccess(res);
                     }else{
                     response.setMessage("RECORD_DELETED");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                     response.setSuccess(res);
                     }
                 }else{
                     response.setMessage("RECORD_UPDATED");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    response.setSuccess(res);
                 }
             }else{
                 response.setMessage("RECORD_SAVE");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setSuccess(res);
             }
         }
         response.setSuccess(res);
