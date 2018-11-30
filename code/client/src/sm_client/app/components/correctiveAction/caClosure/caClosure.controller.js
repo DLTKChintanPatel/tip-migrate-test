@@ -485,10 +485,15 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     setScreenViewOnly () {
-        this.isCaViewOnly = true;
+        this.setIsStatusViewOnly( true );
         this.closureAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.adminDrawerView, this.generalView, this.teamRecognitionView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
+    }
+
+    setIsStatusViewOnly ( disabled ) {
+        this.isCaViewOnly = disabled;
+        this.domain.setProcessEnabled( !disabled );
     }
 
     applyMenuItemAccess () {
@@ -557,6 +562,7 @@ class CaClosureController extends CorrectiveActionController {
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caRecord = data.caRecord;
+                this.setScreenViewOnly();
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
             }
         } );

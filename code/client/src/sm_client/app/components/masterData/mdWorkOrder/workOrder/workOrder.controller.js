@@ -517,6 +517,14 @@ class WorkOrderController extends MasterDataController {
         this.dateModifiedRouting = this.dateToFrmtDate(this.workOrderData.dateModifiedRouting);
     }
 
+    drilldownSupervisor() {
+        this.viewInfoDrilldown(this.workOrderData.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
+    }
+
+    drilldownPlanner() {
+        this.viewInfoDrilldown(this.workOrderData.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+    }
+
     getWoStepRelationData() {
         this.opStepListGridData = []
         if (this.domain.selectedListRow && this.domain.selectedListRow.workOrder) {

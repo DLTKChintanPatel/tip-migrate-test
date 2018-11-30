@@ -9,6 +9,7 @@ import Enums from '../../common/enums';
 var parentScope = {};
 var fromModuleScreen = "";
 var viewApprovalGroupOnly = false;
+var viewLoginIdOnly = false;
 var multiSelect = false;
 
 class ReassigneeFindFormController{
@@ -92,11 +93,17 @@ class ReassigneeFindFormController{
             }
             else{
                 this.assigneeListGridData = data.data.assigneeRecordList;
-                if( viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
+                if(fromModuleScreen == "LOGIN_ID"){
+                    this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
+                        return row.loginId? true : false;
+                    });
+                }
+                else if( viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
                         return row.apprGrp? true : false;
                     });
                 }
+                
             }
         })
     }
@@ -365,7 +372,7 @@ class ReassigneeFindFormController{
                 else if(fromModuleScreen == "NC_APPROVALS"){
                     parentScope.createNCApprovalGroup(this.newWhoResp);
                 }
-            } else if(fromModuleScreen == "NC_TYPE_APPR") {
+            } else if(fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == "LOGIN_ID" ) {
                 angular.element('#findAssigneeModel').modal('hide');
                 parentScope.approvalGroupClickOk(this.newWhoResp);
             } 

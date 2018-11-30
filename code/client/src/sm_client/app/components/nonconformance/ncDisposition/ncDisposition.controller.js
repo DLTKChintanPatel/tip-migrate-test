@@ -606,6 +606,7 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":   "ncLineItem",
                 "bindValue":        "dispPn",
                 "ngClickEventName": "insertPartNumber",
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible":        true,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      true,
@@ -804,6 +805,9 @@ class ncDispositionController extends NonconformanceController {
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
             this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnDispTab);
             this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
+            if(this.ncType.activateTaskPlanningDis == 'F'){
+                this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
+            }
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
@@ -1447,14 +1451,14 @@ class ncDispositionController extends NonconformanceController {
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.checkModifyNclineD();
                 this.getAllocatedBasedOnLetter();
-                // this.updateViews();
+                this.updateViews();
             } else {
                 this.saveData().then( () => {
                     this.ncLineItem = this.getNCLine( index );
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                     this.checkModifyNclineD();
                     this.getAllocatedBasedOnLetter();
-                    // this.updateViews();
+                    this.updateViews();
                 } );
             }
         }
@@ -1514,8 +1518,8 @@ class ncDispositionController extends NonconformanceController {
                 "causeCode": causeCode,
                 "childDocNcsn": 0,
                 "costOfQuality": 0,
-                "detailTaskPlanReq": this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
-                //this.ncType.activateDispositionManager == 'T' ? "F" : this.ncType.activateTaskPlanningDis,
+                "detailTaskPlanReq": this.ncType.activateDispositionManager == 'T' ? "F" : this.ncType.activateTaskPlanningDis,
+                //this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
                 "disposition": this.getNcLineForInsertingLine(this.selectedLetter).disposition,
                 "dispMtsn": 0,
                 "dispPn": this.getNcLineForInsertingLine(this.selectedLetter).dispPn,
@@ -2966,6 +2970,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     updateQuantityBasedOnGrid () {
+        let self = this;
         if ( this.serialAssignGridData ) {
             this.dataLoading = true;
             let quantity = 0;
@@ -2974,7 +2979,9 @@ class ncDispositionController extends NonconformanceController {
             }
             this.ncLineItem.lineQty = quantity;
             this.updateViews();
-            this.dataLoading = false;
+            setTimeout( function () {
+                self.dataLoading = false;
+            }, 250 );
         }
     }
 

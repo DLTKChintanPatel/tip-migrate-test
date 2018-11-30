@@ -31,6 +31,21 @@ class chLoginIdRelationService {
             },
             {
                 "alignment":    'center',
+                "dataField":    'useAsEscalation',
+                "caption":      lang.USE_FOR_CH_ESCALATION,
+                "allowEditing": true,
+                "dataType": 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.useAsEscalation == 'T' || data.useAsEscalation == true) ? true : false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                }
+            },
+            {
+                "alignment":    'center',
                 "dataField":    'whoModified' ? 'whoModified' : null,
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,

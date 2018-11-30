@@ -1,3 +1,4 @@
+// LINT_TAG 6FA96CFB3405D18197D57B1DEE53B2E96156A1BC17AC813A5AC7C7C0A25B042A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -24,7 +25,10 @@ let operationCodeQuery = angular.module('operationcodequery', [
         $stateProvider
             .state('app.operationcode.operationcodequery', {
                 url: '/operationcodequery',
-                template: '<operationcodequery></operationcodequery>'
+                template: '<operationcodequery></operationcodequery>',
+                params: {
+                    accessType : null, 
+                },
             });
     })
 .directive('operationcodequery', operationCodeQueryComponent)

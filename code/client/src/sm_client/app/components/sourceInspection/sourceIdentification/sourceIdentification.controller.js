@@ -1,3 +1,4 @@
+// LINT_TAG E60EB3D7DB5290916EC5F7818CCD6369591E21F3E84A8A01CD9145414A68827A
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -537,7 +538,7 @@ class SourceIdentificationController extends SourceInspectionController {
             let supplierStatus = supplierDetail.newStatus;
             if ( ( this.siConfigData.srStatusPrevent != null && this.siConfigData.srStatusPrevent == supplierStatus ) || ( this.siConfigData.srStatusPrevent2 != null && this.siConfigData.srStatusPrevent2 == supplierStatus ) || ( this.siConfigData.srStatusPrevent3 != null && this.siConfigData.srStatusPrevent3 == supplierStatus ) ) {
                 this.notifyUser();
-            }
+            } 
         }else {
             this.notifyUser();
         }
@@ -545,10 +546,10 @@ class SourceIdentificationController extends SourceInspectionController {
 
     notifyUser () {
         this.errorMessage = this.vari[0].CONTACT_ADMINISTRATION;
-        if ( this.siConfigData.dfltContact1 != "" ) {
+        if ( this.siConfigData.dfltContact1 ) {
             this.errorMessage = this.siConfigData.dfltContact1;
         }
-        if ( this.siConfigData.dfltContact2 != "" ) {
+        if ( this.siConfigData.dfltContact2 ) {
             this.errorMessage = this.errorMessage + this.siConfigData.dfltContact2;
         }
         angular.element( "#warnMess" ).modal( 'show' );

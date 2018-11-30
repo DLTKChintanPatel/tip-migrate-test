@@ -1,4 +1,4 @@
-// LINT_TAG 4AD5151E1C64B4F0EAB8317B9A269F0BC4D574B710CBF72AAB607C8173A9CC05
+// LINT_TAG E7DBAEE0245854837DCB30DB1AF8696E5F65BD9D5039AF4FBEC8F7DBE82446D4
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -20,6 +20,16 @@ class DepartmentQueryController extends DepartmentController {
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             $log.info( 'recordChanged' );
         } );
+
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+            if(this.domain.accessType != "E"){
+                this.domain.readOnly = true;
+            }
+            else{
+                this.domain.readOnly = false;
+            }
+        }
 
     }
 

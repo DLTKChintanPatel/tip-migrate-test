@@ -388,6 +388,9 @@
 <div class="modal fade" id="tracebility" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].ASSIGN_TRACEABILITY}}</h4>
+            </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12 ">
@@ -400,7 +403,7 @@
                     </div>
                     <div class="col-sm-12 ">
                         <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByNone" ng-disabled="vm.isTraceByNoneDisabled"
-                            ng-change="vm.noTrace()"><label ng-attr-title="{{vm.vari[0].NO_TRACE}}">{{vm.vari[0].NO_TRACE}}</label>
+                            ng-change="vm.noTrace()"><label ng-attr-title="{{vm.vari[0].NOT_TRACE}}">{{vm.vari[0].NOT_TRACE}}</label>
                     </div>
                 </div>
             </div>

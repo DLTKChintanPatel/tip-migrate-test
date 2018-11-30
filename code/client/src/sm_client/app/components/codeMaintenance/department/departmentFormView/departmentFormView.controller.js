@@ -1,4 +1,4 @@
-// LINT_TAG 9A51D0557B9A3727ED0B198350B53F6A64E039511A553C2324E41B6B08B08F87
+// LINT_TAG BCE777A98B062683DD1698362CFA71F6B17BD760BDCE1479FA890438CD5235DF
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -52,6 +52,11 @@ class DepartmentFormViewController extends DepartmentController {
         $scope.$on('SAVE_DEPARTMENT_CHANGES', (event) => {
             self.saveData();
         });
+
+        this.readOnly = false;
+        if(this.domain.accessType != "E"){
+            this.readOnly = true;
+        }
     }
 
     changeRecordTo(record) {
@@ -108,6 +113,7 @@ class DepartmentFormViewController extends DepartmentController {
                 if(!params.isNew) {
                     let departmentRecord = angular.copy(data.departmentRecord);
                     departmentRecord.appliesToDmViewer = (departmentRecord.appliesToDmViewer == 'T') ? true :false;
+                    data.departmentRecord.appliesToDmViewer = departmentRecord.appliesToDmViewer;
                     let index = this.domain.originalGridData.findIndex(row => angular.equals(row,this.domain.currentSelectedRecord));
                     if(index != -1){
                         this.domain.originalGridData[index] = departmentRecord;
@@ -118,6 +124,7 @@ class DepartmentFormViewController extends DepartmentController {
                     this.domain.currentSelectedRecord = departmentRecord;
                     this.record = data.departmentRecord;
                 } else {
+                    data.departmentRecord.appliesToDmViewer = data.departmentRecord.appliesToDmViewer == "T"
                     this.record = data.departmentRecord;
                     this.domain.currentDepartmentGridResults.push(angular.copy(this.record));
                     this.domain.originalGridData.push(angular.copy(this.record));

@@ -1,4 +1,4 @@
-// LINT_TAG B8BDAF0675CF6A3C66AB65BF6BA082D497FA99CC1293F574E65FD529EBDE7FC1
+// LINT_TAG 9E31F1B642CF803950C8C816C7869B054A27160823F03AB8B3C022C0E5D0EFAE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -22,11 +22,14 @@ class ApprovalGroupController extends ComponentController {
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
-        this.domain.saveDataDisable = true;
+        this.domain.screenIsViewOnly = true;
+        // this.domain.saveDataDisable = true;
         if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
             if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
                 this.domain.viewOnly = false;
                 this.domain.createNewDisable = false;
+                this.domain.deleteDisable = false;
+                this.domain.screenIsViewOnly = false;
             }
         }
 
@@ -122,6 +125,7 @@ class ApprovalGroupController extends ComponentController {
                         this.domain.currentRecordIndex = -1;
                         this.domain.currentSelectedRecord = {};
                     }
+                    this.$state.go( 'app.approvalgroup.approvalgrouplist', {}, { "reload": 'app.approvalgroup.approvalgrouplist' } );
                 }
             }
         });
@@ -148,7 +152,7 @@ class ApprovalGroupController extends ComponentController {
 
     deleteRecord(){
         this.updateRecord(this.domain.currentSelectedRecord, "I");
-        this.scope.$broadcast('DELETE_RECORD');
+        // this.scope.$broadcast('DELETE_RECORD');
     }
 
     reactivate(){

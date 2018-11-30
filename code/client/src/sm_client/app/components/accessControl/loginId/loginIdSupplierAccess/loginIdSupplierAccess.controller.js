@@ -285,13 +285,13 @@ class loginIdSupplierAccessController extends LoginIdController {
                 let warningMessage = this.vari[0].DUPLICATE_SUPPLIER_FOR_LOGIN;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data && data.vName) {
+                if (data && data.supplierNumber) {
                     const newSupplierAccess = {
                         isDefault: isFirst ? 'F' : 'T',
                         supplier: data.supplierNumber,
                         supplierName: data.vName,
                         whoModified: this.dataService.getUser().getUserData().loginId,
-                        dateModified: this.dateToFrmtDateDetailed(result.data.currentDate),
+                        dateModified: result.data.currentDate,
                         siteCode: this.activateBySiteCode ? data.siteCode : null,
                         new: true,
                         loginId: this.domain.currentSelectedLoginIdRecord.loginid,

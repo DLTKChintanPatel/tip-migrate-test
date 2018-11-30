@@ -83,10 +83,11 @@
             <input type="text" class="form-control" ng-model="vm.dateModified"
                 readonly>
         </div>
-        <div class="equal-margin col-md-3 col-sm-6">
+        <div class="equal-margin col-md-3 col-sm-6 has-feedback">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
             <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.whoModified"
                 readonly>
+            <span ng-click="vm.showInfoDrilldownFrom(vm.domain.currentSelectedRecord.whoModified, vm.vari[0].REVISED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
         </div>
     </div>
     <div class="row">
@@ -109,7 +110,7 @@
                 <h5 class="modal-title">{{vm.vari[0].EXPORT_LICENSE_AUDIT_TRAIL}}</h5>
             </div>
             <div class="modal-body">
-                <div class="row">
+                <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-12">
                         <label>{{ vm.vari[0].EXPORT_LICENSE}}</label>
                         <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.exportLicense"
@@ -158,7 +159,7 @@
                     </li>
                 </ul>
                 <div id="auditExportLicense" class="tabcontent" style="display: block;">
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
                             <tipgrid gridcontainer="vm.auditExportLicenseGridContainer" gridconfig="vm.auditExportLicenseGridConfig"
                                 results="vm.auditExportLicenseGridData" pagescope="vm">
@@ -178,7 +179,7 @@
                     </div>
                 </div>
                 <div id="auditTrailPartNumRel" class="tabcontent" style="display: none;">
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
                             <tipgrid gridcontainer="vm.auditUpperPartNumRelListGridContainer" gridconfig="vm.auditUpperPartNumRelListGridConfig"
                                 results="vm.auditUpperPartNumRelList" pagescope="vm">
@@ -194,7 +195,7 @@
                     </div>
                 </div>
                 <div id="auditTrailLoginIdRel" class="tabcontent" style="display: none;">
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
                             <tipgrid gridcontainer="vm.auditLoginIdRelationListGridContainer" gridconfig="vm.auditLoginIdRelationListGridConfig"
                                 results="vm.auditLoginIdRelationListGridData">
@@ -204,13 +205,11 @@
                 </div>
 
                 <div id="auditTrailCountryCodeRel" class="tabcontent" style="display: none;">
-                    <div class="col-xs-12 col-sm-12 col-md-12">
-                        <div class="row">
-                            <div class="col-sm-12" style="height: 300px">
-                                <tipgrid gridcontainer="vm.auditCountryCodeRelationListGridContainer" gridconfig="vm.auditCountryCodeRelationListGridConfig"
-                                    results="vm.auditCountryCodeRelationList" pagescope="vm">
-                                </tipgrid>
-                            </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12" style="height: 300px">
+                            <tipgrid gridcontainer="vm.auditCountryCodeRelationListGridContainer" gridconfig="vm.auditCountryCodeRelationListGridConfig"
+                                results="vm.auditCountryCodeRelationList" pagescope="vm">
+                            </tipgrid>
                         </div>
                     </div>
                 </div>
@@ -221,6 +220,8 @@
         </div>
     </div>
 </div>
+
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>
 
 <!-- Warning Modal -->
 <div class="modal3" id="warningModalFromView" tabindex="-1" role="dialog" data-backdrop="static">

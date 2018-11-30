@@ -1,4 +1,4 @@
-// LINT_TAG 4FEB0D7CCF55665D2EF04A45AC3813077F43E74F10B9B48A835E0ADFA12284E6
+// LINT_TAG 988D1174D7AB98B3EFB34B9BD4296982516499C8EE3EA98B431DDF35431AFF87
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -19,7 +19,10 @@ let departmentQuery = angular.module('departmentQuery', [
         $stateProvider
             .state('app.codemaintenance.department.departmentquery', {
                 url: '/departmentquery',
-                template: '<departmentquery></departmentquery>'
+                template: '<departmentquery></departmentquery>',
+                params: {
+                    accessType: null
+                },
             });
     })
 .directive('departmentquery', departmentQueryComponent)

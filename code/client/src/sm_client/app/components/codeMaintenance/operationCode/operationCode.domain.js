@@ -1,3 +1,4 @@
+// LINT_TAG 33F3F428B1F0417132F00D2EBA9B6870CE73C7E04413AC0245EFB2C94CD00A59
 
 import $log from 'hlog';
 
@@ -13,6 +14,7 @@ class OperationCodeDomain {
         this.firstLoad = true
         this.deleteDisable = false
         this.saveDataDisable = true
+        this.accessType = "";
     }
 
     clearDomain(){

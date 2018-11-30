@@ -1291,7 +1291,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
             }
-            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))) {
+            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))) {
                 this.setScreenViewOnly();
             }
         }
@@ -1551,6 +1551,7 @@ class NcIdentificationController extends NonconformanceController {
                     } else if (data.workOrder) {
                         let workOrder = data.workOrder;
                         this.workOrder = workOrder;
+                        this.ncRecord.ncLotQty = null;
                         this.checkNcQuantity();
                         this.dataLoading = true;
                         this.ncRecord.ncPn = workOrder.partNumber;
@@ -2079,7 +2080,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName": "ncRecord",
             "bindValue": "ncPn",
             "ngClickEventName": "insertPartNumber",
-            // ngBlurEventName: "lookUpPO",
+            "ngBlurEventName": "findPartNumberDetails",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": true,
             "isRequiredIconVisible": false,
@@ -3137,7 +3138,7 @@ class NcIdentificationController extends NonconformanceController {
         gridConfig.editing = {
             "mode": 'cell'
         };
-        gridConfig.height = 350;
+        gridConfig.height = 200;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
@@ -3216,6 +3217,7 @@ class NcIdentificationController extends NonconformanceController {
         gridConfig.editing = {
             "mode": 'cell'
         };
+        gridConfig.height = 350;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
@@ -4591,6 +4593,33 @@ class NcIdentificationController extends NonconformanceController {
     displayErrorMessage(message) {
         this.warningMessage = message;
         angular.element('#warningMessNcIdent').modal('show');
+    }
+
+    findPartNumberDetails () {
+        angular.element( '#fpnumResult' ).trigger( 'click' );
+        this.partNumberQueryData = [];
+        let params = {
+            "partNumber":         this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
+            "businessUnit":       this.userData.businessUnit
+        };
+        this.dataService.getPartNumberList( params ).then( data =>{
+            if ( data.data.message ) {
+                this.warningMessage = data.data.message;
+                angular.element( '#warningMessNcIdent' ).modal( 'show' );
+            } else {
+                this.partNumberQueryData = data.data.gItemMasterList[0];
+                this.ncRecord.ncPnDesc = this.partNumberQueryData.partDesc;
+                this.ncRecord.ncPnRev = this.partNumberQueryData.partRevision;
+                this.ncRecord.ncModelNumber = this.partNumberQueryData.modelNumber;
+                this.ncRecord.ncPartCriticality =  this.partNumberQueryData.partCriticalityCode;
+                this.ncRecord.partFamily =  this.partNumberQueryData.partFamily;
+                this.ncRecord.unitOfMeasure =  this.partNumberQueryData.unitOfMeasure;
+                this.ncRecord.productGroup =  this.partNumberQueryData.partGroup;
+                this.ncRecord.productSubgroup =  this.partNumberQueryData.productSubgroup;
+                this.ncRecord.ncEndItemSn =  this.partNumberQueryData.endingSerialNumber;
+
+}
+        } );
     }
 }
 

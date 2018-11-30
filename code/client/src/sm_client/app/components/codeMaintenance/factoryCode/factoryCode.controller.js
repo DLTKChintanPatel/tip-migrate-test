@@ -60,7 +60,8 @@ class FactoryCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateFactoryCode: ', data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMessFactoryCode').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.factoryRecord;
@@ -152,7 +153,7 @@ class FactoryCodeController extends CodeMaintenanceController {
         this.saveUpdateFactoryCode( params )
             .then( data => {
                 $log.info( 'saveUpdateFactoryCode: ', data );
-                if ( data.data.message ) {
+                if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessFactoryCode').modal('show');
                 } else {
