@@ -193,6 +193,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @author rs
  */
 @RestController(value = "CommonCodeMaintController")
+
 public class CommonCodeMaintController {
 
     final static Logger logger = LogManager.getLogger(CommonCodeMaintController.class);
@@ -1272,7 +1273,7 @@ public class CommonCodeMaintController {
             logger.error(e.getMessage(), e);
             response = new AssetLimitationResponseDTO();
             response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
         return response;
     }
@@ -1297,6 +1298,7 @@ public class CommonCodeMaintController {
         GtToolCriticalityResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
+
                 response = commonCodeMaintService.getAssetCriticalityCode(req);
             }
         } catch (Exception e) {
@@ -1342,6 +1344,8 @@ public class CommonCodeMaintController {
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getAssetCategory(req);
+                
+                
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);

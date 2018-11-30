@@ -107,7 +107,7 @@ public class GtToolCriticalityDAO extends BaseDAO {
         }
     }
 
-    public void deleteAssetLimitation(GtToolCriticality toolCriticality) {
+    public void deleteAssetCriticalityCode(GtToolCriticality toolCriticality) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
