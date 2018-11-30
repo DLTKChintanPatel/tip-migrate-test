@@ -1366,8 +1366,8 @@ public class CommonCodeMaintService {
             assetLimitationList.add(assetLimitationResponseDTO);
         }
         response.setGtToolLimitationsList(assetLimitationList);
-        response.setMessage("DATA_RETRIEVED_SUCCESSFULLY");
         return response;
+        
        
         //response.setGtToolLimitationsList(assetLimitationList);
         //return response;
