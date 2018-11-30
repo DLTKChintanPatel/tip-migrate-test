@@ -20,6 +20,7 @@ public class DMCategoryRequestDTO extends RequestDTO {
     private String forceLoginidUse;
     private String appliesToDmViewer;
     private String rstatus;
+    private boolean isDeleted;
 
     public long getDmCategoryPk() {
         return dmCategoryPk;
@@ -76,6 +77,16 @@ public class DMCategoryRequestDTO extends RequestDTO {
     public void setRstatus(String rstatus) {
         this.rstatus = rstatus;
     }
+
+    public boolean isIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(boolean isDeleted) {
+        this.isDeleted = isDeleted;
+    }
+    
+    
     
     
     @Override

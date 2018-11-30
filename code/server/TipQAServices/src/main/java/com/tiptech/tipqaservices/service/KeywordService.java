@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
+import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.KeywordListResponseDTO;
@@ -44,7 +45,7 @@ public class KeywordService {
         GKeyword gKeyword = null;
         boolean isNew = false;
         if (req.getgKeywordPk() != 0) {
-            gKeyword = keywordDAO.getGKeyword(buList, req.getgKeywordPk(), "A");
+            gKeyword = keywordDAO.getGKeyword(buList, req.getgKeywordPk(), req.getRstatus());
         } else {
             gKeyword = keywordDAO.getGKeyword(buList, req.getgKeywordPk(), null);
         }
@@ -54,11 +55,16 @@ public class KeywordService {
             isNew = true;
         } else {
             gKeyword.setKeyword(req.getKeyword());
-
-            if (req.getAppliesToDm() != null) {
-                gKeyword.setAppliesToDm(req.getAppliesToDm());
-            }
+            
+            if(req.isIsDeleted()){
+                if(req.getRstatus().equals("A"))
+                    gKeyword.setRStatus("I");
+            }else{
+            if(req.getRstatus().equals("I"))
+                gKeyword.setRStatus("A");
+            }           
         }
+
 
         if (req.getRstatus() == null || isNew) {
             gKeyword.setRStatus("A");

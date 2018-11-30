@@ -57,10 +57,13 @@ public class DMCategoryService {
         DmCategory dmCategory = null;
         boolean isNew = false;
         if (req.getDmCategoryPk() != 0) {
-            dmCategory = dmCategoryDAO.getDMCategory(buList, req.getDmCategoryPk(), "A");
+            dmCategory = dmCategoryDAO.getDMCategory(buList, req.getDmCategoryPk(), req.getRstatus());
         } else {
             dmCategory = dmCategoryDAO.getDMCategory(buList, req.getDmCategoryPk(), null);
         }
+        
+       
+        
         if (dmCategory == null) {
             dmCategory = new DmCategory();
             PropertyHelper.copyProperties(req, dmCategory);
@@ -68,17 +71,21 @@ public class DMCategoryService {
         } else {
             dmCategory.setDmCategory(req.getDmCategory());
             dmCategory.setDmCategoryDesc(req.getDmCategoryDesc());
-//            if(req.getForceLoginidUse() != null) {
-//                dmCategory.setDmCategoryDesc(req.getDmCategoryDesc());
-//            }
-
+            if(req.isIsDeleted()){
+                if(req.getRstatus().equals("A"))
+                    dmCategory.setRStatus("I");
+                if(req.getRstatus().equals("I"))
+                    dmCategory.setRStatus("A");  
+            }
         }
 
         if (req.getRstatus() == null || isNew) {
             dmCategory.setRStatus("A");
-        } else if (req.getRstatus() != null) {
+        } 
+        
+        /*else if (req.getRstatus() != null) {
             dmCategory.setRStatus(req.getRstatus());
-        }
+        }*/
 
         if (req.getAppliesToDmViewer() == null || isNew) {
             dmCategory.setAppliesToDmViewer("F");
@@ -87,7 +94,21 @@ public class DMCategoryService {
         }
 
         boolean res = dmCategoryDAO.saveDMCategory(dmCategory, isNew);
-
+        if(res){
+            if(req.getDmCategoryPk()!=0){
+                if(req.isIsDeleted()){
+                    if(req.getRstatus().equals("I")){
+                        response.setMessage("RECORD_RE_ACTIVE");
+                    }else{
+                    response.setMessage("RECORD_DELETED");
+                    }
+                }else{
+                    response.setMessage("RECORD_UPDATED");
+                }
+            }else{
+                response.setMessage("RECORD_SAVE");
+            }
+        }
         response.setSuccess(res);
         return response;
     }

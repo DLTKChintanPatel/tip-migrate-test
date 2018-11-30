@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
@@ -31,6 +32,9 @@ public class DMCategoryController {
 
     @Autowired
     private DMCategoryService dmCategoryService;
+    
+    @Autowired
+    private DMCategoryDAO dMCategoryDAO;
 
     @RequestMapping(value = "dm/getDMCategory", method = RequestMethod.PUT)
     public DMCategoryListResponseDTO getDmCategory(@RequestBody DMCategoryRequestDTO req) {
@@ -70,6 +74,7 @@ public class DMCategoryController {
     public ResultDTO updateDMCategory(@RequestBody DMCategoryRequestDTO req) {
         ResultDTO response = null;
         try {
+            
             if (req != null && req.validate()) {
                 response = dmCategoryService.updateDMCategory(req);
             }
