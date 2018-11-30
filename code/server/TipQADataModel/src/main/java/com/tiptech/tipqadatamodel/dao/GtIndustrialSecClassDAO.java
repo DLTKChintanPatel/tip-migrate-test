@@ -53,7 +53,7 @@ public class GtIndustrialSecClassDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
          if(!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("status", req.getStatus()));
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
         
         List<GtIndustrialSecClass> list = cr.list();
@@ -61,12 +61,12 @@ public class GtIndustrialSecClassDAO {
 
     }
 
-    public GtIndustrialSecClass getIndustrialSecurityClassification(String industrialSecClass, List<String> businessUnits) {
+    public GtIndustrialSecClass getIndustrialSecurityClassification(String industrialSecClass,String rstatus, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtIndustrialSecClass.class);
         cr.add(Restrictions.eq("industrialSecClass", industrialSecClass));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("status", req.getStatus()));
+        cr.add(Restrictions.eq("RStatus", rstatus));
         GtIndustrialSecClass response = (GtIndustrialSecClass) cr.uniqueResult();
         return response;
     }
