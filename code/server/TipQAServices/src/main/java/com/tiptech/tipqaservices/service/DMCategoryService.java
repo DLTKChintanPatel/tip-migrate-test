@@ -57,7 +57,7 @@ public class DMCategoryService {
         DmCategory dmCategory = null;
         boolean isNew = false;
         if (req.getDmCategoryPk() != 0) {
-            dmCategory = dmCategoryDAO.getDMCategory(buList, req.getDmCategoryPk(), "A");
+            dmCategory = dmCategoryDAO.getDMCategory(buList, req.getDmCategoryPk(), req.getRstatus());
         } else {
             dmCategory = dmCategoryDAO.getDMCategory(buList, req.getDmCategoryPk(), null);
         }
@@ -68,6 +68,15 @@ public class DMCategoryService {
         } else {
             dmCategory.setDmCategory(req.getDmCategory());
             dmCategory.setDmCategoryDesc(req.getDmCategoryDesc());
+            if(req.isIsDeleted()){
+                if(req.getRstatus().equals("A")){
+                    dmCategory.setRStatus("I");
+                    
+                }
+            }else{
+            if(req.getRstatus().equals("I"))
+                dmCategory.setRStatus("A");
+            }
 //            if(req.getForceLoginidUse() != null) {
 //                dmCategory.setDmCategoryDesc(req.getDmCategoryDesc());
 //            }
@@ -76,9 +85,11 @@ public class DMCategoryService {
 
         if (req.getRstatus() == null || isNew) {
             dmCategory.setRStatus("A");
-        } else if (req.getRstatus() != null) {
+        } 
+        
+        /*else if (req.getRstatus() != null) {
             dmCategory.setRStatus(req.getRstatus());
-        }
+        }*/
 
         if (req.getAppliesToDmViewer() == null || isNew) {
             dmCategory.setAppliesToDmViewer("F");

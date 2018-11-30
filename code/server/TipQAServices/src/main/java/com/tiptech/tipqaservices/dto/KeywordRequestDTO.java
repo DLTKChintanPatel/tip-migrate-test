@@ -21,6 +21,7 @@ public class KeywordRequestDTO extends RequestDTO {
     private String businessUnit;
     private String appliesToDmViewer;
     private String rstatus;
+    private boolean isDeleted;
 
     public long getgKeywordPk() {
         return gKeywordPk;
@@ -69,6 +70,18 @@ public class KeywordRequestDTO extends RequestDTO {
     public void setRstatus(String rstatus) {
         this.rstatus = rstatus;
     }
+
+    public boolean isIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(boolean isDeleted) {
+        this.isDeleted = isDeleted;
+    }
+
+    
+    
+    
 
     @Override
     protected StringBuffer validateMsg() {
