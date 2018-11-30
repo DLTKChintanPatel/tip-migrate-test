@@ -1,4 +1,4 @@
-// LINT_TAG D8FAFBE28FBB1E867CE751FD2543CFD23A914EB53B62F165093469CD9C59C28F
+// LINT_TAG D3949D0F5A2463C6F90CD43ED160513092BA16AAFE9279E6B8970F241F2B1095
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4607,6 +4607,14 @@ class DataService {
 
     listClauseCodes(params) {
         return this.doPut('cm/listClauseCodes', params);
+    }
+
+    saveOrUpdateClauseCode(params) {
+        return this.doPut('cm/updateSaveClauseCode', params);
+    }
+
+    deleteOrReactivateClauseCode(params) {
+        return this.doPut('cm/deleteOrReactivateClauseCode', params);
     }
 
     listCommodityCodeClauseCodeRelations(params) {

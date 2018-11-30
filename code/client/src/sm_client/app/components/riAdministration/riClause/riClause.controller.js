@@ -1,4 +1,4 @@
-// LINT_TAG 793E91C79FBF74DE8CB4BBB313A3D82DB4BF0853F3212DFFE1D292D12A4C2AEF
+// LINT_TAG BA6549D4C0A001E3AC98D7100B53EBEF033735785FF0194117418BB779CC51F7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -42,7 +42,7 @@ class RiClauseController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if(this.userData.menuAccessMap.RIfrmGClauseCode92 && this.userData.menuAccessMap.RIfrmGClauseCode92.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -95,12 +95,11 @@ class RiClauseController extends ComponentController {
 
     reactivateSelectedRecord() {
         let params = {
-            riClauseRecord: {
-                ...this.domain.currentSelectedRecord
-            }
+            businessUnit: this.domain.currentSelectedRecord.businessUnit,
+            clauseCode: this.domain.currentSelectedRecord.clauseCode
         };
 
-        this.riClauseService.deleteOrReactivateRiClauseRecord(params).then(data => {
+        this.riClauseService.deleteOrReactivateClauseCode(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -112,12 +111,11 @@ class RiClauseController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            riClauseRecord: {
-                ...this.domain.currentSelectedRecord
-            }
+            businessUnit: this.domain.currentSelectedRecord.businessUnit,
+            clauseCode: this.domain.currentSelectedRecord.clauseCode
         };
 
-        this.riClauseService.deleteOrReactivateRiClauseRecord(params).then(data => {
+        this.riClauseService.deleteOrReactivateClauseCode(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -133,6 +131,7 @@ class RiClauseController extends ComponentController {
         if (this.domain.originalGridDataResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
+            this.$state.go('app.riclause.riclausequery');
         } else if (this.domain.currentRecordIndex == this.domain.originalGridDataResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);

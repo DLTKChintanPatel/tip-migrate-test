@@ -1,4 +1,4 @@
-// LINT_TAG BAE7FE8D76226C67752CCEC63FD0BCB35822EA19EE6D4F78AFD2BCD283748070
+// LINT_TAG 17575AFF5EA5376E348FA1AFF3C0FFEDDD902C791BEB10239B49C8645C460D10
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller'
@@ -87,7 +87,8 @@ class RiClauseFormViewController extends RiClauseController {
         
     getNewRiClauseRecord() {
         return {
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            RStatus: 'A'
         }
     }
 
@@ -120,18 +121,21 @@ class RiClauseFormViewController extends RiClauseController {
             return;
         }
         let params = {
-            riClauseRecord: {
+            clauseCode: {
                 ...this.record
             },
-            isNew: this.domain.newRecord
+            isNew: this.domain.newRecord,
+            textUpdated: this.record.clauseCommentsUpdated,
+            memoText: this.record.clauseCommentsText,
+            businessUnit: this.userData.businessUnit
         };
 
-        this.riClauseFormViewService.saveOrUpdateRecord(params).then(data => {
+        this.riClauseFormViewService.saveOrUpdateClauseCode(params).then(data => {
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.riClauseRecord){
-                this.domain.currentSelectedRecord = data.riClauseRecord;
+            } else if (data.clauseCode){
+                this.domain.currentSelectedRecord = data.clauseCode;
                 let index = this.domain.originalGridData.findIndex(item => item.clauseCode == this.domain.currentSelectedRecord.clauseCode);
                 if(index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;

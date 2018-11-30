@@ -1,4 +1,4 @@
-// LINT_TAG 90931C02B68890AB126505B95DF709A18F45B7DB35FEA0C35AB93E885008A56
+// LINT_TAG 71803B2C08987431609107FCC7E8891DB62B1B7BACBBD67EB4A41B78126934E1
 'use strict';
 
 class RiClauseQueryService {
@@ -6,14 +6,8 @@ class RiClauseQueryService {
         this.dataService = dataService;
     }
 
-    getRiClauseList(params) {
-        return new Promise((resolve, reject) => {
-            resolve({riClauseList:[
-                {clauseCode: "Fist", clauseDesc: "Description", businessUnit: "ORA", clauseMtsn: 10},
-                {clauseCode: "Second", clauseDesc: "Description", businessUnit: "ORA"},
-                {clauseCode: "Third", clauseDesc: "Description", businessUnit: "PRD", clauseMtsn: 5},
-            ]});
-        });
+    listClauseCodes(params) {
+        return this.dataService.listClauseCodes(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

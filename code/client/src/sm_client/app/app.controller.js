@@ -1,4 +1,4 @@
-// LINT_TAG 4F76CF04424569849268176C91BB089B32E36730457D55340E31F83E9ABF9906
+// LINT_TAG 447D0B494980B2947C244422B7ABC7B2B0604F0ED1EDBC4B47D899ECCEAAF6DB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2269,10 +2269,10 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap["RIfrmRICommCrit70"] ? this.userData.menuAccessMap["RIfrmRICommCrit70"].accessType : "N"
                             },
                             {
-                                "isVisible": true,//this.userCanViewPage('RIfrmRICommCrit70'),
+                                "isVisible": this.userCanViewPage('RIfrmGClauseCode92'),
                                 "name": lang.CLAUSE,
                                 "url": "app.riclause.riclausequery",
-                                //"accessType": this.userData.menuAccessMap["RIfrmRICommCrit70"] ? this.userData.menuAccessMap["RIfrmRICommCrit70"].accessType : "N"
+                                "accessType": this.userData.menuAccessMap["RIfrmGClauseCode92"] ? this.userData.menuAccessMap["RIfrmGClauseCode92"].accessType : "N"
                             }
                         ]
                     }]

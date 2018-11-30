@@ -1,4 +1,4 @@
-// LINT_TAG 6413CE43184E879D63F6F3F4CED18C139791884C148ECB1FA82B609F55A9E1ED
+// LINT_TAG 2DEA0D9B1057E5A0F4446AEEE765CA66D901F2BEAE8394678C90F88CB9509189
 'use strict';
 import $log from 'hlog';
 
@@ -16,7 +16,7 @@ class RiClauseDomain {
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.isScreenReadOnly =false;
-        this.queryData = {
+        this.query = {
             active: true
         };
         this.mapSource = {};

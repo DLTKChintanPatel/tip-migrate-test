@@ -1,4 +1,4 @@
-// LINT_TAG FA991FC554691F0760360BD7A86C3FDDF3F56AF48F72A2E1C32E84E060DFAA5
+// LINT_TAG 3A85AD9A14C05A722ADBCB60723F113D16C5D91C1F000B8051CEC6F880018D32
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller'
@@ -14,27 +14,27 @@ class RiClauseQueryController extends RiClauseController {
 
     clearQuery(){
         $log.info( 'clearQuery' );
-        this.domain.queryData = {
+        this.domain.query = {
             active: true
         };
     }
 
-    queryData(){
-        $log.info( 'queryData' );
+    query(){
+        $log.info( 'query' );
         let params = {
-            clauseCode: this.domain.queryData.clauseCode,
-            clauseDesc: this.domain.queryData.clauseDesc,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
+            clauseCode: this.domain.query.clauseCode,
+            clauseDesc: this.domain.query.clauseDesc,
+            RStatus: this.domain.query.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit
         };
-        this.riClauseQueryService.getRiClauseList( params )
+        this.riClauseQueryService.listClauseCodes( params )
             .then( data => {
                 $log.info( 'riClauseList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.riClauseList;
+                    this.domain.originalGridData = data.clauseCodeList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();

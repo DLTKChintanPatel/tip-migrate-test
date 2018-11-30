@@ -1,4 +1,4 @@
-// LINT_TAG 7A87713A33E6FF32368DC77701D89CD21A5E191F312316D5323A0EC1F858C37E
+// LINT_TAG 60A10BB291B79291CE820AE2F604AFAE09D9C17BD3CB85E3D19458BD477F945
 'use strict';
 
 class RiClauseFormViewService {
@@ -6,26 +6,12 @@ class RiClauseFormViewService {
         this.dataService = dataService;
     }
 
-    saveOrUpdateRecord(params) {
-        return new Promise((resolve, reject) => {
-            resolve(
-                {
-                    riClauseRecord : params.riClauseRecord
-                }
-            );
-        });
+    saveOrUpdateClauseCode(params) {
+        return this.dataService.saveOrUpdateClauseCode(params).then(result => result.data);
     }
 
     getMemoText(params) {
-        return new Promise((resolve, reject) => {
-            resolve(
-                {
-                    memoHtml: "Memo Html"
-                }
-                
-            );
-        });
-        //return this.dataService.getMemo(params).then(result => result.data);
+        return this.dataService.getMemo(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

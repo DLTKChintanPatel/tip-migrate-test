@@ -1,4 +1,4 @@
-// LINT_TAG D912F3A57F4BBF227A57ABB0E257F24BD919B3801F6D54B7AA5556824E404FCD
+// LINT_TAG D324E500F453B22663AAC604AA43E3447691ACF3DC36718242B91F7FD7B99BCD
 'use strict';
 
 class RiClauseService {
@@ -6,11 +6,8 @@ class RiClauseService {
         this.dataService = dataService;
     }
 
-    deleteOrReactivateRiClauseRecord(params) {
-        return new Promise((resolve, reject) => {
-            resolve({});
-        });
-        // return this.dataService.saveOrUpdateRiClause(params).then(result => result.data);
+    deleteOrReactivateClauseCode(params) {
+        return this.dataService.deleteOrReactivateClauseCode(params).then(result => result.data);
     }
     
     static factory ( dataService ) {
