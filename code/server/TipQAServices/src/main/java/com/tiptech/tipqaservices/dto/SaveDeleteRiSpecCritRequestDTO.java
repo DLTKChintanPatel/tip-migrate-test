@@ -1,4 +1,4 @@
-// LINT_TAG B941C7BF6C841DFF53C583AD81C89A52BFBD376E7918C574C6836D5AF4C7BDB6
+// LINT_TAG D9C3B49E133952064A34F29BAD83B7CB90055FFDA641BB6C6D01B49EB620DDDB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class SaveDeleteRiSpecCritRequestDTO extends BaseDTO{
     private boolean isCreating;
     private boolean isUpdating;
     private boolean isDeleting;
+    private boolean isReactivating;
     private List<String> userAcceptedWarnings;
 
     public RiCriteria getCritRecord() {
@@ -69,6 +70,16 @@ public class SaveDeleteRiSpecCritRequestDTO extends BaseDTO{
     public void setUserAcceptedWarnings(List<String> userAcceptedWarnings) {
         this.userAcceptedWarnings = userAcceptedWarnings;
     }
+
+    public boolean isIsReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean isReactivating) {
+        this.isReactivating = isReactivating;
+    }
+    
+    
     
     
 }

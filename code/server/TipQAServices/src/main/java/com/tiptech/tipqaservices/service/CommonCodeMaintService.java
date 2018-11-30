@@ -1,4 +1,4 @@
-// LINT_TAG 422C8350073AEDE2EC08C7BECFDAC025F782EB54FFB6185AF8E52E4A3A50ADD5
+// LINT_TAG 2A2DF597F0B852821ECE13752BCA210739CF336CD1DBEC68C9B2C7CF29FE823A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,7 +110,9 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.AssetLimitationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
@@ -231,6 +233,8 @@ import com.tiptech.tipqaservices.dto.BinLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ClauseCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ClauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
@@ -841,6 +845,40 @@ public class CommonCodeMaintService {
         List<GClauseCode> clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, req);
         response.setClauseCodeList(clauseCodes);
         return response;
+    }
+    
+    public ClauseCodeUpdateResponseDTO updateSaveClauseCode(ClauseCodeUpdateRequestDTO request) throws Exception {
+        ClauseCodeUpdateResponseDTO response = new ClauseCodeUpdateResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        ClauseCodeListRequestDTO listRequest = new ClauseCodeListRequestDTO();
+        listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
+        listRequest.setClauseCode(request.getClauseCode().getClauseCode());
+        List<GClauseCode> clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, listRequest);
+        if (!clauseCodes.isEmpty() && request.isIsNew()) {
+            response.setMessage("DUPLICATE_CLAUSE_CODE");
+        } else {
+            if (!clauseCodes.isEmpty() && !request.isIsNew()) {
+                request.getClauseCode().setGClauseCodePk(clauseCodes.get(0).getGClauseCodePk());
+            }            
+            if (request.isTextUpdated()) {
+                request.getClauseCode().setClauseMtsn(memoService.saveMemoHtml("RI", request.getClauseCode().getBusinessUnit(), request.getMemoText(), request.getClauseCode().getClauseMtsn()));
+            }
+            gClauseCodeDAO.updateSaveClauseCode(request.getClauseCode(), request.isIsNew());
+            listRequest = new ClauseCodeListRequestDTO();
+            listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
+            listRequest.setClauseCode(request.getClauseCode().getClauseCode());
+            clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, listRequest);
+            if(!clauseCodes.isEmpty()) {
+                response.setClauseCode(clauseCodes.get(0));
+            }
+        }
+        return response;
+    }
+
+    
+    public BaseDTO deleteOrReactivateClauseCode(ClauseCodeDeleteOrReactivateRequestDTO request) {
+        return gClauseCodeDAO.deleteOrReactivateClauseCode(request);
     }
 
     public PartGroupListResponseDTO listPartGroups(PartGroupListRequestDTO req) {
