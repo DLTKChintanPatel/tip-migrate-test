@@ -1,11 +1,11 @@
-// LINT_TAG 72612689D41BCACC59447FB0FE4418BDB8340B15B422664402AE17BBF20F5C56
+// LINT_TAG 8400DAEFA354D0C718475280844A15213CFBA6C054453D300642286651521166
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 
@@ -21,8 +21,8 @@ public class GSecToApprGrp  extends DomainBase {
     private String securityGroup;
     private String approvalGroup;
     private String businessUnit;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private String whoModified;
 

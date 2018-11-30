@@ -302,11 +302,19 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcTaskPlanTemplateUpper.class);
-        if (!StringHelper.isNullorEmpty(templateName)) {
-            cr.add(Restrictions.eq("templateName", templateName));
+        if(!StringHelper.isNullorEmpty(templateName)) {
+            if(templateName.contains("%") || templateName.contains("_")) {
+                cr.add(Restrictions.like("templateName", templateName));
+            } else {
+                cr.add(Restrictions.eq("templateName", templateName));
+            }
         }
-        if (!StringHelper.isNullorEmpty(templateDesc)) {
-            cr.add(Restrictions.eq("templateDesc", templateDesc));
+        if(!StringHelper.isNullorEmpty(templateDesc)) {
+            if(templateDesc.contains("%") || templateDesc.contains("_")) {
+                cr.add(Restrictions.like("templateDesc", templateDesc));
+            } else {
+                cr.add(Restrictions.eq("templateDesc", templateDesc));
+            }
         }
         cr.add(Restrictions.in("businessUnit", businessUnit));
         cr.addOrder(Order.asc("templateName"));

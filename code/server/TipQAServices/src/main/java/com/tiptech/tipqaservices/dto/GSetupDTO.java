@@ -1,4 +1,4 @@
-// LINT_TAG 99B8075DBC811945CD3DB1DAAFB8164B40EEE9FAE040F384167CF1E31256E290
+// LINT_TAG D0EA32E95C350E35E0BE57713D134DCBBE71D769097F0B3DCDD2862C7B9809CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ public class GSetupDTO extends BaseDTO {
     private String loginId;
     private boolean isClientEnabledModuleUpdating;
     private boolean isCommentsUpdating;
+    private String dbVersionInfo;
 
     public long getGsetupSn() {
         return gsetupSn;
@@ -443,6 +444,14 @@ public class GSetupDTO extends BaseDTO {
 
     public void setIsCommentsUpdating(boolean isCommentsUpdating) {
         this.isCommentsUpdating = isCommentsUpdating;
+    }
+
+    public String getDbVersionInfo() {
+        return dbVersionInfo;
+    }
+
+    public void setDbVersionInfo(String dbVersionInfo) {
+        this.dbVersionInfo = dbVersionInfo;
     }
 
 }

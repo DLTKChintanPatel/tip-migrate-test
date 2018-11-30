@@ -1,4 +1,4 @@
-// LINT_TAG D1F6C912B355EB1C4E02979F84DB93BCB6CBCD15D4540825E8FA175D1212214
+// LINT_TAG 1BEC819477F55C22F3726339F176E3E69E2F66E8120C518E26115AC23DCE2E81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CaTransactionsByPenaltyType;
 import com.tiptech.tipqadatamodel.dto.SupplierNameRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierNameResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
@@ -69,6 +70,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -189,7 +191,16 @@ public class SupplierPerformanceService {
                 request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
         
         suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
+                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.CA_CREATED));
+        
+        suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
+                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_RESPONSE));
+        
+        suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
+                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION));
+        
+        suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
+                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION_IN_TASK));
         
         suppliers.addAll(nonconformanceRatingDAO.getSuppliersForNcRating(
                 request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
@@ -223,7 +234,7 @@ public class SupplierPerformanceService {
         List<SupplierRIDelivery> riDeliveries;
         List<SupplierRIQuality> riQualities;
         List<SupplierPODelivery> poDeliveries;
-        List<SupplierCaTransaction> caTransactions;
+        CaTransactionsByPenaltyType caTransactions;
         List<SupplierNCLineRecords> nonconformances;
         List<SrVendorRateQic> qualitativeRecords;
         List<SupplierRating> blendRates;
@@ -375,7 +386,17 @@ public class SupplierPerformanceService {
                     spResponse.setRiDeliveries(riDeliveries);
                     spResponse.setRiQualities(riQualities);
                     spResponse.setPoDeliveries(poDeliveries);
-                    spResponse.setCaTransactions(caTransactions);
+                    /**Remove duplicates start**/
+                    List<SupplierCaTransaction> allCaTransactions = new ArrayList<>();
+                    allCaTransactions.addAll(caTransactions.getCaCreated());
+                    allCaTransactions.addAll(caTransactions.getLateAction());
+                    allCaTransactions.addAll(caTransactions.getLateActionInTask());
+                    allCaTransactions.addAll(caTransactions.getLateResponse());
+                    List<SupplierCaTransaction> distinctCaTransaction = allCaTransactions.stream()
+                                .collect(Collectors.collectingAndThen(Collectors.toCollection(() -> new TreeSet<>(Comparator.comparingLong(SupplierCaTransaction::getCasn))),
+                                                           ArrayList::new));
+                    /**Remove duplicates end**/
+                    spResponse.setCaTransactions(distinctCaTransaction);
                     spResponse.setNcLineRecords(nonconformances);
                     spResponse.setSupplierQualitativeRecords(rollupQicRecords);                    
                     spResponse.setBlendRates(blendRates);

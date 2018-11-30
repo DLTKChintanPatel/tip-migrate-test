@@ -725,7 +725,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GPartGroup partGroup = gPartGroupDAO.getPartGroup(request.getPartGroupRecord().getPartGroup(), businessUnits);
         if (partGroup != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_COMM_CODE");
+            response.setMessage("DUPLICATE_PART_GROUP");
         } else {
             GPartGroup updatedGPartGroup;
             if (partGroup != null) {
@@ -748,7 +748,12 @@ public class CommonCodeMaintService {
         CommCodeLoginIdRelationUpdateResponseDTO response = new CommCodeLoginIdRelationUpdateResponseDTO();
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
-        GCommCodeToLoginRel relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getCommRefNum(), request.getLoginId(), businessUnits);
+        GCommCodeToLoginRel relation = null;
+        if(request.isIsUpdate()) {
+            relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getGCommCodeToLoginRelPk());
+        } else {
+            relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getCommRefNum(), request.getLoginId(), businessUnits);
+        }
         if (relation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_LOGIN_ID_RELATION");
         } else if (request.isIsDelete()) {
@@ -787,7 +792,12 @@ public class CommonCodeMaintService {
         CommCodeClauseCodeRelationUpdateResponseDTO response = new CommCodeClauseCodeRelationUpdateResponseDTO();
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
-        GCommCodeToClauseRel relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getCommRefNum(), request.getClauseCode(), businessUnits);
+        GCommCodeToClauseRel relation = null;
+        if(request.isIsUpdate()) {
+            relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getGCommCodeToClauseRelPk());
+        } else {
+            relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getCommRefNum(), request.getClauseCode(), businessUnits);
+        }
         if (relation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_CLAUSE_CODE_RELATION");
         } else if (request.isIsDelete()) {
@@ -803,6 +813,7 @@ public class CommonCodeMaintService {
             relation.setBusinessUnit(request.getBusinessUnit());
             relation.setOrigBusinessUnit(request.getOrigBusinessUnit());
             gCommCodeDAO.updateSaveGCommCodeToClauseRel(relation, request.isIsNew());
+            response.setRelation(gCommCodeDAO.getCommCodeClauseCodeRelation(request.getCommRefNum(), request.getClauseCode(), businessUnits));
         }
         return response;
     }

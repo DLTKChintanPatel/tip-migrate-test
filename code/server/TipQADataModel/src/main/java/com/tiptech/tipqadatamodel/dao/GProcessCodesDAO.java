@@ -12,11 +12,14 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -49,6 +52,7 @@ public class GProcessCodesDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("appliesToCa", "T"));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("processCode"));
         List<GProcessCodes> CaProcessCodes = cr.list();   
         return CaProcessCodes;
       }
@@ -59,6 +63,7 @@ public class GProcessCodesDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("appliesToNcCreate", "T"));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("processCode"));
         List<GProcessCodes> processCodes = cr.list();   
         return processCodes;
       }
@@ -68,6 +73,7 @@ public class GProcessCodesDAO {
       Criteria cr = session.createCriteria(GProcessCodes.class);
       cr.add(Restrictions.in("businessUnit", businessUnitList));
       cr.add(Restrictions.eq("appliesToSr", "T"));
+      cr.addOrder(Order.asc("processCode"));
       List<GProcessCodes> processCodes = cr.list();   
       return processCodes;
     }
@@ -77,6 +83,7 @@ public class GProcessCodesDAO {
       Criteria cr = session.createCriteria(GProcessCodes.class);
       cr.add(Restrictions.in("businessUnit", businessUnitList));
       cr.add(Restrictions.eq("appliesToAm", "T"));
+      cr.addOrder(Order.asc("processCode"));
       List<GProcessCodes> processCodes = cr.list();   
       return processCodes;
     }
@@ -220,7 +227,7 @@ public class GProcessCodesDAO {
                 cr.add(Restrictions.eq("appliesToNcCreate", "T"));
             }
         }
-        
+        cr.addOrder(Order.asc("processCode"));
         List<GProcessCodes> processCodes = cr.list();   
         return processCodes;
     }
@@ -246,6 +253,16 @@ public class GProcessCodesDAO {
         query.setParameterList( "businessUnitList", businessUnitList );
         
         response = query.list();
+        Collections.sort(response, new Comparator() {
+            @Override
+            public int compare(Object o1, Object o2) {
+                assert (o1 != null && o1 instanceof GProcessCodes) : "Unsupported Comparison";
+                assert (o2 != null && o2 instanceof GProcessCodes) : "Unsupported Comparison";
+                GProcessCodes obj1 = (GProcessCodes) o1;
+                GProcessCodes obj2 = (GProcessCodes) o2;
+                return obj1.getProcessCode().compareTo(obj2.getProcessCode());
+            }
+        });
         return response;
     }
     
