@@ -1,4 +1,4 @@
-// LINT_TAG 5B9ACBC412DD4BD7F292FC199E811764D0C6570F2E0ED11EAA909AAD8F19788C
+// LINT_TAG 4DFA5971B831F486BE2F3A0081D0BB22436C880CB8C162CC84486DAE6B239250
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -208,6 +208,24 @@ public class ReceivingInspectionService {
     
     @Autowired
     private UtilDAO utilDAO;
+    
+    private void transactMinInfo(RiTransact rt, RiRecord riRecord) {
+        if(StringUtils.isEmpty(rt.getReceiverNum())) {
+            rt.setReceiverNum(riRecord.getReceiverNum());
+        }
+        if(StringUtils.isEmpty(rt.getBusinessUnit())) {
+            rt.setBusinessUnit(riRecord.getBusinessUnit());
+        }
+        if(StringUtils.isEmpty(rt.getUidConfirmed())) {
+            rt.setUidConfirmed("F");
+        }
+        if(StringUtils.isEmpty(rt.getUsedInReceipt())) {
+            rt.setUsedInReceipt("F");
+        }
+        if(StringUtils.isEmpty(rt.getRStatus())) {
+            rt.setRStatus("A");
+        }
+    }
     
     private void copyClause(Session session, long risn, String businessUnit, String clauseCode, Long srcMtsn, String srcBusinessUnit, Long srcAttachmentGrp) throws Exception {
         RiReceiverClause riClause = new RiReceiverClause();
@@ -1246,12 +1264,8 @@ public class ReceivingInspectionService {
                 riRecordDAO.UpdateSIRecord(session, riRecord);
                 
                 for(RiTransact rt : req.getSerialList()) {
-                    if(StringUtils.isEmpty(rt.getReceiverNum())) {
-                        rt.setReceiverNum(riRecord.getReceiverNum());
-                        rt.setBusinessUnit(riRecord.getBusinessUnit());
-                        rt.setUidConfirmed("F");
-                        rt.setUsedInReceipt("F");
-                    }
+                    transactMinInfo(rt, riRecord);
+                    
                     riTransactDAO.saveRiTransact(session, rt);
                 }
                 
@@ -2379,12 +2393,8 @@ public class ReceivingInspectionService {
             tx.setTimeout(1000);
 
             for(RiTransact rt : req.getTransactList()) {
-                if(StringUtils.isEmpty(rt.getReceiverNum())) {
-                    rt.setReceiverNum(riRecord.getReceiverNum());
-                    rt.setBusinessUnit(riRecord.getBusinessUnit());
-                    rt.setUidConfirmed("F");
-                    rt.setUsedInReceipt("F");
-                }
+                transactMinInfo(rt, riRecord);
+
                 riTransactDAO.saveRiTransact(session, rt);
             }
 
