@@ -1,12 +1,12 @@
-// LINT_TAG 8BD8C214F6924E1F7E6A938E1BF8716DDCADE3D85A453B1BBFD33BED99FBCB9A
+// LINT_TAG E13A882F06EEDAAA94971B1E8AEB657CEE3D6572D158212965A03FBA61E16536
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
 import GridController from '../../../grid/grid.controller';
-// import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
-// import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 // import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
-// import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
@@ -113,25 +113,29 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
     //     this.domain.queryObject.operationCode = rowData[0].operationCode;
     // }
 
-    // openProcessCodeFindForm () {
-    //     angular.element( '#processCodeQuery' ).modal( 'show' );
-    //     openProcessCodeFindForm( this );
-    // }
+    openLoginIdFindFormModal () {
+        angular.element( '#loginIdQuery' ).modal( 'show' );
+        openLoginIdFindForm( this, false );
+    }
 
-    // processCodeFindFormGridClickOK ( selectedRow ) {
-    //     angular.element( '#processCodeQuery' ).modal( 'hide' );
-    //     this.domain.queryObject.processCode = selectedRow[0].processCode;
-    // }
+    loginIdFindFormGridClickOK ( selectedRowData ) {
+        angular.element( '#loginIdQuery' ).modal( 'hide' );
+        if(selectedRowData && selectedRowData[0]){  
+            this.domain.queryObject.revisedBy = selectedRow[0].loginId;
+        }
+    }
 
-    // openPartFind () {
-    //     openPartNumberFindForm( this, true );
-    //     angular.element( '#partNumberQuery' ).modal( 'show' );
-    // }
+    openSkillLevelFindFormModal () {
+        angular.element( '#skillLevelQuery' ).modal( 'show' );
+        openSkillLevelFindForm( this, "RI" );
+    }
 
-    // partNumberFindFormGridClickOK ( rowData ) {
-    //     angular.element( '#partNumberQuery' ).modal( 'hide' );
-    //     this.domain.queryObject.partNumber = rowData[0].partNumber;
-    // }
+    skillLevelFindFormGridClickOK ( rowData ) {
+        angular.element( '#skillLevelQuery' ).modal( 'hide' );
+        if(rowData){
+            this.domain.queryObject.skillLevel = rowData.skillLevel;
+        }
+    }
 
     // openCustomerFindForm () {
     //     angular.element( '#customerQuery' ).modal( 'show' );

@@ -1,4 +1,4 @@
-// LINT_TAG 32656BD256BCC38DAF725C192FC422E6732AFF052AAB8058CA34BC74C1A80CDF
+// LINT_TAG F2EF644AC9494DFA41949320993D3E7A042DE3A5F9AFBFCAA5986958073A0752
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -54,9 +54,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             self.loadDataOnScreen();
         } );
 
-        this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
-        this.qtyTypeList = [ "", "P", "L" ];
-
         // this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
             this.isDataModified = false;
@@ -66,30 +63,30 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.domain.createNewDisable = false
         this.domain.deleteDisable = false
 
-        $('#instructionsMemo').on("DOMSubtreeModified",function(){
-            console.log("DOMSubtreeModified: instructionsMemo")
-            if(!self.dataLoading){
-                self.critRecord.isInstTextRevised = 'T';
-                self.critRecord.instText = $( "#instructionsMemo" ).html();
-                self.dataChanged();
-            }
-        } );
+        // $('#instructionsMemo').on("DOMSubtreeModified",function(){
+        //     console.log("DOMSubtreeModified: instructionsMemo")
+        //     if(!self.dataLoading){
+        //         self.critRecord.isInstTextRevised = 'T';
+        //         self.critRecord.instText = $( "#instructionsMemo" ).html();
+        //         self.dataChanged();
+        //     }
+        // } );
 
-        $('#frequency').on('input', function () {
-            var value = $(this).val();
-            if ((value !== '') && (value.indexOf('.') === -1)) {
-                $(this).val(Math.max(Math.min(value, 9999), 0));
-                self.dataChanged();
-            }
-        });
+        // $('#frequency').on('input', function () {
+        //     var value = $(this).val();
+        //     if ((value !== '') && (value.indexOf('.') === -1)) {
+        //         $(this).val(Math.max(Math.min(value, 9999), 0));
+        //         self.dataChanged();
+        //     }
+        // });
 
-        $('#quantity').on('input', function () {
-            var value = $(this).val();
-            if ((value !== '')) {
-                $(this).val(parseFloat(value).toFixed(4));
-                self.dataChanged();
-            }
-        });
+        // $('#quantity').on('input', function () {
+        //     var value = $(this).val();
+        //     if ((value !== '')) {
+        //         $(this).val(parseFloat(value).toFixed(4));
+        //         self.dataChanged();
+        //     }
+        // });
 
         $('#minDecimalPrecision').on('input', function () {
             var value = $(this).val();
@@ -108,7 +105,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     initAttachmentBars () {
         this.dmTemplateAttachmentSettings = {
             "isViewOnly":          false,
-            "moduleType":          "IP",
+            "moduleType":          "RI",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -121,7 +118,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
         this.visibleAttachmentSettings ={
             "isViewOnly":          false,
-            "moduleType":          "IP",
+            "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -135,7 +132,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
         this.instructionAttachSettings = {
             "isViewOnly":          false,
-            "moduleType":          "IP",
+            "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -621,6 +618,12 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     // convertBooleanPropertiesToString ( property ) {
     //     return property == true ? "T" : "F";
     // }
+
+    instructionsModified(){
+        this.critRecord.isInstTextRevised = 'T';
+        this.critRecord.instText = $( "#instructionsMemo" ).html();
+        this.dataChanged();
+    }
 
     dataChanged () {
         if ( !this.dataLoading && !this.isScreenReadOnly ) {

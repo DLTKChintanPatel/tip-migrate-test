@@ -57,16 +57,16 @@
                 <div class="col-md-5 col-sm-6">
                     <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 </div>
-                <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.revisedBy" maxlength="8">
+                <div class="col-md-7 col-sm-6 has-feedback">
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.revisedBy" maxlength="8"><span ng-click="vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
                     <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
                 </div>
-                <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.skillLevel" maxlength="10">
+                <div class="col-md-7 col-sm-6 has-feedback">
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.skillLevel" maxlength="10"><span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -85,7 +85,9 @@
     </div>
 </div>
 
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiploginidfindform>
+<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipskilllevelfindform>
+<!-- <tiploginidfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiploginidfindform> -->
 
 
 <!-- Warning Modal -->
