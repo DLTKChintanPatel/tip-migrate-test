@@ -1,4 +1,4 @@
-// LINT_TAG 17575AFF5EA5376E348FA1AFF3C0FFEDDD902C791BEB10239B49C8645C460D10
+// LINT_TAG 2D340FAD73DB7AB39A35F16CC16A5445FD4079A6BC42F4A4F895FF3E5A7053FC
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller'
@@ -37,7 +37,7 @@ class RiClauseFormViewController extends RiClauseController {
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
