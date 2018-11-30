@@ -1,4 +1,4 @@
-// LINT_TAG 3A85AD9A14C05A722ADBCB60723F113D16C5D91C1F000B8051CEC6F880018D32
+// LINT_TAG 6B1DFA23A6355766E0B81C1A35B5CAF7E2BD1B39BE18C12FA2F85A61DCD2E70C
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller'
@@ -10,6 +10,19 @@ class RiClauseQueryController extends RiClauseController {
         this.location = $location;
         this.riClauseQueryService = riClauseQueryService;
         this.parentScope = $scope.$parent.$parent;
+
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     } 
 
     clearQuery(){
