@@ -223,6 +223,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
+import com.tiptech.tipqaservices.dto.AssetLimitationResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
@@ -1349,19 +1350,33 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public AssetLimitationResponseDTO getAssetLimitation(AssetLimitationRequestDTO req) {
-        AssetLimitationResponseDTO response = new AssetLimitationResponseDTO();
+    public AssetLimitationResponseListDTO getAssetLimitation(AssetLimitationRequestDTO req) {
+        AssetLimitationResponseListDTO response = new AssetLimitationResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GtToolLimitations> assetLimitationList = gtToolLimitationsDAO.getAssetLimitation(businessUnits, req);
+        List<GtToolLimitations> assetLimitation = gtToolLimitationsDAO.getAssetLimitation(businessUnits, req);
+        
+        List<AssetLimitationResponseDTO> assetLimitationList = new ArrayList<AssetLimitationResponseDTO>();
+        for (GtToolLimitations tl : assetLimitation) {
+            AssetLimitationResponseDTO assetLimitationResponseDTO = new AssetLimitationResponseDTO();
+            assetLimitationResponseDTO.setToolLimitationCode(tl.getToolLimitationCode());
+            assetLimitationResponseDTO.setToolLimitationDesc(tl.getToolLimitationDesc());
+            assetLimitationResponseDTO.setStatus(tl.getRStatus());
+            assetLimitationResponseDTO.setBusinessUnit(tl.getBusinessUnit());
+            
+            assetLimitationList.add(assetLimitationResponseDTO);
+        }
         response.setGtToolLimitationsList(assetLimitationList);
         return response;
+       
+        //response.setGtToolLimitationsList(assetLimitationList);
+        //return response;
     }
 
     public AssetLimitationResponseDTO saveOrUpdateAssetLimitation(AssetLimitationRequestDTO req) throws Exception {
         AssetLimitationResponseDTO response = new AssetLimitationResponseDTO();
         GtToolLimitations gtToolLimitations = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), businessUnits);
+        gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(),req.getStatus(), businessUnits);
         if (gtToolLimitations != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_TOOL_LIMITATION_CODE");
         } else {
@@ -1373,7 +1388,11 @@ public class CommonCodeMaintService {
                 gtToolLimitations.setToolLimitationDesc(req.getToolLimitationDesc());
                 gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
             }
-            response.setGtToolLimitations(gtToolLimitations);
+            //response.setToolLimitationCode(gtToolLimitations.getRStatus());
+            response.setToolLimitationDesc(gtToolLimitations.getToolLimitationDesc());
+            response.setToolLimitationCode(gtToolLimitations.getToolLimitationCode());
+            response.setToolLimitationCode(gtToolLimitations.getRStatus());
+            //response.setToolLimitationDesc(getToolLimitationDesc.getToolLimitationDesc());
         }
         return response;
     }
@@ -1381,7 +1400,13 @@ public class CommonCodeMaintService {
     public AssetLimitationResponseDTO deleteAssetLimitation(AssetLimitationRequestDTO req)throws Exception{
         AssetLimitationResponseDTO response = new AssetLimitationResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtToolLimitations gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), businessUnits);
+        GtToolLimitations gtToolLimitations = null;
+        
+        if("I".equals(req.getStatus()))
+        gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(),"A",businessUnits);
+        else if("A".equals(req.getStatus()))
+        gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(),"A",businessUnits);
+        
         if (gtToolLimitations != null) {
              gtToolLimitations.setRStatus(req.getStatus());
              gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
@@ -1413,7 +1438,7 @@ public class CommonCodeMaintService {
         GtToolCriticalityResponseDTO response = new GtToolCriticalityResponseDTO();
         GtToolCriticality gtToolCriticality = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), businessUnits);
+        gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(),req.getStatus(), businessUnits);
         if (gtToolCriticality != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_TOOL_CRITICALITY_CODE");
         } else {
@@ -1447,7 +1472,12 @@ public class CommonCodeMaintService {
     public GtToolCriticalityResponseDTO deleteAssetCriticalityCode(GtToolCriticalityRequestDTO req) throws Exception {
         GtToolCriticalityResponseDTO response = new GtToolCriticalityResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtToolCriticality gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), businessUnits);
+        GtToolCriticality gtToolCriticality = null;
+        if("I".equals(req.getStatus()))
+        gtToolCriticality=gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(),"A", businessUnits);
+        else if("A".equals(req.getStatus()))
+        gtToolCriticality=gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(),"I", businessUnits);
+
         if (gtToolCriticality != null) {
             gtToolCriticality.setRStatus(req.getStatus());
             gtToolCriticalityDAO.saveOrUpdateAssetCriticalityCode(gtToolCriticality, req.isIsNew());
@@ -1869,7 +1899,7 @@ public class CommonCodeMaintService {
         GtFedSupplyClassResponseDTO response = new GtFedSupplyClassResponseDTO ();
         GtFedSupplyClass gtFedSupplyClass = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtFedSupplyClass = gtFedSupplyClassDAO.getFederalSupplyClassification(req.getFedSupplyClass(), businessUnits);
+        gtFedSupplyClass = gtFedSupplyClassDAO.getFederalSupplyClassification(req.getFedSupplyClass(),req.getStatus(), businessUnits);
         if (gtFedSupplyClass != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_FED_SUPPLY_CLASS_CODE");
         } else {
@@ -1883,8 +1913,8 @@ public class CommonCodeMaintService {
             }
             response.setFedSupplyClass(gtFedSupplyClass.getFedSupplyClass());
             response.setFedSupplyClassDesc(gtFedSupplyClass.getFedSupplyClassDesc());
-            /*response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
-              response.setRStatus(gtFedSupplyClass.getRStatus());*/
+            response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
+            response.setStatus(gtFedSupplyClass.getRStatus());
             
         }
         return response;
@@ -1893,7 +1923,12 @@ public class CommonCodeMaintService {
     public GtFedSupplyClassResponseDTO deleteFederalSupplyClassification(GtFedSupplyClassRequestDTO req)throws Exception{
         GtFedSupplyClassResponseDTO response = new GtFedSupplyClassResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtFedSupplyClass gtFedSupplyClass = gtFedSupplyClassDAO.getFederalSupplyClassification(req.getFedSupplyClass(), businessUnits);
+        GtFedSupplyClass gtFedSupplyClass = null;
+        if("I".equals(req.getStatus()))
+        gtFedSupplyClass = gtFedSupplyClassDAO.getFederalSupplyClassification(req.getFedSupplyClass(),"A", businessUnits);
+        else if("A".equals(req.getStatus()))
+        gtFedSupplyClass = gtFedSupplyClassDAO.getFederalSupplyClassification(req.getFedSupplyClass(),"I", businessUnits);
+        
         if (gtFedSupplyClass != null) {
             gtFedSupplyClass.setRStatus(req.getStatus());
             gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
@@ -1922,7 +1957,7 @@ public class CommonCodeMaintService {
         GtFedSupplyCodeResponseDTO response = new GtFedSupplyCodeResponseDTO ();
         GtFedSupplyCode gtFedSupplyCode= null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(), businessUnits);
+        gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(),req.getStatus(), businessUnits);
         if (gtFedSupplyCode != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_FED_SUPPLY_CODE");
         } else {
@@ -1946,7 +1981,12 @@ public class CommonCodeMaintService {
     public GtFedSupplyCodeResponseDTO deleteFederalSupplyCode(GtFedSupplyCodeRequestDTO req)throws Exception {
         GtFedSupplyCodeResponseDTO response = new GtFedSupplyCodeResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtFedSupplyCode gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(), businessUnits);
+        GtFedSupplyCode gtFedSupplyCode = null;
+        if("I".equals(req.getStatus()))
+        gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(),"A", businessUnits);
+        else if("I".equals(req.getStatus()))
+        gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(),"I", businessUnits);
+        
         if (gtFedSupplyCode != null) {
             gtFedSupplyCode.setRStatus(req.getStatus());
             gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());

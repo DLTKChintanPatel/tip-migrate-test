@@ -74,11 +74,12 @@ public class GtToolCriticalityDAO extends BaseDAO {
 
     }
 
-    public GtToolCriticality getAssetCriticalityCode(String toolCriticalityCode, List<String> businessUnits) {
+    public GtToolCriticality getAssetCriticalityCode(String toolCriticalityCode,String rstatus, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtToolCriticality.class);
         cr.add(Restrictions.eq("toolCriticalityCode", toolCriticalityCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.in("RStatus", rstatus));
         GtToolCriticality response = (GtToolCriticality) cr.uniqueResult();
         return response;
     }

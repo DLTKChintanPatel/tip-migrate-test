@@ -50,19 +50,21 @@ public class GtToolLimitationsDAO extends BaseDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        //cr.add(Restrictions.eq("RStatus", "A"));
+         if(!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        }//cr.add(Restrictions.eq("RStatus", "A"));
         
         List<GtToolLimitations> list = cr.list();
         return list;
 
     }
 
-    public GtToolLimitations getAssetLimitation(String toolLimitationCode, List<String> businessUnits) {
+    public GtToolLimitations getAssetLimitation(String toolLimitationCode,String rstatus, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtToolLimitations.class);
         cr.add(Restrictions.eq("toolLimitationCode", toolLimitationCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus",rstatus ));
         GtToolLimitations response = (GtToolLimitations) cr.uniqueResult();
         return response;
     }

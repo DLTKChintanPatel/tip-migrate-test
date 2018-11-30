@@ -52,7 +52,7 @@ public class GtFedSupplyClassDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
         if (!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("status", req.getStatus()));
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
         
         List<GtFedSupplyClass> list = cr.list();
@@ -60,12 +60,12 @@ public class GtFedSupplyClassDAO extends BaseDAO {
 
     }
 
-    public GtFedSupplyClass getFederalSupplyClassification(String fedSupplyClass, List<String> businessUnits) {
+    public GtFedSupplyClass getFederalSupplyClassification(String fedSupplyClass,String rstatus, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtFedSupplyClass.class);
         cr.add(Restrictions.eq("fedSupplyClass", fedSupplyClass));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rstatus));
         GtFedSupplyClass response = (GtFedSupplyClass) cr.uniqueResult();
         return response;
     }
