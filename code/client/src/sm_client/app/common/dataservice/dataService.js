@@ -1,4 +1,4 @@
-// LINT_TAG E3CC7DDE4DD59FCF5FE23F3808BBBD176F080106D1E9F58A5C30EF4428C1565F
+// LINT_TAG 3B43387ABE7AD44C29D33BAEBCE25F6E40FD63EE2A4F999AFF09B7958D3ADDA4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4631,6 +4631,18 @@ class DataService {
 
     deleteOrReactivateActionCode(params) {
         return this.doPut('cm/deleteOrReactivateActionCode', params);
+    }
+
+    listFindingCodes(params) {
+        return this.doPut('cm/listFindingCodes', params);
+    }
+
+    saveOrUpdateFindingCode(params) {
+        return this.doPut('cm/updateSaveFindingCode', params);
+    }
+
+    deleteOrReactivateFindingCode(params) {
+        return this.doPut('cm/deleteOrReactivateFindingCode', params);
     }
 
     listCommodityCodeClauseCodeRelations(params) {
