@@ -61,12 +61,13 @@ class AssetClassificationController extends CodeMaintenanceController {
                 $log.info( 'saveUpdateAssetClassification: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetClassification').modal('show');
+                    angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.classificationRecord;
+                    this.domain.currentSelectedRecord.toolClass = data.toolClass;
+                    this.domain.currentSelectedRecord.toolClassDesc = data.toolClassDesc;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.classificationRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.originalGridData.push( data.classificationRecord);
+                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1);
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex] = data.classificationRecord;
                     }
@@ -74,7 +75,8 @@ class AssetClassificationController extends CodeMaintenanceController {
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
-        
+
+                 
     }
 
     cancelData(){
@@ -118,9 +120,9 @@ class AssetClassificationController extends CodeMaintenanceController {
         this.deleteAssetClassification( params )
             .then( data => {
                 $log.info( 'deleteAssetClassification: ', data );
-                if ( data.data.message ) {
+                if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetClassification').modal('show');
+                    angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -156,7 +158,7 @@ class AssetClassificationController extends CodeMaintenanceController {
                 $log.info( 'deleteAssetClassification: ', data );
                 if ( 1 === 0 ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetClassification').modal('show');
+                    angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){

@@ -23,8 +23,6 @@ class assetClassificationFormViewController extends AssetClassificationControlle
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                toolClass: this.domain.queryData.toolClass,
-                toolClassDesc: this.domain.queryData.toolClassDesc
              }
         }
 
@@ -35,7 +33,7 @@ class assetClassificationFormViewController extends AssetClassificationControlle
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             console.log('hello');
-            if(self.record.toolClass && self.record.toolClassDesc != ""){
+            if(self.record.toolClass && self.record.toolClass != ""){
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_CLASSIFICATION;

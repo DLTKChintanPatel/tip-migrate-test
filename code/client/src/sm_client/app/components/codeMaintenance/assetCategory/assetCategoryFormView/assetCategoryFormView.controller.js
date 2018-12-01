@@ -22,8 +22,6 @@ class AssetCategoryFormViewController extends AssetCategoryController {
 
         if(this.domain.recordEdited){
             this.record = {
-                category: this.domain.queryData.category,
-                categoryDesc: this.domain.queryData.categoryDesc,
                 businessUnit: this.userData.businessUnit,
             }
         }
@@ -34,7 +32,7 @@ class AssetCategoryFormViewController extends AssetCategoryController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.categoryDesc && self.record.categoryDesc != ""){
+            if(self.record.category && self.record.category != ""){
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_CATEGORY_CODE;
@@ -50,8 +48,7 @@ class AssetCategoryFormViewController extends AssetCategoryController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
              self.record = {
-                 businessUnit: this.userData.businessUnit,
-                
+                 businessUnit: self.userData.businessUnit,
              }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {

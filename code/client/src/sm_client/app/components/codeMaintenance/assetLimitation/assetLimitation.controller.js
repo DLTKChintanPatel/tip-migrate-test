@@ -47,7 +47,6 @@ class AssetLimitationController extends CodeMaintenanceController {
     triggerSave(){
         this.segmentScope.$broadcast('SAVE_DATA');
     }
-
     saveData(record){
 
         let params = {
@@ -62,10 +61,15 @@ class AssetLimitationController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateAssetLimitation: ', data );
                 if ( data.message ) {
+                    
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetLimitation').modal('show');
+                     angular.element('#warningMessAssetLimitationFormView').modal('show');
+
+
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
+                   // this.domain.currentSelectedRecord = data.assetRecord;
+                    this.domain.currentSelectedRecord.toolLimitationCode = data.toolLimitationCode;
+                    this.domain.currentSelectedRecord.toolLimitationDesc = data.toolLimitationDesc;
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push( data.assetRecord );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
@@ -152,12 +156,10 @@ class AssetLimitationController extends CodeMaintenanceController {
             businessUnit: this.userData.businessUnit,
             status : "A"
         }
-        //params.assetRecord.RStatus = "A";
-
-        this.deleteAssetLimitation( params )
+             this.deleteAssetLimitation( params )
             .then( data => {
                 $log.info( 'deleteAssetLimitation: ', data );
-                if ( data.message ) {
+                if ( 1 === 0) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetLimitation').modal('show');
                 } else {

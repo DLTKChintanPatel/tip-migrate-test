@@ -22,8 +22,6 @@ class FederalSupplyClassificationFormViewController extends FederalSupplyClassif
 
         if(this.domain.recordEdited){
             this.record = {
-                fedSupplyClass: this.domain.queryData.fedSupplyClass,
-                fedSupplyClassDesc: this.domain.queryData.fedSupplyClassDesc,
                 businessUnit: this.userData.businessUnit,
             }
         }
