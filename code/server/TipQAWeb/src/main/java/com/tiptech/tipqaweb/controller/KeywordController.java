@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.KeywordListResponseDTO;
 import com.tiptech.tipqaservices.dto.KeywordRequestDTO;
@@ -33,6 +34,9 @@ public class KeywordController {
     @Autowired
     private KeywordService keywordService;
     
+    @Autowired
+    private KeywordDAO keywordDAO;
+    
     
 
    @RequestMapping(value = "dm/getKeywordList", method = RequestMethod.PUT)
@@ -52,11 +56,19 @@ public class KeywordController {
     
      @RequestMapping(value = "dm/updateKeyword", method = RequestMethod.PUT)
     public ResultDTO updateKeyword(@RequestBody KeywordRequestDTO req) {
-        ResultDTO response = null;
+        ResultDTO response = new ResultDTO();
         try {
-            if(req != null && req.validate()) {
-                response = keywordService.updateKeyword(req);
-            }
+                if (req.getgKeywordPk()== 0) {
+                    if (keywordDAO.dmGKeywordCheck(req.getKeyword())!=null) {
+                            response.setMessage("DUPLICATE");
+                            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                    }else {
+                    response = keywordService.updateKeyword(req);
+                } 
+                }else {
+                    response = keywordService.updateKeyword(req);
+                }
+           
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ResultDTO();

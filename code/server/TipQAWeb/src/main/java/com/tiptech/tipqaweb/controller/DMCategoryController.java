@@ -80,12 +80,12 @@ public class DMCategoryController {
                     if (dMCategoryDAO.dmCategoryCheck(req.getDmCategory())!=null) {
                             response.setMessage("DUPLICATE");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                    }
-                    else {
+                    }else {
                     response = dmCategoryService.updateDMCategory(req);
                 } 
-                }
-                response = dmCategoryService.updateDMCategory(req);
+                }else {
+                    response = dmCategoryService.updateDMCategory(req);
+                } 
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
