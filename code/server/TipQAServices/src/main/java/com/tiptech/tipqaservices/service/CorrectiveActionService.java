@@ -1619,7 +1619,7 @@ public class CorrectiveActionService {
                 }
                 correctObj.setProcessDateFlw(dateUtils.getCurrentDBDate());
                 if("T".equals(caTypeObj.getAutoAssignAuthorWcl())){
-                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getAutoAssignAuthorWcl(), true);
+                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), true);
                 }else if(!isNullorEmpty(caTypeObj.getWaitClsAssignmnt())){
                     reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWaitClsAssignmnt(), true);
                 }

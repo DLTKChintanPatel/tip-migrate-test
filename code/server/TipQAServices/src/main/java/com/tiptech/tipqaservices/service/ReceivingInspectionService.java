@@ -1,4 +1,4 @@
-// LINT_TAG 97C35BC92A3F1ED155DB5DEC1EE7AFD4E6405C8BD7E71D9D6953D278BD09FB64
+// LINT_TAG 8C890D32E432F69F72474CB5EEC97495DCE70D4DE060930767E162746B54E89
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -209,6 +209,36 @@ public class ReceivingInspectionService {
     
     @Autowired
     private UtilDAO utilDAO;
+    
+    private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
+        if(StringUtils.isEmpty(rt.getReceiverNum())) {
+            rt.setReceiverNum(riRecord.getReceiverNum());
+        }
+        if(StringUtils.isEmpty(rt.getPartNumber())) {
+            rt.setPartNumber(riRecord.getPartNumber());
+        }
+        if(StringUtils.isEmpty(rt.getBusinessUnit())) {
+            rt.setBusinessUnit(riRecord.getBusinessUnit());
+        }
+        if(StringUtils.isEmpty(rt.getUidConfirmed())) {
+            rt.setUidConfirmed("F");
+        }
+        if(StringUtils.isEmpty(rt.getUsedInReceipt())) {
+            rt.setUsedInReceipt("F");
+        }
+        if(StringUtils.isEmpty(rt.getRStatus())) {
+            rt.setRStatus("A");
+        }
+        if(rt.getDateTransact() == null) {
+            rt.setDateTransact(dateUtils.getCurrentDBDate());
+        }
+        if(rt.getQtySn() == null) {
+            rt.setQtySn(BigDecimal.ONE);
+        }
+        if(StringUtils.isEmpty(rt.getAction())) {
+            rt.setAction("O");
+        }
+    }
     
     private void copyClause(Session session, long risn, String businessUnit, String clauseCode, Long srcMtsn, String srcBusinessUnit, Long srcAttachmentGrp) throws Exception {
         RiReceiverClause riClause = new RiReceiverClause();
@@ -1247,12 +1277,8 @@ public class ReceivingInspectionService {
                 riRecordDAO.UpdateSIRecord(session, riRecord);
                 
                 for(RiTransact rt : req.getSerialList()) {
-                    if(StringUtils.isEmpty(rt.getReceiverNum())) {
-                        rt.setReceiverNum(riRecord.getReceiverNum());
-                        rt.setBusinessUnit(riRecord.getBusinessUnit());
-                        rt.setUidConfirmed("F");
-                        rt.setUsedInReceipt("F");
-                    }
+                    transactMinInfo(rt, riRecord);
+                    
                     riTransactDAO.saveRiTransact(session, rt);
                 }
                 
@@ -2392,12 +2418,8 @@ public class ReceivingInspectionService {
             tx.setTimeout(1000);
 
             for(RiTransact rt : req.getTransactList()) {
-                if(StringUtils.isEmpty(rt.getReceiverNum())) {
-                    rt.setReceiverNum(riRecord.getReceiverNum());
-                    rt.setBusinessUnit(riRecord.getBusinessUnit());
-                    rt.setUidConfirmed("F");
-                    rt.setUsedInReceipt("F");
-                }
+                transactMinInfo(rt, riRecord);
+
                 riTransactDAO.saveRiTransact(session, rt);
             }
 

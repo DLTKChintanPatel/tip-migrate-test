@@ -1,4 +1,4 @@
-// LINT_TAG E275FE1C659594EAFC39002F69889B6C2105CB1414E2E091F4DB1837307C9905
+// LINT_TAG 375511124CA28B7D63C46BAC54CF33A97162C2B7B440282B72F8FDE5F592E712
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -66,7 +66,7 @@ public class AttachmentsService {
         AttachmentResponseDTO response = null;
         if(aRequest.getDmsn() !=0 && aRequest.getDocRev() != null && aRequest.getDmsnBusinessUnit() != null) {
             response = attachmentsDAO.getDMDocumentFileByRev(aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit());
-            response.setFilename(response.getFilename()+"_Rev"+aRequest.getDocRev());
+            response.setFilename("Rev_"+aRequest.getDocRev()+ response.getFilename());
         } else {
             response = attachmentsDAO.getAttachment(aRequest);
         }

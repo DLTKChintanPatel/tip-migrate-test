@@ -79,6 +79,13 @@ public final class EnumTypes {
         BLENED
     };
     
+    public static enum CA_PENALTY_TYPES {
+        CA_CREATED,
+        LATE_RESPONSE,
+        LATE_ACTION,
+        LATE_ACTION_IN_TASK
+    };
+    
     public static enum SUPPLIER_PERFORMANCE_BY_MONTH_TYPE {
         PREVIOUS ("P"),
         SPECIFIC ("S"),

@@ -1,4 +1,4 @@
-// LINT_TAG 2FB5F6EABF13F7BC68F57A35AD1D5F4AE90FAA3C8E19648C95A9B64EBE13DE4B
+// LINT_TAG F6AAC6770FB470039CE836E1F473B1A6A8D8C3E92E4B116480B1597A19796D82
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -230,6 +231,7 @@ public class SecurityDAO extends BaseDAO {
             menuItemDTO.setMenuItem((String) row[3]);
             menuItemDTO.setMenuItemDesc((String) row[4]);
             menuItemDTO.setMenuItemDesc(StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore(menuItemDTO.getMenuItemDesc()));
+            System.err.println("THE VALUE FOR KEY "+menuItemDTO.getMenuItemDesc()+ "in language file is : "+ PropertyUtil.getString(menuItemDTO.getMenuItemDesc()));
             menuItemDTO.setMenuType((String) row[5]);
             menuItemDTO.setModuleType((String) row[6]);
             bd = ((BigDecimal) row[7]);
@@ -711,7 +713,7 @@ public class SecurityDAO extends BaseDAO {
     public <T> List<T> getActiveTypeList(List<String> businessUnitList, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(classType);
-        if(classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.ChType")){
+        if(classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.ChType") || classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.AmType") ){
             cr.add(Restrictions.in("RStatus", "A"));
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));

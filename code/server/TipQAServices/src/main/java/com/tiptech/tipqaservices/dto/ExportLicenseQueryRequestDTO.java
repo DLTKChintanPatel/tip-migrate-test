@@ -38,6 +38,7 @@ public class ExportLicenseQueryRequestDTO {
     private String pmddtcCode;
     @JsonProperty("RStatus")
     private String RStatus;
+    private boolean includeChildBU;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -133,6 +134,14 @@ public class ExportLicenseQueryRequestDTO {
 
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
+    }
+
+    public boolean isIncludeChildBU() {
+        return includeChildBU;
+    }
+
+    public void setIncludeChildBU(boolean includeChildBU) {
+        this.includeChildBU = includeChildBU;
     }
     
     public boolean validate() throws Exception {

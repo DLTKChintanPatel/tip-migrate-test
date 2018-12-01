@@ -1,4 +1,4 @@
-// LINT_TAG 3C221EC9817879016BAFB724CCEE578DCC103EF251DB7AC2F542CE6F1D25B4A0
+// LINT_TAG C795766A2D865978941731C7FA37C4DA11CAA4D0DF92A4D8137DA6CEDE8F0FAA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,6 @@ public class GlobalProductSetupService {
         GSetupDTO response = new GSetupDTO();
         GSetup gSetup = gSetupDao.getGSetup();
         BeanUtils.copyProperties(gSetup, response);
-        
         //TODO - Get the comment
 //        MemoRequestDTO memoReq = new MemoRequestDTO();
 //        memoReq.setModuleType( "AC" );

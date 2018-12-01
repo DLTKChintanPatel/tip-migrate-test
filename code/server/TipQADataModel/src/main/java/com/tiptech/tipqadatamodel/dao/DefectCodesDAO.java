@@ -1,4 +1,4 @@
-// LINT_TAG CE5A9187E6514D3BF4711098CC9E4B58BC69EC5F22718932E9351C108008DD60
+// LINT_TAG 6BC43292E48DDB5C83A1E4B8C780D194CB73DAED324453A7392798ED19676DA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -53,7 +54,7 @@ public class DefectCodesDAO {
         
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
-        
+        cr.addOrder(Order.asc("defectCode"));
         return (List<GDefectCodes>) cr.list();
     }
    
@@ -84,6 +85,7 @@ public class DefectCodesDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("appliesToNc","T"));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("defectCode"));
         List<GDefectCodes> defectCodeForNc = cr.list();   
         return defectCodeForNc;
     }
@@ -99,6 +101,7 @@ public class DefectCodesDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("appliesToNc","T"));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("defectCode"));
         List<GDefectCodes> defectCodeForNcBasedonProcCode = cr.list();   
         return defectCodeForNcBasedonProcCode;
     }
@@ -114,6 +117,7 @@ public class DefectCodesDAO {
         cr.add(Restrictions.eq("appliesToNc","T"));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("defectCode"));
         List<GDefectCodes> defectCodeForNcBasedonDefLoc = cr.list();   
         return defectCodeForNcBasedonDefLoc;
     }
@@ -129,6 +133,7 @@ public class DefectCodesDAO {
         cr.add(Restrictions.eq("appliesToNc","T"));
         cr.add(Restrictions.in("businessUnit", buList));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("defectCode"));
         List<GDefectCodes> defectCodes = cr.list();   
         return defectCodes;
     }
@@ -144,7 +149,7 @@ public class DefectCodesDAO {
                 sql.append("     WHERE OPERATION_CODE = :operationCode\n");
                 sql.append("       AND BUSINESS_UNIT IN (:businessUnitList))  \n");            
         }
-
+        //sql.append(" ORDER BY DEFECT_CODE \n");   
         List<String> businessUnitList = new ArrayList();
         businessUnitList.add(snSetup.getBusinessUnit());
         if (masterBusinessUnit != null && !masterBusinessUnit.isEmpty()) {
@@ -234,7 +239,16 @@ public class DefectCodesDAO {
         for (Object[] row : queryResponse) {
             response.add(new GDefectCodes(row));
         }
-
+        Collections.sort(response, new Comparator() {
+            @Override
+            public int compare(Object o1, Object o2) {
+                assert (o1 != null && o1 instanceof GDefectCodes) : "Unsupported Comparison";
+                assert (o2 != null && o2 instanceof GDefectCodes) : "Unsupported Comparison";
+                GDefectCodes obj1 = (GDefectCodes) o1;
+                GDefectCodes obj2 = (GDefectCodes) o2;
+                return obj1.getDefectCode().compareTo(obj2.getDefectCode());
+            }
+        });
         return response;
     }
     
@@ -318,7 +332,7 @@ public class DefectCodesDAO {
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
-         
+        cr.addOrder(Order.asc("defectCode"));
         
         List<GDefectCodes> result = cr.list();
         return result;

@@ -1,4 +1,4 @@
-// LINT_TAG C35127B0705526EF982F442230E471A22CCC7021553F7F7B4A2612A64D45A804
+// LINT_TAG F2883B12ABEEAAB6C8C797A3785AD08B896BF8A604738486AFC7D381C10185E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1058,7 +1058,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         else {
             sql.append("FROM RI_COMM_CRIT COMM ");
         }
-        sql.append(String.format("INNER JOIN %s CRT ON CRT.CRIT_CODE = COMM.CRIT_CODE AND CRT.BUSINESS_UNIT IN (:businessUnits)", criteriaRelationTable));
+        sql.append(String.format("INNER JOIN %s CRT ON CRT.CRIT_CODE = COMM.CRIT_CODE AND CRT.BUSINESS_UNIT IN (:businessUnits) ", criteriaRelationTable));
 
         sql.append("WHERE (COMM.BUSINESS_UNIT in (:businessUnits)) \n");
         sql.append(String.format(" AND (CRT.%s = :critObj) \n", criteriaFieldName));

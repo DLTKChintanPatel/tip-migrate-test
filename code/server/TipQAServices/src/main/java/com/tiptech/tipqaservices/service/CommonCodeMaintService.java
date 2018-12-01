@@ -1,4 +1,4 @@
-// LINT_TAG A29E21741ED55239EDAE25FEE0A6D6ED2DA05F10A608893C24105592E3F8DE2D
+// LINT_TAG D8C45AA7132A500D6A502111200E39165B2FBDF6F73F679C8FEF7539B73568EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
 import com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
+import com.tiptech.tipqadatamodel.dao.GActionCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
@@ -54,6 +55,7 @@ import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRe
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
+import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -108,6 +110,9 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentRes
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
+import com.tiptech.tipqadatamodel.dto.ActionCodeDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ActionCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ActionCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AssetLimitationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -223,7 +228,9 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
@@ -377,7 +384,10 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GClauseCodeDAO gClauseCodeDAO;
-
+    
+    @Autowired
+    private GActionCodeDAO gActionCodeDAO;
+    
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
 
@@ -622,7 +632,7 @@ public class CommonCodeMaintService {
             response.setMessage("DUPLICATE_TASK_CODE");
         } else {
             boolean canSave = true;
-            if (!StringHelper.isNullorEmpty(request.getTaskRecord().getSkillLevel())) {
+            if (!isNullorEmpty(request.getTaskRecord().getSkillLevel())) {
                 GInspSkillLevel skill = gInspSkillLevelDAO.checkSkillLevel(request.getTaskRecord().getSkillLevel(), businessUnits);
                 if (skill == null) {
                     canSave = false;
@@ -725,7 +735,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GPartGroup partGroup = gPartGroupDAO.getPartGroup(request.getPartGroupRecord().getPartGroup(), businessUnits);
         if (partGroup != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_COMM_CODE");
+            response.setMessage("DUPLICATE_PART_GROUP");
         } else {
             GPartGroup updatedGPartGroup;
             if (partGroup != null) {
@@ -748,7 +758,12 @@ public class CommonCodeMaintService {
         CommCodeLoginIdRelationUpdateResponseDTO response = new CommCodeLoginIdRelationUpdateResponseDTO();
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
-        GCommCodeToLoginRel relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getCommRefNum(), request.getLoginId(), businessUnits);
+        GCommCodeToLoginRel relation = null;
+        if(request.isIsUpdate()) {
+            relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getGCommCodeToLoginRelPk());
+        } else {
+            relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getCommRefNum(), request.getLoginId(), businessUnits);
+        }
         if (relation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_LOGIN_ID_RELATION");
         } else if (request.isIsDelete()) {
@@ -787,7 +802,12 @@ public class CommonCodeMaintService {
         CommCodeClauseCodeRelationUpdateResponseDTO response = new CommCodeClauseCodeRelationUpdateResponseDTO();
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
-        GCommCodeToClauseRel relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getCommRefNum(), request.getClauseCode(), businessUnits);
+        GCommCodeToClauseRel relation = null;
+        if(request.isIsUpdate()) {
+            relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getGCommCodeToClauseRelPk());
+        } else {
+            relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getCommRefNum(), request.getClauseCode(), businessUnits);
+        }
         if (relation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_CLAUSE_CODE_RELATION");
         } else if (request.isIsDelete()) {
@@ -803,6 +823,7 @@ public class CommonCodeMaintService {
             relation.setBusinessUnit(request.getBusinessUnit());
             relation.setOrigBusinessUnit(request.getOrigBusinessUnit());
             gCommCodeDAO.updateSaveGCommCodeToClauseRel(relation, request.isIsNew());
+            response.setRelation(gCommCodeDAO.getCommCodeClauseCodeRelation(request.getCommRefNum(), request.getClauseCode(), businessUnits));
         }
         return response;
     }
@@ -847,30 +868,35 @@ public class CommonCodeMaintService {
         return response;
     }
     
-        public ClauseCodeUpdateResponseDTO updateSaveClauseCode(ClauseCodeUpdateRequestDTO request) throws Exception {
+    public ClauseCodeUpdateResponseDTO updateSaveClauseCode(ClauseCodeUpdateRequestDTO request) throws Exception {
         ClauseCodeUpdateResponseDTO response = new ClauseCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        ClauseCodeListRequestDTO listRequest = new ClauseCodeListRequestDTO();
-        listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
-        listRequest.setClauseCode(request.getClauseCode().getClauseCode());
-        List<GClauseCode> clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, listRequest);
-        if (!clauseCodes.isEmpty() && request.isIsNew()) {
-            response.setMessage("DUPLICATE_CLAUSE_CODE");
-        } else {
-            if (!clauseCodes.isEmpty() && !request.isIsNew()) {
-                request.getClauseCode().setGClauseCodePk(clauseCodes.get(0).getGClauseCodePk());
-            }            
-            if (request.isTextUpdated()) {
-                request.getClauseCode().setClauseMtsn(memoService.saveMemoHtml("RI", request.getClauseCode().getBusinessUnit(), request.getMemoText(), request.getClauseCode().getClauseMtsn()));
-            }
-            gClauseCodeDAO.updateSaveClauseCode(request.getClauseCode(), request.isIsNew());
-            listRequest = new ClauseCodeListRequestDTO();
+        if(!isNullorEmpty(request.getClauseCode().getClauseCode()) && !request.getClauseCode().getClauseCode().trim().isEmpty()) {
+            List<String> businessUnits = new ArrayList<>();
+            businessUnits.add(request.getBusinessUnit());
+            ClauseCodeListRequestDTO listRequest = new ClauseCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
             listRequest.setClauseCode(request.getClauseCode().getClauseCode());
-            clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, listRequest);
-            if(!clauseCodes.isEmpty()) {
-                response.setClauseCode(clauseCodes.get(0));
+            List<GClauseCode> clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, listRequest);
+            if (!clauseCodes.isEmpty() && request.isIsNew()) {
+                response.setMessage("DUPLICATE_CLAUSE_CODE");
+            } else {
+                if (!clauseCodes.isEmpty() && !request.isIsNew()) {
+                    request.getClauseCode().setGClauseCodePk(clauseCodes.get(0).getGClauseCodePk());
+                }
+                if (request.isTextUpdated()) {
+                    request.getClauseCode().setClauseMtsn(memoService.saveMemoHtml("RI", request.getClauseCode().getBusinessUnit(), request.getMemoText(), request.getClauseCode().getClauseMtsn()));
+                }
+                gClauseCodeDAO.updateSaveClauseCode(request.getClauseCode(), request.isIsNew());
+                listRequest = new ClauseCodeListRequestDTO();
+                listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
+                listRequest.setClauseCode(request.getClauseCode().getClauseCode());
+                clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, listRequest);
+                if (!clauseCodes.isEmpty()) {
+                    response.setClauseCode(clauseCodes.get(0));
+                }
             }
+        } else {
+            response.setMessage("MISSING_CLAUSE_CODE");
         }
         return response;
     }
@@ -878,6 +904,49 @@ public class CommonCodeMaintService {
     
     public BaseDTO deleteOrReactivateClauseCode(ClauseCodeDeleteOrReactivateRequestDTO request) {
         return gClauseCodeDAO.deleteOrReactivateClauseCode(request);
+    }
+    
+    public ActionCodeListResponseDTO listActionCodes(ActionCodeListRequestDTO req) {
+        ActionCodeListResponseDTO response = new ActionCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GActionCodes> actionCodes = gActionCodeDAO.listActionCodes(businessUnits, req);
+        response.setActionCodeList(actionCodes);
+        return response;
+    }
+    
+    public ActionCodeUpdateResponseDTO updateSaveActionCode(ActionCodeUpdateRequestDTO request) throws Exception {
+        ActionCodeUpdateResponseDTO response = new ActionCodeUpdateResponseDTO();
+        if(!isNullorEmpty(request.getActionCode().getActionCode()) && !request.getActionCode().getActionCode().trim().isEmpty()) {
+            List<String> businessUnits = new ArrayList<>();
+            businessUnits.add(request.getBusinessUnit());
+            ActionCodeListRequestDTO listRequest = new ActionCodeListRequestDTO();
+            listRequest.setBusinessUnit(request.getActionCode().getBusinessUnit());
+            listRequest.setActionCode(request.getActionCode().getActionCode());
+            List<GActionCodes> clauseCodes = gActionCodeDAO.listActionCodes(businessUnits, listRequest);
+            if (!clauseCodes.isEmpty() && request.isIsNew()) {
+                response.setMessage("DUPLICATE_ACTION_CODE");
+            } else {
+                if (!clauseCodes.isEmpty() && !request.isIsNew()) {
+                    request.getActionCode().setGActionCodesPk(clauseCodes.get(0).getGActionCodesPk());
+                }
+                gActionCodeDAO.updateSaveActionCode(request.getActionCode(), request.isIsNew());
+                listRequest = new ActionCodeListRequestDTO();
+                listRequest.setBusinessUnit(request.getActionCode().getBusinessUnit());
+                listRequest.setActionCode(request.getActionCode().getActionCode());
+                clauseCodes = gActionCodeDAO.listActionCodes(businessUnits, listRequest);
+                if (!clauseCodes.isEmpty()) {
+                    response.setActionCode(clauseCodes.get(0));
+                }
+            }
+        } else {
+            response.setMessage("MISSING_ACTION_CODE");
+        }
+        return response;
+    }
+
+    
+    public BaseDTO deleteOrReactivateActionCode(ActionCodeDeleteOrReactivateRequestDTO request) {
+        return gActionCodeDAO.deleteOrReactivateActionCode(request);
     }
 
     public PartGroupListResponseDTO listPartGroups(PartGroupListRequestDTO req) {
@@ -1340,7 +1409,7 @@ public class CommonCodeMaintService {
             } else {
                 gLocationCodeDAO.deleteObject(request.getLocToBinLocRel().get(i));
             }
-            if (StringHelper.isNullorEmpty(response.getMessage())) {
+            if (isNullorEmpty(response.getMessage())) {
                 LocCodeBinRelListRequestDTO listRequest = new LocCodeBinRelListRequestDTO();
                 listRequest.setLocationCode(request.getLocationCode().getLocateCode());
                 listRequest.setOrgBu(request.getLocationCode().getBusinessUnit());
