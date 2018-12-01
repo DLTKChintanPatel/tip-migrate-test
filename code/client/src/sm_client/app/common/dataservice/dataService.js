@@ -4464,16 +4464,24 @@ class DataService {
         return this.doPut("ri/getRiCriteriaList", params);
     }
 
+    getRiCommonCriteriaList(params){
+        return this.doPut("/ri/commonCriteriaQuery", params);
+    }
+
     getRiCommonCriteriaUsageList(params) {
         return this.doPut("/ri/getRiCommonCriteriaUsageList", params);
     }
 
-    getCommCritDescriptionListsData() {
+    getCommCritDescriptionListsData(params) {
         return this.doPut("/ri/getCommonCritDetailDropDownInfo", params);
     }
 
-    getRiCommCritHistory() {
+    getRiCommCritHistory(params) {
         return this.doPut("/ri/getRiCommCritHistory", params);
+    }
+
+    saveUpdateDeleteRiCommonCriteriaRecord(params){
+        return this.doPut("/ri/saveDeleteRiCommonCriteria", params);
     }
 
     getPartFamilies(params) {

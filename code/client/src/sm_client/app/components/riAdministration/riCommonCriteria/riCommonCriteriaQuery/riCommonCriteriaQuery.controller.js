@@ -62,7 +62,7 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
         this.domain.queryObject.skillLevel = "";
         this.domain.queryObject.accountabilityType = "";
 
-        this.domain.deleteDisable = true;
+        // this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
         this.domain.saveDataDisable = true;
     }

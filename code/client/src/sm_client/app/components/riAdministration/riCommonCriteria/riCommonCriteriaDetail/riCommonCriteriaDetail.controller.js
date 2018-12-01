@@ -54,7 +54,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             self.loadDataOnScreen();
         } );
 
-        // this.initAttachmentBars();
+        this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
             this.isDataModified = false;
             this.loadDataOnScreen();
@@ -155,12 +155,12 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         // this.critRecord = this.domain.modifiedCritRecord ? angular.copy( this.domain.modifiedCritRecord ) : angular.copy( this.domain.selectedListRow );
         if ( this.domain.selectedListRow ) {
             this.critDate = this.frmtDateToDate( this.domain.selectedListRow.critDate );
-            // this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.domain.selectedListRow.dateExpires ) : null;
+            // this.dateExpires = this.domain.selectedListRow.dateExpires ? this.frmtDateToDate( this.domain.selectedListRow.dateExpires ) : null;
             // this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
             // this.domain.selectedListRow.specMax = this.convertToDecimalPlaces(this.domain.selectedListRow.specMax);
             // this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
             // this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
-            // this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.critRecord.target);
+            // this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
             this.dmTemplateAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrpTemplate;
             this.instructionAttachSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.visibleAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrpViewable
@@ -185,7 +185,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     manageScreenAccess () {
-        this.isToolNumberDisable = false;
+        // this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
         this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
         if ( this.domain.accessType != "E" || ( this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit ) ) {
@@ -211,57 +211,57 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     // }
 
     // enableDisableFrequencyFields () {
-    //     if ( this.critRecord.periodType == "N" ) {
+    //     if ( this.domain.selectedListRow.periodType == "N" ) {
     //         this.dateExpiresDisable = true;
     //         this.quantityDisable = true;
     //         this.quantityTypeDisable = true;
     //         this.frequencyDisable = true;
     //         this.frequencyTypeDisable = true;
     //         if ( !this.dataLoading ) {
-    //             this.critRecord.dateExpires = null;
-    //             this.critRecord.quantity = null;
-    //             this.critRecord.quantityType = "";
-    //             this.critRecord.frequency = null;
-    //             this.critRecord.frequencyType = "";
+    //             this.domain.selectedListRow.dateExpires = null;
+    //             this.domain.selectedListRow.quantity = null;
+    //             this.domain.selectedListRow.quantityType = "";
+    //             this.domain.selectedListRow.frequency = null;
+    //             this.domain.selectedListRow.frequencyType = "";
     //         }
-    //     } else if ( this.critRecord.periodType == "S" ) {
+    //     } else if ( this.domain.selectedListRow.periodType == "S" ) {
     //         this.dateExpiresDisable = true;
     //         this.quantityDisable = true;
     //         this.quantityTypeDisable = true;
     //         this.frequencyDisable = false;
     //         this.frequencyTypeDisable = false;
     //         if ( !this.dataLoading ) {
-    //             this.critRecord.dateExpires = null;
-    //             this.critRecord.quantity = 0;
-    //             this.critRecord.quantityType = "";
-    //             this.critRecord.frequency = null;
-    //             this.critRecord.frequencyType = "";
+    //             this.domain.selectedListRow.dateExpires = null;
+    //             this.domain.selectedListRow.quantity = 0;
+    //             this.domain.selectedListRow.quantityType = "";
+    //             this.domain.selectedListRow.frequency = null;
+    //             this.domain.selectedListRow.frequencyType = "";
     //         }
-    //     } else if ( this.critRecord.periodType == "Q" ) {
+    //     } else if ( this.domain.selectedListRow.periodType == "Q" ) {
     //         this.dateExpiresDisable = true;
     //         this.quantityDisable = false;
     //         this.quantityTypeDisable = false;
     //         this.frequencyDisable = true;
     //         this.frequencyTypeDisable = true;
     //         if ( !this.dataLoading ) {
-    //             this.critRecord.dateExpires = null;
-    //             this.critRecord.quantity = 0;
-    //             this.critRecord.quantityType = "";
-    //             this.critRecord.frequency = null;
-    //             this.critRecord.frequencyType = "";
+    //             this.domain.selectedListRow.dateExpires = null;
+    //             this.domain.selectedListRow.quantity = 0;
+    //             this.domain.selectedListRow.quantityType = "";
+    //             this.domain.selectedListRow.frequency = null;
+    //             this.domain.selectedListRow.frequencyType = "";
     //         }
-    //     } else if ( this.critRecord.periodType == "E" ) {
+    //     } else if ( this.domain.selectedListRow.periodType == "E" ) {
     //         this.dateExpiresDisable = false;
     //         this.quantityDisable = false;
     //         this.quantityTypeDisable = false;
     //         this.frequencyDisable = true;
     //         this.frequencyTypeDisable = true;
     //         if ( !this.dataLoading ) {
-    //             this.critRecord.dateExpires = null;
-    //             this.critRecord.quantity = 0;
-    //             this.critRecord.quantityType = "";
-    //             this.critRecord.frequency = null;
-    //             this.critRecord.frequencyType = "";
+    //             this.domain.selectedListRow.dateExpires = null;
+    //             this.domain.selectedListRow.quantity = 0;
+    //             this.domain.selectedListRow.quantityType = "";
+    //             this.domain.selectedListRow.frequency = null;
+    //             this.domain.selectedListRow.frequencyType = "";
     //         }
     //     }
     //     this.dataChanged();
@@ -284,19 +284,19 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     // changeMeasurementReq () {
-    //     if ( this.critRecord.measurementReq == "T" ) {
+    //     if ( this.domain.selectedListRow.measurementReq == "T" ) {
     //         this.toleranceControlDisable = false;
     //         if ( !this.dataLoading ) {
-    //             this.critRecord.minimumDecimalPrecision = null;
-    //             this.critRecord.gdtPrimary = null;
-    //             this.critRecord.units2 = null;
+    //             this.domain.selectedListRow.minimumDecimalPrecision = null;
+    //             this.domain.selectedListRow.gdtPrimary = null;
+    //             this.domain.selectedListRow.units2 = null;
     //         }
     //     } else {
     //         this.toleranceControlDisable = true;
     //         if ( !this.dataLoading ) {
-    //             this.critRecord.minimumDecimalPrecision = null;
-    //             this.critRecord.gdtPrimary = null;
-    //             this.critRecord.units2 = null;
+    //             this.domain.selectedListRow.minimumDecimalPrecision = null;
+    //             this.domain.selectedListRow.gdtPrimary = null;
+    //             this.domain.selectedListRow.units2 = null;
     //         }
     //     }
 
@@ -315,7 +315,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.levelList = [];
         this.inspectionLevelList = [];
         let deferred = this.$q.defer();
-        this.specificCriteriaDetailService.getDescriptionListsData().then( data =>{
+        this.riCommonCriteriaDetailService.getCommCritDescriptionListsData().then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
@@ -367,7 +367,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     // frequencyChanged(val){
     //     console.log(val);
-    //     if(this.critRecord.frequency < 0 || this.critRecord.frequency > 9999){
+    //     if(this.domain.selectedListRow.frequency < 0 || this.domain.selectedListRow.frequency > 9999){
     //         return false
     //     }
     //     this.dataChanged();
@@ -376,7 +376,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     resetMethod () {
         let sampMethod = this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "";
         $log.info( "resetMethod: ", sampMethod );
-        this.critRecord.planCode = sampMethod;
+        this.domain.selectedListRow.planCode = sampMethod;
         this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
     }
 
@@ -474,50 +474,50 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    // requiredToolChanged () {
-    //     if ( this.critRecord.toolNumbersRequired == "T" ) {
-    //         this.critRecord.minimumNumberToolsRequired = 1;
-    //         this.isToolNumberDisable = false;
-    //     } else {
-    //         this.critRecord.minimumNumberToolsRequired = 0;
-    //         this.isToolNumberDisable = true;
-    //     }
-    //     this.dataChanged();
-    // }
+    requiredToolChanged () {
+        if ( this.domain.selectedListRow.toolNumbersRequired == "T" ) {
+            this.domain.selectedListRow.minimumNumberToolsRequired = 1;
+            // this.isToolNumberDisable = false;
+        } else {
+            this.domain.selectedListRow.minimumNumberToolsRequired = 0;
+            // this.isToolNumberDisable = true;
+        }
+        this.dataChanged();
+    }
 
-    // loadInstructionMemoText () {
-    //     var deferred = this.$q.defer();
-    //     // crit instruction
-    //     let memoTextReqDto = {
-    //         "moduleType":   "IP",
-    //         "rStatus":      "A",
-    //         "mtsn":         this.critRecord.instMtsn,
-    //         "businessUnit": this.critRecord.businessUnit
-    //     };
+    loadInstructionMemoText () {
+        var deferred = this.$q.defer();
+        // crit instruction
+        let memoTextReqDto = {
+            "moduleType":   "RI",
+            "rStatus":      "A",
+            "mtsn":         this.domain.selectedListRow.instMtsn,
+            "businessUnit": this.domain.selectedListRow.businessUnit
+        };
 
-    //         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-    //             return this.specificCriteriaDetailService.getMemoText(memoTextReqDto)
-    //                 .then(data => {
-    //                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
-    //                         this.instructionMemoText = data.memoHtml;
-    //                         this.dataLoading = true;
-    //                         $("#instructionsMemo").html(this.instructionMemoText);
-    //                         this.critRecord.instText = this.instructionMemoText
-    //                     }
-    //                     else{
-    //                         $("#instructionsMemo").html("");
-    //                     }
-    //                     this.dataLoading = false;
-    //                     deferred.resolve();
-    //                 });
-    //         }
-    //         else{
-    //             $("#instructionsMemo").html("");
-    //             deferred.resolve();
-    //         }
+            if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+                return this.riCommonCriteriaDetailService.getMemoText(memoTextReqDto)
+                    .then(data => {
+                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                            this.instructionMemoText = data.memoHtml;
+                            this.dataLoading = true;
+                            $("#instructionsMemo").html(this.instructionMemoText);
+                            this.domain.selectedListRow.instText = this.instructionMemoText
+                        }
+                        else{
+                            $("#instructionsMemo").html("");
+                        }
+                        this.dataLoading = false;
+                        deferred.resolve();
+                    });
+            }
+            else{
+                $("#instructionsMemo").html("");
+                deferred.resolve();
+            }
 
-    //     return deferred.promise;
-    // }
+        return deferred.promise;
+    }
 
     getAqlSampleListByPlanCode () {
         var deferred = this.$q.defer();
@@ -526,7 +526,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 "businessUnit": this.domain.selectedListRow.businessUnit,
                 "planCode":     this.domain.selectedListRow.planCode
             };
-            this.specificCriteriaDetailService.getAqlSampleList( params ).then( data =>{
+            this.riCommonCriteriaDetailService.getAqlSampleList( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
@@ -567,34 +567,34 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     populateDescriptionField ( descToBeSet, descProperty, codePropertyNeedToBeMatched, listOfObjects ) {
         console.log();
-        let value = this.getFieldValue( descProperty, this.critRecord[codePropertyNeedToBeMatched], codePropertyNeedToBeMatched, listOfObjects );
+        let value = this.getFieldValue( descProperty, this.domain.selectedListRow[codePropertyNeedToBeMatched], codePropertyNeedToBeMatched, listOfObjects );
         $log.info( "populateDescriptionField: ", value );
         this[descToBeSet] = value;
         this.dataChanged();
     }
     
-    // visibleAttachmentSaveEvent(attachmentGrp){
-    //     this.critRecord.attachmentGrpViewable = attachmentGrp
-    //     this.critRecord.isVisibleAttachmentRevised = "T"
-    //     this.dataChanged();
-    // }
+    visibleAttachmentSaveEvent(attachmentGrp){
+        this.domain.selectedListRow.attachmentGrpViewable = attachmentGrp
+        this.domain.selectedListRow.isVisibleAttachmentRevised = "T"
+        this.dataChanged();
+    }
 
-    // dmTemplateAttachmentSaveEvent ( attachmentGrp ) {
-    //     this.critRecord.attachmentGrpTemplate = attachmentGrp;
-    //     this.critRecord.isDmAttachmentRevised = "T";
-    //     this.dataChanged();
-    // }
+    dmTemplateAttachmentSaveEvent ( attachmentGrp ) {
+        this.domain.selectedListRow.attachmentGrpTemplate = attachmentGrp;
+        this.domain.selectedListRow.isDmAttachmentRevised = "T";
+        this.dataChanged();
+    }
 
-    // instAttachmentSaveEvent ( attachmentGrp ) {
-    //     this.critRecord.attachmentGrp = attachmentGrp;
-    //     this.critRecord.isInstAttachmentRevised = "T";
-    // }
+    instAttachmentSaveEvent ( attachmentGrp ) {
+        this.domain.selectedListRow.attachmentGrp = attachmentGrp;
+        this.domain.selectedListRow.isInstAttachmentRevised = "T";
+    }
 
     // updateDomainCritObjectOnTabChange () {
     //     if ( this.critRecord ) {
     //         if ( this.isDataModified && !this.isScreenReadOnly ) {
     //             // this.assignBooleanFieldToStringProperty();
-    //             this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
+    //             this.domain.selectedListRow.dateExpires = this.dateToFrmtDate( this.domain.selectedListRow.dateExpires );
     //             this.domain.modifiedCritRecord = this.critRecord;
     //         }
     //         else{
@@ -604,15 +604,15 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     // }
 
     // // assignBooleanFieldToStringProperty(){
-    // //     this.critRecord.prvntIfPriorCritIncmp = this.convertBooleanPropertiesToString(this.prvntIfPriorCritIncmp);
-    // //     this.critRecord.requireRevision = this.convertBooleanPropertiesToString(this.requireRevision);
-    // //     this.critRecord.firstarticle = this.convertBooleanPropertiesToString(this.firstarticle);
-    // //     this.critRecord.rework = this.convertBooleanPropertiesToString(this.rework);
-    // //     this.critRecord.engineering = this.convertBooleanPropertiesToString(this.engineering);
-    // //     this.critRecord.lotByLot =  this.convertBooleanPropertiesToString(this.lotByLot);
-    // //     this.critRecord.measurementReq = this.convertBooleanPropertiesToString(this.measurementReq);
-    // //     this.critRecord.allowAttributeSpecs = this.convertBooleanPropertiesToString(this.allowAttributeSpecs);
-    // //     this.critRecord.toolNumbersRequired = this.convertBooleanPropertiesToString(this.toolNumbersRequired);
+    // //     this.domain.selectedListRow.prvntIfPriorCritIncmp = this.convertBooleanPropertiesToString(this.prvntIfPriorCritIncmp);
+    // //     this.domain.selectedListRow.requireRevision = this.convertBooleanPropertiesToString(this.requireRevision);
+    // //     this.domain.selectedListRow.firstarticle = this.convertBooleanPropertiesToString(this.firstarticle);
+    // //     this.domain.selectedListRow.rework = this.convertBooleanPropertiesToString(this.rework);
+    // //     this.domain.selectedListRow.engineering = this.convertBooleanPropertiesToString(this.engineering);
+    // //     this.domain.selectedListRow.lotByLot =  this.convertBooleanPropertiesToString(this.lotByLot);
+    // //     this.domain.selectedListRow.measurementReq = this.convertBooleanPropertiesToString(this.measurementReq);
+    // //     this.domain.selectedListRow.allowAttributeSpecs = this.convertBooleanPropertiesToString(this.allowAttributeSpecs);
+    // //     this.domain.selectedListRow.toolNumbersRequired = this.convertBooleanPropertiesToString(this.toolNumbersRequired);
     // // }
 
     // convertBooleanPropertiesToString ( property ) {
@@ -620,8 +620,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     // }
 
     instructionsModified(){
-        this.critRecord.isInstTextRevised = 'T';
-        this.critRecord.instText = $( "#instructionsMemo" ).html();
+        this.domain.selectedListRow.isInstTextRevised = 'T';
+        this.domain.selectedListRow.instText = $( "#instructionsMemo" ).html();
         this.dataChanged();
     }
 
@@ -653,7 +653,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.domain.selectedListRow.lotByLot =  "F";
         this.domain.selectedListRow.rework =  "F";
         this.domain.selectedListRow.engineering = "F";
-        this.domain.selectedListRow.partNumber = this.getPartNumberBasedOnState();
         this.domain.selectedListRow.accountability = 'P';
         this.domain.selectedListRow.preloadQtyType = "1";
         this.domain.selectedListRow.forceCompReplacementCount = 0;
@@ -664,10 +663,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.domain.selectedListRow.minimumNumberToolsRequired = 0;
         this.domain.selectedListRow.allowAttributeSpecs = "F";
         this.domain.selectedListRow.requireRevision = "F";
-        this.domain.selectedListRow.isReviewTextRevised = "F";
         this.domain.selectedListRow.prvntIfPriorCritIncmp = "F";
-        this.domain.selectedListRow.ipCriteriaPk = 0;
-        this.domain.selectedListRow.critSn = 0;
+        this.domain.selectedListRow.riCommCritPk = 0;
         this.domain.selectedListRow.measurementReq = "F";
         this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
         this.domain.selectedListRow.periodType = "N";
@@ -681,7 +678,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
-        this.isToolNumberDisable = true;
+        // this.isToolNumberDisable = true;
         if(isFromCopyHeader){
             this.copyHeaderFromCurrentRecord();
         }
@@ -704,75 +701,65 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dataChanged();
     }
 
-    // copyHeaderFromCurrentRecord(){
-    //     this.critRecord.operationCode = this.domain.selectedListRow.operationCode;
-    //     this.critRecord.partNumber = this.domain.selectedListRow.partNumber;
-    //     this.critRecord.processCode = this.domain.selectedListRow.processCode;
-    //     this.critRecord.stepOrder = this.domain.selectedListRow.stepOrder;
-    //     this.critRecord.stepOrderSub = this.domain.selectedListRow.stepOrderSub;
-    //     this.critRecord.partRevision = this.domain.selectedListRow.partRevision;
-    //     this.critRecord.customerNumber = this.domain.selectedListRow.customerNumber;
-    // }
+    getCritStatusBasedOnParams () {
+        let critStatus = "";
+        if ( this.domain.riSetup.reqCritApproval == "F" ) {
+            critStatus = "A";
+        } else {
+            if ( this.domain.riSetup.reqNewCritReadyAppr == "F" ) {
+                critStatus = "W";
+            } else {
+                critStatus = "N";
+            }
+        }
 
-    // getCritStatusBasedOnParams () {
-    //     let critStatus = "";
-    //     if ( this.domain.riSetup.reqCritApproval == "F" ) {
-    //         critStatus = "A";
-    //     } else {
-    //         if ( this.domain.riSetup.reqNewCritReadyAppr == "F" ) {
-    //             critStatus = "W";
-    //         } else {
-    //             critStatus = "N";
-    //         }
-    //     }
-
-    //     return critStatus;
-    // }
+        return critStatus;
+    }
 
     handleTolearenceTypeSelection () {
-        if ( this.critRecord.toleranceType == "T" ) {
+        if ( this.domain.selectedListRow.toleranceType == "T" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = false;
-        } else if ( this.critRecord.toleranceType == "D" ) {
+        } else if ( this.domain.selectedListRow.toleranceType == "D" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
-        } else if ( this.critRecord.toleranceType == "B" ) {
+        } else if ( this.domain.selectedListRow.toleranceType == "B" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = false;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = false;
-        } else if ( this.critRecord.toleranceType == "U" ) {
+        } else if ( this.domain.selectedListRow.toleranceType == "U" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = false;
             this.negativeToleranceDisable = false;
             this.targetDisable = false;
-        } else if ( this.critRecord.toleranceType == "N" ) {
+        } else if ( this.domain.selectedListRow.toleranceType == "N" ) {
             this.specMinDisable = false;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
-        } else if ( this.critRecord.toleranceType == "X" ) {
+        } else if ( this.domain.selectedListRow.toleranceType == "X" ) {
             this.specMinDisable = true;
             this.specMaxDisable = false;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
-        } else if ( this.critRecord.toleranceType == "M" ) {
+        } else if ( this.domain.selectedListRow.toleranceType == "M" ) {
             this.specMinDisable = false;
             this.specMaxDisable = false;
             this.bilateralToleranceDisable = true;
@@ -784,28 +771,28 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dataChanged();
     }
 
-    // calculateToleranceFieldValues(){
-    //     if(!this.dataLoading){
-    //         if(this.critRecord.toleranceType == "B" && this.critRecord.target != null){
-    //             this.critRecord.specMin = parseFloat(this.critRecord.target) - parseFloat(this.critRecord.bilateralTolerance);
-    //             this.critRecord.specMax = parseFloat(this.critRecord.target) + parseFloat(this.critRecord.bilateralTolerance);
-    //             this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
-    //             this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
-    //             this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
-    //             this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
-    //             this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
-    //         }
-    //         if(this.critRecord.toleranceType == "U" && this.critRecord.target != null){
-    //             this.critRecord.specMin = parseFloat(this.critRecord.target) - parseFloat(this.critRecord.negativeTolerance);
-    //             this.critRecord.specMax = parseFloat(this.critRecord.target) + parseFloat(this.critRecord.positiveTolerance);
-    //             this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
-    //             this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
-    //             this.critRecord.negativeTolerance = this.convertToDecimalPlaces(this.critRecord.negativeTolerance);
-    //             this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
-    //         }
-    //         this.dataChanged();
-    //     }
-    // }
+    calculateToleranceFieldValues(){
+        if(!this.dataLoading){
+            if(this.domain.selectedListRow.toleranceType == "B" && this.domain.selectedListRow.target != null){
+                this.domain.selectedListRow.specMin = parseFloat(this.domain.selectedListRow.target) - parseFloat(this.domain.selectedListRow.bilateralTolerance);
+                this.domain.selectedListRow.specMax = parseFloat(this.domain.selectedListRow.target) + parseFloat(this.domain.selectedListRow.bilateralTolerance);
+                this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
+                this.domain.selectedListRow.specMax = this.convertToDecimalPlaces(this.domain.selectedListRow.specMax);
+                this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
+                this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
+                this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
+            }
+            if(this.domain.selectedListRow.toleranceType == "U" && this.domain.selectedListRow.target != null){
+                this.domain.selectedListRow.specMin = parseFloat(this.domain.selectedListRow.target) - parseFloat(this.domain.selectedListRow.negativeTolerance);
+                this.domain.selectedListRow.specMax = parseFloat(this.domain.selectedListRow.target) + parseFloat(this.domain.selectedListRow.positiveTolerance);
+                this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
+                this.domain.selectedListRow.specMax = this.convertToDecimalPlaces(this.domain.selectedListRow.specMax);
+                this.domain.selectedListRow.negativeTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.negativeTolerance);
+                this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
+            }
+            this.dataChanged();
+        }
+    }
 
     emptyCharecteristicFields(){
         if(!this.dataLoading){
@@ -818,15 +805,15 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    // convertToDecimalPlaces(fieldValue){
-    //     if(fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0){
-    //         return parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision)
-    //     }
-    //     return fieldValue
-    // }
+    convertToDecimalPlaces(fieldValue){
+        if(fieldValue && this.domain.selectedListRow.minimumDecimalPrecision != null && this.domain.selectedListRow.minimumDecimalPrecision > 0){
+            return parseFloat(fieldValue).toFixed(this.domain.selectedListRow.minimumDecimalPrecision)
+        }
+        return fieldValue
+    }
 
     
-    listGetGridConfig ( self ) {
+    listGetHistoryGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
         gridConfig.height = 300;
@@ -864,46 +851,45 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                     angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
                 }
                 else{
-                    angular.element("#criteriaAuditTrailModal").modal("show");
-                    this.riCommonCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
+                    angular.element("#riCommonCriteriaAuditTrailModal").modal("show");
+                    this.riCommonCriteriaHistoryListGridConfig = this.listGetHistoryGridConfig(this);
                     this.riCommonCriteriaHistoryList = [];
                     if(data.riCommCritHistList){
                         this.riCommonCriteriaHistoryList = data.riCommCritHistList
                     }
+                    setTimeout(getGridInstance(this.riCommonCriteriaHistoryListGridContainer).refresh(),300);
                 }
             })
         }
     }
     
 
-    // cleanup ( eventType, event ) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch ( eventType ) {
-    //         case "stateChange":
-    //             super.cleanup();
-    //             $log.info( "goingtostate=", super.getGoingToState() );
-    //             if ( this.checkGoingToStateToSaveModifiedData()  && (this.isDataModified || this.domain.modifiedCritRecord )) {
-    //                 event.preventDefault();
-    //                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 angular.element( '#specCriteriaDetailWarningModal' ).modal( 'show' );
-    //             } else {
-    //                 this.updateDomainCritObjectOnTabChange();
-    //             }
-    //             doLogout = false;
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.isDataModified) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#riCommonCriteriaDetailWarningModal' ).modal( 'show' );
+                }
+                doLogout = false;
 
-    //             break;
-    //         case "tip:download":
-    //             doLogout = false;
-    //             break;
-    //         case "unloadHandler":
-    //         case "tip:logout":
-    //             $log.info( "unloadHandler" );
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 
     // warnClickOK () {
     //     switch ( this.okExecute ) {
@@ -915,20 +901,12 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     //     this.okExecute = null;
     // }
 
-    // emptyDescriptionFields(){
-    //     this.methodDesc = ""
-    //     this.classificationCodeDesc =""
-    //     this.skillLevelDesc=""
-    //     this.inspectionLevelDesc = ""
-    // }
-
-    // getPartNumberBasedOnState(){
-    //     let partNumber = null;
-    //     if(this.$state.current.name.includes("workinstruction")){
-    //         partNumber = (this.workinstructiondomain.workInstructions.header && this.workinstructiondomain.workInstructions.header.partNumber)?  this.workinstructiondomain.workInstructions.header.partNumber : partNumber;
-    //     }
-    //     return partNumber;
-    // }
+    emptyDescriptionFields(){
+        this.methodDesc = ""
+        this.classificationCodeDesc =""
+        this.skillLevelDesc=""
+        this.inspectionLevelDesc = ""
+    }
 
 }
 
