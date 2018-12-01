@@ -1,4 +1,4 @@
-// LINT_TAG 1FEE984D7E8AB1A69BFF2DD25AF57AA98589A6EB50BD0DA67303EB787E555506
+// LINT_TAG 79B88E86B170728A751EBF4B645B4D59225D2B333AD39CD01BEBDE9446882D45
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -69,8 +71,8 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc{
      private Date dateNextLoad;
      private BigDecimal quantityCount;
      private String approvedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateApproved;
      private String critStatus;
      private String accountability;
