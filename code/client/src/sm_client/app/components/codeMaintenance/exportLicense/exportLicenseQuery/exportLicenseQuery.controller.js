@@ -42,6 +42,8 @@ class ExportLicenseQueryController extends ExportLicenseController {
                 this.springlogout();
             }
         });
+        
+        this.clearQuery();
     }
 
     clearQuery(){
@@ -52,6 +54,7 @@ class ExportLicenseQueryController extends ExportLicenseController {
         this.domain.queryData.exportDateValidTo  = null;
         this.domain.queryData.exportDateValidFrom = null;
         this.domain.queryData.exportType = "A";
+        this.domain.queryData.includeChildBU = false;
         this.domain.active = true;
     }
 
@@ -70,7 +73,8 @@ class ExportLicenseQueryController extends ExportLicenseController {
             exportType: this.domain.queryData.exportType,
             pmddtcCode: this.domain.queryData.pmddtcCode,
             RStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            includeChildBU: this.domain.queryData.includeChildBU
         };
         this.dataService.getExportLicenseQueryResult( params )
             .then( data => {

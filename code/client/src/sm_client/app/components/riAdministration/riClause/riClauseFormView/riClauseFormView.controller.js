@@ -1,4 +1,4 @@
-// LINT_TAG 2D340FAD73DB7AB39A35F16CC16A5445FD4079A6BC42F4A4F895FF3E5A7053FC
+// LINT_TAG 9A877CCF8ABBE475D6261AF611DB51B85C93C52E9BB68662CC8AA92FFFFC5C76
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller'
@@ -37,7 +37,7 @@ class RiClauseFormViewController extends RiClauseController {
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+            if(this.userData.menuAccessMap.RIfrmGClauseCode92 && this.userData.menuAccessMap.RIfrmGClauseCode92.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -108,6 +108,12 @@ class RiClauseFormViewController extends RiClauseController {
     }
 
     validationCheck(){
+        if(!this.record.clauseCode || !this.record.clauseCode.trim()) {
+            this.messageDialogBoxService.show(this.vari[0].MISSING_CLAUSE_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#clauseCode').focus();
+            });
+            return true;
+        }
         return false;
     }
 
@@ -133,7 +139,13 @@ class RiClauseFormViewController extends RiClauseController {
         this.riClauseFormViewService.saveOrUpdateClauseCode(params).then(data => {
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if(data.message === 'DUPLICATE_CLAUSE_CODE') {
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        $('#clauseCode').focus();
+                    });
+                } else {
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             } else if (data.clauseCode){
                 this.domain.currentSelectedRecord = data.clauseCode;
                 let index = this.domain.originalGridData.findIndex(item => item.clauseCode == this.domain.currentSelectedRecord.clauseCode);
@@ -154,6 +166,24 @@ class RiClauseFormViewController extends RiClauseController {
                 this.Scope.$broadcast('RI_CLAUSE_RECORD_CHANGED');
             }
         })
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

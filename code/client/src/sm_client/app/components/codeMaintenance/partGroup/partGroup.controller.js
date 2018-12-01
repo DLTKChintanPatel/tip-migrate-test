@@ -1,4 +1,4 @@
-// LINT_TAG 8CF020FBC71DED9DDAFCACAB96D0107919532369AF733D04E6475E51D8712A0E
+// LINT_TAG B7E332E3B407C23CC4AE479C191DB706DD7B09B4429468EE3AEA3ECB9D8FE87D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -62,7 +62,8 @@ class PartGroupController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdatePartGroup: ', data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMessPartGroup').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.partGroup;

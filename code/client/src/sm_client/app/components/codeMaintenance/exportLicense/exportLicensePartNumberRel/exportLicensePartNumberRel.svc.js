@@ -66,7 +66,7 @@ class exportLicensePartNumberRelService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 "allowEditing": false,
-                caption: lang.DATE_REVISION,
+                caption: lang.DATE_REVISED,
                 dataType: 'date',
                 cssClass: 'readonly',
                 calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
@@ -75,7 +75,7 @@ class exportLicensePartNumberRelService {
                 alignment: 'center',
                 dataField: 'whoModified',
                 "allowEditing": false,
-                caption: lang.WHO_MODIFIED,
+                caption: lang.REVISED_BY,
                 cssClass: 'readonly',
             }
         ];
@@ -114,15 +114,16 @@ class exportLicensePartNumberRelService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 "allowEditing": false,
-                caption: lang.DATE_REVISION,
+                caption: lang.DATE_REVISED,
                 dataType: 'date',
                 cssClass: 'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
                 "allowEditing": false,
-                caption: lang.WHO_MODIFIED,
+                caption: lang.REVISED_BY,
                 cssClass: 'readonly',
             }
         ];

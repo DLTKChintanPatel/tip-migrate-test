@@ -59,7 +59,7 @@
                 <a href="#" data-toggle="modal" ng-click="vm.showBusinessUnitInfo()">
                     <span class="glyphicon glyphicon-info-sign" style="color: white;" />
                 </a>
-                <a ui-sref="app.dashboard" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
+                <a ui-sref="app.dashboard" ng-if="vm.vari[0].DEMO_ENVIRONMENT == 'TRUE' || vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                     <span class="glyphicon glyphicon-dashboard" />
                 </a>
             </div>
@@ -299,7 +299,7 @@
                             <span class="title">{{vm.vari[0].SERIALIZED_TEST_AND_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.userData.licenseInfo.spr">
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.userData.licenseInfo.spc">
                         <a ng-click="vm.megaMenu('SPC', 'images/icons/statistical_process_control.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/statistical_process_control.png" title="Statistical Process Control">
@@ -384,8 +384,8 @@
                         <div class="col-md-12" style="min-height: 400px;">
                             <a ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> &lt; Manage Favorites &gt; </a>
                             <ul>
-                                <li ng-repeat="fm in vm.selectedFavoriteMenu">
-                                    <a data-dismiss="modal" class="nav-link nav-toggle" ng-click="vm.isAccessForMenuItem(fm.isAMIAccess,fm.url)" href="#"> {{fm.menuHeading}} </a>
+                                <li ng-repeat="fm in vm.selectedFavoriteMenu" ng-if="fm.isAMIAccess">
+                                    <a data-dismiss="modal" class="nav-link nav-toggle" ng-click="vm.isAccessForMenuItem(fm)" href="#"> {{fm.name}} </a>
                                 </li>
                             </ul>
                         </div>

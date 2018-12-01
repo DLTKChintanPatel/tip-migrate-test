@@ -1,4 +1,4 @@
-// LINT_TAG D3949D0F5A2463C6F90CD43ED160513092BA16AAFE9279E6B8970F241F2B1095
+// LINT_TAG E3CC7DDE4DD59FCF5FE23F3808BBBD176F080106D1E9F58A5C30EF4428C1565F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -979,7 +979,11 @@ class DataService {
         if (gridSetting.selectedRowKeys) {
             delete gridSetting.selectedRowKeys;
         }
+        if(gridSetting.filterValue) {
+            delete gridSetting.filterValue;
+        }
         var settings = JSON.stringify(gridSetting);
+        
         const params = {
             "loginId": user.getLoginId(),
             "moduleId": 'WEB',
@@ -4623,6 +4627,18 @@ class DataService {
 
     deleteOrReactivateClauseCode(params) {
         return this.doPut('cm/deleteOrReactivateClauseCode', params);
+    }
+
+    listActionCodes(params) {
+        return this.doPut('cm/listActionCodes', params);
+    }
+
+    saveOrUpdateActionCode(params) {
+        return this.doPut('cm/updateSaveActionCode', params);
+    }
+
+    deleteOrReactivateActionCode(params) {
+        return this.doPut('cm/deleteOrReactivateActionCode', params);
     }
 
     listCommodityCodeClauseCodeRelations(params) {

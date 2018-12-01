@@ -44,6 +44,13 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
             self.loadGridData();
         } );
 
+        $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
+            self.initData();
+            getGridInstance(self.countryCodeRelationListGridContainer).cancelEditData()
+            self.domain.exportLicenseRelations = angular.copy(self.domain.orignialExportLicenseRelations);
+            self.loadGridData();
+        });
+
         $scope.$on('tip:logout', (event) => {
             $log.info("exportLicenseCountryCodeRel tip:logout");
             this.removeOrAddListeners(false);
@@ -162,7 +169,7 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridCountryCodeFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" style="pointer-events: auto;cursor:pointer" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridCountryCodeFieldModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
@@ -326,16 +333,16 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
                 alignment: 'center',
                 dataField: 'dateModified',
                 "allowEditing": false,
-                caption: lang.REVISED_BY,
+                caption: lang.DATE_REVISED,
                 dataType: 'date',
                 cssClass: 'readonly',
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                // calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
                 "allowEditing": false,
-                caption: lang.WHO_MODIFIED,
+                caption: lang.REVISED_BY,
                 cssClass: 'readonly',
             }
         ];

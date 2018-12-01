@@ -1,4 +1,4 @@
-// LINT_TAG 6C613F48EB21AE43944424F13D4302603C86B9263933A05208E7BBD99900B940
+// LINT_TAG B474B70593ED8A212F2AA737AD298D6A54D4D046440E88159A573A100E9BF554
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -123,7 +123,7 @@ class NcTypeSetupController extends ComponentController {
     }
     
     cancelData(){
-        this.domain.resetNcType();
+        this.domain.resetNcType(this.userData);
         this.ncscope.$broadcast('CANCEL_DATA');
     }
 

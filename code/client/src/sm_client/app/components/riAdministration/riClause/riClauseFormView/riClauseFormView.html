@@ -2,7 +2,7 @@
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].CLAUSE_ID}}</label>
-            <input type="text" class="form-control" maxlength="20" ng-model="vm.record.clauseCode" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true"/>
+            <input id="clauseCode" type="text" class="form-control" maxlength="20" ng-model="vm.record.clauseCode" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true"/>
         </div>
     </div>
     <div class="row equal-margin">

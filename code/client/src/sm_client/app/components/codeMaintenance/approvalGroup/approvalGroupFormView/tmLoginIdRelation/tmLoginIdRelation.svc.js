@@ -17,7 +17,7 @@ class tmLoginIdRelationService {
             {
                 "alignment":    'center',
                 "dataField":    'useAsPrimary',
-                "caption":      lang.PRIMARY_DM_EMAIL_RECIPIENT,
+                "caption":      lang.PRIMARY_TM_EMAIL_RECIPIENT,
                 "allowEditing": true,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
@@ -32,7 +32,7 @@ class tmLoginIdRelationService {
             {
                 "alignment":    'center',
                 "dataField":    'useAsEscalation',
-                "caption":      lang.USE_FOR_DM_ESCALATION,
+                "caption":      lang.USE_FOR_TM_ESCALATION,
                 "allowEditing": true,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {

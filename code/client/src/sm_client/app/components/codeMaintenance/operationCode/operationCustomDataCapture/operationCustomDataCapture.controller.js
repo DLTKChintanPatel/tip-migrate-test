@@ -1,4 +1,4 @@
-// LINT_TAG B404D573F0519C602E28E078B157F460B7D135806E6C6C44484258ABBAC85EA6
+// LINT_TAG EECF5CF3AFC681F3A423E343DC40479DDC39604620D2CC7F6840EEB6F84ACF7B
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -38,10 +38,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     applyUserAccess () {
-        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGOperation828.accessType ) {
+        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V") {
             this.screenIsViewOnly = true;
             this.setScreenViewOnly();
-            if ( !this.userData.menuAccessMap.SFEfrmGOperation828 ) {
+            if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
                 this.$state.go( 'error', { "data": this.warningMessage } );
             }

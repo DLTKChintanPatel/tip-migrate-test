@@ -7,18 +7,18 @@
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="findBinLocQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findBinLocQuery')">
-                        <a id="binLoc_Query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
+                    <li id="findBinLocQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findBinLocationCodeQuery')">
+                        <a id="bLocationQueryTab" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
-                    <li id="findBinLocQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findbinLocQueryResult')">
-                        <a id="binLoc_List" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
+                    <li id="findBinLocQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findbLocationQueryResult')">
+                        <a id="bLocationListTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findBinLocQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findBinLocationCodeQuery" class="tabcontent white-bk" style="display: block;">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
@@ -26,39 +26,34 @@
                             <button type="button" class="btn btn-primary" ng-click="vm.findBinLocs()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
                         </div>
                     </div>
-                    </br>
+                    </br> 
                     <div class="row">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].BIN_LOCATION}}</label>
+                            <label for="BinLocation">{{vm.vari[0].BIN_LOCATION}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.binLocationCode" />
+                            <input type="text" class="form-control input-sm uppercase" list="bLocationMRUList" ng-model="vm.findForm.binLocationCode" />
                         </div>
-                    </div>
+                    </div> 
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].DESCRIPTION}}</label>
+                            <label for="BinLocationDesc">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.binLocationCodeDesc" />
                         </div>
-                    </div>     
+                    </div>         
                 </div>
-                <div id="findBinLocQueryResult" class="tabcontent white-bk">
+                <div id="findbLocationQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.binLocGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
-                            <button type="button" class="btn btn-primary"  ng-click="vm.clickBinLocOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickBinLocOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
-                            <tipgrid 
-                                gridcontainer="vm.binLocListGridContainer" 
-                                gridconfig="vm.binLocListGridConfig" 
-                                results="vm.binLocListGridData"
-                            >
-                            </tipgrid>
+                            <tipgrid gridcontainer="vm.binLocListGridContainer" gridconfig="vm.binLocListGridConfig" results="vm.binLocListGridData"></tipgrid>
                         </div>
                     </div>
                 </div>
@@ -66,4 +61,3 @@
         </div>
     </div>
 </div>
-

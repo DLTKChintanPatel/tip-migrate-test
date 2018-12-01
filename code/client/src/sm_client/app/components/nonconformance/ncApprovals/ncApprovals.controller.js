@@ -421,7 +421,7 @@ class NcApprovalsController extends NonconformanceController {
         if ( this.ncRecord.ncStatus == 'WA' ) {
             super.navigateToPage( 'ncapprovals' );
             // this.$state.go('app.nonconformance.ncapprovals');
-        } else if ( this.ncRecord.ncStatus == 'WCL' ) {
+        } else if ( this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS') {
             super.navigateToPage( 'ncclosure' );
             // this.$state.go('app.nonconformance.ncclosure');
         } else if ( this.ncRecord.ncStatus == 'WCA' ) {

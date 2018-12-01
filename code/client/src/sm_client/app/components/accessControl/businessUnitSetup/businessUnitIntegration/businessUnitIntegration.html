@@ -13,7 +13,7 @@
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateProjAccs" ng-true-value="'T'" ng-false-value="'F'" >                                
                             </div>
                         </div>
-                        <div class="row margin-btn-rows">
+                        <div class="row margin-btn-rows" ng-if="vm.domain.currentBuRecord.activateProjAccs == 'T'">
                             <div class="col-md-7 col-sm-7 col-xs-8">
                                 <label style="float:right">{{vm.vari[0].LEFT_MOST_SIGNIFICANT_NUMBER}}</label>
                             </div>
@@ -21,7 +21,7 @@
                                 <input type="number" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.sigNumOfPrjCh"  >                                
                             </div>
                         </div>
-                        <div class="row margin-btn-rows">
+                        <div class="row margin-btn-rows" ng-if="vm.domain.currentBuRecord.activateProjAccs == 'T'">
                             <div class="col-md-7 col-sm-7 col-xs-8">
                                 <label style="float:right">{{vm.vari[0].ALLOW_LOGIN_ID_ACCESS_TO_NULL_PROJ}}</label>
                             </div>
@@ -84,8 +84,10 @@
                     <div class="col-md-4 col-sm-4 col-xs-12">
                         <label> {{vm.vari[0].SEND_EMAIL_WITH_DM_REASSIGNMENT }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useEmailForDm" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
                     </div>
-                    <div class="col-md-4 col-sm-4 col-xs-12">
-                        <label>{{vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }}  <span><input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.adminEmailLoginid"  > </span></label>
+                    <div class="col-md-4 col-sm-4 col-xs-12 has-feedback">
+                        <label>{{vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }}  <span><input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.adminEmailLoginid"  >
+                            <span ng-click="!vm.screenIsViewOnly && vm.openApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 40px"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> </span></label>
                     </div>
                 </div>
             </fieldset>  
@@ -94,6 +96,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-9 col-sm-12">
             <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].HELP_AND_PRINTING}}">{{vm.vari[0].HELP_AND_PRINTING}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-2 col-sm-3 col-xs-6">
                         <label style="float:right">{{vm.vari[0].WEB_HELP_ROOT_DIRECTORY}}</label>
@@ -122,14 +125,14 @@
                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useCode39Extended" ng-true-value="'T'" ng-false-value="'F'" >
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
+                <!-- <div class="row margin-btn-rows">
                     <div class="col-md-2 col-sm-3 col-xs-6">
                         <label style="float:right">{{vm.vari[0].PORTAL_SPECIFIC_HELP_FILE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-4 col-xs-6">
                         <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.portalHelpFile" ></span>
                     </div>
-                </div>
+                </div> -->
             </fieldset>  
         </div>
     </div>
@@ -141,11 +144,11 @@
                     <div class="col-md-3 col-sm-3 col-xs-12">
                         <label> {{vm.vari[0].ACTIVATE_SUPPLIER_BY_SITE_CODE }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateSupplierBySiteCode == 'T'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateSupplierBySiteCode" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
                     </div>
-                    <div class="col-md-2 col-sm-2 col-xs-9">
+                    <div class="col-md-2 col-sm-2 col-xs-9" ng-if="vm.domain.currentBuRecord.activateSupplierBySiteCode == 'T'">
                         <label style="float:right"> {{vm.vari[0].DEFAULT_SITE_CODE }} </label>
                     </div>
-                    <div class="col-md-2 col-sm-3 col-xs-3">
-                        <input type="input" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateSupplierBySiteCode == 'T'" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.defaultSiteCode" >
+                    <div class="col-md-2 col-sm-3 col-xs-3" ng-if="vm.domain.currentBuRecord.activateSupplierBySiteCode == 'T'">
+                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.defaultSiteCode" >
                     </div>
                     <div class="col-md-3 col-sm-2 col-xs-12">
                         <label> {{vm.vari[0].INCLUDE_CHILD_SUPPLIERS }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.includeChildSuppliers" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
@@ -165,12 +168,12 @@
                     <div class="col-md-1 col-sm-1 col-xs-4">
                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateClassKLevelQa" ng-true-value="'T'" ng-false-value="'F'" > 
                     </div>
-                    <div class="col-md-4 col-sm-4 col-xs-8">
+                    <div class="col-md-4 col-sm-4 col-xs-8" ng-if="vm.domain.currentBuRecord.activateClassKLevelQa == 'T'">
                         <label style="float:right"> {{vm.vari[0].DEFAULT_CLASS_K_LIMIT }} </label>
                     </div>
-                    <div class="col-md-2 col-sm-2 col-xs-4">
+                    <div class="col-md-2 col-sm-2 col-xs-4" ng-if="vm.domain.currentBuRecord.activateClassKLevelQa == 'T'">
                         <select class="form-control" ng-model="vm.domain.currentBuRecord.dfltItemMasterDefectLimit" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataChanged()">
-                            <option ng-repeat="select in vm.mslLevelArray" value="{{select}}">{{select}}</option>
+                            <option ng-repeat="select in vm.limitArray" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
                 </div>
@@ -181,12 +184,12 @@
                     <div class="col-md-1 col-sm-1 col-xs-4">
                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateExcessiveRework" ng-true-value="'T'" ng-false-value="'F'" > 
                     </div>
-                    <div class="col-md-4 col-sm-4 col-xs-8">
+                    <div class="col-md-4 col-sm-4 col-xs-8" ng-if="vm.domain.currentBuRecord.activateExcessiveRework == 'T'">
                         <label style="float:right"> {{vm.vari[0].DEFAULT_EXCESSIVE_REWORK_LIMIT }} </label>
                     </div>
-                    <div class="col-md-2 col-sm-2 col-xs-4">
+                    <div class="col-md-2 col-sm-2 col-xs-4" ng-if="vm.domain.currentBuRecord.activateExcessiveRework == 'T'">
                         <select class="form-control" ng-model="vm.domain.currentBuRecord.dfltItemMasterReworkLimit" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataChanged()">
-                            <option ng-repeat="select in vm.mslLevelArray" value="{{select}}">{{select}}</option>
+                            <option ng-repeat="select in vm.limitArray" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
                 </div>
@@ -195,14 +198,14 @@
                         <label style="float:right"> {{vm.vari[0].ACTIVATE_EXCESSIVE_DELIDDING_CONTROL }} </label>
                     </div>
                     <div class="col-md-1 col-sm-1 col-xs-4">
-                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateEscessiveDelidding" ng-true-value="'T'" ng-false-value="'F'" > 
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateExcessiveDelidding" ng-true-value="'T'" ng-false-value="'F'" > 
                     </div>
-                    <div class="col-md-4 col-sm-4 col-xs-8">
+                    <div class="col-md-4 col-sm-4 col-xs-8" ng-if="vm.domain.currentBuRecord.activateExcessiveDelidding == 'T'">
                         <label style="float:right"> {{vm.vari[0].DEFAULT_EXCESSIVE_DELIDDING_LIMIT }} </label>
                     </div>
-                    <div class="col-md-2 col-sm-2 col-xs-4">
+                    <div class="col-md-2 col-sm-2 col-xs-4" ng-if="vm.domain.currentBuRecord.activateExcessiveDelidding == 'T'">
                         <select class="form-control" ng-model="vm.domain.currentBuRecord.dfltItemMasterDelidLimit" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataChanged()">
-                            <option ng-repeat="select in vm.mslLevelArray" value="{{select}}">{{select}}</option>
+                            <option ng-repeat="select in vm.limitArray" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
                 </div>
@@ -210,6 +213,7 @@
         </div>
         <div class="col-md-3 col-sm-3 col-xs-12">
             <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSET_CONTROL}}">{{vm.vari[0].ASSET_CONTROL}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-4 col-xs-6">
                         <label style="float:right"> {{vm.vari[0].STARTING_ASSET_NUMBER }}</label>
@@ -246,7 +250,9 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label style="float:right"> {{vm.vari[0].ONLY_GENERATE_UID_FOR_ITEM_MASTER_WHERE_TRACE_BY_UID }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.genUidOnlyUidTraceParts" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
+                        <div ng-if="vm.domain.currentBuRecord.generateUidSnAssign == 'T'">
+                            <label style="float:right"> {{vm.vari[0].ONLY_GENERATE_UID_FOR_ITEM_MASTER_WHERE_TRACE_BY_UID }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.genUidOnlyUidTraceParts" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
+                        </div>
                     </div>
                     <div class="col-md-3 col-sm-4 col-xs-8">
                         <label style="float:right"> {{vm.vari[0].DEFAULT_UID_REGISTRY_OUTPUT_DIRECTORY }} </label>
@@ -270,15 +276,15 @@
                         <label style="float:right"> {{vm.vari[0].ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBER }} </label>
                     </div>
                     <div class="col-md-1 col-sm-1 col-xs-1">
-                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateSnSpecialChars" ng-true-value="'T'" ng-false-value="'F'" >
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified();vm.showWarningMessage()" ng-model="vm.domain.currentBuRecord.activateSnSpecialChars" ng-true-value="'T'" ng-false-value="'F'" >
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows" ng-if="vm.domain.currentBuRecord.activateSnSpecialChars == 'T'">
                     <div class="col-md-offset-6 col-md-3 col-sm-offset-6 col-sm-3 col-xs-8">
                         <label style="float:right"> {{vm.vari[0].SPECIAL_CHARACTER_COMMA_DELIMITED }} </label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-4">
-                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.specialCharacters" >
+                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.specialCharacters" capitalize="true" >
                     </div>
                 </div>
             </fieldset>  
@@ -326,13 +332,13 @@
                         <label style="float:right"> {{vm.vari[0].PREVENT_WO_CLOSE_IF_PART_REQUIRES_A_CONFIG_AND_NONE_EXIST }} </label>
                     </div>
                     <div class="col-md-1 col-sm-1 col-xs-1">
-                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.prvntWoACloseMissingConfig" ng-true-value="'T'" ng-false-value="'F'" > 
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.prvntWoCloseMissingConfig" ng-true-value="'T'" ng-false-value="'F'" > 
                     </div>
                     <div class="col-md-5 col-sm-5 col-xs-11">
                         <label style="float:right"> {{vm.vari[0].PREVENT_WO_CLOSE_IF_EACH_ROUTED_OPERATIONS_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETED }} </label>
                     </div>
                     <div class="col-md-1 col-sm-1 col-xs-1">
-                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.prvntWoACloseRoutedQty" ng-true-value="'T'" ng-false-value="'F'" > 
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.prvntWoCloseRoutedQty" ng-true-value="'T'" ng-false-value="'F'" > 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -343,11 +349,13 @@
                                 <div class="col-md-6 col-sm-6 col-xs-12">
                                     <label style="float:right"> {{vm.vari[0].ACTIVATE_SKILL_LEVEL_REQUIREMENT_FOR_WORK_ORDER_CLOSE_VERIFICATION }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateSkillLevelWoClose" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
                                 </div>
-                                <div class="col-md-1 col-sm-2 col-xs-8">
+                                <div class="col-md-1 col-sm-2 col-xs-8" ng-if="vm.domain.currentBuRecord.activateSkillLevelWoClose == 'T'">
                                     <label style="float:right"> {{vm.vari[0].SKILL_LEVEL }}</label>
                                 </div>
-                                <div class="col-md-5 col-sm-4 col-xs-4">
+                                <div class="col-md-5 col-sm-4 col-xs-4 has-feedback" ng-if="vm.domain.currentBuRecord.activateSkillLevelWoClose == 'T'">
                                     <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.skillLevelWoClose" >
+                                    <span ng-click="!vm.screenIsViewOnly && vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </fieldset>  
@@ -359,6 +367,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-9 col-sm-12">
             <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITEM_MASTER_CONTROL}}">{{vm.vari[0].ITEM_MASTER_CONTROL}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label style="float:right"> {{vm.vari[0].USE_BUYER_CODE_FROM_RECEIVER_INSTEAD_OF_FROM_THE_ITEM_MASTER }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.loadBuyerCodeFromReceiver" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
@@ -405,6 +414,10 @@
         </div>
     </div>
 </div>
+
+<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
+
+<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="businessIntegrationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

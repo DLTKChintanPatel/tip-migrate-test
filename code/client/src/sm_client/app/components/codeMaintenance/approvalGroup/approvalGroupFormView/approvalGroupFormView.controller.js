@@ -1,4 +1,4 @@
-// LINT_TAG C8FBCA1DE5A15CA12CE43706CD1B38337B5D8F064EC6527200DA8C89AD80C630
+// LINT_TAG 13C98EE17721B3D80E943EF4B61F2CCF8587CD06B625420BE32588717995BA20
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -86,6 +86,8 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
     initNew () {
         $log.info("initNew");
         this.segmentRecord = {};
+        this.segmentRecord.approvalGroup = "";
+        this.segmentRecord.groupName = "";
         this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.forceLoginidUse = "F";
         this.segmentRecord.sendReminderEmail = "F";
@@ -93,12 +95,16 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
 
         this.isNew = true;
         this.setUserAccess();
+        this.dataModified();
     }
 
     saveFormData() {
         if (!this.segmentRecord.approvalGroup) {
         } else {
             this.saveRecord(this.segmentRecord).then( () => {
+                if (this.isNew) {
+                    this.isNew = false;
+                }
                 this.loadData();
                 this.setUserAccess();
             });

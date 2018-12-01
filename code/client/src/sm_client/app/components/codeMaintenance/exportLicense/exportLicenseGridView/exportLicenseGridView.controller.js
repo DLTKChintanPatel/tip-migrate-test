@@ -149,12 +149,14 @@ class ExportLicenseGridViewController extends ExportLicenseController {
             {            
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                // dataType: 'date',
+                // calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {            
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
             },
             {            
                 alignment: 'center',

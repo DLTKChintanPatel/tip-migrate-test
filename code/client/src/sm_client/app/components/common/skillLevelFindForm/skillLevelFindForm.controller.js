@@ -1,3 +1,4 @@
+// LINT_TAG FA0D069C8EFE75934A8CBA6E8C8F02644F433B7761EFECB1743AB9AB3D451556
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -158,7 +159,8 @@ class SkillLevelFindFormController{
     }
 
     skillLevelGridClickOK(){
-        parentScope.skillLevelFindFormGridClickOK(this.skillLevelRowData);;
+        parentScope.skillLevelFindFormGridClickOK(this.skillLevelRowData);
+        angular.element("#skillLevelQuery").modal("hide")
     }
 
     skillLevelGridClickCancel(){

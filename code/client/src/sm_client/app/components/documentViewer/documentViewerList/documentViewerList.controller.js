@@ -1,4 +1,4 @@
-// LINT_TAG 6CA64B9E8EB1A267C074C0F5DBB1890771196865B9A0313C59FD2AA5EB631260
+// LINT_TAG 646AD1E52B63BEECFF48C6202EBA6AF85D9232DE6BCEE8C2336A946AFA9EF6E2
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -33,13 +33,17 @@ class DocumentViewerListController extends DocumentViewerController {
         if ( this.vari ) {
             this.dmViewerListGridConfig = this.getListGridConfig( this.vari[0] );
             self.domain.dmViewerListGridData = this.domain.dmViewerListGridData;
-            this.DMListRowSelectedData = this.domain.dmViewerListGridData[0];
+            if(this.domain.dmViewerListGridData) {
+                this.DMListRowSelectedData = this.domain.dmViewerListGridData[0];
+            }
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
                 self.dmViewerListGridConfig = self.getListGridConfig( self.vari[0] );
                 self.domain.dmViewerListGridData = this.domain.dmViewerListGridData;
-                this.DMListRowSelectedData = this.domain.dmViewerListGridData[0];
+                if(this.domain.dmViewerListGridData) {
+                    this.DMListRowSelectedData = this.domain.dmViewerListGridData[0];
+                }
             } );
         }
 

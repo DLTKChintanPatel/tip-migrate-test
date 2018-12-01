@@ -1,4 +1,4 @@
-// LINT_TAG 516B172439B9D0ED59DAEB47AEFDE2D80376285691A016D2B00DC0611FF427C1
+// LINT_TAG A9380AF20C076AA8A50C6BABF1D8A2B1C8764EED57C9832997C1FC28E8A5638
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -273,6 +273,7 @@ class AmLoginIdRelationController extends ApprovalGroupController {
             } else {
                 self.disableDeleteButton = false;
             }
+            getGridInstance( this.gridListContainer ).repaint();
 
         };
         gridConfig.onRowClick = (e) => {
@@ -280,7 +281,7 @@ class AmLoginIdRelationController extends ApprovalGroupController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if (e.data && e.data.businessUnit != self.userData.businessUnit || this.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("loginid", "allowEditing", false);
             } else {
@@ -300,16 +301,22 @@ class AmLoginIdRelationController extends ApprovalGroupController {
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             var index = self.amLoginIdRelationGridData.indexOf(e.data);
-            if (index != self.selectedRelationIndex) {
-                if(e.column.dataField == 'useAsPrimary' || e.column.dataField == 'useAsEscalation' || e.column.dataField == 'appliesToApprovals' ){
-                    e.cancel = true;
+            if(!this.domain.screenIsViewOnly){
+                if (index != self.selectedRelationIndex) {
+                    if(e.column.dataField == 'useAsPrimary' || e.column.dataField == 'useAsEscalation' || e.column.dataField == 'appliesToApprovals' ){
+                        e.cancel = true;
+                    }
+                    if(self.relationDataEdited == true) {
+                        e.cancel = true;
+                    }
+                } else if(index == self.selectedRelationIndex){
+                    self.oldRecord.gapprGroupsToLoginRelPk = e.data.gapprGroupsToLoginRelPk;
                 }
-                if(self.relationDataEdited == true) {
-                    e.cancel = true;
-                }
-            } else if(index == self.selectedRelationIndex){
-                self.oldRecord.gapprGroupsToLoginRelPk = e.data.gapprGroupsToLoginRelPk;
             }
+            else{
+                e.cancel = true;
+            }
+
             // self.gridDataCopyBeforeInserting = angular.copy(self.amLoginIdRelationGridData);
         };
 

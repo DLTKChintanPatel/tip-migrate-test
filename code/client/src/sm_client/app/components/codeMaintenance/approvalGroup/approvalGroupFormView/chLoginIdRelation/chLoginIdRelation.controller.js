@@ -1,4 +1,4 @@
-// LINT_TAG 9FEC4280B863ACF1F96FA2339ABB11169A416292564783E5763015B59DE17D91
+// LINT_TAG 3A96569AC98F34A3FB7FA5F8D7F78984F29E40E1F093412B66077632AFE1D4BB
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -34,6 +34,7 @@ class ChLoginIdRelationController extends ApprovalGroupController {
         this.disableDeleteButton = false;
         this.multiSelectFindForm = false;
         this.newRec = 0;
+        this.selectedRelationIndex = 0;
         this.continueModel = [];
 
         if (!this.vari) {
@@ -99,8 +100,8 @@ class ChLoginIdRelationController extends ApprovalGroupController {
             businessUnit: this.userData.businessUnit,
             loginid: "",
             appliesToModule: this.appliesToModule,
-            useAsPrimary: "F",
-            useAsEscalation: "F",
+            useAsPrimary:(this.chLoginIdRelationGridData && this.chLoginIdRelationGridData.length == 0) ? "T":"F",
+            useAsEscalation: (this.chLoginIdRelationGridData && this.chLoginIdRelationGridData.length == 0) ? "T":"F",
             appliesToApprovals: "F"
         }
         return params;
@@ -273,19 +274,23 @@ class ChLoginIdRelationController extends ApprovalGroupController {
             } else {
                 self.disableDeleteButton = false;
             }
-
+            getGridInstance( this.gridListContainer ).repaint();
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if (e.data && e.data.businessUnit != self.userData.businessUnit || this.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("loginid", "allowEditing", false);
+                e.component.columnOption("useAsEscalation", "allowEditing", false);
+                e.component.columnOption("useAsPrimary", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
                 e.component.columnOption("loginid", "allowEditing", true);
+                e.component.columnOption("useAsEscalation", "allowEditing", true);
+                e.component.columnOption("useAsPrimary", "allowEditing", true);
             }
             if (self.relationDataEdited == false) {
                 self.newRec = self.chLoginIdRelationGridData.indexOf(e.data);
@@ -300,15 +305,20 @@ class ChLoginIdRelationController extends ApprovalGroupController {
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             var index = self.chLoginIdRelationGridData.indexOf(e.data);
-            if (index != self.selectedRelationIndex) {
-                if(e.column.dataField == 'useAsPrimary' || e.column.dataField == 'useAsEscalation' || e.column.dataField == 'appliesToApprovals' ){
-                    e.cancel = true;
+            if(!this.domain.screenIsViewOnly){
+                if (index != self.selectedRelationIndex) {
+                    if(e.column.dataField == 'useAsPrimary' || e.column.dataField == 'useAsEscalation' || e.column.dataField == 'appliesToApprovals' ){
+                        e.cancel = true;
+                    }
+                    if(self.relationDataEdited == true) {
+                        e.cancel = true;
+                    }
+                } else if(index == self.selectedRelationIndex){
+                    self.oldRecord.gapprGroupsToLoginRelPk = e.data.gapprGroupsToLoginRelPk;
                 }
-                if(self.relationDataEdited == true) {
-                    e.cancel = true;
-                }
-            } else if(index == self.selectedRelationIndex){
-                self.oldRecord.gapprGroupsToLoginRelPk = e.data.gapprGroupsToLoginRelPk;
+            }
+            else{
+                e.cancel = true;
             }
             // self.gridDataCopyBeforeInserting = angular.copy(self.chLoginIdRelationGridData);
         };

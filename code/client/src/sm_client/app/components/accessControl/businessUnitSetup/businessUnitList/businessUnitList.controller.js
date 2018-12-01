@@ -1,4 +1,4 @@
-// LINT_TAG A7DBAA9F8608300033D3FC40AF0F672BE163FCAD8C2D0C7F2D15BC451C5EEE20
+// LINT_TAG 294A4096F447ACAF123734734B57B1EDF6DE3BD88B359945B7E718D86E824219
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -28,6 +28,7 @@ class BusinessUnitListController extends BusinessUnitSetupController {
             this.domain.accessType = $stateParams.accessType;
         }
         this.businessUnitListTreeView = [];
+        this.lastRowCLickedId = null;
         this.loadData();
         
     }
@@ -60,6 +61,7 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         let gridConfig = new TreeListController().getGridDefaultConfig();
         gridConfig['columns'] = this.businessUnitListService.getBusinessUnitListColumns(this.vari[0]);
         gridConfig['height'] = 550
+        gridConfig['allowColumnReordering'] = true
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
         }
@@ -77,12 +79,28 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
             this.domain.setCurrentRecord(e.selectedRowsData[0]);
+            this.domain.currentRecordIndex = this.getRowIndex(e.currentSelectedRowKeys[0]);
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info( 'onRowClick', e );
+            if(this.lastRowCLickedId == e.rowIndex){
+                this.$state.go("app.accesscontrol.businessunitsetup.businessunitactivation");
+            }else{
+                this.lastRowCLickedId = e.rowIndex;
+            }
+
         }
 
         return gridConfig;
+    }
+
+    getRowIndex(bu){
+        for(let i=0;i<this.domain.businessUnitList.length;i++){
+            if(this.domain.businessUnitList[i].businessUnit == bu){
+                return i
+            }
+        }
+        return 0;
     }
 }
 

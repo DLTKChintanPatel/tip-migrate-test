@@ -1,4 +1,4 @@
-// LINT_TAG B1BF00ED7071EAD2C061A7DDF6488A0DF393BA0E40E1C6CB8DEAABF2D2B61230
+// LINT_TAG 248BCF8FF29915ED31B7F36C7B4EAD87BEA7F639E19AECC44D9A8EFF79D2C786
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -268,9 +268,13 @@ class mdRoutingController extends masterDataController {
     }
 
     requestSave(){
-        this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
-        this.continueModelGen = this.saveRouting;
-        angular.element('#yesRoutingWarningModal').modal('show');
+        if(this.domain.newRecord) {
+            this.saveRouting();
+        } else {
+            this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
+            this.continueModelGen = this.saveRouting;
+            angular.element('#yesRoutingWarningModal').modal('show');
+        }
     }
 
     requestDelete(){
