@@ -18,6 +18,8 @@ public class GtCommCodeReponseDTO extends BaseDTO{
      private String commDesc;
      private String appliesToCalibration;
      private String appliesToPm;
+     private String status;
+     private String businessUnit;
 
     public String getCommRefNum() {
         return commRefNum;
@@ -50,7 +52,24 @@ public class GtCommCodeReponseDTO extends BaseDTO{
     public void setAppliesToPm(String appliesToPm) {
         this.appliesToPm = appliesToPm;
     }
-     
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+    
+    
      
      
     

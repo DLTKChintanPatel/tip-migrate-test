@@ -1435,6 +1435,8 @@ public class CommonCodeMaintService {
             gtToolCriticalityResponseDTO.setToolCriticalityDesc(tc.getToolCriticalityDesc());
             gtToolCriticalityResponseDTO.setIsDefault(tc.getIsDefault());
             gtToolCriticalityResponseDTO.setBusinessUnit(tc.getBusinessUnit());
+            gtToolCriticalityResponseDTO.setStatus(tc.getRStatus());
+            gtToolCriticalityResponseDTO.setBusinessUnit(tc.getBusinessUnit());
             toolCriticalityList.add(gtToolCriticalityResponseDTO);
         }
         response.setToolCriticalities(toolCriticalityList);
@@ -1566,6 +1568,8 @@ public class CommonCodeMaintService {
             GtStockRoomResponseDTO gtStockRoomResponseDTO = new GtStockRoomResponseDTO();
             gtStockRoomResponseDTO.setStockRoom(sr.getStockRoom());
             gtStockRoomResponseDTO.setStockRoomDesc(sr.getStockRoomDesc());
+            gtStockRoomResponseDTO.setStatus(sr.getRStatus());
+            gtStockRoomResponseDTO.setBusinessUnit(sr.getBusinessUnit());
             stockroomList.add(gtStockRoomResponseDTO);
         }
         response.setGtStockRoomList(stockroomList);
@@ -1628,6 +1632,7 @@ public class CommonCodeMaintService {
             gtLocationResponseDTO.setLocationDesc(sr.getLocationDesc());
             gtLocationResponseDTO.setStockRoom(sr.getStockRoom());
             gtLocationResponseDTO.setGtype(sr.getGtype());
+            gtLocationResponseDTO.setStatus(sr.getRStatus() );
             gtLocationResponseDTO.setPrimaryGtLocationContact(sr.getPrimaryGtLocationContact());
             gtLocationResponseDTO.setSecondaryGtLocationContact(sr.getSecondaryGtLocationContact());
             gtLocationResponseDTO.setAlternateGtLocationContact(sr.getAlternateGtLocationContact());
@@ -1754,7 +1759,9 @@ public class CommonCodeMaintService {
         for (GtRepairCd tc : repair) {
             GtRepairCdResponseDTO gtRepairCdResponseDTO = new GtRepairCdResponseDTO();
             gtRepairCdResponseDTO.setRepairCode(tc.getRepairCode());
-            gtRepairCdResponseDTO.setRepairDesc(tc.getRepairDesc());
+            gtRepairCdResponseDTO.setRepairDesc(tc.getRepairDesc()); 
+            gtRepairCdResponseDTO.setBusinessUnit(tc.getBusinessUnit());
+            gtRepairCdResponseDTO.setStatus(tc.getRStatus());
             repairList.add(gtRepairCdResponseDTO);
         }
         response.setGtRepairCdList(repairList);
@@ -1812,6 +1819,8 @@ public class CommonCodeMaintService {
             gtCommCodeReponseDTO.setCommDesc(cc.getCommDesc());
             gtCommCodeReponseDTO.setAppliesToCalibration(cc.getAppliesToCalibration());
             gtCommCodeReponseDTO.setAppliesToPm(cc.getAppliesToPm());
+            gtCommCodeReponseDTO.setStatus(cc.getRStatus());
+            gtCommCodeReponseDTO.setBusinessUnit(cc.getBusinessUnit());
           commcodeList.add(gtCommCodeReponseDTO);
         }
         response.setGtCommCodeList(commcodeList);
@@ -1868,6 +1877,8 @@ public class CommonCodeMaintService {
             gtIntervalResponseDTO.setIntervalDesc(iv.getIntervalDesc());
             gtIntervalResponseDTO.setAlwInterQtyCheckInUpdate(iv.getAlwInterQtyCheckInUpdate());
             gtIntervalResponseDTO.setAlwInterQtyPmUpdate(iv.getAlwInterQtyPmUpdate());
+            gtIntervalResponseDTO.setStatus(iv.getRStatus());
+            gtIntervalResponseDTO.setBusinessUnit(iv.getBusinessUnit());
           intervalList.add(gtIntervalResponseDTO);
         }
         response.setGtIntervalList(intervalList);
@@ -1988,7 +1999,8 @@ public class CommonCodeMaintService {
 
             gtFedSupplyCodeResponseDTO.setFedSupplyCode(fcc.getFedSupplyCode());
             gtFedSupplyCodeResponseDTO.setFedSupplyCodeDesc(fcc.getFedSupplyCodeDesc());
-            
+            gtFedSupplyCodeResponseDTO.setBusinessUnit(fcc.getBusinessUnit());
+            gtFedSupplyCodeResponseDTO.setStatus(fcc.getRStatus());
           fedsupplycodeList.add(gtFedSupplyCodeResponseDTO);
         }
         response.setGtFedSupplyCodeList(fedsupplycodeList);
