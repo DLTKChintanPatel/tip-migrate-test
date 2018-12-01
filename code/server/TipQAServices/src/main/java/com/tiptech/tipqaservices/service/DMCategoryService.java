@@ -61,9 +61,7 @@ public class DMCategoryService {
         } else {
             dmCategory = dmCategoryDAO.getDMCategory(buList, req.getDmCategoryPk(), null);
         }
-        
-       
-        
+
         if (dmCategory == null) {
             dmCategory = new DmCategory();
             PropertyHelper.copyProperties(req, dmCategory);
@@ -71,22 +69,19 @@ public class DMCategoryService {
         } else {
             dmCategory.setDmCategory(req.getDmCategory());
             dmCategory.setDmCategoryDesc(req.getDmCategoryDesc());
-            if(req.isIsDeleted()){
-                if(req.getRstatus().equals("A"))
+            if (req.isIsDeleted()) {
+                if (req.getRstatus().equals("A")) {
                     dmCategory.setRStatus("I");
-                if(req.getRstatus().equals("I"))
-                    dmCategory.setRStatus("A");  
+                }
+                if (req.getRstatus().equals("I")) {
+                    dmCategory.setRStatus("A");
+                }
             }
         }
 
         if (req.getRstatus() == null || isNew) {
             dmCategory.setRStatus("A");
-        } 
-        
-        /*else if (req.getRstatus() != null) {
-            dmCategory.setRStatus(req.getRstatus());
-        }*/
-
+        }
         if (req.getAppliesToDmViewer() == null || isNew) {
             dmCategory.setAppliesToDmViewer("F");
         } else if (req.getAppliesToDmViewer() != null) {
@@ -94,24 +89,24 @@ public class DMCategoryService {
         }
 
         boolean res = dmCategoryDAO.saveDMCategory(dmCategory, isNew);
-        if(res){
-            if(req.getDmCategoryPk()!=0){
-                if(req.isIsDeleted()){
-                    if(req.getRstatus().equals("I")){
+        if (res) {
+            if (req.getDmCategoryPk() != 0) {
+                if (req.isIsDeleted()) {
+                    if (req.getRstatus().equals("I")) {
                         response.setMessage("RECORD_RE_ACTIVE");
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                         response.setSuccess(res);
-                    }else{
-                    response.setMessage("RECORD_DELETED");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                     response.setSuccess(res);
+                    } else {
+                        response.setMessage("RECORD_DELETED");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                        response.setSuccess(res);
                     }
-                }else{
+                } else {
                     response.setMessage("RECORD_UPDATED");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                     response.setSuccess(res);
                 }
-            }else{
+            } else {
                 response.setMessage("RECORD_SAVE");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 response.setSuccess(res);

@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.KeywordListResponseDTO;
 import com.tiptech.tipqaservices.dto.KeywordRequestDTO;
@@ -55,21 +56,17 @@ public class KeywordService {
             isNew = true;
         } else {
             gKeyword.setKeyword(req.getKeyword());
-            
             if(req.isIsDeleted()){
                 if(req.getRstatus().equals("A"))
                     gKeyword.setRStatus("I");
-            }else{
-            if(req.getRstatus().equals("I"))
-                gKeyword.setRStatus("A");
-            }           
+                if(req.getRstatus().equals("I"))
+                    gKeyword.setRStatus("A");  
+            }
         }
 
 
         if (req.getRstatus() == null || isNew) {
             gKeyword.setRStatus("A");
-        } else if (req.getRstatus() != null) {
-            gKeyword.setRStatus(req.getRstatus());
         }
 
         if (req.getAppliesToDmViewer() == null || isNew) {
@@ -78,7 +75,31 @@ public class KeywordService {
             gKeyword.setAppliesToDmViewer(req.getAppliesToDmViewer());
         }
         boolean res = keywordDAO.saveKeyword(gKeyword, isNew);
-
+        
+        if(res){
+            if(req.getgKeywordPk()!=0){
+                if(req.isIsDeleted()){
+                    if(req.getRstatus().equals("I")){
+                        response.setMessage("RECORD_RE_ACTIVE");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                        response.setSuccess(res);
+                    }else{
+                    response.setMessage("RECORD_DELETED");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                     response.setSuccess(res);
+                    }
+                }else{
+                    response.setMessage("RECORD_UPDATED");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    response.setSuccess(res);
+                }
+            }else{
+                response.setMessage("RECORD_SAVE");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setSuccess(res);
+            }
+        }
+        
         response.setSuccess(res);
         return response;
     }

@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
+import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -59,6 +60,20 @@ public class KeywordDAO extends BaseDAO{
             throw (e);
         }
         return true;
+    }
+    
+    
+    
+    public GKeyword dmGKeywordCheck(String gKeyword) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GKeyword.class);
+        cr.add(Restrictions.eq("keyword", gKeyword));
+        
+        GKeyword gKeywordRecord = (GKeyword) cr.uniqueResult();
+        if (isNull(gKeywordRecord)) {
+            return null;
+        }
+        return gKeywordRecord;
     }
     
     

@@ -24,6 +24,8 @@ public class DmTaskCodeRequestDTO extends RequestDTO {
      private String businessUnit;
      private String appliesToDM;
      private String taskPlanCompletion;
+     private boolean newRecord;
+     private boolean isDeleted;
 
     public long getDmTaskCodePk() {
         return dmTaskCodePk;
@@ -95,6 +97,22 @@ public class DmTaskCodeRequestDTO extends RequestDTO {
 
     public void setTaskPlanCompletion(String taskPlanCompletion) {
         this.taskPlanCompletion = taskPlanCompletion;
+    }
+
+    public boolean isNewRecord() {
+        return newRecord;
+    }
+
+    public void setNewRecord(boolean newRecord) {
+        this.newRecord = newRecord;
+    }
+
+    public boolean isIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(boolean isDeleted) {
+        this.isDeleted = isDeleted;
     }
 
     

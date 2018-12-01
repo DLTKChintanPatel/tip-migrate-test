@@ -9,10 +9,12 @@ package com.tiptech.tipqaservices.service;
 //import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 //import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
+import com.tiptech.tipqadatamodel.domain.DmCategory;
 //import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 //import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 //import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 //import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.DmTaskCodeRequestDTO;
@@ -31,25 +33,22 @@ import org.springframework.stereotype.Service;
  *
  * @author Ryali
  */
-
-@Service( value = "DmTaskCodeService" )
-@Scope( "singleton" )
+@Service(value = "DmTaskCodeService")
+@Scope("singleton")
 public class DmTaskCodeService {
-    
+
     final static Logger logger = LogManager.getLogger(DmTaskCodeService.class);
-    
+
 //    @Autowired
 //    private BusinessUnitDAO businessUnitDAO;
-
     @Autowired
     private BusinessUnitService businessUnitService;
 
 //    @Autowired
 //    private DateUtils dateUtils;
-    
     @Autowired
     private DmTaskCodeDAO dmTaskCodeDAO;
-    
+
 //    @Autowired
 //    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
 //    
@@ -58,7 +57,6 @@ public class DmTaskCodeService {
 //    
 //    @Autowired
 //    private UserDAO userDAO;
-    
 //    @Autowired
 //    private UserInfo userInfo;
 //
@@ -67,88 +65,106 @@ public class DmTaskCodeService {
 //    
 //    @Autowired
 //    private AccessControlDAO accessControlDao;
-    
-    
-    
     public ResultDTO updateDmTaskCode(DmTaskCodeRequestDTO req) throws Throwable {
         ResultDTO response = new ResultDTO();
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GTaskCode dmTaskCode = null;
+        GTaskCode gTaskCode = null;
         boolean isNew = false;
-        if(req.getDmTaskCodePk()!=0){
-            dmTaskCode = dmTaskCodeDAO.getDMTaskCode(buList, req.getDmTaskCodePk(), "A");
-        }else{
-            dmTaskCode = dmTaskCodeDAO.getDMTaskCode(buList, req.getDmTaskCodePk(), null);
-        }
-        if (dmTaskCode == null) {
-            dmTaskCode = new GTaskCode();
-            PropertyHelper.copyProperties(req, dmTaskCode);
+        boolean updateInd = false;
+        
+        gTaskCode = dmTaskCodeDAO.getDMTaskCode(buList, req.getTaskCode(), req.getRStatus());
+       
+        if (gTaskCode == null) {
+            gTaskCode = new GTaskCode();
+            PropertyHelper.copyProperties(req, gTaskCode);
             isNew = true;
         } else {
-            dmTaskCode.setTaskCode(req.getTaskCode());
-            dmTaskCode.setTaskDesc(req.getTaskDesc());
-            dmTaskCode.setTaskPlanCompletion(req.getTaskPlanCompletion());
-            dmTaskCode.setAttachGrpTaskPlan(req.getAttachGrpTaskPlan());
-            
-//            if(req.getForceLoginidUse() != null) {
-//                dmCategory.setDmCategoryDesc(req.getDmCategoryDesc());
-//            }
-            
-        }
-
-        if(req.getRStatus() == null || isNew) {
-            dmTaskCode.setRStatus("A");
-        } else if(req.getRStatus() != null) {
-            dmTaskCode.setRStatus(req.getRStatus());
+                gTaskCode.setTaskDesc(req.getTaskDesc());
+                gTaskCode.setTaskPlanCompletion(req.getTaskPlanCompletion());
+                updateInd = true;
+            if (req.isIsDeleted()) {
+                if (req.getRStatus().equals("A")) {
+                    gTaskCode.setRStatus("I");
+                }
+                if (req.getRStatus().equals("I")) {
+                    gTaskCode.setRStatus("A");
+                }
+            }
         }
         
-        if(req.getAppliesToDM()== null || isNew) {
-            dmTaskCode.setAppliesToDM("F");
-        } else if(req.getAppliesToDM() != null) {
-            dmTaskCode.setAppliesToDM(req.getAppliesToDM());
-        }
         
-        boolean res = dmTaskCodeDAO.saveDMTaskCode(dmTaskCode, isNew);
+        if (req.getRStatus()== null || isNew) {
+            gTaskCode.setRStatus("A");
+        }
+        if (req.getAppliesToDM()== null || isNew) {
+            gTaskCode.setAppliesToDM("F");
+        } else if (req.getAppliesToDM() != null) {
+            gTaskCode.setAppliesToDM(req.getAppliesToDM());
+        }
 
+        boolean res = dmTaskCodeDAO.saveDMTaskCode(gTaskCode, isNew);
+        
+        if (res) {
+            if (updateInd) {
+                if (req.isIsDeleted()) {
+                    if (req.getRStatus().equals("I")) {
+                        response.setMessage("RECORD_RE_ACTIVE");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                        response.setSuccess(res);
+                    } else {
+                        response.setMessage("RECORD_DELETED");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                        response.setSuccess(res);
+                    }
+                } else {
+                    response.setMessage("RECORD_UPDATED");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    response.setSuccess(res);
+                }
+            } else {
+                response.setMessage("RECORD_SAVE");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setSuccess(res);
+            }
+        }
         response.setSuccess(res);
         return response;
     }
-    
+
     public DmTaskCodeResponseDTO getDmTaskCode(DmTaskCodeRequestDTO req) {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         String rstat = req.getRStatus();
-        if(StringUtils.isEmpty(rstat)) {
+        if (StringUtils.isEmpty(rstat)) {
             rstat = "A";
         }
         List<GTaskCode> result = dmTaskCodeDAO.getDMTaskCode(buList, req.getTaskCode(), req.getTaskDesc(), req.getTaskPlanCompletion(), req.getAppliesToDM(), rstat);
 
         response.setDmTaskCodeList(result);
-        
+
         return response;
     }
-    
-    
-    public DmTaskCodeResponseDTO deleteDMTaskCodeRecord(DmTaskCodeRequestDTO request) throws Exception{
+
+    public DmTaskCodeResponseDTO deleteDMTaskCodeRecord(DmTaskCodeRequestDTO request) throws Exception {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
-        
+
         List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.deleteDmTaskCode(request.getDmTaskCodePk());
-        if(!isNull(dmTaskCodeList) && !dmTaskCodeList.isEmpty()){
-            
-          response.setDmTaskCodeList(dmTaskCodeList);
-            
+        if (!isNull(dmTaskCodeList) && !dmTaskCodeList.isEmpty()) {
+
+            response.setDmTaskCodeList(dmTaskCodeList);
+
         }
-           
+
         return response;
     }
-    
-    public DmTaskCodeResponseDTO getDmTaskCodeList(){
+
+    public DmTaskCodeResponseDTO getDmTaskCodeList() {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
         List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCodeList();
         response.setDmTaskCodeList(dmTaskCodeList);
         return response;
     }
-    
+
 }
