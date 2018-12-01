@@ -142,7 +142,7 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
                     self.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     self.domain.setSelectedListRow( self.critRowData );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( self.critRowData );
-                    self.updateHeaderInfo(self.critRowData);
+                    // self.updateHeaderInfo(self.critRowData);
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }

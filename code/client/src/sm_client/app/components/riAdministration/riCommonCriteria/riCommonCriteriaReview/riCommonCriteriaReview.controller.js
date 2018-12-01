@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class RiCommonCriteriaReviewController extends RiCommonCriteriaController {
     constructor(riCommonCriteriaReviewService, dataService, $state, ricommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('riCommonCriteriaReview', dataService, specificcriteriadomain,riCommonCriteriaReviewService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('riCommonCriteriaReview', dataService, ricommoncriteriadomain,riCommonCriteriaReviewService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;

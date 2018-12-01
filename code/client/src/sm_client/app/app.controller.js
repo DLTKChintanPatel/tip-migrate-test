@@ -2518,7 +2518,7 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible": this.userCanViewPage('ACfrmGApprGroups330'),
                                     "name": lang.APPROVAL_GROUP,
-                                    "url": "app.approvalgroup.approvalgroupformview",
+                                    "url": "app.approvalgroup.approvalgroupquery",
                                     "accessType": this.userData.menuAccessMap.ACfrmGApprGroups330 ? this.userData.menuAccessMap.ACfrmGApprGroups330.accessType : "N"
                                 },
                                 {

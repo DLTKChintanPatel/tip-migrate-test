@@ -13,7 +13,6 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
         this.fromState = $stateParams.fromState;
         this.$state = $state;
         this.domain = ricommoncriteriadomain;
-        this.shopfloorexecutiondomain = shopfloorexecutiondomain;
         this.riCommonCriteriaUsageService = riCommonCriteriaUsageService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
@@ -22,11 +21,11 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
         this.riCommonCommodityRelListGridContainer = this.enums.RI_COMMON_COMMODITY_REL_LIST_GRID_CONTAINER
         this.riCommonCommodityRelListGenericName = this.enums.RI_COMMON_COMMODITY_REL_LIST_GENERIC_NAME
         this.riCommonCommodityRelList = []
-        this.riCommonPartGroupRelListGridContainer = this.enum.RI_COMMON_PART_GROUP_REL_LIST_GRID_CONTAINER;
-        this.riCommonPartGroupRelListGenericName = this.enum.RI_COMMON_PART_GROUP_REL_LIST_GENERIC_NAME;
+        this.riCommonPartGroupRelListGridContainer = this.enums.RI_COMMON_PART_GROUP_REL_LIST_GRID_CONTAINER;
+        this.riCommonPartGroupRelListGenericName = this.enums.RI_COMMON_PART_GROUP_REL_LIST_GENERIC_NAME;
         this.riCommonPartGroupRelList = []
-        this.riCommonClauseRelListGridContainer = this.enum.RI_COMMON_CLAUSE_REL_LIST_GRID_CONTAINER;
-        this.riCommonClauseRelListGenericName = this.enum.RI_COMMON_CLAUSE_REL_LIST_GENERIC_NAME;
+        this.riCommonClauseRelListGridContainer = this.enums.RI_COMMON_CLAUSE_REL_LIST_GRID_CONTAINER;
+        this.riCommonClauseRelListGenericName = this.enums.RI_COMMON_CLAUSE_REL_LIST_GENERIC_NAME;
         this.riCommonClauseRelList = []
         this.gridCanEdit = false;
         this.noListExpanded = true;
@@ -87,7 +86,7 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
                     angular.element("#rCommonCritUsageWarningModal").modal("show")
                 }
                 else{
-                    let gridData = data.criteriaUsageList;
+                    let gridData = data.commonCritUsageList;
                     this.generateDifferentRelations(gridData);
                 }
             })
@@ -117,9 +116,9 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
         return gridConfig;
     }
 
-    listGetCommonToCommodityGridConfig ( self ) {
+    listGetCommonToPartGroupGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.riCommonCriteriaUsageService.getCritUsageListGridColumns( this.vari[0] );
+        gridConfig.columns = this.riCommonCriteriaUsageService.getPartGroupCritUsageListGridColumns( this.vari[0] );
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -140,9 +139,9 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
         return gridConfig;
     }
 
-    listGetCommonToCommodityGridConfig ( self ) {
+    listGetCommonToClauseGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.riCommonCriteriaUsageService.getCritUsageListGridColumns( this.vari[0] );
+        gridConfig.columns = this.riCommonCriteriaUsageService.getClauseCodeCritUsageListGridColumns( this.vari[0] );
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
