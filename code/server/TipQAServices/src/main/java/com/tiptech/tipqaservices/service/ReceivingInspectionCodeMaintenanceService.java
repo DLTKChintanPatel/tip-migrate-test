@@ -1,4 +1,4 @@
-// LINT_TAG D64745B70BA5E7ACD0DE9DC16CF0F1D797601BEA0C5AB6F1E5748F62EA46BE8E
+// LINT_TAG 1A05E046906245B5801DABF2FD3FDA1C5D13BF65C9B0B17FB8A1ACFD044072D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -148,7 +148,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             else{
                 maxRevCritHist = riCommCritDAO.getRiCommonCriteriaHistRecord(requestData.getCritCode(), requestData.getBusinessUnit());
                 if(!isNull(maxRevCritHist)){
-                    request.setMessage("DEACTIVE_RI_COMM_CRIT_EXIST");
+                    request.setMessage("ACTIVE_RI_COMM_CRIT_EXIST"); // DDD 11/30/18:Change current message to this "DEACTIVE_RI_COMM_CRIT_EXIST" if we need in future
                     request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     org.springframework.beans.BeanUtils.copyProperties(maxRevCritHist, riCriteria, PropertyHelper.getNullPropertyNames(maxRevCritHist));
                     request.setCritRecord(riCriteria);
@@ -206,7 +206,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     public RiCommonCritUsageListResponseDTO getRiCommonCriteriaUsageList(CriteriaBaseRequestDTO request){
         RiCommonCritUsageListResponseDTO response = new RiCommonCritUsageListResponseDTO();
         List<RiCommonCritUsageResponse> resultList = new ArrayList<>();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
         List<Object[]> objectArrayList =  riCommCritDAO.getCommonCritUsageList(request.getCritCode(), businessUnitList);
         for(Object[] record: objectArrayList){
             RiCommonCritUsageResponse element = new RiCommonCritUsageResponse();
