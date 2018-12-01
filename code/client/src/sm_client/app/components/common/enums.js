@@ -1,4 +1,4 @@
-// LINT_TAG 5BF60640E334F256AED2082ECA3739B67921AD4DA69F199281A8EB23FBDB487
+// LINT_TAG F5089CF9C42508DBEE87FD6F933B60CCAB807839FC2BD142A96BEF90306F80A1
 'use strict';
 
 class Enums {
@@ -516,6 +516,10 @@ class Enums {
         //RI Code Maint RI Clause
         this.RI_CLAUSE_LIST_GRID_CONTAINER = "riClauseGridContainer";
         this.RI_CLAUSE_LIST_GRID_GENERIC_NAME = "riClauseListGridGenericName";
+
+        // MD Code Maintenance Action Code
+        this.ACTION_LIST_GRID_CONTAINER = "actionGridContainer";
+        this.ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName";
     }
 }
 
