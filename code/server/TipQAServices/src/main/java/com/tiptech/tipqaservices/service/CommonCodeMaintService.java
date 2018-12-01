@@ -1,4 +1,4 @@
-// LINT_TAG D8C45AA7132A500D6A502111200E39165B2FBDF6F73F679C8FEF7539B73568EA
+// LINT_TAG 88C224F18C1E3FFCE51E1555D20DBA5E6AE7A8B5E9A316470E7E5FA7A7CCB60A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GFindingCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
@@ -75,6 +76,7 @@ import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GDesignAuthority;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GFindingCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
@@ -165,6 +167,9 @@ import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
@@ -251,6 +256,8 @@ import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
@@ -387,6 +394,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GActionCodeDAO gActionCodeDAO;
+    
+    @Autowired
+    private GFindingCodeDAO gFindingCodeDAO;
     
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
@@ -947,6 +957,49 @@ public class CommonCodeMaintService {
     
     public BaseDTO deleteOrReactivateActionCode(ActionCodeDeleteOrReactivateRequestDTO request) {
         return gActionCodeDAO.deleteOrReactivateActionCode(request);
+    }
+    
+    public FindingCodeListResponseDTO listFindingCodes(FindingCodeListRequestDTO req) {
+        FindingCodeListResponseDTO response = new FindingCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GFindingCodes> findingCodes = gFindingCodeDAO.listFindingCodes(businessUnits, req);
+        response.setFindingCodeList(findingCodes);
+        return response;
+    }
+    
+    public FindingCodeUpdateResponseDTO updateSaveFindingCode(FindingCodeUpdateRequestDTO request) throws Exception {
+        FindingCodeUpdateResponseDTO response = new FindingCodeUpdateResponseDTO();
+        if(!isNullorEmpty(request.getFindingCode().getFindingCode()) && !request.getFindingCode().getFindingCode().trim().isEmpty()) {
+            List<String> businessUnits = new ArrayList<>();
+            businessUnits.add(request.getBusinessUnit());
+            FindingCodeListRequestDTO listRequest = new FindingCodeListRequestDTO();
+            listRequest.setBusinessUnit(request.getFindingCode().getBusinessUnit());
+            listRequest.setFindingCode(request.getFindingCode().getFindingCode());
+            List<GFindingCodes> clauseCodes = gFindingCodeDAO.listFindingCodes(businessUnits, listRequest);
+            if (!clauseCodes.isEmpty() && request.isIsNew()) {
+                response.setMessage("DUPLICATE_FINDING_CODE");
+            } else {
+                if (!clauseCodes.isEmpty() && !request.isIsNew()) {
+                    request.getFindingCode().setGFindingCodesPk(clauseCodes.get(0).getGFindingCodesPk());
+                }
+                gFindingCodeDAO.updateSaveFindingCode(request.getFindingCode(), request.isIsNew());
+                listRequest = new FindingCodeListRequestDTO();
+                listRequest.setBusinessUnit(request.getFindingCode().getBusinessUnit());
+                listRequest.setFindingCode(request.getFindingCode().getFindingCode());
+                clauseCodes = gFindingCodeDAO.listFindingCodes(businessUnits, listRequest);
+                if (!clauseCodes.isEmpty()) {
+                    response.setFindingCode(clauseCodes.get(0));
+                }
+            }
+        } else {
+            response.setMessage("MISSING_FINDING_CODE");
+        }
+        return response;
+    }
+
+    
+    public BaseDTO deleteOrReactivateFindingCode(FindingCodeDeleteOrReactivateRequestDTO request) {
+        return gFindingCodeDAO.deleteOrReactivateFindingCode(request);
     }
 
     public PartGroupListResponseDTO listPartGroups(PartGroupListRequestDTO req) {

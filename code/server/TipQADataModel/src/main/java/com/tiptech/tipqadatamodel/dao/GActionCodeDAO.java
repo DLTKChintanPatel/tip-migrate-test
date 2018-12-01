@@ -1,4 +1,4 @@
-// LINT_TAG F91E0040A5BFD79E0A855D96E4C1530E180DB1CB0A2CDB0605A34DB1315DAEBE
+// LINT_TAG D6A9E4D350450DBDC2627CAEA88FE0906132FA06F6155138AEC1C2316108D0C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author lgh
  */
 
-@Repository(value = "GActiionDAO")
+@Repository(value = "GActionDAO")
 @Transactional
 public class GActionCodeDAO {
     @Autowired

@@ -6422,3 +6422,6 @@ ACTION_CODE_NOT_FOUND = Action Code Not Found
 DUPLICATE_ACTION_CODE = A duplicate Active or Inactive Action Code exists. Please re-enter
 MISSING_ACTION_CODE = Please enter an Action Code before continuing.
 REPLACEMENT_ACTION = Replacement Action
+FINDING_CODE_NOT_FOUND = Finding Code Not Found
+DUPLICATE_FINDING_CODE = A duplicate Active or Inactive Finding Code exists. Please re-enter
+MISSING_FINDING_CODE = Please enter an Finding Code before continuing.
