@@ -37,7 +37,7 @@ class AssetCategoryFormViewController extends AssetCategoryController {
             }else{
                 self.warningMessage = self.vari[0].ENTER_CATEGORY_CODE;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#assetCategory').focus(); }, 500);
+                    setTimeout(() => { $('#category').focus(); }, 500);
                 }
                 angular.element('#warningMessAssetCategoryFormView').modal('show');
             }

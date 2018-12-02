@@ -66,14 +66,14 @@ class AssetCategoryController extends CodeMaintenanceController {
                     angular.element('#warningMessAssetCategoryFormView').modal('show');
                 } else {
                     //this.domain.currentSelectedRecord = data.assetRecord;
-                    this.domain.currentSelectedRecord.category = data.category;
-                    this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
                     if (this.domain.newRecord == true) {
                         this.domain.originalGridData.push(data.assetRecord);
                         this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
                     }
+                    this.domain.currentSelectedRecord.category = data.category;
+                    this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;                    
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
