@@ -328,21 +328,21 @@ public class CommonCodeMaintController {
         return response;
     }
     
-    @RequestMapping(value = "/cm/updateSaveActionCode", method = RequestMethod.PUT)
-    public ActionCodeUpdateResponseDTO updateSaveActionCode(@RequestBody ActionCodeUpdateRequestDTO request) {
-        ActionCodeUpdateResponseDTO response = null;
-        try {
-            if (request != null && request.validate()) {
-                response = commonCodeMaintService.updateSaveActionCode(request);
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new ActionCodeUpdateResponseDTO();
-            response.setMessage(e.getMessage());
-            return response;
-        }
-        return response;
-    }
+//    @RequestMapping(value = "/cm/updateSaveActionCode", method = RequestMethod.PUT)
+//    public ActionCodeUpdateResponseDTO updateSaveActionCode(@RequestBody ActionCodeUpdateRequestDTO request) {
+//        ActionCodeUpdateResponseDTO response = null;
+//        try {
+//            if (request != null && request.validate()) {
+//                response = commonCodeMaintService.updateSaveActionCode(request);
+//            }
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new ActionCodeUpdateResponseDTO();
+//            response.setMessage(e.getMessage());
+//            return response;
+//        }
+//        return response;
+//    }
     
     @RequestMapping(value = "/cm/deleteOrReactivateActionCode", method = RequestMethod.PUT)
     public BaseDTO deleteOrReactivateActionCode(@RequestBody ActionCodeDeleteOrReactivateRequestDTO req) {
