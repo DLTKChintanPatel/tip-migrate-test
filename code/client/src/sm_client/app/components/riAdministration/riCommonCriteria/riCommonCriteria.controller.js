@@ -1,4 +1,4 @@
-// LINT_TAG 94829A30F2527294670B978C1B83B12949036C70A9AAB632A4EC485DCF94F74C
+// LINT_TAG F1E6DF4346B3BCE8A6226E1DD8FFF5E7661ACAD0FAE1346E149D463F61B6A2E3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -156,9 +156,11 @@ class RiCommonCriteriaController extends ComponentController {
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
-//     createNewCrit () {
-//         this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
-//     }
+    createNewCrit () {
+        // this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
+        this.domain.recordCreationInProcess = true;
+        this.$state.go( "app.ricommoncriteria.ricommoncriteriadetail", {},  { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' } );
+    }
 
 //     copyHeader(){
 //         this.critCodeScope.$broadcast( 'COPY_HEADER' );
@@ -199,20 +201,20 @@ class RiCommonCriteriaController extends ComponentController {
             if ( data.data.message ) {
                 if ( data.data.message == "ACTIVE_RI_COMM_CRIT_EXIST" ) {
                     this.warningMessage = this.vari[0][data.data.message];
-                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                    angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
                 } else if ( data.data.message == "RI_COMMON_CRIT_NOT_FOUND" ) {
                     this.warningMessage = this.vari[0][data.data.message];
-                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                    angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
                 } else {
                     this.warningMessage = data.data.message;
-                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                    angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
                 }
             } else {
                 if ( params.isUpdating ) {
                     this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
                 } else if(params.isCreating) {
-                    this.domain.currentGridResults.push( data.data.critRecord );
-                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                    this.domain.criteriaGridData.push( data.data.critRecord );
+                    this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
                 } else if(params.isDeleting) {
                     if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
                         let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );

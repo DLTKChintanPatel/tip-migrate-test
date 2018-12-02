@@ -1,4 +1,4 @@
-// LINT_TAG 74C12595398EB9C6C842C696E5CA548ACEBC18F8E0AB80D671B86A7A76495732
+// LINT_TAG 5329B4D126E32E7663750A8B5C9292883EB91C09BB85D67333D4649ECB2A7E37
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -67,7 +67,7 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
             self.loadListData(); 
          });
 
-        this.domain.createNewDisable = true;
+        // this.domain.createNewDisable = true;
         this.critRecord ={}
         //     // this.domain.deleteDisable = true;
         this.loadListData()
@@ -225,33 +225,6 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
             }
         }
     }
-
-    // cleanup ( eventType, event ) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch ( eventType ) {
-    //         case "stateChange":
-    //             super.cleanup();
-    //             $log.info( "goingtostate=", super.getGoingToState() );
-    //             if ( this.checkGoingToStateToSaveModifiedData()  && (this.domain.modifiedCritRecord )) {
-    //                 event.preventDefault();
-    //                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 angular.element( '#specCriteriaDetailWarningModal' ).modal( 'show' );
-    //             }
-    //             doLogout = false;
-    //             break;
-    //         case "tip:download":
-    //             doLogout = false;
-    //             break;
-    //         case "unloadHandler":
-    //         case "tip:logout":
-    //             $log.info( "unloadHandler" );
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
-
   
 }
 

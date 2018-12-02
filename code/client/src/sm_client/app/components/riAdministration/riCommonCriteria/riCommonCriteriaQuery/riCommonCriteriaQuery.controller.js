@@ -1,4 +1,4 @@
-// LINT_TAG E13A882F06EEDAAA94971B1E8AEB657CEE3D6572D158212965A03FBA61E16536
+// LINT_TAG 64D991B5976528BAD7C837CD65D925A507F749BFD2F75E1D3525515451C23A30
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -43,6 +43,7 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
         }, this);
 
         this.initializeVariables();
+        this.domain.setCurrentGridResults(this.domain.criteriaGridData);
 
     }
 
@@ -63,7 +64,7 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
         this.domain.queryObject.accountabilityType = "";
 
         // this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
+        // this.domain.createNewDisable = true;
         this.domain.saveDataDisable = true;
     }
 

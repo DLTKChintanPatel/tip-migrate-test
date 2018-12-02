@@ -1,4 +1,4 @@
-// LINT_TAG F2EF644AC9494DFA41949320993D3E7A042DE3A5F9AFBFCAA5986958073A0752
+// LINT_TAG 645C61CFCFB660F7D22BE2E7B207826C627E3D2BB2D62EDB51170C6CEF4BB50C
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -59,9 +59,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.isDataModified = false;
             this.loadDataOnScreen();
         } );
+        if(!this.domain.recordCreationInProcess){
+            this.domain.createNewDisable = false
+            this.domain.deleteDisable = false
+        }
 
-        this.domain.createNewDisable = false
-        this.domain.deleteDisable = false
 
         // $('#instructionsMemo').on("DOMSubtreeModified",function(){
         //     console.log("DOMSubtreeModified: instructionsMemo")
@@ -178,10 +180,16 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             }
             // this.updateHeaderInfo(this.critRecord)
         }
-        this.manageScreenAccess();
-        setTimeout( function () {
-            self.dataLoading = false;
-        }, 300 );
+        if(!this.domain.recordCreationInProcess){
+            this.manageScreenAccess();
+            setTimeout( function () {
+                self.dataLoading = false;
+            }, 300 );
+        }
+        else{
+            this.dataLoading = false;
+            this.createNewCrit();
+        }
     }
 
     manageScreenAccess () {
@@ -635,11 +643,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    createNewCrit (isFromCopyHeader) {
+    createNewCrit () {
         this.domain.recordCreationInProcess = true;
-        // if(isFromCopyHeader){
-        //     this.domain.headerDisable = true
-        // }
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
         this.domain.selectedListRow = {};
@@ -666,11 +671,14 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.domain.selectedListRow.prvntIfPriorCritIncmp = "F";
         this.domain.selectedListRow.riCommCritPk = 0;
         this.domain.selectedListRow.measurementReq = "F";
+        this.domain.selectedListRow.periodicInsp = "F";
+        this.domain.selectedListRow.appliesToCertify = "F";
         this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
         this.domain.selectedListRow.periodType = "N";
         this.domain.selectedListRow.accountability = "C";
         this.domain.selectedListRow.critStatus = this.getCritStatusBasedOnParams();
         this.domain.selectedListRow.toleranceType = "T";
+        this.domain.selectedListRow.sourceInsp = "F";
         this.domain.selectedListRow.dateExpires = null;
         this.dateExpires = null;
         this.domain.selectedListRow.critDate = null;
@@ -679,12 +687,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         // this.isToolNumberDisable = true;
-        if(isFromCopyHeader){
-            this.copyHeaderFromCurrentRecord();
-        }
         $( "#instructionsMemo" ).html( "" );
         this.emptyDescriptionFields();
-        this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();

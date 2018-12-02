@@ -1,4 +1,4 @@
-// LINT_TAG BB9FB71487F39EC5B36C50AA3A2DB45426B6D009DC56B185BEDB746B2A3CC826
+// LINT_TAG 753CCB43DEA43DE71C4CB5880633D7024374B8D74909D22131725A88D30D532
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riCommonCriteria.controller';
@@ -55,28 +55,11 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
             self.changeSelectedRow();
          });
 
-        if(this.$state.previousState.name.includes("workinstruction")){
-            if($stateParams && $stateParams.accessType){
-                this.domain.accessType = $stateParams.accessType
-            }
-            if(!this.$state.previousState.name.includes("workinstructionspecificcriteria")){
-                self.domain.selectedListRow = {};
-                self.domain.modifiedCritRecord = null;
-            }
-            this.domain.deleteDisable = true;
-            this.domain.createNewDisable = true;
-            this.domain.saveDataDisable = true;
-            this.updateHeaderInfo();
-            $("#workInstructionIpSpecificCriteria").addClass("active");
-            this.performQueryForWorkInsSpecCrit().then(() =>{
-                this.loadListData()
-            });
-        }
-        else{
-            // this.domain.createNewDisable = true;
-            // this.domain.deleteDisable = true;
-            this.loadListData()
-        }
+
+        // this.domain.createNewDisable = true;
+        // this.domain.deleteDisable = true;
+        this.loadListData()
+        
 
     }
 

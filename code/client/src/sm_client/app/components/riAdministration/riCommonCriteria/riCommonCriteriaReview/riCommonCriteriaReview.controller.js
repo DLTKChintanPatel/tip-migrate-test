@@ -1,4 +1,4 @@
-// LINT_TAG F7E63C55CFB87DEEC82D190E0D5DB30695328E99DFE61A2C799627D0C586A2EE
+// LINT_TAG 9B9C3AA3B57ABC04D9CEBDEF16155700542B76C9D447D3581BDB8BC4DAD1E97
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -67,14 +67,11 @@ class RiCommonCriteriaReviewController extends RiCommonCriteriaController {
 
     manageScreenAccess(){
         this.isScreenReadOnly = false;
-        this.domain.createNewDisable = true
+        // this.domain.createNewDisable = true
         this.domain.saveDataDisable = this.domain.modifiedCritRecord? false: true;
         if(this.domain.accessType != "E" || this.domain.riSetup.reqCritApproval == "F" || !this.domain.selectedListRow|| ( this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit)){
             this.isScreenReadOnly = true;
             this.domain.deleteDisable = true;
-            if(this.domain.accessType != "E"){
-                this.domain.createNewDisable = true
-            }
         }
     }
 
@@ -84,27 +81,6 @@ class RiCommonCriteriaReviewController extends RiCommonCriteriaController {
             this.dataChangedParentClass();
         }
     }
-
-    // updateDomainCritObjectOnTabChange(){
-    //     if(this.critRecord){
-    //         if(this.isDataModified && !this.isScreenReadOnly){
-    //             // this.assignBooleanFieldToStringProperty();
-    //             this.domain.modifiedCritRecord = this.critRecord;
-    //         }
-    //         else{
-    //             this.domain.modifiedCritRecord = this.domain.modifiedCritRecord? this.domain.modifiedCritRecord: null
-    //         }
-    //     }
-    // }
-
-    // readyForApproval(){
-    //     if(!this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInRiSetupApprGrp()){
-    //         this.critRecord.completedBy = this.userData.loginId
-    //         this.critRecord.isCompletedByModified = "T"
-    //         this.isDataModified = true;
-    //         this.saveRecord();
-    //     }
-    // }
 
     markAsApproved(){
         if(!this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInRiSetupApprGrp()){
@@ -133,37 +109,6 @@ class RiCommonCriteriaReviewController extends RiCommonCriteriaController {
         }
         return false;
     }
-
-    // cleanup ( eventType, event ) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch ( eventType ) {
-    //         case "stateChange":
-    //             super.cleanup();
-    //             $log.info( "goingtostate=", super.getGoingToState() );
-    //             if (  this.checkGoingToStateToSaveModifiedData() && (this.isDataModified || this.domain.modifiedCritRecord )) {
-    //                 event.preventDefault();
-    //                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 angular.element( '#riCommonCriteriaReviewWarningModal' ).modal( 'show' );
-    //             }
-    //             else{
-    //                 this.updateDomainCritObjectOnTabChange();
-    //             }
-    //             doLogout = false;
-
-    //             break;
-    //         case "tip:download":
-    //             doLogout = false;
-    //             break;
-    //         case "unloadHandler":
-    //         case "tip:logout":
-    //             $log.info( "unloadHandler" );
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
-    
   
 }
 

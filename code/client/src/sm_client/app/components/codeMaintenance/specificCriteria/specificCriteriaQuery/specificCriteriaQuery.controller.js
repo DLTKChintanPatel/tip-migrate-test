@@ -1,4 +1,4 @@
-// LINT_TAG 400EFD326C1AAA844FA9C3B1B0E2AF49DB3D19C26A7DAE2AB5223203322E7780
+// LINT_TAG AAF9E046AC6B47A62172797662A80D003848A3223DC957AACCFB70C8F4DFD6C4
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -43,6 +43,7 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         }, this);
 
         this.initializeVariables();
+        this.specificcriteriadomain.setCurrentGridResults(this.specificcriteriadomain.criteriaGridData);
 
     }
 
