@@ -1190,7 +1190,7 @@ public class AuditController {
         return response;
     }
         
-    @RequestMapping(value = "/audit/amToCaRelationReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    @RequestMapping(value = "/audit/amToCaRelationReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> amToCaRelationReport(@ModelAttribute AmToCaRelReportDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
@@ -1219,8 +1219,8 @@ public class AuditController {
         }
         return response;
     }
-    
-    @RequestMapping(value = "/audit/auditCompletionReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+      
+    @RequestMapping(value = "/audit/auditCompletionReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> auditCompletionReport(@ModelAttribute AuditCompletionReportDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
@@ -1250,7 +1250,7 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/auditScheduleReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    @RequestMapping(value = "/audit/auditScheduleReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> auditScheduleReport(@ModelAttribute AuditScheduleReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
@@ -1280,7 +1280,7 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/auditScheduleCalendarReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    @RequestMapping(value = "/audit/auditScheduleCalendarReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> auditScheduleCalendarReport(@ModelAttribute AuditScheduleCalendarReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
