@@ -1,4 +1,4 @@
-// LINT_TAG 3C7ED7A67C7513CAD8D54227EB8F5EFDFF40E79355EC9B34F294A9B37F0F54F0
+// LINT_TAG ECC6396715B405B4E4E5555A507E9D1F3B62E17DD6BDC90997798B4317DC1349
 'use strict';
 import $log from 'hlog';
 import FindingCodeController from '../findingCode.controller'
@@ -38,10 +38,13 @@ class FindingCodeQueryController extends FindingCodeController {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let modifiedData = data.findingCodeList.map(row => {
-                        this.convertDataForUI(row);
-                        return row;
-                    });
+                    let modifiedData = [];
+                    if(data.findingCodeList != null) {
+                        modifiedData = data.findingCodeList.map(row => {
+                            this.convertDataForUI(row);
+                            return row;
+                        });
+                    }
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};

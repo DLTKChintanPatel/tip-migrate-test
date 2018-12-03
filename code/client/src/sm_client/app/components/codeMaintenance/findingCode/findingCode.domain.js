@@ -1,4 +1,4 @@
-// LINT_TAG C3C1E36C7E6B9F2F637EA544AECA385BB0B643ACCF19BC47AABCD34464BBB1D
+// LINT_TAG 2ADD8CEB216CC6FA8E5FD16A9A279A4BE15BA45AD70C5E013C63224C84E2690C
 'use strict';
 import $log from 'hlog';
 
@@ -17,7 +17,6 @@ class FindingCodeDomain {
         this.originalGridDataResults = [];
         this.isScreenReadOnly =false;
         this.queryData = {
-            includeChild: false,
             active: true
         };
         this.mapSource = {};

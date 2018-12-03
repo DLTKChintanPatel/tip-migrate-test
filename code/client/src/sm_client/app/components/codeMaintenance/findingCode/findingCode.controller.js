@@ -1,4 +1,4 @@
-// LINT_TAG 3E8D155C9CBE739DFF2C9DAA8EE3BEEF1FAD96F0072C8A247731F084627A7A19
+// LINT_TAG BA3D47291EC3712556F63D596FB3AEAC495E57CFD6F4010D3EECC8D3A2BD4B6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -15,6 +15,9 @@ class FindingCodeController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        if(!this.$state.previousState.name.includes("app.findingcode")){
+            this.domain.clear();
+        }
         console.log("FindingCode:", this);
         if (!this.vari) {
             this.initLanguage(timeout);
@@ -111,10 +114,10 @@ class FindingCodeController extends ComponentController {
 
     removeFromGrid() {
         this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(departmentRecord => !angular.equals(departmentRecord,this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
         if (this.domain.originalGridDataResults.length == 0) {
             this.domain.currentRecordIndex = 0;
-            this.domain.currentSelectedRecord = null;
+            this.domain.currentSelectedRecord = {};
         } else if (this.domain.currentRecordIndex == this.domain.originalGridDataResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
@@ -159,7 +162,6 @@ class FindingCodeController extends ComponentController {
         item.isReplacementFinding = item.isReplacementFindingValue == true ? 'T' : 'F';
         item.isDfltReplacementFinding = item.isDfltReplacementFindingValue == true ? 'T' : 'F';
     }
-
 }
 
 export default FindingCodeController;
