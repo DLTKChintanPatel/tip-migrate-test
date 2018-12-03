@@ -1,4 +1,4 @@
-// LINT_TAG DB72E568729D6709E7BC762B26B914EA241EFADA5EB081B2B2CC0B06008F0A5
+// LINT_TAG BAC917F336B50251E4E94DB67CFF5174D005771E790BC355644DB5270766E73C
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -167,6 +167,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     
 
     loadInstructionMemoText () {
+        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
@@ -188,6 +189,8 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
                     deferred.resolve();
                 } );
         } else {
+            this.amcommoncriteriadomain.memoText = '';
+            this.amcommoncriteriadomain.memoTextEdited = false;
             deferred.resolve();
         }
 
@@ -289,6 +292,8 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.updateHeaderInfo( this.critRecord );
         this.updateButtons();
         this.dataChanged();
+        this.amcommoncriteriadomain.memoText = '';
+        this.amcommoncriteriadomain.memoTextEdited = true;
     }
 
     convertToDecimalPlaces ( fieldValue ) {
