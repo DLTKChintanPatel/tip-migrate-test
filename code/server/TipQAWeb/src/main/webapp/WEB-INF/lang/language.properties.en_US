@@ -6430,3 +6430,4 @@ REPLACEMENT_FINDING = Replacement Finding
 DEFAULT_MANDATORY_REPLACEMENT = Default Mandatory Replacement
 PLEASE_ENTER_A_FINDING_CODE_BEFORE_CONTINUING = Please enter a Finding Code before continuing
 PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING = Please enter a Description before continuing
+PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING = Please enter a Part Criticality Code before continuing
