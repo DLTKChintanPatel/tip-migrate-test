@@ -1,11 +1,11 @@
-// LINT_TAG 6256B750BA077440543CC395798926AC892A760FCB0E87D584D9B2FA56C1B087
+// LINT_TAG 99223B7DE0F57F0A633648932EE401A53E95BD1C6E5BA68C46A53C320417D825
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
+import CodeMaintenanceController from '../codeMaintenance.controller';
 
-class PartCriticalityCodeController extends ComponentController {
+class PartCriticalityCodeController extends CodeMaintenanceController {
     constructor(name, partCriticalityCodeService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, partCriticalityCodeDomain, $state, $stateParams, $q, $scope);
         this.partCriticalityCodeService = partCriticalityCodeService;
         this.dataService = dataService;
         this.$state = $state;
@@ -15,7 +15,7 @@ class PartCriticalityCodeController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        if(!this.$state.previousState.name.includes("app.partcriticalitycode")){
+        if(!this.$state.previousState.name.includes("app.codemaintenance.partcriticalitycode")){
             this.domain.clear();
         }
         console.log("PartCriticalityCode:", this);
@@ -91,18 +91,18 @@ class PartCriticalityCodeController extends ComponentController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteOrReactivatePartCriticalityCode();
+                    this.deleteOrReactivatePartCriticality();
                 }
             });
     }
 
-    deleteOrReactivatePartCriticalityCode() {
+    deleteOrReactivatePartCriticality() {
         let params = {
-            findingCode: this.domain.currentSelectedRecord.findingCode,
+            partCriticalityCode: this.domain.currentSelectedRecord.partCriticalityCode,
             businessUnit: this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.partCriticalityCodeService.deleteOrReactivatePartCriticalityCode(params).then(data => {
+        this.partCriticalityCodeService.deleteOrReactivatePartCriticality(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -132,7 +132,7 @@ class PartCriticalityCodeController extends ComponentController {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.Scope.$broadcast('PART_CRITICALITY_CODE_RECORD_CHANGED');
-        this.$state.go('app.partcriticalitycode.partcriticalitycodeformview');
+        this.$state.go('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview');
     }
 
     cancelChanges() {

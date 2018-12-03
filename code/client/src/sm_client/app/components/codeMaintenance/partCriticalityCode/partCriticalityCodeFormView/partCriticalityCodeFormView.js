@@ -1,4 +1,4 @@
-// LINT_TAG 5E591B6BED6E3B29EC8BF50C44300B8726AB6F106660192D0CEADC38A41C1D2C
+// LINT_TAG 3818F4DA0202CF367E5D0E692A43F1301B84F6B55BAAFE315A29F04A85ED48D7
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -16,7 +16,7 @@ let partCriticalityCodeFormView = angular.module('partCriticalityCodeFormView', 
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.partcriticalitycode.partcriticalitycodeformview', {
+            .state('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview', {
                 url: '/partcriticalitycodeformview',
                 template: '<partcriticalitycodeformview></partcriticalitycodeformview>'
             });

@@ -1,4 +1,4 @@
-// LINT_TAG 90DF5EB6A63697B805A8F19388B7B914D66A8E7138415A869B297416E7420A2E
+// LINT_TAG 3600DD7721207C7FCD380EF80022EEA4760C8D05EB701565B3FD073AB74CA0E6
 'use strict';
 import $log from 'hlog';
 
@@ -16,7 +16,7 @@ class PartCriticalityCodeDomain {
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.isScreenReadOnly =false;
-        this.queryData = {
+        this.query = {
             active: true
         };
         this.mapSource = {};

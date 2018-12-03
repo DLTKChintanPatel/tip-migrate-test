@@ -1,4 +1,4 @@
-// LINT_TAG 44D2CD076D17304983EB53BC80FC275374923481BC5B7E8D1EA466A7B79D0BDA
+// LINT_TAG 20120B7253642E0FF4364A742AEE43D0947B939FE6086274907F3D3E4E0CABD6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4651,6 +4651,18 @@ class DataService {
 
     deleteOrReactivateFindingCode(params) {
         return this.doPut('cm/deleteOrReactivateFindingCode', params);
+    }
+
+    listPartCriticalities(params) {
+        return this.doPut('cm/listPartCriticalities', params);
+    }
+
+    saveOrUpdatePartCriticality(params) {
+        return this.doPut('cm/updateSavePartCriticality', params);
+    }
+
+    deleteOrReactivatePartCriticality(params) {
+        return this.doPut('cm/deleteOrReactivatePartCriticality', params);
     }
 
     listCommodityCodeClauseCodeRelations(params) {

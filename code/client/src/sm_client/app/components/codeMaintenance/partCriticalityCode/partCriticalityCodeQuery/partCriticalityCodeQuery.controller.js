@@ -1,4 +1,4 @@
-// LINT_TAG 84170208780D845C0B1273F85D1FF732446CEBDB403CD3242AC4A0C8AED18C1F
+// LINT_TAG 41035DA3D77A1DD56EEA82E372970CC781B4CE3B7B719C27FBD03BD81A9915FC
 'use strict';
 import $log from 'hlog';
 import PartCriticalityCodeController from '../partCriticalityCode.controller'
@@ -14,35 +14,35 @@ class PartCriticalityCodeQueryController extends PartCriticalityCodeController {
 
     clearQuery(){
         $log.info( 'clearQuery' );
-        this.domain.queryData = {
+        this.domain.query = {
             active: true
         };
     }
 
-    queryData(){
-        $log.info( 'queryData' );
+    query(){
+        $log.info( 'query' );
         let params = {
-            findingCode: this.domain.queryData.findingCode,
-            findingCodeDesc: this.domain.queryData.findingCodeDesc,
-            RStatus: this.domain.queryData.active == true ? "A" : "I",
+            partCriticalityCode: this.domain.query.partCriticalityCode,
+            partCriticalityDesc: this.domain.query.partCriticalityDesc,
+            RStatus: this.domain.query.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit
         };
-        this.partCriticalityCodeQueryService.getPartCriticalityCodeList( params )
+        this.partCriticalityCodeQueryService.listPartCriticalities( params )
             .then( data => {
                 $log.info( 'partCriticalityCodeList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.findingCodeList != null) {
-                        this.domain.originalGridData = data.findingCodeList;
+                    if(data.partCriticalityList != null) {
+                        this.domain.originalGridData = data.partCriticalityList;
                     } else {
                         this.domain.originalGridData = [];
                     }
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.$state.go('app.partcriticalitycode.partcriticalitycodelist');
+                    this.$state.go('app.codemaintenance.partcriticalitycode.partcriticalitycodelist');
                 }
             });
     }  
