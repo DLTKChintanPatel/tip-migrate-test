@@ -1,4 +1,4 @@
-// LINT_TAG 7F33A5138ABA4B4A6194C0E91CD9DA17B59E5DB87EFD000A9E225F8A421FA8F9
+// LINT_TAG 563A9692B5272174C6D9E413ACED5E0E41AA99E8D05DE3F05FF6A02C9F3FC7B9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2687,15 +2687,17 @@ public class ReceivingInspectionService {
             }
 
             // save Layout
-            Boolean isUpdateSuccess = false;
-            String loginId = userInfo.getLoginId();
-            String screenName = req.getScreenName();
-            String typeCode = "RI";
-            long typeRev = sn;
-            String layoutObject = req.getLayoutObject();
-            isUpdateSuccess = uiLayoutDAO.saveOrUpdateUILayout(session, loginId, screenName, typeCode, typeRev, businessUnit, layoutObject);
-            if(!isUpdateSuccess) {
-                throw new Exception("Transaction failed to updated the UI Layout Object");
+            if (StringUtils.isNotEmpty(req.getScreenName()) && StringUtils.isNotEmpty(req.getLayoutObject())) {
+                Boolean isUpdateSuccess = false;
+                String loginId = userInfo.getLoginId();
+                String screenName = req.getScreenName();
+                String typeCode = "RI";
+                long typeRev = sn;
+                String layoutObject = req.getLayoutObject();
+                isUpdateSuccess = uiLayoutDAO.saveOrUpdateUILayout(session, loginId, screenName, typeCode, typeRev, businessUnit, layoutObject);
+                if(!isUpdateSuccess) {
+                    throw new Exception("Transaction failed to updated the UI Layout Object");
+                }
             }
 
             tx.commit();
