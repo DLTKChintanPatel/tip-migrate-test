@@ -888,6 +888,7 @@ DUPLICATE_CAUSE_CODE = A duplicate Active or Inactive Cause Code record exists. 
 DUPLICATE_CAUSE_CODE = A duplicate Active or Inactive Cause Code record exists. Please re-enter
 DUPLICATE_CHART_ON_DASHBOARD = Chart already added to dashboard
 DUPLICATE_COMM_CODE = Entered commodity code already exists.
+DUPLICATE_CATEGORY_CODE = A duplicate Active or Inactive Category Code record exists. Please re-enter
 DUPLICATE_COMPLAINT_CODE = A duplicate Active or Inactive Complaint Code record exists. Please re-enter
 DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST = A duplicate Contract to Location Code Relation exist. Please re-enter.
 DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST = A duplicate Contract to Program Code Location Relation exist. Please re-enter

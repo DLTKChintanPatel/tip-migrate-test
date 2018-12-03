@@ -1270,7 +1270,7 @@ public class CommonCodeMaintController {
         try {
             response = commonCodeMaintService.saveOrUpdateAssetLimitation(request);
         } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+            logger.info(e.getMessage(), e);
             response = new AssetLimitationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
