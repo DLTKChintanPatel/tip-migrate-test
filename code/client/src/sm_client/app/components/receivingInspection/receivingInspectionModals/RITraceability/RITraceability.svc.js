@@ -1,4 +1,4 @@
-// LINT_TAG C57F3930D482C8453C069422836739C2197EA058C77F13FAF71FC7207BC738F8
+// LINT_TAG 5ED455D828735ECEB7D0FBC8D9878BA3DAB57874F0EEFB09E958148BBDAD97BD
 'use strict';
 
 class RITraceabilityService {
@@ -9,7 +9,7 @@ class RITraceabilityService {
     getSerializedColumns(lang) {
         return [{
                 "alignment": "center",
-                "dataField": "serialNum",
+                "dataField": "beginningSn",
                 "caption": lang.SERIAL_NUMBER,
                 "allowEditing": false
             },
