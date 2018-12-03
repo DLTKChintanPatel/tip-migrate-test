@@ -36,7 +36,7 @@ public class GtIntervalDAO {
     public List<GtInterval> getIntervalType(List<String> businessUnits, GtIntervalRequestDTO req) {
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtLocation.class);
+        Criteria cr = session.createCriteria(GtInterval.class);
         
         if (!StringHelper.isNullorEmpty(req.getIntervalType())) {
             if (req.getIntervalType().contains("%") || req.getIntervalType().contains("_")) {

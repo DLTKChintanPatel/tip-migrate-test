@@ -1893,7 +1893,7 @@ public class CommonCodeMaintService {
         gtInterval = gtIntervalDAO.getIntervalType(req.getIntervalType(), req.getStatus(),businessUnits);
         if (gtInterval != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_REPAIR_CODE");
+            response.setMessage("DUPLICATE_INTERVAL_TYPE");
         } else {
             if (req.isIsNew()) {
                 gtInterval = new GtInterval(0, req.getIntervalType(), req.getIntervalDesc(), 
