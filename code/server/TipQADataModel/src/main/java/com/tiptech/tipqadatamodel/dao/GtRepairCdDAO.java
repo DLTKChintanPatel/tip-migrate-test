@@ -1,7 +1,7 @@
 // LINT_TAG 7E0A51B5F506F22D10758512E04E8B19EDABA4BA7C9F6C61F5F878A245CDCE15
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GtCategory;
+
 import com.tiptech.tipqadatamodel.domain.GtRepairCd;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -57,7 +57,7 @@ public class GtRepairCdDAO {
 
     public GtRepairCd getRepair(String repairCode, String rstatus,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCategory.class);
+        Criteria cr = session.createCriteria(GtRepairCd.class);
         cr.add(Restrictions.eq("repairCode", repairCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));

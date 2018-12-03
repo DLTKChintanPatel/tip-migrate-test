@@ -1606,8 +1606,9 @@ public class CommonCodeMaintService {
         GtStockRoom gtStockRoom = null;
         if("I".equals(req.getStatus()))
         gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(),"A", businessUnits);
-        if("A".equals(req.getStatus()))
+        else if("A".equals(req.getStatus()))
         gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(),"I", businessUnits);
+       
         /*if (gtStockRoom != null) {
             gtStockRoomDAO.deleteStockRoom(gtStockRoom);
         }
@@ -1940,6 +1941,8 @@ public class CommonCodeMaintService {
 
             gtFedSupplyClassResponseDTO.setFedSupplyClass(fc.getFedSupplyClass());
             gtFedSupplyClassResponseDTO.setFedSupplyClassDesc(fc.getFedSupplyClassDesc());
+            gtFedSupplyClassResponseDTO.setStatus(fc.getRStatus());
+            gtFedSupplyClassResponseDTO.setBusinessUnit(fc.getBusinessUnit());
             
           fedsupplyclassList.add(gtFedSupplyClassResponseDTO);
         }
@@ -2059,7 +2062,8 @@ public class CommonCodeMaintService {
 
             gtIndustrialSecClassResponseDTO.setIndustrialSecClass(isc.getIndustrialSecClass());
             gtIndustrialSecClassResponseDTO.setIndustrialSecClassDesc(isc.getIndustrialSecClassDesc());
-            
+            gtIndustrialSecClassResponseDTO.setBusinessUnit(isc.getBusinessUnit());
+            gtIndustrialSecClassResponseDTO.setStatus(isc.getRStatus());
           industrialsecclassList.add(gtIndustrialSecClassResponseDTO);
         }
         response.setGtIndustrialSecClassList(industrialsecclassList);

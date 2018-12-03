@@ -82,7 +82,7 @@ public class GtStockRoomDAO extends BaseDAO {
         return response;
     }
 
-    public void saveOrUpdateStockRoom(GtStockRoom gtStockRoom, Boolean isNewRecord) throws Exception {
+    public void saveOrUpdateStockRoom(GtStockRoom stockRoom, Boolean isNewRecord) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -90,9 +90,9 @@ public class GtStockRoomDAO extends BaseDAO {
             tx.setTimeout(1000);
             if (isNewRecord) {
                 // set RStatus?
-                session.save(gtStockRoom);
+                session.save(stockRoom);
             } else {
-                session.update(gtStockRoom);
+                session.update(stockRoom);
             }
 
             tx.commit();

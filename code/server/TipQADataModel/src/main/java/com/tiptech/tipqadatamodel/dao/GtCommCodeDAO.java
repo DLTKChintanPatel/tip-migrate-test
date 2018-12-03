@@ -5,9 +5,7 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dao;
-
 import com.tiptech.tipqadatamodel.domain.GtCommCode;
-import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
@@ -34,7 +32,7 @@ public class GtCommCodeDAO {
     public List<GtCommCode> getProcedureCode(List<String> businessUnits, GtCommCodeRequestDTO req) {
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolCriticality.class);
+        Criteria cr = session.createCriteria(GtCommCode.class);
 
         if (!StringHelper.isNullorEmpty(req.getCommRefNum())) {
             if (req.getCommRefNum().contains("%") || req.getCommRefNum().contains("_")) {
