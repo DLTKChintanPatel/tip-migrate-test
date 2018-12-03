@@ -145,16 +145,21 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
         angular.element('#departmentQuery').modal('show');
         openDepartmentFindForm(this);
     }
-
-    openDMCategoryFindForm() {
-        angular.element('#departmentQuery').modal('show');
-        openDMCategoryFindForm(this);
-    }
     departmentFindFormGridClickOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
             this.domain.loginIdQuery.departmentNumber = selectedRows[0].deptNumber;
         }
         angular.element('#departmentQuery').modal('hide');
+    }
+    openDMCategoryFindForm() {
+        angular.element('#dmCategoryQuery').modal('show');
+        openDMCategoryFindForm(this);
+    }
+    dmCategoryFindFormGridClickOK(selectedRows) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.domain.loginIdQuery.departmentNumber = selectedRows[0].deptNumber;
+        }
+        angular.element('#dmCategoryQuery').modal('hide');
     }
 
     //Find Form End

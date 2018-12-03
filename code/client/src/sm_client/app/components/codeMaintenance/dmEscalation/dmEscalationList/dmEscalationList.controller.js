@@ -106,7 +106,7 @@ class dmEscalationListController extends dmEscalationController {
             {
                 "alignment":    'center',
                 "dataField":    'ncnumber',
-                "caption":      lang.NCNUMBER,
+                "caption":      lang.DM_NUMBER,
                 "cssClass":     'readonly'
             },
             {
@@ -131,7 +131,7 @@ class dmEscalationListController extends dmEscalationController {
             {
                 "alignment":    'center',
                 "dataField":    'ncProject',
-                "caption":      lang.PROJECT,
+                "caption":      lang.BUSINESS_UNIT,
                 "cssClass":     'readonly'
             },
         ];

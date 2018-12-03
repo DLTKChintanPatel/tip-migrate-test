@@ -153,6 +153,11 @@ class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
+                caption: lang.APPLIES_DM
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
                 caption: lang.templateDesc
             }
         ];

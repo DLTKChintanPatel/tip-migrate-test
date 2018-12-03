@@ -20,7 +20,7 @@
             </div>
         </div>
         <div class="col-md-12 col-sm-12">
-            <div class="equal-margin form-group-checkbox pl128">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
                 <div id="" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDM"></div>&nbsp;<label
                     ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
             </div>
@@ -28,7 +28,7 @@
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin pl128">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORDER_BY}}">{{vm.vari[0].ORDER_BY}}</legend>
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORDER_BY}}">{{vm.vari[0].TASK_COMPLETION}}</legend>
                     <div class="col-md-12 col-sm-12">
                         <div class="row" id="radioset">
                             <div class="col-md-6 col-sm-6">
@@ -47,11 +47,12 @@
     </div>
 
     <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" >
+            <label>{{TASK_INSTRUCTIONS}}</label>
         <div class="row mt50">
             <div class="col-md-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_INSTRUCTIONS}}">{{vm.vari[0].TASK_INSTRUCTIONS}}</label>
                 <div id="dmTaskCodeMemo" ng-model="vm.memoText" ng-change="vm.memoEdit()" contenteditable="true" class="form-control input-md"
-                    style="overflow:auto;resize:both;height:300px;margin-top:100px"></div>
+                    style="overflow:auto;resize:both;height:300px;"></div>
                 <attachmentbar class="dropup" settings="vm.dmTaskCodeAttachSettings" save-parent="vm.saveTaskCodeAttachments(attachmentGrp)"></attachmentbar>
             </div>
         </div>

@@ -22,8 +22,9 @@
             </div>
         </div>
             </div>
+            <div class="row">
             <div class="col-md-12 col-sm-12">
-                <div class="equal-margin form-group-checkbox pl128">
+                <div class="equal-margin form-group-checkbox pl128 flex-box">
                     <div id="" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDmViewer"></div>&nbsp;
                     <!-- <label
                         ng-attr-title="{{vm.ALLOW_DM_CATEGORY_CODE_ON_THE-AVALABLE_ON_DM-VIEWER_QUERY_DROPDOWN}}">{{vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE-AVALABLE_ON_DM-VIEWER_QUERY_DROPDOWN}}</label> -->
@@ -32,11 +33,12 @@
                 </div>
             </div>
         </div>
+        </div>
         <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
-                <label>{{}}</label>
+                <label>{{APPROVAL_NOTIFICATION}}</label>
                 <div class="row ">
                     <div class="col-md-8 col-xs-12">
-                        <button class="btn btn-md btn-sm btn-primary ng-binding"  ng-click="vm.openLoginIdFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+                        <!-- <button class="btn btn-md btn-sm btn-primary ng-binding"  ng-click="vm.openLoginIdFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button> -->
                     </div>
                     <div class="col-md-4">
                         <div class="pull-right">

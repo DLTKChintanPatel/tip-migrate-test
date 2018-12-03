@@ -15,24 +15,24 @@ class dmCategoryFormViewService {
             {
                 "alignment":    'center',
                 "dataField":    'loginid',
-                "caption":      lang.LOGIN_ID,
+                "caption":      lang.LOGIN_ID_APPROVAL_GROUP,
                 "allowEditing": true,
             },
             {
                 "alignment":    'center',
                 "dataField":    'dmProgramToLoginPk',
-                "caption":      lang.FIRST_NAME,
+                "caption":      lang.ASSIGNMENT_ORDER,
             },
 			{
                 "alignment":    'center',
                 "dataField":    'lastname' ? 'lastname' : null,
-                "caption":      lang.LAST_NAME,
+                "caption":      lang.APPROVAL,
                 "allowEditing": true,
             },
             {
                 "alignment":    'center',
                 "dataField":    'whoModified' ? 'whoModified' : null,
-                "caption":      lang.REVISED_BY,
+                "caption":      lang.NOTIFICATION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },

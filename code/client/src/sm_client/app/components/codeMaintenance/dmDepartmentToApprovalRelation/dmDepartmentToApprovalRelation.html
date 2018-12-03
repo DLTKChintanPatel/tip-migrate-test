@@ -2,11 +2,18 @@
     <div class="row">
         <div class="col-md-6">
             <div class="row">
-                <div class="col-md-3">
-                    <label>{{vm.vari[0].PROGRAM_CODE}}</label>
-                </div>    
+
                 <div class="col-md-5">
+                    <label>{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.selectedProgram.programCode" readonly>
+                </div>
+                <div class="col-md-5">
+                    <label>{{vm.vari[0].DEPARTMENT_CODE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedProgram.programCode2" readonly>
+                </div>
+                <div class="col-md-2">
+                    <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedProgram.businesUnit" readonly>
                 </div>
             </div>
         </div>
@@ -45,7 +52,8 @@
                     </a>
                 </li>
                 <li id="locationCoderel" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_2" ng-attr-title="{{vm.vari[0].Approval_Notification}}" class="inner_tab wrap-lablel" ui-sref="app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationformview"
+                    <a id="tab_2" ng-attr-title="{{vm.vari[0].Approval_Notification}}" class="inner_tab wrap-lablel"
+                        ui-sref="app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationformview"
                         aria-controls="" role="tab">
                         {{vm.vari[0].Approval_Notification}}
                     </a>
@@ -57,7 +65,8 @@
 </div>
 
 <!-- General routing Warning -->
-<div class="modal" id="generalProgramNcrApprovalWarningModal" style="z-index:4000;" tabindex="1" role="dialog" data-backdrop="static">
+<div class="modal" id="generalProgramNcrApprovalWarningModal" style="z-index:4000;" tabindex="1" role="dialog"
+    data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">

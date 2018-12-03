@@ -95,8 +95,8 @@ class DMTaskCodeListController extends DMTaskCodeController {
             },
             {            
                 alignment: 'center',
-                dataField: 'skillLevel',
-                caption: lang.SKILL_LEVEL
+                dataField: 'appliesToDM',
+                caption: lang.APPLIES_TO_DM
             },
             {            
                 alignment: 'center',

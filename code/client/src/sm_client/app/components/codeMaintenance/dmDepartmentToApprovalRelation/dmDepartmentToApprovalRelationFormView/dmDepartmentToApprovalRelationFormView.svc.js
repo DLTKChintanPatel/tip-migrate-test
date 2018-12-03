@@ -12,40 +12,24 @@ class dmDepartmentToApprovalRelationFormViewService {
             {
                 "alignment":    'center',
                 "dataField":    'loginid',
-                "caption":      lang.LOGIN_ID
+                "caption":      lang.LOGIN_ID_APPROVAL_GROUP,
+                "allowEditing": true,
             },
             {
                 "alignment":    'center',
-                "dataField":    'firstname' ? 'firstname' : null,
-                "caption":      lang.FIRST_NAME,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "dataField":    'dmProgramToLoginPk',
+                "caption":      lang.ASSIGNMENT_ORDER,
             },
 			{
                 "alignment":    'center',
                 "dataField":    'lastname' ? 'lastname' : null,
-                "caption":      lang.LAST_NAME,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "caption":      lang.APPROVAL,
+                "allowEditing": true,
             },
             {
                 "alignment":    'center',
                 "dataField":    'whoModified' ? 'whoModified' : null,
-                "caption":      lang.REVISED_BY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
-                "caption":      lang.DATE_REVISED,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "caption":      lang.NOTIFICATION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
