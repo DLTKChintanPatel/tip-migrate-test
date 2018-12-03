@@ -1,4 +1,4 @@
-// LINT_TAG ED049B69F36D0D93C60C36E93DE1A2D1C29EE5FA541088A4EE811B012852A4D7
+// LINT_TAG 49AE0698DD8014B8D65A36C304D996589F9F11B7E5CDE3BA140325462A6238FF
 'use strict';
 import $log from 'hlog';
 
@@ -53,7 +53,7 @@ class ReceivingInspectionDomain {
         this.savedDataConfirmMsgs = [];
         this.suffixFocusId = '';
         this.uiLayout = {
-            typeRev: 1 // Default for new configuration
+            typeRev: 0 // Default for new configuration
         };
 
         // Criteria Tab

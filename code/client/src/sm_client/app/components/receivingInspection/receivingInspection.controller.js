@@ -1,4 +1,4 @@
-// LINT_TAG 98ACC9E1B20126E10260E623EF6F97F036612E8CD9B839066948ED821A87FD37
+// LINT_TAG E40E66CB849C8AA48D0F685A5133F1E3444431EA60DF7C6967594BA5C28ACBF6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -260,7 +260,7 @@ class ReceivingInspectionController extends ComponentController {
               let createWarningMessage = this.vari[0][ekey];
               createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
               this.confirmMessage = createWarningMessage;
-              this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+              this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                   if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                       reject(response);
                   } else {

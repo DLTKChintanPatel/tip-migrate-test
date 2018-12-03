@@ -1,4 +1,4 @@
-// LINT_TAG C38605BA8D567513461EF19CD8ED5CBF75672E78081D0B1D339B8D246F6EFC98
+// LINT_TAG 352574D7746BF13037488DB6641EBE0B11F06B3A7176654C224F132ED495C55C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,6 +22,7 @@ import defaultTab from './default/default';
 import comments from './comments/comments';
 import reportSetup from './reportSetup/reportSetup';
 import uiConfiguration from './uiConfiguration/uiConfiguration';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 import 'angular-ui-sortable';
 let riParameters = angular.module('app.riparameters', [
@@ -39,6 +40,7 @@ let riParameters = angular.module('app.riparameters', [
     comments.name,
     reportSetup.name,
     uiConfiguration.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

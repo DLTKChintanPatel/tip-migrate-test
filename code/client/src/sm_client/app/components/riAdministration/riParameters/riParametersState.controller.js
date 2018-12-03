@@ -1,11 +1,12 @@
-// LINT_TAG E1A877C8B68597501F3F2C0D0FA1AD2ADAA0269CD5904D7AD8B2F08A0F3F9F67
+// LINT_TAG 497CFCFEA85AB2A351FFA7A588864D8C063CCEA46A25454CB9D6BBA77C174A9A
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {
-    constructor(dataService, riParametersDomain, riParametersService, $state, $stateParams, $q, $scope, $timeout){
+    constructor(dataService, riParametersDomain, riParametersService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('riParameters', riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope,$timeout);
         this.scope = $scope;
         this.timeout = $timeout;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.activate();
     }
 
@@ -102,12 +103,38 @@ class RiParametersStateController extends RiParametersController {
         this.segmentScope.$broadcast('CANCEL_RI_PARAMETERS_CHANGES');
     }
 
-    createRevision() {
+    clickPlus() {
+        let max = 0;
+        if (this.domain.revisionHistoryData && this.domain.revisionHistoryData.length) {
+            this.domain.revisionHistoryData.forEach(revision => {
+                max = max > revision.risetupSn ? max : revision.risetupSn;
+            });
+            if (this.domain.currentSelectedRevision.risetupSn < max) {
+                this.showCreateConfirmModal(max + 1);
+            } else {
+                this.createRevision(max + 1);
+            }
+        } else {
+            this.createRevision();
+        }
+    }
+
+    showCreateConfirmModal(newRevisionNumber) {
+        this.confirmMessage = 'SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE';
+        this.confirmMessage = this.vari[0][this.confirmMessage] ? this.vari[0][this.confirmMessage] : this.confirmMessage;
+        this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.createRevision(newRevisionNumber);
+            }
+        });
+    }
+
+    createRevision(newRevisionNumber = 1) {
         let newList = [];
         let  newRevision;
         if (this.domain.revisionHistoryData.length){
             newRevision = angular.copy(this.domain.currentSelectedRevision);
-            newRevision.risetupSn = newRevision.risetupSn + 1;
+            newRevision.risetupSn = newRevisionNumber;
             newRevision.revisedBy = this.userData.loginId;
         } else {
             newRevision = this.getDefaultValue();
