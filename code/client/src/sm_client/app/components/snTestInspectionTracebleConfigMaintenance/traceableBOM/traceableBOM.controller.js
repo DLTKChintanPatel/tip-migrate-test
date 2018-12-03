@@ -289,7 +289,7 @@ class TraceableBOMController extends ComponentController {
     }
 
     saveUpperLevelRecord() {
-        const params = {
+        let params = {
             upper: this.domain.currentSelectedRecord,
             isNew: this.domain.newRecord,
             modKeyData: this.domain.modKeyData,
@@ -297,7 +297,7 @@ class TraceableBOMController extends ComponentController {
             ulMemoText: this.domain.ulMemoText,
             ulMemoTextEdited: this.domain.ulMemoTextEdited,
             businessUnit: this.userData.businessUnit,
-            copyUlsn: this.domain.copyUlsn || 0
+            copyUlsn: this.domain.copyUlsn || null
         }
 
         return this.traceableBOMService.updateTraceableBOM(params).then(data => {
@@ -322,6 +322,11 @@ class TraceableBOMController extends ComponentController {
     cancelChanges() {
         this.domain.clearFlags();
         this.domain.traceableBOMUpperListGridData = this.domain.traceableBOMUpperListOriginalGridData;
+    }
+
+    updateMemoText() {
+        this.domain.ulMemoTextEdited = true;
+        this.dataChanged();
     }
 }
 
