@@ -108,7 +108,7 @@ class amToCaRelationReportController extends auditAdministrationController {
 
         let params = {
             auditType: type,
-            amsn: this.record.amsn,
+            amSn: this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
             supplier: this.record.supplier ? this.record.supplier : "",
             siteCode: this.record.siteCode ? this.record.siteCode : "",
             location: this.record.location ? this.record.location : "",
