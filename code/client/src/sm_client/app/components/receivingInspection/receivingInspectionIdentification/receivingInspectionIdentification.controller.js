@@ -1,4 +1,4 @@
-// LINT_TAG 9A90EF8D5BDE5B7454AF33F8865299FE278DEB1CBB95BAF5C39A59CB7792C4E3
+// LINT_TAG 2E68DF58644DB56DF2330369AF27E99D177F23065ACAD77B6389CA16C9C61F02
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -1673,7 +1673,6 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
             angular.element('#riserialnumber').modal('hide');
-            this.valueChanged();
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 angular.element('#riserialnumber').modal('hide');
@@ -1701,7 +1700,6 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
             angular.element('#riTraceabilityModal').modal('hide');
-            this.valueChanged();
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 angular.element('#riTraceabilityModal').modal('hide');

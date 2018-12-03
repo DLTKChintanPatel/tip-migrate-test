@@ -1,4 +1,4 @@
-// LINT_TAG 719DDC6AC827F11C7E50065BF4977A8BD87280C4F8593733860B8BCAC2E6E91E
+// LINT_TAG 3873D04B0CEF35EDCCFE842A49A29FF79DA08A499D6C98A0F154F6B79582CD2D
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -28,6 +28,8 @@ class RITraceabilityController extends ReceivingInspectionController {
     loadTraceableGrid() {
         this.traceability();
         this.riTraceGridData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : angular.copy(this.domain.modifiedRiIdentRec.transactList);
+        let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+        dataGrid.refresh();
         this.clearTraceableFields();
     }
 
@@ -69,8 +71,7 @@ class RITraceabilityController extends ReceivingInspectionController {
             this.dateCode = null;
             this.lotCode = null;
             this.heatCode = null;
-            $log.info("defaultTraceable: ", this.ipTraceGridData);
-            let dataGrid = getGridInstance(this.ipTraceGridContainer);
+            let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
             dataGrid.refresh();
         }
     }
