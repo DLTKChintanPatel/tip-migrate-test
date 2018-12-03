@@ -1935,10 +1935,10 @@ public class TraceableConfigurationListService {
     
     private void defaultTcBomCreate(TcBOMUpdateRequestDTO req) throws SQLException{
         //set default upper level if left blank
-        if(!StringHelper.isNullorEmpty(req.getUpper().getWorkOrder())){
+        if(StringHelper.isNullorEmpty(req.getUpper().getWorkOrder())){
             req.getUpper().setWorkOrder("N/A");
         }
-        if(!StringHelper.isNullorEmpty(req.getUpper().getUlPartRev())){
+        if(StringHelper.isNullorEmpty(req.getUpper().getUlPartRev())){
             req.getUpper().setUlPartRev("N/A");
         }
         
@@ -1950,11 +1950,11 @@ public class TraceableConfigurationListService {
         req.getUpper().setBomRevision(Long.valueOf(1));
         req.getUpper().setUlsn(0);
         
-        if(!StringHelper.isNullorEmpty(req.getUpper().getCustomerReportable()) && req.getCopyUlsn() == 0){
+        if(!StringHelper.isNullorEmpty(req.getUpper().getCustomerReportable()) && req.getCopyUlsn() == null){
             req.getUpper().setCustomerReportable("F");
         }
         
-        if(!StringHelper.isNullorEmpty(req.getUpper().getLineReplaceableUnit()) && req.getCopyUlsn() == 0){
+        if(!StringHelper.isNullorEmpty(req.getUpper().getLineReplaceableUnit()) && req.getCopyUlsn() == null){
             req.getUpper().setLineReplaceableUnit("F");
         }
         
