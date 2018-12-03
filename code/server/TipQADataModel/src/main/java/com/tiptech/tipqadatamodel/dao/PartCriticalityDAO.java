@@ -1,3 +1,4 @@
+// LINT_TAG EF54C0321F2F18E95A8A4E8C91F149AAAAAC69DF5BD9671DA456DC5560B6BE8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +7,20 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -89,6 +100,81 @@ public class PartCriticalityDAO extends BaseDAO {
             }
         }
         
+        return response;
+    }
+
+    public List<GPartCriticality> listPartCriticalities(List<String> businessUnits, PartCriticalityListRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GPartCriticality> criteria = builder.createQuery(GPartCriticality.class);
+        Root<GPartCriticality> root = criteria.from(GPartCriticality.class);
+        final List<Predicate> predicates = new ArrayList<>(5);
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        
+        if(!StringHelper.isNullorEmpty(req.getRStatus())) {
+            predicates.add(builder.equal(root.get("RStatus"), req.getRStatus()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPartCriticalityCode())){
+            if(req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")){
+                predicates.add(builder.like(root.get("partCriticalityCode"), req.getPartCriticalityCode()));
+            }else{
+                predicates.add(builder.equal(root.get("partCriticalityCode"), req.getPartCriticalityCode()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPartCriticalityDesc())){
+            if(req.getPartCriticalityDesc().contains("%") || req.getPartCriticalityDesc().contains("_")){
+                predicates.add(builder.like(root.get("partCriticalityDesc"), req.getPartCriticalityDesc()));
+            }else{
+                predicates.add(builder.equal(root.get("partCriticalityDesc"), req.getPartCriticalityDesc()));
+            }
+        }
+        
+        criteria.orderBy(builder.asc(root.get("partCriticalityCode")));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GPartCriticality> partCriticalities = session.createQuery(criteria).getResultList();
+        if(isNull(partCriticalities)) {
+            return new ArrayList<>();
+        } else {
+            return partCriticalities;
+        }
+    }
+    
+    public void updateSavePartCriticality(GPartCriticality partCriticality, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        if(isNew) {
+            partCriticality.setRStatus("A");
+            session.save(partCriticality);
+        } else {
+            session.update(partCriticality);
+        }
+    }
+    
+    public BaseDTO deleteOrReactivatePartCriticality(PartCriticalityDeleteOrReactivateRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GPartCriticality> criteria = builder.createQuery(GPartCriticality.class);
+        Root<GPartCriticality> root = criteria.from(GPartCriticality.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
+        predicates.add(builder.equal(root.get("partCriticalityCode"), request.getPartCriticalityCode()));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GPartCriticality> recordList = session.createQuery(criteria).getResultList();
+        if(!isNull(recordList) && !recordList.isEmpty()) {
+            GPartCriticality record = recordList.get(0);
+            if("A".equals(record.getRStatus())) {
+                record.setRStatus("I");
+            } else {
+                record.setRStatus("A");
+            }
+            session.update(record);
+        } else {
+            response.setMessage("PART_CRITICALITY_CODE_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
 }
