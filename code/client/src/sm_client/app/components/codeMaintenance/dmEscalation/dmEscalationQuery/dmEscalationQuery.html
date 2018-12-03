@@ -1,6 +1,6 @@
 <div class="white-bk">
     <div class="row">
-        <div class="col-md-8 col-sm-12">
+        <div class="col-md-4 col-sm-12">
             <div class="row">
                 <div class="col-xs-3 col-sm-3 col-lg-2 col-md-2">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_TYPE_CODE}}">{{vm.vari[0].DM_TYPE_CODE}}</label>
@@ -28,21 +28,26 @@
                     <input type="date" class="form-control" ng-model="vm.queryData.nextEscDate" ng-disabled="vm.domain.screenIsViewOnly">
                 </div><br />
             </div><br/>
+            
+        </div>
+        <div class="col-md-4">
             <div class="row">
                 <div class="col-xs-9 col-sm-9 col-lg-5 col-md-5">
-                    <label for="multipleSelect">{{vm.vari[0].STATUS_SELECTED}}</label><br/>
+                        <fieldset class="scheduler-border">
+                                <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].STATUS_SELECTED}}" title="{{vm.vari[0].STATUS_SELECTED}}">{{vm.vari[0].STATUS_SELECTED}}</legend>
+                                <!-- <label for="multipleSelect">{{vm.vari[0].STATUS_SELECTED}}</label><br/> -->
                     <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button><br/>
+                    <br/>
                     <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus" ng-disabled="vm.domain.screenIsViewOnly">
-                        <option value="NEW">{{vm.vari[0].NC_STATUS_NEW}}</option>
-                        <option value="SPR">{{vm.vari[0].NC_STATUS_SPR}}</option>
-                        <option value="WCA">{{vm.vari[0].NC_STATUS_WCA}}</option>
-                        <option value="WPD">{{vm.vari[0].NC_STATUS_WPD}}</option>
-                        <option value="WD">{{vm.vari[0].NC_STATUS_WD}}</option>
+                        <option value="WE">{{vm.vari[0].NC_STATUS_WE}}</option>
                         <option value="WA">{{vm.vari[0].NC_STATUS_WA}}</option>
-                        <option value="WCL">{{vm.vari[0].NC_STATUS_WCL}}</option>
-                        <option value="CLS">{{vm.vari[0].NC_STATUS_CLS}}</option>
+                        <option value="WR">{{vm.vari[0].NC_STATUS_WR}}</option>
+                        <option value="REL">{{vm.vari[0].NC_STATUS_REL}}</option>
+                        <option value="OBS">{{vm.vari[0].NC_STATUS_OBS}}</option>
                         <option value="VD">{{vm.vari[0].NC_STATUS_VD}}</option>
                     </select><br/>
+                            </fieldset>
+                    
                 </div>
             </div>
         </div>

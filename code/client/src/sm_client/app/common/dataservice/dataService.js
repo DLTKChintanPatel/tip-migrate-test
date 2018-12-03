@@ -4703,11 +4703,11 @@ class DataService {
     }
     
     getDmCategoryList( params ){
-        return this.doPut( 'dm/getDmCategoryList', params );
+        return this.doPut( 'dm/getDMCategory', params );
     }
 
     getKeywordList( params ){
-        return this.doPut( 'dm/getKeywordList', params );
+        return this.doPut( 'dm/getGKeyword', params );
     }
     queryAmSpecificCriteria(params) {
         return this.doPut('audit/getAmSpecificCriteriaList', params);
@@ -4894,6 +4894,34 @@ class DataService {
         return this.doPut("cm/deleteStockRoomLocation", params);
     }
 
+    
+    //DM Task Code
+    //query
+    getDMTaskCode(params) {
+        return this.doPut(" dm/getDMTaskCode", params);
+    }
+    //Update
+    updateDMTaskCode(params) {
+        return this.doPut("dm/updateDMTaskCode", params);
+    }
+    //Task code list
+    getDmTaskCodeList(params) {
+        return this.doPut("dm/getDmTaskCodeList", params);
+    }
+
+    //Department to Approval Relation
+    updateGDepartments(params) {
+        return this.doPut("gd/updateGDepartments", params);
+    }
+
+    getGDepartmentsList(params) {
+        return this.doPut("gd/getGDepartmentsList", params);
+    }
+
+    deleteGDepartmentsRecord(params) {
+        return this.doPut("gd/deleteGDepartmentsRecord", params);
+    }
+   
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

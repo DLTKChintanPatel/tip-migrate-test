@@ -92,7 +92,7 @@ class dmEscalationListController extends dmEscalationController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                this.$state.go('app.dmescalationlist.dmescalationlistresult');
+                this.$state.go('app.dmescalation.dmescalationresult');
             } else {
                 self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
                 self.domain.selectedEscalation = e.data;

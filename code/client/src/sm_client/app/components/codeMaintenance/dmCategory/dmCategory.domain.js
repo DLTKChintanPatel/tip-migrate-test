@@ -12,7 +12,9 @@ class DMCategoryDomain {
         this.active = true;
         this.approvalGroupGridData = [];
         this.queryDataRow = {};
+        this.saveDmCategoryDataGridData = [];
     }
+    
 
     clearQueryData() {
         this.queryData = {};

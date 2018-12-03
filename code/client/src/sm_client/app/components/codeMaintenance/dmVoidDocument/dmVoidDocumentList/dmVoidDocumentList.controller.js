@@ -106,34 +106,59 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
             {
                 "alignment":    'center',
                 "dataField":    'ncnumber',
-                "caption":      lang.NCNUMBER,
+                "caption":      lang.DM_NUMBER,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'ncStatus',
-                "caption":      lang.STATUS,
+                "caption":      lang.TITLE,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'nextEscDate',
                 "dataType":     'date',
-                "caption":      lang.DATE_NEXT_ESC_DUE,
+                "caption":      lang.DOCUMENT,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'lastEscLoginid',
-                "caption":      lang.LAST_ESC_ID,
+                "caption":      lang.IDENTIFIER,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'ncProject',
-                "caption":      lang.PROJECT,
+                "caption":      lang.AUTHOR,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'ncProject',
+                "caption":      lang.OWNER,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ncProject',
+                "caption":      lang.DM_CATEGORY_CODE,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ncProject',
+                "caption":      lang.DEPARTMENT_NUMBER,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ncProject',
+                "caption":      lang.BUSINESS_UNIT,
+                "cssClass":     'readonly'
+            },
+            
         ];
         return columns;
     }

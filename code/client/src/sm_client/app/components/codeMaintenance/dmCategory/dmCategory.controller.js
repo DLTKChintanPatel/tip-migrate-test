@@ -95,13 +95,19 @@ class DMCategoryController extends ComponentController {
     }
 
     updateRecord(record, newStatus) {
-        let idx = this.domain.approvalGroupGridData.findIndex( function(elem) {
-            return (elem.approvalGroup == record.approvalGroup && elem.businessUnit == record.businessUnit);
+        // let idx = this.domain.approvalGroupGridData.findIndex( function(elem) {
+        //     return (elem.approvalGroup == record.approvalGroup && elem.businessUnit == record.businessUnit);
+        // });
+
+        let idx = this.domain.dmCategoryGridData.findIndex( function(elem) {
+            return (elem.dmCategory == record.dmCategory && elem.businessUnit == record.businessUnit);
         });
+
         let done = false;
         let params = angular.copy(record);
         params.rstatus = newStatus;
-        this.dataService.updateApprovalGroup(params).then( data => {
+        params.isDeleted = true;
+        this.dataService.saveDmCategoryData(params).then( data => {
             $log.info("updateApprovalGroup:", data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
@@ -114,10 +120,10 @@ class DMCategoryController extends ComponentController {
                     angular.element("#agWarningModal").modal("show");
                 }
                 if ( done && idx >= 0 ) {
-                    this.domain.approvalGroupGridData.splice(idx, 1);
-                    if (this.domain.approvalGroupGridData.length > 0) {
+                    this.domain.dmCategoryGridData.splice(idx, 1);
+                    if (this.domain.dmCategoryGridData.length > 0) {
                         this.domain.currentRecordIndex = 0;
-                        this.domain.currentSelectedRecord = this.domain.approvalGroupGridData[0];
+                        this.domain.currentSelectedRecord = this.domain.dmCategoryGridData[0];
                     } else {
                         this.domain.currentRecordIndex = -1;
                         this.domain.currentSelectedRecord = {};
@@ -147,13 +153,13 @@ class DMCategoryController extends ComponentController {
     }
 
     deleteRecord(){
-        this.updateRecord(this.domain.currentSelectedRecord, "I");
-        this.scope.$broadcast('DELETE_RECORD');
+        this.updateRecord(this.domain.currentSelectedRecord, "A");
+        // this.scope.$broadcast('DELETE_RECORD');
     }
 
     reactivate(){
-        this.updateRecord(this.domain.currentSelectedRecord, "A");
-        this.scope.$broadcast('REACTIVATE_RECORD');
+        this.updateRecord(this.domain.currentSelectedRecord, "I");
+        // this.scope.$broadcast('REACTIVATE_RECORD');
     }
 
     prevRecord() {

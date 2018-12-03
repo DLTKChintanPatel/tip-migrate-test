@@ -7,7 +7,7 @@ class KeywordQueryService {
     }
 
     getKeywordList(params) {
-        return this.dataService.getKeywordListForCodeMaintenance(params).then(result => result.data);
+        return this.dataService.getKeywordList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

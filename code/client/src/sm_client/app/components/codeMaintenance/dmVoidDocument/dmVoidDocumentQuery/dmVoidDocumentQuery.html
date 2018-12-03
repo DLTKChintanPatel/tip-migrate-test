@@ -1,6 +1,6 @@
 <div class="white-bk">
     <div class="row">
-        <div class="col-md-8 col-sm-12">
+        <div class="col-md-4 col-sm-12">
             <div class="row">
                 <div class="col-xs-3 col-sm-3 col-lg-2 col-md-2">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_NUMBER}}">{{vm.vari[0].DM_NUMBER}}</label>
@@ -13,19 +13,19 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-10">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TITLE}}">{{vm.vari[0].TITLE}}</label>
                     <input type="text" class="form-control" ng-model="vm.queryData.voidTitle" ng-disabled="vm.domain.screenIsViewOnly">
                 </div><br />
             </div>
             <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-10">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DOCUMENT}}">{{vm.vari[0].DOCUMENT}}</label>
                     <input type="text" class="form-control" ng-model="vm.queryData.voidDocument" ng-disabled="vm.domain.screenIsViewOnly">
                 </div><br />
             </div>
             <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-10">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
                     <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.voidCategoryCode" ng-disabled="vm.domain.screenIsViewOnly"><span
                         ng-click="vm.openNcNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
@@ -35,79 +35,88 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-10">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
                     <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.voidDeptNum" ng-disabled="vm.domain.screenIsViewOnly"><span
-                        ng-click="vm.openDmTemplateForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                        ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-10">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}}</label>
                     <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.voidAssigned" ng-disabled="vm.domain.screenIsViewOnly"><span
-                        ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                        ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-10">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHOR}}">{{vm.vari[0].AUTHOR}}</label>
                     <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.voidAuthor" ng-disabled="vm.domain.screenIsViewOnly"><span
-                        ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                        ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-10">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OWNER}}">{{vm.vari[0].OWNER}}</label>
                     <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.voidOwner" ng-disabled="vm.domain.screenIsViewOnly"><span
-                        ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                        ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-10">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IDENTIFIER}}">{{vm.vari[0].IDENTIFIER}}</label>
                     <input type="text" class="form-control" ng-model="vm.queryData.voidIdentifier" ng-disabled="vm.domain.screenIsViewOnly">
                 </div><br />
             </div><br/>
-            <div class="row">
-                <div class="col-xs-9 col-sm-9 col-lg-5 col-md-5">
-                    <label for="multipleSelect">{{vm.vari[0].ALL_OPEN}}</label><br/>
-                    <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button><br/>
-                    <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus" ng-disabled="vm.domain.screenIsViewOnly">
-                        <option value="WE">{{vm.vari[0].WE}}</option>
-                        <option value="WA">{{vm.vari[0].WA}}</option>
-                        <option value="WR">{{vm.vari[0].WR}}</option>
-                        <option value="REL">{{vm.vari[0].RELEASE}}</option>
-                    </select><br/>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-9 col-sm-9 col-lg-5 col-md-5">
-                    <label for="multipleSelect">{{vm.vari[0].ALL_TYPE}}</label><br/>
-                    <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenType()">{{vm.toggleBtn}}</button><br/>
-                    <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus" ng-disabled="vm.domain.screenIsViewOnly">
-                        <option value="{{vm.vari[0].DM_TYPE_710RESTRICTED}}">{{vm.vari[0].DM_TYPE_710RESTRICTED}}</option>
-                        <option value="{{vm.vari[0].DM_TYPE_710UNRESTRICTED}}">{{vm.vari[0].DM_TYPE_710UNRESTRICTED}}</option>
-                        <option value="{{vm.vari[0].DM_TYPE_CERTIFICATION}}">{{vm.vari[0].DM_TYPE_CERTIFICATION}}</option>
-                        <option value="{{vm.vari[0].DM_TYPE_DM}}">{{vm.vari[0].DM_TYPE_DM}}</option>
-                        <option value="{{vm.vari[0].TITLE}}">{{vm.vari[0].TITLE}}</option>
-                        <option value="{{vm.vari[0].TEST}}">{{vm.vari[0].TEST}}</option>
-                        <option value="{{vm.vari[0].DM_TYPE_MBU_DOCUMENT}}">{{vm.vari[0].DM_TYPE_MBU_DOCUMENT}}</option>
-                        <option value="{{vm.vari[0].DM_TYPE_PRAP}}">{{vm.vari[0].DM_TYPE_PRAP}}</option>
-                    </select><br/>
-                </div>
-            </div>
+            
+        </div>
+        <div class="col-md-4">
+                <div class="row">
+                        <div class="col-md-6">
+                                <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].STATUS_SELECTED}}" title="{{vm.vari[0].STATUS_SELECTED}}">{{vm.vari[0].STATUS_SELECTED}}</legend>
+                            <br/>
+                            <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button><br/><br/>
+                            <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus" ng-disabled="vm.domain.screenIsViewOnly" style="width:95%;">
+                                <option value="WE">{{vm.vari[0].WE}}</option>
+                                <option value="WA">{{vm.vari[0].WA}}</option>
+                                <option value="WR">{{vm.vari[0].WR}}</option>
+                                <option value="REL">{{vm.vari[0].RELEASE}}</option>
+                            </select><br/>
+                        </fieldset>
+                        </div>
+                    </div><br/>
+                    <div class="row">
+                        <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].DM_TYPE}}" title="{{vm.vari[0].DM_TYPE}}">{{vm.vari[0].DM_TYPE}}</legend>
+                            <label for="multipleSelect">{{vm.vari[0].ALL_TYPE}}</label><br/>
+                            <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenType()">{{vm.toggleBtn}}</button><br/><br/>
+                            <select multiple name="multipleSelect" id="multipleSelect2" ng-model="vm.queryData.selectedStatus" ng-disabled="vm.domain.screenIsViewOnly" style="width:95%;">
+                                <option value="{{vm.vari[0].DM_TYPE_710RESTRICTED}}">{{vm.vari[0].DM_TYPE_710RESTRICTED}}</option>
+                                <option value="{{vm.vari[0].DM_TYPE_710UNRESTRICTED}}">{{vm.vari[0].DM_TYPE_710UNRESTRICTED}}</option>
+                                <option value="{{vm.vari[0].DM_TYPE_CERTIFICATION}}">{{vm.vari[0].DM_TYPE_CERTIFICATION}}</option>
+                                <option value="{{vm.vari[0].DM_TYPE_DM}}">{{vm.vari[0].DM_TYPE_DM}}</option>
+                                <option value="{{vm.vari[0].TITLE}}">{{vm.vari[0].TITLE}}</option>
+                                <option value="{{vm.vari[0].TEST}}">{{vm.vari[0].TEST}}</option>
+                                <option value="{{vm.vari[0].DM_TYPE_MBU_DOCUMENT}}">{{vm.vari[0].DM_TYPE_MBU_DOCUMENT}}</option>
+                                <option value="{{vm.vari[0].DM_TYPE_PRAP}}">{{vm.vari[0].DM_TYPE_PRAP}}</option>
+                            </select><br/>
+                        </fieldset>
+                        </div>
+                    </div>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -117,7 +126,7 @@
         </div>
     </div>
 </div>
-
+<button class="btn btn-sm btn-primary pull-right" type="button" name="button" ng-disabled="vm.domain.readOnly" ng-click="vm.confirmVoid()">{{vm.vari[0].VOID_NONCONFORMANCE}}</button>
 <!-- General contract Warning -->
 <div class="modal" id="dmVoidDocumentQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -135,3 +144,5 @@
 <!-- <tipnonconformancefindform lang="vm.vari[0]" pagescope="vm"></tipnonconformancefindform> -->
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
 <tipdmtemplatefindform lang="vari[0]"></tipdmtemplatefindform>
+<tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
+<tipdmcategoryfindform lang="vm.vari[0]" pagescope="vm"></tipdmcategoryfindform>
