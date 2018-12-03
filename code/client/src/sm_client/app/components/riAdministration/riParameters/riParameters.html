@@ -33,7 +33,7 @@
         <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
         <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.createRevision()"><i
+        <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.clickPlus()"><i
                 class="glyphicon glyphicon-plus noMargin"></i></button>
         <button class="btn" title="Save" ng-disabled="!vm.canSave()" ng-click="vm.saveChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -43,12 +43,6 @@
 </h4>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="revisionHistory" role="presentation" ui-sref-active="active" >
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.revisionhistory"
-                aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].REVISION_HISTORY}}
-            </a>
-        </li>
         <li id="activationTab" role="presentation" ui-sref-active="active" >
             <a id="tab_2" ng-attr-title="{{vm.vari[0].ACTIVATION}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.activation"
                 aria-controls="tab_disposition" role="tab">
@@ -113,6 +107,12 @@
             <a id="tab_3" ng-attr-title="{{vm.vari[0].REPORT_SETUP}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.reportsetup"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].REPORT_SETUP}}
+            </a>
+        </li>
+        <li id="revisionHistory" role="presentation" ui-sref-active="active" >
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.revisionhistory"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].REVISION_HISTORY}}
             </a>
         </li>
     </ul>

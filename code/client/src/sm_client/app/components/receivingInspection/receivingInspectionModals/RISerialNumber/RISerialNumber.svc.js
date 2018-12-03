@@ -1,4 +1,4 @@
-// LINT_TAG 6455C5101E18D9112432EC69B96CF0B46D0449AB0327B1083E7780896D7AF311
+// LINT_TAG 737322A8536C08C717487EF663120DB9F33493F0716E407E91225283E7C1AD9B
 'use strict';
 
 class RISerialNumberService {
@@ -9,7 +9,7 @@ class RISerialNumberService {
     getSerialGridColumns(lang) {
         let columns = [{
             "alignment": 'center',
-            "dataField": 'serialNumber',
+            "dataField": 'beginningSn',
             "caption": lang.SERIAL_NUMBER,
             "allowEditing": false
         }];

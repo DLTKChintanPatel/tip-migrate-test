@@ -1,4 +1,4 @@
-// LINT_TAG BD31FA3CCDB39FB6423A4F0ADD095014E457A73C35554425693593AA8B5D9FFE
+// LINT_TAG A36A7E879D7D47050D415342B2CC097F5A1222BC5BA40F9A6FF9063815CA2D93
 'use strict';
 
 class Enums {
@@ -522,6 +522,14 @@ class Enums {
         // MD Code Maintenance Action Code
         this.ACTION_LIST_GRID_CONTAINER = "actionGridContainer";
         this.ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName";
+
+        //Finding Code
+        this.FINDING_CODE_GRID_CONTAINER = "findingCodeGridContainer";
+        this.FINDING_CODE_GRID_GENERIC_NAME = "findingCodeGridGenericName";
+
+        //Part Criticality Code
+        this.PART_CRITICALITY_CODE_GRID_CONTAINER = "partCriticalityCodeGridContainer";
+        this.PART_CRITICALITY_CODE_GRID_GENERIC_NAME = "partCriticalityCodeGridGenericName";
     }
 }
 

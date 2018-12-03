@@ -1,13 +1,15 @@
-// LINT_TAG C9B774AA1787237365FC9507C2E5CECA1A6D25384DAD0C433D9DE2EF2DC04045
+// LINT_TAG 5C7F8BB8C34DBE9A3837185B77D1086BCCAF5D823874D01401C619DF1085A13F
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import criteriaComponent from './criteria.component';
 import criteriaService from './criteria.svc';
+import reassigneeFindForm from "../../../common/reassigneeFindForm/reassigneeFindForm";
 
 let RiParamsCriteria = angular.module('riParametersCriteria', [
-	'ui.router','dx','ngSanitize','app.common'
+    'ui.router','dx','ngSanitize','app.common',
+    reassigneeFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

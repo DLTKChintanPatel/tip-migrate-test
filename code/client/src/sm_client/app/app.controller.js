@@ -1,4 +1,4 @@
-// LINT_TAG D425D65EDE93A8E315FA0239778751C595E6DBC88266F4ACBA9ECAED5AD1835
+// LINT_TAG 68B34F7367682C11250086059DEC17FB37E4DF901C6283F6387438F8B292F4FC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2963,6 +2963,28 @@ class AppController extends ComponentController {
                                         "name": lang.ITEM_MASTER,
                                         "url": "app.itemmaster.itemmasterquery",
                                         "accessType": this.userData.menuAccessMap.NCfrmGItemMaster188 ? this.userData.menuAccessMap.NCfrmGItemMaster188.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmFinding953'),
+                                        "name": lang.FINDING_CODE,
+                                        "url": "app.findingcode.findingcodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmPartCriticalityCode953'),
+                                        "name": lang.PART_CRITICALITY_CODE,
+                                        "url": "app.partcriticalitycode.partcriticalitycodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmPartCriticalityCode953 ? this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType : "N"
                                     }
                                 ]
                             }
