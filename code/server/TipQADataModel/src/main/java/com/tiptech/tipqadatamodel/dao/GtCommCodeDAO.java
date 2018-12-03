@@ -75,10 +75,10 @@ public class GtCommCodeDAO {
 
     }
 
-    public GtCommCode getProcedureCode(String CommRefNum,String rstatus, List<String> businessUnits) {
+    public GtCommCode getProcedureCode(String commRefNum,String rstatus, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCommCode.class);
-        cr.add(Restrictions.eq("CommRefNum", CommRefNum));
+        cr.add(Restrictions.eq("commRefNum", commRefNum));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));
         GtCommCode response = (GtCommCode) cr.uniqueResult();
