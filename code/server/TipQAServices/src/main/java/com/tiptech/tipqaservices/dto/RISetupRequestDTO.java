@@ -1,4 +1,4 @@
-// LINT_TAG 63CE9FB1D9B9E52BEF8336B7C696BDAB29180D4E265582AAC2DC6C21F9198059
+// LINT_TAG 2C7734A708322BC01F0D123283C584ECFF24D6790E5457FB860FF2C2A82A6494
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -14,6 +14,8 @@ public class RISetupRequestDTO extends RequestDTO {
     private String commentsText;
     private String pageHeaderText;
     private String pageFooterText;
+    private String screenName;
+    private String layoutObject;
 
     public RISetupRequestDTO() {
     }
@@ -24,16 +26,6 @@ public class RISetupRequestDTO extends RequestDTO {
 
     public void setRiSetup(RiSetup riSetup) {
         this.riSetup = riSetup;
-    }
-    
-    @Override
-    protected StringBuffer validateMsg() {
-        StringBuffer message = null;
-        if(riSetup == null) {
-            message = addMessage(message, "\nRiSetup : ");
-            message.append(riSetup);
-        }
-        return message;
     }
 
     public String getCommentsText() {
@@ -59,4 +51,31 @@ public class RISetupRequestDTO extends RequestDTO {
     public void setPageFooterText(String pageFooterText) {
         this.pageFooterText = pageFooterText;
     }
+
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
+    }
+
+    public String getLayoutObject() {
+        return layoutObject;
+    }
+
+    public void setLayoutObject(String layoutObject) {
+        this.layoutObject = layoutObject;
+    }
+
+    @Override
+    protected StringBuffer validateMsg() {
+        StringBuffer message = null;
+        if(getRiSetup() == null) {
+            message = addMessage(message, "\nRiSetup : ");
+            message.append(getRiSetup());
+        }
+        return message;
+    }
+
 }
