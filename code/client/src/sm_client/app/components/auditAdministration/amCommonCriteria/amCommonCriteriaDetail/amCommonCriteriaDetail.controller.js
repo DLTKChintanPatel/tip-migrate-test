@@ -1,4 +1,4 @@
-// LINT_TAG BAC917F336B50251E4E94DB67CFF5174D005771E790BC355644DB5270766E73C
+// LINT_TAG 7DFD8262B152BC16F4F27D601538C698DAB7860FBC457A2157A98AEFC2D581F6
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -341,12 +341,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         };
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
-        gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
