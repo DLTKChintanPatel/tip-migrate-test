@@ -22,7 +22,7 @@ class assetClassificationFormViewController extends AssetClassificationControlle
 
         if(this.domain.recordEdited){
             this.record = {
-                businessUnit: this.userData.businessUnit,
+                businessUnit: this.userData.businessUnit
              }
         }
 
@@ -32,7 +32,6 @@ class assetClassificationFormViewController extends AssetClassificationControlle
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            console.log('hello');
             if(self.record.toolClass && self.record.toolClass != ""){
                 self.saveData(self.record);
             }else{
@@ -48,6 +47,9 @@ class assetClassificationFormViewController extends AssetClassificationControlle
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
+            self.record = {
+                businessUnit: self.userData.businessUnit
+            }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);

@@ -56,25 +56,29 @@ class AssetClassificationController extends CodeMaintenanceController {
             toolClassDesc : record.toolClassDesc,
             status : "A",
         }
-        this.saveUpdateAssetClassification( params )
-            .then( data => {
-                $log.info( 'saveUpdateAssetClassification: ', data );
-                if ( data.message ) {
+        
+            this.saveUpdateAssetClassification(params)
+            .then(data => {
+                $log.info('saveUpdateAssetClassification: ', data);
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
+                    if (this.domain.newRecord == true) {
+                        this.domain.originalGridData.push(data.classificationRecord);
+                        this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
+                    } else {
+                        this.domain.originalGridData[this.domain.currentRecordIndex].toolClass   = data.toolClass;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].toolClassDesc   = data.toolClassDesc;
+                    }
                     this.domain.currentSelectedRecord.toolClass = data.toolClass;
                     this.domain.currentSelectedRecord.toolClassDesc = data.toolClassDesc;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.classificationRecord);
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1);
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.classificationRecord;
-                    }
+                     this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-            } );
+
+            });
 
                  
     }
