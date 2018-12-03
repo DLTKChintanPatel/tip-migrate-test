@@ -1,0 +1,56 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
+import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
+import com.tiptech.tipqadatamodel.domain.DmCategory;
+import java.util.List;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Ryali
+ */
+
+@Repository(value = "DmCatToApprovalDAO")
+@Transactional
+public class DmCatToApprovalDAO extends BaseDAO {
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    public boolean saveOrUpdateDmCatToApproval(DmCatToAprovals dmCatToAprovals, boolean isApprovalGroupNew, boolean isDelete) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (isApprovalGroupNew) {
+                session.save(dmCatToAprovals);
+                
+            } else {
+                session.update(dmCatToAprovals);
+            }
+            if(isDelete){
+                session.delete(dmCatToAprovals);
+            }
+            tx.commit();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+    
+}

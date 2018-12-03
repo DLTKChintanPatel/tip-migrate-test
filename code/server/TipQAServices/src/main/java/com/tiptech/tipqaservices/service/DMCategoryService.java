@@ -3,16 +3,21 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.DmCatToApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
+import com.tiptech.tipqaservices.dto.DmCatToApprovalsRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.Set;
@@ -46,6 +51,9 @@ public class DMCategoryService {
 
     @Autowired
     private DMCategoryDAO dmCategoryDAO;
+    
+    @Autowired
+    private DmCatToApprovalDAO dmCatToApprovalDAO;
 
     @Autowired
     private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
@@ -55,7 +63,12 @@ public class DMCategoryService {
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         DmCategory dmCategory = null;
+        DmCatToAprovals dmCatToAprovals = new DmCatToAprovals();
+        DmCatToApprovalsRequestDTO dmCatToApprovalsRequestDTO = new DmCatToApprovalsRequestDTO();
+        List<DmCatToAprovals> dmCatToAprovalsList = new ArrayList<DmCatToAprovals>();
         boolean isNew = false;
+        boolean isApprovalGroupUpdate = false;
+        boolean isApprovalGroupNew = false;
         if (req.getDmCategoryPk() != 0) {
             dmCategory = dmCategoryDAO.getDMCategory(buList, req.getDmCategoryPk(), req.getRstatus());
         } else {
@@ -65,10 +78,48 @@ public class DMCategoryService {
         if (dmCategory == null) {
             dmCategory = new DmCategory();
             PropertyHelper.copyProperties(req, dmCategory);
+            if(req.getDmCatToApprovals().size()>0){
+                int i = 0;
+            for(DmCatToAprovals dmCatToApprovals:req.getDmCatToApprovals()){
+                
+                dmCatToApprovals.setDmCategory(req.getDmCategory());
+                dmCatToApprovals.setApprovalGroup(req.getDmCatToApprovals().get(i).getApprovalGroup());
+                dmCatToApprovals.setAsmntOrder(null);
+                dmCatToApprovals.setApprovals(req.getDmCatToApprovals().get(i).getApprovals());
+                dmCatToApprovals.setNotification(req.getDmCatToApprovals().get(i).getNotification());
+                dmCatToApprovals.setBusinessUnit("ERP");
+                isApprovalGroupNew = true;
+                dmCatToApprovalDAO.saveOrUpdateDmCatToApproval(dmCatToApprovals, isApprovalGroupNew, false);
+               // dmCatToAprovalsList.add(dmCatToApprovals);
+                i++;
+            }
+            }
+            
             isNew = true;
+            
         } else {
             dmCategory.setDmCategory(req.getDmCategory());
             dmCategory.setDmCategoryDesc(req.getDmCategoryDesc());
+            if(req.getDmCatToApprovals().size()>0){
+                int i = 0;
+            for(DmCatToAprovals dmCatToApprovals:req.getDmCatToApprovals()){
+                if(dmCatToApprovals.getDmCatToAprovalsPk()!=0){
+                    dmCatToApprovals.setDmCategory(req.getDmCategory());
+                    dmCatToApprovals.setApprovalGroup(req.getDmCatToApprovals().get(i).getApprovalGroup());
+                    dmCatToApprovals.setAsmntOrder(null);
+                    dmCatToApprovals.setApprovals(req.getDmCatToApprovals().get(i).getApprovals());
+                    dmCatToApprovals.setNotification(req.getDmCatToApprovals().get(i).getNotification());
+                    dmCatToApprovals.setBusinessUnit("ERP");
+                    isApprovalGroupNew = false; 
+                    dmCatToApprovalDAO.saveOrUpdateDmCatToApproval(dmCatToApprovals, isApprovalGroupNew, false);
+                }else{
+                    isApprovalGroupNew = true; 
+                    dmCatToApprovalDAO.saveOrUpdateDmCatToApproval(dmCatToApprovals, isApprovalGroupNew, false);
+                }
+              //  dmCatToAprovalsList.add(dmCatToApprovals);
+                i++;
+            }
+            }
             if (req.isIsDeleted()) {
                 if (req.getRstatus().equals("A")) {
                     dmCategory.setRStatus("I");
@@ -88,31 +139,31 @@ public class DMCategoryService {
             dmCategory.setAppliesToDmViewer(req.getAppliesToDmViewer());
         }
 
-        boolean res = dmCategoryDAO.saveDMCategory(dmCategory, isNew);
-        if (res) {
+        boolean dmCategoryRes = dmCategoryDAO.saveDMCategory(dmCategory, isNew);
+        if (dmCategoryRes) {
             if (req.getDmCategoryPk() != 0) {
                 if (req.isIsDeleted()) {
                     if (req.getRstatus().equals("I")) {
                         response.setMessage("RECORD_RE_ACTIVE");
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                        response.setSuccess(res);
+                        response.setSuccess(dmCategoryRes);
                     } else {
                         response.setMessage("RECORD_DELETED");
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                        response.setSuccess(res);
+                        response.setSuccess(dmCategoryRes);
                     }
                 } else {
                     response.setMessage("RECORD_UPDATED");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                    response.setSuccess(res);
+                    response.setSuccess(dmCategoryRes);
                 }
             } else {
                 response.setMessage("RECORD_SAVE");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                response.setSuccess(res);
+                response.setSuccess(dmCategoryRes);
             }
         }
-        response.setSuccess(res);
+        response.setSuccess(dmCategoryRes);
         return response;
     }
 

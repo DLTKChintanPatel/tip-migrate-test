@@ -34,7 +34,7 @@ public class DMCategoryController {
     private DMCategoryService dmCategoryService;
     
     @Autowired
-    private DMCategoryDAO dMCategoryDAO;
+    private DMCategoryDAO dmCategoryDAO;
 
     @RequestMapping(value = "dm/getDMCategory", method = RequestMethod.PUT)
     public DMCategoryListResponseDTO getDmCategory(@RequestBody DMCategoryRequestDTO req) {
@@ -77,7 +77,7 @@ public class DMCategoryController {
 
             if (req != null && req.validate()) {
                 if (req.getDmCategoryPk() == 0) {
-                    if (dMCategoryDAO.dmCategoryCheck(req.getDmCategory())!=null) {
+                    if (dmCategoryDAO.dmCategoryCheck(req.getDmCategory())!=null) {
                             response.setMessage("DUPLICATE");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
                     }else {

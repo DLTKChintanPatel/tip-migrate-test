@@ -5,7 +5,9 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
+import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
+import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 /**
  *
@@ -21,6 +23,7 @@ public class DMCategoryRequestDTO extends RequestDTO {
     private String appliesToDmViewer;
     private String rstatus;
     private boolean isDeleted;
+    private List<DmCatToAprovals> dmCatToApprovals;
 
     public long getDmCategoryPk() {
         return dmCategoryPk;
@@ -85,8 +88,14 @@ public class DMCategoryRequestDTO extends RequestDTO {
     public void setIsDeleted(boolean isDeleted) {
         this.isDeleted = isDeleted;
     }
-    
-    
+
+    public List<DmCatToAprovals> getDmCatToApprovals() {
+        return dmCatToApprovals;
+    }
+
+    public void setDmCatToApprovals(List<DmCatToAprovals> dmCatToApprovals) {
+        this.dmCatToApprovals = dmCatToApprovals;
+    }
     
     
     @Override
@@ -98,7 +107,5 @@ public class DMCategoryRequestDTO extends RequestDTO {
         }
         return message;
     }
-    
-    
     
 }

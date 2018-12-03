@@ -17,6 +17,7 @@ public class DmCatToAprovals  extends DomainBase {
      private String approvals;
      private String notification;
      private String businessUnit;
+     private boolean isDelete;
 
     public DmCatToAprovals() {
     }
@@ -30,7 +31,7 @@ public class DmCatToAprovals  extends DomainBase {
         this.notification = notification;
         this.businessUnit = businessUnit;
     }
-    public DmCatToAprovals(long dmCatToAprovalsPk, String dmCategory, String approvalGroup, Long asmntOrder, String approvals, String notification, String businessUnit) {
+    public DmCatToAprovals(long dmCatToAprovalsPk, String dmCategory, String approvalGroup, Long asmntOrder, String approvals, String notification, String businessUnit, boolean isDelete) {
        this.dmCatToAprovalsPk = dmCatToAprovalsPk;
        this.dmCategory = dmCategory;
        this.approvalGroup = approvalGroup;
@@ -38,6 +39,7 @@ public class DmCatToAprovals  extends DomainBase {
        this.approvals = approvals;
        this.notification = notification;
        this.businessUnit = businessUnit;
+       this.isDelete = isDelete;
     }
    
     public long getDmCatToAprovalsPk() {
@@ -90,8 +92,13 @@ public class DmCatToAprovals  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    public boolean isIsDelete() {
+        return isDelete;
+    }
 
-
+    public void setIsDelete(boolean isDelete) {
+        this.isDelete = isDelete;
+    }
 
 }
 
