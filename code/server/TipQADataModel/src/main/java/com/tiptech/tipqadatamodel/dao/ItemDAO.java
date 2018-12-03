@@ -2669,11 +2669,13 @@ public class ItemDAO extends BaseDAO {
                 session.update(snUpperLevelOld);
             }
             session.save(snUpperLevel);
-            for(SnBomLower temp : snLowerLevel){
-                temp.setLlUlsn(snUpperLevel.getUlsn());
-                ZNextId zNextIdSnLowerLevel = getNext("SN_BOM_LOWER", temp.getBusinessUnit(), "LLSN");
-                temp.setLlsn(zNextIdSnLowerLevel.getNextId());
-                session.save(temp);
+            if(snLowerLevel != null){
+                for(SnBomLower temp : snLowerLevel){
+                    temp.setLlUlsn(snUpperLevel.getUlsn());
+                    ZNextId zNextIdSnLowerLevel = getNext("SN_BOM_LOWER", temp.getBusinessUnit(), "LLSN");
+                    temp.setLlsn(zNextIdSnLowerLevel.getNextId());
+                    session.save(temp);
+                }
             }
             
             tx.commit();
