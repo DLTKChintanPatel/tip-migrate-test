@@ -1,4 +1,4 @@
-// LINT_TAG 90FA3DDCF6C5022E9B8187119C1FD4D1A172A87BA93E36BF5E4509F1F04C13A1
+// LINT_TAG 1F3E627C49744659881E0AF1F4700408F49AFAF33A2C8A3E3F1C4B0271C69AA3
 'use strict';
 import $log from 'hlog';
 import FindingCodeController from '../findingCode.controller'
@@ -121,6 +121,24 @@ class FindingCodeFormViewController extends FindingCodeController {
         }
 
         this.dataModified();
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 
