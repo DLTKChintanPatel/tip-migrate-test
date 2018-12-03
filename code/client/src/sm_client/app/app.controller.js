@@ -1,4 +1,4 @@
-// LINT_TAG BFAA243236AA81897D3CD52ED82161468944B3FD4C55BC3142A7203AC76995AA
+// LINT_TAG 68B34F7367682C11250086059DEC17FB37E4DF901C6283F6387438F8B292F4FC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2979,6 +2979,12 @@ class AppController extends ComponentController {
                                         "name": lang.FINDING_CODE,
                                         "url": "app.findingcode.findingcodequery",
                                         "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmPartCriticalityCode953'),
+                                        "name": lang.PART_CRITICALITY_CODE,
+                                        "url": "app.partcriticalitycode.partcriticalitycodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmPartCriticalityCode953 ? this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType : "N"
                                     }
                                 ]
                             }
