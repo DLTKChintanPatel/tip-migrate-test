@@ -1,4 +1,4 @@
-// LINT_TAG 6E3A4BF91537C8008548C0D7653A58F78A406CBD6D810A7C2779585B419C0D0C
+// LINT_TAG 4741030DEC92AC8C999624E630EA2EEBBB7409436967835167B74D8BA243890
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,7 +7,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -78,7 +77,7 @@ public class NonconformHist  extends DomainBase {
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ncDateAppr;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String operationCode;

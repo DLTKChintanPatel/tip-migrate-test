@@ -1,4 +1,4 @@
-// LINT_TAG 5C1166E640AEF40AA3D72DA48C1AF0E126CBCCF7D2F3136DB6E33DAE0097EB19
+// LINT_TAG 1A05E046906245B5801DABF2FD3FDA1C5D13BF65C9B0B17FB8A1ACFD044072D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponse;
 import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
@@ -147,7 +148,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             else{
                 maxRevCritHist = riCommCritDAO.getRiCommonCriteriaHistRecord(requestData.getCritCode(), requestData.getBusinessUnit());
                 if(!isNull(maxRevCritHist)){
-                    request.setMessage("DEACTIVE_RI_COMM_CRIT_EXIST");
+                    request.setMessage("ACTIVE_RI_COMM_CRIT_EXIST"); // DDD 11/30/18:Change current message to this "DEACTIVE_RI_COMM_CRIT_EXIST" if we need in future
                     request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     org.springframework.beans.BeanUtils.copyProperties(maxRevCritHist, riCriteria, PropertyHelper.getNullPropertyNames(maxRevCritHist));
                     request.setCritRecord(riCriteria);
@@ -205,7 +206,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     public RiCommonCritUsageListResponseDTO getRiCommonCriteriaUsageList(CriteriaBaseRequestDTO request){
         RiCommonCritUsageListResponseDTO response = new RiCommonCritUsageListResponseDTO();
         List<RiCommonCritUsageResponse> resultList = new ArrayList<>();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
         List<Object[]> objectArrayList =  riCommCritDAO.getCommonCritUsageList(request.getCritCode(), businessUnitList);
         for(Object[] record: objectArrayList){
             RiCommonCritUsageResponse element = new RiCommonCritUsageResponse();
@@ -263,15 +264,18 @@ public class ReceivingInspectionCodeMaintenanceService {
         long riCriteriaPk = 0;
 //        RiCommCritHist maxRevCritHist = null;
         if(request.isIsDeleting()){
-            riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+            riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit(), requestData.getRiCriteriaPk());
             riCriteria.setRStatus("I");
             riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
         }
-        else if(request.isIsUpdating()){
-            riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+        else if(request.isIsUpdating() || request.isIsReactivating()){
+            riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit(), requestData.getRiCriteriaPk());
             if(!isNull(riCriteria)){
                 riCriteriaPk = riCriteria.getRiCriteriaPk();
                 requestData.setCritRev(riCriteria.getCritRev()+1);
+                if(request.isIsReactivating()){
+                    requestData.setRStatus("A");
+                }
             }
             else{
                 request.setMessage("RI_SPEC_CRIT_NOT_FOUND");
@@ -280,10 +284,10 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
         }
         else if(request.isIsCreating()){
-            riCriteria = riCriteriaDAO.getRiSpecCriteriaMaxRevRecord(requestData.getCritCode(), requestData.getBusinessUnit());
+            riCriteria = riCriteriaDAO.getRiSpecificCrit(requestData.getCritCode(),requestData.getPartNumber(), requestData.getSupplier(), requestData.getPartRevision(), requestData.getCustomerNumber(), requestData.getSiteCode(), requestData.getManufacturer(), requestData.getPoNumber(), requestData.getPoLine(), requestData.getBusinessUnit());
             if(!isNull(riCriteria)){
                 if(riCriteria.getRStatus().equals("A")){
-                    request.setMessage("ACTIVE_RI_SPEC_CRIT_EXIST");
+                    request.setMessage("RI_SPEC_CRIT_EXIST");
                     request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return request;
                 }
@@ -376,8 +380,27 @@ public class ReceivingInspectionCodeMaintenanceService {
         List<RiCriteria> historyList = riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), null, null, null, null, null, null, null, null, null, null, null, null, null, null, businessUnitList);
         historyList.sort(Comparator.comparingLong(RiCriteria::getCritRev));
         response.setRiSpecCritList(historyList);
+//        riCriteriaDAO.getRiSpecificCrit(request.getCritCode(),null, null, null, null, null, null, null, new Long(0), request.getBusinessUnit());
+
         return response;
     }
     
+    public SaveMultipleRiSpecCritRequestDTO saveMultipleRiSpecCritViaCopyWiz(SaveMultipleRiSpecCritRequestDTO request) throws Exception { 
+        SaveMultipleRiSpecCritRequestDTO response =  new SaveMultipleRiSpecCritRequestDTO();
+        List<RiCriteria> riCritList = new ArrayList<>();
+        if(request.getRiCritList() != null && !(request.getRiCritList().isEmpty()) && !isNullorEmpty(request.getBusinessUnit())){
+            for(RiCriteria ipCritRecord: request.getRiCritList()){
+                ipCritRecord.setRiCriteriaPk(0);
+                ipCritRecord.setBusinessUnit(request.getBusinessUnit());
+                ipCritRecord.setCritRev(new Long(1));
+                ipCritRecord.setIsInstTextRevised("F");
+                riCriteriaDAO.saveUpdateRiSpecCriteria(ipCritRecord, true);
+                riCritList.add(ipCritRecord);
+            }
+            response.setRiCritList(riCritList);
+        }
+        return response;
+        
+    }
     
 }

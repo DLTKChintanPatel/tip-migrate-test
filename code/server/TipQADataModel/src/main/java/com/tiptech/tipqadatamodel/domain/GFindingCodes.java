@@ -1,6 +1,9 @@
-// LINT_TAG DD26ED5080867B2C3345950AB4A8BDE2275339F8DBFD6DB5ABA13441774EE572
+// LINT_TAG 36E112DD1ED470958FF8A0828C5D18D2F4A7B9468DACB77A270EF8F150F60359
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -16,6 +19,7 @@ public class GFindingCodes  extends DomainBase {
      private String findingCodeDesc;
      private String isReplacementFinding;
      private String isDfltReplacementFinding;
+     @JsonProperty("RStatus")
      private String RStatus;
 
     public GFindingCodes() {

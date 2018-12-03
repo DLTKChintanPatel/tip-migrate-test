@@ -1,4 +1,4 @@
-// LINT_TAG AE7C4E9FBF6B1ADF1FAEAAADEEC500FB67A80E3270863E17940A67E12CEE600B
+// LINT_TAG 4C4406931FA26FC0BC47DAB62BC72BD7A7EED004EA5FE62334C45B768D112FEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -243,7 +243,14 @@ public class ExportLicenseService {
     
     public ExportLicenseListDTO getExportLicenseQueryResult(ExportLicenseQueryRequestDTO request ) {
         ExportLicenseListDTO response = new ExportLicenseListDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = null;
+        if(request.isIncludeChildBU()){
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }
+        else{
+             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+       
         List<AcExportLicense> licenseList = exportLicenseDAO.getExportLicenseQueryResult(businessUnitList, request.getExportLicense(), request.getExportLicenseDesc(), request.getExportAgency(), request.getExportDestCountry(), request.getExportDatePreparedFrom(), request.getExportDatePreparedTo(), request.getExportDateValidFrom(), request.getExportDateValidTo(), request.getExportType(), request.getPmddtcCode(), request.getRStatus());
         response.setExportLicenseList(licenseList);
         return response;
@@ -265,6 +272,9 @@ public class ExportLicenseService {
             AcExportLicenseAudit exportLicenseAudit = exportLicenseDAO.getExportLicenseAuditRecord(request.getElsn(), request.getRevision(), request.getBusinessUnit());
             if(exportLicenseAudit != null) {
                 exportLicenseRecord = new AcExportLicense();
+                if(isNull(exportLicenseAudit.getAcExportLicensePk())){
+                    exportLicenseAudit.setAcExportLicensePk(new Long(0));
+                }
                 BeanUtils.copyProperties(exportLicenseAudit, exportLicenseRecord);
             }
         }
@@ -286,7 +296,16 @@ public class ExportLicenseService {
 
         AcExportLicense exportLicense = null;
         if(request.isIsNew()) {
-            exportLicense = new AcExportLicense();
+            exportLicense = exportLicenseDAO.getExportLicenseRecordByName(request.getExportLicenseRecord().getExportLicense(), businessUnitList);
+            if(isNull(exportLicense)){
+                exportLicense = new AcExportLicense();
+            }
+            else{
+                response.setSuccess(false);
+                response.setMessage("DUPLICATE_EXPORT_LICENSE_EXIST");
+                return response;
+            }
+            
         } else {
             exportLicense = exportLicenseDAO.getExportLicenseRecord(request.getExportLicenseRecord().getElsn(), request.getExportLicenseRecord().getBusinessUnit());
             if(exportLicense == null) {

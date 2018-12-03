@@ -1,4 +1,4 @@
-// LINT_TAG 295674C6AE641A167710E18849C4B13EF91B2E6096C191F23D3B9E2B42A5D3A
+// LINT_TAG 73D6B144E4BF03B989E97AC9373DE9A0281A4E5685E3C1EC6629EE738315E53B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +7,22 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -53,8 +63,45 @@ public class GClauseCodeDAO {
                 cr.add(Restrictions.eq("clauseCode", req.getClauseCode()));
             }
         }
+        cr.addOrder(Order.asc("clauseCode"));
     
         List<GClauseCode> clauseCodes = cr.list();
         return clauseCodes;    
+    }
+    
+    public void updateSaveClauseCode(GClauseCode clauseCode, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        if(isNew) {
+            clauseCode.setRStatus("A");
+            session.save(clauseCode);
+        } else {
+            session.update(clauseCode);
+        }
+    }
+    
+    public BaseDTO deleteOrReactivateClauseCode(ClauseCodeDeleteOrReactivateRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GClauseCode> criteria = builder.createQuery(GClauseCode.class);
+        Root<GClauseCode> root = criteria.from(GClauseCode.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
+        predicates.add(builder.equal(root.get("clauseCode"), request.getClauseCode()));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GClauseCode> recordList = session.createQuery(criteria).getResultList();
+        if(!isNull(recordList) && !recordList.isEmpty()) {
+            GClauseCode record = recordList.get(0);
+            if("A".equals(record.getRStatus())) {
+                record.setRStatus("I");
+            } else {
+                record.setRStatus("A");
+            }
+            session.update(record);
+        } else {
+            response.setMessage("CLAUSE_CODE_NOT_FOUND");
+            response.setMessageType(MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
 }

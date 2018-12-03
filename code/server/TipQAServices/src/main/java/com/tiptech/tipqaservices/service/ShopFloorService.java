@@ -1,4 +1,4 @@
-// LINT_TAG E5400E2087EEB0B4B396034B8CD6531E50B7EE0A74F5D203209F8CED9D7C6056
+// LINT_TAG B3041745BD2E89D04511E7348718802825CC2781832362305DD382DE3572C989
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -582,6 +582,14 @@ public class ShopFloorService {
                     specificInstructionToSave.setSnSpecInstructionsPk(0);
 
                     specificInstructionToSave.setSpecInstRev(oldSpecInstruction.getSpecInstRev() + 1);
+                    if(specificInstructionToSave.getSpecInstOrder() == null || specificInstructionToSave.getSpecInstOrder() <= 0L) {
+                        specificInstructionToSave.setSpecInstOrder(1L);
+                    }
+                    if(oldSpecInstruction.getSpecInstOrder() != null && 
+                            specificInstructionToSave.getSpecInstOrder() != null &&
+                            oldSpecInstruction.getSpecInstOrder() >= specificInstructionToSave.getSpecInstOrder()) {
+                        specificInstructionToSave.setSpecInstOrder(oldSpecInstruction.getSpecInstOrder() + 1L);
+                    }
                 } else {
                     response.setMessage("No SnSpecInstructions found to update");
                     return response;
@@ -601,6 +609,10 @@ public class ShopFloorService {
                 }
                 
                 specificInstructionToSave.setSpecInstRev(1);
+                
+                if(specificInstructionToSave.getSpecInstOrder() == null || specificInstructionToSave.getSpecInstOrder() <= 0L) {
+                    specificInstructionToSave.setSpecInstOrder(1L);
+                }
                 
                 long nextSn = shopFloorDAO.getNextSpecificInstructionSn(userInfo.getBusinessUnit());
                 specificInstructionToSave.setSpecInstSn(nextSn);
@@ -1038,6 +1050,7 @@ public class ShopFloorService {
             snTransHist.setRetestInsp( transCurr.getReworkStep() );
             snTransHist.setDefectPopupSn(0L);
             snProcDAO.saveSnTransHist( snTransHist, session );
+            session.flush();
         }
 
         AssignedSerialNumberForWorkOrderResponseDTO response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder(), session );

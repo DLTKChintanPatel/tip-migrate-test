@@ -1,4 +1,4 @@
-// LINT_TAG E6D590883A4AEE56D6D43AE327995334977AC1C86E89835360C38F2955153A52
+// LINT_TAG 44AB11A7388729714F703F8A6506FB18310CB453295EA5413FD6CCEE15816B48
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class RiMaintainLocByInspListRequestDTO extends BaseRequestDTO {
     String location;
     String warehouse;
     String factoryCode;
+    Long risn;
 
     public String getReceiverNum() {
         return receiverNum;
@@ -106,5 +107,13 @@ public class RiMaintainLocByInspListRequestDTO extends BaseRequestDTO {
 
     public void setFactoryCode(String factoryCode) {
         this.factoryCode = factoryCode;
+    }
+
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 1EE2AC56404804ADCB13FC4D08F6701A4767A9FBF8C1C6124FA3D6E275F1CF9E
+// LINT_TAG 1E91E05B474D3D15F6A78AE482C6D3F095D5E6434CCCF32E9860733B01BD97F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,9 +17,14 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentReq
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ActionCodeDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ActionCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ActionCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AssetLimitationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
@@ -65,6 +70,9 @@ import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
@@ -125,6 +133,8 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
@@ -134,6 +144,8 @@ import com.tiptech.tipqaservices.dto.BinLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ClauseCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ClauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
@@ -144,6 +156,8 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
@@ -260,6 +274,134 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new ClauseCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveClauseCode", method = RequestMethod.PUT)
+    public ClauseCodeUpdateResponseDTO updateSaveClauseCode(@RequestBody ClauseCodeUpdateRequestDTO request) {
+        ClauseCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveClauseCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ClauseCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteOrReactivateClauseCode", method = RequestMethod.PUT)
+    public BaseDTO deleteOrReactivateClauseCode(@RequestBody ClauseCodeDeleteOrReactivateRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.deleteOrReactivateClauseCode(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/listActionCodes", method = RequestMethod.PUT)
+    public ActionCodeListResponseDTO listActionCodes(@RequestBody ActionCodeListRequestDTO req) {
+        ActionCodeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.listActionCodes(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new ActionCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+//    @RequestMapping(value = "/cm/updateSaveActionCode", method = RequestMethod.PUT)
+//    public ActionCodeUpdateResponseDTO updateSaveActionCode(@RequestBody ActionCodeUpdateRequestDTO request) {
+//        ActionCodeUpdateResponseDTO response = null;
+//        try {
+//            if (request != null && request.validate()) {
+//                response = commonCodeMaintService.updateSaveActionCode(request);
+//            }
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new ActionCodeUpdateResponseDTO();
+//            response.setMessage(e.getMessage());
+//            return response;
+//        }
+//        return response;
+//    }
+    
+    @RequestMapping(value = "/cm/deleteOrReactivateActionCode", method = RequestMethod.PUT)
+    public BaseDTO deleteOrReactivateActionCode(@RequestBody ActionCodeDeleteOrReactivateRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.deleteOrReactivateActionCode(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/listFindingCodes", method = RequestMethod.PUT)
+    public FindingCodeListResponseDTO listFindingCodes(@RequestBody FindingCodeListRequestDTO req) {
+        FindingCodeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.listFindingCodes(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindingCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveFindingCode", method = RequestMethod.PUT)
+    public FindingCodeUpdateResponseDTO updateSaveFindingCode(@RequestBody FindingCodeUpdateRequestDTO request) {
+        FindingCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveFindingCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FindingCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteOrReactivateFindingCode", method = RequestMethod.PUT)
+    public BaseDTO deleteOrReactivateFindingCode(@RequestBody FindingCodeDeleteOrReactivateRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.deleteOrReactivateFindingCode(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

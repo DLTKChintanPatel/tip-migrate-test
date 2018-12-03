@@ -1,4 +1,4 @@
-// LINT_TAG 5B9ACBC412DD4BD7F292FC199E811764D0C6570F2E0ED11EAA909AAD8F19788C
+// LINT_TAG 8C890D32E432F69F72474CB5EEC97495DCE70D4DE060930767E162746B54E89
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -92,8 +92,9 @@ import com.tiptech.tipqaservices.dto.RiPriorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.RiRecordUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -208,6 +209,36 @@ public class ReceivingInspectionService {
     
     @Autowired
     private UtilDAO utilDAO;
+    
+    private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
+        if(StringUtils.isEmpty(rt.getReceiverNum())) {
+            rt.setReceiverNum(riRecord.getReceiverNum());
+        }
+        if(StringUtils.isEmpty(rt.getPartNumber())) {
+            rt.setPartNumber(riRecord.getPartNumber());
+        }
+        if(StringUtils.isEmpty(rt.getBusinessUnit())) {
+            rt.setBusinessUnit(riRecord.getBusinessUnit());
+        }
+        if(StringUtils.isEmpty(rt.getUidConfirmed())) {
+            rt.setUidConfirmed("F");
+        }
+        if(StringUtils.isEmpty(rt.getUsedInReceipt())) {
+            rt.setUsedInReceipt("F");
+        }
+        if(StringUtils.isEmpty(rt.getRStatus())) {
+            rt.setRStatus("A");
+        }
+        if(rt.getDateTransact() == null) {
+            rt.setDateTransact(dateUtils.getCurrentDBDate());
+        }
+        if(rt.getQtySn() == null) {
+            rt.setQtySn(BigDecimal.ONE);
+        }
+        if(StringUtils.isEmpty(rt.getAction())) {
+            rt.setAction("O");
+        }
+    }
     
     private void copyClause(Session session, long risn, String businessUnit, String clauseCode, Long srcMtsn, String srcBusinessUnit, Long srcAttachmentGrp) throws Exception {
         RiReceiverClause riClause = new RiReceiverClause();
@@ -1246,12 +1277,8 @@ public class ReceivingInspectionService {
                 riRecordDAO.UpdateSIRecord(session, riRecord);
                 
                 for(RiTransact rt : req.getSerialList()) {
-                    if(StringUtils.isEmpty(rt.getReceiverNum())) {
-                        rt.setReceiverNum(riRecord.getReceiverNum());
-                        rt.setBusinessUnit(riRecord.getBusinessUnit());
-                        rt.setUidConfirmed("F");
-                        rt.setUsedInReceipt("F");
-                    }
+                    transactMinInfo(rt, riRecord);
+                    
                     riTransactDAO.saveRiTransact(session, rt);
                 }
                 
@@ -2189,16 +2216,22 @@ public class ReceivingInspectionService {
         return response;
     }
     
-    public RiRecordUpdateResponseDTO updateRiRecordPriority(RiRecordPriorityUpdateRequestDTO request) throws Exception {
-        RiRecordUpdateResponseDTO response = new RiRecordUpdateResponseDTO();
+    public RiRecordPriorityUpdateResponseDTO updateRiRecordPriority(RiRecordPriorityUpdateRequestDTO request) throws Exception {
+        RiRecordPriorityUpdateResponseDTO response = new RiRecordPriorityUpdateResponseDTO();
         RiRecord record = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
         if(!isNull(record)) {
             record.setInspPriority(request.getInspPriority());
             record.setWhoModified(userInfo.getLoginId());
             record.setRevision(record.getRevision() + 1);
             receivingDAO.saveRiRecord(record);
-            record = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
-            response.setRiRecord(record);
+            RiPriorityByInspListRequestDTO listRequest = new RiPriorityByInspListRequestDTO();
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(request.getBusinessUnit());
+            listRequest.setRisn(request.getRisn());
+            List<RiPriorityByInspDTO> records = receivingDAO.getRiPriorityByInspList(listRequest, businessUnitList);
+            if(!isNull(records) && !records.isEmpty() && !exportLicenseSvc.exportRestricted(records.get(0).getPartNumber(), "", Boolean.TRUE)) {
+                response.setRiPriorityByInsp(records.get(0));
+            }
         } else {
             response.setMessage("RI_RECORD_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -2217,8 +2250,8 @@ public class ReceivingInspectionService {
         return response;
     }
     
-    public RiRecordUpdateResponseDTO updateRiRecordLocation(RiRecordLocationUpdateRequestDTO request) throws Exception {
-        RiRecordUpdateResponseDTO response = new RiRecordUpdateResponseDTO();
+    public RiRecordLocationUpdateResponseDTO updateRiRecordLocation(RiRecordLocationUpdateRequestDTO request) throws Exception {
+        RiRecordLocationUpdateResponseDTO response = new RiRecordLocationUpdateResponseDTO();
         RiRecord record = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
         if(!isNull(record)) {
             record.setLocation(request.getLocation());
@@ -2226,8 +2259,14 @@ public class ReceivingInspectionService {
             record.setWhoModified(userInfo.getLoginId());
             record.setRevision(record.getRevision() + 1);
             receivingDAO.saveRiRecord(record);
-            record = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
-            response.setRiRecord(record);
+            RiMaintainLocByInspListRequestDTO listRequest = new RiMaintainLocByInspListRequestDTO();
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(request.getBusinessUnit());
+            listRequest.setRisn(request.getRisn());
+            List<RiMaintainLocByInspDTO> records = receivingDAO.getRiMaintainLocByInspList(listRequest, businessUnitList);
+            if(!isNull(records) && !records.isEmpty() && !exportLicenseSvc.exportRestricted(records.get(0).getPartNumber(), "", Boolean.TRUE)) {
+                response.setRiMaintainLocByInsp(records.get(0));
+            }
         } else {
             response.setMessage("RI_RECORD_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -2379,12 +2418,8 @@ public class ReceivingInspectionService {
             tx.setTimeout(1000);
 
             for(RiTransact rt : req.getTransactList()) {
-                if(StringUtils.isEmpty(rt.getReceiverNum())) {
-                    rt.setReceiverNum(riRecord.getReceiverNum());
-                    rt.setBusinessUnit(riRecord.getBusinessUnit());
-                    rt.setUidConfirmed("F");
-                    rt.setUsedInReceipt("F");
-                }
+                transactMinInfo(rt, riRecord);
+
                 riTransactDAO.saveRiTransact(session, rt);
             }
 

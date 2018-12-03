@@ -1,8 +1,9 @@
-// LINT_TAG 92114517651A9AE2CD1D10E94E2DB57C2E6D33A5B16A45052769081400D26EF3
+// LINT_TAG 3549D3D37759FC9AB08C278BFB137CCEC7641C69FE398167F718BD74BEF5B94E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -18,8 +19,21 @@ public class GProjectIdRelAudit  extends DomainBase {
      private Date dateModified;
      private String whoModified;
      private String recordStatus;
+     //non DB fields 
+     private String contract;
+     private String priority;
 
     public GProjectIdRelAudit() {
+    }
+    
+     public GProjectIdRelAudit(Object[] row) {
+        this.GProjectIdRelAuditPk = ((BigDecimal) row[0]).longValue();
+        this.project = (String) row[1];
+        this.contract = (String) row[2];
+        this.whoModified = (String) row[3];
+        this.dateModified = (Date) row[4];
+        this.priority = (String) row[5];
+        this.recordStatus = (String) row[6];
     }
 
 	
@@ -45,6 +59,24 @@ public class GProjectIdRelAudit  extends DomainBase {
         this.whoModified = gProjectIdRel.getWhoModified();
         this.recordStatus = gProjectIdRel.getRecordStatus();
     }
+
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public void setPriority(String priority) {
+        this.priority = priority;
+    }
+    
+    
 
     public long getGProjectIdRelAuditPk() {
         return this.GProjectIdRelAuditPk;

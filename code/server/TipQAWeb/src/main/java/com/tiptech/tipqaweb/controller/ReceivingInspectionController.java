@@ -1,4 +1,4 @@
-// LINT_TAG 7D1CAB64F9B27486029A150F080DDD912EBFAD631A97D5EB7E1B74287C7F2617
+// LINT_TAG 8B4FFC955CBF2BFDB07A63F1929A1924ACDD050F32FF82D244587466893C757D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -31,8 +31,9 @@ import com.tiptech.tipqaservices.dto.RiPriorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.RiRecordUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -212,14 +213,14 @@ public class ReceivingInspectionController {
     }
     
     @RequestMapping(value="ri/updateRiRecordPriority", method = RequestMethod.PUT)
-    public RiRecordUpdateResponseDTO updateRiRecordPriority(@RequestBody RiRecordPriorityUpdateRequestDTO req) {
-        RiRecordUpdateResponseDTO response = null;
+    public RiRecordPriorityUpdateResponseDTO updateRiRecordPriority(@RequestBody RiRecordPriorityUpdateRequestDTO req) {
+        RiRecordPriorityUpdateResponseDTO response = null;
         try {
             if(req != null) {
                 response = receivingInspectionService.updateRiRecordPriority(req);
             }
         } catch (Throwable e) {
-            response = new RiRecordUpdateResponseDTO();
+            response = new RiRecordPriorityUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
@@ -242,14 +243,14 @@ public class ReceivingInspectionController {
     }
     
     @RequestMapping(value="ri/updateRiRecordLocation", method = RequestMethod.PUT)
-    public RiRecordUpdateResponseDTO updateRiRecordLocation(@RequestBody RiRecordLocationUpdateRequestDTO req) {
-        RiRecordUpdateResponseDTO response = null;
+    public RiRecordLocationUpdateResponseDTO updateRiRecordLocation(@RequestBody RiRecordLocationUpdateRequestDTO req) {
+        RiRecordLocationUpdateResponseDTO response = null;
         try {
             if(req != null) {
                 response = receivingInspectionService.updateRiRecordLocation(req);
             }
         } catch (Throwable e) {
-            response = new RiRecordUpdateResponseDTO();
+            response = new RiRecordLocationUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

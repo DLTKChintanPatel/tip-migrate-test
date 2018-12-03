@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.RiMaintainLocByInspDTO;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
@@ -13,14 +14,14 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
  *
  * @author tab
  */
-public class RiRecordUpdateResponseDTO extends BaseRequestDTO {
-    private RiRecord riRecord;
+public class RiRecordLocationUpdateResponseDTO extends BaseRequestDTO {
+    private RiMaintainLocByInspDTO riMaintainLocByInsp;
 
-    public RiRecord getRiRecord() {
-        return riRecord;
+    public RiMaintainLocByInspDTO getRiMaintainLocByInsp() {
+        return riMaintainLocByInsp;
     }
 
-    public void setRiRecord(RiRecord riRecord) {
-        this.riRecord = riRecord;
+    public void setRiMaintainLocByInsp(RiMaintainLocByInspDTO riMaintainLocByInsp) {
+        this.riMaintainLocByInsp = riMaintainLocByInsp;
     }
 }

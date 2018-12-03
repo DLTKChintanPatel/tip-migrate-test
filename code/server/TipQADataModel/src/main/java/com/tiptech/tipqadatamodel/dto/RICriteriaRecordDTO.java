@@ -1,4 +1,4 @@
-// LINT_TAG D355AF51B088D84C2157BD1874C0698C62688A5F52A450FDA622391D97FAC9AF
+// LINT_TAG A95D6BFF77332DA75305F9BF06F66A087ED45BE77B633D29611B6A7BB913C43
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -39,7 +39,7 @@ public class RICriteriaRecordDTO {
     private String originatingBusinessUnit; // from criteria businessUnit
     private BigDecimal childNcsn; // confused as Nc Number
     private BigDecimal rejectQty; // confused: as "C"
-    private long resultMtsn;
+    private Long resultMtsn;
     private String resultText;
 
     //TODO: Data Source unknown for the following properties
@@ -273,11 +273,11 @@ public class RICriteriaRecordDTO {
         this.rejectQty = rejectQty;
     }
 
-    public long getResultMtsn() {
+    public Long getResultMtsn() {
         return resultMtsn;
     }
 
-    public void setResultMtsn(long resultMtsn) {
+    public void setResultMtsn(Long resultMtsn) {
         this.resultMtsn = resultMtsn;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG DC698DBC95FF83BB0F34E4090A4F5C0A0BB4EE6596BBCE3A2FD202E4A4C7DFAB
+// LINT_TAG 5D5239CA37CBDB5E81A4A724E6DD5E6DB12CE19976572EAD5F2BB1D4A96D2C9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -168,14 +168,15 @@ public class SnProcDAO extends BaseDAO {
         }
         
         session.saveOrUpdate( snTransCurr );
-        
+        session.flush();
+
         SnTransCurr savedCurr = getSnTranCurrRecord(snTransCurr.getPartNumber(), snTransCurr.getSerialnum(), snTransCurr.getBusinessUnit(), session);
         
         SnTransCurrAudit snTransCurrAudit = new SnTransCurrAudit();
         PropertyHelper.copyProperties( savedCurr, snTransCurrAudit );
         snTransCurrAudit.setSnTransCurrPk( savedCurr.getSnTransCurrPk() );
         session.save( snTransCurrAudit );
-        
+        session.flush();
         return savedCurr;
     }
 
@@ -740,8 +741,7 @@ public class SnProcDAO extends BaseDAO {
     
     public SnTransCurr getSnTranCurrRecord ( String partNumber, String serialNumber, String businessUnit, Session session ) {
         
-        Session session2 = sessionFactory.getCurrentSession();
-        Criteria cr = session2.createCriteria( SnTransCurr.class );
+        Criteria cr = session.createCriteria( SnTransCurr.class );
         cr.add( Restrictions.eq( "partNumber", partNumber ) );
         cr.add( Restrictions.eq( "serialnum", serialNumber ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );

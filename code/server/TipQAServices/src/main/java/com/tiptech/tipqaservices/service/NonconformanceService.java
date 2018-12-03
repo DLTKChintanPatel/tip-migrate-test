@@ -2653,11 +2653,8 @@ public class NonconformanceService {
         if(nclinesD != null && nclinesCls != null && !nclinesCls.isEmpty() && !nclinesD.isEmpty() &&(nclinesCls.size() ==  nclinesD.size())){
             for(int i=0; i< nclinesD.size(); i++){
                 nclinesCls.get(i).setLineQty(nclinesD.get(i).getLineQty());
-                if("F".equals(nonconformance.getNcSerials())){
-                    nclinesCls.get(i).setPhysicalQty(BigDecimal.ZERO);
                 }
             }
-        }
         nclinesCls.forEach((ncLineCls) -> {
             ncLineCls.setLetterAndLine(ncLineCls.getNcLetter()+String.valueOf(ncLineCls.getLineNumber()));
         });
@@ -3662,7 +3659,9 @@ public class NonconformanceService {
                     //Create out bound record on close
                     doMrbUploadClose(aNonconformance);
                 } else if (!clsOpen && ncTypeHistObj.getPventClsWOpnCa().equals("T")){
+                    if(!isCaClosed(aNonconformance)){
                     response.setMessage("CLOSE_CA");
+                    }
                 } else if (!phyAcct) {
                     if (ncTypeHistObj.getPhysicalAccountability().equals("P")) {
                         response.setMessage("PHYSICAL_ACCOUNTABILITY_PREVENT");
@@ -3835,7 +3834,8 @@ public class NonconformanceService {
 
         List<NclineCls> nclineClsList = nonconformanceDAO.getNclinesCls(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
         if(nclineClsList == null || nclineClsList.isEmpty()){
-            insertIntoNclineClsFromNclineD(nclineDList, insertNcSerialClsIfBlank, aNonconformance.getNcQtyNc());
+            boolean isNonSerialized = "F".equals(aNonconformance.getNcSerials()) && "F".equals(aNonconformance.getNcLotControlled());
+            insertIntoNclineClsFromNclineD(nclineDList, insertNcSerialClsIfBlank, aNonconformance.getNcQtyNc(), isNonSerialized);
         }
     }
 
@@ -3853,7 +3853,7 @@ public class NonconformanceService {
         }
     }
 
-    private void insertIntoNclineClsFromNclineD(List<NclineD> nclineDList, boolean insertNcSerialCls, BigDecimal totalPhysicalQty) throws SQLException, IllegalAccessException, InvocationTargetException{
+    private void insertIntoNclineClsFromNclineD(List<NclineD> nclineDList, boolean insertNcSerialCls, BigDecimal totalPhysicalQty, boolean isNonSerializedNc) throws SQLException, IllegalAccessException, InvocationTargetException{
         boolean hasDisposition = false;
         long ncsn = 0;
         String businessUnit = null;
@@ -3865,6 +3865,12 @@ public class NonconformanceService {
             req.setNcLetter(nclineD.getNcLetter());
             req.setLineNumber(nclineD.getLineNumber());
             BigDecimal physicalQty;
+            //If NC is non serialized 
+            //Has multiple letter 
+            //WCL is not skipped
+            if(isNonSerializedNc && nclineDList.size() > 1 && !insertNcSerialCls) {
+                physicalQty = BigDecimal.ZERO;  //Then set physical qty to ZERO, then let user to enter the value
+            } else {
             if(nclineD.getLineQty().compareTo(physicalQtyLeft) < 0) {
                 physicalQty = nclineD.getLineQty();
                 physicalQtyLeft = physicalQtyLeft.subtract(nclineD.getLineQty());
@@ -3872,6 +3878,8 @@ public class NonconformanceService {
                 physicalQty = physicalQtyLeft;
                 physicalQtyLeft = BigDecimal.ZERO;
             }
+            }
+            
             if(checkModifyNclineD(req).isModifiable()) {
                 NclineCls nclineCls = new NclineCls();
                 setFildsInNclineCls(nclineCls, nclineD, physicalQty);
@@ -3902,7 +3910,7 @@ public class NonconformanceService {
                     physicalQty = physicalQtyLeft;
                     physicalQtyLeft = BigDecimal.ZERO;
                 }
-                if (physicalQty.compareTo(BigDecimal.ZERO) > 0 && checkModifyNclineD(req).isModifiable()) {
+                if (physicalQty.compareTo(BigDecimal.ZERO) > 0) {
                     NcSerialCls record = new NcSerialCls();
                     record.setBusinessUnit(ncSerialDisp.getBusinessUnit());
                     record.setLineNumber(ncSerialDisp.getLineNumber());
@@ -4262,7 +4270,7 @@ public class NonconformanceService {
     public boolean hastaskPlan(Nonconform nonconformance, NcTypeHist ncTypeHistObj){
         Set letterWithTaskPlan = nonconformanceTaskDAO.getLetterAndLineByTaskPlan(nonconformance.getBusinessUnit(), nonconformance.getNcsn());
 //        NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(nonconformance.getNcType(), nonconformance.getNcTypeRev(), nonconformance.getBusinessUnit());
-        if(nonconformance.getNcStatus().equals("WPD") || nonconformance.getNcStatus().equals("NEW") || nonconformance.getNcStatus().equals("SPR")){
+        if(nonconformance.getNcStatus().equals("WPD") || nonconformance.getNcStatus().equals("SPR")){
             List<Ncline> nclineList = nonconformanceDAO.getNclines(nonconformance.getNcsn(), nonconformance.getBusinessUnit());
             if(ncTypeHistObj.getApplyTaskPlanToEntireNc().equals("T")){
                 if("T".equals(nclineList.get(0).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(nclineList.get(0).getNcLetter()+"1")){

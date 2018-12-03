@@ -1,4 +1,4 @@
-// LINT_TAG 600D7400D9925E8476A3F65A9200265FD2F75228CE70BB5A6F85BF1920A211AB
+// LINT_TAG 26EFF5F41FB4E90CF0C7670D0A23C48675130135D32603A21106846E767C1DCE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1657,6 +1657,10 @@ public class InspectionService {
             if(inspectionCriteriaDTO.getResultMtsn() != null && inspectionCriteriaDTO.getResultMtsn() != 0){
                 MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP","A",inspectionCriteriaDTO.getResultMtsn());
                 inspectionCriteriaDTO.setResult(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getText());
+            }
+            if(inspectionCriteriaDTO.getInstructionsMTSN() != null && inspectionCriteriaDTO.getInstructionsMTSN() != 0){
+                MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP","A",inspectionCriteriaDTO.getInstructionsMTSN());
+                inspectionCriteriaDTO.setInstructions(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getMemoHtml());
             }
             /**
              * load viewable Attachment, if available
@@ -3803,6 +3807,12 @@ public class InspectionService {
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception {
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         IpCommCritWithText requestData = request.getCritRecord();
+        if(requestData.getInstMtsn() == null){
+            requestData.setInstMtsn(0L);
+        }
+        if(requestData.getReviewCommentsMtsn() == null){
+            requestData.setReviewCommentsMtsn(0L);
+        }
         IpCommCrit ipCommonCriteria = null;
         long ipCommCritPk = 0;
         if(request.isIsUpdating()){
