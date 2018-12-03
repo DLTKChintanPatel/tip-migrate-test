@@ -1,4 +1,4 @@
-// LINT_TAG 6BB0111F749355DA1C831F144158291B7830507D8CEAE1236576E3963BEA6FF9
+// LINT_TAG 2D084AB31B2841DAA71F74A348636D34F401F72A889CF10814C92C15B4D5DB4F
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -20,7 +20,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
         this.$state = $state
-
+        this.gdtPrimaryList = ["~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";" ,"[", "]", "\\"];
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
