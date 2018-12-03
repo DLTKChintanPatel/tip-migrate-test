@@ -211,6 +211,18 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevel;
     }
     
+    public List<SnUpperLevel> getSnUpperLevel(String workOrder, String ulPartRev, String ulPartNumber, BigDecimal ulRev, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnUpperLevel.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("ulPartRev", ulPartRev));
+        cr.add(Restrictions.eq("ulPartNumber", ulPartNumber));
+        cr.add(Restrictions.eq("ulRev", ulRev));
+        List<SnUpperLevel> snUpperLevel = cr.list();
+        return snUpperLevel;
+    }
+    
     public SnUpperLevel getSnUpperLevel(String businessUnit, Long ulsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);

@@ -17,11 +17,20 @@ import java.util.List;
 public class TcBOMUpdateRequestDTO extends BaseRequestDTO{
     private boolean isNew;
     private boolean modKeyData;
+    private boolean updateTraceableConfig;
     private Long copyUlsn;
     private boolean ulMemoTextEdited;
     private String ulMemoText;
     private SnBomUpper upper;
     private List<SnBomLower> lowerList;
+
+    public boolean isUpdateTraceableConfig() {
+        return updateTraceableConfig;
+    }
+
+    public void setUpdateTraceableConfig(boolean updateTraceableConfig) {
+        this.updateTraceableConfig = updateTraceableConfig;
+    }
 
     public boolean isUlMemoTextEdited() {
         return ulMemoTextEdited;

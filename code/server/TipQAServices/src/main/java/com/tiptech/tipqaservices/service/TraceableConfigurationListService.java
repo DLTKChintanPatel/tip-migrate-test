@@ -89,9 +89,12 @@ import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.traceableConfigurationCompleteRequestDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import java.io.IOException;
 
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -1805,13 +1808,12 @@ public class TraceableConfigurationListService {
     public TcBOMResponseDTO updateTraceableBOM(TcBOMUpdateRequestDTO req) throws SQLException, Exception{
         TcBOMResponseDTO response = new TcBOMResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        SnSetup snSetup = snSetupDAO.getSnSetup(req.getBusinessUnit());
         
         if(req.isIsNew()){
             //set defaults
             defaultTcBomCreate(req);
-                     
-            SnSetup snSetup = snSetupDAO.getSnSetup(req.getBusinessUnit());
-
+            
             //Validate Traceable Configuration
             boolean isValid = validateTcBomCreate( req, response, snSetup, buList );
             if (!isValid) {
@@ -1826,7 +1828,9 @@ public class TraceableConfigurationListService {
                 SnBomUpper bomUpperLevel = currentBom.getUpperLevel();
                 //copy defaults over
                 BeanUtils.copyProperties(bomUpperLevel, req.getUpper());
-                //insert memo text update statement
+                if (req.isUlMemoTextEdited()) {
+                    bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("AM", req.getBusinessUnit(), req.getUlMemoText(), bomUpperLevel.getUlBomMtsn()));
+                }
                 
                 //set lower level
                 List<SnBomLower> bomLowerList = new ArrayList<>();
@@ -1838,15 +1842,69 @@ public class TraceableConfigurationListService {
                 itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, null);
                 
             } else {
-                //insert memo text update statement
+                if (req.isUlMemoTextEdited()) {
+                    req.getUpper().setUlBomMtsn(memoService.saveMemoHtml("AM", req.getBusinessUnit(), req.getUlMemoText(), req.getUpper().getUlBomMtsn()));
+                }
                 itemDAO.updateTraceableBom(req.getUpper(), null, null);  
             }
             
         } else {
+            SnBomUpper bomUpperLevel = req.getUpper();
+            List<SnBomLower> bomLowerList = req.getLowerList();
+            updateTcBomRecord(bomUpperLevel, bomLowerList, req.isModKeyData());
+            //get old record to turn inactive
+            SnBomUpper upperOld = itemDAO.getBomUpper(bomUpperLevel.getUlsn(), null, buList);
             
+            if (req.isUlMemoTextEdited()) {
+                bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("AM", req.getBusinessUnit(), req.getUlMemoText(), bomUpperLevel.getUlBomMtsn()));
+            }
+            
+            if(req.isModKeyData()){
+                itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, upperOld);
+            } else { 
+                //defered due to inconsistencies
+//                List<SnUpperLevel> traceConfigUppers = itemDAO.getSnUpperLevel(bomUpperLevel.getWorkOrder(), bomUpperLevel.getUlPartRev(), bomUpperLevel.getUlPartNumber(), bomUpperLevel.getUlRev(), buList);
+//                //check to update trace config
+//                if("P".equals(snSetup.getUpdateConfigFromBom()) && traceConfigUppers != null && traceConfigUppers.size() > 0){
+//                    //prompt
+//                    if(req.isUpdateTraceableConfig()){
+//                        
+//                    }
+//                    
+//                    
+//                } else if ("U".equals(snSetup.getUpdateConfigFromBom()) && traceConfigUppers != null && traceConfigUppers.size() > 0){
+//                    //no prompt
+//                    
+//                } else {
+//                    //dont update any traceable elements or dont traceable elements dont exist so just update BOM
+//                    itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, upperOld);
+//                }
+
+                //defered updateConfigFromBom 
+                itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, upperOld);
+            }
         }
         
         return response;
+    }
+    
+    private void updateTcBomRecord(SnBomUpper bomUpperLevel, List<SnBomLower> bomLowerList, Boolean modifyKeyData) throws SQLException, InvalidParameterException, IOException{
+        bomUpperLevel.setBomRevision(bomUpperLevel.getBomRevision()+1);
+        bomUpperLevel.setDateModified(dateUtils.getCurrentDBDate());
+        bomUpperLevel.setWhoModified(userInfo.getLoginId());
+        //insert memo text update statement
+        if(modifyKeyData){
+            bomUpperLevel.setUlRev(bomUpperLevel.getUlRev().setScale(0, BigDecimal.ROUND_CEILING));
+        } else {
+            bomUpperLevel.setUlRev(bomUpperLevel.getUlRev().add(new BigDecimal(.001)));
+        }
+        for(int i = 0; i < bomLowerList.size(); i++){
+            bomLowerList.get(i).setUlRev(bomUpperLevel.getUlRev());
+            if (bomLowerList.get(i).isMemoTextEdited()) {
+                bomLowerList.get(i).setLlCustMtsn(memoService.saveMemoHtml("AM", bomLowerList.get(i).getBusinessUnit(), bomLowerList.get(i).getMemoText(), bomLowerList.get(i).getLlCustMtsn()));
+            }
+        }
+        
     }
     
     private boolean validateTcBomCreate(TcBOMUpdateRequestDTO req, TcBOMResponseDTO response, SnSetup snSetup, List<String> buList){
