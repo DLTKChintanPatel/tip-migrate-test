@@ -18,7 +18,6 @@ public class GTaskCode extends DomainBase {
      private String taskDesc;
      private Long taskPlanMtsn;
      private long attachGrpTaskPlan;
-     @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
      private String appliesToDM;

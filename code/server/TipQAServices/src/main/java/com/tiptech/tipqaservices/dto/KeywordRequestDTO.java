@@ -15,7 +15,7 @@ import org.apache.commons.lang3.StringUtils;
  */
 public class KeywordRequestDTO extends RequestDTO {
 
-    private long gKeywordPk;
+    private long gkeywordPk;
     private String keyword;
     private String appliesToDm;
     private String businessUnit;
@@ -23,13 +23,15 @@ public class KeywordRequestDTO extends RequestDTO {
     private String rstatus;
     private boolean isDeleted;
 
-    public long getgKeywordPk() {
-        return gKeywordPk;
+    public long getGkeywordPk() {
+        return gkeywordPk;
     }
 
-    public void setgKeywordPk(long gKeywordPk) {
-        this.gKeywordPk = gKeywordPk;
+    public void setGkeywordPk(long gkeywordPk) {
+        this.gkeywordPk = gkeywordPk;
     }
+
+    
 
     public String getKeyword() {
         return keyword;

@@ -58,7 +58,7 @@ public class KeywordController {
     public ResultDTO updateKeyword(@RequestBody KeywordRequestDTO req) {
         ResultDTO response = new ResultDTO();
         try {
-                if (req.getgKeywordPk()== 0) {
+                if (req.getGkeywordPk()== 0) {
                     if (keywordDAO.dmGKeywordCheck(req.getKeyword())!=null) {
                             response.setMessage("DUPLICATE");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);

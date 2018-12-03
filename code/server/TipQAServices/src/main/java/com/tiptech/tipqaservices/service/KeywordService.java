@@ -45,10 +45,10 @@ public class KeywordService {
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GKeyword gKeyword = null;
         boolean isNew = false;
-        if (req.getgKeywordPk() != 0) {
-            gKeyword = keywordDAO.getGKeyword(buList, req.getgKeywordPk(), req.getRstatus());
+        if (req.getGkeywordPk() != 0) {
+            gKeyword = keywordDAO.getGKeyword(buList, req.getGkeywordPk(), req.getRstatus());
         } else {
-            gKeyword = keywordDAO.getGKeyword(buList, req.getgKeywordPk(), null);
+            gKeyword = keywordDAO.getGKeyword(buList, req.getGkeywordPk(), null);
         }
         if (gKeyword == null) {
             gKeyword = new GKeyword();
@@ -77,7 +77,7 @@ public class KeywordService {
         boolean res = keywordDAO.saveKeyword(gKeyword, isNew);
         
         if(res){
-            if(req.getgKeywordPk()!=0){
+            if(req.getGkeywordPk()!=0){
                 if(req.isIsDeleted()){
                     if(req.getRstatus().equals("I")){
                         response.setMessage("RECORD_RE_ACTIVE");
@@ -122,7 +122,7 @@ public class KeywordService {
     public KeywordListResponseDTO deleteGKeywordRecord(KeywordRequestDTO request) throws Exception {
         KeywordListResponseDTO response = new KeywordListResponseDTO();
 
-        List<GKeyword> gKeywordList = keywordDAO.deleteGKeyword(request.getgKeywordPk());
+        List<GKeyword> gKeywordList = keywordDAO.deleteGKeyword(request.getGkeywordPk());
         if (!isNull(gKeywordList) && !gKeywordList.isEmpty()) {
 
             response.setgKeywordList(gKeywordList);
