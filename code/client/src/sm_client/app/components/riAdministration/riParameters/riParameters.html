@@ -43,12 +43,6 @@
 </h4>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="revisionHistory" role="presentation" ui-sref-active="active" >
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.revisionhistory"
-                aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].REVISION_HISTORY}}
-            </a>
-        </li>
         <li id="activationTab" role="presentation" ui-sref-active="active" >
             <a id="tab_2" ng-attr-title="{{vm.vari[0].ACTIVATION}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.activation"
                 aria-controls="tab_disposition" role="tab">
@@ -113,6 +107,12 @@
             <a id="tab_3" ng-attr-title="{{vm.vari[0].REPORT_SETUP}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.reportsetup"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].REPORT_SETUP}}
+            </a>
+        </li>
+        <li id="revisionHistory" role="presentation" ui-sref-active="active" >
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.revisionhistory"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].REVISION_HISTORY}}
             </a>
         </li>
     </ul>

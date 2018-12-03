@@ -1,4 +1,4 @@
-// LINT_TAG 2A420FD8B0301541F54001055706A5B6F50C828C01A7AA1CE6A4EEBC87B33D5E
+// LINT_TAG 9A90EF8D5BDE5B7454AF33F8865299FE278DEB1CBB95BAF5C39A59CB7792C4E3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -97,22 +97,23 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     initializeUILayout() {
-        this.siteCodeList = this.domain.modifiedRiIdentRec.riRecord? this.getSiteCode(this.domain.modifiedRiIdentRec.riRecord.supplier): [];
-        this.getDefaultUIConfig();
-        this.initUISortingOptions();
-        this.assignUILayoutDataSources(this.RIDrawerView);
-        this.assignUILayoutDataSources(this.criticalView);
-        this.assignUILayoutDataSources(this.revisionView);
-        if (this.isFromRiUIConfig) {
-            this.uiConfigSetup(); //Only for Ri Setup
-        }
-        let combinedArrayOfAllSection = [this.RIDrawerView, this.criticalView, this.revisionView];
-        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.loadUILayout().then(()=>{
+            this.initUISortingOptions();
+            this.assignUILayoutDataSources(this.RIDrawerView);
+            this.assignUILayoutDataSources(this.criticalView);
+            this.assignUILayoutDataSources(this.revisionView);
+            let combinedArrayOfAllSection = [this.RIDrawerView, this.criticalView, this.revisionView];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            if (this.isFromRiUIConfig) {
+                this.uiConfigSetup(); //Only for Ri Setup
+            }
+        });
     }
 
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
+        this.setTypeCodes();
     }
 
     activateTypeCodeSetup() {
@@ -123,6 +124,34 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [this.RIDrawerView, this.criticalView, this.revisionView];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateRiSetup);
+    }
+
+    setTypeCodes() {
+        let self = this;
+        self.lookUpUIElementById.siteCode.isLocked = self.domain.riSetup.lockSiteCode == 'T' ? true : false;
+        self.lookUpUIElementById.poNumber.isLocked = self.domain.riSetup.lockPoFld == 'T' ? true : false;
+        self.lookUpUIElementById.lineNumber.isLocked = self.domain.riSetup.lockPoLineFld == 'T' ? true : false;
+        self.lookUpUIElementById.wdsProject.isLocked = self.domain.riSetup.lockProjectFld == 'T' ? true : false;
+        self.lookUpUIElementById.contract.isLocked = self.domain.riSetup.lockContractFld == 'T' ? true : false;
+
+        self.lookUpUIElementById.supplier.validationType = self.domain.riSetup.supplierValidate;
+        self.lookUpUIElementById.poNumber.validationType = self.domain.riSetup.poNumberValidate;
+        self.lookUpUIElementById.commRefNum.validationType = self.domain.riSetup.commCodeValidate;
+        self.lookUpUIElementById.wdsProject.validationType = self.domain.riSetup.projectValidate;
+        self.lookUpUIElementById.contract.validationType = self.domain.riSetup.contractValidate;
+        self.lookUpUIElementById.partGroup.validationType = self.domain.riSetup.partGroupValidate;
+        self.lookUpUIElementById.hostOrderNumber.validationType = self.domain.riSetup.hostOrderNumValidate;
+        self.lookUpUIElementById.factoryCode.validationType = self.domain.riSetup.factoryValidate;
+        self.lookUpUIElementById.programCode.validationType = self.domain.riSetup.programValidate;
+        self.lookUpUIElementById.location.validationType = self.domain.riSetup.locationValidate;
+        self.lookUpUIElementById.warehouse.validationType = self.domain.riSetup.warehouseValidate;
+        self.lookUpUIElementById.supplierPartNumber.validationType = self.domain.riSetup.supplierPartNumValidate;
+        self.lookUpUIElementById.manufacturer.validationType = self.domain.riSetup.manufactrValidate;
+        self.lookUpUIElementById.salesOrderNumber.validationType = self.domain.riSetup.salesOrdNumValidate;
+        self.lookUpUIElementById.salesOrderLineNumber.validationType = self.domain.riSetup.salesOrdLineNumValidate;
+        self.lookUpUIElementById.mfgProcessRef.validationType = self.domain.riSetup.manProcessRefValidate;
+        self.lookUpUIElementById.mfgPartNumber.validationType = self.domain.riSetup.manPartNumValidate;
+        self.lookUpUIElementById.partFamily.validationType = self.domain.riSetup.partFamilyValidate;
     }
 
     updateRiSetup(scope) {
@@ -155,18 +184,20 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     loadUILayout() {
+        this.siteCodeList = this.domain.modifiedRiIdentRec.riRecord? this.getSiteCode(this.domain.modifiedRiIdentRec.riRecord.supplier): [];
         let self = this;
         this.getDefaultUIConfig();
         let params = {
             "loginId": this.userData.loginId,
             "screenName": this.name,
-            "typeCode": null,
-            "typeRev": null,
+            "typeCode": 'RI',
+            "typeRev": Number.MAX_SAFE_INTEGER, // TODO: Assuming we always wants the latest revision
             "businessUnit": this.userData.businessUnit
         };
-        super.loadUILayout(params).then(result => {
+        return super.loadUILayout(params).then(result => {
             if (result && angular.isString(result.layoutObject)) {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
+                this.domain.uiLayout = result;
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
                     let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.RIDrawerView, uiLayoutObj.revisionView, uiLayoutObj.criticalView]);
@@ -186,59 +217,40 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
-            this.assignViewDataSources(this.RIDrawerView, this.revisionView, this.criticalView);
-            let combinedArrayOfAllSection = [this.RIDrawerView, this.revisionView, this.criticalView];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            if (this.isFromRiUIConfig) {
-                this.uiConfigSetup(); //Only for NcType maintenance
-            }
         });
     }
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        let params = {
-            riSetup: this.domain.riSetup,
-            commentsText: this.domain.riSetup.commentsText,
-            pageHeaderText: this.domain.riSetup.pageHeaderText,
-            pageFooterText: this.domain.riSetup.pageFooterText,
+        let typeCode = 'RI';
+        let typeRev = this.domain.uiLayout.typeRev + 1; // TODO: Assuming response contains typeRev
+        let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
+        let revisionView = this.getViewWithoutDataSources(this.revisionView);
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+
+        let uiLayout = {
+            "RIDrawerView": RIDrawerView,
+            "revisionView": revisionView,
+            "criticalView": criticalView,
         };
-        this.dataService.saveRiSetup(params).then(res => {
-            let data = res.data;
-            if(data.message) {
-                let message = this.vari[0][data.message] ? this.vari[0][data.message]: data.message;
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+
+        let params = {
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": typeCode,
+            "typeRev": typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let typeCode = null; // TODO:
-                let typeRev = null; // TODO:
-                let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
-                let revisionView = this.getViewWithoutDataSources(this.revisionView);
-                let criticalView = this.getViewWithoutDataSources(this.criticalView);
-
-                let uiLayout = {
-                    "RIDrawerView": RIDrawerView,
-                    "revisionView": revisionView,
-                    "criticalView": criticalView,
-                };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
-
-                params = {
-                    "loginId": this.userData.loginId,
-                    "screenName": this.name,
-                    "typeCode": typeCode,
-                    "typeRev": typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        
-                    }
-                });
+                this.domain.uiLayout.typeRev++;
+                this.domain.uiLayout.uiLayoutObj = uiLayoutString;
             }
         });
     }

@@ -1,8 +1,8 @@
-// LINT_TAG 28EF03F54FD2BA40E007A12C18E959A395D6FB357CF7E79C67293C85E6922DDA
+// LINT_TAG BC5BDE99C86D4BD8EE4F956590A6DC395E3393EB9BF49278D4A00DA34E3E8A4
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
-
+import { openPersonApprovalGroupModal } from "../../../common/reassigneeFindForm/reassigneeFindForm.controller";
 class CriteriaController extends RiParametersController {
     constructor(criteriaService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
         super("criteria", criteriaService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
@@ -36,6 +36,14 @@ class CriteriaController extends RiParametersController {
         this.commGrpOrdOptions = [1, 2, 3, 4];
         this.pgrpGrpOrdOptions = [1, 2, 3, 4];
         this.clauseGrpOrdOptions = [1, 2, 3, 4];
+    }
+
+    openPersonApprovalGroupModal(){
+        openPersonApprovalGroupModal(this,'RI',true,false);
+    }
+
+    approvalGroupFindFormGridClickOK(data) {
+        this.domain.currentSelectedRevision.approvalGroup = data.apprGrp;
     }
 
 }

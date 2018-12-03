@@ -1,4 +1,4 @@
-// LINT_TAG 900B8E017640CFCC3E290F3FDDA18FF2B09852FA1101938190A98D7249691A8D
+// LINT_TAG ED049B69F36D0D93C60C36E93DE1A2D1C29EE5FA541088A4EE811B012852A4D7
 'use strict';
 import $log from 'hlog';
 
@@ -52,6 +52,9 @@ class ReceivingInspectionDomain {
         };
         this.savedDataConfirmMsgs = [];
         this.suffixFocusId = '';
+        this.uiLayout = {
+            typeRev: 1 // Default for new configuration
+        };
 
         // Criteria Tab
         this.RICriteriaListData = [];
