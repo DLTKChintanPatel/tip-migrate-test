@@ -1,4 +1,4 @@
-// LINT_TAG C150B354C513367039DB3045B8AE0F4135B31CD8654A11778966337765045D56
+// LINT_TAG 89B5A770711F65D4D8B9E6E2F32312985B7C5B369F1C5770D34DF62F646F8B58
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -314,10 +314,15 @@ class acSecurityGroupNcTypeRelController extends acSecurityGroupController {
             $.each( columns, function ( index, col ) {
                 if(col.dataField === 'ncType'){
                     col.lookup = {
-                        "dataSource": self.ncTypeList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.ncTypeList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr": 'typeCode',
                         "displayExpr": 'typeCode'
-                    };
+                    }
                 }
             } );
         };

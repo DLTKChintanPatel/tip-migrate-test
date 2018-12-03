@@ -1,4 +1,4 @@
-// LINT_TAG CF9355094358CBFF27E8C8861129346A94AAF26391272A61A5DC99B10C96D0C2
+// LINT_TAG 32C52E67D256F128F58AE101992EAE960C3DEF5A181E486187BAC4A18160EB07
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -314,7 +314,12 @@ class acSecurityGroupSprTypeRelController extends acSecurityGroupController {
             $.each( columns, function ( index, col ) {
                 if(col.dataField === 'sprType'){
                     col.lookup = {
-                        "dataSource": self.sprTypeList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.sprTypeList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr": 'typeCode',
                         "displayExpr": 'typeCode'
                     };

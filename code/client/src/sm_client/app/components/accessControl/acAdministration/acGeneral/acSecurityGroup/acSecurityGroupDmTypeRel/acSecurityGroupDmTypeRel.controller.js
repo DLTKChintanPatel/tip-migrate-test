@@ -1,4 +1,4 @@
-// LINT_TAG D5687A91A816F841290F564EED130DBEF520B109F23B27A3EDE95DC5624F6A85
+// LINT_TAG 7E219D5ACFAA110C1A19CDB3B57393B3E48F33BD8A6B987C0457B88CD3E4C616
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -306,7 +306,12 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
             $.each( columns, function ( index, col ) {
                 if(col.dataField === 'dmTypeCode'){
                     col.lookup = {
-                        "dataSource": self.dmTypeCodeList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.dmTypeCodeList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr": 'dmTypeCode',
                         "displayExpr": 'dmTypeCode'
                     };

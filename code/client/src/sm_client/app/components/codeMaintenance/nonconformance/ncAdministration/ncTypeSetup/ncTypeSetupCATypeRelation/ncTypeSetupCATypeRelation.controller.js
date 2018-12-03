@@ -1,4 +1,4 @@
-// LINT_TAG C80AFE0C7DBFEAEA3D6A252D23F36EF7A7A5ABCB41A89CE1E7DE2A7714D03DCF
+// LINT_TAG 46D5B6C89B8AE80D168A1FC6A05D3DD2C78F26EA8D8DBACACB7D0DC9411F0D8D
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -129,7 +129,12 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
             $.each( columns, function ( index, col ) {
                 if(col.dataField === 'type'){
                     col.lookup = {
-                        "dataSource": self.caTypeList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.caTypeList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr": 'type',
                         "displayExpr": 'type'
                     };
