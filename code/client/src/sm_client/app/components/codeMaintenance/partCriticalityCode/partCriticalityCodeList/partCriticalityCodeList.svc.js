@@ -1,4 +1,4 @@
-// LINT_TAG 3ABF6985356D814B30C00F1049B0F234FBA05CE9A56A0795CF1BB22A465E6772
+// LINT_TAG 95E4EA2A26D9322AF35DFE897C941ABA3E405FBFA58F00C33BEB959B9767F06A
 'use strict';
 
 class PartCriticalityCodeListService {
@@ -10,12 +10,12 @@ class PartCriticalityCodeListService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'findingCode',
+                dataField: 'partCriticalityCode',
                 caption: lang.PART_CRITICALITY
             },
             {
                 alignment: 'center',
-                dataField: 'findingCodeDesc',
+                dataField: 'partCriticalityDesc',
                 caption: lang.DESCRIPTION
             },
             {

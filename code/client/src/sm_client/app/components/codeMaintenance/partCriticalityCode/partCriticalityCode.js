@@ -1,4 +1,4 @@
-// LINT_TAG 785F70F87A7CF9499D006C9E4387E235B20B39C473EAD74962AE77B6CF7BC7AA
+// LINT_TAG 404CC87C7EE54AD854D1F596154C3816BF42CAFB8C428E9580ED23F313A80383
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -27,7 +27,7 @@ let partCriticalityCode = angular.module('partCriticalityCode', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.partcriticalitycode', {
+            .state('app.codemaintenance.partcriticalitycode', {
                 abstract: true,
                 url: '/partcriticalitycode',
                 template: '<partcriticalitycode></partcriticalitycode>'

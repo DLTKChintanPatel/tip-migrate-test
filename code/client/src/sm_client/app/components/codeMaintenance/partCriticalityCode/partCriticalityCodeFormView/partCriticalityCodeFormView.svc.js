@@ -1,4 +1,4 @@
-// LINT_TAG F346C9E0E8052031A3A2891DB3CFFB8EE8137D7B43774AF4C9B74F2167B980BD
+// LINT_TAG 348CEF8E118589B46FD97994EA9879725F9852748AFDEC3DE0C2A0E71350D466
 'use strict';
 
 class PartCriticalityCodeFormViewService {
@@ -6,8 +6,8 @@ class PartCriticalityCodeFormViewService {
         this.dataService = dataService;
     }
     
-    saveOrUpdateRecordPartCriticalityCode(params) {
-        return this.dataService.saveOrUpdateFindingCode(params).then(result => result.data);
+    saveOrUpdatePartCriticality(params) {
+        return this.dataService.saveOrUpdatePartCriticality(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

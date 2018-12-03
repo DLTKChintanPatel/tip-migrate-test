@@ -4,23 +4,23 @@
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
-                    <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.queryData.findingCode" capitalize="true"/>
+                    <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.query.partCriticalityCode" capitalize="true"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.findingCodeDesc"/>
+                    <input type="text" class="form-control" ng-model="vm.domain.query.partCriticalityDesc"/>
                 </div>
             </div>
         </div>
         <div class="col-sm-6">
             <div class="pull-right">
                 <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.queryData.active" class="dx-check-box-font-fix"></div>
+                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.query.active" class="dx-check-box-font-fix"></div>
                 </label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.query()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

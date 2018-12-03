@@ -1,11 +1,11 @@
-// LINT_TAG BA3D47291EC3712556F63D596FB3AEAC495E57CFD6F4010D3EECC8D3A2BD4B6
+// LINT_TAG E40F7AF42F86C0E5B35958F5299CDDD4B22BC5555C73E75BBF156868E6EC4F6C
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
+import CodeMaintenanceController from '../codeMaintenance.controller';
 
-class FindingCodeController extends ComponentController {
+class FindingCodeController extends CodeMaintenanceController {
     constructor(name, findingCodeService, dataService, $state, findingCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, findingCodeDomain, $state, $stateParams, $q, $scope);
         this.findingCodeService = findingCodeService;
         this.dataService = dataService;
         this.$state = $state;
@@ -15,7 +15,7 @@ class FindingCodeController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        if(!this.$state.previousState.name.includes("app.findingcode")){
+        if(!this.$state.previousState.name.includes("app.codemaintenance.findingcode")){
             this.domain.clear();
         }
         console.log("FindingCode:", this);
@@ -131,8 +131,8 @@ class FindingCodeController extends ComponentController {
     createNewFindingCode() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
-        this.Scope.$broadcast('SAVE_FINDING_CODE_CHANGES');
-        this.$state.go('app.findingcode.findingcodeformview');
+        this.Scope.$broadcast('FINDING_CODE_RECORD_CHANGED');
+        this.$state.go('app.codemaintenance.findingcode.findingcodeformview');
     }
 
     cancelChanges() {

@@ -1,4 +1,4 @@
-// LINT_TAG 367E9B40E18EB493289924F93E53A3FF50FF8DDEE693BFDA210A58F94637F901
+// LINT_TAG 937C65E3C9C09ECAF60EE77B37EF6793D1B28C9E443A910250B9B41D096C91E9
 'use strict';
 import $log from 'hlog';
 import PartCriticalityCodeController from '../partCriticalityCode.controller'
@@ -49,7 +49,7 @@ class PartCriticalityCodeFormViewController extends PartCriticalityCodeControlle
 
     validationCheck(){
         let isValid = true;
-        if(!this.record.findingCode) {
+        if(!this.record.partCriticalityCode) {
             isValid = false;
             let warningMessage = this.vari[0].PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING : "PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING";
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
@@ -57,7 +57,7 @@ class PartCriticalityCodeFormViewController extends PartCriticalityCodeControlle
                     $("#partCriticality").focus();
                 }
             });
-        } else if(!this.record.findingCodeDesc) {
+        } else if(!this.record.partCriticalityDesc) {
             isValid = false;
             let warningMessage = this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING : "PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING";
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
@@ -75,28 +75,28 @@ class PartCriticalityCodeFormViewController extends PartCriticalityCodeControlle
             return;
         }
         let params = {
-            findingCode: {
+            partCriticality: {
                 ...this.record
             },
             businessUnit: this.record.businessUnit,
             isNew: this.domain.newRecord
         };
 
-        this.partCriticalityCodeFormViewService.saveOrUpdateRecordPartCriticalityCode(params).then(data => {
+        this.partCriticalityCodeFormViewService.saveOrUpdatePartCriticality(params).then(data => {
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 $("#partCriticality").focus();
-            } else if (data.findingCode){
-                this.domain.currentSelectedRecord = data.findingCode;
-                let index = this.domain.originalGridData.findIndex(item => item.GFindingCodesPk == this.domain.currentSelectedRecord.GFindingCodesPk);
+            } else if (data.partCriticality){
+                this.domain.currentSelectedRecord = data.partCriticality;
+                let index = this.domain.originalGridData.findIndex(item => item.gpartCriticalityPk == this.domain.currentSelectedRecord.gpartCriticalityPk);
                 if(index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
-                index = this.domain.originalGridDataResults.findIndex(item => item.GFindingCodesPk == this.domain.currentSelectedRecord.GFindingCodesPk);
+                index = this.domain.originalGridDataResults.findIndex(item => item.gpartCriticalityPk == this.domain.currentSelectedRecord.gpartCriticalityPk);
                 if(index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
