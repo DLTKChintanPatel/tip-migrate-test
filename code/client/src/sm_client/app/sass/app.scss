@@ -4090,6 +4090,15 @@ input[type=checkbox], input[type=radio] {
   line-height: normal;
   margin-right: 10px;
 }
+
+@font-face {
+  font-family: 'verisurfgdt';
+  src: url('../fonts/verisurf-webfont.woff2') format('woff2'),
+       url('../fonts/verisurf-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
 //.form-group {
 //  position: relative;
 //  display: flex;

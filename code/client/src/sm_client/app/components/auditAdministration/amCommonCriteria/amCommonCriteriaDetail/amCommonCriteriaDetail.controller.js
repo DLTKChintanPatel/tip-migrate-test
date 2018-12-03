@@ -1,4 +1,4 @@
-// LINT_TAG DB72E568729D6709E7BC762B26B914EA241EFADA5EB081B2B2CC0B06008F0A5
+// LINT_TAG 7DFD8262B152BC16F4F27D601538C698DAB7860FBC457A2157A98AEFC2D581F6
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -167,6 +167,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     
 
     loadInstructionMemoText () {
+        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
@@ -188,6 +189,8 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
                     deferred.resolve();
                 } );
         } else {
+            this.amcommoncriteriadomain.memoText = '';
+            this.amcommoncriteriadomain.memoTextEdited = false;
             deferred.resolve();
         }
 
@@ -289,6 +292,8 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.updateHeaderInfo( this.critRecord );
         this.updateButtons();
         this.dataChanged();
+        this.amcommoncriteriadomain.memoText = '';
+        this.amcommoncriteriadomain.memoTextEdited = true;
     }
 
     convertToDecimalPlaces ( fieldValue ) {
@@ -336,12 +341,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         };
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
-        gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );

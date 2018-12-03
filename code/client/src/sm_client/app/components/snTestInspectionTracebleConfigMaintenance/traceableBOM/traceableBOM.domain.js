@@ -1,4 +1,4 @@
-// LINT_TAG 61120D30D5091AA7D34C6A674AC0E7997ADC9C7C7263E73B5EBC24500F8B0092
+// LINT_TAG C918DC51BC498EFA22C3560159B26AE26EA58929544679095C1C42C1A2447F76
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,7 @@ class TraceableBOMDomain {
         this.savedIsScreenReadOnly = false;
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = {};
+        this.traceableBOMUpperGridData = [];
         this.query = {}
     }
 

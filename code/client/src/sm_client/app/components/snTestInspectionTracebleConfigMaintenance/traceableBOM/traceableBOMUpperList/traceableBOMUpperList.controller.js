@@ -1,4 +1,4 @@
-// LINT_TAG DEFE54904DBB1D8E761715C8677DF4E728CD61D3F26EFC188A40A7209CB2A364
+// LINT_TAG 8AC236FA34C0D658AC07D5DBA5A63D8DCBBA385D8D06BAE55991138AC9861FC
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -26,9 +26,12 @@ class TraceableBOMUpperListController extends TraceableBOMController {
         this.traceableBOMUpperListService = traceableBOMUpperListService;
         this.traceableBOMUpperListGridContainer = this.enums.TRACEABLE_BOM_UPPER_LIST_GRID_CONTAINER;
         this.traceableBOMUpperListGenericName = this.enums.TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME;
-        this.traceableBOMUpperHistoryGridContainer = this.enums.TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER;
-        this.traceableBOMUpperHistoryGenericName = this.enums.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME;
         this.userData = this.dataService.getUser().getUserData();
+
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            store: this.domain.traceableBOMUpperGridData.slice(),
+            paginate: false
+        })
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "traceableBOMUpperList tip:logout" );
@@ -43,6 +46,8 @@ class TraceableBOMUpperListController extends TraceableBOMController {
                 this.springlogout();
             }
         } );
+
+        $scope.$on('TRACEABLE_BOM_RECORD_CHANGED', this.changeSelectedRow.bind(this));
 
         this.loadData();
     }
@@ -123,8 +128,9 @@ class TraceableBOMUpperListController extends TraceableBOMController {
             } else {
                 this.domain.currentSelectedRecord = e.data
                 this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.traceableBOMUpperListGridData.indexOf(e.data);
                 this.changeSelectedRow();
+                setTimeout(this.loadTraceableConfiguration.bind(this), 350);
             }
         };
 
@@ -134,6 +140,26 @@ class TraceableBOMUpperListController extends TraceableBOMController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.traceableBOMUpperListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+    loadTraceableConfiguration () {
+        const params = {
+            ulsn: this.domain.currentSelectedRecord.ulsn,
+            partNumber: this.domain.currentSelectedRecord.ulPartNumber,
+            rev: this.domain.currentSelectedRecord.ulRev,
+            businessUnit: this.userData.businessUnit
+        };
+
+        return this.traceableBOMUpperListService.getTraceableConfiguration(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] || data.message;
+                angular.element('#traceableBOMUpperListWarningMessage').modal('show');
+            } else {
+                this.domain.currentTraceableBOMConfig = data;
+                Object.assign(this.domain.currentSelectedRecord, data.upperLevel);
+                this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
+            }
+        });
     }
 }
 

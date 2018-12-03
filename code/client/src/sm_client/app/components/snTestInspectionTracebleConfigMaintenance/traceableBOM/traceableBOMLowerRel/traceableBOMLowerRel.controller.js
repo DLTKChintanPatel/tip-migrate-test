@@ -1,4 +1,4 @@
-// LINT_TAG 2F31F2BCED6D0E26DF390495249DE6B286683031F8C3214DB901C9A9EE47355B
+// LINT_TAG FC988E5680F5DE40919E3F4509D5F50C63CF44C32CB4FB7CC4B3C6B3437DFBED
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -26,8 +26,6 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         this.traceableBOMLowerRelService = traceableBOMLowerRelService;
         this.traceableBOMLowerRelGridContainer = this.enums.TRACEABLE_BOM_LOWER_REL_GRID_CONTAINER;
         this.traceableBOMLowerRelGenericName = this.enums.TRACEABLE_BOM_LOWER_REL_GRID_GENERIC_NAME;
-        this.traceableBOMLowerHistoryGridContainer = this.enums.TRACEABLE_BOM_LOWER_HISTORY_GRID_CONTAINER;
-        this.traceableBOMLowerHistoryGenericName = this.enums.TRACEABLE_BOM_LOWER_HISTORY_GRID_GENERIC_NAME;
         this.userData = this.dataService.getUser().getUserData();
 
         $scope.$on( 'tip:logout', () => {

@@ -1,4 +1,4 @@
-// LINT_TAG AEB517635D2CB260B6106EEE9F6D0B3150CED0F9631084EF8F91BFD2BDF95F6A
+// LINT_TAG E15272441166C8633B9DB3D5B223C3EA762367D17E839C25DE8A5397CB207718
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -61,6 +61,8 @@ import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from  './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
 import action from './action/action';
+import findingCode from './findingCode/findingCode';
+import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 import 'angular-ui-sortable';
 
 
@@ -114,7 +116,9 @@ let codemaintenance = angular.module('app.codemaintenance', [
         stockRoom.name,
         stockRoomLocation.name,
         repair.name,
-        action.name
+        action.name,
+        findingCode.name,
+        partCriticalityCode.name
         //dmTaskCode.name
         
         

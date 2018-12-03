@@ -1,4 +1,4 @@
-// LINT_TAG 92772E28B58AAB6DB02788BF9EDBD9C3A2FAD4C7AC7530B84B94FC26D4DBDF2C
+// LINT_TAG C574A0FFA6BA5D9D14B128522DD5576B23F67F439BAC409248C49CD6DDE71BDD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -379,7 +379,10 @@ class ReassigneeFindFormController{
             else if(fromModuleScreen == "APPROVAL_FIND_FORM") {
                 angular.element('#findAssigneeModel').modal('hide');
                 parentScope.approvalGroupClickOk(assigneeRowData);
-            } 
+            } else if (fromModuleScreen == 'RI') {
+                parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
+                angular.element('#findAssigneeModel').modal('hide');
+            }
             else {
                 if(this.newWhoResp){
                     this.isNewAssigneeValid = true;
@@ -502,6 +505,9 @@ export function openReassignModal(parentType, pageScope, fromModule) {
             $('#commentSection').hide();
             break;
         case "SI":
+            $('#commentSection').hide();
+            break;
+        case "RI":
             $('#commentSection').hide();
             break;
         default:

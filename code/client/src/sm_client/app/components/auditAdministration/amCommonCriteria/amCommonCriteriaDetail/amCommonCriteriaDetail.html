@@ -25,7 +25,7 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
-            <input type="text" ng-model="vm.critRecord.critCodeOrder" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
+            <input type="number" ng-model="vm.critRecord.critCodeOrder" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -35,7 +35,16 @@
         </div>
         <div class="col-md-3">
             <div style="margin-top:14px">
-                <label><input type="checkbox" ng-model="vm.critRecord.passFailRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].PASS_OR_FAIL_REQUIRED}}</label>
+                <label>
+                    <input type="checkbox" 
+                        ng-model="vm.critRecord.passFailRequired" 
+                        ng-true-value="'T'" 
+                        ng-false-value="'F'" 
+                        ng-change="vm.dataChanged()"
+                        ng-disabled="vm.isScreenReadOnly"
+                    > 
+                    {{vm.vari[0].PASS_OR_FAIL_REQUIRED}}
+                </label>
             </div>
         </div>
     </div>
@@ -74,15 +83,15 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM }}</label>
-                        <input type="text" ng-model="vm.critRecord.minScore" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly/>                
+                        <input type="number" ng-model="vm.critRecord.minScore" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
                     </div>
                     <div class="col-sm-4">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM }}</label>
-                        <input type="text" ng-model="vm.critRecord.maxScore" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly/>                
+                        <input type="number" ng-model="vm.critRecord.maxScore" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
                     </div>
                     <div class="col-sm-4">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].WEIGHT}}">{{vm.vari[0].WEIGHT }}</label>
-                        <input type="text" ng-model="vm.critRecord.weight" ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly/>                
+                        <input type="number" ng-model="vm.critRecord.weight" ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
                     </div>
                 </div>       
             </div>
@@ -94,7 +103,10 @@
                 <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span ng-show="vm.element.isRequired" class="required">*</span>
                 <!-- <textarea id="" name="" maxlength="{{vm.element.maxlength}}" ng-model="vm.criteriaInsreuctionText" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" style="height:83px"  ng-disabled="vm.isReadOnly" ></textarea> -->
-                <div id="instructionsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.domain.memoText"></div>
+                <div id="instructionsMemo" contenteditable="false" class="form-control input-md" style="overflow:auto;resize:both;height:150px" 
+                    ng-model="vm.domain.memoText"
+                    ng-disabled="vm.isScreenReadOnly"
+                ></div>
             </div>
         </div>
         <div class="row">

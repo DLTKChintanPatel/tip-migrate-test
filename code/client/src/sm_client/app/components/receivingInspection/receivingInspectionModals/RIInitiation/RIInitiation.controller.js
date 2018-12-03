@@ -1,4 +1,4 @@
-// LINT_TAG 6C3160F8AECBC52957A149C821C0E2F5E9F752BF3C25B9B5B1259A350B83B0
+// LINT_TAG 7527CF11300271CDC816265DE099C0902D5082B3518865B77406AEAF0FEEC972
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -227,7 +227,7 @@ class RIInitiationController extends ReceivingInspectionController {
                 "displayLabelID": "SITE_CODE",
                 "isVisible": true,
                 "isReadOnly": this.isFieldsReadOnly || this.domain.riSetup.lockSiteCode == 'T',
-                "isRequired": this.domain.riSetup.supplierValidate == 'V' && this.domain.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
+                "isRequired": this.domain.riSetup.supplierValidate == 'V' && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
                 "drawRedBorder": this.domain.drawRedBorderRiIdent['siteCode'],
                 "dataSourceName": "inspectionParams",
                 "maxlength": 255,

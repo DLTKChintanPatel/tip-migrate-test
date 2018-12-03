@@ -6,10 +6,8 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SAMPLE_METHOD}}</label>
-                        <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.sampMthdDflt" ng-change="vm.valueChanged()" /><span
-                            ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.sampMthdDflt" class="form-control"
+                            ng-options="type for type in vm.sampMthdDfltOptions"></select>
                     </div>
                 </div>
                 <div class="row" style="">
@@ -22,10 +20,8 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].INSPECTION_LEVEL}}</label>
-                        <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.inspLevelDflt" ng-change="vm.valueChanged()" /><span
-                            ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.inspLevelDflt" class="form-control"
+                            ng-options="type for type in vm.inspLevelDfltOptions"></select>
                     </div>
                 </div>
             </fieldset>
@@ -60,10 +56,8 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SAMPLE_METHOD}}</label>
-                        <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.asSampMthdDflt" ng-change="vm.valueChanged()" /><span
-                            ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.asSampMthdDflt" class="form-control"
+                            ng-options="type for type in vm.asSampMthdDfltOptions"></select>
                     </div>
                 </div>
                 <div class="row" style="">
@@ -76,10 +70,8 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].INSPECTION_LEVEL}}</label>
-                        <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.riDfltInspLevel" ng-change="vm.valueChanged()" /><span
-                            ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.riDfltInspLevel" class="form-control"
+                            ng-options="type for type in vm.riDfltInspLevelOptions"></select>
                     </div>
                 </div>
                 <div class="row has-feedback" style="">

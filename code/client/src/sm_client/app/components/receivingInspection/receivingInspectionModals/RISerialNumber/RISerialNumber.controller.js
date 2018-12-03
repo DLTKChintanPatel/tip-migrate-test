@@ -1,4 +1,4 @@
-// LINT_TAG 9886FAC0FB14C5525FDDC698D022C48A2621C820B8F1B1723099DC7B46F4F291
+// LINT_TAG ADAD02E8B457A7937A7158ED87CB8CEC77D9FBCF87B359DD4C6C1511CF1139A4
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -102,7 +102,8 @@ class RISerialNumberController extends ReceivingInspectionController {
                 let serialsList = data.data.serialNumbers;
                 this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
                     return {
-                        serialNumber: row
+                        beginningSn: row,
+                        endingSn: this.serialNumberParams.endingSerial,
                     };
                 }));
                 this.serialNumberParams.numberOfSn = this.RISerialData.length;

@@ -1,4 +1,4 @@
-// LINT_TAG F5089CF9C42508DBEE87FD6F933B60CCAB807839FC2BD142A96BEF90306F80A1
+// LINT_TAG A36A7E879D7D47050D415342B2CC097F5A1222BC5BA40F9A6FF9063815CA2D93
 'use strict';
 
 class Enums {
@@ -203,7 +203,9 @@ class Enums {
             "ITEMMASTER": 1,
             "BUYER":      2,
             "PLANNER":    3,
-            "SUPERVISOR": 4
+            "SUPERVISOR": 4,
+            "PARTNUMBER": 5,
+            "WORKORDER":  6
         };
 
         //MasterData > Data Segment
@@ -520,6 +522,14 @@ class Enums {
         // MD Code Maintenance Action Code
         this.ACTION_LIST_GRID_CONTAINER = "actionGridContainer";
         this.ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName";
+
+        //Finding Code
+        this.FINDING_CODE_GRID_CONTAINER = "findingCodeGridContainer";
+        this.FINDING_CODE_GRID_GENERIC_NAME = "findingCodeGridGenericName";
+
+        //Part Criticality Code
+        this.PART_CRITICALITY_CODE_GRID_CONTAINER = "partCriticalityCodeGridContainer";
+        this.PART_CRITICALITY_CODE_GRID_GENERIC_NAME = "partCriticalityCodeGridGenericName";
     }
 }
 
