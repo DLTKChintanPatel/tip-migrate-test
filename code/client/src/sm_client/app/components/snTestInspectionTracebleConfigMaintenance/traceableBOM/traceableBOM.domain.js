@@ -27,6 +27,7 @@ class TraceableBOMDomain {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
+        this.ulMemoTextEdited = false;
     }
 
     dumpToLog () {
