@@ -58,7 +58,7 @@ class AssetCategoryController extends CodeMaintenanceController {
             status: "A"
         }
 
-        this.saveUpdateAssetCategory(params)
+       /* this.saveUpdateAssetCategory(params)
             .then(data => {
                 $log.info('saveUpdateAssetCategory: ', data);
                 if (data.message) {
@@ -73,7 +73,31 @@ class AssetCategoryController extends CodeMaintenanceController {
                         this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
                     }
                     this.domain.currentSelectedRecord.category = data.category;
-                    this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;                    
+                    this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
+                    category.vm.domain.viewOnly;
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                }
+
+            });*/
+
+            this.saveUpdateAssetCategory(params)
+            .then(data => {
+                $log.info('saveUpdateAssetCategory: ', data);
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessAssetCategoryFormView').modal('show');
+                } else {
+                    if (this.domain.newRecord == true) {
+                        this.domain.originalGridData.push(data.assetRecord);
+                        this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
+                    } else {
+                        this.domain.originalGridData[this.domain.currentRecordIndex].category   = data.category;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].categoryDesc   = data.categoryDesc;
+                    }
+                    this.domain.currentSelectedRecord.category = data.category;
+                    this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
+                     this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
