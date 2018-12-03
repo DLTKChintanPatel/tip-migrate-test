@@ -35,7 +35,16 @@
         </div>
         <div class="col-md-3">
             <div style="margin-top:14px">
-                <label><input type="checkbox" ng-model="vm.critRecord.passFailRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].PASS_OR_FAIL_REQUIRED}}</label>
+                <label>
+                    <input type="checkbox" 
+                        ng-model="vm.critRecord.passFailRequired" 
+                        ng-true-value="'T'" 
+                        ng-false-value="'F'" 
+                        ng-change="vm.dataChanged()"
+                        ng-disabled="vm.isScreenReadOnly"
+                    > 
+                    {{vm.vari[0].PASS_OR_FAIL_REQUIRED}}
+                </label>
             </div>
         </div>
     </div>
@@ -94,7 +103,10 @@
                 <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span ng-show="vm.element.isRequired" class="required">*</span>
                 <!-- <textarea id="" name="" maxlength="{{vm.element.maxlength}}" ng-model="vm.criteriaInsreuctionText" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" style="height:83px"  ng-disabled="vm.isReadOnly" ></textarea> -->
-                <div id="instructionsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.domain.memoText"></div>
+                <div id="instructionsMemo" contenteditable="vm.isScreenReadOnly" class="form-control input-md" style="overflow:auto;resize:both;height:150px" 
+                    ng-model="vm.domain.memoText"
+                    ng-disabled="vm.isScreenReadOnly"
+                ></div>
             </div>
         </div>
         <div class="row">
