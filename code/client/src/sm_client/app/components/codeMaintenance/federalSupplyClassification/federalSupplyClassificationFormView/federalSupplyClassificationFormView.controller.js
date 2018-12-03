@@ -37,7 +37,7 @@ class FederalSupplyClassificationFormViewController extends FederalSupplyClassif
             }else{
                 self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#federalSupplyClassification').focus(); }, 500);
+                    setTimeout(() => { $('#fedSupplyClass').focus(); }, 500);
                 }
                 angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');
             }

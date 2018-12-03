@@ -35,7 +35,7 @@ class AssetLimitationFormViewController extends AssetLimitationController {
             if(self.record.toolLimitationCode && self.record.toolLimitationCode != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].ENTER_LIMITATION_CODE;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#toolLimitationCode').focus(); }, 500);
                 }

@@ -28,7 +28,7 @@ class AssetCategoryQueryController extends AssetCategoryController {
         let params = {
             category: this.domain.queryData.category,
             categoryDesc: this.domain.queryData.categoryDesc,
-            status: this.domain.status == true ? "A" : "I",
+            status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
            
         };

@@ -90,12 +90,12 @@ class FederalSupplyCodeListController extends FederalSupplyCodeController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'fedSupplyCode;',
+               dataField: 'fedSupplyCode',
                caption: lang.FEDERAL_SUPPLY_CODE
            }, 
            {            
                 alignment: 'center',
-                dataField: 'fedSupplyCode;Desc',
+                dataField: 'fedSupplyCodeDesc',
                 caption: lang.DESCRIPTION
 
            }

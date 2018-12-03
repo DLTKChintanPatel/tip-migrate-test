@@ -90,7 +90,7 @@ class AssetLimitationListController extends AssetLimitationController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'toolLimitationCode;',
+               dataField: 'toolLimitationCode',
                caption: lang.ASSET_LIMITATION
            }, 
            {            
@@ -101,7 +101,7 @@ class AssetLimitationListController extends AssetLimitationController {
            },
            {            
             alignment: 'center',
-            dataField: 'businessUnit;',
+            dataField: 'businessUnit',
             caption: lang.BUSINESS_UNIT
 
         }

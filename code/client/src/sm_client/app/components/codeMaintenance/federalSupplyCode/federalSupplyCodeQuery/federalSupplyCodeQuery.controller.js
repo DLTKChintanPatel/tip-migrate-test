@@ -33,6 +33,7 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
         };
         this.listFederalSupplyCode( params )
             .then( data => {
+                debugger;
                 $log.info( 'listFederalSupplyCode: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

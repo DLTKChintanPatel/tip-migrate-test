@@ -55,8 +55,9 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
             //federalSupplyClassificationRecord: record,
             fedSupplyClass : record.fedSupplyClass,
             fedSupplyClassDesc: record.fedSupplyClassDesc,
+            
             businessUnit: this.userData.businessUnit,
-            RStatus : 'A'
+            status : 'A'
         }
 
         this.saveUpdateFederalSupplyClassification( params )
@@ -119,9 +120,9 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
         params.federalSupplyClassificationRecord.RStatus = "I";
         
 
-        this.saveUpdateFederalSupplyClassification( params )
+        this.deleteFederalSupplyClassification( params )
             .then( data => {
-                $log.info( 'saveUpdateFederalSupplyClassification: ', data );
+                $log.info( 'deleteFederalSupplyClassification: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessFederalSupplyClassification').modal('show');
@@ -155,10 +156,10 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
         }
         params.federalSupplyClassificationRecord.RStatus = "A";
 
-        this.saveUpdateFederalSupplyClassification( params )
+        this.deleteFederalSupplyClassification( params )
             .then( data => {
-                $log.info( 'saveUpdateFederalSupplyClassification: ', data );
-                if ( data.data.message ) {
+                $log.info( 'deleteFederalSupplyClassification: ', data );
+                if (1===0 ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessFederalSupplyClassification').modal('show');
                 } else {
@@ -247,6 +248,12 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
     saveUpdateFederalSupplyClassification(params) {
         return this.dataService.saveUpdateFederalSupplyClassification(params).then(result => result.data);
     }
+
+    deleteFederalSupplyClassification(params) {
+        return this.dataService.deleteFederalSupplyClassification(params).then(result => result.data);
+    }
+
+    
 }
 
 export default FederalSupplyClassificationController;

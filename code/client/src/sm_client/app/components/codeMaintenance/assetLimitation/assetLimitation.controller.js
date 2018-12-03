@@ -47,24 +47,29 @@ class AssetLimitationController extends CodeMaintenanceController {
     triggerSave(){
         this.segmentScope.$broadcast('SAVE_DATA');
     }
-
     saveData(record){
 
         let params = {
             isNew: this.domain.newRecord,
-            toolLimitationCode: this.domain.toolLimitationCode,
-            toolLimitationDesc: this.domain.toolLimitationDesc,
-            businessUnit: this.userData.businessUnit
+            toolLimitationCode: record.toolLimitationCode,
+            toolLimitationDesc: record.toolLimitationDesc,
+            businessUnit: this.userData.businessUnit,
+            status : "A"
         }
 
         this.saveUpdateAssetLimitation( params )
             .then( data => {
                 $log.info( 'saveUpdateAssetLimitation: ', data );
                 if ( data.message ) {
+                    
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetLimitation').modal('show');
+                     angular.element('#warningMessAssetLimitationFormView').modal('show');
+
+
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
+                   // this.domain.currentSelectedRecord = data.assetRecord;
+                    this.domain.currentSelectedRecord.toolLimitationCode = data.toolLimitationCode;
+                    this.domain.currentSelectedRecord.toolLimitationDesc = data.toolLimitationDesc;
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push( data.assetRecord );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
@@ -109,16 +114,16 @@ class AssetLimitationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            toolLimitationCode: this.domain.toolLimitationCode,
-            toolLimitationDesc: this.domain.toolLimitationDesc,
+            toolLimitationCode: this.domain.currentSelectedRecord.toolLimitationCode,
+            toolLimitationDesc: this.domain.currentSelectedRecord.toolLimitationDesc,
             businessUnit: this.userData.businessUnit,
-            statuts : "I"
+            status : "I"
         }
         //params.assetRecord.RStatus = "I";
 
-        this.saveUpdateAssetLimitation( params )
+        this.deleteAssetLimitation( params )
             .then( data => {
-                $log.info( 'saveUpdateAssetLimitation: ', data );
+                $log.info( 'deleteAssetLimitation: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetLimitation').modal('show');
@@ -146,17 +151,15 @@ class AssetLimitationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            toolLimitationCode: this.domain.toolLimitationCode,
-            toolLimitationDesc: this.domain.toolLimitationDesc,
+            toolLimitationCode: this.domain.currentSelectedRecord.toolLimitationCode,
+            toolLimitationDesc: this.domain.currentSelectedRecord.toolLimitationDesc,
             businessUnit: this.userData.businessUnit,
             status : "A"
         }
-        //params.assetRecord.RStatus = "A";
-
-        this.saveUpdateAssetLimitation( params )
+             this.deleteAssetLimitation( params )
             .then( data => {
-                $log.info( 'saveUpdateAssetLimitation: ', data );
-                if ( data.data.message ) {
+                $log.info( 'deleteAssetLimitation: ', data );
+                if ( 1 === 0) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetLimitation').modal('show');
                 } else {
@@ -244,6 +247,10 @@ class AssetLimitationController extends CodeMaintenanceController {
 
     saveUpdateAssetLimitation(params) {
         return this.dataService.saveUpdateAssetLimitation(params).then(result => result.data);
+    }
+
+    deleteAssetLimitation(params) {
+        return this.dataService.deleteAssetLimitation(params).then(result => result.data);
     }
 }
 

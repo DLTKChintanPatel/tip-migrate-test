@@ -56,9 +56,9 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
             businessUnit: this.userData.businessUnit
         }
 
-        this.saveUpdateAssetStatus( params )
+        this.saveOrUpdateFederalSupplyCode( params )
             .then( data => {
-                $log.info( 'saveUpdateAssetStatus: ', data );
+                $log.info( 'saveOrUpdateFederalSupplyCode: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetStatus').modal('show');
@@ -113,9 +113,9 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
         }
         params.federalsupplycodeRecord.RStatus = "I";
 
-        this.saveUpdateAssetStatus( params )
+        this.saveOrUpdateFederalSupplyCode( params )
             .then( data => {
-                $log.info( 'saveUpdateAssetStatus: ', data );
+                $log.info( 'saveOrUpdateFederalSupplyCode: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetStatus').modal('show');
@@ -148,9 +148,9 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
         }
         params.federalsupplycodeRecord.RStatus = "A";
 
-        this.saveUpdateAssetStatus( params )
+        this.saveOrUpdateFederalSupplyCode( params )
             .then( data => {
-                $log.info( 'saveUpdateAssetStatus: ', data );
+                $log.info( 'saveOrUpdateFederalSupplyCode: ', data );
                 if ( data.data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetStatus').modal('show');
