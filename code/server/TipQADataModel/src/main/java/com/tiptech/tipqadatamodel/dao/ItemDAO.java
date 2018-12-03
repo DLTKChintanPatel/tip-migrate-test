@@ -2635,7 +2635,7 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("ulsn", ulsn));
         if(rev != null && rev > 0){
-           cr.add(Restrictions.eq("ulRev",  rev)); 
+           cr.add(Restrictions.eq("ulRev",  new BigDecimal(rev))); 
         } else {
             cr.add(Restrictions.eq("RStatus", "A")); 
         }
