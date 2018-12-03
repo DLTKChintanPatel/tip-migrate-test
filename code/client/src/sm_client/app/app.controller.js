@@ -1,4 +1,4 @@
-// LINT_TAG DDEB9E7667431DEC412A7B7FE32C3607ECAB3707106A1AC3983A29BCB1CF0746
+// LINT_TAG D425D65EDE93A8E315FA0239778751C595E6DBC88266F4ACBA9ECAED5AD1835
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1599,7 +1599,7 @@ class AppController extends ComponentController {
                                         "url": "serialassign"
                                     },
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('SNtsWOTraceableBOM220'),
                                         "name": lang.TRACEABLE_BOM,
                                         "url": "app.traceablebom.traceablebomquery"
                                     }

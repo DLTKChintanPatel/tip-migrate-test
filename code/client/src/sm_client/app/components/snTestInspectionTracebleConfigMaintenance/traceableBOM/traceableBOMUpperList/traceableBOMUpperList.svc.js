@@ -1,4 +1,4 @@
-// LINT_TAG CEAFF3FF8BAD8E9220196E8A078AD58422465EBAC1933D37DBF75D12092A88A1
+// LINT_TAG A44EBA2198BD462373F024474F323B2394909056BD35F99D74409E430E37517B
 'use strict';
 
 class TraceableBOMUpperListService {
@@ -20,7 +20,7 @@ class TraceableBOMUpperListService {
             },
             {
                 alignment: 'center',
-                dataField: 'designRevision',
+                dataField: 'ulPartRev',
                 caption: lang.DESIGN_REVISION
             },
             {
@@ -30,7 +30,7 @@ class TraceableBOMUpperListService {
             },
             {
                 alignment: 'center',
-                dataField: 'revDate',
+                dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
                 calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
@@ -71,6 +71,10 @@ class TraceableBOMUpperListService {
             }
         ]
         return columns;
+    }
+
+    getTraceableConfiguration(params) {
+        return this.dataService.getTraceableBOM(params).then(result => result.data);
     }
 
     static factory(dataService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3B43387ABE7AD44C29D33BAEBCE25F6E40FD63EE2A4F999AFF09B7958D3ADDA4
+// LINT_TAG 44D2CD076D17304983EB53BC80FC275374923481BC5B7E8D1EA466A7B79D0BDA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4981,6 +4981,18 @@ class DataService {
     
     getTraceableBOMUpperList(params) {
         return this.doPut('tc/getTraceableBOMUpperList', params);
+    }
+
+    getTraceableBOMAuditList(params) {
+        return this.doPut('tc/getTraceableBOMAuditList', params);
+    }
+
+    getTraceableBOM(params) {
+        return this.doPut('tc/getTraceableBOM', params);
+    }
+
+    updateTraceableBOM(params) {
+        return this.doPut('tc/updateTraceableBOM', params);
     }
 
     getSystemProperties(qryParms) {

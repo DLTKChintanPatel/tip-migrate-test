@@ -1,4 +1,4 @@
-// LINT_TAG F5089CF9C42508DBEE87FD6F933B60CCAB807839FC2BD142A96BEF90306F80A1
+// LINT_TAG BD31FA3CCDB39FB6423A4F0ADD095014E457A73C35554425693593AA8B5D9FFE
 'use strict';
 
 class Enums {
@@ -203,7 +203,9 @@ class Enums {
             "ITEMMASTER": 1,
             "BUYER":      2,
             "PLANNER":    3,
-            "SUPERVISOR": 4
+            "SUPERVISOR": 4,
+            "PARTNUMBER": 5,
+            "WORKORDER":  6
         };
 
         //MasterData > Data Segment

@@ -17,10 +17,10 @@
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.query.ulPartNumber">
-                            <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                            <span ng-click="vm.openUlPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                                 <datalist id="partNumberMRUList">
-                                    <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
+                                    <option ng-repeat="mruData in vm.domain.partNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </span>
                         </div>
@@ -63,12 +63,12 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.query.ulWorkOrder">
-                            <span ng-click="vm.openPartNumberFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                            <span ng-click="vm.openUlWorkOrderFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                                 <datalist id="workOrderMRUList">
-                                    <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                    <option ng-repeat="mruData in vm.domain.workOrderMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </span>
                         </div>
@@ -83,6 +83,9 @@
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.query.ulPartCriticalityCode">
+                            <span ng-click="vm.openUlPartCriticalityFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                         </div>
                     </div>
                     <div class="row">
@@ -113,10 +116,10 @@
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.query.llPartNumber">
-                            <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                            <span ng-click="vm.openLlPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                                 <datalist id="partNumberMRUList">
-                                    <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
+                                    <option ng-repeat="mruData in vm.domain.partNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </span>
                         </div>
@@ -125,6 +128,9 @@
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.query.llPartCriticalityCode">
+                            <span ng-click="vm.openLlPartCriticalityFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                         </div>
                     </div>
                     <div class="row">
@@ -136,81 +142,81 @@
                     <div class="row">
                         <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_SERIAL_NUMBER}}">
                             {{vm.vari[0].TRACE_BY_SERIAL_NUMBER }}
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <div id="llTraceBySerialNumber" 
                                 ng-disabled="vm.screenIsViewOnly" 
-                                ng-true-value="'T'" 
-                                ng-false-value="'F'"
+                                dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceBySerialNumber"
-                            />  
+                            >
+                            </div>  
                         </label>
                         <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_TRACE_CODE}}">
                             {{vm.vari[0].TRACE_BY_TRACE_CODE }}
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <div id="llTraceByTraceCode" 
                                 ng-disabled="vm.screenIsViewOnly" 
-                                ng-true-value="'T'" 
-                                ng-false-value="'F'"
+                                dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByTraceCode"
-                            />  
+                            >
+                            </div>  
                         </label>
                     </div>
                     <div class="row">
                         <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_HEAT_CODE}}">
                             {{vm.vari[0].TRACE_BY_HEAT_CODE }}
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
-                                ng-true-value="'T'" 
-                                ng-false-value="'F'"
+                            <div id="llTraceByHeatCode" 
+                                ng-disabled="vm.screenIsViewOnly"
+                                dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByHeatCode"
-                            />  
+                            >
+                            </div> 
                         </label>
                         <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_RECEIVER_NUMBER}}">
                             {{vm.vari[0].TRACE_BY_RECEIVER_NUMBER }}
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
-                                ng-true-value="'T'" 
-                                ng-false-value="'F'"
+                            <div id="llTraceByReceiverNumber" 
+                                ng-disabled="vm.screenIsViewOnly"
+                                dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByReceiverNumber"
-                            />  
+                            >
+                            </div>  
                         </label>
                     </div>
                     <div class="row">
                         <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_DATE_CODE}}">
                             {{vm.vari[0].TRACE_BY_DATE_CODE }}
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
-                                ng-true-value="'T'" 
-                                ng-false-value="'F'"
+                            <div id="llTraceByDateCode" 
+                                ng-disabled="vm.screenIsViewOnly"
+                                dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByDateCode"
-                            />  
+                            >
+                            </div> 
                         </label>
                         <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_WORK_ORDER}}">
                             {{vm.vari[0].TRACE_BY_WORK_ORDER }}
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
-                                ng-true-value="'T'" 
-                                ng-false-value="'F'"
+                            <div id="llTraceByWorkOrder"
+                                ng-disabled="vm.screenIsViewOnly"
+                                dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByWorkOrder"
-                            />  
+                            >
+                            </div>
                         </label>
                     </div>
                     <div class="row">
                         <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_LOT_CODE}}">
                             {{vm.vari[0].TRACE_BY_LOT_CODE }}
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
-                                ng-true-value="'T'" 
-                                ng-false-value="'F'"
+                            <div id="llTraceByLotCode"
+                                ng-disabled="vm.screenIsViewOnly"
+                                dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByLotCode"
-                            />  
+                            >
+                            </div>
                         </label>
                         <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_UID}}">
                             {{vm.vari[0].TRACE_BY_UID }}
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
-                                ng-true-value="'T'" 
-                                ng-false-value="'F'"
+                            <div id="llTraceByUid" 
+                                ng-disabled="vm.screenIsViewOnly"
+                                dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByUid"
-                            />  
+                            >
+                            </div> 
                         </label>
                     </div>
                     <fieldset class="scheduler-border">
@@ -220,24 +226,24 @@
                                 {{vm.vari[0].NA}}
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly" 
-                                    ng-true-value="'T'" 
-                                    ng-false-value="'F'"
+                                    ng-model="vm.softwareTypes.N"
+                                    ng-change = "vm.updateSoftwareTypes()"
                                 />  
                             </label>
                             <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].CSC}}">
                                 {{vm.vari[0].CSC}}
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                    ng-disabled="vm.screenIsViewOnly" 
-                                    ng-true-value="'T'" 
-                                    ng-false-value="'F'"
+                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-model="vm.softwareTypes.C"
+                                    ng-change = "vm.updateSoftwareTypes()"
                                 />  
                             </label>
                             <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].CSCI}}">
                                 {{vm.vari[0].CSCI}}
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                    ng-disabled="vm.screenIsViewOnly" 
-                                    ng-true-value="'T'" 
-                                    ng-false-value="'F'"
+                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-model="vm.softwareTypes.I"
+                                    ng-change = "vm.updateSoftwareTypes()"
                                 />  
                             </label>
                         </div>
@@ -248,25 +254,25 @@
                             <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].ENGINEERING}}">
                                 {{vm.vari[0].ENGINEERING}}
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                    ng-disabled="vm.screenIsViewOnly" 
-                                    ng-true-value="'T'" 
-                                    ng-false-value="'F'"
+                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-model="vm.itemTypes.E"
+                                    ng-change = "vm.updateItemTypes()"
                                 />  
                             </label>
                             <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].MANUFACTURING}}">
                                 {{vm.vari[0].MANUFACTURING}}
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                    ng-disabled="vm.screenIsViewOnly" 
-                                    ng-true-value="'T'" 
-                                    ng-false-value="'F'"
+                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-model="vm.itemTypes.M"
+                                    ng-change = "vm.updateItemTypes()"
                                 />  
                             </label>
                             <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].PHANTOM}}">
                                 {{vm.vari[0].PHANTOM}}
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                    ng-disabled="vm.screenIsViewOnly" 
-                                    ng-true-value="'T'" 
-                                    ng-false-value="'F'"
+                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-model="vm.itemTypes.P"
+                                    ng-change = "vm.updateItemTypes()"
                                 />  
                             </label>
                         </div>
@@ -275,7 +281,7 @@
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PHANTOM_NEXT_ASSEMBLY}}">{{vm.vari[0].PHANTOM_NEXT_ASSEMBLY}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.query.llPhantomNextAssembly">
-                            <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                            <span ng-click="vm.openPhantomPartNumberFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
@@ -306,11 +312,11 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal" id="amSpecificCriteriaQueryWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="traceableBOMQueryWarningMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.amSpecificCriteriaQueryWarningMessage}}
+                {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;" ng-click="vm.clickWarningOk()">{{vm.vari[0].OK }}</div></button>
