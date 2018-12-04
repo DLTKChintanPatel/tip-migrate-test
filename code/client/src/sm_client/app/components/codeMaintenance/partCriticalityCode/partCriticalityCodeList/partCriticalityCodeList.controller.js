@@ -1,4 +1,4 @@
-// LINT_TAG DA1F79BB026E31A7BC48679ECD0645CCE342BF7F003A37D4402D6B2DBA0FDF84
+// LINT_TAG 2135C633CE0095D5D18B688620D879C7ADDCD9F1202F89D694E8231F23F6A3B7
 'use strict';
 import $log from 'hlog';
 import PartCriticalityCodeController from '../partCriticalityCode.controller'
@@ -105,7 +105,7 @@ class PartCriticalityCodeListController extends PartCriticalityCodeController {
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
-                this.$state.go('app.partcriticalitycode.partcriticalitycodeformview');
+                this.$state.go('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview');
             } else {
                 this.domain.currentSelectedRecord = e.data
                 this.setAccess();

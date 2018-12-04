@@ -1,4 +1,4 @@
-// LINT_TAG 6FF8EA7AF9797E90694B891A107E0764E34F31AD0D5584174701E7164C7794AC
+// LINT_TAG AD550BD666B495431FF35A1710F6F937418032F73A5D4AFAF89477557D779CFE
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -314,7 +314,12 @@ class acSecurityGroupCaTypeRelController extends acSecurityGroupController {
             $.each( columns, function ( index, col ) {
                 if(col.dataField === 'caType'){
                     col.lookup = {
-                        "dataSource": self.caTypeList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.caTypeList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr": 'type',
                         "displayExpr": 'type'
                     };

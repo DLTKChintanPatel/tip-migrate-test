@@ -1,4 +1,4 @@
-// LINT_TAG 4261F88C18E2CECC3E1005028051A6443ED504270B8BEF2F1D6E3933F56B854B
+// LINT_TAG 6C69467CB08B57E6E01564918EE25F49D0EEA3244FFCFB351B8D28D0BEB559A9
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -16,7 +16,7 @@ let findingCodeQuery = angular.module('findingCodeQuery', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.findingcode.findingcodequery', {
+            .state('app.codemaintenance.findingcode.findingcodequery', {
                 url: '/findingcodequery',
                 template: '<findingcodequery></findingcodequery>'
             });

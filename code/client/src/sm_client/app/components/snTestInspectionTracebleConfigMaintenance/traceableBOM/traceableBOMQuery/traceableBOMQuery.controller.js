@@ -1,4 +1,4 @@
-// LINT_TAG D2CE86EC373F1E7D0F7224FE2D66485393BD6DCDC3D1807B86AE60DFF9599519
+// LINT_TAG E04FA540EF013E858DB4537497DFC7345B92B24A78687319D58540862B91A74E
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -7,8 +7,8 @@ import { openPartCriticalityFindForm }  from '../../../common/partCriticalityFin
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 
 class TraceableBOMQueryController extends TraceableBOMController {
-	constructor ( traceableBOMQueryService, traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'traceableBOMQuery', traceableBOMService, dataService, traceablebomdomain, $state, $stateParams, $q, $scope, $location, $timeout );
+	constructor ( traceableBOMQueryService, traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'traceableBOMQuery', traceableBOMService, dataService, traceablebomdomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         let self = this;
         this.domain = traceablebomdomain;
         this.stateName = $state.current.name;
