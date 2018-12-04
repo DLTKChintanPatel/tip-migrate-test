@@ -6435,3 +6435,4 @@ SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF
 PART_CRITICALITY_CODE_NOT_FOUND = Part Criticality Code Not Found
 DUPLICATE_PART_CRITICALITY_CODE = A duplicate Active or Part Criticality Code exists. Please re-enter
 MISSING_PART_CRITICALITY_CODE = Please enter a Part Criticality Code before continuing.
+OPTIONAL_COMMENTS_REASONS_FOR_CHANGE = Optional Comments / Reasons for Change
