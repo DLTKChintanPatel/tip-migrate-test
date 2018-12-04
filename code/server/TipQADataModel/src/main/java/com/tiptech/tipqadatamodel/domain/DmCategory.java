@@ -2,6 +2,9 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.List;
+
+
 
 
 /**
@@ -16,6 +19,8 @@ public class DmCategory  extends DomainBase {
      private String RStatus;
      private String businessUnit;
      private String appliesToDmViewer;
+     private List<DmCatToAprovals> dmCatToAprovalsList;
+     
 
     public DmCategory() {
     }
@@ -28,13 +33,14 @@ public class DmCategory  extends DomainBase {
         this.businessUnit = businessUnit;
         this.appliesToDmViewer = appliesToDmViewer;
     }
-    public DmCategory(long dmCategoryPk, String dmCategory, String dmCategoryDesc, String RStatus, String businessUnit, String appliesToDmViewer) {
+    public DmCategory(long dmCategoryPk, String dmCategory, String dmCategoryDesc, String RStatus, String businessUnit, String appliesToDmViewer, List<DmCatToAprovals> dmCatToAprovalsList) {
        this.dmCategoryPk = dmCategoryPk;
        this.dmCategory = dmCategory;
        this.dmCategoryDesc = dmCategoryDesc;
        this.RStatus = RStatus;
        this.businessUnit = businessUnit;
        this.appliesToDmViewer = appliesToDmViewer;
+       this.dmCatToAprovalsList = dmCatToAprovalsList;
     }
    
     public long getDmCategoryPk() {
@@ -80,9 +86,15 @@ public class DmCategory  extends DomainBase {
         this.appliesToDmViewer = appliesToDmViewer;
     }
 
+    public List<DmCatToAprovals> getDmCatToAprovalsList() {
+        return dmCatToAprovalsList;
+    }
 
+    public void setDmCatToAprovalsList(List<DmCatToAprovals> dmCatToAprovalsList) {
+        this.dmCatToAprovalsList = dmCatToAprovalsList;
+    }
 
-
+    
 }
 
 
