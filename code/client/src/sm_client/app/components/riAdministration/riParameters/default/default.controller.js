@@ -1,4 +1,4 @@
-// LINT_TAG 979AE4BE331C3C63AA418A7B067788B17C26DF45409907826C037AE22EBDBE3F
+// LINT_TAG E639B25FBC2E76270DB410C103EF7B18B9A124D0E07281F687023D8CE4D3307F
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -19,10 +19,10 @@ class DefaultController extends RiParametersController {
         $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
         this.inspTypeDfltOptions = ['F','L','P','E'];
         this.recOrPartPriorOptions = ['R', 'P', 'N'];
-        this.sampMthdDfltOptions = []; // TODO:
-        this.inspLevelDfltOptions = []; // TODO:
-        this.asSampMthdDfltOptions = []; // TODO:
-        this.riDfltInspLevelOptions = []; // TODO:
+        this.sampMthdDfltOptions = angular.copy(this.domain.methodList.map(method => method.planCode));
+        this.inspLevelDfltOptions = angular.copy(this.domain.inspectionLevelList.map(level => level.inspectionLevel)); // TODO:  need to filter
+        this.asSampMthdDfltOptions = angular.copy(this.domain.methodList.map(method => method.planCode));
+        this.riDfltInspLevelOptions = angular.copy(this.domain.inspectionLevelList.map(level => level.inspectionLevel)); // TODO:  need to filter
     }
 
 }

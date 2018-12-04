@@ -1,4 +1,4 @@
-// LINT_TAG A4632113C609EF0608F797E2000DA8DD275D416BF14791B8CADBBDC690BEC7B1
+// LINT_TAG A05046EC5FEE3FEBFB5A6964DCD1211AB54C3AE69171154A3A2BD1CE054C50DF
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,10 @@ class RiParametersDomain {
         this.revisionHistoryData = [];
         this.currentRevisionHistoryGridResults = [];
         this.currentRevisionHistoryIndex = 0;
+
+        // DropDown options
+        this.inspectionLevelList = [];
+        this.methodList = [];
     }
 
     cancelChanges() {

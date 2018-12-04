@@ -1,4 +1,4 @@
-// LINT_TAG 93DF3DB90426B82923753559EA8F116663AFD53C95B36E107037D0AA543B4A6D
+// LINT_TAG D2D835644FFEA701A2011991EEC0ADB1B7CB6C01C41ACDA7E9A0DD3EB8555AA
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../../riParameters.controller';
@@ -22,10 +22,11 @@ class AutomaticSamplingController extends RiParametersController {
             'lockoutZCritAql',
             'lockoutZCritInspLevel',
         ];
-        this.riInitAutoLevelOptions = [];
+        this.riInitAutoLevelOptions = angular.copy(this.domain.methodList.map(method => method.planCode));
         this.z14InitSampLvlOptions = ['Z14R', 'Z14N', 'Z14T'];
-        this.initMinorSampLvl1916Options = [];
-        this.initMajorSampLvl1916Options = [];
+        // Filter inspection level with '1916...' #WR-VI-35484-0073.03
+        this.initMinorSampLvl1916Options = angular.copy(this.domain.inspectionLevelList.filter(level => level.planCode == '1916').map(level => level.inspectionLevel));
+        this.initMajorSampLvl1916Options = angular.copy(this.domain.inspectionLevelList.filter(level => level.planCode == '1916').map(level => level.inspectionLevel));
     }
 
 }

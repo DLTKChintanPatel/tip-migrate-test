@@ -1,4 +1,4 @@
-// LINT_TAG E7A52E31CA71EAE22902C4FCDA1C44F2458B9F7D39B9723996A6AAFF5A3ACCB5
+// LINT_TAG AC204EBF244F508AFEF6DCF271404CF5591E66A72EA0F872BFDB6E654F8C0AC5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -53,6 +53,8 @@ class RiParametersController extends ComponentController {
                     });
                 } else {
                     this.domain.setRiSetup(data.riSetup);
+                    this.domain.inspectionLevelList = data.inspectionLevelList;
+                    this.domain.methodList = data.methodList;
                     return this.getAllRiSetupVersion(data.historyList);
                 }
             });
