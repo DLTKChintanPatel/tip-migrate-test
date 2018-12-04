@@ -91,7 +91,7 @@ class RepairListController extends RepairController {
            {            
                alignment: 'center',
                dataField: 'repair',
-               caption: lang.ASSET_ASTATUS
+               caption: lang.REPAIR
            }, 
            {            
                 alignment: 'center',

@@ -4854,7 +4854,7 @@ class DataService {
     listStockRoom(params) {
         return this.doPut("cm/getStockRoom", params);
     }
-    saveOrUpdateStockRoom(params) {
+    saveUpdateStockRoom(params) {
         return this.doPut("cm/saveOrUpdateStockRoom", params);
     }
 

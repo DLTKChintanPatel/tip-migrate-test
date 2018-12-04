@@ -52,8 +52,10 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
 
         let params = {
             isNew: this.domain.newRecord,
-            federalsupplycodeRecord: record,
-            businessUnit: this.userData.businessUnit
+            fedSupplyCode: record.fedSupplyCode,
+            fedSupplyCodeDesc : record.fedSupplyCodeDesc,
+            businessUnit: this.userData.businessUnit,
+            status : "A",
         }
 
         this.saveOrUpdateFederalSupplyCode( params )
@@ -63,13 +65,16 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetStatus').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.federalsupplycodeRecord;
+                    
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push( data.federalsupplycodeRecord );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.federalsupplycodeRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].fedSupplyCode = data.fedSupplyCode;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].fedSupplyCodeDesc = data.fedSupplyCodeDesc;
                     }
+                    this.domain.currentSelectedRecord.fedSupplyCode = data.fedSupplyCode;
+                    this.domain.currentSelectedRecord.fedSupplyCodeDesc = data.fedSupplyCodeDesc;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }

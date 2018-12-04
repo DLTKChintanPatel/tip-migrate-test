@@ -26,16 +26,11 @@ class RepairQueryController extends RepairController {
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            assetCode: this.domain.queryData.assetCode,
-            assetDesc: this.domain.queryData.assetDesc,
+            repair: this.domain.queryData.repair,
+            repairDesc: this.domain.queryData.repairDesc,
             RStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            appliesToAm: this.convertCheckbox(this.domain.queryData.appliesToAm),
-            appliesToIp: this.convertCheckbox(this.domain.queryData.appliesToIp),
-            appliesToRi: this.convertCheckbox(this.domain.queryData.appliesToRi),
-            appliesToNc: this.convertCheckbox(this.domain.queryData.appliesToNc),
-            appliesToCa: this.convertCheckbox(this.domain.queryData.appliesToCa),
-            appliesToDm: this.convertCheckbox(this.domain.queryData.appliesToDm)
+            
         };
         this.listRepair( params )
             .then( data => {

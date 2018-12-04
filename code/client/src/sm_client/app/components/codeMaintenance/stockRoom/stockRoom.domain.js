@@ -1,4 +1,4 @@
-// LINT_TAG D377FC3F946E04CF215730404E179C493A345F38CEC1728EF88DEF11BCA82AB0
+// LINT_TAG 1679B104668B90DCEEAE600260F36F391FCAFE8EBA91FA86873445BB372E1F20
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,7 @@ class StockRoomDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentSelectedRecord = [];
     }
 
     createRecord(){

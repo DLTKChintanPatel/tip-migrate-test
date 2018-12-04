@@ -487,6 +487,10 @@ class Enums {
         this.ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName";
         this.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer";
 
+         // asset classification action
+         this.ASSET_CRITICALITY_LIST_GENERIC_NAME = "assetCriticalityListGenericName";
+         this.ASSET_ASSET_CRITICALITY_LIST_GRID_CONTAINER = "assetCriticalityGridContainer";
+
         
         // asset limitation action
         this.ASSET_LIMITATION_LIST_GENERIC_NAME = "assetLimitationListGenericName";

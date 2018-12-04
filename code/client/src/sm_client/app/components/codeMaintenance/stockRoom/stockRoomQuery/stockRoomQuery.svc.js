@@ -1,4 +1,4 @@
-// LINT_TAG FB5B77DEB99B1528A363A9C32CA425430FEEBF3A45A9444A319ED849F80E9823
+// LINT_TAG 269F5124FEF03D66506FCEE080155C38FDA4DDD27D00E76D8E19B550D6BF68E7
 'use strict';
 
 class stockRoomQueryService {
@@ -11,5 +11,5 @@ class stockRoomQueryService {
     }
 }
 
-stockRoomQueryService.factory.$inject = [ 'dataService' ]; 
+stockRoomQueryService.factory.$inject = [ 'dataService' ];
 export default stockRoomQueryService;

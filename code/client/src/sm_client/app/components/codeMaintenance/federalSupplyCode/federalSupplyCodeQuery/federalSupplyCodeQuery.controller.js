@@ -29,7 +29,7 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
             fedSupplyCode: this.domain.queryData.fedSupplyCode,
             fedSupplyCodeDesc: this.domain.queryData.fedSupplyCodeDesc,
             RStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit
         };
         this.listFederalSupplyCode( params )
             .then( data => {

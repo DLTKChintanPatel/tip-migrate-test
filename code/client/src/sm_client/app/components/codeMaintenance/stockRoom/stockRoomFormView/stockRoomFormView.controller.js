@@ -1,4 +1,4 @@
-// LINT_TAG CA16CB630F40A7DB4EBACC95AABA8CD0D6ADF0453D26FF9CB49D5433FE9EE4EE
+// LINT_TAG FCF6EFB9D8AF3ADAF8CF5C1B4743E2E3F7AC1CE41C72D5B52818E9850C92FDF7
 'use strict';
 import StockRoomController from '../stockRoom.controller'
 
@@ -23,12 +23,6 @@ class StockRoomFormViewController extends StockRoomController {
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
             }
         }
 
@@ -41,7 +35,7 @@ class StockRoomFormViewController extends StockRoomController {
             if(self.record.stockRoom && self.record.stockRoom != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].ENTER_STOCK_ROOM;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#stockRoom').focus(); }, 500);
                 }
@@ -50,18 +44,12 @@ class StockRoomFormViewController extends StockRoomController {
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-        } );
+        });
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
-            self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
-            }
+             self.record = {
+                 businessUnit: self.userData.businessUnit,
+             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
