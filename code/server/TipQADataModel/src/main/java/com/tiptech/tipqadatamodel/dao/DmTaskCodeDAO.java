@@ -88,59 +88,6 @@ public class DmTaskCodeDAO extends BaseDAO{
             String taskPlanCompletion,
             String appliesToDM,
             String rStatus) {
-
-/*        List<GTaskCode> dmTaskCodeList = null;
-        try {
-            Session session = sessionFactory.getCurrentSession();
-            CriteriaBuilder builder = session.getCriteriaBuilder();
-            CriteriaQuery<GTaskCode> criteria = builder.createQuery(GTaskCode.class);
-            Root<GTaskCode> root = criteria.from(GTaskCode.class);
-
-            
-            final List<Predicate> predicates = new ArrayList<>(6);
-            if (!StringHelper.isNullorEmpty(taskCode)) {
-                if (taskCode.contains("%") || taskCode.contains("_")) {
-                    predicates.add(builder.like(root.<String>get("taskCode"), taskCode));
-                } else {
-                    predicates.add(builder.equal(root.get("taskCode"), taskCode));
-                }
-            }
-
-            if (!StringHelper.isNullorEmpty(taskDesc)) {
-                if (taskDesc.contains("%") || taskDesc.contains("_")) {
-                    predicates.add(builder.like(root.<String>get("taskDesc"), taskDesc));
-                } else {
-                    predicates.add(builder.equal(root.get("taskDesc"), taskDesc));
-                }
-            }
-
-            
-            if (!StringHelper.isNullorEmpty(taskPlanCompletion)) {
-                predicates.add(builder.equal(root.get("taskPlanCompletion"), taskPlanCompletion));
-            }
-            
-            if (!StringHelper.isNullorEmpty(appliesToDM)) {
-                predicates.add(builder.equal(root.get("appliesToDM"), appliesToDM));
-            }
-            
-            if (!StringHelper.isNullorEmpty(rStatus)) {
-                predicates.add(builder.equal(root.get("RStatus"), rStatus));
-            }
-
-            if (businessUnitList != null && !businessUnitList.isEmpty()) {
-                predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList.get(0)));
-            }
-            
-            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-            dmTaskCodeList = session.createQuery(criteria).getResultList();
-        } catch (Exception ex) {
-            logger.error("Unable to load all fields from the database.", ex);
-        }
-        */
-        
-
-        //New Code
-        
         
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GTaskCode.class);
@@ -166,6 +113,13 @@ public class DmTaskCodeDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
+        if (!StringHelper.isNullorEmpty(taskPlanCompletion)) {
+            cr.add(Restrictions.eq("taskPlanCompletion", taskPlanCompletion));
+        }
+        if (!StringHelper.isNullorEmpty(appliesToDM)) {
+            cr.add(Restrictions.eq("appliesToDM", appliesToDM));
+        }
+        
         }catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
         }
@@ -211,6 +165,17 @@ public class DmTaskCodeDAO extends BaseDAO{
             throw e;
         }
         return dmTaskCodeList;
+    }
+    
+    public GTaskCode checkDMTaskCode(String taskCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GTaskCode.class);
+        cr.add(Restrictions.eq("taskCode", taskCode));
+        GTaskCode dmTaskCodeRecord = (GTaskCode) cr.uniqueResult();
+        if(isNull(dmTaskCodeRecord)){
+            return null;
+        }
+        return dmTaskCodeRecord;
     }
     
 }
