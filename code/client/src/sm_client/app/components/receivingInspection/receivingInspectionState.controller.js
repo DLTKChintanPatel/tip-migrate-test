@@ -1,5 +1,6 @@
-// LINT_TAG B217BAE841DDA234066C2D7D6DEB2FC3EF776FCCBDB713A858AD64BCD577E56C
+// LINT_TAG 49BDE35DD2ADD08B1C4AAE41EF7273CED017D7E60BCB2A5E3F4F91736CA2CC10
 'use strict';
+import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
 import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
 import {
@@ -280,10 +281,16 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     previewCriteria() {
         let params = angular.copy(this.previewCriteriaFields);
+
+        params.risn = this.domain.currentSelectedRI.risn;
+        params.businessUnit = this.userData.businessUnit;
         params.preview = true;
-        this.receivingInspectionService.getRiCriteriaPreview(params).then(data => {
+        
+        this.receivingInspectionService.getRiCriteriaList(params).then(data => {
+            $log.info("previewCriteria results: ", data);
             if(data.message){
-                // TODO:
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#riinspwarningmodal').modal('show');
             } else {
                 // TODO:
             }

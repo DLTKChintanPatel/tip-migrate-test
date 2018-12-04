@@ -1,4 +1,4 @@
-// LINT_TAG 20120B7253642E0FF4364A742AEE43D0947B939FE6086274907F3D3E4E0CABD6
+// LINT_TAG 530E6F60B6E26205BB765AEF87DBF43276D45C18CA60911543140D291EE0B982
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4490,6 +4490,10 @@ class DataService {
 
     getPartFamilies(params) {
         return this.doPut("itemMaster/getPartFamilies", params);
+    }
+
+    getRiInspectAuxData(params) {
+        return this.doPut("ri/getRiInspectAuxData", params);
     }
 
     //AC Business Unit Setup
