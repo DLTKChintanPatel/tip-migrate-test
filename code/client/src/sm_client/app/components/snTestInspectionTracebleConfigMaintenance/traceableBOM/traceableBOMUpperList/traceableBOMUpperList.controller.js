@@ -1,4 +1,4 @@
-// LINT_TAG 8AC236FA34C0D658AC07D5DBA5A63D8DCBBA385D8D06BAE55991138AC9861FC
+// LINT_TAG 7258A232662C2FFE4BA4BCF78A0FD443E0D67605BD82410A938EB798A01EB5CB
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -11,8 +11,8 @@ import {
 } from './../../../grid/grid.controller';
 
 class TraceableBOMUpperListController extends TraceableBOMController {
-	constructor ( traceableBOMUpperListService, traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'traceableBOMUpperList', traceableBOMService, dataService, traceablebomdomain, $state, $stateParams, $q, $scope, $location, $timeout );
+	constructor ( traceableBOMUpperListService, traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'traceableBOMUpperList', traceableBOMService, dataService, traceablebomdomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         let self = this;
         this.scope = $scope;
         this.parentScope = $scope.$parent.$parent;
@@ -29,7 +29,7 @@ class TraceableBOMUpperListController extends TraceableBOMController {
         this.userData = this.dataService.getUser().getUserData();
 
         this.domain.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.traceableBOMUpperGridData.slice(),
+            store: this.domain.traceableBOMUpperListGridData.slice(),
             paginate: false
         })
 
@@ -77,7 +77,7 @@ class TraceableBOMUpperListController extends TraceableBOMController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.traceableBOMUpperListGridContainer);
 
-            if (this.domain.traceableBOMUpperGridData.length > 0) {
+            if (this.domain.traceableBOMUpperListGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -158,6 +158,7 @@ class TraceableBOMUpperListController extends TraceableBOMController {
                 this.domain.currentTraceableBOMConfig = data;
                 Object.assign(this.domain.currentSelectedRecord, data.upperLevel);
                 this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
+                this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(data.lowerLevels);
             }
         });
     }

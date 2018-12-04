@@ -5,18 +5,17 @@
                 {{vm.vari[0].TRACEABLE_ITEMS_ONLY}}
                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                     ng-disabled="vm.screenIsViewOnly"
-                    ng-model=""
                 />  
             </label>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
                 <button class="btn btn-danger" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="(!vm.relationDataEdited || vm.domain.isScreenReadOnly)"
-                    ng-click="">
+                    ng-click="vm.cancelModification()">
                     {{ vm.vari[0].CANCEL }}
                 </button>
                 <button class="btn btn-success" ng-attr-title="{{vm.vari[0].COMPLETE}}" ng-disabled="(!vm.relationDataEdited  || vm.domain.isScreenReadOnly)"
-                    ng-click="">
+                    ng-click="vm.completeModification()">
                     {{ vm.vari[0].COMPLETE }}
                 </button>
             </div>
@@ -24,21 +23,21 @@
         <div class="col-md-4">
             <div class="pull-right">
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.currentSelectedRecord || vm.relationDataEdited || vm.domain.isScreenReadOnly)"
-                    ng-click="">
+                    ng-click="vm.newRecord()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.currentSelectedCATypeRel || vm.relationDataEdited  || vm.domain.isScreenReadOnly)"
-                    ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.currentSelectedLowerRecord || vm.relationDataEdited  || vm.domain.isScreenReadOnly)"
+                    ng-click="vm.deleteRecord()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.relationDataEdited || vm.domain.isScreenReadOnly"
+                <!-- <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.relationDataEdited || vm.domain.isScreenReadOnly"
                     ng-click="">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.relationDataEdited || vm.domain.isScreenReadOnly"
                     ng-click="">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
-                </button>
+                </button> -->
             </div>
         </div>
     </div>
