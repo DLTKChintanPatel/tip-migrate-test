@@ -35,7 +35,7 @@ class IndustrialSecurityClassificationFormViewController extends IndustrialSecur
             if(self.record.industrialSecClass && self.record.industrialSecClass != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_INDUSTRIAL_CODE;
+                self.warningMessage = self.vari[0].ENTER_INDUSTRIAL_SEC_CODE;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#industrialSecClass').focus(); }, 500);
                 }

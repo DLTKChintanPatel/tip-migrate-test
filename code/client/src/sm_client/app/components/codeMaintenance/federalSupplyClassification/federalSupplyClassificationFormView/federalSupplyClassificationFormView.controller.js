@@ -32,12 +32,12 @@ class FederalSupplyClassificationFormViewController extends FederalSupplyClassif
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.federalSupplyClassification && self.record.federalSupplyClassification != ""){
+            if(self.record.fedSupplyClass && self.record.fedSupplyClass != ""){
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].FEDERAL_SUPPLY_CLASSIFICATION;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#federalSupplyClassification').focus(); }, 500);
+                    setTimeout(() => { $('#fedSupplyClass').focus(); }, 500);
                 }
                 angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');
             }

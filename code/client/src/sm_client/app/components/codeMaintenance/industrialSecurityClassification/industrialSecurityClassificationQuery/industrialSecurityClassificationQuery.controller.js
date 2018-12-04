@@ -1,4 +1,4 @@
-// LINT_TAG 6FB8FEB8BB68765C964A6CFF1161D7D11E76856EB5E0E2B07EB1E7654AC6689E
+// LINT_TAG B351B496A137A39EFADEA5A41DE442862C04933CF218773C78887B492325FCBF
 'use strict';
 import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller'
@@ -28,17 +28,18 @@ class IndustrialSecurityClassificationQueryController extends IndustrialSecurity
         let params = {
             industrialSecClass: this.domain.queryData.industrialSecClass,
             industrialSecClassDesc: this.domain.queryData.industrialSecClassDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit           
+            status: this.domain.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit,
+           
         };
         this.listIndustrialSecurityClassification( params )
             .then( data => {
                 $log.info( 'listIndustrialSecurityClassification: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMesslistIndustrialSecurityClassificationQuery').modal('show');
+                    angular.element('#warningMessIndustrialSecurityClassificationQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gIndustrialSecurityClassificationList;
+                    this.domain.originalGridData = data.gtIndustrialSecClassList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
