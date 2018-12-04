@@ -1,4 +1,4 @@
-// LINT_TAG 30F7EE271C32DDD06B0B4940E5D4CE63A836012248A8C4B99EB2178A2A648097
+// LINT_TAG DD82CA4BB3DC803345AA0A4CF0D84AE747B87DE6821FD47936B3FD852D8BDC01
 'use strict';
 
 class dmCategoryFormViewService {
@@ -8,6 +8,36 @@ class dmCategoryFormViewService {
 
     static factory ( dataService ) {
         return new dmCategoryFormViewService( dataService );
+    }
+
+    getListGridColumns ( lang, userData) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'loginid',
+                "caption":      lang.LOGIN_ID_APPROVAL_GROUP,
+                "allowEditing": true,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dmProgramToLoginPk',
+                "caption":      lang.ASSIGNMENT_ORDER,
+            },
+			{
+                "alignment":    'center',
+                "dataField":    'lastname' ? 'lastname' : null,
+                "caption":      lang.APPROVAL,
+                "allowEditing": true,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'whoModified' ? 'whoModified' : null,
+                "caption":      lang.NOTIFICATION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+        ];
+        return columns;
     }
 }
 

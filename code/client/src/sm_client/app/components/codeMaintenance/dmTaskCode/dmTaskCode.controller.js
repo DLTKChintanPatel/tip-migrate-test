@@ -1,4 +1,4 @@
-// LINT_TAG 4972CEF033B9F1FB65E5E2C30D8791B4BAE820BB28BA51E5E1FE74F1E2ED0FBD
+// LINT_TAG A7C1FF72002CCB2FEFDCEE5C4582606E532E77C3452FA87CED08C90F83AE5F49
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -50,18 +50,21 @@ class DMTaskCodeController extends CodeMaintenanceController {
     }
 
     saveData(record, memoText, textUpdated){
+       let param  = {
+        businessUnit: this.userData.businessUnit,
+        appliesToDM: record.appliesToDM,
+        taskPlanMtsn:561,
+        attachGrpTaskPlan:585,
+        taskCode: record.taskCode,
+        taskDesc: record.taskDesc,
+        isDeleted:false,
+        rstatus:"A",
+        taskPlanCompletion: record.taskPlanCompletion,
+    }
 
-        let params = {
-            isNew: this.domain.newRecord,
-            taskRecord: record,
-            memoText: memoText,
-            textUpdated: textUpdated,
-            businessUnit: this.userData.businessUnit
-        }
-
-        this.dataService.saveUpdateDMTaskCode( params )
+        this.dataService.updateDMTaskCode( param )
             .then( data => {
-                $log.info( 'saveUpdateDMTaskCode: ', data );
+                $log.info( 'updateDMTaskCode: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE_TASK_CODE" ) {
                         this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_TASK_CODE);
@@ -124,9 +127,9 @@ class DMTaskCodeController extends CodeMaintenanceController {
         }
         params.taskRecord.RStatus = "I";
 
-        this.dataService.saveUpdateDMTaskCode( params )
+        this.dataService.updateDMTaskCode( params )
             .then( data => {
-                $log.info( 'saveUpdateDMTaskCode: ', data );
+                $log.info( 'updateDMTaskCode: ', data );
                 if ( data.data.message ) {
                     this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
                     angular.element('#warningMess').modal('show');
@@ -159,9 +162,9 @@ class DMTaskCodeController extends CodeMaintenanceController {
         }
         params.taskRecord.RStatus = "A";
 
-        this.dataService.saveUpdateDMTaskCode( params )
+        this.dataService.updateDMTaskCode( params )
             .then( data => {
-                $log.info( 'saveUpdateDMTaskCode: ', data );
+                $log.info( 'updateDMTaskCode: ', data );
                 if ( data.data.message ) {
                     this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
                     angular.element('#warningMess').modal('show');

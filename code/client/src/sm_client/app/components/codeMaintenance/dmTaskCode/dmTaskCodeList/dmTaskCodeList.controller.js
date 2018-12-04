@@ -1,4 +1,4 @@
-// LINT_TAG 8E5BABB1ED182019A80BFF4187DB7F7F250AB74C3CB1A8348197E8A961F532ED
+// LINT_TAG EB9FBACC0CBADE4A95F5A86ADEA027E391EA488ABA6D5D25D3AD9A6C432886D5
 'use strict';
 import $log from 'hlog';
 import DMTaskCodeController from '../dmTaskCode.controller'
@@ -85,7 +85,7 @@ class DMTaskCodeListController extends DMTaskCodeController {
         let columns = [
             {            
                 alignment: 'center',
-                dataField: 'dmTaskCode',
+                dataField: 'taskCode',
                 caption: lang.TASK_CODE
             },
             {            
@@ -95,8 +95,13 @@ class DMTaskCodeListController extends DMTaskCodeController {
             },
             {            
                 alignment: 'center',
-                dataField: 'skillLevel',
-                caption: lang.SKILL_LEVEL
+                dataField: 'appliesToDM',
+                caption: lang.APPLIES_TO_DM
+            },
+            {            
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.TASK_COMPLETION
             },
             {            
                 alignment: 'center',

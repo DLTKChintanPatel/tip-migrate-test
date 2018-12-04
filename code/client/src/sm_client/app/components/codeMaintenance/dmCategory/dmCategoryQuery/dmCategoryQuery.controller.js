@@ -46,7 +46,7 @@ class DMCategoryQueryController extends DMCategoryController {
             //"sendReminderEmail": this.domain.queryData.sendReminderEmail == true ? "T" : (this.domain.queryData.sendReminderEmail == false ? 'F' : this.domain.queryData.sendReminderEmail),
             "rstatus": this.domain.active == true ? "A" : "I"
         };
-        this.dataService.getDmCategoryList(params).then(data =>{ 
+        this.dataService.getDmCategoryList(params).then(data =>{
 
             $log.info("getDmCategoryList: ", data);
             if(data.message){

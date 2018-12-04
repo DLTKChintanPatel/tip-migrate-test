@@ -91,6 +91,7 @@ class KeywordFormViewController extends KeywordController {
             businessUnit: this.userData.businessUnit,
             appliesToDmViewer: "T",
             rstatus: "A",
+            isDeleted : false
         };
 
         // if(this.domain.newRecord) {

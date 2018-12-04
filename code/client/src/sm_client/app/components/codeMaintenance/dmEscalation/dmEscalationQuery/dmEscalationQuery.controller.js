@@ -92,7 +92,7 @@ class dmEscalationQueryController extends dmEscalationController {
     }
 
     navigateToListTab() {
-        this.$state.go('app.dmescalation.dmescalation');
+        this.$state.go('app.dmescalation.dmescalationlist');
     }
 
     //Find Form Start
@@ -111,7 +111,7 @@ class dmEscalationQueryController extends dmEscalationController {
 
     selectAllOpenStatus(){
         if(!this.allOpenStatusSelected){
-            this.queryData.selectedStatus = ["NEW","SPR","WCA","WPD","WD","WA","WCL"];
+            this.queryData.selectedStatus = ["WE","WA","WR","REL","OBS","VD"];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         }else{

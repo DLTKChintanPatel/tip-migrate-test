@@ -17,6 +17,14 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.dmCategoryService = dmcategoryservice;
         this.domain = dmcategorydomain;
         super.activate();
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.disableDeleteButton = false;
+        this.programToDMApprovalRelationGridData = [];
+        this.gridDataCopyBeforeInserting = [];
+        this.oldRecord = {};
+        this.gridListContainer = 'gridListContainer';
+        this.gridListConfig = this.getListGridConfigs();
         
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
@@ -66,16 +74,18 @@ class DMCategoryFormViewController extends DMCategoryController {
                 this.domain.createNewDisable = false;
             }
         }
+        
         if (this.domain.viewOnly) {
             this.screenIsViewOnly = true;
         }
     }
     saveRecord(record) {
-        // let idx = this.domain.saveDmCategoryDataGridData.findIndex( function(elem) {
-        //     return (elem.saveDmCategoryData == record.saveDmCategoryData && elem.businessUnit == record.businessUnit);
-        // });
+        let idx = this.domain.saveDmCategoryDataGridData.findIndex( function(elem) {
+            return (elem.saveDmCategoryData == record.saveDmCategoryData && elem.businessUnit == record.businessUnit);
+        });
         let done = false;
         let params = angular.copy(record);
+        params.isDeleted = false;
         return this.dataService.saveDmCategoryData(params).then( data => {
             $log.info("saveDmCategoryData:", data);
             if (data.data.message) {
@@ -110,6 +120,7 @@ class DMCategoryFormViewController extends DMCategoryController {
         let done = false;
         let params = angular.copy(record);
         params.rstatus = newStatus;
+        params.isDeleted = true;
         this.dataService.updateSaveDmCategoryData(params).then( data => {
             $log.info("updateSaveDmCategoryData:", data);
             if (data.data.message) {
@@ -151,7 +162,7 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.segmentRecord = {};
         this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.rstatus = "A";
-            this.segmentRecord.appliesToDmViewer = "F";
+        this.segmentRecord.appliesToDmViewer = "F";
         this.isNew = true;
         this.setUserAccess();
     }
@@ -207,6 +218,151 @@ class DMCategoryFormViewController extends DMCategoryController {
                 break;
         }
         return doLogout;
+    }
+
+    addLoginIdlRelation() {
+        var self = this;
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+        let params = {
+            // origBusinessUnit: this.userData.businessUnit,
+            // businessUnit: this.userData.businessUnit,
+            dmProgramToLoginPk: 0
+        }
+        this.programToDMApprovalRelationGridData.push(params);
+        this.selectedRelationIndex = this.programToDMApprovalRelationGridData.length - 1;
+        this.selectedRelation = this.programToDMApprovalRelationGridData[this.selectedRelationIndex];
+        this.newRec = this.selectedRelationIndex;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+    }
+
+    deleteLoginIdRelation() {
+        
+    }
+
+    saveLoginIdRelation() {
+        
+    }
+
+    rowCancelChanges() {
+        
+    }
+
+    openLoginIdFindForm() {
+
+    }
+
+    getListGridConfigs() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = self.dmCategoryFormViewService.getListGridColumns(this.vari[0], this.userData);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": true,
+        };
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0 && !self.newRec) {
+                e.component.selectRowsByIndexes(0);
+                self.selectedRelationIndex = 0;
+                self.selectedRelation = self.programToDMApprovalRelationGridData[self.selectedRelationIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.newRec);
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (self.relationDataEdited == false) {
+                self.selectedRelationIndex = self.programToDMApprovalRelationGridData.indexOf(e.selectedRowsData[0]);
+                self.selectedRelation = self.programToDMApprovalRelationGridData[self.selectedRelationIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.selectedRelationIndex);
+            }
+            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+                self.disableDeleteButton = true;
+            } else {
+                self.disableDeleteButton = false;
+            }
+
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+        };
+
+        gridConfig.onCellClick = (e) => {
+            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("loginid", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("loginid", "allowEditing", true);
+            }
+            if (self.relationDataEdited == false) {
+                self.newRec = self.programToDMApprovalRelationGridData.indexOf(e.data);
+                e.component.selectRowsByIndexes(self.newRec);
+            } else {
+                e.cancel = true;
+            }
+            self.selectedRelationCopy = angular.copy(self.selectedRelation);
+
+        }
+
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            var index = self.programToDMApprovalRelationGridData.indexOf(e.data);
+            if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
+                e.cancel = true;
+            }
+            self.oldRecord.ncProgramToLoginPk = e.data.ncProgramToLoginPk;
+            self.gridDataCopyBeforeInserting = angular.copy(self.programToDMApprovalRelationGridData);
+        };
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'loginid') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.loginid) {
+                            container.append(`${options.data.loginid} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.validationRules = [
+                        {
+                            type: "required",
+                            message: self.vari[0].ENTER_VALID_LOGIN_ID
+                        },
+                    ];
+                }
+            });
+        };
+
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+
+            if (e.dataField == "loginid") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.loginid = args.value;
+                    self.relationDataEdited = true;
+                };
+            }
+        };
+
+
+        return gridConfig;
     }
     
   

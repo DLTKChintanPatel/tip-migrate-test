@@ -2406,6 +2406,12 @@ class AppController extends ComponentController {
                                         //"isVisible": this.userCanViewPage('DMfrmNcVoid199'),
                                         "name": lang.DM_VOID_DOCUMENT,
                                         "url": "app.dmvoiddocument.dmvoiddocumentquery"//TODO: need to update
+                                    },
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        //"isVisible": this.userCanViewPage('DMfrmNcVoid199'),
+                                        "name": lang.DEPARTMENT_TO_APPROVAL_RELATION,
+                                        "url": "app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationquery"//TODO: need to update
                                     }
                                 ]
                             }

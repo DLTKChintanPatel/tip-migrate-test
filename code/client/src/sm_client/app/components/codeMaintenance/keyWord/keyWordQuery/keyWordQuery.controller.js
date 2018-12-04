@@ -32,11 +32,8 @@ class KeywordQueryController extends KeywordController {
         $log.info( 'queryData' );
         let params = {
             keyCode: this.domain.queryData.keyCode,
-            deptNumber: this.domain.queryData.deptNumber,
-            deptName: this.domain.queryData.deptName,
-            rStatus: this.domain.active == true ? "A" : "I",
+            rstatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.includeChild
         };
         this.dataService.getKeywordList( params )
             .then( data => {

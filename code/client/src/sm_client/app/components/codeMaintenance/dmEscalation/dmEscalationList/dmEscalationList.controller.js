@@ -92,7 +92,7 @@ class dmEscalationListController extends dmEscalationController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                this.$state.go('app.dmescalationlist.dmescalationlistresult');
+                this.$state.go('app.dmescalation.dmescalationresult');
             } else {
                 self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
                 self.domain.selectedEscalation = e.data;
@@ -106,7 +106,7 @@ class dmEscalationListController extends dmEscalationController {
             {
                 "alignment":    'center',
                 "dataField":    'ncnumber',
-                "caption":      lang.NCNUMBER,
+                "caption":      lang.DM_NUMBER,
                 "cssClass":     'readonly'
             },
             {
@@ -131,7 +131,7 @@ class dmEscalationListController extends dmEscalationController {
             {
                 "alignment":    'center',
                 "dataField":    'ncProject',
-                "caption":      lang.PROJECT,
+                "caption":      lang.BUSINESS_UNIT,
                 "cssClass":     'readonly'
             },
         ];

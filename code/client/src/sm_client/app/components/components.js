@@ -73,6 +73,7 @@ import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
 import './codeMaintenance/dmEscalation/dmEscalation';
 import './codeMaintenance/dmVoidDocument/dmVoidDocument';
 import './codeMaintenance/approvalGroup/approvalGroup';
+import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
@@ -169,7 +170,8 @@ export default angular.module( 'app.components', [
     'app.dmtaskplantemplate',
     'app.dmescalation',
     'app.dmvoiddocument',
-    'app.approvalgroup'
+    'app.approvalgroup',
+    'app.dmdepartmenttoapprovalrelation'
 ] )
     .controller( 'ComponentController', ComponentController );
 
