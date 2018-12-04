@@ -1,4 +1,4 @@
-// LINT_TAG 7F6BB241D9E5EFBDDEFB3A3B8A2DED71B7FC80E19FE1F02E699362936C83EEB7
+// LINT_TAG DD01CDF7E38DC9D86AF9A7694939657B3DAD9D1F278D58F0FD9D06B8FA7E46A
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -216,6 +216,10 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.domain.traceableBOMLowerRelGridData.splice(
+                        this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord),
+                        1
+                    );
                     this.scope.$emit('SAVE_SN_TRACEABLE_BOM_RECORD');
                     this.relationDataEdited = false;
                 }
