@@ -5,11 +5,13 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+
 /**
  *
  * @author Dhaivat
  */
-public class GetAuditCommonCriteriaListRequestDTO {
+public class GetAuditCommonCriteriaListRequestDTO extends BaseRequestDTO{
     private String commonCritCode;
     private String description;
     private String businessUnit;
