@@ -1,4 +1,4 @@
-// LINT_TAG 51414DD42B3E5E458AAD2AAF138A971714620F59D8BEB9D3646D8EE2AF23CF15
+// LINT_TAG 874A28013CEA38C8D39066EB1AD4CD1AA24A7D2C0900231948FB76E4E48A372F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,6 +74,7 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -2318,5 +2319,17 @@ public class ReceivingDAO extends BaseDAO {
     public void deleteRiPriority(RiPriority record) {
         Session session = sessionFactory.getCurrentSession();
         session.delete(record);
+    }
+    
+    public long getMaxRisetupSn(String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT MAX(RISETUP_SN) AS MAXSN FROM RI_SETUP WHERE BUSINESS_UNIT = :bu ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXSN", StandardBasicTypes.LONG);
+        query.setParameter("bu", businessUnit);
+        long max = (Long) query.uniqueResult();
+        return max;
     }
 }

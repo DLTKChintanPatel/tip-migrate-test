@@ -5603,7 +5603,7 @@ MASTER_BUSINESS_UNIT = Master Business Unit
 CONTROL_SAMPLING_FIRST_ARTICLE_SKIP_LOT_INSP_MBU_LEVEL = Control Sampling, First Article and Skip Lot Inspection at the Master Business Unit Level
 ENABLE_DATA_ARCHIVING = Enable Data Archiving
 ENABLE_DATA_PURGING = Enable Data Purging
-APPROVAL_GRP_ALLOW_PURGING = Allow Purging Approval Group 
+APPROVAL_GRP_ALLOW_PURGING = Allow Purging Approval Group
 ALLOW_SYNC_ITEM_MASTER_PG_IC_DN = Allow synchronization of Item Master's Part Group, Inventory Code, and Drawing Number
 ATTACHMENT = Attachment
 ALLOW_INSERTING_ATTACHMENTS = Allow Inserting Attachments
@@ -6435,3 +6435,4 @@ SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF
 PART_CRITICALITY_CODE_NOT_FOUND = Part Criticality Code Not Found
 DUPLICATE_PART_CRITICALITY_CODE = A duplicate Active or Part Criticality Code exists. Please re-enter
 MISSING_PART_CRITICALITY_CODE = Please enter a Part Criticality Code before continuing.
+REQUEST_PARAMS_MISSING = Request parameters are missing.
