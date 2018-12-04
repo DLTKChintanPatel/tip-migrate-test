@@ -1,4 +1,4 @@
-// LINT_TAG 2F2ABCE9649FFC4D06CC2CDDC269C7E9264F8D1503BE5BC01BC55D4C41469B58
+// LINT_TAG 42228893B095779DC90B21BD48AC9A365DDD5459FC1F10A2386C92F61F73F836
 'use strict';
 import $log from 'hlog';
 import DMTaskCodeController from './../dmTaskCode.controller'
@@ -32,9 +32,10 @@ class DMTaskCodeQueryController extends DMTaskCodeController {
         let params = {
             dmTaskCode: this.domain.queryData.dmTaskCode,
             taskDesc: this.domain.queryData.taskDesc,
-            skillLevel: this.domain.queryData.skillLevel,
+            appliesToDM: this.domain.queryData.appliesToDM,
             rStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            taskPlanCompletion: this.domain.queryData.appliesToDM
         };
         this.dataService.getTaskCodeList( params )
             .then( data => {

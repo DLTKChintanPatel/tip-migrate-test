@@ -1,4 +1,4 @@
-// LINT_TAG B1F61E867E1ADC0B7A861F29473CC64E871CF284A21A678B52E54D7D5C6D34A7
+// LINT_TAG 14AE7FE6D96B711520FAE53F498E76F3509F4A98011ED954FDE10FE62FD659B9
 'use strict';
 import $log from 'hlog';
 import DMTaskCodeController from '../dmTaskCode.controller'
@@ -63,6 +63,7 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
             //     self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_TASK_CODE_VALID);
             //     angular.element('#warningMess').modal('show');
             // }
+            // this.createRecord();
             self.saveData(self.domain.queryData);
         } );
         // $scope.$on( 'SAVE_DATA', function ( event, arg ) {
@@ -90,7 +91,7 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
-        } );
+        });
     }
     saveFormData() {
         if (!this.record.taskCode) {
@@ -106,18 +107,21 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
         this.record = [];
         this.record = {
             businessUnit: this.userData.businessUnit,
-            taskPlanMtsn: 0,
-            attachGrpTaskPlan: 0,
-            taskPlanType: "B",
+            appliesToDM: this.record.appliesToDM,
+            taskPlanMtsn:561,
+            attachGrpTaskPlan:585,
             preventPriorTaskEditSeq: "N",
             taskCode: this.record.taskCode,
-            taskDesc: this.record.taskDesc
+            taskDesc: this.record.taskDesc,
+            isDeleted:false,
+            rstatus:"A",
+            taskPlanCompletion:this.record.taskPlanCompletion,
         }
-        $("#dmTaskCodeMemo").prop('contenteditable', true);
-        this.memoTextEdited = false;
-        this.memoText = "";
-        this.dmTaskCodeAttachSettings.attachmentGrp = 0;
-        this.domain.currentSelectedRecord = this.record;
+        // $("#dmTaskCodeMemo").prop('contenteditable', true);
+        // this.memoTextEdited = false;
+        // this.memoText = "";
+        // this.dmTaskCodeAttachSettings.attachmentGrp = 0;
+        // this.domain.currentSelectedRecord = this.record;
     }
 
     recordChange(){

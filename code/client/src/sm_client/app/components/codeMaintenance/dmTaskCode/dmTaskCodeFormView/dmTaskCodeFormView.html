@@ -3,12 +3,12 @@
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
-                <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.record.taskCode"
+                <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.domain.queryData.taskCode"
                     capitalize="true">
             </div>
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.record.taskDesc">
+                <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc">
             </div>
             <div class="equal-margin form-group">
                     <div class="row">
@@ -33,7 +33,7 @@
                         <div class="row" id="radioset">
                             <div class="col-md-6 col-sm-6">
                                 <input type="radio" id="radio1" name="radio" ng-model="vm.domain.queryData.taskPlanCompletion"
-                                    value="A"><label for="radio1">{{vm.vari[0].PRE_APPROVAL}}</label>
+                                    value="T"><label for="radio1">{{vm.vari[0].PRE_APPROVAL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="radio" id="radio2" name="radio" ng-model="vm.domain.queryData.taskPlanCompletion"
