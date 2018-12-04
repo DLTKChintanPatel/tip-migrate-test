@@ -1,4 +1,4 @@
-// LINT_TAG DD471E8E64CC0F26D74228492525435C127B38E9D41772ADEB38B8085B96ABAB
+// LINT_TAG C80C03B487DAFDEA5745749D40B851A5CB73B9D52DA21F3A3D94FEBE6CE316DF
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -74,6 +74,10 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
                         this.domain.originalGridData[this.domain.currentRecordIndex].fedSupplyClass   = data.fedSupplyClass;
                         this.domain.originalGridData[this.domain.currentRecordIndex].fedSupplyClassDesc   = data.fedSupplyClassDesc;
                     }
+
+                    this.domain.currentSelectedRecord.fedSupplyClass = data.fedSupplyClass;
+                    this.domain.currentSelectedRecord.fedSupplyClassDesc = data.fedSupplyClassDesc;
+                     this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }

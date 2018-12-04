@@ -1,4 +1,4 @@
-// LINT_TAG 2B20499A08C51FE3D6890EC79FD06BA2688C766857EBD0ADB513E44AC5AE3FF7
+// LINT_TAG 69BB50095588E2689EF066573374FB3388EC82A04B3C452BEF6BF2F0131F89B1
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -56,7 +56,7 @@ class StockRoomController extends CodeMaintenanceController {
             stockRoom: record.stockRoom,
             stockRoomDesc: record.stockRoomDesc,
             status: "A",
-            empNumScanOnly: "A"
+            empNumScanOnly: "F"
         }
             this.saveUpdateStockRoom(params)
             .then(data => {
@@ -120,7 +120,7 @@ class StockRoomController extends CodeMaintenanceController {
             stockRoom: this.domain.currentSelectedRecord.stockRoom,
             stockRoomDesc: this.domain.currentSelectedRecord.stockRoomDesc,
             status: "I",
-            empNumScanOnly: "A"
+            empNumScanOnly: "F"
         }
 
         this.deleteStockRoom(params)
@@ -157,7 +157,7 @@ class StockRoomController extends CodeMaintenanceController {
             stockRoom: this.domain.currentSelectedRecord.stockRoom,
             stockRoomDesc: this.domain.currentSelectedRecord.stockRoomDesc,
             status: "A",
-            empNumScanOnly: "A"
+            empNumScanOnly: "F"
         }
         this.deleteStockRoom(params)
             .then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG B351B496A137A39EFADEA5A41DE442862C04933CF218773C78887B492325FCBF
+// LINT_TAG C4268ACFEDB2C48B60099BB7B9E36E1FFFB5A4E603CAB6BBDC41130C4BE491CF
 'use strict';
 import $log from 'hlog';
 import StockRoomController from '../stockRoom.controller'
@@ -29,7 +29,6 @@ class StockRoomQueryController extends StockRoomController {
             stockRoomDesc: this.domain.queryData.stockRoomDesc,
             status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            empNumScanOnly: "A"
         };
         this.listStockRoom( params )
             .then( data => {

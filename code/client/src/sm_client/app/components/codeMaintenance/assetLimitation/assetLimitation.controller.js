@@ -1,4 +1,4 @@
-// LINT_TAG 2B20499A08C51FE3D6890EC79FD06BA2688C766857EBD0ADB513E44AC5AE3FF7
+// LINT_TAG F1117A32792314805D2A23883090AA52A7997DB651C097211BD63032B5B19D97
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -53,8 +53,8 @@ class AssetLimitationController extends CodeMaintenanceController {
         let params = {
             isNew: this.domain.newRecord,
             businessUnit: this.userData.businessUnit,
-            category: record.category,
-            categoryDesc: record.categoryDesc,
+            toolLimitationCode: record.toolLimitationCode,
+            toolLimitationDesc: record.toolLimitationDesc,
             status: "A"
         }
             this.saveUpdateAssetLimitation(params)
@@ -66,15 +66,15 @@ class AssetLimitationController extends CodeMaintenanceController {
                 } else {
                     if (this.domain.newRecord == true) {
                         //this.domain.originalGridData.push(data.assetRecord);
-                        this.domain.originalGridData.push(data.category);
-                        this.domain.originalGridData.push(data.categoryDesc);
+                        this.domain.originalGridData.push(data.toolLimitationCode);
+                        this.domain.originalGridData.push(data.toolLimitationDesc);
                         this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex].category   = data.category;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].categoryDesc   = data.categoryDesc;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].toolLimitationCode   = data.toolLimitationCode;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].toolLimitationDesc   = data.toolLimitationDesc;
                     }
-                    this.domain.currentSelectedRecord.category = data.category;
-                    this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
+                    this.domain.currentSelectedRecord.toolLimitationCode = data.toolLimitationCode;
+                    this.domain.currentSelectedRecord.toolLimitationDesc = data.toolLimitationDesc;
                      this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
@@ -116,8 +116,8 @@ class AssetLimitationController extends CodeMaintenanceController {
         let params = {
             isNew: false,
             businessUnit: this.userData.businessUnit,
-            category: this.domain.currentSelectedRecord.category,
-            categoryDesc: this.domain.currentSelectedRecord.categoryDesc,
+            toolLimitationCode: this.domain.currentSelectedRecord.toolLimitationCode,
+            toolLimitationDesc: this.domain.currentSelectedRecord.toolLimitationDesc,
             status: "I"
         }
 
@@ -152,8 +152,8 @@ class AssetLimitationController extends CodeMaintenanceController {
         let params = {
             isNew: false,
             businessUnit: this.userData.businessUnit,
-            category: this.domain.currentSelectedRecord.category,
-            categoryDesc: this.domain.currentSelectedRecord.categoryDesc,
+            toolLimitationCode: this.domain.currentSelectedRecord.toolLimitationCode,
+            toolLimitationDesc: this.domain.currentSelectedRecord.toolLimitationDesc,
             status: "A"
         }
         this.deleteAssetLimitation(params)
