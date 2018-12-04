@@ -1,6 +1,9 @@
-// LINT_TAG AFBC3A524BBE251459A281360BD30872AF1FF353015D0166D2A5468A3CB281E
+// LINT_TAG 9AD40F0E8B18FF91BEB128808FE7DD8B3AB89F8326953E3D88F5E69B8B44D522
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -13,6 +16,7 @@ public class GPartCriticality  extends DomainBase {
      private long GPartCriticalityPk;
      private String partCriticalityCode;
      private String partCriticalityDesc;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
 

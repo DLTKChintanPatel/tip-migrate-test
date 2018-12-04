@@ -6432,3 +6432,7 @@ PLEASE_ENTER_A_FINDING_CODE_BEFORE_CONTINUING = Please enter a Finding Code befo
 PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING = Please enter a Description before continuing
 PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING = Please enter a Part Criticality Code before continuing
 SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE = Selecting a previous revision will revert all parameters to match the setting of the highlighted earlier revision. Do you wish to continue?
+PART_CRITICALITY_CODE_NOT_FOUND = Part Criticality Code Not Found
+DUPLICATE_PART_CRITICALITY_CODE = A duplicate Active or Part Criticality Code exists. Please re-enter
+MISSING_PART_CRITICALITY_CODE = Please enter a Part Criticality Code before continuing.
+OPTIONAL_COMMENTS_REASONS_FOR_CHANGE = Optional Comments / Reasons for Change

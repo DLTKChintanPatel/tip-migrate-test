@@ -1,4 +1,4 @@
-// LINT_TAG 88C224F18C1E3FFCE51E1555D20DBA5E6AE7A8B5E9A316470E7E5FA7A7CCB60A
+// LINT_TAG 72893CD6DDFD4910E4D10775E2F1E7F44E5932B095B5C2D59386824526588E39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.dao.GtToolCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolLimitationsDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
@@ -83,6 +84,7 @@ import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel;
 import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
@@ -203,6 +205,9 @@ import com.tiptech.tipqadatamodel.dto.LocCodeBinRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
@@ -284,6 +289,8 @@ import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
+import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.PartCriticalityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import java.sql.SQLException;
@@ -397,6 +404,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GFindingCodeDAO gFindingCodeDAO;
+    
+    @Autowired
+    private PartCriticalityDAO partCriticalityDAO;
     
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
@@ -975,20 +985,20 @@ public class CommonCodeMaintService {
             FindingCodeListRequestDTO listRequest = new FindingCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getFindingCode().getBusinessUnit());
             listRequest.setFindingCode(request.getFindingCode().getFindingCode());
-            List<GFindingCodes> clauseCodes = gFindingCodeDAO.listFindingCodes(businessUnits, listRequest);
-            if (!clauseCodes.isEmpty() && request.isIsNew()) {
+            List<GFindingCodes> findingCodes = gFindingCodeDAO.listFindingCodes(businessUnits, listRequest);
+            if (!findingCodes.isEmpty() && request.isIsNew()) {
                 response.setMessage("DUPLICATE_FINDING_CODE");
             } else {
-                if (!clauseCodes.isEmpty() && !request.isIsNew()) {
-                    request.getFindingCode().setGFindingCodesPk(clauseCodes.get(0).getGFindingCodesPk());
+                if (!findingCodes.isEmpty() && !request.isIsNew()) {
+                    request.getFindingCode().setGFindingCodesPk(findingCodes.get(0).getGFindingCodesPk());
                 }
                 gFindingCodeDAO.updateSaveFindingCode(request.getFindingCode(), request.isIsNew());
                 listRequest = new FindingCodeListRequestDTO();
                 listRequest.setBusinessUnit(request.getFindingCode().getBusinessUnit());
                 listRequest.setFindingCode(request.getFindingCode().getFindingCode());
-                clauseCodes = gFindingCodeDAO.listFindingCodes(businessUnits, listRequest);
-                if (!clauseCodes.isEmpty()) {
-                    response.setFindingCode(clauseCodes.get(0));
+                findingCodes = gFindingCodeDAO.listFindingCodes(businessUnits, listRequest);
+                if (!findingCodes.isEmpty()) {
+                    response.setFindingCode(findingCodes.get(0));
                 }
             }
         } else {
@@ -1001,7 +1011,50 @@ public class CommonCodeMaintService {
     public BaseDTO deleteOrReactivateFindingCode(FindingCodeDeleteOrReactivateRequestDTO request) {
         return gFindingCodeDAO.deleteOrReactivateFindingCode(request);
     }
+    
+    public PartCriticalityListResponseDTO listPartCriticalities(PartCriticalityListRequestDTO req) {
+        PartCriticalityListResponseDTO response = new PartCriticalityListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GPartCriticality> findingCodes = partCriticalityDAO.listPartCriticalities(businessUnits, req);
+        response.setPartCriticalityList(findingCodes);
+        return response;
+    }
+    
+    public PartCriticalityUpdateResponseDTO updateSavePartCriticality(PartCriticalityUpdateRequestDTO request) throws Exception {
+        PartCriticalityUpdateResponseDTO response = new PartCriticalityUpdateResponseDTO();
+        if(!isNullorEmpty(request.getPartCriticality().getPartCriticalityCode()) && !request.getPartCriticality().getPartCriticalityCode().trim().isEmpty()) {
+            List<String> businessUnits = new ArrayList<>();
+            businessUnits.add(request.getBusinessUnit());
+            PartCriticalityListRequestDTO listRequest = new PartCriticalityListRequestDTO();
+            listRequest.setBusinessUnit(request.getPartCriticality().getBusinessUnit());
+            listRequest.setPartCriticalityCode(request.getPartCriticality().getPartCriticalityCode());
+            List<GPartCriticality> partCriticalities = partCriticalityDAO.listPartCriticalities(businessUnits, listRequest);
+            if (!partCriticalities.isEmpty() && request.isIsNew()) {
+                response.setMessage("DUPLICATE_PART_CRITICALITY_CODE");
+            } else {
+                if (!partCriticalities.isEmpty() && !request.isIsNew()) {
+                    request.getPartCriticality().setGPartCriticalityPk(partCriticalities.get(0).getGPartCriticalityPk());
+                }
+                partCriticalityDAO.updateSavePartCriticality(request.getPartCriticality(), request.isIsNew());
+                listRequest = new PartCriticalityListRequestDTO();
+                listRequest.setBusinessUnit(request.getPartCriticality().getBusinessUnit());
+                listRequest.setPartCriticalityCode(request.getPartCriticality().getPartCriticalityCode());
+                partCriticalities = partCriticalityDAO.listPartCriticalities(businessUnits, listRequest);
+                if (!partCriticalities.isEmpty()) {
+                    response.setPartCriticality(partCriticalities.get(0));
+                }
+            }
+        } else {
+            response.setMessage("MISSING_PART_CRITICALITY_CODE");
+        }
+        return response;
+    }
 
+    
+    public BaseDTO deleteOrReactivatePartCriticality(PartCriticalityDeleteOrReactivateRequestDTO request) {
+        return partCriticalityDAO.deleteOrReactivatePartCriticality(request);
+    }
+    
     public PartGroupListResponseDTO listPartGroups(PartGroupListRequestDTO req) {
         PartGroupListResponseDTO response = new PartGroupListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());

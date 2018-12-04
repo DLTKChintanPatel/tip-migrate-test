@@ -1,3 +1,4 @@
+// LINT_TAG CDD852B968DEB2F5ED7BB392EA1C8CD5BC3F6F61FA39E34FC1B879E180081128
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,12 +12,10 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,8 +27,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class UiLayoutDAO extends BaseDAO{
     
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO; // Change the class name to proper table name once table is created
+//    @Autowired
+//    private BusinessUnitDAO businessUnitDAO; // Change the class name to proper table name once table is created
     
      public GUiLayout loadUILayout(String loginId, String screenName, String typeCode, long typeRev, String businessUnit){
         
@@ -52,9 +51,13 @@ public class UiLayoutDAO extends BaseDAO{
         return gUILayout;
     }
      
-     public Boolean saveOrUpdateUILayout(String loginId, String screenName, String typeCode, long typeRev, String businessUnit, String layoutObject){
-        
+    public Boolean saveOrUpdateUILayout(String loginId, String screenName, String typeCode, long typeRev, String businessUnit, String layoutObject) {
         Session session = sessionFactory.getCurrentSession();
+        return saveOrUpdateUILayout(session, loginId, screenName, typeCode, typeRev, businessUnit, layoutObject);
+    }
+    
+    public Boolean saveOrUpdateUILayout(Session session, String loginId, String screenName, String typeCode, long typeRev, String businessUnit, String layoutObject){
+        
         Criteria cr = session.createCriteria(GUiLayout.class);
         cr.add(Restrictions.eq("screenName", screenName));
         cr.add(Restrictions.eq("typeCode", typeCode));
