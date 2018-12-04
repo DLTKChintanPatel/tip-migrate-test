@@ -1412,7 +1412,7 @@ public class CommonCodeMaintService {
         if("I".equals(req.getStatus()))
         gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(),"A",businessUnits);
         else if("A".equals(req.getStatus()))
-        gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(),"A",businessUnits);
+        gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(),"I",businessUnits);
         
         if (gtToolLimitations != null) {
              gtToolLimitations.setRStatus(req.getStatus());
