@@ -1,4 +1,4 @@
-// LINT_TAG 185486EB657258EDD3FDB5DEC1822A5A9C1EA5876A50A5473A4D1FC15C1D50A4
+// LINT_TAG 12D89D0A5EDB5D18560B4DD4A5266DAB680C46AB1CF6D409C502FAEDC3663174
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -338,7 +338,6 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
 
     openGridMultiplePartNumberFieldModal(){
         this.selectMultiple = true;
-        angular.element("#partNumberQuery").modal("show");
         openPartNumberFindForm(this, false);
     }
 
@@ -348,7 +347,6 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
             let datagrid = getGridInstance(this.partNumberRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             if(this.gridDataKey.acExportLicenseDetailPk == 0){
-                angular.element("#partNumberQuery").modal("show");
                 openPartNumberFindForm(this, false);
             }
         }
@@ -819,7 +817,6 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
             let datagrid = getGridInstance(this.lowerPartNumberRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             if(this.gridDataKey.acExportLicenseDetailPk == 0){
-                angular.element("#partNumberQuery").modal("show");
                 openPartNumberFindForm(this, true);
                 this.selectMultiple = false;
                 this.isFromLower = true

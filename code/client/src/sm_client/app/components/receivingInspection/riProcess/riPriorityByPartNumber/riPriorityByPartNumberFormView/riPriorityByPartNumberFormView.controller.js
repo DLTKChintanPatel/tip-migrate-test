@@ -1,4 +1,4 @@
-// LINT_TAG 8BE432DAEC0A2362AC1D1BC9DC53D5927BA03DAA93CC530D98474FF77950EC58
+// LINT_TAG 7DFD7FD674FECB79941C9D194ACA489CE166801DBC797945CB5D4685684147BB
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
@@ -114,7 +114,6 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
     }
 
     openPartNumberFindForm () {
-        angular.element('#partNumberQuery').modal('show')
         openPartNumberFindForm(this, false);
     }
 

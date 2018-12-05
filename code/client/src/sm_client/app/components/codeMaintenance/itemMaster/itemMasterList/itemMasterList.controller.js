@@ -1,4 +1,4 @@
-// LINT_TAG 56FD23124ED1997310F0755FCEAAEB88586F32C41E437551DA6BE0EEE0A8688E
+// LINT_TAG DE671021314B42740264933D89A9F506C052515CCD87C9D7420F2C8CDB119493
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -358,7 +358,6 @@ class ItemMasterListController extends ItemMasterController {
     //Find Forms
     openPartFind () {
         if(this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == "T" || this.clearPartFamily == "F"){
-            angular.element( '#partNumberQuery' ).modal( 'show' );
             openPartNumberFindForm( this, true );
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG F17047CA03C427A1EEF00856A03B524B0C487252328A786734766B4CF66F52EF
+// LINT_TAG 6AE3608B88DE42474029040E9C3586C68F6F6DEB904FD1A1AA1F833F10C3EF56
 'use strict';
 import $log from 'hlog';
 import RiPriorityByInspectionController from './../riPriorityByInspection.controller';
@@ -98,7 +98,6 @@ class RiPriorityByInspectionQueryController extends RiPriorityByInspectionContro
     }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

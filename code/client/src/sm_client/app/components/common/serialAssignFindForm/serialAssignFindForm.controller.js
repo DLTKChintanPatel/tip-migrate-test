@@ -1,3 +1,4 @@
+// LINT_TAG E5AEA99BC8254108F68BF35683635AEF3707EBBA03AFBC657A86B550B4140D04
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -154,7 +155,6 @@ class SerialAssignFindFormController {
     //part number select
 
     partNumber () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

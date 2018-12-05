@@ -1,4 +1,4 @@
-// LINT_TAG 8F2F587500CCD590746D3A482F04206DB5C49D3166376AE1EDB2EF1046E96265
+// LINT_TAG 8AEF8F17DC337C8C7139D2D4AF3236F21CCF1D577DD848D2E9AC95B5096C5F07
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -109,7 +109,6 @@ class ncDailyActivityLogController extends ncReportsController {
     }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 
