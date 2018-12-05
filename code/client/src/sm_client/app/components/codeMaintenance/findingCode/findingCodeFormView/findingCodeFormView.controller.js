@@ -1,4 +1,4 @@
-// LINT_TAG 1F3E627C49744659881E0AF1F4700408F49AFAF33A2C8A3E3F1C4B0271C69AA3
+// LINT_TAG F307C63B00CF6D0368E7E9C36992898EEEB726B26F0CB93B8F8E0DF00DBD6EA8
 'use strict';
 import $log from 'hlog';
 import FindingCodeController from '../findingCode.controller'
@@ -95,14 +95,14 @@ class FindingCodeFormViewController extends FindingCodeController {
             } else if (data.findingCode){
                 this.domain.currentSelectedRecord = data.findingCode;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
-                let index = this.domain.originalGridData.findIndex(item => item.GFindingCodesPk == this.domain.currentSelectedRecord.GFindingCodesPk);
+                let index = this.domain.originalGridData.findIndex(item => item.gfindingCodesPk == this.domain.currentSelectedRecord.gfindingCodesPk);
                 if(index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
-                index = this.domain.originalGridDataResults.findIndex(item => item.GFindingCodesPk == this.domain.currentSelectedRecord.GFindingCodesPk);
+                index = this.domain.originalGridDataResults.findIndex(item => item.gfindingCodesPk == this.domain.currentSelectedRecord.gfindingCodesPk);
                 if(index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {

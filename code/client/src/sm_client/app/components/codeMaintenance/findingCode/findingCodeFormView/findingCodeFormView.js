@@ -1,4 +1,4 @@
-// LINT_TAG 2F2E1C76E2BC75EE4C8861C9214034BD648A89398ACD81C3FC719372D48D647F
+// LINT_TAG 5C15062993D582C06528D9810C79DF06103C833EEC557B86A9A906BAA7DC6017
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -16,7 +16,7 @@ let findingCodeFormView = angular.module('findingCodeFormView', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.findingcode.findingcodeformview', {
+            .state('app.codemaintenance.findingcode.findingcodeformview', {
                 url: '/findingcodeformview',
                 template: '<findingcodeformview></findingcodeformview>'
             });

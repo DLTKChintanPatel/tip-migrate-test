@@ -2876,6 +2876,18 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.action.actionquery",
                                         "isVisible": this.userCanViewPage('RIfrmGActionCodes92'),
                                         "accessType": this.userData.menuAccessMap.RIfrmGActionCodes92 ? this.userData.menuAccessMap.RIfrmGActionCodes92.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmFinding953'),
+                                        "name": lang.FINDING_CODE,
+                                        "url": "app.codemaintenance.findingcode.findingcodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmPartCriticalityCode953'),
+                                        "name": lang.PART_CRITICALITY_CODE,
+                                        "url": "app.codemaintenance.partcriticalitycode.partcriticalitycodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmPartCriticalityCode953 ? this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType : "N"
                                     }
                                 ]
                             }
@@ -2981,20 +2993,8 @@ class AppController extends ComponentController {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
                             {
-                                "name": lang.CODE_MAINTENANCE,
                                 "li": [
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmFinding953'),
-                                        "name": lang.FINDING_CODE,
-                                        "url": "app.findingcode.findingcodequery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmPartCriticalityCode953'),
-                                        "name": lang.PART_CRITICALITY_CODE,
-                                        "url": "app.partcriticalitycode.partcriticalitycodequery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmPartCriticalityCode953 ? this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType : "N"
-                                    }
+                                    
                                 ]
                             }
                         ]

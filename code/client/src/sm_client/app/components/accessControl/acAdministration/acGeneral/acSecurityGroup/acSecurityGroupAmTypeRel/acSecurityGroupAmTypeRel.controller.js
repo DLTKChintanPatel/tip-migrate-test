@@ -1,4 +1,4 @@
-// LINT_TAG 1472473C4B6F24278D7FDFD89319D997F6B8FC350574FE0DE1F0CFFAAE5F5E6F
+// LINT_TAG 152D25A04977BF16F3AA95521E303B01A2F1C1AC213136A1C35DF192BBDB5C75
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -306,7 +306,12 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
             $.each( columns, function ( index, col ) {
                 if(col.dataField === 'auditTypeCode'){
                     col.lookup = {
-                        "dataSource": self.auditTypeCodeList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.auditTypeCodeList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr": 'auditTypeCode',
                         "displayExpr": 'auditTypeCode'
                     };

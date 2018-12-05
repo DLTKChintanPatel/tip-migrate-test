@@ -1,4 +1,4 @@
-// LINT_TAG 9D86B5793D7C458DD34294F0B953BDDD800DEF750CFE794680BD9E3AA79B1A6F
+// LINT_TAG 94F1FE0AD3D5E16BC7B33FBD4A38E19CFE6430E18F934EE0CFE6D967E3EE9744
 'use strict';
 import $log from 'hlog';
 import FindingCodeController from '../findingCode.controller'
@@ -105,7 +105,7 @@ class FindingCodeListController extends FindingCodeController {
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
-                this.$state.go('app.findingcode.findingcodeformview');
+                this.$state.go('app.codemaintenance.findingcode.findingcodeformview');
             } else {
                 this.domain.currentSelectedRecord = e.data
                 this.setAccess();

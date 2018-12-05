@@ -1,4 +1,4 @@
-// LINT_TAG 89DEACED6A7DFAA321FB1C7644381F88DB8F346D414D3EBE67B6DB851EFFC2A9
+// LINT_TAG 9712F4A88FF81094A6078C330C681B60AABA563B9C873746CF7997FB2B38955F
 'use strict';
 
 class ReceivingInspectionService {
@@ -8,10 +8,6 @@ class ReceivingInspectionService {
 
     updateRiIdentificationRecord(params) {
         return this.dataService.updateRiIdentificationRecord(params).then(result => result.data);
-    }
-
-    getRiCriteriaPreview(params) {
-        return this.dataService.getRiCriteriaPreview(params).then(result => result.data);
     }
 
     saveRITransactList(params) {

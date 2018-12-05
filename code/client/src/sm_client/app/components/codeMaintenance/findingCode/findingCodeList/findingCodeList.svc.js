@@ -1,4 +1,4 @@
-// LINT_TAG 2AE17762975330E6A7C94C251515D1CA1E7672F03EC4CE78DE8C11A3D967020F
+// LINT_TAG 8172E527FA934581052C18B572503D77613BB7F8CB65BB25949536A102AEC2C7
 'use strict';
 
 class FindingCodeListService {
@@ -21,12 +21,16 @@ class FindingCodeListService {
             {
                 alignment: 'center',
                 dataField: 'isReplacementFinding',
-                caption: lang.REPLACEMENT_FINDING
+                caption: lang.REPLACEMENT_FINDING,
+                dataType: 'boolean',
+                calculateCellValue: (data) => data.isReplacementFinding === 'T'
             },
             {
                 alignment: 'center',
                 dataField: 'isDfltReplacementFinding',
-                caption: lang.DEFAULT_MANDATORY_REPLACEMENT
+                caption: lang.DEFAULT_MANDATORY_REPLACEMENT,
+                dataType: 'boolean',
+                calculateCellValue: (data) => data.isDfltReplacementFinding === 'T'
             },
             {
                 alignment: 'center',

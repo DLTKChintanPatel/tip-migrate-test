@@ -51,7 +51,9 @@ class AmCommonCriteriaQueryController extends AmCommonCriteriaController {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "commonCritCode": this.amcommoncriteriadomain.query.critCode || "",
-            "description": this.amcommoncriteriadomain.query.critDesc || ""
+            "description": this.amcommoncriteriadomain.query.critDesc || "",
+            //"rStatus":  "I", String I or A, Add reactivate button which hits update endpoint with record 
+            
         };
         this.amCommonCriteriaService.getAmCommonCriteriaList( params ).then( data => {
             if ( data.message ) {

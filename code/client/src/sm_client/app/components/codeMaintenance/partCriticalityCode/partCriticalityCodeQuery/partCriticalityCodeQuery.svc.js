@@ -1,4 +1,4 @@
-// LINT_TAG 70249A41C161BF9281A4CDBAF89C2DB31AC2C8A6E425940FDC31B1CBD53FF112
+// LINT_TAG 91B5B1D5F3C6B86FD23B1AA346F70B7FA40B7D17AD925791090D3D9DE2BA4BB8
 'use strict';
 
 class PartCriticalityCodeQueryService {
@@ -6,8 +6,8 @@ class PartCriticalityCodeQueryService {
         this.dataService = dataService;
     }
 
-    getPartCriticalityCodeList(params) {
-        return this.dataService.listFindingCodes(params).then(result => result.data);
+    listPartCriticalities(params) {
+        return this.dataService.listPartCriticalities(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

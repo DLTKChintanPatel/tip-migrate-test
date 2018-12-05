@@ -1,4 +1,4 @@
-// LINT_TAG ECC6396715B405B4E4E5555A507E9D1F3B62E17DD6BDC90997798B4317DC1349
+// LINT_TAG B9D00FD4A7A8AFDCD276F7EE552A8A8F6A0913469692E6CF8954C422B5E4C572
 'use strict';
 import $log from 'hlog';
 import FindingCodeController from '../findingCode.controller'
@@ -49,7 +49,7 @@ class FindingCodeQueryController extends FindingCodeController {
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.$state.go('app.findingcode.findingcodelist');
+                    this.$state.go('app.codemaintenance.findingcode.findingcodelist');
                 }
             } );
     }
