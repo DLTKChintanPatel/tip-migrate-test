@@ -6402,3 +6402,4 @@ RECORD_UPDATED = Record Updated Successfully
 RECORD_DELETED = Record Deleted Successfully
 RECORD_RE_ACTIVE = Record is Reactivated
 DUPLICATE = Record is already existed
+ENTER_INDUSTRIAL_SEC_CODE =  Please enter a Industrial Security Classification Code before continuing.

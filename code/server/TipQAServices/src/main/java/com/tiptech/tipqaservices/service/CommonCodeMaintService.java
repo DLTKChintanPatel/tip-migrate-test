@@ -1390,8 +1390,10 @@ public class CommonCodeMaintService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 response.setMessage("NEW_RECORD_INSERTED_SUCCESSFULLY");
             } else {
+                
+            
+                 gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
                 gtToolLimitations.setToolLimitationDesc(req.getToolLimitationDesc());
-                gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 response.setMessage("RECORD_UPDATED_SUCCESSFULLY");
             }
@@ -1412,7 +1414,7 @@ public class CommonCodeMaintService {
         if("I".equals(req.getStatus()))
         gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(),"A",businessUnits);
         else if("A".equals(req.getStatus()))
-        gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(),"A",businessUnits);
+        gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(),"I",businessUnits);
         
         if (gtToolLimitations != null) {
              gtToolLimitations.setRStatus(req.getStatus());
@@ -2101,9 +2103,10 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtIndustrialSecClass gtIndustrialSecClass = null;
         if("I".equals(req.getStatus()))
-        gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"A", businessUnits);
+        gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"A", businessUnits);
         else if("A".equals(req.getStatus()))
-        gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"I", businessUnits);
+        gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"I", businessUnits);
+        
         
         if (gtIndustrialSecClass != null) {
             gtIndustrialSecClass.setRStatus(req.getStatus()); 
