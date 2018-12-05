@@ -1,0 +1,74 @@
+<div class="row">
+    <div class="col-xs-12">
+		<fieldset class="scheduler-border">
+			<legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TYPE_INTEGRATION}}">{{vm.vari[0].TYPE_INTEGRATION}}</legend>
+			<div>
+				<input type="checkbox" id="appliesToCh" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+				ng-model="vm.domain.dmType.appliesToCh" ng-change="vm.domain.setEditedDMType('appliesToCh', vm.domain.dmType.appliesToCh);"/>
+				<label>{{vm.vari[0].GENERATE_FROM_CH}}</label>
+			</div>
+			<div>
+				<input type="checkbox" id="appliesToDm" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+				ng-model="vm.domain.dmType.appliesToDm" ng-change="vm.domain.setEditedDMType('appliesToDm', vm.domain.dmType.appliesToDm);"/>
+				<label>{{vm.vari[0].GENERATE_FROM_DM}}</label>
+			</div>
+			<div>
+				<input type="checkbox" id="appliesToGt" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+				ng-model="vm.domain.dmType.appliesToGt" ng-change="vm.domain.setEditedDMType('appliesToGt', vm.domain.dmType.appliesToGt);"/>
+				<label>{{vm.vari[0].GENERATE_FROM_GT}}</label>
+			</div>
+			<div>
+				<input type="checkbox" id="appliesToIp" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
+				ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.typeSrClass != 'P'"
+				ng-model="vm.domain.dmType.appliesToIp" ng-change="vm.domain.setEditedDMType('appliesToIp', vm.domain.dmType.appliesToIp);"/>
+				<label>{{vm.vari[0].GENERATE_FROM_IP}}</label>
+			</div>
+			<div>
+				<input type="checkbox" id="appliesToNc" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+				ng-model="vm.domain.dmType.appliesToNc" ng-change="vm.domain.setEditedDMType('appliesToNc', vm.domain.dmType.appliesToNc);"/>
+				<label>{{vm.vari[0].GENERATE_FROM_NC}}</label>
+			</div>
+			<div>
+				<input type="checkbox" id="appliesToRi" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
+				ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.typeSrClass != 'R'"
+				ng-model="vm.domain.dmType.appliesToRi" ng-change="vm.domain.setEditedDMType('appliesToRi', vm.domain.dmType.appliesToRi);"/>
+				<label>{{vm.vari[0].GENERATE_FROM_RI}}</label>
+			</div>
+			<div>
+				<input type="checkbox" id="appliesToSn" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+				ng-model="vm.domain.dmType.appliesToSn" ng-change="vm.domain.setEditedDMType('appliesToSn', vm.domain.dmType.appliesToSn);"/>
+				<label>{{vm.vari[0].GENERATE_FROM_SN}}</label>
+			</div>
+			<div>
+				<input type="checkbox" id="appliesToSpc" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+				ng-model="vm.domain.dmType.appliesToSpc" ng-change="vm.domain.setEditedDMType('appliesToSpc', vm.domain.dmType.appliesToSpc);"/>
+				<label>{{vm.vari[0].GENERATE_FROM_SPC}}</label>
+			</div>
+			<div>
+				<input type="checkbox" id="appliesToExternal" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+				ng-model="vm.domain.dmType.appliesToExternal" ng-change="vm.domain.setEditedDMType('appliesToExternal', vm.domain.dmType.appliesToExternal);"/>
+				<label>{{vm.vari[0].GENERATE_FROM_EXTERNAL}}</label>
+			</div>
+			<div>
+				<input type="checkbox" id="appliesToPs" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+				ng-model="vm.domain.dmType.appliesToPs" ng-change="vm.domain.setEditedDMType('appliesToPs', vm.domain.dmType.appliesToPs);"/>
+				<label>{{vm.vari[0].GENERATE_FROM_PORTAL}}</label>
+			</div>
+		</fieldset>
+    </div>
+</div>
+
+
+<!-- Warning Modal -->
+<div class="modal fade" id="moduleIntegrationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
