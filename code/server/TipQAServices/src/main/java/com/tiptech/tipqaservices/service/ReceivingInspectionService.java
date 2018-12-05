@@ -1,4 +1,4 @@
-// LINT_TAG 41FE026F82720733283EBB879A7A6D71A4653571B5506429AF8E5147954C3552
+// LINT_TAG A12160F0865A2530C5A62AB8BD980FBF03A99B8D8052C9FB6E03668C9115A661
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2751,7 +2751,8 @@ public class ReceivingInspectionService {
 
         long sn = receivingDAO.getMaxRisetupSn(businessUnit);
         RiSetup riSetup = new RiSetup();
-        PropertyHelper.copyProperties(req.getRiSetup(), riSetup);
+        String[] exclusions = {"riSetupPk", "risetupSn"};
+        PropertyHelper.copyProperties(req.getRiSetup(), riSetup, exclusions);
         riSetup.setBusinessUnit(businessUnit);
         setRiSetupDefaults(riSetup);
         setRiSetupRequired(riSetup);
@@ -2800,6 +2801,7 @@ public class ReceivingInspectionService {
         
             tx.commit();
         } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
             if(tx != null) {
                 tx.rollback();
             }
