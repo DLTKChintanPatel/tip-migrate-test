@@ -86,7 +86,6 @@ class SpecificInstructionController extends ComponentController{
     }
 
     openPartNumber() {
-        angular.element("#partNumberQuery").modal("show");
         openPartNumberFindForm(this);
     }
 

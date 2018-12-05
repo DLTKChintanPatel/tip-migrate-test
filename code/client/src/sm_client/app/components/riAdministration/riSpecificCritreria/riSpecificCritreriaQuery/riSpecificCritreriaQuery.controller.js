@@ -152,7 +152,6 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
 
     openPartFind () {
         openPartNumberFindForm( this, true );
-        angular.element( '#partNumberQuery' ).modal( 'show' );
     }
 
     partNumberFindFormGridClickOK ( rowData ) {

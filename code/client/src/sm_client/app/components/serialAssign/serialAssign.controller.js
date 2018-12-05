@@ -980,7 +980,6 @@ class SerialAssignController extends ComponentController {
     }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         this.partFrom = 'main';
         openPartNumberFindForm( this, true );
     }

@@ -1,11 +1,11 @@
-// LINT_TAG 165C4DC98141E2E3501D208297DB6CAFBD1A8E6B46487859555095AAA82CEF2E
+// LINT_TAG 10A15B22486728C0A3D2A92EAE7176AC5625400119FCB98533CAB4CEFE3AB00D
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
 
 class IntegrationController extends RiParametersController {
-    constructor(integrationService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
-        super("integration", integrationService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
+    constructor(integrationService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
+        super("integration", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,7 +16,6 @@ class IntegrationController extends RiParametersController {
 
         let self = this;
 
-        $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
         this.checkBoxes = [
             'usingNcTrace',
             'preventCompleteWoNc',
@@ -32,7 +31,6 @@ class IntegrationController extends RiParametersController {
             'reqArdOrNc',
             'ardNumAtTrace',
         ];
-        // TODO: checkBox field need to be moved from char to bool and vice versa
     }
 
 }

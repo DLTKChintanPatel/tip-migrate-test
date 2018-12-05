@@ -1,11 +1,11 @@
-// LINT_TAG CB8D5493B13C3CEFBC4AD0A843AEAF60F2079396C842F9265D6DA6E844E59552
+// LINT_TAG D404A752B247D6F0146B92829DD5AA188965BA5725129D968040AC6F00A7D438
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
 
 class ActivationController extends RiParametersController {
-    constructor(activationService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
-        super("activation", activationService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
+    constructor(activationService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
+        super("activation", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,10 +16,11 @@ class ActivationController extends RiParametersController {
 
         let self = this;
 
-        $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
-
-        this.dispRiNcBthHstOptions = ['N', 'R', 'C', 'B'];
-        this.srStatusNotifyOptions = ['', 'A', 'D', 'U'];
+        $scope.$on('RI_SETUP_LOADED', () => {
+            this.loadOptions();
+        });
+        this.loadOptions();
+        
         this.checkBoxes = [
             'activateSrcInsp',
             'prntNonReqInsp',
@@ -34,6 +35,11 @@ class ActivationController extends RiParametersController {
             'labelPrompt',
             'allowLblPrintingStarted',
         ];
+    }
+
+    loadOptions() {
+        this.dispRiNcBthHstOptions = ['N', 'R', 'C', 'B'];
+        this.srStatusNotifyOptions = ['', 'A', 'D', 'U'];
     }
 }
 

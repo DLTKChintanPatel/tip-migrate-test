@@ -7,7 +7,7 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SAMPLE_METHOD}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.sampMthdDflt" class="form-control"
-                            ng-options="type for type in vm.sampMthdDfltOptions"></select>
+                            ng-options="type for type in vm.sampMthdDfltOptions" ng-change="vm.changeSampleMethod()"></select>
                     </div>
                 </div>
                 <div class="row" style="">
@@ -57,7 +57,7 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SAMPLE_METHOD}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.asSampMthdDflt" class="form-control"
-                            ng-options="type for type in vm.asSampMthdDfltOptions"></select>
+                            ng-options="type for type in vm.asSampMthdDfltOptions" ng-change="vm.changeAsSampleMethod()"></select>
                     </div>
                 </div>
                 <div class="row" style="">

@@ -288,7 +288,6 @@ class DMVoidDocumentQueryController extends DMVoidDocumentController {
     lookupPartNumber() {
         $log.info("lookupPartNumber");
         openPartNumberFindForm(this, true)
-        angular.element('#partNumberQuery').modal('show');
     }
     partNumberFindFormGridClickOK(rows) {
         angular.element('#partNumberQuery').modal('hide');

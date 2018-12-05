@@ -1834,7 +1834,7 @@ class AppController extends ComponentController {
                         "li": [{
                             "isVisible": this.userCanViewPage('RIfrmRiSetup480'),
                             "name": lang.RI_PARAMETERS,
-                            "url": "app.riparameters.revisionhistory",
+                            "url": "app.riparameters.activation",
                             "accessType": this.userData.menuAccessMap.RIfrmRiSetup480 ? this.userData.menuAccessMap.RIfrmRiSetup480.accessType : "N"
                         }, ]
                     },
@@ -1932,7 +1932,16 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [{
+                            // "name": lang.IP_GLOBAL_SETUP_PARAMS,
+                            "li": [{
+                                "isVisible": this.userCanViewPage('IPfrmIpSetup478'),
+                                "name": lang.IP_GLOBAL_SETUP_PARAMS,
+                                "url": "app.ipglobalparams.ipglobalparamshistory",
+                                "accessType": this.userData.menuAccessMap.IPfrmIpSetup478 ? this.userData.menuAccessMap.IPfrmIpSetup478.accessType : "N"
+                            }, ]
+                        }]
                     }
                 ]
             }
@@ -2055,6 +2064,16 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": lang.GENERAL
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.SPC_PARAMETERS,
+                                        "url": "app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory"
+                            }
+                        ]
                             }
                         ]
                     },

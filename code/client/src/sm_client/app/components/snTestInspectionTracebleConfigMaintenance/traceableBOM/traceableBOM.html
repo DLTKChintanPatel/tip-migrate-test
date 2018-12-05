@@ -27,13 +27,17 @@
                 </div>
                 <div class="col-sm-2">
                     <button class="btn btn-primary" title="{{vm.vari[0].COPY_BOM}}" 
-                        ng-click="vm.openCopyBOMModal()">
+                        ng-click="vm.openCopyBOMModal()"
+                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isUpperListState || vm.domain.recordEdited"
+                    >
                         {{vm.vari[0].COPY_BOM}}
                     </button>
                 </div>
                 <div class="col-sm-3">
                     <button class="btn btn-primary btn-block" title="{{vm.vari[0].MODIFY_KEY_DATA}}" 
-                        ng-click="vm.openModifyKeyDataModal()">
+                        ng-click="vm.openModifyKeyDataModal()"
+                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isUpperListState || vm.domain.recordEdited"
+                    >
                         {{vm.vari[0].MODIFY_KEY_DATA}}
                     </button>
                 </div>
@@ -47,7 +51,9 @@
                 </div>
                 <div class="col-sm-2">
                     <button class="btn btn-primary" title="{{vm.vari[0].AUDIT_TRAIL}}" 
-                        ng-click="vm.openAuditTrailModal()">
+                        ng-click="vm.openAuditTrailModal()"
+                        ng-disabled="vm.domain.recordEdited"
+                    >
                         {{vm.vari[0].AUDIT_TRAIL}}
                     </button>
                 </div>
@@ -73,30 +79,40 @@
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <button class="btn" title="Beginning" 
-                    ng-disabled="vm.domain.currentRecordIndex === 0" 
+                    ng-disabled="vm.domain.currentRecordIndex === 0 || vm.domain.lowerRelDataEdited" 
                     ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
                 <button class="btn" title="Back" 
-                    ng-disabled="vm.domain.currentRecordIndex === 0" 
+                    ng-disabled="vm.domain.currentRecordIndex === 0 || vm.domain.lowerRelDataEdited" 
                     ng-click="vm.prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
                 <button class="btn" title="Forward" 
-                    ng-disabled="vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperGridData.length - 1" 
+                    ng-disabled="vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperListGridData.length - 1 || vm.domain.lowerRelDataEdited" 
                     ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
                 <button class="btn" title="End" 
-                    ng-disabled="vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperGridData.length - 1" 
+                    ng-disabled="vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperListGridData.length - 1 || vm.domain.lowerRelDataEdited" 
                     ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
 
-                <button class="btn" title="New" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordEdited" ng-click="vm.createNew()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordEdited" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                
-                <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-click="vm.saveUpperLevelRecord()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn" title="New" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordEdited || !vm.domain.isUpperListState" 
+                    ng-click="vm.createNew()"
+                    ng-show="vm.domain.query.active">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordEdited || !vm.domain.isUpperListState" ng-click="vm.openDeleteConfirmModal()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly || !vm.domain.isUpperListState" ng-click="vm.saveUpperLevelRecord()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly || !vm.domain.isUpperListState" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" 
+                    ng-show="!vm.domain.query.active"
+                    ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isUpperListState"
+                    ng-click="vm.toggleUpperLevelRecordStatus('A')"
+                >
+                    {{vm.vari[0].REACTIVATE}}
+                </button>
             </div>
         </div>
     </div>
@@ -204,7 +220,7 @@
 </div>
 
 <!-- Copy BOM Modal -->
-<div class="modal2 fade" id="copyBOMModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="copyBOMModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body">
@@ -251,20 +267,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" 
-                                    settings="vm.commentsAttachSettings" 
-                                    save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)" 
-                                    ng-disabled="vm.screenIsViewOnly">
-                                </attachmentbar>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.copyBOMClickCancel()"><div class="fixed-length">{{vm.vari[0].CANCEL}}</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.copyBOMClickOk()"><div class="fixed-length">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
@@ -272,7 +279,7 @@
 </div>
 
 <!-- Modify Key Data Modal -->
-<div class="modal2 fade" id="modifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="modifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body">
@@ -310,7 +317,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <label>{{ vm.vari[0].COMMENTS }}</label>
+                                <label>{{ vm.vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE }}</label>
                                 <div id="commentsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:170px" 
                                     ng-model="vm.domain.memoText">
                                 </div>
@@ -321,7 +328,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length">{{vm.vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.modifyKeyDataClickOK()"><div class="fixed-length">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

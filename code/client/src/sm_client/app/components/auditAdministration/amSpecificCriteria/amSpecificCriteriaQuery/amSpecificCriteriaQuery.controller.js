@@ -67,7 +67,7 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
             "location": this.amspecificcriteriadomain.query.locationCode,
             "auditType": this.amspecificcriteriadomain.query.auditType,
             "orderBy": this.amspecificcriteriadomain.query.orderBy,
-            "rStatus": "A"
+            "rStatus": "A" // String I or A Add reactivate button which hits update endpoint with record 
         };
         this.amSpecificCriteriaService.queryAmSpecificCriteria( params ).then( data => {
             if ( data.message ) {
@@ -102,7 +102,6 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
 
     openPartNumberFind() {
         openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show')
     }
 
     partNumberFindFormGridClickOK ( row ) {

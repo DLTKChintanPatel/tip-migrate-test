@@ -183,7 +183,6 @@ class WorkInstructionController extends ComponentController {
     openPartNumberFindForm (routeCode, pnData) {
         if ( this.domain.workInstructions.queryType == 'routing' ) {
             this.pnData = [];
-            angular.element( '#partNumberQuery' ).modal( 'show' );
             if(routeCode){
                 this.pnQueryRouteCode = routeCode;
                 this.pnData = pnData

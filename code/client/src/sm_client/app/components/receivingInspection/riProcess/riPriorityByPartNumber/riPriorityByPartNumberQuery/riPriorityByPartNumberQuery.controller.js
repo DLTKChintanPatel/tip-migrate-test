@@ -61,7 +61,6 @@ class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberContro
     }
 
     openPartNumberFindForm () {
-        angular.element('#partNumberQuery').modal('show')
         openPartNumberFindForm(this, false);
     }
   

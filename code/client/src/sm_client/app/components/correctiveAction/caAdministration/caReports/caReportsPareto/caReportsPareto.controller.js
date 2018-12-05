@@ -261,7 +261,6 @@ class caReportsParetoController extends caReportsController {
     }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

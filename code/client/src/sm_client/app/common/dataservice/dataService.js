@@ -1,4 +1,4 @@
-// LINT_TAG 20120B7253642E0FF4364A742AEE43D0947B939FE6086274907F3D3E4E0CABD6
+// LINT_TAG 85A5B154592E2DA26C0A0B99BE3AC687096ACD70E5E77F34C12070382E4A89B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -504,24 +504,20 @@ class DataService {
         return this.doPut('getTraceableConfigurationList', qryParms);
     }
 
-    getIpInspectionDetails(qryParms) {
-        return this.doPut('ip/inspectDetail', qryParms);
-    }
-
-    getIpSetup(qryParms) {
-        return this.doPut('ip/setup', qryParms);
-    }
-
-    queryIpCommonCriteria(params) {
-        return this.doPut('find/queryIpCommonCriteriaList', params);
+    applyDmTemplate(params) {
+        return this.doPut('dm/applyTemplate', params);
     }
 
     findDmTemplateList(params) {
         return this.doPut('find/dmTemplates', params);
     }
 
-    applyDmTemplate(params) {
-        return this.doPut('dm/applyTemplate', params);
+    getIpInspectionDetails(qryParms) {
+        return this.doPut('ip/inspectDetail', qryParms);
+    }
+
+    getIpSetup(qryParms) {
+        return this.doPut('ip/setup', qryParms);
     }
 
     createIpRecord(params) {
@@ -538,6 +534,14 @@ class DataService {
 
     findFaiIpRecords(params) {
         return this.doPut('ip/findFaiRecord', params);
+    }
+
+    getIpGlobalParamsHistoryList(params){
+        return this.doPut('ipsetup/getIpSetupHistoryList', params);
+    }
+
+    queryIpCommonCriteria(params) {
+        return this.doPut('find/queryIpCommonCriteriaList', params);
     }
 
     getAqlSampleList(params) {
@@ -4653,18 +4657,6 @@ class DataService {
         return this.doPut('cm/deleteOrReactivateFindingCode', params);
     }
 
-    listPartCriticalities(params) {
-        return this.doPut('cm/listPartCriticalities', params);
-    }
-
-    saveOrUpdatePartCriticality(params) {
-        return this.doPut('cm/updateSavePartCriticality', params);
-    }
-
-    deleteOrReactivatePartCriticality(params) {
-        return this.doPut('cm/deleteOrReactivatePartCriticality', params);
-    }
-
     listCommodityCodeClauseCodeRelations(params) {
         return this.doPut('cm/listCommodityCodeClauseCodeRelations', params);
     }
@@ -5009,6 +5001,26 @@ class DataService {
 
     getSystemProperties(qryParms) {
         return this.doPut('authorize', qryParms);
+    }
+
+    listSpcSetups(params) {
+        return this.doPut('spc/listSpcSetups', params);
+    }
+
+    saveSpcSetup(params) {
+        return this.doPut('spc/saveSpcSetup', params);
+    }
+
+    listSpcMachines(params) {
+        return this.doPut('spc/listSpcMachines', params);
+    }
+
+    saveOrUpdateSpcMachine(params) {
+        return this.doPut('spc/updateSaveSpcMachine', params);
+    }
+
+    deleteOrReactivateSpcMachine(params) {
+        return this.doPut('spc/deleteOrReactivateSpcMachine', params);
     }
 
     static factory($q, $http, restService) {

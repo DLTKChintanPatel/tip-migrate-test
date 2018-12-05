@@ -274,7 +274,6 @@ class ItemMasterQueryController extends ItemMasterController {
     // }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

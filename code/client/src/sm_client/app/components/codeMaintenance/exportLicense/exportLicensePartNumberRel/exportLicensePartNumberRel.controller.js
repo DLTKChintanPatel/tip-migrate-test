@@ -338,7 +338,6 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
 
     openGridMultiplePartNumberFieldModal(){
         this.selectMultiple = true;
-        angular.element("#partNumberQuery").modal("show");
         openPartNumberFindForm(this, false);
     }
 
@@ -348,7 +347,6 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
             let datagrid = getGridInstance(this.partNumberRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             if(this.gridDataKey.acExportLicenseDetailPk == 0){
-                angular.element("#partNumberQuery").modal("show");
                 openPartNumberFindForm(this, false);
             }
         }
@@ -819,7 +817,6 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
             let datagrid = getGridInstance(this.lowerPartNumberRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             if(this.gridDataKey.acExportLicenseDetailPk == 0){
-                angular.element("#partNumberQuery").modal("show");
                 openPartNumberFindForm(this, true);
                 this.selectMultiple = false;
                 this.isFromLower = true

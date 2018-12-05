@@ -358,7 +358,6 @@ class ItemMasterListController extends ItemMasterController {
     //Find Forms
     openPartFind () {
         if(this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == "T" || this.clearPartFamily == "F"){
-            angular.element( '#partNumberQuery' ).modal( 'show' );
             openPartNumberFindForm( this, true );
         }
     }

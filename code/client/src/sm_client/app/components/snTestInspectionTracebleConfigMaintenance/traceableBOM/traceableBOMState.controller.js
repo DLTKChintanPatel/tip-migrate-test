@@ -1,10 +1,10 @@
-// LINT_TAG 963CF3F354F56B581832423F325F9F1F74DEC65138DD9B46D0AFF1DD990B6955
+// LINT_TAG BF57B972A58659C7A2B5686FC3FE18D009EEA31769FAC1E279AF212AD7754FAE
 'use strict';
 import TraceableBOMController from './traceableBOM.controller';
 
 class TraceableBOMStateController extends TraceableBOMController {
-	constructor ( traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'traceableBOM', traceableBOMService, dataService, traceablebomdomain, $state, $stateParams, $q, $scope, $location, $timeout );
+	constructor ( traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'traceableBOM', traceableBOMService, dataService, traceablebomdomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.activate();
     }

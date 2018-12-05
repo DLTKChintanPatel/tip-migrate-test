@@ -2114,7 +2114,6 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openPartNumberFindForm() {
-        angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this, true);
     }
 

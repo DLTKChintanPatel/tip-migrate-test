@@ -217,7 +217,6 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
     }
 
     openPartNumberFindForm () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

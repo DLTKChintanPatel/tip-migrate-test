@@ -1611,7 +1611,6 @@ class AuditIdentificationController extends AuditProcessController {
     // Part Number tab
 
     insertPartNumber(){
-        angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this)
     }
 

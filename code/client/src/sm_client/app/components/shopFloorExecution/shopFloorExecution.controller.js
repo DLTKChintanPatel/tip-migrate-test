@@ -644,7 +644,6 @@ class ShopFloorExecutionController extends ComponentController {
                 //
                 break;
             case "PN":
-                angular.element( '#partNumberQuery' ).modal( 'show' );
                 openPartNumberFindForm( this );
                 break;
             case "LO":
