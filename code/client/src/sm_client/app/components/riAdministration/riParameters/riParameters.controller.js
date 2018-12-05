@@ -1,4 +1,4 @@
-// LINT_TAG 3D2A9231A3E854DA8565F0B0463FF967DA5BAEF416578F5039EA641611B5330
+// LINT_TAG 488A88A81FF3E7DB1B4AE6F37525119C4FCF5A1B3AB4D0B444BDC5AE9864F811
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -83,6 +83,7 @@ class RiParametersController extends ComponentController {
                     this.domain.setRiSetup(data.riSetup);
                     this.domain.currentRevisionHistoryIndex = 0;
                     this.domain.currentSelectedRevision = angular.copy(data.riSetup);
+                    this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
                     this.domain.revisionHistoryData = angular.copy(data.historyList);
                     this.domain.inspectionLevelList = data.inspectionLevelList;
                     this.domain.methodList = data.methodList;
@@ -106,6 +107,7 @@ class RiParametersController extends ComponentController {
                         ...revisionData,
                         ...data.riSetup,
                     };
+                    this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
                     resolve();
                 }
             });

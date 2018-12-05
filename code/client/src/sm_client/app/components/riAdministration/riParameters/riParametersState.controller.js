@@ -1,4 +1,4 @@
-// LINT_TAG CFC596814FBA6309EF6A464ED15B8B8669F840E6569A0AE19EF61184DA613B5C
+// LINT_TAG 25DD7FD178064DD93EFB26E1C971F0E1C3A0AF4367000A14CA89276601F12478
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {
@@ -65,6 +65,7 @@ class RiParametersStateController extends RiParametersController {
     setRecord(record) {
         this.domain.loadRiSetupByRevision = true;
         this.domain.currentSelectedRevision = record;
+        this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
         this.segmentScope.$broadcast('RI_REVISION_HISTORY_RECORD_CHANGED');
     }
 
@@ -101,6 +102,7 @@ class RiParametersStateController extends RiParametersController {
         this.domain.revisionHistoryData.splice(0, 1);
         this.domain.currentRevisionHistoryIndex = 0;
         this.domain.currentSelectedRevision = angular.copy(this.domain.riSetup);
+        this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
         this.segmentScope.$broadcast('CANCEL_RI_PARAMETERS_CHANGES');
     }
 
@@ -150,6 +152,7 @@ class RiParametersStateController extends RiParametersController {
         if (this.$state.current.name.includes('revisionhistory')) {
             this.$state.go('app.riparameters.activation');
         }
+        this.segmentScope.$broadcast('CREATE_RI_PARAMETER_REVISION');
     }
 
     saveChanges() {
@@ -159,7 +162,11 @@ class RiParametersStateController extends RiParametersController {
             pageHeaderText: this.domain.currentSelectedRevision.pageHeaderText,
             pageFooterText: this.domain.currentSelectedRevision.pageFooterText,
         };
-        console.log(params);
+        if (this.domain.identificationUILayoutChanged) {
+            params.screenName = this.domain.identificationScreenName;
+            params.layoutObject = this.domain.identificationUILayout;
+        }
+        // TODO: memo text part
         this.riParametersService.createRevision(params).then(data =>{
            this.domain.cancelChanges();
            this.segmentScope.$broadcast('SAVE_RI_PARAMETERS_CHANGES');

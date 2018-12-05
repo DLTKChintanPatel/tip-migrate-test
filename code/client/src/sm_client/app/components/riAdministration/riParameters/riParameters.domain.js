@@ -1,4 +1,4 @@
-// LINT_TAG 81EA5DED3FDF7C36ED175DB058DDFC4DE8922CB93CEA9259BAC3F9B38AF5B9B5
+// LINT_TAG D3900C86D5882AE1709B7E935EAAE94A0A52B2FB2E7135717BC612FA4A94B42A
 'use strict';
 import $log from 'hlog';
 
@@ -23,10 +23,16 @@ class RiParametersDomain {
         this.revisionHistoryData = [];
         this.currentRevisionHistoryGridResults = [];
         this.currentRevisionHistoryIndex = 0;
+        this.currentRiSetupSn = 0;
 
         // DropDown options
         this.inspectionLevelList = [];
         this.methodList = [];
+
+        // UI layout
+        this.identificationUILayout = {};
+        this.identificationUILayoutChanged = false;
+        this.identificationScreenName = "receivingInspectionIdentification";
     }
 
     cancelChanges() {
@@ -34,6 +40,8 @@ class RiParametersDomain {
         this.pageHeaderTextUpdated = false;
         this.pageFooterTextUpdated = false;
         this.commentsTextUpdated = false;
+        this.identificationUILayout = {};
+        this.identificationUILayoutChanged = false;
     }
     
     setRiSetup(riSetup) {
