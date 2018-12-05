@@ -32,7 +32,7 @@ public class GInspSkillLevelDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<GInspSkillLevel> getInspSkillLevelList(String skillLevel, String skillDesc, String trainingTypeCode, String trainingType, String skillClass, String appliesToIp, List<String> businessUnits){
+    public List<GInspSkillLevel> getInspSkillLevelList(String skillLevel, String skillDesc, String trainingTypeCode, String trainingType, String skillClass, String module ,String appliesToValue, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GInspSkillLevel.class);
         if(!StringHelper.isNullorEmpty(skillLevel)){
@@ -71,9 +71,22 @@ public class GInspSkillLevelDAO {
                 cr.add(Restrictions.eq("skillClass", skillClass));
             }
         }
-        if(!StringHelper.isNullorEmpty(appliesToIp)){
-            cr.add(Restrictions.eq("appliesToIp", appliesToIp));
+        if(!StringHelper.isNullorEmpty(module) && !StringHelper.isNullorEmpty(appliesToValue)){
+            if(module.equals("IP")){
+                cr.add(Restrictions.eq("appliesToIp", appliesToValue));
+            }
+            else if(module.equals("RI")){
+                cr.add(Restrictions.eq("appliesToRi", appliesToValue));
+            }
+            else if(module.equals("AM")){
+                cr.add(Restrictions.eq("appliesToAm", appliesToValue));
+            }
+            else if(module.equals("GT")){
+                cr.add(Restrictions.eq("appliesToGt", appliesToValue));
+            } 
         }
+       
+                                
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<GInspSkillLevel> skillLevelList = cr.list();

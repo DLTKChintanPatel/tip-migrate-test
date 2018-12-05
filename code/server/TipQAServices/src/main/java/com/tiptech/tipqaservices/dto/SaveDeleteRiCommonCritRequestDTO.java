@@ -20,6 +20,8 @@ public class SaveDeleteRiCommonCritRequestDTO extends BaseDTO  {
     private boolean isCreating;
     private boolean isUpdating;
     private boolean isDeleting;
+    private boolean isReactivating;
+    private Boolean useHistory;
     private List<String> userAcceptedWarnings;
 
     public RiCommCrit getCritRecord() {
@@ -69,11 +71,28 @@ public class SaveDeleteRiCommonCritRequestDTO extends BaseDTO  {
     public void setIsDeleting(boolean isDeleting) {
         this.isDeleting = isDeleting;
     }
+
+    public boolean isIsReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean isReactivating) {
+        this.isReactivating = isReactivating;
+    }
+
+    public Boolean getUseHistory() {
+        return useHistory;
+    }
+
+    public void setUseHistory(Boolean useHistory) {
+        this.useHistory = useHistory;
+    }
+    
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || this.getCritRecord() == null ) {
-            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit() +" \nCriteria Reecord :" + String.valueOf(getCritRecord());
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
             throw new IllegalArgumentException(message);
         }
         result = true;

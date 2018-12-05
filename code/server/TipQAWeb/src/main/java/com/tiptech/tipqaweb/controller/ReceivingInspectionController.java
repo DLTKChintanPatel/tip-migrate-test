@@ -1,4 +1,4 @@
-// LINT_TAG 8B4FFC955CBF2BFDB07A63F1929A1924ACDD050F32FF82D244587466893C757D
+// LINT_TAG 673AB5F6F04AED8655464DCCD8CEF509FD1FD0A65876B9193A127C4BE76B0FAA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaAuxRequestDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaAuxResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
@@ -81,7 +83,7 @@ public class ReceivingInspectionController {
     public RICriteriaListResponseDTO getRiCriteriaList(@RequestBody RICriteriaRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
         RICriteriaListResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = receivingInspectionService.getRiCriteriaList(req);
             }
         } catch (Throwable e) {
@@ -311,6 +313,24 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RITransactListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value="ri/getRiInspectAuxData", method = RequestMethod.PUT)
+    public RICriteriaAuxResponseDTO getRiInspectAuxData(@RequestBody RICriteriaAuxRequestDTO req) {
+        RICriteriaAuxResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getRiInspectAuxData(req);
+            } else if (req == null) {
+                response = new RICriteriaAuxResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RICriteriaAuxResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

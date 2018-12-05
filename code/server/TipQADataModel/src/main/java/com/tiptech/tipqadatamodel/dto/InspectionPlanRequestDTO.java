@@ -1,4 +1,4 @@
-// LINT_TAG 805847AB6926AA03C0EB654BB64FFE27DC680629B0C9FAD122C66459CC9C8594
+// LINT_TAG 7166BFC8FE546431898CF25DD105DF4F194D84143C70991F8D18CA654C5B5718
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,7 @@ public class InspectionPlanRequestDTO extends BaseRequestDTO {
     private String partNumber;
     private String partRev;
     private String poNumber;
-    private long poLine;
+    private Long poLine;
     private String supplier;
     private String siteCode;
     private String commodity;
@@ -53,11 +53,11 @@ public class InspectionPlanRequestDTO extends BaseRequestDTO {
         this.poNumber = poNumber;
     }
 
-    public long getPoLine() {
+    public Long getPoLine() {
         return poLine;
     }
 
-    public void setPoLine(long poLine) {
+    public void setPoLine(Long poLine) {
         this.poLine = poLine;
     }
 

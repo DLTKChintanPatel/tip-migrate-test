@@ -1,4 +1,4 @@
-// LINT_TAG C24C2C8AD73E982550C8A4FFB0C49C0F13663BD434C0075A20FA0850DC2260E0
+// LINT_TAG 4F1451984D6308C8972654920D6C201C9E191D0E721F5A428AD0B1223604419D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2699,7 +2699,7 @@ public class AuditService {
     public AuditCriteriaDropDownInfoResponseDTO getAmCriteriaDropDownInfo(){
         AuditCriteriaDropDownInfoResponseDTO response = new AuditCriteriaDropDownInfoResponseDTO();
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "T", businessUnitList));
+        response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "AM","T", businessUnitList));
         return response;
     }
     
