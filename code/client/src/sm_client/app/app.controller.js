@@ -1,4 +1,4 @@
-// LINT_TAG AC8A177D2D8324096BAC177858D2FAD6878C8F7FA5D81B6126825A9AC34A1919
+// LINT_TAG AB806E6B2E42F7BD5483263CEAC7910C48F9C59F78E878F901CD8BF447261A96
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1833,7 +1833,16 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [{
+                            // "name": lang.IP_GLOBAL_SETUP_PARAMS,
+                            "li": [{
+                                "isVisible": this.userCanViewPage('IPfrmIpSetup478'),
+                                "name": lang.IP_GLOBAL_SETUP_PARAMS,
+                                "url": "app.ipglobalparams.ipglobalparamshistory",
+                                "accessType": this.userData.menuAccessMap.IPfrmIpSetup478 ? this.userData.menuAccessMap.IPfrmIpSetup478.accessType : "N"
+                            }, ]
+                        }]
                     }
                 ]
             }

@@ -1,4 +1,4 @@
-// LINT_TAG B0F5C014325F0F8354132DF8019003FE6572D20A12A400B3B971759F2EEA44B5
+// LINT_TAG E3BD3637138507E1EEB1045B003542D27023B2484A73DFDA19EE54624823E0F0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -504,24 +504,20 @@ class DataService {
         return this.doPut('getTraceableConfigurationList', qryParms);
     }
 
-    getIpInspectionDetails(qryParms) {
-        return this.doPut('ip/inspectDetail', qryParms);
-    }
-
-    getIpSetup(qryParms) {
-        return this.doPut('ip/setup', qryParms);
-    }
-
-    queryIpCommonCriteria(params) {
-        return this.doPut('find/queryIpCommonCriteriaList', params);
+    applyDmTemplate(params) {
+        return this.doPut('dm/applyTemplate', params);
     }
 
     findDmTemplateList(params) {
         return this.doPut('find/dmTemplates', params);
     }
 
-    applyDmTemplate(params) {
-        return this.doPut('dm/applyTemplate', params);
+    getIpInspectionDetails(qryParms) {
+        return this.doPut('ip/inspectDetail', qryParms);
+    }
+
+    getIpSetup(qryParms) {
+        return this.doPut('ip/setup', qryParms);
     }
 
     createIpRecord(params) {
@@ -538,6 +534,14 @@ class DataService {
 
     findFaiIpRecords(params) {
         return this.doPut('ip/findFaiRecord', params);
+    }
+
+    getIpGlobalParamsHistoryList(params){
+        return this.doPut('ipsetup/getIpSetupHistoryList', params);
+    }
+
+    queryIpCommonCriteria(params) {
+        return this.doPut('find/queryIpCommonCriteriaList', params);
     }
 
     getAqlSampleList(params) {
@@ -4651,18 +4655,6 @@ class DataService {
 
     deleteOrReactivateFindingCode(params) {
         return this.doPut('cm/deleteOrReactivateFindingCode', params);
-    }
-
-    listPartCriticalities(params) {
-        return this.doPut('cm/listPartCriticalities', params);
-    }
-
-    saveOrUpdatePartCriticality(params) {
-        return this.doPut('cm/updateSavePartCriticality', params);
-    }
-
-    deleteOrReactivatePartCriticality(params) {
-        return this.doPut('cm/deleteOrReactivatePartCriticality', params);
     }
 
     listCommodityCodeClauseCodeRelations(params) {

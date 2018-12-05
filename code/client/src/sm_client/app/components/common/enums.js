@@ -1,4 +1,4 @@
-// LINT_TAG 34F516245B909E6947F9A4E3E8974FEAD7AB251A104B5C8D2410252617EC7413
+// LINT_TAG 97D843BD953B5C9D4E78A9551A06460CB9402AF2AB95F8438910D4762521D7C0
 'use strict';
 
 class Enums {
@@ -77,6 +77,8 @@ class Enums {
         this.IP_RESULT_TRACEABLE_GENERIC_NAME = 'ipResultTraceList';
         this.FAI_LIST_GRID_CONTAINER = 'faiGridContainer';
         this.FAI_LIST_GRID_GENERIC_NAME = 'failist';
+        this.IP_SETUP_HISTORY_LIST_GRID_CONTAINER = "ipSetupHistoryListGridContainer";
+        this.IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME = "ipSetupHistoryListGridGenericName";
 
         //TC grids
         this.TC_LIST_GRID_CONTAINER = 'tcGridContainer';
@@ -514,8 +516,6 @@ class Enums {
         this.TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME = "traceableBOMUpperListGridGenericName";
         this.TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER = "traceableBOMUpperHistoryGridContainer";
         this.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName";
-        this.TRACEABLE_BOM_LOWER_REL_GRID_CONTAINER = "traceableBOMLowerRelGridContainer";
-        this.TRACEABLE_BOM_LOWER_REL_GRID_GENERIC_NAME = "traceableBOMLowerRelGridGenericName";
 
         //RI Code Maint RI Clause
         this.RI_CLAUSE_LIST_GRID_CONTAINER = "riClauseGridContainer";
