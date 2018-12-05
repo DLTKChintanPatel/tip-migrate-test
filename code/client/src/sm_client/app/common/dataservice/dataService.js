@@ -1,4 +1,4 @@
-// LINT_TAG 44D2CD076D17304983EB53BC80FC275374923481BC5B7E8D1EA466A7B79D0BDA
+// LINT_TAG E3BD3637138507E1EEB1045B003542D27023B2484A73DFDA19EE54624823E0F0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -504,24 +504,20 @@ class DataService {
         return this.doPut('getTraceableConfigurationList', qryParms);
     }
 
-    getIpInspectionDetails(qryParms) {
-        return this.doPut('ip/inspectDetail', qryParms);
-    }
-
-    getIpSetup(qryParms) {
-        return this.doPut('ip/setup', qryParms);
-    }
-
-    queryIpCommonCriteria(params) {
-        return this.doPut('find/queryIpCommonCriteriaList', params);
+    applyDmTemplate(params) {
+        return this.doPut('dm/applyTemplate', params);
     }
 
     findDmTemplateList(params) {
         return this.doPut('find/dmTemplates', params);
     }
 
-    applyDmTemplate(params) {
-        return this.doPut('dm/applyTemplate', params);
+    getIpInspectionDetails(qryParms) {
+        return this.doPut('ip/inspectDetail', qryParms);
+    }
+
+    getIpSetup(qryParms) {
+        return this.doPut('ip/setup', qryParms);
     }
 
     createIpRecord(params) {
@@ -538,6 +534,14 @@ class DataService {
 
     findFaiIpRecords(params) {
         return this.doPut('ip/findFaiRecord', params);
+    }
+
+    getIpGlobalParamsHistoryList(params){
+        return this.doPut('ipsetup/getIpSetupHistoryList', params);
+    }
+
+    queryIpCommonCriteria(params) {
+        return this.doPut('find/queryIpCommonCriteriaList', params);
     }
 
     getAqlSampleList(params) {
