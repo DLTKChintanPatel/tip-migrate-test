@@ -1,4 +1,4 @@
-// LINT_TAG 25DD7FD178064DD93EFB26E1C971F0E1C3A0AF4367000A14CA89276601F12478
+// LINT_TAG B14E11746BF384D1B760F100E7A99FDE02D4B614561C2F8DAA50DAFB50B5E28B
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {
@@ -70,19 +70,19 @@ class RiParametersStateController extends RiParametersController {
     }
 
     allowFirst(){
-        return this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
     }
     
     allowPrev(){
-        return this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
     }
     
     allowNext(){
-        return this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
     }
 
     allowLast() {
-        return this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
     }
 
     canCreate() {
@@ -158,18 +158,36 @@ class RiParametersStateController extends RiParametersController {
     saveChanges() {
         let params = {
             riSetup: this.domain.currentSelectedRevision,
-            commentsText: this.domain.currentSelectedRevision.commentsText,
-            pageHeaderText: this.domain.currentSelectedRevision.pageHeaderText,
             pageFooterText: this.domain.currentSelectedRevision.pageFooterText,
         };
         if (this.domain.identificationUILayoutChanged) {
             params.screenName = this.domain.identificationScreenName;
             params.layoutObject = this.domain.identificationUILayout;
         }
-        // TODO: memo text part
-        this.riParametersService.createRevision(params).then(data =>{
-           this.domain.cancelChanges();
-           this.segmentScope.$broadcast('SAVE_RI_PARAMETERS_CHANGES');
+        if (this.domain.commentsTextUpdated && this.domain.actualCommentsText != this.domain.currentSelectedRevision.commentsText) {
+            params.commentsText = this.domain.currentSelectedRevision.commentsText;
+            params.commentsChanged = true;
+        }
+        if (this.domain.pageHeaderTextUpdated && this.domain.actualPageHeaderText != this.domain.currentSelectedRevision.pageHeaderText) {
+            params.pageHeaderText = this.domain.currentSelectedRevision.pageHeaderText;
+            params.pageHeaderChanged = true;
+        }
+        if (this.domain.pageFooterTextUpdated && this.domain.actualPageFooterText != this.domain.currentSelectedRevision.pageFooterText) {
+            params.pageFooterText = this.domain.currentSelectedRevision.pageFooterText;
+            params.pageFooterChanged = true;
+        }
+        this.riParametersService.createRevision(params).then(data => {
+            if (data.message) {
+                let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.cancelChanges();
+                this.getRiSetup().then(() => {
+                    this.domain.loadRevisionHistoryGrid();
+                    this.domain.loadRevisions = false;
+                    this.segmentScope.$broadcast('RI_SETUP_LOADED');
+                });
+            }
         });
     }
 

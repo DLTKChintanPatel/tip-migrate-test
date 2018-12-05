@@ -1,4 +1,4 @@
-// LINT_TAG D3900C86D5882AE1709B7E935EAAE94A0A52B2FB2E7135717BC612FA4A94B42A
+// LINT_TAG 7DA66350518C26070072F84521720CBE4E7960F881D557435E0C978460F511B3
 'use strict';
 import $log from 'hlog';
 
@@ -33,6 +33,14 @@ class RiParametersDomain {
         this.identificationUILayout = {};
         this.identificationUILayoutChanged = false;
         this.identificationScreenName = "receivingInspectionIdentification";
+
+        // Memo text
+        this.commentsTextUpdated =false;
+        this.actualCommentsText = "";
+        this.pageHeaderTextUpdated = false;
+        this.actualPageHeaderText = "";
+        this.pageFooterTextUpdated = false;
+        this.actualPageFooterText = "";
     }
 
     cancelChanges() {
@@ -42,6 +50,12 @@ class RiParametersDomain {
         this.commentsTextUpdated = false;
         this.identificationUILayout = {};
         this.identificationUILayoutChanged = false;
+        this.commentsTextUpdated = false;
+        this.actualCommentsText = "";
+        this.pageHeaderTextUpdated = false;
+        this.actualPageHeaderText = "";
+        this.pageFooterTextUpdated = false;
+        this.actualPageFooterText = "";
     }
     
     setRiSetup(riSetup) {

@@ -1,4 +1,4 @@
-// LINT_TAG 5D07F77D984439B6DB0EA5569C54A1BE88872C579EFFA9BDBFCFFE15EAA1DD23
+// LINT_TAG 3EE7AA4DCB53678D40DC19CADEADA72F477D7C2F4C941C5CF5F201215183F79E
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -17,7 +17,8 @@ class ReportSetupController extends RiParametersController {
         let self = this;
 
         $scope.$on('RI_SETUP_LOADED', () => {
-            // TODO:
+            this.setContentEditableAttributes();
+            this.loadMemoFields();
         });
 
         this.pageHeaderLoading = false;
@@ -37,7 +38,7 @@ class ReportSetupController extends RiParametersController {
             this.setContentEditableAttributes();
             this.loadMemoFields();
         });
-        this.scope.$on('SAVE_RI_PARAMETERS_CHANGES', () => {
+        this.scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
             this.setContentEditableAttributes();
             this.loadMemoFields();
         });
@@ -58,14 +59,14 @@ class ReportSetupController extends RiParametersController {
 
     loadMemoFields() {
         if (!this.objectIsEmpty(this.domain.currentSelectedRevision)) {
-            if (!this.domain.currentSelectedRevision.pageHeaderTextUpdated) {
+            if (!this.domain.pageHeaderTextUpdated) {
                 this.loadPageHeaderMemo().then(() => {
                     this.setPageHeaderElement();
                 });
             } else {
                 this.setPageHeaderElement();
             }
-            if (!this.domain.currentSelectedRevision.pageFooterTextUpdated) {
+            if (!this.domain.pageFooterTextUpdated) {
                 this.loadPageFooterMemo().then(() => {
                     this.setPageFooterElement();
                 });
@@ -80,7 +81,7 @@ class ReportSetupController extends RiParametersController {
 
     updateRIParamsPageHeaderText() {
         if (!this.pageHeaderLoading && $('#riSetupPageHeader').html() != this.domain.currentSelectedRevision.pageHeaderText) {
-            this.domain.currentSelectedRevision.pageHeaderTextUpdated = true;
+            this.domain.pageHeaderTextUpdated = true;
             this.domain.currentSelectedRevision.pageHeaderText = $('#riSetupPageHeader').html();
         }
     }
@@ -95,7 +96,7 @@ class ReportSetupController extends RiParametersController {
 
     updateRIParamsPageFooterText() {
         if (!this.pageFooterLoading && $('#riSetupPageFooter').html() != this.domain.currentSelectedRevision.pageFooterText) {
-            this.domain.currentSelectedRevision.pageFooterTextUpdated = true;
+            this.domain.pageFooterTextUpdated = true;
             this.domain.currentSelectedRevision.pageFooterText = $('#riSetupPageFooter').html();
         }
     }

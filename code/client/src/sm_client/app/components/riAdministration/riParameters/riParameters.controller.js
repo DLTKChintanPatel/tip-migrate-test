@@ -1,4 +1,4 @@
-// LINT_TAG 488A88A81FF3E7DB1B4AE6F37525119C4FCF5A1B3AB4D0B444BDC5AE9864F811
+// LINT_TAG 7B9DF1BAF7BF59DEBD2F8FA287AC39013CD8AA9A3AD8C1959F063FBCFAEB9EE0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -303,28 +303,39 @@ class RiParametersController extends ComponentController {
     loadCommentsMemo(){
         return this.getMemoText(this.domain.currentSelectedRevision.commentsMtsn).then(res => {
             this.domain.currentSelectedRevision.commentsText = res;
+            this.domain.actualCommentsText = res;
         }).catch(err => {
             this.warningMessage = err;
+            this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
         });
     }
 
     loadPageHeaderMemo(){
         return this.getMemoText(this.domain.currentSelectedRevision.pageHeaderMtsn).then(res => {
             this.domain.currentSelectedRevision.pageHeaderText = res;
+            this.domain.actualPageHeaderText = res;
         }).catch(err => {
             this.warningMessage = err;
+            this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
         });
     }
 
     loadPageFooterMemo(){
         return this.getMemoText(this.domain.currentSelectedRevision.pageFooterMtsn).then(res => {
             this.domain.currentSelectedRevision.pageFooterText = res;
+            this.domain.actualPageFooterText = res;
         }).catch(err => {
             this.warningMessage = err;
+            this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
         });
     }
 
     getMemoText(mtsn) {
+        if(!mtsn){
+            return new Promise((resolve, reject) => {
+                resolve('');
+            });
+        }
         return new Promise((res, rej) => {
             if (this.domain.currentSelectedRevision) {
                 let riMemoTextRequestDTO = {
