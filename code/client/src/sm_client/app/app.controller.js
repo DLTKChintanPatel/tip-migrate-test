@@ -1,4 +1,4 @@
-// LINT_TAG AE86C7AEBFC387521B7656D37905D08BF74C26A8249D682D7EB66F54029B8FE5
+// LINT_TAG AF77C6F5BFE0F1BEAD80FB203FBFAFEEE11A978F7096D44FBBC0DC834C55A7E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1970,9 +1970,10 @@ class AppController extends ComponentController {
                                 "name": lang.MODULE_SETUP,
                                 "li": [
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('SPCfrmSpcSetup481'),
                                         "name": lang.SPC_PARAMETERS,
-                                        "url": "app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory"
+                                        "url": "app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory",
+                                        "accessType": this.userData.menuAccessMap["SPCfrmSpcSetup481"] ? this.userData.menuAccessMap["SPCfrmSpcSetup481"].accessType : "N"
                                     }
                                 ]
                             }

@@ -1,4 +1,4 @@
-// LINT_TAG 2901AB83C4DC8846542F6DCFD60FE3B48031EBFE166BE3C69D5D9F16F74EA138
+// LINT_TAG 6E0DF05A6A6CD6F5FBE32E7AFE210A3B70CDF3F030A9CDDDF30F905877F65F7
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import spcParametersRevisionHistoryComponent from './spcParametersRevisionHistory.component';
 import spcParametersRevisionHistoryService from './spcParametersRevisionHistory.svc';
 
-let spcParametersRevisionHistory = angular.module('spcParametersRevisionHistory', [
+let spcParametersRevisionHistory = angular.module('app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
