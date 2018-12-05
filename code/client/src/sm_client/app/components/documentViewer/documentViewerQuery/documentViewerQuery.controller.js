@@ -84,7 +84,6 @@ class DocumentViewerQueryController extends DocumentViewerController {
     }
 
     insertPartNumber () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
     

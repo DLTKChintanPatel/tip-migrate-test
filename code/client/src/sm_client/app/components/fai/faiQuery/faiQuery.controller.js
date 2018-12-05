@@ -533,7 +533,6 @@ class FaiQueryController extends FaiController {
     }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm ( this, true );
     }
     partNumberFindFormGridClickOK ( selectedRows ) {

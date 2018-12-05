@@ -98,7 +98,6 @@ class RiPriorityByInspectionQueryController extends RiPriorityByInspectionContro
     }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

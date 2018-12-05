@@ -2625,7 +2625,6 @@ class ncDiscrepancyController extends NonconformanceController {
     // Part Number tab
 
     insertPartNumber () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

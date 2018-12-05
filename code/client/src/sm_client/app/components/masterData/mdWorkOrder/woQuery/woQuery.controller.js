@@ -159,7 +159,6 @@ class WOQueryController extends MasterDataController {
     }
 
     insertPartNumber() {
-        angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this, true);
     }
 

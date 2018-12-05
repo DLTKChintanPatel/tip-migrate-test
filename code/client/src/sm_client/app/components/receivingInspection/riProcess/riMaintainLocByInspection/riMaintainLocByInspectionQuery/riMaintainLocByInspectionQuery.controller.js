@@ -122,7 +122,6 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
     }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

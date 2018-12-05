@@ -154,7 +154,6 @@ class SerialAssignFindFormController {
     //part number select
 
     partNumber () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

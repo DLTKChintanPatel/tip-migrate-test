@@ -267,10 +267,12 @@ export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
             // pnff.findPartNumbers();
         } else{
             pnff.initialize();
-        }
+        } 
 
         // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
-    }
+    } else {
+            angular.element( '#partNumberQuery' ).modal( 'hide' );
+        }
 }
 
 export default PartNumberFindFormController;

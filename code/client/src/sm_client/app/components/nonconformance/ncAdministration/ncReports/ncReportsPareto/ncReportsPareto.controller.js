@@ -198,7 +198,6 @@ class ncReportsParetoController extends ncReportsController {
     }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

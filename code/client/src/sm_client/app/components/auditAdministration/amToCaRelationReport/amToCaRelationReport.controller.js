@@ -194,7 +194,6 @@ class amToCaRelationReportController extends auditAdministrationController {
     }
 
     openPartNumberFindForm () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

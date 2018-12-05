@@ -3176,7 +3176,6 @@ class ncDispositionController extends NonconformanceController {
     }
 
     insertPartNumber () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

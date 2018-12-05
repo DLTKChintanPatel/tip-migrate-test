@@ -703,7 +703,6 @@ class SmPartStatusController extends SupplierMasterController {
 
     insertRow(){
         if(this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T'){
-            angular.element('#partNumberQuery').modal('show');
             openPartNumberFindForm(this);         
         }else{
             this.clickAdd();

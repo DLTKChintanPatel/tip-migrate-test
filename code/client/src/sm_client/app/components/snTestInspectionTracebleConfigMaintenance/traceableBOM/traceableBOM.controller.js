@@ -127,7 +127,6 @@ class TraceableBOMController extends ComponentController {
 
     openPartNumberFind() {
         openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show')
     }
 
     partNumberFindFormGridClickOK ( row ) {

@@ -300,7 +300,6 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     // find forms
 
     openPartNumberFindForm() {
-        angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this);
     }
     partNumberFindFormGridClickOK(data) {

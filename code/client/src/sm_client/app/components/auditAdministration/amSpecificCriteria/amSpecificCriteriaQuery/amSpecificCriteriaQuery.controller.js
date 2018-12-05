@@ -102,7 +102,6 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
 
     openPartNumberFind() {
         openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show')
     }
 
     partNumberFindFormGridClickOK ( row ) {

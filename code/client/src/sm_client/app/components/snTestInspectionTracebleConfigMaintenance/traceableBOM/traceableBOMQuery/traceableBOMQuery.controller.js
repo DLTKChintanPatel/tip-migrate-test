@@ -106,19 +106,16 @@ class TraceableBOMQueryController extends TraceableBOMController {
     openUlPartNumberFind() {
         this.domain.queryPartNumberSelector = 'ulPartNumber';
         openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show')
     }
 
     openLlPartNumberFind() {
         this.domain.queryPartNumberSelector = 'llPartNumber';
         openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show')
     }
 
     openPhantomPartNumberFind() {
         this.domain.queryPartNumberSelector = 'llPhantomNextAssembly';
         openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show')
     }
 
     partNumberFindFormGridClickOK([row]) {

@@ -282,7 +282,6 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     insertPartNumber() {
-        angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this, true);
     }
 
