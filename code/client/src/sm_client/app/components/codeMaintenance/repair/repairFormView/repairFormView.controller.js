@@ -23,12 +23,7 @@ class RepairFormViewController extends RepairController {
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+               
             }
         }
 
@@ -38,12 +33,12 @@ class RepairFormViewController extends RepairController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.repair && self.record.repair != ""){
+            if(self.record.repairCode && self.record.repairCode != ""){
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#repair').focus(); }, 500);
+                    setTimeout(() => { $('#repairCode').focus(); }, 500);
                 }
                 angular.element('#warningMessRepairFormView').modal('show');
             }
@@ -55,12 +50,7 @@ class RepairFormViewController extends RepairController {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+              
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {

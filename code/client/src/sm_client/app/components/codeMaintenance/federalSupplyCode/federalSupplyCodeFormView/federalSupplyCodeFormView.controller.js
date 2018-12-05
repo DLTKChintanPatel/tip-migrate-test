@@ -22,8 +22,6 @@ class FederalSupplyCodeFormViewController extends FederalSupplyCodeController {
 
         if(this.domain.recordEdited){
             this.record = {
-                fedSupplyCode: this.userData.fedSupplyCode,
-                fedSupplyCodeDesc: this.userData.fedSupplyCodeDesc,
                 businessUnit: this.userData.businessUnit
             }
         }
@@ -49,9 +47,11 @@ class FederalSupplyCodeFormViewController extends FederalSupplyCodeController {
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
-            // self.record = {
-            //     businessUnit: self.userData.businessUnit
-            // }
+            self.record = {
+                fedSupplyCode: self.userData.fedSupplyCode,
+                fedSupplyCodeDesc: self.userData.fedSupplyCodeDesc,
+                businessUnit: self.userData.businessUnit
+             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);

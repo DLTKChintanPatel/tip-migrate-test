@@ -1,4 +1,4 @@
-// LINT_TAG CCE9CEB808864C3FAC522AED0DC09531674A5A05D0596B1D792A5F592C454E6E
+// LINT_TAG FCF6EFB9D8AF3ADAF8CF5C1B4743E2E3F7AC1CE41C72D5B52818E9850C92FDF7
 'use strict';
 import AssetLimitationController from '../assetLimitation.controller'
 
@@ -35,7 +35,7 @@ class AssetLimitationFormViewController extends AssetLimitationController {
             if(self.record.toolLimitationCode && self.record.toolLimitationCode != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_LIMITATION_CODE;
+                self.warningMessage = self.vari[0].ENTER_CATEGORY_CODE;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#toolLimitationCode').focus(); }, 500);
                 }
@@ -44,12 +44,12 @@ class AssetLimitationFormViewController extends AssetLimitationController {
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-        } );
+        });
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
-            self.record = {
-                businessUnit: self.userData.businessUnit,
-            }
+             self.record = {
+                 businessUnit: self.userData.businessUnit,
+             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);

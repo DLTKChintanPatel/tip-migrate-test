@@ -1,4 +1,4 @@
-// LINT_TAG 88DC1531C56CB2B67B2601F09FC9FF3CE052F7820F73A130FB648874234770C9
+// LINT_TAG 83BFE7D936D5F7FC25EE9ACF59567588B8917B672FB577B445B41022A28701AB
 'use strict';
 
 class IndustrialSecurityClassificationService {
@@ -9,7 +9,9 @@ class IndustrialSecurityClassificationService {
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new IndustrialSecurityClassificationService( dataService );
-        }
+    
+    
+    }
     
 }
 

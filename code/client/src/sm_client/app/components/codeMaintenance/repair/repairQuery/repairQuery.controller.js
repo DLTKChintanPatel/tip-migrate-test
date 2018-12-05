@@ -26,16 +26,11 @@ class RepairQueryController extends RepairController {
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            assetCode: this.domain.queryData.assetCode,
-            assetDesc: this.domain.queryData.assetDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
+            repairCode: this.domain.queryData.repairCode,
+            repairDesc: this.domain.queryData.repairDesc,
+            status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            appliesToAm: this.convertCheckbox(this.domain.queryData.appliesToAm),
-            appliesToIp: this.convertCheckbox(this.domain.queryData.appliesToIp),
-            appliesToRi: this.convertCheckbox(this.domain.queryData.appliesToRi),
-            appliesToNc: this.convertCheckbox(this.domain.queryData.appliesToNc),
-            appliesToCa: this.convertCheckbox(this.domain.queryData.appliesToCa),
-            appliesToDm: this.convertCheckbox(this.domain.queryData.appliesToDm)
+            
         };
         this.listRepair( params )
             .then( data => {
@@ -44,7 +39,7 @@ class RepairQueryController extends RepairController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistRepairQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gRepairList;
+                    this.domain.originalGridData = data.gtRepairCdList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

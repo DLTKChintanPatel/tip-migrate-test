@@ -29,7 +29,7 @@ class FederalSupplyClassificationQueryController extends FederalSupplyClassifica
             fedSupplyClass: this.domain.queryData.fedSupplyClass,
             fedSupplyClassDesc: this.domain.queryData.fedSupplyClassDesc,
             status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit
 
         };
        

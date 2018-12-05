@@ -32,10 +32,10 @@ class FederalSupplyClassificationFormViewController extends FederalSupplyClassif
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.federalSupplyClassification && self.record.federalSupplyClassification != ""){
+            if(self.record.fedSupplyClass && self.record.fedSupplyClass != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].FEDERAL_SUPPLY_CLASSIFICATION;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#fedSupplyClass').focus(); }, 500);
                 }
@@ -47,9 +47,9 @@ class FederalSupplyClassificationFormViewController extends FederalSupplyClassif
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
-            // self.record = {
-            //     businessUnit: self.userData.businessUnit,
-            // }
+            self.record = {
+                businessUnit: self.userData.businessUnit,
+             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);

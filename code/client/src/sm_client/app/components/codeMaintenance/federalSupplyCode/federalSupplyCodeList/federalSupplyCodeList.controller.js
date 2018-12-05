@@ -17,8 +17,8 @@ class FederalSupplyCodeListController extends FederalSupplyCodeController {
         this.federalSupplyCodeService = federalsupplycodeservice;
         this.domain = federalsupplycodedomain;
 
-        this.gridListContainer = this.enums.ASSET_STATUS_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.ASSET_STATUS_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.FEDERAL_SUPPLY_CODE_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;

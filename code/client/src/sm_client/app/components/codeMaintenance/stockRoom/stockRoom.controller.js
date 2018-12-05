@@ -1,4 +1,4 @@
-// LINT_TAG AAFAD0505EB81627AEE31101BC46C89AD6AFA383B10029844C25E2431013F31B
+// LINT_TAG 69BB50095588E2689EF066573374FB3388EC82A04B3C452BEF6BF2F0131F89B1
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -14,25 +14,25 @@ class StockRoomController extends CodeMaintenanceController {
         this.stockRoomService = stockroomservice;
         this.vari = this.dataService.returnLanguage();
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
+        if (!this.vari) {
+            this.initLanguage($timeout);
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
-        $scope.$on('UPDATE_LANG', function ( ) {
+        $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
         });
-        $scope.$on('tip:logout', ( ) => {
+        $scope.$on('tip:logout', () => {
             $log.info("OperationCodeController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -44,134 +44,145 @@ class StockRoomController extends CodeMaintenanceController {
 
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
+    saveData(record) {
 
         let params = {
             isNew: this.domain.newRecord,
-            assetRecord: record,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            stockRoom: record.stockRoom,
+            stockRoomDesc: record.stockRoomDesc,
+            status: "A",
+            empNumScanOnly: "F"
         }
-
-        this.saveUpdateStockRoom( params )
-            .then( data => {
-                $log.info( 'saveUpdateStockRoom: ', data );
-                if ( data.message ) {
+            this.saveUpdateStockRoom(params)
+            .then(data => {
+                $log.info('saveUpdateStockRoom: ', data);
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessStockRoom').modal('show');
+                    angular.element('#warningMessStockRoomFormView').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.assetRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    if (this.domain.newRecord == true) {
+                        //this.domain.originalGridData.push(data.assetRecord);
+                        this.domain.originalGridData.push(data.stockRoom);
+                        this.domain.originalGridData.push(data.stockRoomDesc);
+                        this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].stockRoom   = data.stockRoom;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].stockRoomDesc   = data.stockRoomDesc;
                     }
+                    this.domain.currentSelectedRecord.stockRoom = data.stockRoom;
+                    this.domain.currentSelectedRecord.stockRoomDesc = data.stockRoomDesc;
+                     this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-            } );
-        
+
+            });
+
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
+
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
+    deleteSegment() {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            stockRoom: this.domain.currentSelectedRecord.stockRoom,
+            stockRoomDesc: this.domain.currentSelectedRecord.stockRoomDesc,
+            status: "I",
+            empNumScanOnly: "F"
         }
-        params.assetRecord.RStatus = "I";
 
-        this.saveUpdateStockRoom( params )
-            .then( data => {
-                $log.info( 'saveUpdateStockRoom: ', data );
-                if ( data.message ) {
+        this.deleteStockRoom(params)
+            .then(data => {
+                $log.info('deleteStockRoom: ', data);
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessStockRoom').modal('show');
+                    angular.element('#warningMessStockRoomFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
                 }
-            } );
+            });
     }
 
-    reactivateSegment(){
+    reactivateSegment() {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            stockRoom: this.domain.currentSelectedRecord.stockRoom,
+            stockRoomDesc: this.domain.currentSelectedRecord.stockRoomDesc,
+            status: "A",
+            empNumScanOnly: "F"
         }
-        params.assetRecord.RStatus = "A";
-
-        this.saveUpdateStockRoom( params )
-            .then( data => {
-                $log.info( 'saveUpdateStockRoom: ', data );
-                if ( data.data.message ) {
+        this.deleteStockRoom(params)
+            .then(data => {
+                $log.info('deleteStockRoom: ', data);
+                if (1 === 0) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessStockRoom').modal('show');
+                    angular.element('#warningMessStockRoomFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
                 }
-            } );
+            });
     }
 
     prevRecord() {
@@ -207,24 +218,24 @@ class StockRoomController extends CodeMaintenanceController {
         this.segmentScope.$broadcast('RECORD_CHANGED');
     }
 
-    allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    allowPrev() {
+        return (this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true : false;
     }
 
-    allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+    allowNext() {
+        return (this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.originalGridData.length - 1)) ? true : false;
     }
 
-    navToListTab(){
-        this.$state.go('app.codemaintenance.stockroomlist');
+    navToListTab() {
+        this.$state.go('app.codemaintenance.stockroom.stockroomlist');
     }
 
-    navToQueryTab(){
-        this.$state.go('app.codemaintenance.stockroomquery');
+    navToQueryTab() {
+        this.$state.go('app.codemaintenance.stockroom.stockroomquery');
     }
 
-    navToFormViewTab(){
-        this.$state.go('app.codemaintenance.stockroomformview');
+    navToFormViewTab() {
+        this.$state.go('app.codemaintenance.stockroom.stockroomformview');
     }
 
     convertCheckbox(value) {
@@ -239,6 +250,10 @@ class StockRoomController extends CodeMaintenanceController {
 
     saveUpdateStockRoom(params) {
         return this.dataService.saveUpdateStockRoom(params).then(result => result.data);
+    }
+
+    deleteStockRoom(params) {
+        return this.dataService.deleteStockRoom(params).then(result => result.data);
     }
 }
 

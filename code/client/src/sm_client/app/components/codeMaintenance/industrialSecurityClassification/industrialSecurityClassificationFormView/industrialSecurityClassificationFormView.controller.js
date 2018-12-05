@@ -1,4 +1,4 @@
-// LINT_TAG AC8D9F2D15566775358AF7ACF88E85CAB1EB722DC9EEB4F833C652BAA2400366
+// LINT_TAG FCF6EFB9D8AF3ADAF8CF5C1B4743E2E3F7AC1CE41C72D5B52818E9850C92FDF7
 'use strict';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller'
 
@@ -22,9 +22,7 @@ class IndustrialSecurityClassificationFormViewController extends IndustrialSecur
 
         if(this.domain.recordEdited){
             this.record = {
-                industrialSecClass: this.userData.industrialSecClass,
-                industrialSecClassDesc: this.userData.industrialSecClassDesc,
-                businessUnit: this.userData.businessUnit
+                businessUnit: this.userData.businessUnit,
             }
         }
 
@@ -37,7 +35,7 @@ class IndustrialSecurityClassificationFormViewController extends IndustrialSecur
             if(self.record.industrialSecClass && self.record.industrialSecClass != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].ENTER_INDUSTRIAL_SEC_CODE;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#industrialSecClass').focus(); }, 500);
                 }
@@ -46,18 +44,12 @@ class IndustrialSecurityClassificationFormViewController extends IndustrialSecur
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-        } );
+        });
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
-            // self.record = {
-            //     businessUnit: self.userData.businessUnit,
-            //     appliesToAm: 'T',
-            //     appliesToIp: 'T',
-            //     appliesToRi: 'T',
-            //     appliesToNc: 'T',
-            //     appliesToCa: 'T',
-            //     appliesToDm: 'T'
-            // }
+             self.record = {
+                 businessUnit: self.userData.businessUnit,
+             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);

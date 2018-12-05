@@ -1,6 +1,6 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
-         <div class="col-md-4 col-sm-4">
+        <div class="col-md-4 col-sm-4">
             <h4>{{ vm.vari[0].ASSET_LIMITATION}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
@@ -13,7 +13,7 @@
                 <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.currentSelectedRecord == null || vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.status != 'I'" ng-click="vm.reactivateSegment()"> {{ vm.vari[0].REACTIVATE }} </i></button>                  
+                <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.status != 'I'" ng-click="vm.reactivateSegment()"> {{ vm.vari[0].REACTIVATE }} </i></button>               
             </div>
         </div>
     </div>
@@ -34,9 +34,8 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].WORK_ORDER_TYPE}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.assetlimitation.assetlimitationformview" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].FORM_VIEW}}
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].ASSET_LIMITATION}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.assetlimitation.assetlimitationformview" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].ASSET_LIMITATION}}
                 </a>
             </li>
         </ul>
@@ -60,7 +59,7 @@
     </div>
 </div>
 
-<div class="modal" id="warningMessAssetLimitation" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="warningMessAssetLimitationFormView" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">

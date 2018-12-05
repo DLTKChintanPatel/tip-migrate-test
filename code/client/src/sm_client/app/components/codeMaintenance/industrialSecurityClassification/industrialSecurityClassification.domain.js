@@ -1,4 +1,4 @@
-// LINT_TAG A567599A3ECCD308E8999EE5C72E7CF08C6ACEB7CB40A2611792FA5A49EBC35C
+// LINT_TAG 1679B104668B90DCEEAE600260F36F391FCAFE8EBA91FA86873445BB372E1F20
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,7 @@ class IndustrialSecurityClassificationDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentSelectedRecord = [];
     }
 
     createRecord(){

@@ -1,4 +1,4 @@
-// LINT_TAG 195CCB3457C718286D4B04197EDF045980D7C612A9155EAC3B7928BA9580241F
+// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller'
@@ -88,27 +88,23 @@ class AssetLimitationListController extends AssetLimitationController {
 
     getListGridColumns(lang){
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'toolLimitationCode',
-               caption: lang.ASSET_LIMITATION
-           }, 
-           {            
+            {            
                 alignment: 'center',
-                dataField: 'toolLimitationDesc',
-                caption: lang.DESCRIPTION
-
-           },
-           {            
-            alignment: 'center',
-            dataField: 'businessUnit',
-            caption: lang.BUSINESS_UNIT
-
-        }
-
-          
-           
-            
+                dataField: 'toolLimitationCode',
+                caption: lang.ASSET_LIMITATION
+            }, 
+            {            
+                 alignment: 'center',
+                 dataField: 'toolLimitationDesc',
+                 caption: lang.DESCRIPTION
+ 
+            },
+            {            
+                 alignment: 'center',
+                 dataField: 'businessUnit',
+                 caption: lang.BUSINESS_UNIT
+ 
+            }
         ]
         return columns;
     }

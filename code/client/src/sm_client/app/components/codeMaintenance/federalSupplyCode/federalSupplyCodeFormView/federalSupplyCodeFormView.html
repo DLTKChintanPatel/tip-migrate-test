@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FEDERAL_SUPPLY_CODE}}">{{vm.vari[0].FEDERAL_SUPPLY_CODE}}</label>
-                <input type="text" maxlength="10" id="fedSupplyCode;" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.fedSupplyCode;" ng-change="vm.domain.recordIsEdited()" capitalize="true">
+                <input type="text" maxlength="10" id="fedSupplyCode" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.fedSupplyCode" ng-change="vm.domain.recordIsEdited()" capitalize="true">
             </div>
         </div>
     </div>
@@ -12,13 +12,12 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="60" class="form-control" ng-model="vm.record.fedSupplyCodeDesc" ng-change="vm.domain.recordIsEdited()">
+                    <input type="text" maxlength="15" class="form-control" ng-model="vm.record.fedSupplyCodeDesc" ng-change="vm.domain.recordIsEdited()" id="fedSupplyCodeDesc">
                 </div>
             </div>
         </div>
     </fieldset>
 </div>
-
 <div class="modal" id="warningMessFederalSupplyCodeFormView" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">

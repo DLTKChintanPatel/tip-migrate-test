@@ -1,4 +1,4 @@
-// LINT_TAG 160525E16C332DE5234554E1A1D1D67043CAAC0CADFC455190969159A89B7481
+// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
 'use strict';
 import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller'
@@ -6,18 +6,19 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class IndustrialSecurityClassificationListController extends IndustrialSecurityClassificationController {
-    constructor(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationlistdomain, $stateParams, $q, $scope, $location, $timeout, industrialsecurityclassificationlistservice) {
-        super(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationlistdomain, $stateParams, $q, $scope)
+    constructor(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, $location, $timeout, industrialsecurityclassificationservice) {
+        super(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.industrialSecurityClassificationListService = industrialSecurityClassificationListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.industrialSecurityClassificationService = industrialsecurityclassificationlistservice;
-        this.domain = industrialsecurityclassificationlistdomain;
-        this.gridListContainer = this.enums.INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GENERIC_NAME;
+        this.industrialSecurityClassificationService = industrialsecurityclassificationservice;
+        this.domain = industrialsecurityclassificationdomain;
+
+        this.gridListContainer = this.enums.ASSET_CATEGORY_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.ASSET_CATEGORY_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -94,11 +95,16 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
            }, 
            {            
                 alignment: 'center',
-                dataField: 'industrialSecClassDesc;',
+                dataField: 'industrialSecClassDesc',
                 caption: lang.DESCRIPTION
 
-           }           
-            
+           },
+           {            
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+
+           }
         ]
         return columns;
     }
