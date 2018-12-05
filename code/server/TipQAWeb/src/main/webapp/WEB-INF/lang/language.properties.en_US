@@ -6498,3 +6498,4 @@ PART_CRITICALITY_CODE_NOT_FOUND = Part Criticality Code Not Found
 DUPLICATE_PART_CRITICALITY_CODE = A duplicate Active or Part Criticality Code exists. Please re-enter
 MISSING_PART_CRITICALITY_CODE = Please enter a Part Criticality Code before continuing.
 REQUEST_PARAMS_MISSING = Request parameters are missing.OPTIONAL_COMMENTS_REASONS_FOR_CHANGE = Optional Comments / Reasons for Change
+UPDATE_ITEM_MASTER_CONFIG_REQUIRED = The Item Master record for this Upper Level Part Number %1% does not require a Traceable Configuration. \n\n Would you like to update this Item Master record to require a Traceable Configuration?
