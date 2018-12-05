@@ -1901,7 +1901,7 @@ class DataService {
         return this.doPut('ca/getCaTypes', params);
     }
 
-    saveCaDiscrepancy(params) {
+    saveCaDiscirncy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
     }
 
@@ -4865,7 +4865,7 @@ class DataService {
     listRepair(params) {
         return this.doPut("cm/getRepair", params);
     }
-    saveOrUpdateRepair(params) {
+    saveUpdateRepair(params) {
         return this.doPut("cm/saveOrUpdateRepair", params);
     }
 

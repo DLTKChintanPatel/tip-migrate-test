@@ -33,12 +33,12 @@ class RepairFormViewController extends RepairController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.repair && self.record.repair != ""){
+            if(self.record.repairCode && self.record.repairCode != ""){
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#repair').focus(); }, 500);
+                    setTimeout(() => { $('#repairCode').focus(); }, 500);
                 }
                 angular.element('#warningMessRepairFormView').modal('show');
             }

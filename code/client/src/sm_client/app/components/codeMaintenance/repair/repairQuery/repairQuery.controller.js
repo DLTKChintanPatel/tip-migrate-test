@@ -26,9 +26,9 @@ class RepairQueryController extends RepairController {
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            repair: this.domain.queryData.repair,
+            repairCode: this.domain.queryData.repairCode,
             repairDesc: this.domain.queryData.repairDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
+            status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
             
         };
@@ -39,7 +39,7 @@ class RepairQueryController extends RepairController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistRepairQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gRepairList;
+                    this.domain.originalGridData = data.gtRepairCdList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
