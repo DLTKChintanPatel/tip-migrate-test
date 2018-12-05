@@ -55,18 +55,19 @@ public class DmTaskCodeController {
     
     @RequestMapping(value = "dm/updateDMTaskCode", method = RequestMethod.PUT)
     public ResultDTO updateDMTaskCode(@RequestBody DmTaskCodeRequestDTO req) {
-        ResultDTO response = new ResultDTO();
+        ResultDTO response = null;
         try {
             if(req != null && req.validate()) {
-                    
-                    if (dmTaskCodeDAO.checkDMTaskCode(req.getTaskCode())!=null && !req.isIsUpdate()) {
+                    if (dmTaskCodeDAO.checkDMTaskCode(req.getTaskCode())!=null) {
                             response.setMessage("DUPLICATE");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
                     }else {
                     response = dmTaskCodeService.updateDmTaskCode(req);
+                } 
             }
         } }catch (Throwable e) {
             logger.error(e.getMessage(), e);
+            response = new ResultDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -88,22 +89,5 @@ public class DmTaskCodeController {
         
         return response;
     }
-    
-    
-   @RequestMapping(value = "dm/deleteDMTaskCodeRecord", method = RequestMethod.PUT)
-    public @ResponseBody DmTaskCodeResponseDTO deleteDMTaskCodeRecord(@RequestBody DmTaskCodeRequestDTO request){
-        DmTaskCodeResponseDTO response = null;
-        try {
-            response = dmTaskCodeService.deleteDMTaskCodeRecord(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new DmTaskCodeResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        
-        return response;
-    }
-    
     
 }

@@ -1390,17 +1390,16 @@ public class CommonCodeMaintService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 response.setMessage("NEW_RECORD_INSERTED_SUCCESSFULLY");
             } else {
-                
-            
-                 gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
                 gtToolLimitations.setToolLimitationDesc(req.getToolLimitationDesc());
+                gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 response.setMessage("RECORD_UPDATED_SUCCESSFULLY");
             }
-            
+            //response.setToolLimitationCode(gtToolLimitations.getRStatus());
             response.setToolLimitationDesc(gtToolLimitations.getToolLimitationDesc());
             response.setToolLimitationCode(gtToolLimitations.getToolLimitationCode());
             response.setToolLimitationCode(gtToolLimitations.getRStatus());
+            //response.setToolLimitationDesc(getToolLimitationDesc.getToolLimitationDesc());
         }
         return response;
     }
@@ -1413,7 +1412,7 @@ public class CommonCodeMaintService {
         if("I".equals(req.getStatus()))
         gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(),"A",businessUnits);
         else if("A".equals(req.getStatus()))
-        gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(),"I",businessUnits);
+        gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(),"A",businessUnits);
         
         if (gtToolLimitations != null) {
              gtToolLimitations.setRStatus(req.getStatus());
@@ -1462,6 +1461,7 @@ public class CommonCodeMaintService {
                 gtToolCriticality.setRStatus(req.getStatus());
                 gtToolCriticality.setIsDefault(req.getIsDefault());
                 gtToolCriticality.setBusinessUnit(req.getBusinessUnit());
+                //set    RStatus & businessUnit
                 gtToolCriticalityDAO.saveOrUpdateAssetCriticalityCode(gtToolCriticality, req.isIsNew());
 
             } else {
@@ -1554,7 +1554,7 @@ public class CommonCodeMaintService {
            //gtCategoryDAO.deleteAssetCategory(gtCategory);
         }else{
          response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-         response.setMessage("OPERATION_NOT_POSSIBLE");
+         response.setMessage("OPERTION_NOT_POSSIBLE");
         }
         return response;
     }
@@ -1835,11 +1835,11 @@ public class CommonCodeMaintService {
         gtCommCode = gtCommCodeDAO.getProcedureCode(req.getCommRefNum(),req.getStatus(), businessUnits);
         if (gtCommCode != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_PROCEDURE_CODE");
+            response.setMessage("DUPLICATE_REPAIR_CODE");
         } else {
             if (req.isIsNew()) {
                 gtCommCode = new GtCommCode(0, req.getCommRefNum(), req.getCommDesc(),
-                        req.getBusinessUnit(), req.getAppliesToCalibration(),req.getAppliesToPm(), req.getStatus());
+                        req.getBusinessUnit(), req.getStatus(), req.getAppliesToCalibration(),req.getAppliesToPm());
                 gtCommCodeDAO.saveOrUpdateProcedureCode(gtCommCode, req.isIsNew());
             } else {
                 gtCommCode.setCommDesc(req.getCommDesc());
@@ -2029,7 +2029,8 @@ public class CommonCodeMaintService {
             }
             response.setFedSupplyCode(gtFedSupplyCode.getFedSupplyCode());
             response.setFedSupplyCodeDesc(gtFedSupplyCode.getFedSupplyCodeDesc());
-            
+            /*response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
+              response.setRStatus(gtFedSupplyClass.getRStatus());*/
             
         }
         return response;
@@ -2100,10 +2101,9 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtIndustrialSecClass gtIndustrialSecClass = null;
         if("I".equals(req.getStatus()))
-        gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"A", businessUnits);
+        gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"A", businessUnits);
         else if("A".equals(req.getStatus()))
-        gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"I", businessUnits);
-        
+        gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"I", businessUnits);
         
         if (gtIndustrialSecClass != null) {
             gtIndustrialSecClass.setRStatus(req.getStatus()); 

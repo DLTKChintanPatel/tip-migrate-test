@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
+import com.tiptech.tipqaservices.dto.DmCatToApprovalsRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.DMCategoryService;
 import org.apache.logging.log4j.LogManager;
@@ -112,19 +113,24 @@ public class DMCategoryController {
         return response;
     }
 
-    @RequestMapping(value = "dm/deleteDMCategoryRecord", method = RequestMethod.PUT)
-    public @ResponseBody
-    DMCategoryListResponseDTO deleteDMCategoryRecord(@RequestBody DMCategoryRequestDTO request) {
-        DMCategoryListResponseDTO response = null;
+    @RequestMapping(value = "dm/deleteDMCatToApprovalRecord", method = RequestMethod.PUT)
+    public ResultDTO deleteDMCatToApprovalRecord(@RequestBody DmCatToApprovalsRequestDTO request) {
+        ResultDTO response = new ResultDTO();
+        boolean deleteResponse = false;
         try {
-            response = dmCategoryService.deleteDMCategoryRecord(request);
+            deleteResponse = dmCategoryService.deleteDmCatToApproval(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new DMCategoryListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-
+        
+        if(deleteResponse){
+            response.setSuccess(deleteResponse);
+            response.setMessage("RECORD_DELETED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        
         return response;
     }
 }
