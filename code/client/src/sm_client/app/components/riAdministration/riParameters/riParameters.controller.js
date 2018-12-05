@@ -1,4 +1,4 @@
-// LINT_TAG 7B9DF1BAF7BF59DEBD2F8FA287AC39013CD8AA9A3AD8C1959F063FBCFAEB9EE0
+// LINT_TAG 108CAF9EDFA03634682A77AB674764DA0D5FC9074B39C4F01D2BAA6D400BF957
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -98,7 +98,7 @@ class RiParametersController extends ComponentController {
         };
         return new Promise((resolve, reject) => {
             this.riParametersService.getRiSetupVersion(params).then(data => {
-                if(data.message){ // TODO:
+                if(data.message){
                     let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     reject();

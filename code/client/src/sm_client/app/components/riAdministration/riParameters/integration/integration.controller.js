@@ -1,4 +1,4 @@
-// LINT_TAG A42231CC15BC19EF375F7F055B0E882FFB50E0282624DD518A20DDE5E986CFEC
+// LINT_TAG 10A15B22486728C0A3D2A92EAE7176AC5625400119FCB98533CAB4CEFE3AB00D
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -31,7 +31,6 @@ class IntegrationController extends RiParametersController {
             'reqArdOrNc',
             'ardNumAtTrace',
         ];
-        // TODO: checkBox field need to be moved from char to bool and vice versa
     }
 
 }

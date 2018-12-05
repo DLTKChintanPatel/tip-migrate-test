@@ -1,4 +1,4 @@
-// LINT_TAG B14E11746BF384D1B760F100E7A99FDE02D4B614561C2F8DAA50DAFB50B5E28B
+// LINT_TAG B453E328B2F2E07D3F08FFF80B805D77EFBA1C20872124FE04BF591D292A720A
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {
@@ -158,7 +158,6 @@ class RiParametersStateController extends RiParametersController {
     saveChanges() {
         let params = {
             riSetup: this.domain.currentSelectedRevision,
-            pageFooterText: this.domain.currentSelectedRevision.pageFooterText,
         };
         if (this.domain.identificationUILayoutChanged) {
             params.screenName = this.domain.identificationScreenName;
