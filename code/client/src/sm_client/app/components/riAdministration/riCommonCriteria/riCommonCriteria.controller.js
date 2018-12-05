@@ -1,4 +1,4 @@
-// LINT_TAG F1E6DF4346B3BCE8A6226E1DD8FFF5E7661ACAD0FAE1346E149D463F61B6A2E3
+// LINT_TAG C7F82F908470D62A86865D13218B772F0A2C5FCBBB07D057D378596CF98338B2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -177,6 +177,14 @@ class RiCommonCriteriaController extends ComponentController {
         return memoText;
     }
 
+    reactivateClickNo(){
+        this.saveDataToDb(false, true, false)
+    }
+
+    reactivateClickYes(){
+        this.saveDataToDb(false, true, true)
+    }
+
     deleteWarning(){
         this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         angular.element( "#riCommCriteriaYesNoParentWarningModal" ).modal( "show" );
@@ -187,14 +195,16 @@ class RiCommonCriteriaController extends ComponentController {
         this.saveDataToDb(true);
     }
 
-    saveDataToDb (isDeleting) {
+    saveDataToDb (isDeleting, isReactivating, useHistory) {
         $log.info( "saveDataToDb" );
         let params = {
             "critRecord":           this.domain.selectedListRow,
             "businessUnit":         this.userData.businessUnit,
             "isCreating":           ( this.domain.selectedListRow.riCommCritPk != 0 && this.domain.selectedListRow.riCommCritPk > 0 ) ? false : true,
             "isUpdating":           !isDeleting && this.domain.selectedListRow.riCommCritPk > 0 ? true : false,
-            "isDeleting" :          isDeleting? true: false
+            "isDeleting" :          isDeleting? true: false,
+            "isReactivating":       isReactivating? true: false,
+            "useHistory":           useHistory? true : false
         };
         this.dataService.saveUpdateDeleteRiCommonCriteriaRecord( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
@@ -202,6 +212,9 @@ class RiCommonCriteriaController extends ComponentController {
                 if ( data.data.message == "ACTIVE_RI_COMM_CRIT_EXIST" ) {
                     this.warningMessage = this.vari[0][data.data.message];
                     angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
+                }  else if ( data.data.message == "DEACTIVE_RI_COMM_CRIT_EXIST" ) {
+                    this.warningMessage = this.vari[0][data.data.message];
+                    angular.element( "#reactivateRiCommCriteriaParentWarningModal" ).modal( "show" );
                 } else if ( data.data.message == "RI_COMMON_CRIT_NOT_FOUND" ) {
                     this.warningMessage = this.vari[0][data.data.message];
                     angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );

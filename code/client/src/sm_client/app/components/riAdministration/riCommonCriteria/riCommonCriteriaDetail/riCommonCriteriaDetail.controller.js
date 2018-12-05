@@ -1,4 +1,4 @@
-// LINT_TAG 645C61CFCFB660F7D22BE2E7B207826C627E3D2BB2D62EDB51170C6CEF4BB50C
+// LINT_TAG E2C709C574A9C5BF29B300760A9B649B882B9CA13EAC27E81172CA3A9BFCEBE
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -154,6 +154,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         let self = this;
         this.dataLoading = true;
         this.accountabilityArray = ["","C","P"];
+        this.gdtPrimaryList = ["~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";" ,"[", "]", "\\"];
         // this.critRecord = this.domain.modifiedCritRecord ? angular.copy( this.domain.modifiedCritRecord ) : angular.copy( this.domain.selectedListRow );
         if ( this.domain.selectedListRow ) {
             this.critDate = this.frmtDateToDate( this.domain.selectedListRow.critDate );
@@ -362,7 +363,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             if ( !this.domain.selectedListRow.classification || !this.getFieldValue( "classCriticalityCode", this.domain.selectedListRow.classification, "classification", this.classCodeList ) ) {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
-                angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
+                angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
                 return;
             }
         }
@@ -442,6 +443,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
             this.percentageQtyDisable = false;
+            this.aql= null;
         } else if ( this.domain.selectedListRow.planCode == "Z14" ) {
             if ( this.domain.riSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
