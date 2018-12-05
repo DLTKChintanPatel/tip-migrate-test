@@ -184,15 +184,17 @@ public class DMCategoryDAO extends BaseDAO {
         return dmCategoryReturnList;
     }
 
-    public boolean deleteDmCatToApproval(long dmCatToAprovalsPk) throws Exception {
+    public List<DmCategory> deleteDmCategory(long dmCategoryPk) throws Exception {
         Transaction tx = null;
+        List<DmCategory> dmCategoryList = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            DmCatToAprovals dmCatToAprovals = session.load(DmCatToAprovals.class, dmCatToAprovalsPk);
-            session.delete(dmCatToAprovals);
+            DmCategory dmCategory = session.load(DmCategory.class, dmCategoryPk);
+            session.delete(dmCategory);
             tx.commit();
+            dmCategoryList = getDMCategoryList();
             session.close();
         } catch (Exception e) {
             if (tx != null) {
@@ -201,7 +203,7 @@ public class DMCategoryDAO extends BaseDAO {
             session.close();
             throw e;
         }
-        return true;
+        return dmCategoryList;
     }
 
 }

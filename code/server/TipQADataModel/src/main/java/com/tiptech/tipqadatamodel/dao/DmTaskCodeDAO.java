@@ -88,7 +88,7 @@ public class DmTaskCodeDAO extends BaseDAO{
             String taskPlanCompletion,
             String appliesToDM,
             String rStatus) {
-        
+
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GTaskCode.class);
         try {
@@ -113,13 +113,6 @@ public class DmTaskCodeDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
-        if (!StringHelper.isNullorEmpty(taskPlanCompletion)) {
-            cr.add(Restrictions.eq("taskPlanCompletion", taskPlanCompletion));
-        }
-        if (!StringHelper.isNullorEmpty(appliesToDM)) {
-            cr.add(Restrictions.eq("appliesToDM", appliesToDM));
-        }
-        
         }catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
         }
