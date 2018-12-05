@@ -1,4 +1,4 @@
-// LINT_TAG 80C545FB7D8415AFDBD99EF6F1E843DF33FB7A927454F5ECAF540A83B99DB321
+// LINT_TAG BB815D05BA7C6558EA337EC8861173167C2F575D97F12E13E0C8F3534118CF46
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2668,6 +2668,7 @@ public class ItemDAO extends BaseDAO {
                 snUpperLevelOld.setRStatus("I");
                 session.update(snUpperLevelOld);
             }
+            System.out.print(snUpperLevel.getUlRev());
             session.save(snUpperLevel);
             if(snLowerLevel != null){
                 for(SnBomLower temp : snLowerLevel){

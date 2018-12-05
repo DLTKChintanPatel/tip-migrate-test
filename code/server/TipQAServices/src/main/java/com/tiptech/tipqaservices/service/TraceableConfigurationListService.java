@@ -1,4 +1,4 @@
-// LINT_TAG AD6271AF8177CE57BEBA39845DDD16278B0A15D0446CABE80AD826DFF371FED3
+// LINT_TAG 97664349A76EF8767A43857E77F4702255AEEB451DCBC1F217EE27FA1F8C3C63
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1797,9 +1797,11 @@ public class TraceableConfigurationListService {
         List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), businessUnits);
         for(SnBomLower temp : lower){
             GItemMaster item = itemDAO.getItemMaster(temp.getLlPartNumber(), businessUnits);
-            temp.setPartDesc(item.getPartDesc());
-            temp.setExternallyManaged(item.getExternallyManaged());
-            temp.setPartCriticalityCode(item.getPartCriticalityCode());
+            if(item != null){
+                temp.setPartDesc(item.getPartDesc());
+                temp.setExternallyManaged(item.getExternallyManaged());
+                temp.setPartCriticalityCode(item.getPartCriticalityCode());
+            }
             response.addLowerLevels(temp);
         }
         return response;
@@ -1838,6 +1840,12 @@ public class TraceableConfigurationListService {
                     temp.setUlRev(bomUpperLevel.getUlRev());
                     bomLowerList.add(temp);
                 }
+                
+                boolean lowerValid = validateTcBomLower(bomLowerList, snSetup, buList);
+                if(!lowerValid){
+                    response.setMessage("INVALID_PART_NUMBER");
+                    return response;
+                }
                 //save
                 itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, null);
                 
@@ -1862,24 +1870,11 @@ public class TraceableConfigurationListService {
             if(req.isModKeyData()){
                 itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, upperOld);
             } else { 
-                //defered due to inconsistencies
-//                List<SnUpperLevel> traceConfigUppers = itemDAO.getSnUpperLevel(bomUpperLevel.getWorkOrder(), bomUpperLevel.getUlPartRev(), bomUpperLevel.getUlPartNumber(), bomUpperLevel.getUlRev(), buList);
-//                //check to update trace config
-//                if("P".equals(snSetup.getUpdateConfigFromBom()) && traceConfigUppers != null && traceConfigUppers.size() > 0){
-//                    //prompt
-//                    if(req.isUpdateTraceableConfig()){
-//                        
-//                    }
-//                    
-//                    
-//                } else if ("U".equals(snSetup.getUpdateConfigFromBom()) && traceConfigUppers != null && traceConfigUppers.size() > 0){
-//                    //no prompt
-//                    
-//                } else {
-//                    //dont update any traceable elements or dont traceable elements dont exist so just update BOM
-//                    itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, upperOld);
-//                }
-
+                boolean lowerValid = validateTcBomLower(bomLowerList, snSetup, buList);
+                if(!lowerValid){
+                    response.setMessage("INVALID_PART_NUMBER");
+                    return response;
+                }
                 //defered updateConfigFromBom 
                 itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, upperOld);
             }
@@ -1896,7 +1891,7 @@ public class TraceableConfigurationListService {
         if(modifyKeyData){
             bomUpperLevel.setUlRev(bomUpperLevel.getUlRev().setScale(0, BigDecimal.ROUND_CEILING));
         } else {
-            bomUpperLevel.setUlRev(bomUpperLevel.getUlRev().add(new BigDecimal(.001)));
+            bomUpperLevel.setUlRev((bomUpperLevel.getUlRev().add(new BigDecimal(".001"))).setScale(3, RoundingMode.FLOOR)); 
         }
         for(int i = 0; i < bomLowerList.size(); i++){
             bomLowerList.get(i).setUlRev(bomUpperLevel.getUlRev());
@@ -1928,6 +1923,59 @@ public class TraceableConfigurationListService {
             if(upper != null){
                 response.setMessage("SN_UPPER_BOM_EXISTS");
                 isSuccessful = false;
+            }
+        }
+        return isSuccessful;
+    }
+    
+    private boolean validateTcBomLower(List<SnBomLower> bomLowerList,SnSetup snSetup, List<String> buList) {
+        boolean isSuccessful = true;
+        for(int i = 0; i < bomLowerList.size(); i++){
+            GItemMaster item = itemDAO.getItemMaster(bomLowerList.get(i).getLlPartNumber(), buList);
+            //check part number validations
+            if("V".equals(snSetup.getPnValidate()) && item == null ){
+                isSuccessful = false;
+            }
+            if(bomLowerList.get(i).getLlOrder() == null){
+                bomLowerList.get(i).setLlOrder(BigDecimal.ONE);
+            }
+            if(!StringHelper.isNullorEmpty(bomLowerList.get(i).getBusinessUnit())){
+               bomLowerList.get(i).setBusinessUnit(userInfo.getBusinessUnit()); 
+            }
+            if(!StringHelper.isNullorEmpty(bomLowerList.get(i).getLlComponentRelease())){
+                bomLowerList.get(i).setLlComponentRelease("F");
+            }
+            
+           //set defaults 
+            if(item == null){
+                bomLowerList.get(i).setTraceBySerialNumber("F");
+                bomLowerList.get(i).setTraceByLotCode("F");
+                bomLowerList.get(i).setTraceByDateCode("F");
+                bomLowerList.get(i).setTraceByReceiverNumber("F");
+                bomLowerList.get(i).setTraceByTraceCode("F");
+                bomLowerList.get(i).setTraceByShelfLife("F");
+                bomLowerList.get(i).setTraceByUid("F");
+                bomLowerList.get(i).setTraceByWorkOrder("F");
+                bomLowerList.get(i).setTimeControlledItem("F");
+                bomLowerList.get(i).setSoftwareType("N");
+                bomLowerList.get(i).setSoftwareRequired("F");
+                bomLowerList.get(i).setLineReplaceableUnit("F");
+                bomLowerList.get(i).setCustomerReportable("F");
+                
+            } else {
+                bomLowerList.get(i).setTraceBySerialNumber(item.getTraceBySerialNumber());
+                bomLowerList.get(i).setTraceByLotCode(item.getTraceByLotCode());
+                bomLowerList.get(i).setTraceByDateCode(item.getTraceByDateCode());
+                bomLowerList.get(i).setTraceByReceiverNumber(item.getTraceByReceiverNumber());
+                bomLowerList.get(i).setTraceByTraceCode(item.getTraceByTraceCode());
+                bomLowerList.get(i).setTraceByShelfLife(item.getTraceByShelfLife());
+                bomLowerList.get(i).setTraceByUid(item.getTraceByUid());
+                bomLowerList.get(i).setTraceByWorkOrder(item.getTraceByWorkOrder());
+                bomLowerList.get(i).setTimeControlledItem(item.getTimeControlledItem());
+                bomLowerList.get(i).setSoftwareType(item.getSoftwareType());
+                bomLowerList.get(i).setSoftwareRequired(item.getSoftwareRequired());
+                bomLowerList.get(i).setLineReplaceableUnit(item.getLineReplaceableUnit());
+                bomLowerList.get(i).setCustomerReportable(item.getCustomerReportable());
             }
         }
         return isSuccessful;
