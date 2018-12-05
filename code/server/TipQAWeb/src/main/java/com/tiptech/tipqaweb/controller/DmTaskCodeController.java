@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DmTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTaskCodeResponseDTO;
@@ -30,6 +31,9 @@ public class DmTaskCodeController {
     
     @Autowired
     private DmTaskCodeService dmTaskCodeService;
+    
+    @Autowired
+    private DmTaskCodeDAO dmTaskCodeDAO;
     
     
     @RequestMapping(value = "dm/getDMTaskCode", method = RequestMethod.PUT)
@@ -61,7 +65,7 @@ public class DmTaskCodeController {
                     }else {
                     response = dmTaskCodeService.updateDmTaskCode(req);
             }
-        } catch (Throwable e) {
+        } }catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
