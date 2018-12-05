@@ -1,4 +1,4 @@
-// LINT_TAG 2E2E37D5ACCDD7052146D8F60A33AABB052A296B4C97F2C0AFFB9CAB784C25D7
+// LINT_TAG BE4CE47E33C6F0F9ADB7C8C6786367028A4AD42F8F72D8B1E8E0594B2A16FD49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,7 +50,7 @@ public class SpcSetupDAO {
         if(!isNull(spcsetupSn)) {
             predicates.add(builder.equal(root.get("spcsetupSn"), spcsetupSn));
         }
-        criteria.orderBy(builder.desc(root.get("spcseetupSn")));
+        criteria.orderBy(builder.desc(root.get("spcsetupSn")));
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SpcSetup> spcSetups = session.createQuery(criteria).getResultList();
@@ -63,7 +63,7 @@ public class SpcSetupDAO {
         if(!isNull(spcsetupSn)) {
             predicates.add(builder.equal(wecoRoot.get("spcsetupSn"), spcsetupSn));
         }
-        wecoCriteria.orderBy(builder.desc(root.get("spcseetupSn")));
+        wecoCriteria.orderBy(builder.desc(root.get("spcsetupSn")));
         
         wecoCriteria.select(wecoRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SpcWecoSetup> spcWecoSetups = session.createQuery(wecoCriteria).getResultList();
