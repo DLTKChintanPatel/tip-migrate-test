@@ -1,4 +1,4 @@
-// LINT_TAG F6AAC6770FB470039CE836E1F473B1A6A8D8C3E92E4B116480B1597A19796D82
+// LINT_TAG 339BA7358935CA3A9282AB51207DB901A70D5DCD68660018CDB7D5B7F35ACB7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -171,7 +171,7 @@ public class SecurityDAO extends BaseDAO {
         sb.append("AND MNU.MENU_TYPE in ('T','F') ");
         sb.append("AND (MA.ACCESS_TYPE in ('E','V')) ");
         //Add new modules as we go long in WEB
-        sb.append("AND (MA.MODULE_TYPE in ('GT', 'CH', 'DM', 'SR', 'PS', 'AM', 'IP', 'CA', 'NC', 'RI','SFE', 'SN', 'MD', 'AC')) ");
+        sb.append("AND (MA.MODULE_TYPE in ('GT', 'CH', 'DM', 'SR', 'PS', 'AM', 'IP', 'CA', 'NC', 'RI','SFE', 'SN', 'MD', 'AC', 'SPC')) ");
         sb.append("AND (MNU.MENU_ITEM IS NOT NULL) ");
         sb.append("ORDER BY MNU.MODULE_TYPE, MNU.MENU_ITEM ");
 

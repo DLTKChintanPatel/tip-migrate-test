@@ -1,4 +1,4 @@
-// LINT_TAG 8C64D94E83DAFAACF99B6E2B0B434D3DAB8F9EAB26997C94AF1CBA5F3A51D8F2
+// LINT_TAG 14B543CEE5D317AF3CC3E9232CA3DCD195FB90E15460741832764DB366B7E5C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,8 @@ public class SpcSetupDTO {
     private String riEmailRecipient;
     private String ipEmailRecipient;
     private String shopEmailRecipient;
+    private String commentsText;
+    private boolean commentsUpdated;
 
     public long getSpcSetupPk() {
         return spcSetupPk;
@@ -338,5 +340,21 @@ public class SpcSetupDTO {
 
     public void setShopEmailRecipient(String shopEmailRecipient) {
         this.shopEmailRecipient = shopEmailRecipient;
+    }
+
+    public String getCommentsText() {
+        return commentsText;
+    }
+
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
+    }
+
+    public boolean isCommentsUpdated() {
+        return commentsUpdated;
+    }
+
+    public void setCommentsUpdated(boolean commentsUpdated) {
+        this.commentsUpdated = commentsUpdated;
     }
 }
