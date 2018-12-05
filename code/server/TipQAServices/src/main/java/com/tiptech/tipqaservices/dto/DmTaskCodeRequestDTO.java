@@ -26,6 +26,7 @@ public class DmTaskCodeRequestDTO extends RequestDTO {
      private String taskPlanCompletion;
      private boolean newRecord;
      private boolean isDeleted;
+     private boolean isUpdate;
 
     public long getDmTaskCodePk() {
         return dmTaskCodePk;
@@ -113,6 +114,14 @@ public class DmTaskCodeRequestDTO extends RequestDTO {
 
     public void setIsDeleted(boolean isDeleted) {
         this.isDeleted = isDeleted;
+    }
+
+    public boolean isIsUpdate() {
+        return isUpdate;
+    }
+
+    public void setIsUpdate(boolean isUpdate) {
+        this.isUpdate = isUpdate;
     }
 
     

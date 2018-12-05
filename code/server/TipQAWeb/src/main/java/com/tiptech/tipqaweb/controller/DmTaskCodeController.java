@@ -55,10 +55,10 @@ public class DmTaskCodeController {
     
     @RequestMapping(value = "dm/updateDMTaskCode", method = RequestMethod.PUT)
     public ResultDTO updateDMTaskCode(@RequestBody DmTaskCodeRequestDTO req) {
-        ResultDTO response = null;
+        ResultDTO response = new ResultDTO();
         try {
             if(req != null && req.validate()) {
-                    if (dmTaskCodeDAO.checkDMTaskCode(req.getTaskCode())!=null) {
+                    if (dmTaskCodeDAO.checkDMTaskCode(req.getTaskCode())!=null && !req.isIsUpdate()) {
                             response.setMessage("DUPLICATE");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
                     }else {
@@ -67,7 +67,6 @@ public class DmTaskCodeController {
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            response = new ResultDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -48,6 +48,9 @@ public class DmTaskCodeService {
 //    private DateUtils dateUtils;
     @Autowired
     private DmTaskCodeDAO dmTaskCodeDAO;
+    
+    @Autowired
+    private MemoService memoService;
 
 //    @Autowired
 //    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
@@ -81,6 +84,7 @@ public class DmTaskCodeService {
             isNew = true;
         } else {
                 gTaskCode.setTaskDesc(req.getTaskDesc());
+                gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", gTaskCode.getBusinessUnit(), "RAM TEST TASKPLAN MTSN", new Long(0)));
                 gTaskCode.setTaskPlanCompletion(req.getTaskPlanCompletion());
                 updateInd = true;
             if (req.isIsDeleted()) {
