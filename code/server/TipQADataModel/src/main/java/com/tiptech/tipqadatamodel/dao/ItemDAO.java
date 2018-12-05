@@ -2656,9 +2656,8 @@ public class ItemDAO extends BaseDAO {
     public void updateTraceableBom(SnBomUpper snUpperLevel, List<SnBomLower> snLowerLevel, SnBomUpper snUpperLevelOld) throws Exception  {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
         try {
-            
+            tx.setTimeout(10000);
             if(snUpperLevel.getUlsn() == 0){
                 ZNextId zNextIdSnUpperLevel = getNext("SN_BOM_UPPER", snUpperLevel.getBusinessUnit(), "ULSN");
                 snUpperLevel.setUlsn(zNextIdSnUpperLevel.getNextId());
@@ -2667,25 +2666,28 @@ public class ItemDAO extends BaseDAO {
             if(snUpperLevelOld != null){
                 snUpperLevelOld.setRStatus("I");
                 session.update(snUpperLevelOld);
+                session.flush();
             }
-            System.out.print(snUpperLevel.getUlRev());
             session.save(snUpperLevel);
+            session.flush();
             if(snLowerLevel != null){
                 for(SnBomLower temp : snLowerLevel){
                     temp.setLlUlsn(snUpperLevel.getUlsn());
                     ZNextId zNextIdSnLowerLevel = getNext("SN_BOM_LOWER", temp.getBusinessUnit(), "LLSN");
                     temp.setLlsn(zNextIdSnLowerLevel.getNextId());
                     session.save(temp);
+                    session.flush();
                 }
             }
             
             tx.commit();
-            session.close();
         } catch (Exception e) {
             tx.rollback();
             session.close();
             throw e;
-        }                
+        } finally {
+            session.close();
+        }             
     }
     
     public List<SnBomUpper> getsnBomUpperLevelHist(Long ulsn, List<String> businessUnits) {
