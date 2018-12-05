@@ -28,7 +28,7 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
         let params = {
             fedSupplyCode: this.domain.queryData.fedSupplyCode,
             fedSupplyCodeDesc: this.domain.queryData.fedSupplyCodeDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
+            status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit
         };
         this.listFederalSupplyCode( params )
