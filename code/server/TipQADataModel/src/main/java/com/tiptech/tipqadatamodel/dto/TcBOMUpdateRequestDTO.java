@@ -1,4 +1,4 @@
-// LINT_TAG 5269F61EC7901BB9CC4358AE2A9554C735D65773BC9C1FE39DAFA654C62FCB42
+// LINT_TAG 73494B4305C29CDC24FC23D28F46A31AB3DF58D35D3F321A7A506F1DFB7F81BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,15 @@ public class TcBOMUpdateRequestDTO extends BaseRequestDTO{
     private String ulMemoText;
     private SnBomUpper upper;
     private List<SnBomLower> lowerList;
+    private String itemConfigRequired;
+
+    public String getItemConfigRequired() {
+        return itemConfigRequired;
+    }
+
+    public void setItemConfigRequired(String itemConfigRequired) {
+        this.itemConfigRequired = itemConfigRequired;
+    }
 
     public boolean isUpdateTraceableConfig() {
         return updateTraceableConfig;

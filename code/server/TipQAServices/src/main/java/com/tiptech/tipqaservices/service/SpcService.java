@@ -1,4 +1,4 @@
-// LINT_TAG 22B19163442A29B988006AF93FBF7D8B7D687C9045FA0A2B3E720E23E3B778EE
+// LINT_TAG A93302C8F41717996A22D48E90D244758A847937B0AE4DF3E21FC383B3ED3BBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,8 +46,13 @@ public class SpcService {
     @Autowired
     private BusinessUnitService businessUnitService;
     
+    @Autowired
+    private MemoService memoService;
+    
     public SpcSetupListResponseDTO listSpcSetups(SpcSetupListRequestDTO request) {
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        // businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<SpcSetupDTO> spcSetupDTOs = spcSetupDAO.listSpcSetups(businessUnits, null);
         SpcSetupListResponseDTO response = new SpcSetupListResponseDTO();
         response.setSpcSetupList(spcSetupDTOs);
@@ -59,6 +64,9 @@ public class SpcService {
         SpcSetupDTO dto = new SpcSetupDTO();
         copyProperties(request.getSpcSetup(), dto);
         dto.setRevisedBy(userInfo.getLoginId());
+        if(dto.isCommentsUpdated()) {
+            dto.setCommentsMtsn(memoService.saveMemo("SPC", dto.getBusinessUnit(), dto.getCommentsText(), dto.getCommentsMtsn()));
+        }
         response.setSpcSetup(spcSetupDAO.saveSpcSetup(dto));
         return response;
     }

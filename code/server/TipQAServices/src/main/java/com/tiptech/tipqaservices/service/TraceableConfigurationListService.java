@@ -1,4 +1,4 @@
-// LINT_TAG 97664349A76EF8767A43857E77F4702255AEEB451DCBC1F217EE27FA1F8C3C63
+// LINT_TAG EB6CC86B763BA95E838EDD3D0EC961AE31C1E27602AFA266245A52F12F85A4DC
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1814,7 +1814,7 @@ public class TraceableConfigurationListService {
         
         if(req.isIsNew()){
             //set defaults
-            defaultTcBomCreate(req);
+            defaultTcBomCreate(req, snSetup);
             
             //Validate Traceable Configuration
             boolean isValid = validateTcBomCreate( req, response, snSetup, buList );
@@ -1823,6 +1823,12 @@ public class TraceableConfigurationListService {
             }
             
             if(req.getCopyUlsn() != null){
+                
+                boolean checkConfigRequired = checkTcItemConfigurationRequired(req, response, buList);
+                if(!checkConfigRequired){
+                    return response;
+                }
+                
                 TcBOMRequestDTO currentBomReq = new TcBOMRequestDTO();
                 currentBomReq.setUlsn(req.getCopyUlsn());
                 currentBomReq.setBusinessUnit(req.getBusinessUnit());
@@ -1857,6 +1863,12 @@ public class TraceableConfigurationListService {
             }
             
         } else {
+            
+            boolean checkConfigRequired = checkTcItemConfigurationRequired(req, response, buList);
+            if(!checkConfigRequired){
+                return response;
+            }
+            
             SnBomUpper bomUpperLevel = req.getUpper();
             List<SnBomLower> bomLowerList = req.getLowerList();
             updateTcBomRecord(bomUpperLevel, bomLowerList, req.isModKeyData());
@@ -1881,6 +1893,25 @@ public class TraceableConfigurationListService {
         }
         
         return response;
+    }
+    
+    public boolean checkTcItemConfigurationRequired(TcBOMUpdateRequestDTO req, TcBOMResponseDTO response, List<String> buList){
+        boolean isSuccessful = true;
+        GItemMaster item = itemDAO.getItemMaster(req.getUpper().getUlPartNumber(), buList);
+        if("F".equals(item.getConfigurationRequired()) && req.getLowerList() != null && req.getLowerList().size() > 0){
+            if(StringHelper.isNullorEmpty(req.getItemConfigRequired()) && "T".equals(req.getItemConfigRequired())){
+                //update item master
+                item.setConfigurationRequired("T");
+                itemDAO.saveOrUpdateItemMaster(item, false); 
+            } else if(StringHelper.isNullorEmpty(req.getItemConfigRequired()) && "F".equals(req.getItemConfigRequired())) {
+                //return no action needed atm      
+            } else {
+                response.setMessage("UPDATE_ITEM_MASTER_CONFIG_REQUIRED");
+                isSuccessful = false;
+            }
+             
+        }  
+        return isSuccessful;
     }
     
     private void updateTcBomRecord(SnBomUpper bomUpperLevel, List<SnBomLower> bomLowerList, Boolean modifyKeyData) throws SQLException, InvalidParameterException, IOException{
@@ -1981,13 +2012,13 @@ public class TraceableConfigurationListService {
         return isSuccessful;
     }
     
-    private void defaultTcBomCreate(TcBOMUpdateRequestDTO req) throws SQLException{
+    private void defaultTcBomCreate(TcBOMUpdateRequestDTO req, SnSetup snSetup) throws SQLException{
         //set default upper level if left blank
         if(StringHelper.isNullorEmpty(req.getUpper().getWorkOrder())){
-            req.getUpper().setWorkOrder("N/A");
+            req.getUpper().setWorkOrder(snSetup.getSubstWorkOrder());
         }
         if(StringHelper.isNullorEmpty(req.getUpper().getUlPartRev())){
-            req.getUpper().setUlPartRev("N/A");
+            req.getUpper().setUlPartRev(snSetup.getSubstPartRev());
         }
         
         req.getUpper().setDateModified(dateUtils.getCurrentDBDate());
