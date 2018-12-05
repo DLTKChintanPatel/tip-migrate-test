@@ -1,4 +1,4 @@
-// LINT_TAG F359BD23A1823968D01B6BFA42D7DDC148D9E320E719AAD0DD2168975ECFAE71
+// LINT_TAG D6C9AFF0E3314F66A956E93BB9D39748F96F7358925C5DDC41B7E17EA417BFAB
 'use strict';
 import $log from 'hlog';
 import SpcParametersController from '../spcParameters.controller'
@@ -61,7 +61,7 @@ class SpcParametersCommentsController extends SpcParametersController {
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             if (commentsRequestDto.mtsn != null && commentsRequestDto.mtsn != 0) {
-                this.commentsService.getMemoText( commentsRequestDto ).then( data => {
+                this.spcParametersCommentsService.getMemoText( commentsRequestDto ).then( data => {
                     if(data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
