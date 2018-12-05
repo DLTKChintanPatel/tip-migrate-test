@@ -1,4 +1,4 @@
-// LINT_TAG F8F4B57D5D909BA516F6C497AC5D96CF34497A77E17D32983A56C0AA8F2608D7
+// LINT_TAG 22B19163442A29B988006AF93FBF7D8B7D687C9045FA0A2B3E720E23E3B778EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,13 +6,23 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.SpcMachineDAO;
 import com.tiptech.tipqadatamodel.dao.SpcSetupDAO;
+import com.tiptech.tipqadatamodel.domain.SpcMachines;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcMachineListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.SpcMachineUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcMachineUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveResponseDTO;
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -29,6 +39,9 @@ public class SpcService {
 
     @Autowired
     private SpcSetupDAO spcSetupDAO;
+    
+    @Autowired
+    private SpcMachineDAO spcMachineDAO;
     
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -48,5 +61,48 @@ public class SpcService {
         dto.setRevisedBy(userInfo.getLoginId());
         response.setSpcSetup(spcSetupDAO.saveSpcSetup(dto));
         return response;
+    }
+    
+    public SpcMachineListResponseDTO listSpcMachines(SpcMachineListRequestDTO req) {
+        SpcMachineListResponseDTO response = new SpcMachineListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<SpcMachines> spcMachines = spcMachineDAO.listSpcMachines(businessUnits, req);
+        response.setSpcMachineList(spcMachines);
+        return response;
+    }
+    
+    public SpcMachineUpdateResponseDTO updateSaveSpcMachine(SpcMachineUpdateRequestDTO request) throws Exception {
+        SpcMachineUpdateResponseDTO response = new SpcMachineUpdateResponseDTO();
+        if(!isNullorEmpty(request.getSpcMachine().getMachine()) && !request.getSpcMachine().getMachine().trim().isEmpty()) {
+            List<String> businessUnits = new ArrayList<>();
+            businessUnits.add(request.getBusinessUnit());
+            SpcMachineListRequestDTO listRequest = new SpcMachineListRequestDTO();
+            listRequest.setBusinessUnit(request.getSpcMachine().getBusinessUnit());
+            listRequest.setMachine(request.getSpcMachine().getMachine());
+            List<SpcMachines> findingCodes = spcMachineDAO.listSpcMachines(businessUnits, listRequest);
+            if (!findingCodes.isEmpty() && request.isIsNew()) {
+                response.setMessage("DUPLICATE_MACHINE_CODE");
+            } else {
+                if (!findingCodes.isEmpty() && !request.isIsNew()) {
+                    request.getSpcMachine().setSpcMachinesPk(findingCodes.get(0).getSpcMachinesPk());
+                }
+                spcMachineDAO.updateSaveSpcMachine(request.getSpcMachine(), request.isIsNew());
+                listRequest = new SpcMachineListRequestDTO();
+                listRequest.setBusinessUnit(request.getSpcMachine().getBusinessUnit());
+                listRequest.setMachine(request.getSpcMachine().getMachine());
+                findingCodes = spcMachineDAO.listSpcMachines(businessUnits, listRequest);
+                if (!findingCodes.isEmpty()) {
+                    response.setSpcMachine(findingCodes.get(0));
+                }
+            }
+        } else {
+            response.setMessage("MISSING_MACHINE_CODE");
+        }
+        return response;
+    }
+
+    
+    public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request) {
+        return spcMachineDAO.deleteOrReactivateSpcMachine(request);
     }
 }

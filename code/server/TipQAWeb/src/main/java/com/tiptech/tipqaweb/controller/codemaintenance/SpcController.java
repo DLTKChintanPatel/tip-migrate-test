@@ -1,4 +1,4 @@
-// LINT_TAG B97FCF15D653C16CBB0FE5E7F2AAD35B2A6A44EEDB3ABCFB88DE04C56BEC8C25
+// LINT_TAG 9239DA72892E03DB46CCA1D23CF38422C9DEF6907842A33257F25BC7F0CDCC44
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,13 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcMachineListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.SpcMachineUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcMachineUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
@@ -58,6 +64,54 @@ public class SpcController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new SpcSetupSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/spc/listSpcMachines", method = RequestMethod.PUT)
+    public SpcMachineListResponseDTO listSpcMachines(@RequestBody SpcMachineListRequestDTO req) {
+        SpcMachineListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = spcService.listSpcMachines(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SpcMachineListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/spc/updateSaveSpcMachine", method = RequestMethod.PUT)
+    public SpcMachineUpdateResponseDTO updateSaveSpcMachine(@RequestBody SpcMachineUpdateRequestDTO request) {
+        SpcMachineUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = spcService.updateSaveSpcMachine(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SpcMachineUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/spc/deleteOrReactivateSpcMachine", method = RequestMethod.PUT)
+    public BaseDTO deleteOrReactivateSpcMachine(@RequestBody SpcMachineDeleteOrReactivateRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = spcService.deleteOrReactivateSpcMachine(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
