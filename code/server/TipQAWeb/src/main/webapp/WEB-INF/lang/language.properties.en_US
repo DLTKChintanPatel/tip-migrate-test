@@ -6417,4 +6417,17 @@ LOGIN_ID_APPROVAL_GROUP = Login ID / Approval Group
 ASSIGNMENT_ORDER = Assignment Order
 APPLIES_DM = Applies Dm
 FIND_DM_CATEGORY
-TASK_INSTRUCTIONS = Task Instructions
+TASK_INSTRUCTIONS = Task InstructionsENTER_INDUSTRIAL_SEC_CODE =  Please enter a Industrial Security Classification Code before continuing.
+DUPLICATE_TOOL_CLASSIFICATION_CODE = A duplicate record already exists in the database. Please re-enter.
+DUPLICATE_REPAIR_CODE = A duplicate record already exists in the database. Please re-enter.
+DUPLICATE_PROCEDURE_CODE = A duplicate record already exists in the database. Please re-enter.
+DUPLICATE_INTERVAL_TYPE = A duplicate record already exists in the database. Please re-enter.
+DUPLICATE_FED_SUPPLY_CLASS_CODE = A duplicate record already exists in the database. Please re-enter.
+DUPLICATE_FED_SUPPLY_CODE = A duplicate record already exists in the database. Please re-enter.
+DUPLICATE_INDUSTRIAL_SECURITY_CLASS_CODE = A duplicate record already exists in the database. Please re-enter.
+DUPLICATE_COMM_CRIT_CODE = A duplicate record already exists in the database. Please re-enter.
+DUPLICATE_STOCK_ROOM_LOCATION_CODE = A duplicate record already exists in the database. Please re-enter.
+DUPLICATE_STOCK_ROOM_CODE = A duplicate record already exists in the database. Please re-enter.
+OPERATION_NOT_POSSIBLE = Delete/Reactivate Operation Failed.
+DUPLICATE_TOOL_CRITICALITY_CODE = A duplicate record already exists in the database. Please re-enter.
+RECORD_UPDATED_SUCCESSFULLY = Record has been updated successfully.
