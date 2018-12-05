@@ -111,7 +111,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         response.setDefectLocationList(defectLocationDAO.getDefectLocations("RI", businessUnitList));
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(userInfo.getBusinessUnit(),"",""));
         response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), "RI"));
-        response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "T", businessUnitList));
+        response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "RI","T", businessUnitList));
         return response;
     }
     
@@ -139,22 +139,31 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
         }
         else if(request.isIsCreating()){
-            riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
-            if(!isNull(riCriteria)){
-                request.setMessage("ACTIVE_RI_COMM_CRIT_EXIST");
-                request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                return request;
+            if(!request.isIsReactivating()){
+                riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+                if(!isNull(riCriteria)){
+                    request.setMessage("ACTIVE_RI_COMM_CRIT_EXIST");
+                    request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return request;
+                }
+                else{
+                    maxRevCritHist = riCommCritDAO.getRiCommonCriteriaHistRecord(requestData.getCritCode(), requestData.getBusinessUnit());
+                    if(!isNull(maxRevCritHist)){
+                        request.setMessage("DEACTIVE_RI_COMM_CRIT_EXIST"); 
+                        request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//                        org.springframework.beans.BeanUtils.copyProperties(maxRevCritHist, riCriteria, PropertyHelper.getNullPropertyNames(maxRevCritHist));
+//                        request.setCritRecord(riCriteria);
+                        return request;
+                    }
+                }
             }
             else{
                 maxRevCritHist = riCommCritDAO.getRiCommonCriteriaHistRecord(requestData.getCritCode(), requestData.getBusinessUnit());
-                if(!isNull(maxRevCritHist)){
-                    request.setMessage("ACTIVE_RI_COMM_CRIT_EXIST"); // DDD 11/30/18:Change current message to this "DEACTIVE_RI_COMM_CRIT_EXIST" if we need in future
-                    request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    org.springframework.beans.BeanUtils.copyProperties(maxRevCritHist, riCriteria, PropertyHelper.getNullPropertyNames(maxRevCritHist));
-                    request.setCritRecord(riCriteria);
-                    return request;
+                if(request.getUseHistory()){ 
+                    org.springframework.beans.BeanUtils.copyProperties(maxRevCritHist, requestData, PropertyHelper.getNullPropertyNames(maxRevCritHist));
                 }
             }
+
             riCriteria = new RiCommCrit();
         }
         
@@ -183,11 +192,16 @@ public class ReceivingInspectionCodeMaintenanceService {
             
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());
             riCriteria.setWhoModified(userInfo.getLoginId());
-            if(request.isIsCreating()){
-                riCriteria.setCritRev(new Long(1));
+            if(request.isIsCreating() || request.isIsReactivating()){
+                if(request.isIsReactivating()){
+                    riCriteria.setCritRev(maxRevCritHist.getCritRev() + 1);
+                }
+                else{
+                    riCriteria.setCritRev(new Long(1));
+                }
                 riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, true);
             }
-            else if(request.isIsUpdating()){
+            else if(request.isIsUpdating() || request.isIsReactivating()){
                 if(!isNull(riCriteria.getIsApprovedByModified()) && riCriteria.getIsApprovedByModified().equals("T")){
                     riCriteria.setDateApproved(dateUtils.getCurrentDBDate());
                     riCriteria.setCritStatus("A");

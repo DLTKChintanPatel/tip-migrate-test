@@ -688,7 +688,7 @@ public class LookupService {
     public InspectionSkillLevelResponseDTO getInspectionSkillLevelList(FindFormInspectionSkillLevelRequestDTO req) {
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), req.getAppliseToIp(), businessUnits);
+        List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), "IP",req.getAppliseToIp(), businessUnits);
         response.setgInspSkillLevel(skillLevelList);
         return response;
     }
@@ -751,7 +751,7 @@ public class LookupService {
     public FindFormSkillLevelResponseDTO getSkillLevelList(FindFormSkillLevelRequestDTO req){
         FindFormSkillLevelResponseDTO response = new FindFormSkillLevelResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), null, businessUnits);
+        List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), null,null, businessUnits);
         response.setSkillLevelList(skillLevelList);
         return response;
     }

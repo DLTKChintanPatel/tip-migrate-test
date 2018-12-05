@@ -2695,7 +2695,7 @@ public class AuditService {
     public AuditCriteriaDropDownInfoResponseDTO getAmCriteriaDropDownInfo(){
         AuditCriteriaDropDownInfoResponseDTO response = new AuditCriteriaDropDownInfoResponseDTO();
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "T", businessUnitList));
+        response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "AM","T", businessUnitList));
         return response;
     }
     
