@@ -1,4 +1,4 @@
-// LINT_TAG 20120B7253642E0FF4364A742AEE43D0947B939FE6086274907F3D3E4E0CABD6
+// LINT_TAG B0F5C014325F0F8354132DF8019003FE6572D20A12A400B3B971759F2EEA44B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5009,6 +5009,14 @@ class DataService {
 
     getSystemProperties(qryParms) {
         return this.doPut('authorize', qryParms);
+    }
+
+    listSpcSetups(params) {
+        return this.doPut('spc/listSpcSetups', params);
+    }
+
+    saveSpcSetup(params) {
+        return this.doPut('spc/saveSpcSetup', params);
     }
 
     static factory($q, $http, restService) {
