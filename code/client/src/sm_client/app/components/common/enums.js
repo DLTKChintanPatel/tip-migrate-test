@@ -528,6 +528,11 @@ class Enums {
           this.STOCK_ROOM_LOCATION_LIST_GENERIC_NAME = "stockRoomLocationListGenericName";
           this.STOCK_ROOM_LOCATION_LIST_GRID_CONTAINER = "stockRoomLocationGridContainer";
 
+          // DM KEYWORD
+
+          this.KEYWORD_LIST_GENERIC_NAME = "keywordListGridGenericName";
+          this.KEYWORD_LIST_GRID_CONTAINER = "keywordListGridContainer";
+
     }
 }
 

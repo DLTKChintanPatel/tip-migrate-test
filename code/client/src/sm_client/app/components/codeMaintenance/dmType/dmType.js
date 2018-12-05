@@ -12,15 +12,15 @@ import dmtypeService from './dmType.svc';
 import dmTypeActivation from './dmTypeActivation/dmTypeActivation';
 //import dmTypeUiConfig from './dmTypeUiConfig/dmTypeUiConfig';
 import dmTypeIntegration from './dmTypeIntegration/dmTypeIntegration';
-//import dmTypeNcTypeList from './dmTypeNcTypeList/dmTypeNcTypeList';
-import dmTypeCodeUsage from './dmTypeCodeUsage/dmTypeCodeUsage';
+import dmTypeList from './dmTypeList/dmTypeList';
+//import dmTypeCodeUsage from './dmTypeCodeUsage/dmTypeCodeUsage';
 //import dmTypePopup from './dmTypePopup/dmTypePopup';
 import dmTypeValidation from './dmTypeValidation/dmTypeValidation';
 import dmTypeVoidRevReassign from './dmTypeVoidRevReassign/dmTypeVoidRevReassign';
 import dmTypeApprovalGroup from './dmTypeApprovalGroup/dmTypeApprovalGroup';
 //import dmTypeTaskPlanTemplate from './dmTypeTaskPlanTemplate/dmTypeTaskPlanTemplate';
-import dmTypeCATypeRelation from './dmTypeCategoryRelation/dmTypeCategoryRelation';
-import dmTypeProcessReportTypeRelation from './dmTypeProcessReportTypeRelation/dmTypeProcessReportTypeRelation';
+import dmTypeCategoryRelation from './dmTypeCategoryRelation/dmtypecategoryrelation';
+//import dmTypeProcessReportTypeRelation from './dmTypeProcessReportTypeRelation/dmTypeProcessReportTypeRelation';
 //import dmTypeCauseCodeRelation from './dmTypeCauseCodeRelation/dmTypeCauseCodeRelation';
 //import dmTypeDefectCodeRelation from './dmTypeDefectCodeRelation/dmTypeDefectCodeRelation';
 //import dmTypeDispCodeRelation from './dmTypeDispCodeRelation/dmTypeDispCodeRelation';
@@ -31,7 +31,7 @@ import dmTypeHistory from './dmTypeHistory/dmTypeHistory';
 let dmtype = angular.module( 'app.dmtype', [
     'ui.router',
     'ui.bootstrap',
-    //dmTypeNcTypeList.name,
+    dmTypeList.name,
     dmTypeActivation.name,
     //dmTypeUiConfig.name,
     dmTypeIntegration.name,

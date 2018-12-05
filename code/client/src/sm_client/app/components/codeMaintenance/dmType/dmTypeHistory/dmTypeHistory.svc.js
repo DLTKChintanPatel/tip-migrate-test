@@ -7,11 +7,11 @@ class dmTypeHistoryService {
         this.dataService = dataService;
     }
 
-    ncTypeHistoryList(request){
-        return this.dataService.ncTypeHistoryList(request).then(result => result.data);
+    dmTypeHistoryList(request){
+        return this.dataService.dmTypeHistoryList(request).then(result => result.data);
     }
 
-    getNcTypeHistoryListGridColumns(lang){
+    getDMTypeHistoryListGridColumns(lang){
         let columns = [
             {
                 "alignment": 'center',

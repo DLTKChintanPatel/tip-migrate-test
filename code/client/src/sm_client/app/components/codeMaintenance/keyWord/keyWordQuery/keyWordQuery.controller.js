@@ -31,7 +31,7 @@ class KeywordQueryController extends KeywordController {
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            keyCode: this.domain.queryData.keyCode,
+            keyword: this.domain.queryData.keyword,
             rstatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
         };

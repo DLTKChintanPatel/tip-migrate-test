@@ -7,16 +7,16 @@ class dmTypeApprovalGroupService {
         this.dataService = dataService;
     }
 
-    ncApprovalGroupByNcTypeList(request){
-        return this.dataService.ncApprovalGroupByNcTypeList(request).then(result => result.data);
+    dmApprovalGroupByDMTypeList(request){
+        return this.dataService.dmApprovalGroupByDMTypeList(request).then(result => result.data);
     }
 
-    createUpdateDeleteNcApproval(request){
-        return this.dataService.createUpdateDeleteNcApproval(request).then(result => result.data);
+    createUpdateDeleteDMApproval(request){
+        return this.dataService.createUpdateDeleteDMApproval(request).then(result => result.data);
     }
 
-    getDispositionCodeListForNcType(request){
-        return this.dataService.getDispositionCodeListForNcType(request).then(result => result.data);
+    getDispositionCodeListForDMType(request){
+        return this.dataService.getDispositionCodeListForDMType(request).then(result => result.data);
     }
 
     static factory (dataService) {

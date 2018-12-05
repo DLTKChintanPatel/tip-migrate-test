@@ -1,15 +1,15 @@
 'use strict';
 
-class NcTypeSetupService {
+class DMTypeService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
 	
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new NcTypeSetupService( dataService );
+        return new DMTypeService( dataService );
     }
 }
 
-NcTypeSetupService.factory.$inject = [ 'dataService' ];
-export default NcTypeSetupService;
+DMTypeService.factory.$inject = [ 'dataService' ];
+export default DMTypeService;

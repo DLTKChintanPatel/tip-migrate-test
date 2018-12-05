@@ -1,9 +1,9 @@
 'use strict';
 import $log from 'hlog';
-import NcTypeSetupController from './dmtype.controller';
+import DMTypeController from './dmtype.controller';
 
-//Place any required functionality for ncTypeSetup state in NcTypeSetupController, not here. 
-class NcTypeSetupStateController extends NcTypeSetupController{
+//Place any required functionality for dmtypeSetup state in DMTypeController, not here. 
+class DMTypeStateController extends DMTypeController{
       constructor(dataService, dmtypedomain,dmtypeservice, $state, $stateParams, $q, $scope, $timeout){
         super('dmtype', dataService, dmtypedomain,dmtypeservice, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
@@ -14,4 +14,4 @@ class NcTypeSetupStateController extends NcTypeSetupController{
     }    
 }
 
-export default NcTypeSetupStateController;
+export default DMTypeStateController;

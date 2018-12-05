@@ -2,8 +2,8 @@
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
-import GridController from '../../../../grid/grid.controller';
-//import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../../grid/grid.controller';
+import GridController from '.../../../grid/grid.controller';
+//import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class dmTypeCategoryRelationController extends dmTypeController {
     constructor(dmTypeCategoryRelationService, dataService, $state, dmTypedomain, $stateParams, $q, $scope, $timeout){
@@ -70,7 +70,7 @@ class dmTypeCategoryRelationController extends dmTypeController {
 
     manageScreenAccess(){
         this.gridCanEdit = true;
-        if( this.isNcTypeModuleViewOnly()){
+        if( this.isDMTypeModuleViewOnly()){
             this.gridCanEdit = false;
         }
     }
@@ -154,10 +154,10 @@ class dmTypeCategoryRelationController extends dmTypeController {
     
     getRelationList(){ 
         let params = {
-            ncType: this.domain.originalNcType.typeCode,
+            dmType: this.domain.originalDMType.typeCode,
             businessUnit: this.userData.businessUnit,
         }
-        this.dmTypeCategoryRelationService.getNcTypeCaRelation(params)
+        this.dmTypeCategoryRelationService.getDMTypeCaRelation(params)
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
@@ -207,10 +207,10 @@ class dmTypeCategoryRelationController extends dmTypeController {
     saveRelation(){
         let params = {
             caTypeRelation: this.dmTypeCategoryRelationGridData,
-            ncType: this.domain.originalNcType.typeCode,
+            dmType: this.domain.originalDMType.typeCode,
             businessUnit: this.userData.businessUnit,
         }
-        this.dmTypeCategoryRelationService.updateNcTypeCaRelation(params)
+        this.dmTypeCategoryRelationService.updateDMTypeCaRelation(params)
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {

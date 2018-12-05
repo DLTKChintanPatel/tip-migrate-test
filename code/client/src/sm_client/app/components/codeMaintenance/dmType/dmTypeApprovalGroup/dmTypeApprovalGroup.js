@@ -6,9 +6,9 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import dmTypeApprovalGroupComponent from './dmTypeApprovalGroup.component';
 import dmTypeApprovalGroupService from './dmTypeApprovalGroup.svc';
-import dispositionCodeFindForm from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm';
-import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
-import reassigneeFIndForm from '../../../../common/reassigneeFindForm/reassigneeFindForm';
+import dispositionCodeFindForm from '../../../common/dispositionCodeFindForm/dispositionCodeFindForm';
+import locationFindForm from '../../../common/locationFindForm/locationFindForm';
+import reassigneeFIndForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
 
 let dmtypeapprovalgroup = angular.module( 'dmtypeapprovalgroup', [
     'ui.router',
