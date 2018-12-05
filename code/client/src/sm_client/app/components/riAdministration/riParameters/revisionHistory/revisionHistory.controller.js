@@ -1,4 +1,4 @@
-// LINT_TAG FB8C5133161D4351E447E8F47ABC99D34C35CE3BCD82DF74BFF60B7D9579473E
+// LINT_TAG 7A8C261B35833439A9CA73E61A189841D5DFA393AFA5DF7B5B9CC9305C43169E
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller'
@@ -13,8 +13,8 @@ import {
 } from '../../../grid/grid.controller';
 
 class RevisionHistoryController extends RiParametersController {
-    constructor(revisionHistoryService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
-        super("revisionHistory",revisionHistoryService, dataService, $state, riParametersDomain, $stateParams, $q, $scope,$timeout)
+    constructor(revisionHistoryService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
+        super("revisionHistory", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -30,21 +30,13 @@ class RevisionHistoryController extends RiParametersController {
         $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         });
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.revisionHistoryData.slice(),
-            paginate: false
-        });
-        this.revisionHistoryGridConfig = this.getListGridConfig(this);
-        this.getRiSetup().then(()=>{
-            this.loadRevisionHistoryGrid(this);
-        });
-    }
 
-    loadRevisionHistoryGrid(self) {
-        self.mapSource = new DevExpress.data.DataSource({
-            store: self.domain.revisionHistoryData.slice(),
-            paginate: false
+        $scope.$on('RI_SETUP_LOADED', function (event, arg) {
+            self.changeSelectedRow();
         });
+        
+        self.domain.loadRevisionHistoryGrid();
+        this.revisionHistoryGridConfig = this.getListGridConfig(this);
     }
 
     warningClickOk() {
@@ -53,7 +45,10 @@ class RevisionHistoryController extends RiParametersController {
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.revisionHistoryGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRevision, false);
+        let currentRow = this.domain.revisionHistoryData.findIndex(revision => revision.risetupSn == this.domain.currentSelectedRevision.risetupSn);
+        if(currentRow > -1) {
+            dataGrid.selectRows(this.domain.revisionHistoryData[currentRow], false);
+        }
     }
 
     getListGridConfig(self) {
@@ -94,13 +89,13 @@ class RevisionHistoryController extends RiParametersController {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentRevisionHistoryGridResults = self.mapSource.store()._array;
+                self.domain.currentRevisionHistoryGridResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
-                    self.mapSource.load()
+                    self.domain.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.currentRevisionHistoryGridResults = items;
@@ -119,7 +114,10 @@ class RevisionHistoryController extends RiParametersController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.riparameters.activation');
             } else {
-                this.domain.currentSelectedRevision = e.data
+                if (this.domain.currentSelectedRevision.risetupSn != e.data.risetupSn) {
+                    this.domain.currentSelectedRevision = e.data;
+                    this.domain.loadRiSetupByRevision = true;
+                }
                 this.domain.currentRevisionHistoryIndex = this.domain.revisionHistoryData.indexOf(e.data);
                 this.changeSelectedRow();
             }

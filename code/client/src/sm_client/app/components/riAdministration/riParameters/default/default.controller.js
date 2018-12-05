@@ -1,11 +1,11 @@
-// LINT_TAG E639B25FBC2E76270DB410C103EF7B18B9A124D0E07281F687023D8CE4D3307F
+// LINT_TAG E900FB4E8AB0872C67D048E610926B75A9D55B4C29336D7AFB536E5F59D6FFFB
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
 
 class DefaultController extends RiParametersController {
-    constructor(defaultService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
-        super("default", defaultService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
+    constructor(defaultService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
+        super("default", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,13 +16,35 @@ class DefaultController extends RiParametersController {
 
         let self = this;
 
-        $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
-        this.inspTypeDfltOptions = ['F','L','P','E'];
+        $scope.$on('RI_SETUP_LOADED', () => {
+            this.loadOptions();
+        });
+        this.loadOptions();
+    }
+
+    loadOptions() {
+        this.inspTypeDfltOptions = ['F', 'L', 'P', 'E'];
         this.recOrPartPriorOptions = ['R', 'P', 'N'];
         this.sampMthdDfltOptions = angular.copy(this.domain.methodList.map(method => method.planCode));
-        this.inspLevelDfltOptions = angular.copy(this.domain.inspectionLevelList.map(level => level.inspectionLevel)); // TODO:  need to filter
+        this.inspLevelDfltOptions = angular.copy(this.domain.inspectionLevelList
+            .filter(level => level.planCode == this.domain.currentSelectedRevision.sampMthdDflt)
+            .map(level => level.inspectionLevel));
         this.asSampMthdDfltOptions = angular.copy(this.domain.methodList.map(method => method.planCode));
-        this.riDfltInspLevelOptions = angular.copy(this.domain.inspectionLevelList.map(level => level.inspectionLevel)); // TODO:  need to filter
+        this.riDfltInspLevelOptions = angular.copy(this.domain.inspectionLevelList
+            .filter(level => level.planCode == this.domain.currentSelectedRevision.asSampMthdDflt)
+            .map(level => level.inspectionLevel));
+    }
+
+    changeSampleMethod(){
+        this.inspLevelDfltOptions = angular.copy(this.domain.inspectionLevelList
+            .filter(level => level.planCode == this.domain.currentSelectedRevision.sampMthdDflt)
+            .map(level => level.inspectionLevel));
+    }
+
+    changeAsSampleMethod(){
+        this.riDfltInspLevelOptions = angular.copy(this.domain.inspectionLevelList
+            .filter(level => level.planCode == this.domain.currentSelectedRevision.asSampMthdDflt)
+            .map(level => level.inspectionLevel));
     }
 
 }

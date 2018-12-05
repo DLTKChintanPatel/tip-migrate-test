@@ -1,4 +1,4 @@
-// LINT_TAG AB806E6B2E42F7BD5483263CEAC7910C48F9C59F78E878F901CD8BF447261A96
+// LINT_TAG A484DA3E949396A981E00616F6DDBB7D56F18315585573902EADE6E58228A017
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1736,7 +1736,7 @@ class AppController extends ComponentController {
                         "li": [{
                             "isVisible": this.userCanViewPage('RIfrmRiSetup480'),
                             "name": lang.RI_PARAMETERS,
-                            "url": "app.riparameters.revisionhistory",
+                            "url": "app.riparameters.activation",
                             "accessType": this.userData.menuAccessMap.RIfrmRiSetup480 ? this.userData.menuAccessMap.RIfrmRiSetup480.accessType : "N"
                         }, ]
                     },

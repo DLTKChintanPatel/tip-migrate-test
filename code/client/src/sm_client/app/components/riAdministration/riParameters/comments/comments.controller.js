@@ -1,10 +1,10 @@
-// LINT_TAG CE570A34E8599B9480DD50C610297CF71B05AE62BABE05C186C8975152C03568
+// LINT_TAG AEE2E26B0F69127D334675A5D8E9CB328BB15CA1C8FA6E9D958F8A0D7FE8B12
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
 class CommentsController extends RiParametersController {
-    constructor(commentsService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
-        super("comments", commentsService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
+    constructor(commentsService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
+        super("comments", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -15,7 +15,9 @@ class CommentsController extends RiParametersController {
         this.timeout = $timeout;
         let self = this;
 
-        $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
+        $scope.$on('RI_SETUP_LOADED', () => {
+            // TODO:
+        });
         this.getAttachmentSettings();
         this.setContentEditableAttributes();
         this.memoLoading = false;

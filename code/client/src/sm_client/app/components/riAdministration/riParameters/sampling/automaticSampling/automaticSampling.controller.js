@@ -1,11 +1,11 @@
-// LINT_TAG D2D835644FFEA701A2011991EEC0ADB1B7CB6C01C41ACDA7E9A0DD3EB8555AA
+// LINT_TAG 116AB7941B892E4E67DF86A4440ABF2329F0E8338F3CF3BDAFD46CCAD07D11B8
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../../riParameters.controller';
 
 class AutomaticSamplingController extends RiParametersController {
-    constructor(automaticSamplingService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
-        super("automaticSampling", automaticSamplingService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
+    constructor(automaticSamplingService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
+        super("automaticSampling", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,12 +16,19 @@ class AutomaticSamplingController extends RiParametersController {
 
         let self = this;
 
-        $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
+        $scope.$on('RI_SETUP_LOADED', () => {
+            this.loadOptions();
+        });
+        this.loadOptions();
+
         this.checkBoxes = [
             'z14StopSampling',
             'lockoutZCritAql',
             'lockoutZCritInspLevel',
         ];
+    }
+
+    loadOptions() {
         this.riInitAutoLevelOptions = angular.copy(this.domain.methodList.map(method => method.planCode));
         this.z14InitSampLvlOptions = ['Z14R', 'Z14N', 'Z14T'];
         // Filter inspection level with '1916...' #WR-VI-35484-0073.03

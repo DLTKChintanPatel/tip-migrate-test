@@ -1,4 +1,4 @@
-// LINT_TAG 497CFCFEA85AB2A351FFA7A588864D8C063CCEA46A25454CB9D6BBA77C174A9A
+// LINT_TAG CFC596814FBA6309EF6A464ED15B8B8669F840E6569A0AE19EF61184DA613B5C
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {
@@ -63,6 +63,7 @@ class RiParametersStateController extends RiParametersController {
     }
 
     setRecord(record) {
+        this.domain.loadRiSetupByRevision = true;
         this.domain.currentSelectedRevision = record;
         this.segmentScope.$broadcast('RI_REVISION_HISTORY_RECORD_CHANGED');
     }
@@ -99,7 +100,7 @@ class RiParametersStateController extends RiParametersController {
         this.domain.cancelChanges();
         this.domain.revisionHistoryData.splice(0, 1);
         this.domain.currentRevisionHistoryIndex = 0;
-        this.domain.currentSelectedRevision = this.domain.currentRevisionHistoryGridResults[this.domain.currentRevisionHistoryIndex];
+        this.domain.currentSelectedRevision = angular.copy(this.domain.riSetup);
         this.segmentScope.$broadcast('CANCEL_RI_PARAMETERS_CHANGES');
     }
 
@@ -146,7 +147,9 @@ class RiParametersStateController extends RiParametersController {
         this.domain.currentRevisionHistoryIndex = 0;
         this.domain.currentSelectedRevision = newRevision;
         this.domain.recordIsEdited = true;
-        this.$state.go('app.riparameters.activation');
+        if (this.$state.current.name.includes('revisionhistory')) {
+            this.$state.go('app.riparameters.activation');
+        }
     }
 
     saveChanges() {

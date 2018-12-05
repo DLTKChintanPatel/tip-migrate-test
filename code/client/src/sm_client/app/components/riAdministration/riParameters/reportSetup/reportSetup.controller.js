@@ -1,10 +1,10 @@
-// LINT_TAG A152AFCC1DE27304B4EBB80E6FE38880B7474F23FD66AD2E576DC2883AFE1935
+// LINT_TAG 5D07F77D984439B6DB0EA5569C54A1BE88872C579EFFA9BDBFCFFE15EAA1DD23
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
 class ReportSetupController extends RiParametersController {
-    constructor(reportSetupService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
-        super("reportSetup", reportSetupService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
+    constructor(reportSetupService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
+        super("reportSetup", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,7 +16,10 @@ class ReportSetupController extends RiParametersController {
 
         let self = this;
 
-        $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
+        $scope.$on('RI_SETUP_LOADED', () => {
+            // TODO:
+        });
+
         this.pageHeaderLoading = false;
         this.setContentEditableAttributes();
         let pageHeader = document.getElementById('riSetupPageHeader');

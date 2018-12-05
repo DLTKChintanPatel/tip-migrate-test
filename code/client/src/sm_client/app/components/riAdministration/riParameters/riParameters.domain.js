@@ -1,4 +1,4 @@
-// LINT_TAG A05046EC5FEE3FEBFB5A6964DCD1211AB54C3AE69171154A3A2BD1CE054C50DF
+// LINT_TAG 81EA5DED3FDF7C36ED175DB058DDFC4DE8922CB93CEA9259BAC3F9B38AF5B9B5
 'use strict';
 import $log from 'hlog';
 
@@ -15,6 +15,8 @@ class RiParametersDomain {
     clear() {
         // General 
         this.recordIsEdited = false;
+        this.loadRevisions = true;
+        this.loadRiSetupByRevision = false;
 
         // Revision History
         this.currentSelectedRevision = {};
@@ -36,6 +38,14 @@ class RiParametersDomain {
     
     setRiSetup(riSetup) {
         this.riSetup = riSetup;
+    }
+
+    loadRevisionHistoryGrid() {
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.revisionHistoryData.slice(),
+            paginate: false
+        });
+        this.currentRevisionHistoryGridResults = this.mapSource.store()._array;
     }
 
     dumpToLog() {
