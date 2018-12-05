@@ -1,4 +1,4 @@
-// LINT_TAG 6BB1E1ED8A25E6C304FA635F2563D761BC0ADC29785E1AFB8ACD831A8EBCC289
+// LINT_TAG 9931C76F64097A9AA7CAC232C21B12500AEADD8FB187A8D58BA7A90FADC4B730
 'use strict';
 
 class TraceableBOMLowerRelService {
@@ -27,19 +27,19 @@ class TraceableBOMLowerRelService {
                 alignment: 'center',
                 dataField: 'partDesc',
                 caption: lang.DESCRIPTION,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'externallyManaged',
                 caption: lang.EXTERNALLY_MANAGED,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'partCriticalityCode',
                 caption: lang.PART_CRITICALITY_CODE,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
@@ -65,49 +65,49 @@ class TraceableBOMLowerRelService {
                 alignment: 'center',
                 dataField: 'traceBySerialNumber',
                 caption: lang.TRACE_BY_SERIAL_NUMBER,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'traceByLotCode',
                 caption: lang.TRACE_BY_LOT_CODE,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'traceByDateCode',
                 caption: lang.TRACE_BY_DATE_CODE,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'traceByReceiverNumber',
                 caption: lang.TRACE_BY_RECEIVER_NUMBER,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'traceByHeatCode',
                 caption: lang.TRACE_BY_HEAT_CODE,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'traceByTraceCode',
                 caption: lang.TRACE_BY_TRACE_CODE,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'traceByWorkOrder',
                 caption: lang.TRACE_BY_WORK_ORDER,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'traceByUid',
                 caption: lang.TRACE_BY_UID,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
@@ -141,7 +141,8 @@ class TraceableBOMLowerRelService {
                 alignment: 'center',
                 dataField: 'llComponentReleaseDate',
                 caption: lang.COMPONENT_RELEASE_DATE,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                dataType: 'date',
+                format: 'MM/dd/yyyy'
             },
             {
                 alignment: 'center',
@@ -176,37 +177,37 @@ class TraceableBOMLowerRelService {
                 alignment: 'center',
                 dataField: 'traceByShelfLife',
                 caption: lang.TRACE_BY_SHELF_LIFE,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'lifeCycleDuration',
                 caption: lang.LIFE_CYCLE_DURATION,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'timeControlledItem',
                 caption: lang.TIME_CONTROLLED_ITEM,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'softwareRequired',
                 caption: lang.SOFTWARE_REQUIRED,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'softwareType',
                 caption: lang.SOFTWARE_TYPE,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'itemType',
                 caption: lang.ITEM_TYPE,
-                // allowEditing: false
+                allowEditing: false
             },
             {
                 alignment: 'center',
