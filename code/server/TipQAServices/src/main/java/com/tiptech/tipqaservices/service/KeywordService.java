@@ -45,7 +45,7 @@ public class KeywordService {
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GKeyword gKeyword = null;
         boolean isNew = false;
-        if (req.getGkeywordPk()!= 0) {
+        if (req.getGkeywordPk() != 0) {
             gKeyword = keywordDAO.getGKeyword(buList, req.getGkeywordPk(), req.getRstatus());
         } else {
             gKeyword = keywordDAO.getGKeyword(buList, req.getGkeywordPk(), null);
