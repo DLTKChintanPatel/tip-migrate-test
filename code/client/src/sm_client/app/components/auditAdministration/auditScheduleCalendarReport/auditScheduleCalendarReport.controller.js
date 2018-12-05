@@ -1,4 +1,4 @@
-// LINT_TAG 26A150F2FF6E8F71DCE01E7AFAA405AD540AF3C26D44328C886C751A2E9AD847
+// LINT_TAG 33DEC66C33440B007E998BBA195EC517FF3BE9D87D9CB9A38F0322CEF408E2AF
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -217,7 +217,6 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
     }
 
     openPartNumberFindForm () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

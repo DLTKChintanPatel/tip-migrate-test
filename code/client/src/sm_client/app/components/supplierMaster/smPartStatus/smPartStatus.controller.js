@@ -1,3 +1,4 @@
+// LINT_TAG BDDA636400A7632A2D94841B177FE212996DAF08F334531A92B83FF8EBE6AF88
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -472,7 +473,7 @@ class SmPartStatusController extends SupplierMasterController {
                     // this.domain.setCAList(this.caListGridData);
                 }
             });
-    };
+    }
 
     setDomainData(result) {
         this.smRecords = result;
@@ -703,7 +704,6 @@ class SmPartStatusController extends SupplierMasterController {
 
     insertRow(){
         if(this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T'){
-            angular.element('#partNumberQuery').modal('show');
             openPartNumberFindForm(this);         
         }else{
             this.clickAdd();

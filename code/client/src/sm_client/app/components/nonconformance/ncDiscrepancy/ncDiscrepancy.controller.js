@@ -1,4 +1,4 @@
-// LINT_TAG 1119CA734975AB2AC7180B542805658B1023F5674C2CBCF120208FEF0E1C10E2
+// LINT_TAG 59D2669BCF6CED0C63D13E82457900C17B28A663A3B69021A916720CFA4CDA1F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2625,7 +2625,6 @@ class ncDiscrepancyController extends NonconformanceController {
     // Part Number tab
 
     insertPartNumber () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

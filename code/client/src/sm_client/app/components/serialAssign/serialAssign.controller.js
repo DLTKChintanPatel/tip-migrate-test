@@ -1,4 +1,4 @@
-// LINT_TAG D52A74C2CF424184ED1DE09AA9EFCF5833D8DE5C4453AB0183B3AC528268FD19
+// LINT_TAG 592D2D13318BBF15D5A3A7D179FD0D9B734EB731CA81C1919E24FBFADE4F2B88
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -980,7 +980,6 @@ class SerialAssignController extends ComponentController {
     }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         this.partFrom = 'main';
         openPartNumberFindForm( this, true );
     }

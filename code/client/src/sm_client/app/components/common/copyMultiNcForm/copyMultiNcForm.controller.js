@@ -1,4 +1,4 @@
-// LINT_TAG E1D19D81CB5A5CF8D4D19733EBF3C31D8174B719F15F0F1BFAD481BCAC1A03EF
+// LINT_TAG 90332EEE69DAF71D85A696E3FEAC8E9BBB3AED34F14EBABD2EF40FC63F7E962
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -1022,7 +1022,6 @@ class CopyMultiNcFormController {
     lookupPartNumber() {
         $log.info("lookupPartNumber");
         openPartNumberFindForm(this, true)
-        angular.element('#partNumberQuery').modal('show');
     }
     partNumberFindFormGridClickOK(rows) {
         angular.element('#partNumberQuery').modal('hide');

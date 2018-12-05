@@ -1,4 +1,4 @@
-// LINT_TAG 22C18A16B4F77354CC27C18A7E277C7A786E64CFAE0543C53255538D3E2E9650
+// LINT_TAG FAF4F303F6E7E050E767814EFDE23F985DC14148D09941676E630D503097D273
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,7 +14,7 @@ import spcParametersControl from './spcParametersControl/spcParametersControl';
 import spcParametersComments from './spcParametersComments/spcParametersComments';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
-let spcParameters = angular.module('app.statisticalprocesscontrol.spcParameters', [
+let spcParameters = angular.module('app.statisticalprocesscontrol.spcparameters', [
     'ui.router',
     'ui.bootstrap',
     spcParametersRevisionHistory.name,

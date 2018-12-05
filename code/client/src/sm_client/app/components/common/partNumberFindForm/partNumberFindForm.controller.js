@@ -1,4 +1,4 @@
-// LINT_TAG B81165D857FDC15F8E75D07A62CECDDBC3CF189B00DDACE92A2BA43C2839C4D2
+// LINT_TAG 6C97A53A53292318AF991C8FDFD21B57CC60F8C06388B9BA67AF0F731FC51AD2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -245,27 +245,34 @@ class PartNumberFindFormController {
 }
 
 export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
-    angular.element( '#fpnumQuery' ).trigger( 'click' );
-    parentScope = pageScope;
-    if ( selectionModeSingle ) {
-        if ( selectionModeSingle == true ) {
-            singleSelect = true;
-        }
-        else {
+    if(pageScope.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T'){
+        angular.element( '#partNumberQuery' ).modal( 'show' );
+    
+        angular.element( '#fpnumQuery' ).trigger( 'click' );
+        parentScope = pageScope;
+        if ( selectionModeSingle ) {
+            if ( selectionModeSingle == true ) {
+                singleSelect = true;
+            }
+            else {
+                singleSelect = false;
+            }
+        } else {
             singleSelect = false;
         }
+        if(parentScope.pnQueryRouteCode){
+            angular.element( '#fpnumResult' ).trigger( 'click' );
+            pnff.partNumberQueryListGridData = [];
+            pnff.partNumberQueryListGridData= parentScope.pnData;
+            // pnff.findPartNumbers();
+        } else{
+            pnff.initialize();
+        } 
+
+        // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
     } else {
-        singleSelect = false;
-    }
-    if(parentScope.pnQueryRouteCode){
-        angular.element( '#fpnumResult' ).trigger( 'click' );
-        pnff.partNumberQueryListGridData = [];
-        pnff.partNumberQueryListGridData= parentScope.pnData;
-        // pnff.findPartNumbers();
-    } else{
-        pnff.initialize();
-    }
-    // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
+            angular.element( '#partNumberQuery' ).modal( 'hide' );
+        }
 }
 
 export default PartNumberFindFormController;

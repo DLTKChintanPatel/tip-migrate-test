@@ -1,4 +1,4 @@
-// LINT_TAG CE5698C945DC6824142A68B7F6665BFDA517B33582459EDC9F5A9C03A79E8786
+// LINT_TAG 2FBB2B75E9BCEEAC0CB4BB966EE077312EC44FD9D254388E8F9CD4E057F2529E
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -106,19 +106,16 @@ class TraceableBOMQueryController extends TraceableBOMController {
     openUlPartNumberFind() {
         this.domain.queryPartNumberSelector = 'ulPartNumber';
         openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show')
     }
 
     openLlPartNumberFind() {
         this.domain.queryPartNumberSelector = 'llPartNumber';
         openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show')
     }
 
     openPhantomPartNumberFind() {
         this.domain.queryPartNumberSelector = 'llPhantomNextAssembly';
         openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show')
     }
 
     partNumberFindFormGridClickOK([row]) {

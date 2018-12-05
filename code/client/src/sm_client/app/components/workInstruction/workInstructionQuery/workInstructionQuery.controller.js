@@ -1,4 +1,4 @@
-// LINT_TAG F2BFBA9F8A3EF476E35B6EC6C99B4256218E030DE0FE0FA6E6F315A913885FA
+// LINT_TAG 7FE475D6C1DBD8F3EFDC13144969E832E97CEC329113BE2074574F38D920F23B
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -282,7 +282,6 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     insertPartNumber() {
-        angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this, true);
     }
 

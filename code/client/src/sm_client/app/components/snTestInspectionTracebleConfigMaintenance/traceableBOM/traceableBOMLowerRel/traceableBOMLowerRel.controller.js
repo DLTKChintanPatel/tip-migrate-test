@@ -1,4 +1,4 @@
-// LINT_TAG E0DA8AB2F42B7CAD5A31A41748CF3A0BBB8A8D099159E950FECCA8BEB49CA6C2
+// LINT_TAG 2FC5262BD42E64C8C26C494F94C3C2B6FB169B6AE2EB5DCEB13A375569617883
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -191,7 +191,6 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     lookupPartNumber(rowIndex) {
         $log.info("lookupPartNumber");
         openPartNumberFindForm(this, true)
-        angular.element('#partNumberQuery').modal('show');
     }
 
     partNumberFindFormGridClickOK([row]) {

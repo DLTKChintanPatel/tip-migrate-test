@@ -1,3 +1,4 @@
+// LINT_TAG 82C6ED4E2753F5BC623A030053B195717C690094AC446DC224C7FA370FDCFE1
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -84,7 +85,6 @@ class DocumentViewerQueryController extends DocumentViewerController {
     }
 
     insertPartNumber () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
     
