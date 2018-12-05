@@ -1,4 +1,4 @@
-// LINT_TAG A484DA3E949396A981E00616F6DDBB7D56F18315585573902EADE6E58228A017
+// LINT_TAG AE86C7AEBFC387521B7656D37905D08BF74C26A8249D682D7EB66F54029B8FE5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1965,6 +1965,16 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": lang.GENERAL
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.SPC_PARAMETERS,
+                                        "url": "app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory"
+                                    }
+                                ]
                             }
                         ]
                     },

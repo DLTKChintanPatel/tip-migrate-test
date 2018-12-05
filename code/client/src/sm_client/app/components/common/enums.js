@@ -1,4 +1,4 @@
-// LINT_TAG 97D843BD953B5C9D4E78A9551A06460CB9402AF2AB95F8438910D4762521D7C0
+// LINT_TAG D0BD2C79782C7E35BC4C7D844ACD8FB857DB495E3129BC7766628ABFC0E509CF
 'use strict';
 
 class Enums {
@@ -532,6 +532,10 @@ class Enums {
         //Part Criticality Code
         this.PART_CRITICALITY_CODE_GRID_CONTAINER = "partCriticalityCodeGridContainer";
         this.PART_CRITICALITY_CODE_GRID_GENERIC_NAME = "partCriticalityCodeGridGenericName";
+
+        //Spc Parameters Revision History
+        this.SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer";
+        this.SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName";
     }
 }
 
