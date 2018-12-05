@@ -1,4 +1,4 @@
-// LINT_TAG 2C7734A708322BC01F0D123283C584ECFF24D6790E5457FB860FF2C2A82A6494
+// LINT_TAG F34D5195F729EB25552DB5674F42B3EE40B04CC3F07F400C621BFA3F566DA01D
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -12,8 +12,11 @@ public class RISetupRequestDTO extends RequestDTO {
 
     private RiSetup riSetup;
     private String commentsText;
+    private boolean commentsChanged;
     private String pageHeaderText;
+    private boolean pageHeaderChanged;
     private String pageFooterText;
+    private boolean pageFooterChanged;
     private String screenName;
     private String layoutObject;
 
@@ -36,6 +39,14 @@ public class RISetupRequestDTO extends RequestDTO {
         this.commentsText = commentsText;
     }
 
+    public boolean isCommentsChanged() {
+        return commentsChanged;
+    }
+
+    public void setCommentsChanged(boolean commentsChanged) {
+        this.commentsChanged = commentsChanged;
+    }
+
     public String getPageHeaderText() {
         return pageHeaderText;
     }
@@ -44,12 +55,28 @@ public class RISetupRequestDTO extends RequestDTO {
         this.pageHeaderText = pageHeaderText;
     }
 
+    public boolean isPageHeaderChanged() {
+        return pageHeaderChanged;
+    }
+
+    public void setPageHeaderChanged(boolean pageHeaderChanged) {
+        this.pageHeaderChanged = pageHeaderChanged;
+    }
+
     public String getPageFooterText() {
         return pageFooterText;
     }
 
     public void setPageFooterText(String pageFooterText) {
         this.pageFooterText = pageFooterText;
+    }
+
+    public boolean isPageFooterChanged() {
+        return pageFooterChanged;
+    }
+
+    public void setPageFooterChanged(boolean pageFooterChanged) {
+        this.pageFooterChanged = pageFooterChanged;
     }
 
     public String getScreenName() {

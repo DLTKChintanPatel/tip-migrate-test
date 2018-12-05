@@ -1,4 +1,4 @@
-// LINT_TAG A165A95AA128BD24EA78D818E154E4E862101615CAC73512264983FDEB86AA86
+// LINT_TAG 1F08C119F800F41EC566950B4D74F7DDFE00DF88D34CA53292572F9BCA0A7C08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -688,7 +688,7 @@ public class LookupService {
     public InspectionSkillLevelResponseDTO getInspectionSkillLevelList(FindFormInspectionSkillLevelRequestDTO req) {
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), req.getAppliseToIp(), businessUnits);
+        List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), "IP",req.getAppliseToIp(), businessUnits);
         response.setgInspSkillLevel(skillLevelList);
         return response;
     }
@@ -751,7 +751,7 @@ public class LookupService {
     public FindFormSkillLevelResponseDTO getSkillLevelList(FindFormSkillLevelRequestDTO req){
         FindFormSkillLevelResponseDTO response = new FindFormSkillLevelResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), null, businessUnits);
+        List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), null,null, businessUnits);
         response.setSkillLevelList(skillLevelList);
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 372326B6ED91FAF32AF615BCB2E46DD714793DDCDB5EF6F0DA7A95AFFDB3FB77
+// LINT_TAG D0097E03283A17AD1CFFFC65E462CF22FE7648E53AC538431A73BD7A2C640B73
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -53,9 +53,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.ProjectionList;
 import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
