@@ -1,4 +1,4 @@
-// LINT_TAG A165A95AA128BD24EA78D818E154E4E862101615CAC73512264983FDEB86AA86
+// LINT_TAG 1F08C119F800F41EC566950B4D74F7DDFE00DF88D34CA53292572F9BCA0A7C08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -784,7 +784,7 @@ public class LookupService {
     
     public FindFormAmCommonCriteriaResponseDTO getAmCommonCriteriaList(FindFormCommonCriteriaRequestDTO req) {
         FindFormAmCommonCriteriaResponseDTO response = new FindFormAmCommonCriteriaResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<AmCommCrit> commCritList = critieraDAO.getAmCommonCriteriaList(businessUnits, req.getCritCode(), req.getCritDesc());
         response.setCommonCriteriaList(commCritList);
         return response;

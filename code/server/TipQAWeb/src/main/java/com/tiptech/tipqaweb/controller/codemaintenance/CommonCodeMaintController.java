@@ -1,4 +1,4 @@
-// LINT_TAG 1E91E05B474D3D15F6A78AE482C6D3F095D5E6434CCCF32E9860733B01BD97F0
+// LINT_TAG F1EE62E3FE34CFE83DFB8E101C44C7E3FB6E947852520CCD3AB45D5DD3550395
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,6 +105,9 @@ import com.tiptech.tipqadatamodel.dto.LocCodeBinRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
@@ -133,8 +136,6 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
@@ -184,6 +185,8 @@ import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
+import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.PartCriticalityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
@@ -398,6 +401,54 @@ public class CommonCodeMaintController {
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.deleteOrReactivateFindingCode(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/listPartCriticalities", method = RequestMethod.PUT)
+    public PartCriticalityListResponseDTO listPartCriticalities(@RequestBody PartCriticalityListRequestDTO req) {
+        PartCriticalityListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.listPartCriticalities(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new PartCriticalityListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSavePartCriticality", method = RequestMethod.PUT)
+    public PartCriticalityUpdateResponseDTO updateSavePartCriticality(@RequestBody PartCriticalityUpdateRequestDTO request) {
+        PartCriticalityUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSavePartCriticality(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PartCriticalityUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteOrReactivatePartCriticality", method = RequestMethod.PUT)
+    public BaseDTO deleteOrReactivatePartCriticality(@RequestBody PartCriticalityDeleteOrReactivateRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.deleteOrReactivatePartCriticality(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);

@@ -1,3 +1,4 @@
+// LINT_TAG 44231184C59AE80562A1A0D1A1E5072FB0C2A1B638000A698AA5A0431B23660A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,11 +6,13 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+
 /**
  *
  * @author Dhaivat
  */
-public class GetAuditCommonCriteriaListRequestDTO {
+public class GetAuditCommonCriteriaListRequestDTO extends BaseRequestDTO{
     private String commonCritCode;
     private String description;
     private String businessUnit;
