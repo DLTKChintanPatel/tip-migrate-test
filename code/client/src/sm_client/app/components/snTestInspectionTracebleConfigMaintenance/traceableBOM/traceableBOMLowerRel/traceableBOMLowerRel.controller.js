@@ -191,7 +191,6 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     lookupPartNumber(rowIndex) {
         $log.info("lookupPartNumber");
         openPartNumberFindForm(this, true)
-        angular.element('#partNumberQuery').modal('show');
     }
 
     partNumberFindFormGridClickOK([row]) {

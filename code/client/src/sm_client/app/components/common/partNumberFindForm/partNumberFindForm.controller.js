@@ -245,27 +245,32 @@ class PartNumberFindFormController {
 }
 
 export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
-    angular.element( '#fpnumQuery' ).trigger( 'click' );
-    parentScope = pageScope;
-    if ( selectionModeSingle ) {
-        if ( selectionModeSingle == true ) {
-            singleSelect = true;
-        }
-        else {
+    if(pageScope.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T'){
+        angular.element( '#partNumberQuery' ).modal( 'show' );
+    
+        angular.element( '#fpnumQuery' ).trigger( 'click' );
+        parentScope = pageScope;
+        if ( selectionModeSingle ) {
+            if ( selectionModeSingle == true ) {
+                singleSelect = true;
+            }
+            else {
+                singleSelect = false;
+            }
+        } else {
             singleSelect = false;
         }
-    } else {
-        singleSelect = false;
+        if(parentScope.pnQueryRouteCode){
+            angular.element( '#fpnumResult' ).trigger( 'click' );
+            pnff.partNumberQueryListGridData = [];
+            pnff.partNumberQueryListGridData= parentScope.pnData;
+            // pnff.findPartNumbers();
+        } else{
+            pnff.initialize();
+        }
+
+        // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
     }
-    if(parentScope.pnQueryRouteCode){
-        angular.element( '#fpnumResult' ).trigger( 'click' );
-        pnff.partNumberQueryListGridData = [];
-        pnff.partNumberQueryListGridData= parentScope.pnData;
-        // pnff.findPartNumbers();
-    } else{
-        pnff.initialize();
-    }
-    // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }
 
 export default PartNumberFindFormController;
