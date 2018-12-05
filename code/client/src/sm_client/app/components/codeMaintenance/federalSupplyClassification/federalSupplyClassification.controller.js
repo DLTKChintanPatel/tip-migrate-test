@@ -64,7 +64,7 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
                 $log.info( 'saveUpdateFederalSupplyClassification: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessFederalSupplyClassification').modal('show');
+                    angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');
                 } else {
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push(data.fedSupplyClass);
@@ -126,7 +126,7 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
                 $log.info( 'deleteFederalSupplyClassification: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessFederalSupplyClassification').modal('show');
+                    angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -163,7 +163,7 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
                 $log.info( 'deleteFederalSupplyClassification: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessFederalSupplyClassification').modal('show');
+                    angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){

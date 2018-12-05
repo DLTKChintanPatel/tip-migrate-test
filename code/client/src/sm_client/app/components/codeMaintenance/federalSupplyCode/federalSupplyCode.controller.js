@@ -63,7 +63,7 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
                 $log.info( 'saveOrUpdateFederalSupplyCode: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetStatus').modal('show');
+                    angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
                 } else {
                     
                     if ( this.domain.newRecord == true ) {
@@ -125,7 +125,7 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
                 $log.info( 'deleteFederalSupplyCode: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetStatus').modal('show');
+                    angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -161,7 +161,7 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
                 $log.info( 'deleteFederalSupplyCode: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetStatus').modal('show');
+                    angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
