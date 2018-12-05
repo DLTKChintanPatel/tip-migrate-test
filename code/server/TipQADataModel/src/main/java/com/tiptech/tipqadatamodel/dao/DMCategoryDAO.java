@@ -160,8 +160,6 @@ public class DMCategoryDAO extends BaseDAO {
                 dmCategory.setDmCatToAprovalsList(dmCatToAprovalsList);
                 dmCategoryReturnList.add(dmCategory);
             }
-            
-            
                          
         } catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
