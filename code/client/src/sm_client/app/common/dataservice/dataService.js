@@ -1,4 +1,4 @@
-// LINT_TAG E3BD3637138507E1EEB1045B003542D27023B2484A73DFDA19EE54624823E0F0
+// LINT_TAG 85A5B154592E2DA26C0A0B99BE3AC687096ACD70E5E77F34C12070382E4A89B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5009,6 +5009,18 @@ class DataService {
 
     saveSpcSetup(params) {
         return this.doPut('spc/saveSpcSetup', params);
+    }
+
+    listSpcMachines(params) {
+        return this.doPut('spc/listSpcMachines', params);
+    }
+
+    saveOrUpdateSpcMachine(params) {
+        return this.doPut('spc/updateSaveSpcMachine', params);
+    }
+
+    deleteOrReactivateSpcMachine(params) {
+        return this.doPut('spc/deleteOrReactivateSpcMachine', params);
     }
 
     static factory($q, $http, restService) {
