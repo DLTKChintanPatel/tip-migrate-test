@@ -1,4 +1,4 @@
-// LINT_TAG A95D6BFF77332DA75305F9BF06F66A087ED45BE77B633D29611B6A7BB913C43
+// LINT_TAG 9B32A94013572F117905245B56AAA687F49F6BCE1AE4AF2E20E1D07F33A1FAD2
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -41,26 +41,28 @@ public class RICriteriaRecordDTO {
     private BigDecimal rejectQty; // confused: as "C"
     private Long resultMtsn;
     private String resultText;
+    private String loginId; // ri_result
 
-    //TODO: Data Source unknown for the following properties
-    private String loginId; // ri_result.
     private String componentPartDesc; // unknown
     private String ncStatus; // from nonconform via childNcsn
 
-    // fields added to list
+    // fields added to list from ri_num_result
     private String serialNum;
     private String piece;
     private BigDecimal measure;
-    private BigDecimal specMin;
-    private BigDecimal target;
-    private BigDecimal specMax;
-    private String units2;
-    private Long minDecimalPrecision;
     private String measurementType;
     private String attribute;
     private String actionCode;
     private String findingCode;
     private Long riNumResultPk;
+    private String numCritType;
+
+    // fields added to list from criteria
+    private BigDecimal specMin;
+    private BigDecimal target;
+    private BigDecimal specMax;
+    private String units2;
+    private Long minDecimalPrecision;
 
     public RICriteriaRecordDTO() {
     }
@@ -455,6 +457,14 @@ public class RICriteriaRecordDTO {
 
     public void setNcStatus(String ncStatus) {
         this.ncStatus = ncStatus;
+    }
+
+    public String getNumCritType() {
+        return numCritType;
+    }
+
+    public void setNumCritType(String numCritType) {
+        this.numCritType = numCritType;
     }
 
 }
