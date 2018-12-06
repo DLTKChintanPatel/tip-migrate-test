@@ -1,4 +1,4 @@
-// LINT_TAG 1A05E046906245B5801DABF2FD3FDA1C5D13BF65C9B0B17FB8A1ACFD044072D6
+// LINT_TAG F865A59FEBD0A9DCA912D9BFAF95B7818BDEF6D818F449BE4D47FD260C35385
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -169,7 +169,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         
         if(riCriteria != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting()){
             // TODO: Validate the data based on requirements
-            org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria, PropertyHelper.getNullPropertyNames(requestData));
+            org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria);
             
 //            if ( request.isIsCreating() ) {
 //                // perform validations

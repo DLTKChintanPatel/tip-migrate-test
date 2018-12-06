@@ -1,4 +1,4 @@
-// LINT_TAG 813D9780E899D404607FBE0DBEFA53275FD3F9C0DFDA82C1ACE93CDFCF6FEB82
+// LINT_TAG A5120869226346DE18A7624BEE5F85BCA2D9B9B656F4E71B8C8E54E327D455EC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -69,6 +69,9 @@ public class IpSetup  extends DomainBase {
      private String initMajorSampLvl1916;
      private Long ipBadDays1916;
      private Long ipGoodDays1916;
+     
+     //NonDbFields
+     private String isActive;
 
      // This transient value is used to handle special characters in the DFLT_KEY_VALUE column
     // private String cleanDfltKeyValue;
@@ -505,6 +508,16 @@ public class IpSetup  extends DomainBase {
     public void setIpGoodDays1916(Long ipGoodDays1916) {
         this.ipGoodDays1916 = ipGoodDays1916;
     }
+
+    public String getIsActive() {
+        return isActive;
+    }
+
+    public void setIsActive(String isActive) {
+        this.isActive = isActive;
+    }
+    
+    
     
 }
 
