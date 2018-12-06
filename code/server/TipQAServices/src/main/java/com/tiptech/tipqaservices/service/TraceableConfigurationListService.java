@@ -1862,8 +1862,14 @@ public class TraceableConfigurationListService {
                 itemDAO.updateTraceableBom(req.getUpper(), null, null);  
             }
             
-        } else if(req.isDeleting()){
-            itemDAO.updateTraceableBom(null, null, req.getUpper());           
+        } else if(req.isrStatusToggle()){
+            SnBomUpper upper = itemDAO.getsnBomUpperLevel(req.getUpper().getUlPartNumber(), req.getUpper().getWorkOrder(), req.getUpper().getUlPartRev(), buList);
+            if( upper != null ){
+                req.getUpper().setRStatus("I");
+            }else {
+               req.getUpper().setRStatus("A");
+            } 
+            itemDAO.updateTraceableBom(null, null, req.getUpper());
         } else {
             
             boolean checkConfigRequired = checkTcItemConfigurationRequired(req, response, buList);
@@ -1876,11 +1882,10 @@ public class TraceableConfigurationListService {
             updateTcBomRecord(bomUpperLevel, bomLowerList, req.isModKeyData());
             //get old record to turn inactive
             SnBomUpper upperOld = itemDAO.getBomUpper(bomUpperLevel.getUlsn(), null, buList);
-            
+            upperOld.setRStatus("I");
             if (req.isUlMemoTextEdited()) {
                 bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("AM", req.getBusinessUnit(), req.getUlMemoText(), bomUpperLevel.getUlBomMtsn()));
-            }
-            
+            }   
             if(req.isModKeyData()){
                 itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, upperOld);
             } else { 
@@ -1892,8 +1897,7 @@ public class TraceableConfigurationListService {
                 //defered updateConfigFromBom 
                 itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, upperOld);
             }
-        }
-        
+        } 
         return response;
     }
     

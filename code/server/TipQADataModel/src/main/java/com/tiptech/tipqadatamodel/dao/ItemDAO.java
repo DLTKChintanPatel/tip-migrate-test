@@ -2664,7 +2664,8 @@ public class ItemDAO extends BaseDAO {
             }
                 
             if(snUpperLevelOld != null){
-                snUpperLevelOld.setRStatus("I");
+                //moved to service so toggle is possible 
+                //snUpperLevelOld.setRStatus("I");
                 session.update(snUpperLevelOld);
                 session.flush();
             }
