@@ -1350,7 +1350,7 @@ public class CommonCodeMaintService {
         }
         return response;
     }
-    public AssetStatusResponseDTO deleteAssetLimitation(AssetStatusRequestDTO req)throws Exception{
+    public AssetStatusResponseDTO deleteAssetStatusQueryScreen(AssetStatusRequestDTO req)throws Exception{
         AssetStatusResponseDTO response = new AssetStatusResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
          GtStatus gtStatus = null;
