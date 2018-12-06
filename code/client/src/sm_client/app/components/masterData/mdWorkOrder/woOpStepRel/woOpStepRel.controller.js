@@ -1,4 +1,4 @@
-// LINT_TAG E000BE8727D94563C7244F26FEABCB6415F6C7B5C99A2B08567202C2A991D6C2
+// LINT_TAG 4D0F9793DABE3639CFF129B831CCC9000AF501472648586FA6B7F8BFC643685D
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -456,7 +456,12 @@ class WOOpStepRelController extends MasterDataController {
                 }
                 if (col.dataField === 'operationCode') {
                     col.lookup = {
-                        "dataSource": self.operationCodes,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.operationCodes
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr": 'operationCode',
                         "displayExpr": 'operationCode'
                     };
