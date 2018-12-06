@@ -39,32 +39,15 @@ public class DmTaskCodeService {
 
     final static Logger logger = LogManager.getLogger(DmTaskCodeService.class);
 
-//    @Autowired
-//    private BusinessUnitDAO businessUnitDAO;
     @Autowired
     private BusinessUnitService businessUnitService;
 
-//    @Autowired
-//    private DateUtils dateUtils;
     @Autowired
     private DmTaskCodeDAO dmTaskCodeDAO;
+    
+    @Autowired
+    private MemoService memoService;
 
-//    @Autowired
-//    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
-//    
-//    @Autowired
-//    private GSetupDAO gSetupDAO;
-//    
-//    @Autowired
-//    private UserDAO userDAO;
-//    @Autowired
-//    private UserInfo userInfo;
-//
-//    @Autowired
-//    private UserService userService;
-//    
-//    @Autowired
-//    private AccessControlDAO accessControlDao;
     public ResultDTO updateDmTaskCode(DmTaskCodeRequestDTO req) throws Throwable {
         ResultDTO response = new ResultDTO();
 
@@ -77,11 +60,13 @@ public class DmTaskCodeService {
        
         if (gTaskCode == null) {
             gTaskCode = new GTaskCode();
+            gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), "TIP TECH MEMO TEXT", Long.MIN_VALUE));
             PropertyHelper.copyProperties(req, gTaskCode);
             isNew = true;
         } else {
                 gTaskCode.setTaskDesc(req.getTaskDesc());
                 gTaskCode.setTaskPlanCompletion(req.getTaskPlanCompletion());
+                gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), "TIP TECH MEMO TEXT", Long.MIN_VALUE));
                 updateInd = true;
             if (req.isIsDeleted()) {
                 if (req.getRStatus().equals("A")) {

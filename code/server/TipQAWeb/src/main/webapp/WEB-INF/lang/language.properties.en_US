@@ -6402,7 +6402,22 @@ RECORD_UPDATED = Record Updated Successfully
 RECORD_DELETED = Record Deleted Successfully
 RECORD_RE_ACTIVE = Record is Reactivated
 DUPLICATE = Record is already existed
-ENTER_INDUSTRIAL_SEC_CODE =  Please enter a Industrial Security Classification Code before continuing.
+DM_ESCALATION = DM Escalation 
+APPROVAL_NOTIFICATION = Approval/Notification
+PRE_APPROVAL = Pre Approval
+POST_APPROVAL = Post Approval
+DM = DM 
+NC_STATUS_WE = WE - Import Updated Records
+NC_STATUS_WA = WA - Waiting Approval
+NC_STATUS_WR = WR - Waiting Release
+NC_STATUS_REL = REL - Release
+NC_STATUS_OBS = OBS - Obsolete
+NC_STATUS_VD = VD - Void
+LOGIN_ID_APPROVAL_GROUP = Login ID / Approval Group
+ASSIGNMENT_ORDER = Assignment Order
+APPLIES_DM = Applies Dm
+FIND_DM_CATEGORY
+TASK_INSTRUCTIONS = Task InstructionsENTER_INDUSTRIAL_SEC_CODE =  Please enter a Industrial Security Classification Code before continuing.
 DUPLICATE_TOOL_CLASSIFICATION_CODE = A duplicate record already exists in the database. Please re-enter.
 DUPLICATE_REPAIR_CODE = A duplicate record already exists in the database. Please re-enter.
 DUPLICATE_PROCEDURE_CODE = A duplicate record already exists in the database. Please re-enter.

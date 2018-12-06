@@ -114,6 +114,14 @@ public class GtLocationDAO extends BaseDAO{
         GtLocation response = (GtLocation) cr.uniqueResult();
         return response;
     }
+    public GtLocation duplicateStockRoomLocation(String Location,List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtLocation.class);
+        cr.add(Restrictions.eq("Location", Location));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtLocation response = (GtLocation) cr.uniqueResult();
+        return response;
+    }
 
     public void saveOrUpdateStockRoomLocation(GtLocation gtLocation, Boolean isNewRecord) throws Exception {
         Transaction tx = null;

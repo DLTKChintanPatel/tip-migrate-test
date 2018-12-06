@@ -69,6 +69,15 @@ public class GtFedSupplyClassDAO extends BaseDAO {
         GtFedSupplyClass response = (GtFedSupplyClass) cr.uniqueResult();
         return response;
     }
+    public GtFedSupplyClass duplicateFederalSupplyClassification(String fedSupplyClass, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtFedSupplyClass.class);
+        cr.add(Restrictions.eq("fedSupplyClass", fedSupplyClass));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        //cr.add(Restrictions.eq("RStatus", rstatus));
+        GtFedSupplyClass response = (GtFedSupplyClass) cr.uniqueResult();
+        return response;
+    }
 
     public void saveOrUpdateFederalSupplyClassification(GtFedSupplyClass gtFedSupplyClass, Boolean isNewRecord) throws Exception {
         Transaction tx = null;

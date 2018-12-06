@@ -31,6 +31,8 @@ public class KeywordRequestDTO extends RequestDTO {
         this.gkeywordPk = gkeywordPk;
     }
 
+    
+
     public String getKeyword() {
         return keyword;
     }
