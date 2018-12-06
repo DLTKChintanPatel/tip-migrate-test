@@ -6,11 +6,11 @@
                 <div class="row">
                     <div class="col-md-4 col-sm-6 col-xs-12 ">
                         <label>{{vm.vari[0].ACTIVATE_SKIP_LOT_CONTROL}}</label>
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="" ng-model="vm.domain.selectedListRow.skipactive"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.skipactive"/>
                     </div>
                     <div class="col-md-4 col-sm-6 col-xs-12 ">
                         <label>{{vm.vari[0].ACTIVATE_OFFLINE_PROCESSING}}</label>
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="" ng-model="vm.domain.selectedListRow.activateIpOffline"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.activateIpOffline"/>
                     </div>
                 </div>
             </fieldset>

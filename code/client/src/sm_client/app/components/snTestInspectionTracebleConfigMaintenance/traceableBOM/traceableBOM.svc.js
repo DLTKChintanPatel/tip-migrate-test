@@ -1,4 +1,4 @@
-// LINT_TAG F75C1185919481F445873C05D60CC9122DF94A1A7B85EA1B166269ACC6DB36A3
+// LINT_TAG 746127BC094E404E6C797D5E4895CD2284CD5007BE0467C2CB74412C7EAF957E
 'use strict';
 
 class TraceableBOMService {
@@ -281,6 +281,14 @@ class TraceableBOMService {
 
     updateTraceableBOM(params) {
         return this.dataService.updateTraceableBOM(params).then(result => result.data);
+    }
+
+    getTraceableConfiguration(params) {
+        return this.dataService.getTraceableBOM(params).then(result => result.data);
+    }
+
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
     }
 
     static factory(dataService) {

@@ -1,4 +1,4 @@
-// LINT_TAG E2C709C574A9C5BF29B300760A9B649B882B9CA13EAC27E81172CA3A9BFCEBE
+// LINT_TAG 9D8BE76E2EFC8AAA329027585D312D7C23278CF4932134D46DC1A3FB76F2C0D6
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -373,14 +373,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dependentListPopulateDefault();
         this.dataChanged();
     }
-
-    // frequencyChanged(val){
-    //     console.log(val);
-    //     if(this.domain.selectedListRow.frequency < 0 || this.domain.selectedListRow.frequency > 9999){
-    //         return false
-    //     }
-    //     this.dataChanged();
-    // }
 
     resetMethod () {
         let sampMethod = this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "";

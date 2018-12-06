@@ -1,4 +1,4 @@
-// LINT_TAG 66E651F250C996327DE1B0C0010C37E536D29F01BAA20411244D233E66F08DE6
+// LINT_TAG 708E143AB3C0B18E102FA008D92DCC8198B34951129475584CD359F38A6506CE
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class SpcParametersCodeDomain {
         this.gridDataResults = [];
         this.firstLoad = true;
         this.mapSource = {};
+        this.readOnly = false;
     }
 
     createMapSource() {

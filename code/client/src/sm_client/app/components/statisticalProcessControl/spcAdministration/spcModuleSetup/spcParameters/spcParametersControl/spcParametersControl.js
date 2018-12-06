@@ -1,4 +1,4 @@
-// LINT_TAG 38DFBB67A0BA19739BD59A66104A6F5606EAC3A1917132D4094D79010981FCD4
+// LINT_TAG F3CCA824EF401193452594CC2CA564714D4748D07CE1EE940E67750495CD2648
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,7 +7,7 @@ import spcParametersControlComponent from './spcParametersControl.component';
 import spcParametersControlService from './spcParametersControl.svc';
 import loginIdFindForm from '../../../../../common/loginIdFindForm/loginIdFindForm';
 
-let spcParametersControl = angular.module('spcParametersControl', [
+let spcParametersControl = angular.module('app.statisticalprocesscontrol.spcparameters.spcparameterscontrol', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

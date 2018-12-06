@@ -1,4 +1,4 @@
-// LINT_TAG A554AC38205860F9FB0C9DAE32AD62B3BC9DBD38BE51696EF0A61A991C040359
+// LINT_TAG 68A9666382265FEB5CE7F14D56AEB4B85249E594318175B94C3F8B49E0598C24
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,7 +12,7 @@ import statisticalProcessControlDomain from './statisticalProcessControl.domain'
 import spcParameters from './spcAdministration/spcModuleSetup/spcParameters/spcParameters';
 import 'angular-ui-sortable';
 
-let statisticalProcessControl = angular.module('app.statisticalProcessControl', [
+let statisticalProcessControl = angular.module('app.statisticalprocesscontrol', [
         'ui.router',
         'ui.bootstrap',
         spcParameters.name

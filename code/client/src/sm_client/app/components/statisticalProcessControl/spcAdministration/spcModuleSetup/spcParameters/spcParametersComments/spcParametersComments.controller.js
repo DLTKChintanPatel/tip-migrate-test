@@ -1,4 +1,4 @@
-// LINT_TAG 4E3E79BC09F792EBEEBA53074EA6B89766A1B3F36F0956489BF781568B37F4F2
+// LINT_TAG D6C9AFF0E3314F66A956E93BB9D39748F96F7358925C5DDC41B7E17EA417BFAB
 'use strict';
 import $log from 'hlog';
 import SpcParametersController from '../spcParameters.controller'
@@ -44,38 +44,38 @@ class SpcParametersCommentsController extends SpcParametersController {
     }
 
     updateSpcParametersCommentsText() {
-        if(!this.loading && $('#commentsMemo').html() != this.domain.currentSelectedRecord.spcSetupCommentsText) {
-            this.domain.currentSelectedRecord.spcSetupCommentsUpdated = true;
-            this.domain.currentSelectedRecord.spcSetupCommentsText = $('#commentsMemo').html();
+        if(!this.loading && $('#commentsMemo').html() != this.domain.currentSelectedRecord.commentsText) {
+            this.domain.currentSelectedRecord.commentsUpdated = true;
+            this.domain.currentSelectedRecord.commentsText = $('#commentsMemo').html();
             setTimeout(() => { this.dataModified(); }, 0);
         }
     }
 
     loadSpcParametersComments() {
         $('#commentsMemo').attr('contenteditable', this.domain.creatingNewRecord);
-        if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.spcSetupCommentsUpdated) {
-            let spcSetupCommentsRequestDto = {
+        if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.commentsUpdated) {
+            let commentsRequestDto = {
                 "moduleType":   "SPC",
                 "rStatus":      "A",
                 "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
-            if (spcSetupCommentsRequestDto.mtsn != null && spcSetupCommentsRequestDto.mtsn != 0) {
-                this.spcSetupCommentsService.getMemoText( spcSetupCommentsRequestDto ).then( data => {
+            if (commentsRequestDto.mtsn != null && commentsRequestDto.mtsn != 0) {
+                this.spcParametersCommentsService.getMemoText( commentsRequestDto ).then( data => {
                     if(data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.loading = true;
-                        this.domain.currentSelectedRecord.spcSetupCommentsUpdated = false;
-                        this.domain.currentSelectedRecord.spcSetupCommentsText = data.memoHtml;
+                        this.domain.currentSelectedRecord.commentsUpdated = false;
+                        this.domain.currentSelectedRecord.commentsText = data.memoHtml;
                         $('#commentsMemo').html(data.memoHtml);
                         setTimeout(() => { this.loading = false; }, 300);
                     }
                 });
             } else {
-                this.domain.currentSelectedRecord.spcSetupCommentsUpdated = false;
-                this.domain.currentSelectedRecord.spcSetupCommentsText = '';
+                this.domain.currentSelectedRecord.commentsUpdated = false;
+                this.domain.currentSelectedRecord.commentsText = '';
                 $('#commentsMemo').html('');
             }
         }

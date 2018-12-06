@@ -1,4 +1,4 @@
-// LINT_TAG 93E44E4D420A7B2F9F8DE6D87070A1CD2339CFB36D0F71D0130B146313810420
+// LINT_TAG DF7DBEA6BC1510C414B036AC35E4AE40086CFD7649DC790A732ED81EBDE320E8
 'use strict';
 
 class Enums {
@@ -538,6 +538,10 @@ class Enums {
         //Spc Parameters Revision History
         this.SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer";
         this.SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName";
+
+        //Machine Code
+        this.MACHINE_CODE_GRID_CONTAINER = "machineCodeGridContainer";
+        this.MACHINE_CODE_GRID_GENERIC_NAME = "machineCodeGridGenericName";
     }
 }
 

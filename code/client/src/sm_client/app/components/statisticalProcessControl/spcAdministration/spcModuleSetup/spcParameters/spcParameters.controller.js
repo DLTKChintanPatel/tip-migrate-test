@@ -1,4 +1,4 @@
-// LINT_TAG 5F1CA1097CB8D3EA6A938E718ECC0604BF63F3C47F516EA722C129974284D11
+// LINT_TAG 69D578833713B0CCEAEFAD9959A71C11A52E0A4502C07FE2995D1288813B7D99
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -18,6 +18,7 @@ class SpcParametersController extends ComponentController {
         if(!this.$state.previousState.name.includes("app.statisticalprocesscontrol.spcparameters")){
             this.domain.clear();
         }
+        this.domain.readOnly = this.userData.menuAccessMap.SPCfrmSpcSetup481 && this.userData.menuAccessMap.SPCfrmSpcSetup481 === 'E';
         $log.info("SpcParameters:", this);
         if (!this.vari) {
             this.initLanguage(timeout);
@@ -79,24 +80,16 @@ class SpcParametersController extends ComponentController {
         this.domain.currentSelectedOriginalRecord = this.domain.currentSelectedRecord;
         if(this.domain.gridData.length < 1) {
             this.domain.currentSelectedRecord = {
-                //
                 skipToNext: "F",
-                //
                 wdsBarCode: "F",
                 skipObviousOutValue: false,
-                //
                 varContrlLimits: "F",
                 machValidate: "N",
-                //
                 maxMinFactor: null,
                 defaultSubgroups: 25,
-                //
                 recordIpMeasure: "F",
-                //
                 recordRiMeasure: "F",
-                //
                 operationValidate: "O",
-                //
                 dfltKeyValue: "N/A",
                 businessUnit: this.userData.businessUnit,
                 commentsMtsn: null,
@@ -117,7 +110,9 @@ class SpcParametersController extends ComponentController {
                 sendShopViolationEmailValue: false,
                 riEmailRecipient: null,
                 ipEmailRecipient: null,
-                shopEmailRecipient: null
+                shopEmailRecipient: null,
+                commentsText: null,
+                commentsUpdated: false
             }
             this.domain.creatingNewRecord = true;
         } else {
@@ -169,8 +164,10 @@ class SpcParametersController extends ComponentController {
                 if(data.spcSetup != null) {
                     this.domain.currentSelectedRecord = data.spcSetup;
                     this.convertDataForUI(this.domain.currentSelectedRecord);
-                    this.domain.gridData.push(data.spcSetup);
+                    this.domain.currentSelectedOriginalRecord = this.domain.currentSelectedRecord;
+                    this.domain.gridData.unshift(data.spcSetup);
                     this.domain.createMapSource();
+                    this.domain.creatingNewRecord = false;
                 }
             }
         })
@@ -179,7 +176,7 @@ class SpcParametersController extends ComponentController {
     }
 
     convertDataForUI(item) {
-        item.revisionDate = this.dateToFrmtDateDetailed(item.revisionDate);
+        //item.revisionDate = this.dateToFrmtDateDetailed(item.revisionDate);
         item.skipObviousOutValue = item.skipObviousOut == 'T' ? true : false;
         item.activateControlRulesValue = item.activateControlRules == 'T' ? true : false;
         item.weco1OutsideZoneAValue = item.weco1OutsideZoneA == 'T' ? true : false;
@@ -196,7 +193,7 @@ class SpcParametersController extends ComponentController {
     }
 
     convertDataForServer(item) {
-        item.revisionDate = this.dateToFrmtDateDetailed(item.revisionDate);
+        //item.revisionDate = this.dateToFrmtDateDetailed(item.revisionDate);
         item.skipObviousOut = item.skipObviousOutValue == true ? 'T' : 'F';
         item.activateControlRules = item.activateControlRulesValue == true ? 'T' : 'F';
         item.weco1OutsideZoneA = item.weco1OutsideZoneAValue == true ? 'T' : 'F';

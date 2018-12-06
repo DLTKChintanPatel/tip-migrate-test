@@ -1,9 +1,7 @@
-// LINT_TAG D16DF2BB101B592A897A9F3163B123EF61BC7C1B07A9EF42F6A30E74F623C0D6
+// LINT_TAG 32FB08790B25B08E6A8AB060184036A3CBFAABA11BECE25BB6B8E8B4EF34C32A
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class IpGlobalParamsAutoSamplingController extends IpGlobalParamsController {
     constructor(ipGlobalParamsAutoSamplingService, dataService, $state, ipglobalparamsdomain, $stateParams, $q, $scope, $location, $timeout) {

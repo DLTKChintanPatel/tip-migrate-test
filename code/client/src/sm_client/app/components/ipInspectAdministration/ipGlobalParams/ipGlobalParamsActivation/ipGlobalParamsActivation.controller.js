@@ -1,9 +1,7 @@
-// LINT_TAG 856A3D41AB072EA64A9C390156511D7559CA6963925282A93C51AE7D065B8BD1
+// LINT_TAG 7CB73C76C18FA8F3287D317EC28AC97738474F9543C2A770D3DF6E282EC414B4
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class IpGlobalParamsHistoryController extends IpGlobalParamsController {
     constructor(ipGlobalParamsActivationService, dataService, $state, ipglobalparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
