@@ -102,6 +102,7 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
     createNewSegment(){
         this.domain.createRecord();
         this.navToFormViewTab();
+        //this.disable=enable;
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 

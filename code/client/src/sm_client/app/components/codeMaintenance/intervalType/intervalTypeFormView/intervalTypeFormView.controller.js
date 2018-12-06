@@ -1,4 +1,4 @@
-// LINT_TAG A696BF0FAF15EF436E562F2FF31B92729C10C06A7C2CD3808699750D26A8CDF7
+// LINT_TAG FCF6EFB9D8AF3ADAF8CF5C1B4743E2E3F7AC1CE41C72D5B52818E9850C92FDF7
 'use strict';
 import IntervalTypeController from '../intervalType.controller'
 
@@ -23,12 +23,8 @@ class IntervalTypeFormViewController extends IntervalTypeController {
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+                alwInterQtyCheckInUpdate : this.convertCheckbox(this.domain.queryData.alwInterQtyCheckInUpdate),
+                alwInterQtyPmUpdate : this.convertCheckbox(this.domain.queryData.alwInterQtyPmUpdate),
             }
         }
 
@@ -41,7 +37,7 @@ class IntervalTypeFormViewController extends IntervalTypeController {
             if(self.record.intervalType && self.record.intervalType != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].ENTER_INT_TYPE;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#intervalType').focus(); }, 500);
                 }
@@ -50,18 +46,14 @@ class IntervalTypeFormViewController extends IntervalTypeController {
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-        } );
+        });
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
-            self.record = {
+             self.record = {
                 businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
-            }
+                alwInterQtyCheckInUpdate : "T",
+                alwInterQtyPmUpdate : "T"
+             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -73,8 +65,6 @@ class IntervalTypeFormViewController extends IntervalTypeController {
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessIntervalTypeFormView').modal('show');
             }
-            // transitionTo() promise will be rejected with
-            // a 'transition prevented' error
         } );
     }
 
