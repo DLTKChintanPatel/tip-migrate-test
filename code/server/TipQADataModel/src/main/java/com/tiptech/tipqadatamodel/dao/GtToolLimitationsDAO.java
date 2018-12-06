@@ -68,6 +68,15 @@ public class GtToolLimitationsDAO extends BaseDAO {
         GtToolLimitations response = (GtToolLimitations) cr.uniqueResult();
         return response;
     }
+    
+     public GtToolLimitations duplicateAssetLimitation(String toolLimitationCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtToolLimitations.class);
+        cr.add(Restrictions.eq("toolLimitationCode", toolLimitationCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtToolLimitations response = (GtToolLimitations) cr.uniqueResult();
+        return response;
+    }
 
     public void saveOrUpdateAssetLimitation(GtToolLimitations gtToolLimitations, Boolean isNewRecord) throws Exception {
         Transaction tx = null;

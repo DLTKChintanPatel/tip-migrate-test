@@ -76,6 +76,14 @@ public class GtFedSupplyCodeDAO extends BaseDAO{
         GtFedSupplyCode response = (GtFedSupplyCode) cr.uniqueResult();
         return response;
     }
+    public GtFedSupplyCode duplicateFederalSupplyCode(String fedSupplyCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtFedSupplyCode.class);
+        cr.add(Restrictions.eq("fedSupplyCode", fedSupplyCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtFedSupplyCode response = (GtFedSupplyCode) cr.uniqueResult();
+        return response;
+    }
 
     public void saveOrUpdateFederalSupplyCode(GtFedSupplyCode gtFedSupplyCode, Boolean isIsNew) throws Exception {
         Transaction tx = null;
