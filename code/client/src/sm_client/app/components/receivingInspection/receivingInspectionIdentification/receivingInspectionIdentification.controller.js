@@ -1,4 +1,4 @@
-// LINT_TAG 9F0810935328A19E51F8796EA731608F6841B6B0FF66E8170F2791D8F5900050
+// LINT_TAG C2E1F454B81C7A072E3C469601A3341EEFF75241DAEF9FF4CFE2F89665A664F4
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -62,6 +62,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
         let self = this;
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(self);
+
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {
             this.initializeRiIdentificationFields();
         });
@@ -86,6 +87,10 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
             this.initializeRiIdentificationFields();
         }
+        
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("RIIdentificationParentId", displayAdminPane);
+
     }
 
     initializeRiIdentificationFields() {
@@ -1559,7 +1564,6 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         ];
     }
 
-
     valueChanged() {
         this.domain.isIdentificationTabEdited = true;
         super.valueChanged();
@@ -1743,6 +1747,19 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             || (!this.isTraceable() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length);
     }
 
+    // Change size based on Admin UI Pan open/close
+    handleAdminUIPaneOpenClose(parentId, panShowHide) {
+        $("#openCloseAdminPaneAnchor").click(function () {
+            if (panShowHide) {
+                panShowHide = false
+                $("#" + parentId).css("width", "100%");
+            }
+            else {
+                panShowHide = true
+                $("#" + parentId).css("width", "100%").css("width", "-=240px");
+            }
+        })
+    }
 }
 
 export default ReceivingInspectionIdentificationController;
