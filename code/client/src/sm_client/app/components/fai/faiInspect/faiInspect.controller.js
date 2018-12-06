@@ -1,4 +1,4 @@
-// LINT_TAG B03C4959110574CE29AA50AB007EEA091D5F5C71138794394F9EF56EA8454D9
+// LINT_TAG 951A3F8B93E16402F7C0AA0902608CE32351A628D243718F556DE449AEB4891C
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -943,7 +943,6 @@ class FaiInspectController extends FaiController {
     }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm ( this, true );
     }
     partNumberFindFormGridClickOK ( selectedRows ) {

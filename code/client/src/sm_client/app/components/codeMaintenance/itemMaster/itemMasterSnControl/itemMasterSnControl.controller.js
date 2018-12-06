@@ -1,4 +1,4 @@
-// LINT_TAG 4FA0727C5AD070564D804257DEB265FCE534A9CF8CB33DD06A26181970C2F48
+// LINT_TAG 862941F28583B6466EB1F55835ED4BF4CCBA3D60C071EBD88BAA98322C7E7D91
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -151,7 +151,6 @@ class ItemMasterSnControl extends ItemMasterController {
     }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG B8652C8DDC7CD24B9E66F0481D740B49E79B2BE120B0BEE7C81F8CC0BD62FFD5
+// LINT_TAG C95D41DECE92098FE146FBF7E55B65F75970A5F7D879214F570E68928F24E8F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -127,7 +127,6 @@ class TraceableBOMController extends ComponentController {
 
     openPartNumberFind() {
         openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show')
     }
 
     partNumberFindFormGridClickOK ( row ) {
@@ -388,6 +387,37 @@ class TraceableBOMController extends ComponentController {
     updateMemoText() {
         this.domain.ulMemoTextEdited = true;
         this.dataChanged();
+    }
+
+    loadUlMemoText () {
+        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
+        var deferred = this.$q.defer();
+        // crit instruction
+        let memoTextReqDto = {
+            "moduleType":   "AM",
+            "rStatus":      "A",
+            "mtsn":         this.critRecord.instMtsn,
+            "businessUnit": this.critRecord.businessUnit
+        };
+
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.amCommonCriteriaDetailService.getMemoText( memoTextReqDto )
+                .then( data => {
+                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
+                        this.amcommoncriteriadomain.memoText = data.memoHtml;
+                    } else {
+                        this.amcommoncriteriadomain.memoText = '';
+                    }
+                    this.dataLoading = false;
+                    deferred.resolve();
+                } );
+        } else {
+            this.amcommoncriteriadomain.memoText = '';
+            this.amcommoncriteriadomain.memoTextEdited = false;
+            deferred.resolve();
+        }
+
+        return deferred.promise;
     }
 }
 

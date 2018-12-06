@@ -1,4 +1,4 @@
-// LINT_TAG 495BE19363FC156A6AB4C14069D42500C449D020A12190D94FA91CA0368EB94B
+// LINT_TAG 93E44E4D420A7B2F9F8DE6D87070A1CD2339CFB36D0F71D0130B146313810420
 'use strict';
 
 class Enums {
@@ -516,6 +516,8 @@ class Enums {
         this.TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME = "traceableBOMUpperListGridGenericName";
         this.TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER = "traceableBOMUpperHistoryGridContainer";
         this.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName";
+        this.TRACEABLE_BOM_LOWER_REL_GRID_CONTAINER = "traceableBOMLowerRelGridContainer";
+        this.TRACEABLE_BOM_LOWER_REL_GRID_GENERIC_NAME = "traceableBOMLowerRelGridGenericName";
 
         //RI Code Maint RI Clause
         this.RI_CLAUSE_LIST_GRID_CONTAINER = "riClauseGridContainer";
@@ -532,6 +534,10 @@ class Enums {
         //Part Criticality Code
         this.PART_CRITICALITY_CODE_GRID_CONTAINER = "partCriticalityCodeGridContainer";
         this.PART_CRITICALITY_CODE_GRID_GENERIC_NAME = "partCriticalityCodeGridGenericName";
+
+        //Spc Parameters Revision History
+        this.SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer";
+        this.SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName";
     }
 }
 

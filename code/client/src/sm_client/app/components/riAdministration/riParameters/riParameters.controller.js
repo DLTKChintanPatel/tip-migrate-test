@@ -1,17 +1,19 @@
-// LINT_TAG E7A52E31CA71EAE22902C4FCDA1C44F2458B9F7D39B9723996A6AAFF5A3ACCB5
+// LINT_TAG 108CAF9EDFA03634682A77AB674764DA0D5FC9074B39C4F01D2BAA6D400BF957
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class RiParametersController extends ComponentController {
-    constructor(name, riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout) {
+    constructor(name, riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = riParametersDomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.$state = $state;
         this.userData = this.dataService.getUser().getUserData();
         this.riParametersService = riParametersService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -20,6 +22,13 @@ class RiParametersController extends ComponentController {
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
+        });
+        
+        $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function () {
+            if (!self.$state.current.name.includes('revisionhistory')) {
+                self.domain.loadRiSetupByRevision = false;
+                self.getRiSetupVersion(self.domain.currentSelectedRevision);
+            }
         });
 
         $scope.$on('tip:logout', (event) => {
@@ -39,6 +48,26 @@ class RiParametersController extends ComponentController {
         if (this.userData && this.userData.menuAccessMap["RIfrmRiSetup480"].accessType == 'E') {
             this.domain.isScreenReadOnly = false;
         }
+
+        if (this.domain.loadRevisions) {
+            this.getRiSetup().then(() => {
+                this.domain.loadRevisionHistoryGrid();
+                this.domain.loadRevisions = false;
+                this.segmentScope.$broadcast('RI_SETUP_LOADED');
+            });
+        }
+        
+        if (!this.$state.current.name.includes('revisionhistory')) {
+            if (this.domain.loadRiSetupByRevision && !this.domain.recordIsEdited) {
+                this.domain.loadRiSetupByRevision = false;
+                this.getRiSetupVersion(this.domain.currentSelectedRevision).then(()=>{
+                    this.segmentScope.$broadcast('RI_SETUP_LOADED');
+                })
+                .catch(() => {
+                    this.domain.loadRiSetupByRevision = true;
+                });
+            }
+        }
     }
 
     getRiSetup() {
@@ -48,33 +77,41 @@ class RiParametersController extends ComponentController {
         return this.riParametersService.getRiSetup(params)
             .then(data => {
                 if (data.message) {
-                    this.$state.go('error', {
-                        data: data.message
-                    });
+                    let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.setRiSetup(data.riSetup);
-                    return this.getAllRiSetupVersion(data.historyList);
+                    this.domain.currentRevisionHistoryIndex = 0;
+                    this.domain.currentSelectedRevision = angular.copy(data.riSetup);
+                    this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
+                    this.domain.revisionHistoryData = angular.copy(data.historyList);
+                    this.domain.inspectionLevelList = data.inspectionLevelList;
+                    this.domain.methodList = data.methodList;
                 }
             });
     }
 
-    getAllRiSetupVersion(revisionHistoryData) {
-        let allPromises = [];
-        revisionHistoryData.forEach((revisionData,index) => {
-            let params = {
-                businessUnit: this.userData.businessUnit,
-                risetupSn: revisionData.risetupSn,
-            };
-            allPromises.push(
-                this.riParametersService.getRiSetupVersion(params).then(data => {
-                    this.domain.revisionHistoryData[index] = {
+    getRiSetupVersion(revisionData) {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            risetupSn: revisionData.risetupSn,
+        };
+        return new Promise((resolve, reject) => {
+            this.riParametersService.getRiSetupVersion(params).then(data => {
+                if(data.message){
+                    let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    reject();
+                } else {
+                    this.domain.currentSelectedRevision = {
                         ...revisionData,
                         ...data.riSetup,
                     };
-                })
-            );
+                    this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
+                    resolve();
+                }
+            });
         });
-        return Promise.all(allPromises);
     }
 
     checkNavigationValidity() {
@@ -266,28 +303,39 @@ class RiParametersController extends ComponentController {
     loadCommentsMemo(){
         return this.getMemoText(this.domain.currentSelectedRevision.commentsMtsn).then(res => {
             this.domain.currentSelectedRevision.commentsText = res;
+            this.domain.actualCommentsText = res;
         }).catch(err => {
             this.warningMessage = err;
+            this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
         });
     }
 
     loadPageHeaderMemo(){
         return this.getMemoText(this.domain.currentSelectedRevision.pageHeaderMtsn).then(res => {
             this.domain.currentSelectedRevision.pageHeaderText = res;
+            this.domain.actualPageHeaderText = res;
         }).catch(err => {
             this.warningMessage = err;
+            this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
         });
     }
 
     loadPageFooterMemo(){
         return this.getMemoText(this.domain.currentSelectedRevision.pageFooterMtsn).then(res => {
             this.domain.currentSelectedRevision.pageFooterText = res;
+            this.domain.actualPageFooterText = res;
         }).catch(err => {
             this.warningMessage = err;
+            this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
         });
     }
 
     getMemoText(mtsn) {
+        if(!mtsn){
+            return new Promise((resolve, reject) => {
+                resolve('');
+            });
+        }
         return new Promise((res, rej) => {
             if (this.domain.currentSelectedRevision) {
                 let riMemoTextRequestDTO = {

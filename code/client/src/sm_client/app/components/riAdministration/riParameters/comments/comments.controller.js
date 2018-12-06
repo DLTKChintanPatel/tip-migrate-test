@@ -1,10 +1,10 @@
-// LINT_TAG CE570A34E8599B9480DD50C610297CF71B05AE62BABE05C186C8975152C03568
+// LINT_TAG 93CC693A1D64DCF0EFB423AA3EABA0A9EF66FA9D859BF93E5934071721400905
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
 class CommentsController extends RiParametersController {
-    constructor(commentsService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
-        super("comments", commentsService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
+    constructor(commentsService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
+        super("comments", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -15,7 +15,6 @@ class CommentsController extends RiParametersController {
         this.timeout = $timeout;
         let self = this;
 
-        $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
         this.getAttachmentSettings();
         this.setContentEditableAttributes();
         this.memoLoading = false;
@@ -29,7 +28,12 @@ class CommentsController extends RiParametersController {
             this.loadMemoFields();
             this.getAttachmentSettings();
         });
-        this.scope.$on('SAVE_RI_PARAMETERS_CHANGES', () => {
+        this.scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
+            this.setContentEditableAttributes();
+            this.loadMemoFields();
+            this.getAttachmentSettings();
+        });
+        $scope.$on('RI_SETUP_LOADED', () => {
             this.setContentEditableAttributes();
             this.loadMemoFields();
             this.getAttachmentSettings();
@@ -50,7 +54,7 @@ class CommentsController extends RiParametersController {
 
     loadMemoFields() {
         if (!this.objectIsEmpty(this.domain.currentSelectedRevision)) {
-            if (!this.domain.currentSelectedRevision.commentsTextUpdated) {
+            if (!this.domain.commentsTextUpdated) {
                 this.loadCommentsMemo().then(() => {
                     this.setCommentsElement();
                 });
@@ -64,7 +68,7 @@ class CommentsController extends RiParametersController {
 
     updateRIParamsCommentsText() {
         if (!this.memoLoading && $('#riSetupComments').html() != this.domain.currentSelectedRevision.commentsText) {
-            this.domain.currentSelectedRevision.commentsTextUpdated = true;
+            this.domain.commentsTextUpdated = true;
             this.domain.currentSelectedRevision.commentsText = $('#riSetupComments').html();
         }
     }

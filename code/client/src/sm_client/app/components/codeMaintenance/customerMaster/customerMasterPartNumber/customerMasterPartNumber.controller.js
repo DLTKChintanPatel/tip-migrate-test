@@ -1,4 +1,4 @@
-// LINT_TAG A7DAAABFEE265B22D54DBAB4064A56541A60BDF5657BB8478586381D57DDAB44
+// LINT_TAG 34EB812D68A943BDA104EF74BA88C00D5E91E810EFC0CFB488A0086B8E1A4451
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
@@ -419,7 +419,6 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     lookupPartNumber(rowIndex) {
         $log.info("lookupPartNumber");
         openPartNumberFindForm(this, true)
-        angular.element('#partNumberQuery').modal('show');
     }
     partNumberFindFormGridClickOK(rows) {
         angular.element('#partNumberQuery').modal('hide');

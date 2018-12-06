@@ -1,4 +1,4 @@
-// LINT_TAG D6F1FD44D3F3D6C7FB7ACCCCE53C6178F86D6487827E467F0D7F351F569599C2
+// LINT_TAG 859122F5A866F26F93AC8689B8A8A004DFAE7CF9D635983493A955159B9E79CC
 'use strict';
 import template from './ipGlobalParamsHistory.html!text';
 import controller from './ipGlobalParamsHistory.controller';

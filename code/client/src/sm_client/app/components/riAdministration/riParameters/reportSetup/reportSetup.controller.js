@@ -1,10 +1,10 @@
-// LINT_TAG A152AFCC1DE27304B4EBB80E6FE38880B7474F23FD66AD2E576DC2883AFE1935
+// LINT_TAG 3EE7AA4DCB53678D40DC19CADEADA72F477D7C2F4C941C5CF5F201215183F79E
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
 class ReportSetupController extends RiParametersController {
-    constructor(reportSetupService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
-        super("reportSetup", reportSetupService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
+    constructor(reportSetupService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
+        super("reportSetup", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,7 +16,11 @@ class ReportSetupController extends RiParametersController {
 
         let self = this;
 
-        $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
+        $scope.$on('RI_SETUP_LOADED', () => {
+            this.setContentEditableAttributes();
+            this.loadMemoFields();
+        });
+
         this.pageHeaderLoading = false;
         this.setContentEditableAttributes();
         let pageHeader = document.getElementById('riSetupPageHeader');
@@ -34,7 +38,7 @@ class ReportSetupController extends RiParametersController {
             this.setContentEditableAttributes();
             this.loadMemoFields();
         });
-        this.scope.$on('SAVE_RI_PARAMETERS_CHANGES', () => {
+        this.scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
             this.setContentEditableAttributes();
             this.loadMemoFields();
         });
@@ -55,14 +59,14 @@ class ReportSetupController extends RiParametersController {
 
     loadMemoFields() {
         if (!this.objectIsEmpty(this.domain.currentSelectedRevision)) {
-            if (!this.domain.currentSelectedRevision.pageHeaderTextUpdated) {
+            if (!this.domain.pageHeaderTextUpdated) {
                 this.loadPageHeaderMemo().then(() => {
                     this.setPageHeaderElement();
                 });
             } else {
                 this.setPageHeaderElement();
             }
-            if (!this.domain.currentSelectedRevision.pageFooterTextUpdated) {
+            if (!this.domain.pageFooterTextUpdated) {
                 this.loadPageFooterMemo().then(() => {
                     this.setPageFooterElement();
                 });
@@ -77,7 +81,7 @@ class ReportSetupController extends RiParametersController {
 
     updateRIParamsPageHeaderText() {
         if (!this.pageHeaderLoading && $('#riSetupPageHeader').html() != this.domain.currentSelectedRevision.pageHeaderText) {
-            this.domain.currentSelectedRevision.pageHeaderTextUpdated = true;
+            this.domain.pageHeaderTextUpdated = true;
             this.domain.currentSelectedRevision.pageHeaderText = $('#riSetupPageHeader').html();
         }
     }
@@ -92,7 +96,7 @@ class ReportSetupController extends RiParametersController {
 
     updateRIParamsPageFooterText() {
         if (!this.pageFooterLoading && $('#riSetupPageFooter').html() != this.domain.currentSelectedRevision.pageFooterText) {
-            this.domain.currentSelectedRevision.pageFooterTextUpdated = true;
+            this.domain.pageFooterTextUpdated = true;
             this.domain.currentSelectedRevision.pageFooterText = $('#riSetupPageFooter').html();
         }
     }

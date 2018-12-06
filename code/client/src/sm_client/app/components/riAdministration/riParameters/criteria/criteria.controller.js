@@ -1,11 +1,11 @@
-// LINT_TAG BC5BDE99C86D4BD8EE4F956590A6DC395E3393EB9BF49278D4A00DA34E3E8A4
+// LINT_TAG 32FA91282047EDF1C9000D099EA627EFAC6ACD938C2DA2CAA3435CD6533B3F64
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
 import { openPersonApprovalGroupModal } from "../../../common/reassigneeFindForm/reassigneeFindForm.controller";
 class CriteriaController extends RiParametersController {
-    constructor(criteriaService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
-        super("criteria", criteriaService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
+    constructor(criteriaService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
+        super("criteria", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,7 +16,6 @@ class CriteriaController extends RiParametersController {
 
         let self = this;
 
-        $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
         this.checkBoxes = [
             'useDefIfnoCrit',
             'statusRequired',

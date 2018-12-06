@@ -1,4 +1,4 @@
-// LINT_TAG D11FDB5A2AD28A3914E7A171967D9D7428E915487C2EBF9ADC53D597530D9842
+// LINT_TAG 87CB39218DE265F2AE5041A94A791CC24E4384353EFC3AACDD2FF23A96C7B62F
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1611,7 +1611,6 @@ class AuditIdentificationController extends AuditProcessController {
     // Part Number tab
 
     insertPartNumber(){
-        angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this)
     }
 

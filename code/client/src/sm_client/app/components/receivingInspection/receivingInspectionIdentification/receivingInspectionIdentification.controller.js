@@ -1,4 +1,4 @@
-// LINT_TAG 2E68DF58644DB56DF2330369AF27E99D177F23065ACAD77B6389CA16C9C61F02
+// LINT_TAG 9F0810935328A19E51F8796EA731608F6841B6B0FF66E8170F2791D8F5900050
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -69,6 +69,17 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.initializeUILayout();
         });
         $scope.$on('CANCEL_RECEIVING_INSPECTION_CHANGES', (event, arg) => {
+            this.initializeUILayout();
+        });
+        $scope.$on('RI_SETUP_LOADED', () => {
+            this.initializeUILayout();
+        });
+        $scope.$on('CANCEL_RI_PARAMETERS_CHANGES', () => {
+            this.initializeUILayout();
+            this.domain.clear();
+            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+        });
+        $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
             this.initializeUILayout();
         });
         this.initializeUILayout();
@@ -156,7 +167,10 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     updateRiSetup(scope) {
         let self = scope;
-
+        if (!self.isFromRiUIConfig || !self.riParametersDomain.recordIsEdited) {
+            self.setTypeCodes();
+            return;
+        }
         self.domain.riSetup.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockPoFld = self.lookUpUIElementById.poNumber.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockPoLineFld = self.lookUpUIElementById.lineNumber.isLocked ? 'T' : 'F';
@@ -187,11 +201,16 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.siteCodeList = this.domain.modifiedRiIdentRec.riRecord? this.getSiteCode(this.domain.modifiedRiIdentRec.riRecord.supplier): [];
         let self = this;
         this.getDefaultUIConfig();
+        if (self.isFromRiUIConfig && self.riParametersDomain.identificationUILayoutChanged) {
+            let uiLayoutObj = angular.fromJson(self.riParametersDomain.identificationUILayout);
+            self.processUILayoutString(uiLayoutObj);
+            return new Promise((resolve, reject) => {resolve();});
+        }
         let params = {
             "loginId": this.userData.loginId,
             "screenName": this.name,
             "typeCode": 'RI',
-            "typeRev": Number.MAX_SAFE_INTEGER, // TODO: Assuming we always wants the latest revision
+            "typeRev": this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
             "businessUnit": this.userData.businessUnit
         };
         return super.loadUILayout(params).then(result => {
@@ -200,17 +219,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.domain.uiLayout = result;
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
-                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.RIDrawerView, uiLayoutObj.revisionView, uiLayoutObj.criticalView]);
-                    let allDefaultElements = super.createAndLoadLookUpMap([this.RIDrawerView, this.revisionView, this.criticalView]);
-                    if (uiLayoutObj.RIDrawerView) {
-                        this.RIDrawerView = this.mergeUiLayout(uiLayoutObj.RIDrawerView, this.RIDrawerView, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.revisionView) {
-                        this.revisionView = this.mergeUiLayout(uiLayoutObj.revisionView, this.revisionView, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.criticalView) {
-                        this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
-                    }
+                    this.processUILayoutString(uiLayoutObj);
                 }
             } else {
                 if (result && result.message) {
@@ -220,48 +229,44 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         });
     }
 
-    /** Save UI layout configuration into the database */
-    saveConfiguration() {
-        let typeCode = 'RI';
-        let typeRev = this.domain.uiLayout.typeRev + 1; // TODO: Assuming response contains typeRev
-        let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
-        let revisionView = this.getViewWithoutDataSources(this.revisionView);
-        let criticalView = this.getViewWithoutDataSources(this.criticalView);
-
-        let uiLayout = {
-            "RIDrawerView": RIDrawerView,
-            "revisionView": revisionView,
-            "criticalView": criticalView,
-        };
-        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
-
-        let params = {
-            "loginId": this.userData.loginId,
-            "screenName": this.name,
-            "typeCode": typeCode,
-            "typeRev": typeRev,
-            "businessUnit": this.userData.businessUnit,
-            "layoutObject": uiLayoutString
-        };
-        $log.info("UI Layout save obj:", params);
-        super.saveUILayout(params).then(result => {
-            if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.uiLayout.typeRev++;
-                this.domain.uiLayout.uiLayoutObj = uiLayoutString;
-            }
-        });
+    processUILayoutString(uiLayoutObj) {
+        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.RIDrawerView, uiLayoutObj.revisionView, uiLayoutObj.criticalView]);
+        let allDefaultElements = super.createAndLoadLookUpMap([this.RIDrawerView, this.revisionView, this.criticalView]);
+        if (uiLayoutObj.RIDrawerView) {
+            this.RIDrawerView = this.mergeUiLayout(uiLayoutObj.RIDrawerView, this.RIDrawerView, allSavedElements, allDefaultElements);
+        }
+        if (uiLayoutObj.revisionView) {
+            this.revisionView = this.mergeUiLayout(uiLayoutObj.revisionView, this.revisionView, allSavedElements, allDefaultElements);
+        }
+        if (uiLayoutObj.criticalView) {
+            this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+        }
     }
-
 
     initUISortingOptions() {
         let self = this;
         this.sortableOptionsRIDrawer = {
             "connectWith": '#RIIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone'
+            "helper": 'clone',
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.RIDrawerView.map(function (i) {
+                        return i.id;
+                    })
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if(this.updating){
+                    self.updateRIIdentification(self);
+                }
+                this.updating = false;
+            }
         };
         this.sortableOptionsCriticalView = {
             "connectWith": '#RIIdentificationParentId .tipitem',
@@ -275,12 +280,18 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                     this.criticalView.map(function (i) {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
-                            self.updateRIIdentification(self);
                         }
                         return i.id;
                     })
                     this.receiving = false;
                 }
+                this.updating = true;
+            },
+            "stop": () => {
+                if(this.updating){
+                    self.updateRIIdentification(self);
+                }
+                this.updating = false;
             }
         };
         this.sortableOptionsRevisionView = {
@@ -295,15 +306,21 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                     this.revisionView.map(function (i) {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
-                            self.updateRIIdentification(self);
                         }
                         return i.id;
                     })
                     this.receiving = false;
                 }
+                this.updating = true;
+            },
+            "stop": () => {
+                if(this.updating){
+                    self.updateRIIdentification(self);
+                }
+                this.updating = false;
             }
         };
-        if (this.userData.isWebAdmin == false) {
+        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || !this.riParametersDomain.recordIsEdited) {
             this.sortableOptionsRIDrawer = {
                 "disabled": true,
             };
@@ -318,6 +335,18 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     updateRIIdentification(self) {
         console.log('updateRiIdentifciation');
+        let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
+        let revisionView = this.getViewWithoutDataSources(this.revisionView);
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+
+        let uiLayout = {
+            "RIDrawerView": RIDrawerView,
+            "revisionView": revisionView,
+            "criticalView": criticalView,
+        };
+        let uiLayoutString = angular.toJson(uiLayout);
+        self.riParametersDomain.identificationUILayout = uiLayoutString;
+        self.riParametersDomain.identificationUILayoutChanged = true;
     }
 
     listGetDeliveryDateDetailGridConfig(self) {

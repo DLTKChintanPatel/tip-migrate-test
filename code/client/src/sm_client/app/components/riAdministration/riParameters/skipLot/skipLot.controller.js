@@ -1,11 +1,11 @@
-// LINT_TAG 4154815072FF2258CA049E58E291C80F964F5C060CFFF3B246236EEB8ABD3205
+// LINT_TAG AFD524068AA8165BE2A7BFA74AFD1C1AE77CB08791C441C51E51EA8FE651F419
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 class SkipLotController extends RiParametersController {
-    constructor(skipLotService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
-        super("skipLot", skipLotService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
+    constructor(skipLotService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
+        super("skipLot", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,7 +16,6 @@ class SkipLotController extends RiParametersController {
 
         let self = this;
 
-        $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
         this.checkBoxes = [
             'skipactive',
             'skipLotReject',

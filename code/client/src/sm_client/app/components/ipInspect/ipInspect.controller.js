@@ -1,4 +1,4 @@
-// LINT_TAG 4B707671C6C4CACFF640384D0E17A4F4814AAA5EE9A3A6BEF5E3675ED606BAE2
+// LINT_TAG EA7185274528A635A68FAA557B498FCD00BC877D65EF2F8B06204022E9CE4E6A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2186,7 +2186,6 @@ class IpInspectController extends ComponentController {
 
     openPartFind () {
         openPartNumberFindForm( this, true );
-        angular.element( '#partNumberQuery' ).modal( 'show' );
     }
 
     partNumberFindFormGridClickOK ( rowData ) {

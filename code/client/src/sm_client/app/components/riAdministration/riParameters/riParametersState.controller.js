@@ -1,4 +1,4 @@
-// LINT_TAG 497CFCFEA85AB2A351FFA7A588864D8C063CCEA46A25454CB9D6BBA77C174A9A
+// LINT_TAG B453E328B2F2E07D3F08FFF80B805D77EFBA1C20872124FE04BF591D292A720A
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {
@@ -63,24 +63,26 @@ class RiParametersStateController extends RiParametersController {
     }
 
     setRecord(record) {
+        this.domain.loadRiSetupByRevision = true;
         this.domain.currentSelectedRevision = record;
+        this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
         this.segmentScope.$broadcast('RI_REVISION_HISTORY_RECORD_CHANGED');
     }
 
     allowFirst(){
-        return this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
     }
     
     allowPrev(){
-        return this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
     }
     
     allowNext(){
-        return this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
     }
 
     allowLast() {
-        return this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
     }
 
     canCreate() {
@@ -99,7 +101,8 @@ class RiParametersStateController extends RiParametersController {
         this.domain.cancelChanges();
         this.domain.revisionHistoryData.splice(0, 1);
         this.domain.currentRevisionHistoryIndex = 0;
-        this.domain.currentSelectedRevision = this.domain.currentRevisionHistoryGridResults[this.domain.currentRevisionHistoryIndex];
+        this.domain.currentSelectedRevision = angular.copy(this.domain.riSetup);
+        this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
         this.segmentScope.$broadcast('CANCEL_RI_PARAMETERS_CHANGES');
     }
 
@@ -146,20 +149,44 @@ class RiParametersStateController extends RiParametersController {
         this.domain.currentRevisionHistoryIndex = 0;
         this.domain.currentSelectedRevision = newRevision;
         this.domain.recordIsEdited = true;
-        this.$state.go('app.riparameters.activation');
+        if (this.$state.current.name.includes('revisionhistory')) {
+            this.$state.go('app.riparameters.activation');
+        }
+        this.segmentScope.$broadcast('CREATE_RI_PARAMETER_REVISION');
     }
 
     saveChanges() {
         let params = {
             riSetup: this.domain.currentSelectedRevision,
-            commentsText: this.domain.currentSelectedRevision.commentsText,
-            pageHeaderText: this.domain.currentSelectedRevision.pageHeaderText,
-            pageFooterText: this.domain.currentSelectedRevision.pageFooterText,
         };
-        console.log(params);
-        this.riParametersService.createRevision(params).then(data =>{
-           this.domain.cancelChanges();
-           this.segmentScope.$broadcast('SAVE_RI_PARAMETERS_CHANGES');
+        if (this.domain.identificationUILayoutChanged) {
+            params.screenName = this.domain.identificationScreenName;
+            params.layoutObject = this.domain.identificationUILayout;
+        }
+        if (this.domain.commentsTextUpdated && this.domain.actualCommentsText != this.domain.currentSelectedRevision.commentsText) {
+            params.commentsText = this.domain.currentSelectedRevision.commentsText;
+            params.commentsChanged = true;
+        }
+        if (this.domain.pageHeaderTextUpdated && this.domain.actualPageHeaderText != this.domain.currentSelectedRevision.pageHeaderText) {
+            params.pageHeaderText = this.domain.currentSelectedRevision.pageHeaderText;
+            params.pageHeaderChanged = true;
+        }
+        if (this.domain.pageFooterTextUpdated && this.domain.actualPageFooterText != this.domain.currentSelectedRevision.pageFooterText) {
+            params.pageFooterText = this.domain.currentSelectedRevision.pageFooterText;
+            params.pageFooterChanged = true;
+        }
+        this.riParametersService.createRevision(params).then(data => {
+            if (data.message) {
+                let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.cancelChanges();
+                this.getRiSetup().then(() => {
+                    this.domain.loadRevisionHistoryGrid();
+                    this.domain.loadRevisions = false;
+                    this.segmentScope.$broadcast('RI_SETUP_LOADED');
+                });
+            }
         });
     }
 

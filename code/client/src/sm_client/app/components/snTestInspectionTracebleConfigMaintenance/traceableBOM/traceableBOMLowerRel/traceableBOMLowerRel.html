@@ -10,11 +10,11 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-danger" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="(!vm.relationDataEdited || vm.domain.isScreenReadOnly)"
+                <button class="btn btn-danger" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="(!vm.domain.lowerRelDataEdited || vm.domain.isScreenReadOnly)"
                     ng-click="vm.cancelModification()">
                     {{ vm.vari[0].CANCEL }}
                 </button>
-                <button class="btn btn-success" ng-attr-title="{{vm.vari[0].COMPLETE}}" ng-disabled="(!vm.relationDataEdited  || vm.domain.isScreenReadOnly)"
+                <button class="btn btn-success" ng-attr-title="{{vm.vari[0].COMPLETE}}" ng-disabled="(!vm.domain.lowerRelDataEdited  || vm.domain.isScreenReadOnly)"
                     ng-click="vm.completeModification()">
                     {{ vm.vari[0].COMPLETE }}
                 </button>
@@ -22,22 +22,42 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.currentSelectedRecord || vm.relationDataEdited || vm.domain.isScreenReadOnly)"
+                <button class="btn" title="Beginning" 
+                    ng-disabled="vm.domain.currentRecordLowerIndex === 0" 
+                    ng-click="vm.firstRecord()">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button class="btn" title="Back" 
+                    ng-disabled="vm.domain.currentRecordLowerIndex === 0" 
+                    ng-click="vm.prevRecord()">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button class="btn" title="Forward" 
+                    ng-disabled="vm.domain.currentRecordLowerIndex === vm.domain.traceableBOMLowerRelGridData.length - 1" 
+                    ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button class="btn" title="End" 
+                    ng-disabled="vm.domain.currentRecordLowerIndex === vm.domain.traceableBOMLowerRelGridData.length - 1" 
+                    ng-click="vm.lastRecord()">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.currentSelectedRecord || vm.domain.isScreenReadOnly)"
                     ng-click="vm.newRecord()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.currentSelectedLowerRecord || vm.relationDataEdited  || vm.domain.isScreenReadOnly)"
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.currentSelectedLowerRecord || vm.domain.isScreenReadOnly)"
                     ng-click="vm.deleteRecord()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <!-- <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.relationDataEdited || vm.domain.isScreenReadOnly"
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.lowerRelDataEdited || vm.domain.isScreenReadOnly"
                     ng-click="">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.relationDataEdited || vm.domain.isScreenReadOnly"
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.domain.lowerRelDataEdited || vm.domain.isScreenReadOnly"
                     ng-click="">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
-                </button> -->
+                </button>
             </div>
         </div>
     </div>

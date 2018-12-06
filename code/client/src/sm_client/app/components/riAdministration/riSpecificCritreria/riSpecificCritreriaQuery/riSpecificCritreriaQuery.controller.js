@@ -1,4 +1,4 @@
-// LINT_TAG AAF9E046AC6B47A62172797662A80D003848A3223DC957AACCFB70C8F4DFD6C4
+// LINT_TAG 6D8667EF038D32664D08B6E1457252C5598EE0E501924A00362202C7F8DDBF5E
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -152,7 +152,6 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
 
     openPartFind () {
         openPartNumberFindForm( this, true );
-        angular.element( '#partNumberQuery' ).modal( 'show' );
     }
 
     partNumberFindFormGridClickOK ( rowData ) {

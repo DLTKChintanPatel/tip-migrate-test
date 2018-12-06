@@ -1,11 +1,11 @@
-// LINT_TAG 567CAFB2D201511A1A659D7449AD4B935B078311941A8245B65DC57946B0C2D6
+// LINT_TAG 122B7D48E6AE6726916806055F1EDBB79682DFAC3153AADCC9D954F0194B439F
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
 
 class ValidationController extends RiParametersController {
-    constructor(validationService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
-        super("validation", validationService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
+    constructor(validationService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
+        super("validation", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,7 +16,6 @@ class ValidationController extends RiParametersController {
 
         let self = this;
 
-        $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
         this.validateOptions = ['O','L','V','N'];
         this.nmpOptions = ['N','M','P'];
     }

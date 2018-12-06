@@ -1,4 +1,4 @@
-// LINT_TAG 1D9FA2852D69608E8546E5D664B362A1D19C0D7F3ED8FC13E79FDBC9B6F9DE27
+// LINT_TAG B13716B3802FCE28895231E42151B506FBB4E5A349AADAB6E04A89296B85CA17
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -159,7 +159,6 @@ class WOQueryController extends MasterDataController {
     }
 
     insertPartNumber() {
-        angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this, true);
     }
 

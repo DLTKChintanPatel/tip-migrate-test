@@ -1,4 +1,4 @@
-// LINT_TAG D6BBCE47910B439C6087068B2C61A1A158FCB1AC6FF10256A29E5EB8033C332C
+// LINT_TAG A2C0F80881CBD21D16FC01B4D4BBE32B2C3859CDE640F1E32E2A9F3F67B8A712
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -122,7 +122,6 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
     }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

@@ -1,3 +1,4 @@
+// LINT_TAG 8345583C73AF2B981911078ACE66BF89388C611834712F2D3161227E3CFA8BAA
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -194,7 +195,6 @@ class amToCaRelationReportController extends auditAdministrationController {
     }
 
     openPartNumberFindForm () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

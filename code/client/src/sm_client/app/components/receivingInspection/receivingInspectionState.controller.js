@@ -1,4 +1,4 @@
-// LINT_TAG 49BDE35DD2ADD08B1C4AAE41EF7273CED017D7E60BCB2A5E3F4F91736CA2CC10
+// LINT_TAG 780C8D75D052ABA688A72B51B8D5E801DE9D5CAD7B02A115C944C6200B2EDCEA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -300,7 +300,6 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     // find forms
 
     openPartNumberFindForm() {
-        angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this);
     }
     partNumberFindFormGridClickOK(data) {

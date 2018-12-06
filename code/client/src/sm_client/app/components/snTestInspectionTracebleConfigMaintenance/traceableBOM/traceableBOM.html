@@ -28,7 +28,7 @@
                 <div class="col-sm-2">
                     <button class="btn btn-primary" title="{{vm.vari[0].COPY_BOM}}" 
                         ng-click="vm.openCopyBOMModal()"
-                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isUpperListState"
+                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isUpperListState || vm.domain.recordEdited"
                     >
                         {{vm.vari[0].COPY_BOM}}
                     </button>
@@ -36,7 +36,7 @@
                 <div class="col-sm-3">
                     <button class="btn btn-primary btn-block" title="{{vm.vari[0].MODIFY_KEY_DATA}}" 
                         ng-click="vm.openModifyKeyDataModal()"
-                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isUpperListState"
+                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isUpperListState || vm.domain.recordEdited"
                     >
                         {{vm.vari[0].MODIFY_KEY_DATA}}
                     </button>
@@ -51,7 +51,9 @@
                 </div>
                 <div class="col-sm-2">
                     <button class="btn btn-primary" title="{{vm.vari[0].AUDIT_TRAIL}}" 
-                        ng-click="vm.openAuditTrailModal()">
+                        ng-click="vm.openAuditTrailModal()"
+                        ng-disabled="vm.domain.recordEdited"
+                    >
                         {{vm.vari[0].AUDIT_TRAIL}}
                     </button>
                 </div>
@@ -77,21 +79,21 @@
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <button class="btn" title="Beginning" 
-                    ng-disabled="vm.domain.currentRecordIndex === 0" 
+                    ng-disabled="vm.domain.currentRecordIndex === 0 || vm.domain.lowerRelDataEdited" 
                     ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
                 <button class="btn" title="Back" 
-                    ng-disabled="vm.domain.currentRecordIndex === 0" 
+                    ng-disabled="vm.domain.currentRecordIndex === 0 || vm.domain.lowerRelDataEdited" 
                     ng-click="vm.prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
                 <button class="btn" title="Forward" 
-                    ng-disabled="vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperListGridData.length - 1" 
+                    ng-disabled="vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperListGridData.length - 1 || vm.domain.lowerRelDataEdited" 
                     ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
                 <button class="btn" title="End" 
-                    ng-disabled="vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperListGridData.length - 1" 
+                    ng-disabled="vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperListGridData.length - 1 || vm.domain.lowerRelDataEdited" 
                     ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
@@ -263,15 +265,6 @@
                                 <div id="commentsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:70px" 
                                     ng-model="vm.domain.memoText">
                                 </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" 
-                                    settings="vm.commentsAttachSettings" 
-                                    save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)" 
-                                    ng-disabled="vm.screenIsViewOnly">
-                                </attachmentbar>
                             </div>
                         </div>
                     </div>
