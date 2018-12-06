@@ -68,6 +68,15 @@ public class GtToolClassDAO {
         GtToolClass response = (GtToolClass) cr.uniqueResult();
         return response;
     }
+    public GtToolClass duplicateAssetClassification(String toolClass, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtToolClass.class);
+        cr.add(Restrictions.eq("toolClass", toolClass));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        
+        GtToolClass response = (GtToolClass) cr.uniqueResult();
+        return response;
+    }
 
     public void saveOrUpdateAssetClassification(GtToolClass toolClass, Boolean isNewRecord) throws Exception {
         Transaction tx = null;

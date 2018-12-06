@@ -85,6 +85,14 @@ public class GtIntervalDAO {
         GtInterval response = (GtInterval) cr.uniqueResult();
         return response;
     }
+    public GtInterval duplicateIntervalType(String intervalType, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtInterval.class);
+        cr.add(Restrictions.eq("intervalType", intervalType));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtInterval response = (GtInterval) cr.uniqueResult();
+        return response;
+    }
 
     public void saveOrUpdateIntervalType(GtInterval gtInterval, Boolean isNewRecord) throws Exception {
         Transaction tx = null;

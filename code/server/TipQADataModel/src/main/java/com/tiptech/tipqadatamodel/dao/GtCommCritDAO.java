@@ -36,20 +36,20 @@ public class GtCommCritDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GtCommCrit.class);
       
             if (req.getCritSn() != 0) {
-                cr.add(Restrictions.like("CritSn", req.getCritSn()));
+                cr.add(Restrictions.like("critSn", req.getCritSn()));
             }
     
         if (!StringHelper.isNullorEmpty(req.getCritCode())) {
             if (req.getCritCode().contains("%") || req.getCritCode().contains("_")) {
-                cr.add(Restrictions.like("CritCode", req.getCritCode()));
+                cr.add(Restrictions.like("critCode", req.getCritCode()));
             } else {
-                cr.add(Restrictions.eq("CritCode", req.getCritCode()));
+                cr.add(Restrictions.eq("critCode", req.getCritCode()));
             }
         }
         
          
             if (req.getCritRev()!=0) {
-                cr.add(Restrictions.like("CritRev", req.getCritRev()));
+                cr.add(Restrictions.like("critRev", req.getCritRev()));
             } 
          
           if (!StringHelper.isNullorEmpty(req.getCritDesc())) {

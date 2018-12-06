@@ -60,13 +60,22 @@ public class GtIndustrialSecClassDAO {
         return list;
 
     }
-
+    
     public GtIndustrialSecClass getIndustrialSecurityClassification(String industrialSecClass,String rstatus, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtIndustrialSecClass.class);
         cr.add(Restrictions.eq("industrialSecClass", industrialSecClass));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));
+        GtIndustrialSecClass response = (GtIndustrialSecClass) cr.uniqueResult();
+        return response;
+    }
+    
+    public GtIndustrialSecClass duplicateIndustrialSecurityClassification(String industrialSecClass,List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtIndustrialSecClass.class);
+        cr.add(Restrictions.eq("industrialSecClass", industrialSecClass));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         GtIndustrialSecClass response = (GtIndustrialSecClass) cr.uniqueResult();
         return response;
     }
