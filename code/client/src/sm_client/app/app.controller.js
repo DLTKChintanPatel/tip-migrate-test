@@ -1,4 +1,4 @@
-// LINT_TAG EC4D8741BD21E1B386BE16F00C7FB5B0B2BFE2896630AA2F11CAE3FDB0BF614B
+// LINT_TAG 2F51EA42083E265E92639C1F563F57F3ED9D473711D85C604928D58D6D2941DA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3016,6 +3016,12 @@ class AppController extends ComponentController {
                                         "name": lang.PART_CRITICALITY_CODE,
                                         "url": "app.codemaintenance.partcriticalitycode.partcriticalitycodequery",
                                         "accessType": this.userData.menuAccessMap.MDfrmPartCriticalityCode953 ? this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SPCfrmSpcMachine454'),
+                                        "name": lang.MACHINE_CODE,
+                                        "url": "app.codemaintenance.machinecode.machinecodequery",
+                                        "accessType": this.userData.menuAccessMap.SPCfrmSpcMachine454 ? this.userData.menuAccessMap.SPCfrmSpcMachine454.accessType : "N"
                                     }
                                 ]
                             }
