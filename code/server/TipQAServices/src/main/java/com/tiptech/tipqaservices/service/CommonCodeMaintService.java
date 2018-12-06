@@ -1387,15 +1387,13 @@ public class CommonCodeMaintService {
             if (req.isIsNew()) {
                 gtToolLimitations = new GtToolLimitations(0, req.getToolLimitationCode(), req.getToolLimitationDesc(), req.getBusinessUnit(), req.getStatus());
                 gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                response.setMessage("NEW_RECORD_INSERTED_SUCCESSFULLY");
+               
             } else {
                 
             
                  gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
                 gtToolLimitations.setToolLimitationDesc(req.getToolLimitationDesc());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                response.setMessage("RECORD_UPDATED_SUCCESSFULLY");
+               
             }
             
             response.setToolLimitationDesc(gtToolLimitations.getToolLimitationDesc());
@@ -1419,7 +1417,7 @@ public class CommonCodeMaintService {
              gtToolLimitations.setRStatus(req.getStatus());
              gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
         } else {
-            // msg
+           
         }
         return response;
     }
