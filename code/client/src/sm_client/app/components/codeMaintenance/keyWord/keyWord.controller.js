@@ -114,7 +114,13 @@ class KeywordController extends ComponentController {
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.removeFromGrid();
+                let warningMessage = this.getVariMessage(data.data.message);;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            .then(response => {
+                if (response === "Ok") {
+                    this.removeFromGrid();
+                }
+            });  
             }
         });
     }
@@ -130,7 +136,13 @@ class KeywordController extends ComponentController {
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else { 
-                this.removeFromGrid();
+               let warningMessage = this.getVariMessage(data.data.message);;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            .then(response => {
+                if (response === "Ok") {
+                    this.removeFromGrid();
+                }
+            });
             }
         });
     }

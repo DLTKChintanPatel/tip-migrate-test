@@ -9,11 +9,11 @@ class dmTypeDomain{
         this.createNewDisable = false;
         this.deleteDisable = false;
         this.saveDataDisable = true;
-        this.ncType = {};
-        this.originalNcType = {};
-        this.editedNcType = {};
-        this.ncTypeHist = {};
-        this.ncTypeNameList = [];
+        this.dmType = {};
+        this.originalDMType = {};
+        this.editedDMType = {};
+        this.dmTypeHist = {};
+        this.dmTypeNameList = [];
         this.edited = false;
         this.saveDataDisable = true;
         this.dispositionCodeList = [];
@@ -22,14 +22,14 @@ class dmTypeDomain{
         this.defectCodeList = [];
         this.disCodeList = [];
         this.originalGridData = [];
-        this.ncTypeListGridData = [];
+        this.dmTypeListGridData = [];
 
     }
 
     /**Call on new NC Type creation */
     setDefaults(userData){
-        this.ncType = {
-            "ncTypePk": 0,
+        this.dmType = {
+            "dmTypePk": 0,
             "typeCode": "",
             "typeRev": 0,
             "typeDesc": "",
@@ -192,7 +192,7 @@ class dmTypeDomain{
             "lockDispPnFld": "F",
             "forceNcSummary": "F",
             "appliesToCh": "T",
-            "srUseNcTypeStatus": "WCL",
+            "srUseDMTypeStatus": "WCL",
             "srCauseCodeUsedFromTab": "D",
             "customerNumberValidate": "O",
             "lockCustomerNumber": "F",
@@ -311,15 +311,15 @@ class dmTypeDomain{
             "taskEscNotify": null,
             "taskEscOverdue": null,
             "mustEnterClosureComment": "N",
-            "classKNcType": "F",
+            "classKDMType": "F",
             "mustEnterTaskResults": "N",
             "partFamilyValidate": "O",
             "useRefdesigCompFromBom": "F",
             "lockWorkSupervisorFld": "F",
             "workSupervisorValidate": "O",
             "promptForTraceability": "T",
-            "excessiveReworkNcType": "F",
-            "excessiveDeliddingNcType": "F",
+            "excessiveReworkDMType": "F",
+            "excessiveDeliddingDMType": "F",
             "forceInspectQty": "F",
             "preventDispUseIfRework": "N",
             "physicalAccountability": "F",
@@ -395,76 +395,76 @@ class dmTypeDomain{
             "isAttachmentModified":"F",
             "commentText":""
         }
-        this.originalNcType = {};
+        this.originalDMType = {};
     }
 
-    setNcType( ncType ) {
-        this.ncType = ncType;
-        this.originalNcType = angular.copy( ncType );
-        this.editedNcType = {};
+    setDMType( dmType ) {
+        this.dmType = dmType;
+        this.originalDMType = angular.copy( dmType );
+        this.editedDMType = {};
         this.edited = false;
         this.saveDataDisable = true;
     }
     
-    resetNcType(){
-        if(this.originalNcType.typeCode != null){
-            this.ncType = angular.copy(this.originalNcType);
+    resetDMType(){
+        if(this.originalDMType.typeCode != null){
+            this.dmType = angular.copy(this.originalDMType);
         }else{
-            this.ncType = {
+            this.dmType = {
                 autoAssignTaskplanWcl: 'F'
             };
             this.setDefaults();
         }
-        this.editedNcType = {};
+        this.editedDMType = {};
         this.edited = false;
         this.saveDataDisable = true;
     }
     //used to set message on save
-    setEditedNcType(param, value){
-        this.editedNcType[param] = value;
+    setEditedDMType(param, value){
+        this.editedDMType[param] = value;
         this.edited = true;
         this.saveDataDisable = false;
     }
 
-    setNcTypeAndEditedType(param, value){
-        this.ncType[param] = value;
-        this.setEditedNcType(param, value);
+    setDMTypeAndEditedType(param, value){
+        this.dmType[param] = value;
+        this.setEditedDMType(param, value);
     }
 
     //if a param change needs to be called outside the current controller, the method is extended here.
     //ex: "activation/general activation -- WCL - waiting close" disables activation/auto-assign/task plan,
     //which in turn alters assignAuthorAfterTaskplan in activation/generalActivation
     autoAssignTaskplanWclEdit(){
-        if(this.ncType.autoAssignTaskplanWcl == 'F' && this.ncType.assignAuthorAfterTaskplan == 'T'){
-            this.setNcTypeAndEditedType('assignAuthorAfterTaskplan', 'F');
+        if(this.dmType.autoAssignTaskplanWcl == 'F' && this.dmType.assignAuthorAfterTaskplan == 'T'){
+            this.setDMTypeAndEditedType('assignAuthorAfterTaskplan', 'F');
         }
     }
 
-    getSaveNcTypeReqDto() {
-        let ncTypeReq = {}
-        ncTypeReq.ncTypePk = this.ncType.ncTypePk? this.ncType.ncTypePk : 0;
-        ncTypeReq.typeCode = this.ncType.typeCode;
-        ncTypeReq.typeRev = this.ncType.typeRev;
-        ncTypeReq.businessUnit = this.ncType.businessUnit;
-        for(var prop in this.ncType){
-            if(this.ncType[prop] != this.originalNcType[prop] ){
-                ncTypeReq[prop] = this.ncType[prop];
+    getSaveDMTypeReqDto() {
+        let dmTypeReq = {}
+        dmTypeReq.dmTypePk = this.dmType.dmTypePk? this.dmType.dmTypePk : 0;
+        dmTypeReq.typeCode = this.dmType.typeCode;
+        dmTypeReq.typeRev = this.dmType.typeRev;
+        dmTypeReq.businessUnit = this.dmType.businessUnit;
+        for(var prop in this.dmType){
+            if(this.dmType[prop] != this.originalDMType[prop] ){
+                dmTypeReq[prop] = this.dmType[prop];
             }
         }
         let params = {
-            ncType : ncTypeReq,
-            newNcType: ncTypeReq.ncTypePk? false: true
+            dmType : dmTypeReq,
+            newDMType: dmTypeReq.dmTypePk? false: true
         }
         return params;
     }
     
-    saveNcTypeCallback( savedNcType, newNcType ) {
-        this.ncType = savedNcType;
-        if ( !newNcType ) {
-            this.ncTypeListGridData[this.currentRecordIndex] = savedNcType;
+    saveDMTypeCallback( savedDMType, newDMType ) {
+        this.dmType = savedDMType;
+        if ( !newDMType ) {
+            this.dmTypeListGridData[this.currentRecordIndex] = savedDMType;
         } else {
-            this.ncTypeListGridData.push( savedNcType );
-            this.currentRecordIndex = this.ncTypeListGridData.length - 1;
+            this.dmTypeListGridData.push( savedDMType );
+            this.currentRecordIndex = this.dmTypeListGridData.length - 1;
         }
         this.createNewDisable = false;
         this.deleteDisable = false;

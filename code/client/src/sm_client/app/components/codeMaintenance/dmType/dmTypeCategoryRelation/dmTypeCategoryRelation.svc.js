@@ -6,12 +6,12 @@ class dmTypeCategoryRelationService {
         this.dataService = dataService;
     }
 
-    getNcTypeCaRelation (params) {
-        return this.dataService.getNcTypeCaRelation( params ).then( result => result.data );
+    getDMTypeCaRelation (params) {
+        return this.dataService.getDMTypeCaRelation( params ).then( result => result.data );
     }
 
-    updateNcTypeCaRelation (params) {
-        return this.dataService.updateNcTypeCaRelation( params ).then( result => result.data );
+    updateDMTypeCaRelation (params) {
+        return this.dataService.updateDMTypeCaRelation( params ).then( result => result.data );
     }
 
     getDMTypeCategoryRelationGridColumns ( lang ) {

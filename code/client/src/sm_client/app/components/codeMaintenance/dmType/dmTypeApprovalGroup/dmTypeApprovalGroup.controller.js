@@ -2,11 +2,11 @@
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
-import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetRowIndexByKey, gridDeleteRow } from '../../../../grid/grid.controller';
-import { openDispositionCodeFindForm } from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm.controller';
-import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
-import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
+import { openDispositionCodeFindForm } from '../../../common/dispositionCodeFindForm/dispositionCodeFindForm.controller';
+import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class dmTypeApprovalGroupController extends dmTypeController {
     constructor(dmTypeApprovalGroupService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, $compile){
@@ -20,10 +20,10 @@ class dmTypeApprovalGroupController extends dmTypeController {
         this.vari = this.dataService.returnLanguage();
         this.$compile = $compile;
 
-        this.approvalGroupNcTypeListGridContainer = this.enums.APPROVAL_GROUP_NC_TYPE_LIST_GRID_CONTAINER;
-        this.approvalGroupNcTypeListGenericName = this.enums.APPROVAL_GROUP_NC_TYPE_LIST_GRID_GENERIC_NAME;
-        this.approvalGroupNcTypeList = [];
-        this.approvalGroupNcTypeListGridConfig = null;
+        this.approvalGroupDMTypeListGridContainer = this.enums.APPROVAL_GROUP_NC_TYPE_LIST_GRID_CONTAINER;
+        this.approvalGroupDMTypeListGenericName = this.enums.APPROVAL_GROUP_NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.approvalGroupDMTypeList = [];
+        this.approvalGroupDMTypeListGridConfig = null;
         this.selectedRelationIndex = 0;
         this.newRecIndex = 0;
         this.isGridDataModified = false;
@@ -32,28 +32,28 @@ class dmTypeApprovalGroupController extends dmTypeController {
 
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-            self.approvalGroupNcTypeListGridConfig = self.approvalGetGridConfig( self );
+            self.approvalGroupDMTypeListGridConfig = self.approvalGetGridConfig( self );
         } );
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.selectedRelationIndex = 0;
             self.newRecIndex = 0;
             self.isGridDataModified = false;
-            self.loadGridData(self.domain.ncType);
+            self.loadGridData(self.domain.dmType);
         } );
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.selectedRelationIndex = 0;
             self.newRecIndex = 0;
             self.isGridDataModified = false;
-            self.loadGridData(self.domain.ncType);
+            self.loadGridData(self.domain.dmType);
         } );
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.selectedRelationIndex = 0;
             self.newRecIndex = 0;
             self.isGridDataModified = false;
-            self.loadGridData(self.domain.ncType);
+            self.loadGridData(self.domain.dmType);
         } );
         
 
@@ -69,14 +69,14 @@ class dmTypeApprovalGroupController extends dmTypeController {
             self.dataLoading = false;
         }, 300 );
         if ( this.vari ) {
-            this.approvalGroupNcTypeListGridConfig = this.approvalGetGridConfig( this );
+            this.approvalGroupDMTypeListGridConfig = this.approvalGetGridConfig( this );
         } 
     }
 
     manageScreenAccess(){
         this.isScreenReadOnlyGrid = false;
         this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.isNcTypeModuleViewOnly()){
+        if(this.isDMTypeModuleViewOnly()){
             this.isScreenReadOnlyGrid = true;
             this.gridCanEdit = !this.isScreenReadOnlyGrid
         }
@@ -84,19 +84,19 @@ class dmTypeApprovalGroupController extends dmTypeController {
 
 
     getApprovalListData(){
-        if(this.domain.ncType && this.domain.ncType.typeCode){
+        if(this.domain.dmType && this.domain.dmType.typeCode){
             let params ={
-                typeCode:         this.domain.ncType.typeCode,
-                businessUnit:   this.domain.ncType.businessUnit
+                typeCode:         this.domain.dmType.typeCode,
+                businessUnit:   this.domain.dmType.businessUnit
             }
-            this.dmTypeApprovalGroupService.ncApprovalGroupByNcTypeList(params).then(data =>{
+            this.dmTypeApprovalGroupService.ncApprovalGroupByDMTypeList(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
                     angular.element("#apprWarningMess").modal("show");
                 }
                 else{
-                    this.approvalGroupNcTypeList = data.approvalGroupList ? data.approvalGroupList : [];
-                    this.orignalGridData = angular.copy(this.approvalGroupNcTypeList);
+                    this.approvalGroupDMTypeList = data.approvalGroupList ? data.approvalGroupList : [];
+                    this.orignalGridData = angular.copy(this.approvalGroupDMTypeList);
                 }
             })
         }
@@ -104,7 +104,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
 
     approvalGetGridConfig(self){
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getApprovalListColumn( this.vari[0], this.domain.ncType.enableApprovalRelation =="T" );
+        gridConfig.columns = this.getApprovalListColumn( this.vari[0], this.domain.dmType.enableApprovalRelation =="T" );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -131,12 +131,12 @@ class dmTypeApprovalGroupController extends dmTypeController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e); 
-            var dataGrid = getGridInstance( self.approvalGroupNcTypeListGridContainer );
+            var dataGrid = getGridInstance( self.approvalGroupDMTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && !this.newRecIndex) {
                 self.selectedRelationIndex = 0;
                 e.component.selectRowsByIndexes( 0 );
-                getGridInstance(this.approvalGroupNcTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation =="T" );
+                getGridInstance(this.approvalGroupDMTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.dmType.enableApprovalRelation =="T" );
             } else {
                 e.component.selectRowsByIndexes(this.newRecIndex);
             }
@@ -155,7 +155,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
                     //     } else {
                     //         container.append(`${""} `);
                     //     }
-                    //     // if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
+                    //     // if (self.domain.dmType.businessUnit == self.userData.businessUnit) {
                     //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
                     //     // }
                     // };
@@ -172,7 +172,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
+                        if (self.domain.dmType.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -204,7 +204,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
+                        if (self.domain.dmType.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -240,8 +240,8 @@ class dmTypeApprovalGroupController extends dmTypeController {
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            let index = self.approvalGroupNcTypeList.indexOf(e.data);
-            if (index != self.selectedRelationIndex || this.domain.ncType.businessUnit != this.userData.businessUnit) {
+            let index = self.approvalGroupDMTypeList.indexOf(e.data);
+            if (index != self.selectedRelationIndex || this.domain.dmType.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             }
         };
@@ -262,10 +262,10 @@ class dmTypeApprovalGroupController extends dmTypeController {
                 e.component.columnOption("applyToWa", "allowEditing", true);
                 e.component.columnOption("asmntOrder", "allowEditing", true);
                 e.component.columnOption("applyToPopup", "allowEditing", true);
-                e.component.columnOption("locateCode", "allowEditing", this.domain.ncType.enableApprovalRelation == "T");
+                e.component.columnOption("locateCode", "allowEditing", this.domain.dmType.enableApprovalRelation == "T");
             }
             if ( self.isGridDataModified == false) {
-                self.newRecIndex = self.approvalGroupNcTypeList.indexOf(e.data);
+                self.newRecIndex = self.approvalGroupDMTypeList.indexOf(e.data);
                 e.component.selectRowsByIndexes(self.newRecIndex);
             } else {
                 e.cancel = true;
@@ -278,10 +278,10 @@ class dmTypeApprovalGroupController extends dmTypeController {
             if (self.isGridDataModified == false) {
                 let data =  e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
                 if(data){
-                    self.selectedRelationIndex = self.approvalGroupNcTypeList.indexOf(data);
+                    self.selectedRelationIndex = self.approvalGroupDMTypeList.indexOf(data);
                 }
                 else{
-                    self.selectedRelationIndex = self.approvalGroupNcTypeList.length-1;
+                    self.selectedRelationIndex = self.approvalGroupDMTypeList.length-1;
                 }
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
@@ -305,11 +305,11 @@ class dmTypeApprovalGroupController extends dmTypeController {
                 e.cancel = defer.promise();
             // }
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.approvalGroupNcTypeListGridContainer, self.approvalGroupNcTypeListGenericName );
+        gridConfig.stateStoring = initGridStateStoring( self, self.approvalGroupDMTypeListGridContainer, self.approvalGroupDMTypeListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.approvalGroupNcTypeListGridContainer, self.approvalGroupNcTypeListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.approvalGroupDMTypeListGridContainer, self.approvalGroupDMTypeListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.approvalGroupNcTypeList );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.approvalGroupDMTypeList );
         };
         return gridConfig;
     }
@@ -389,21 +389,21 @@ class dmTypeApprovalGroupController extends dmTypeController {
     }
 
     cancelChange(){
-        this.approvalGroupNcTypeList = angular.copy(this.orignalGridData);
-        getGridInstance(this.approvalGroupNcTypeListGridContainer).refresh();
+        this.approvalGroupDMTypeList = angular.copy(this.orignalGridData);
+        getGridInstance(this.approvalGroupDMTypeListGridContainer).refresh();
         this.isGridDataModified = false;
     }
 
     addRow(){
         let row ={            
             "ncApprovalsPk":        0,
-            "ncType":               this.domain.ncType.typeCode,
+            "dmType":               this.domain.dmType.typeCode,
             "approvalGroup":        "",
             "disposition":          "",
             "asmntOrder":           null,
             "applyToWa":            "T",
             "applyToPopup":         "F",
-            "businessUnit":         this.domain.ncType.businessUnit,
+            "businessUnit":         this.domain.dmType.businessUnit,
             "locateCode":           "",
             "dateModified":         null,
             "whoModified":          this.userData.loginId,
@@ -411,10 +411,10 @@ class dmTypeApprovalGroupController extends dmTypeController {
             "isEdited":             "F",
             "isDelete":             "F"
         }
-        this.approvalGroupNcTypeList.push(row);
-        this.selectedRelationIndex = this.approvalGroupNcTypeList.length - 1;
+        this.approvalGroupDMTypeList.push(row);
+        this.selectedRelationIndex = this.approvalGroupDMTypeList.length - 1;
         this.newRecIndex = this.selectedRelationIndex;
-        let dataGrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
+        let dataGrid = getGridInstance(this.approvalGroupDMTypeListGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
         this.dataChangedInGrid();
 
@@ -422,26 +422,26 @@ class dmTypeApprovalGroupController extends dmTypeController {
 
     saveData () {
         let error = false;
-        for(let i = 0;i<this.approvalGroupNcTypeList.length;i++){
-            if(!this.approvalGroupNcTypeList[i].disposition){
+        for(let i = 0;i<this.approvalGroupDMTypeList.length;i++){
+            if(!this.approvalGroupDMTypeList[i].disposition){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION
                 angular.element( "#apprWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
-            else if(!this.approvalGroupNcTypeList[i].approvalGroup){
+            else if(!this.approvalGroupDMTypeList[i].approvalGroup){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP
                 angular.element( "#apprWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
-            else if(this.approvalGroupNcTypeList[i].applyToWa != "T" && this.approvalGroupNcTypeList[i].applyToWa != "F"){
+            else if(this.approvalGroupDMTypeList[i].applyToWa != "T" && this.approvalGroupDMTypeList[i].applyToWa != "F"){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPLY_TO_WA
                 angular.element( "#apprWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
-            else if(this.approvalGroupNcTypeList[i].asmtOrder == 0 || this.approvalGroupNcTypeList[i].asmtOrder <0 ){
+            else if(this.approvalGroupDMTypeList[i].asmtOrder == 0 || this.approvalGroupDMTypeList[i].asmtOrder <0 ){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_POSITIVE_ASMNT_ORDER
                 angular.element( "#apprWarningMess" ).modal( "show" );
                 error = true;
@@ -449,10 +449,10 @@ class dmTypeApprovalGroupController extends dmTypeController {
             }
         }
         if(!error){
-            for(let i = 0;i<this.approvalGroupNcTypeList.length && !error;i++){
-                for(let j =0;j<this.orignalGridData.length && this.approvalGroupNcTypeList[i].isEdited == "T" && !error;j++){
-                    if(this.domain.ncType.enableApprovalRelation =="T"){
-                        if( this.orignalGridData[j].disposition == this.approvalGroupNcTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.approvalGroupNcTypeList[i].approvalGroup &&  this.orignalGridData[j].locateCode == this.approvalGroupNcTypeList[i].locateCode){
+            for(let i = 0;i<this.approvalGroupDMTypeList.length && !error;i++){
+                for(let j =0;j<this.orignalGridData.length && this.approvalGroupDMTypeList[i].isEdited == "T" && !error;j++){
+                    if(this.domain.dmType.enableApprovalRelation =="T"){
+                        if( this.orignalGridData[j].disposition == this.approvalGroupDMTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.approvalGroupDMTypeList[i].approvalGroup &&  this.orignalGridData[j].locateCode == this.approvalGroupDMTypeList[i].locateCode){
                             this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
                             angular.element( "#apprWarningMess" ).modal( "show" );
                             error = true;
@@ -460,7 +460,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
                         }
                     }
                     else{
-                        if( this.orignalGridData[j].disposition == this.approvalGroupNcTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.approvalGroupNcTypeList[i].approvalGroup){
+                        if( this.orignalGridData[j].disposition == this.approvalGroupDMTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.approvalGroupDMTypeList[i].approvalGroup){
                             this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
                             angular.element( "#apprWarningMess" ).modal( "show" );
                             error = true;
@@ -472,9 +472,9 @@ class dmTypeApprovalGroupController extends dmTypeController {
         }
         if(!error){
             let params = {
-                ncApprovalsList: this.approvalGroupNcTypeList,
-                businessUnit: this.domain.ncType.businessUnit,
-                typeCode: this.domain.ncType.typeCode
+                ncApprovalsList: this.approvalGroupDMTypeList,
+                businessUnit: this.domain.dmType.businessUnit,
+                typeCode: this.domain.dmType.typeCode
             };
             this.dmTypeApprovalGroupService.createUpdateDeleteNcApproval( params ).then( data =>{
                 $log.info( 'Received: ', data );
@@ -496,7 +496,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
                     angular.element( "#apprWarningMess" ).modal( "show" );
                 } else {
                     this.getApprovalListData();
-                    getGridInstance( this.approvalGroupNcTypeListGridContainer ).refresh();
+                    getGridInstance( this.approvalGroupDMTypeListGridContainer ).refresh();
                     this.isGridDataModified = false;
                 }
             } );
@@ -504,15 +504,15 @@ class dmTypeApprovalGroupController extends dmTypeController {
     }
 
     deleteData () {
-        let dataGrid = getGridInstance( this.approvalGroupNcTypeListGridContainer );
+        let dataGrid = getGridInstance( this.approvalGroupDMTypeListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows ) {
             let rowKeys = dataGrid.getSelectedRowKeys();
             let self = this;
             angular.forEach( rowKeys, ( row ) => {
                 $log.info( 'clickDelete row', row );
-                let rIndex = gridGetRowIndexByKey( self.approvalGroupNcTypeListGridContainer, row );
-                gridDeleteRow( self.approvalGroupNcTypeListGridContainer, rIndex );
+                let rIndex = gridGetRowIndexByKey( self.approvalGroupDMTypeListGridContainer, row );
+                gridDeleteRow( self.approvalGroupDMTypeListGridContainer, rIndex );
             } );
         }
     }
@@ -524,8 +524,8 @@ class dmTypeApprovalGroupController extends dmTypeController {
             apprGrpArray.push(row);
             let params = {
                 ncApprovalsList: apprGrpArray,
-                businessUnit: this.domain.ncType.businessUnit,
-                typeCode: this.domain.ncType.typeCode
+                businessUnit: this.domain.dmType.businessUnit,
+                typeCode: this.domain.dmType.typeCode
             };
             this.dmTypeApprovalGroupService.createUpdateDeleteNcApproval( params ).then( data =>{
                 if ( data.message ) {
@@ -535,7 +535,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
                     e.cancel();
                 } else {
                     defer.resolve();
-                    this.orignalGridData.splice( gridGetRowIndexByKey( this.approvalGroupNcTypeListGridContainer, row), 1 );
+                    this.orignalGridData.splice( gridGetRowIndexByKey( this.approvalGroupDMTypeListGridContainer, row), 1 );
                 }
             } );
         } else {
@@ -546,7 +546,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
 
     openGridDispositionCode(index){
         if(!this.isScreenReadOnlyGrid){
-            let datagrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
+            let datagrid = getGridInstance(this.approvalGroupDMTypeListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             angular.element("#dispositionCodeQuery").modal("show");
             openDispositionCodeFindForm(this);
@@ -563,8 +563,8 @@ class dmTypeApprovalGroupController extends dmTypeController {
     }
 
     openLocationCodeFindForm(index){
-        if(this.domain.ncType.enableApprovalRelation =="T" && !this.isScreenReadOnlyGrid){
-            let datagrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
+        if(this.domain.dmType.enableApprovalRelation =="T" && !this.isScreenReadOnlyGrid){
+            let datagrid = getGridInstance(this.approvalGroupDMTypeListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             let params ={
                 moduleType: "NC"
@@ -585,7 +585,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
 
     openGridPersonApprovalGroupModal(index){
         if(!this.isScreenReadOnlyGrid){
-            let datagrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
+            let datagrid = getGridInstance(this.approvalGroupDMTypeListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             openPersonApprovalGroupModal(this, "NC_TYPE_APPR", true);
         }
@@ -600,8 +600,8 @@ class dmTypeApprovalGroupController extends dmTypeController {
     }
     
     locationChange(){
-        getGridInstance(this.approvalGroupNcTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation =="T" );
-        getGridInstance(this.approvalGroupNcTypeListGridContainer).refresh()
+        getGridInstance(this.approvalGroupDMTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.dmType.enableApprovalRelation =="T" );
+        getGridInstance(this.approvalGroupDMTypeListGridContainer).refresh()
     }
 
     cleanup ( eventType, event ) {

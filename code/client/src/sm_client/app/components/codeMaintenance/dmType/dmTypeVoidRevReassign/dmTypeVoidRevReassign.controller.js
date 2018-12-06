@@ -36,7 +36,7 @@ class dmTypeVoidRevReassignController extends dmTypeController {
 
     manageScreenAccess(){
         this.screenIsViewOnly= false;
-        if(this.isNcTypeModuleViewOnly()){
+        if(this.isDMTypeModuleViewOnly()){
             this.screenIsViewOnly = true;
         }
     }

@@ -37,14 +37,14 @@ class DMTaskCodeQueryController extends DMTaskCodeController {
             businessUnit: this.userData.businessUnit,
             taskPlanCompletion: this.domain.queryData.appliesToDM
         };
-        this.dataService.getTaskCodeList( params )
+        this.dataService.getDmTaskCodeList( params )
             .then( data => {
                 $log.info( 'getTaskCodeList: ', data );
                 if ( data.data.message ) {
                     this.scope.$emit("SET_WARNING_MESS",data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData = data.data.taskRecordList;
+                    this.domain.originalGridData = data.data.dmTaskCodeList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.$state.go('app.dmtaskcode.dmtaskcodelist');

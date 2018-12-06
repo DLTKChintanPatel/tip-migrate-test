@@ -1,16 +1,16 @@
 // LINT_TAG BF87A6B82E4612777F1BC53B2F3F1FB49A56330616D413BE02BB13D729AC2055
 'use strict';
 import $log from 'hlog';
-import ncTypeSetupController from '../../ncTypeSetup.controller';
+import dmTypeSetupController from '../../dmTypeSetup.controller';
 
-class ncTypeSetupIntegrationTypeController extends ncTypeSetupController {
-    constructor(ncTypeSetupIntegrationTypeService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
-        super('ncTypeSetupIntegrationType', dataService, nctypesetupdomain, ncTypeSetupIntegrationTypeService, $state, $stateParams, $q, $scope, $timeout);
+class dmTypeIntegrationController extends dmTypeSetupController {
+    constructor(dmTypeIntegrationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout){
+        super('dmTypeIntegration', dataService, dmtypedomain, dmTypeIntegrationService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
-        this.domain = nctypesetupdomain;
-        this.ncTypeSetupIntegrationTypeService = ncTypeSetupIntegrationTypeService;
+        this.domain = dmtypedomain;
+        this.dmTypeIntegrationService = dmTypeIntegrationService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
@@ -36,7 +36,7 @@ class ncTypeSetupIntegrationTypeController extends ncTypeSetupController {
 
     manageScreenAccess(){
         this.screenIsViewOnly= false;
-        if(this.isNcTypeModuleViewOnly()){
+        if(this.isDMTypeModuleViewOnly()){
             this.screenIsViewOnly = true;
         }
     }
@@ -69,4 +69,4 @@ class ncTypeSetupIntegrationTypeController extends ncTypeSetupController {
     }
 }
 
-export default ncTypeSetupIntegrationTypeController;
+export default dmTypeIntegrationController;

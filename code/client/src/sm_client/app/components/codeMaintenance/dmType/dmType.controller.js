@@ -5,7 +5,7 @@ import lodash from 'lodash';
 import ComponentController from '../../../components.controller';
 import GridController from '../../../grid/grid.controller';
 
-class NcTypeSetupController extends ComponentController {
+class DMTypeController extends ComponentController {
     constructor ( name, dataService, dmtypedomain, dmtypeservice, $state, $stateParams, $q, $scope, $timeout ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = dmtypedomain;
@@ -40,48 +40,48 @@ class NcTypeSetupController extends ComponentController {
 
     // save data
     saveData(){
-        let ncTypeReq = {}
-        this.setCommentTextInReqObj(ncTypeReq)
+        let dmTypeReq = {}
+        this.setCommentTextInReqObj(dmTypeReq)
         // this.ncscope.$broadcast('SAVE_DATA');
         
-        if( !this.domain.ncType.ncTypePk){
-            if(!this.domain.ncType.typeCode || this.domain.ncType.typeCode.length < 2){
+        if( !this.domain.dmType.dmTypePk){
+            if(!this.domain.dmType.typeCode || this.domain.dmType.typeCode.length < 2){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_NC_TYPE;
                 angular.element("#parentWarningMess").modal("show")
                 this.preventWarningMessageClickOk = function(){ 
                     setTimeout( function () {
-                        $("#ncTypeFld").focus();
+                        $("#dmTypeFld").focus();
                 }, 300 );}
                 return;
             }
             else if(!this.validateDispositionForce()){
                 return;
             }
-            ncTypeReq = this.domain.ncType
-            ncTypeReq.ncTypePk = this.domain.ncType.ncTypePk? this.domain.ncType.ncTypePk : 0;
+            dmTypeReq = this.domain.dmType
+            dmTypeReq.dmTypePk = this.domain.dmType.dmTypePk? this.domain.dmType.dmTypePk : 0;
         }
         else{
             if(!this.validateDispositionForce()){
                 return;
             }
-            ncTypeReq.ncTypePk = this.domain.ncType.ncTypePk? this.domain.ncType.ncTypePk : 0;
-            ncTypeReq.typeCode = this.domain.ncType.typeCode;
-            ncTypeReq.typeRev = this.domain.ncType.typeRev;
-            ncTypeReq.businessUnit = this.domain.ncType.businessUnit;
-            for(var prop in this.domain.ncType){
-                if(this.domain.ncType[prop] != this.domain.originalNcType[prop] ){
-                    ncTypeReq[prop] = this.domain.ncType[prop];
+            dmTypeReq.dmTypePk = this.domain.dmType.dmTypePk? this.domain.dmType.dmTypePk : 0;
+            dmTypeReq.typeCode = this.domain.dmType.typeCode;
+            dmTypeReq.typeRev = this.domain.dmType.typeRev;
+            dmTypeReq.businessUnit = this.domain.dmType.businessUnit;
+            for(var prop in this.domain.dmType){
+                if(this.domain.dmType[prop] != this.domain.originalDMType[prop] ){
+                    dmTypeReq[prop] = this.domain.dmType[prop];
                 }
             }
         }
 
         let params = {
-            ncType :        ncTypeReq,
-            newNcType:      ncTypeReq.ncTypePk? false: true,
-            historyRecord:  (ncTypeReq.ncTypePk == 0 && ncTypeReq.typeRev > 0)? true:false,
+            dmType :        dmTypeReq,
+            newDMType:      dmTypeReq.dmTypePk? false: true,
+            historyRecord:  (dmTypeReq.dmTypePk == 0 && dmTypeReq.typeRev > 0)? true:false,
             useHistory:     this.useHistory
         }
-        this.dataService.saveOrUpdateNcType(params).then(data =>{
+        this.dataService.saveOrUpdateDMType(params).then(data =>{
             if(data.data.message == "NC_TYPE_EXIST"){
                 this.warningMessage = this.vari[0].NC_TYPE_EXIST;
                 angular.element("#parentWarningMess").modal("show")
@@ -90,8 +90,8 @@ class NcTypeSetupController extends ComponentController {
             else if(data.data.message == "NC_TYPE_HIST_EXIST"){
                 this.warningYesNoMessage = this.vari[0].NC_TYPE_HIST_EXIST;
                 angular.element("#warningMessYesNo").modal("show")
-                this.typeHist = data.data.ncTypeHist;
-                this.domain.ncType.typeRev = this.typeHist.typeRev;
+                this.typeHist = data.data.dmTypeHist;
+                this.domain.dmType.typeRev = this.typeHist.typeRev;
                 this.clickWarningYes = this.setHistoryToData;
                 this.clickWarningNo = this.saveData;
             }
@@ -101,18 +101,18 @@ class NcTypeSetupController extends ComponentController {
                 this.preventWarningMessageClickOk = null
             }
             else{
-                if(data.data.ncType){
+                if(data.data.dmType){
                     this.useHistory = false
-                    this.domain.ncType = data.data.ncType;
-                    this.domain.ncType.isCommentRevised = "F";
-                    this.domain.ncType.isAttachmentModified = "F";
-                    this.domain.ncType.commentText ="";
-                    this.domain.originalNcType = angular.copy(this.domain.ncType);
-                    if ( !params.newNcType ) {
-                        this.domain.ncTypeListGridData[this.domain.currentRecordIndex] = data.data.ncType;
+                    this.domain.dmType = data.data.dmType;
+                    this.domain.dmType.isCommentRevised = "F";
+                    this.domain.dmType.isAttachmentModified = "F";
+                    this.domain.dmType.commentText ="";
+                    this.domain.originalDMType = angular.copy(this.domain.dmType);
+                    if ( !params.newDMType ) {
+                        this.domain.dmTypeListGridData[this.domain.currentRecordIndex] = data.data.dmType;
                     } else {
-                        this.domain.ncTypeListGridData.push( data.data.ncType );
-                        this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
+                        this.domain.dmTypeListGridData.push( data.data.dmType );
+                        this.domain.currentRecordIndex = this.domain.dmTypeListGridData.length - 1;
                     }
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
@@ -123,32 +123,32 @@ class NcTypeSetupController extends ComponentController {
     }
     
     cancelData(){
-        this.domain.resetNcType();
+        this.domain.resetDMType();
         this.ncscope.$broadcast('CANCEL_DATA');
     }
 
-    createNewNcType(){
+    createNewDMType(){
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.$state.go( 'app.dmtype.dmtypeactivation.general', { "focus": "ncTypeFld" }, { "reload": 'app.dmtype.dmtypeactivation.general' });
+        this.$state.go( 'app.dmtype.dmtypeactivation.general', { "focus": "dmTypeFld" }, { "reload": 'app.dmtype.dmtypeactivation.general' });
     }
 
     deleteRecord(){
-        if(this.domain.ncType && this.domain.ncType.ncTypePk > 0){
+        if(this.domain.dmType && this.domain.dmType.dmTypePk > 0){
             this.warningYesNoMessage = this.vari[0].DELETE_RECORD
             angular.element( "#warningMessYesNo" ).modal( "show" );
-            this.clickWarningYes = this.deleteNcType
+            this.clickWarningYes = this.deleteDMType
             this.clickWarningNo = null
         }
     }
 
-    deleteNcType(){
+    deleteDMType(){
         // this.ncscope.$broadcast('DELETE_NC_TYPE');
         let params ={
-            businessUnit:   this.domain.ncType.businessUnit,
-            typeCode:       this.domain.ncType.typeCode,
+            businessUnit:   this.domain.dmType.businessUnit,
+            typeCode:       this.domain.dmType.typeCode,
         }
-        this.dataService.deleteNcType(params).then(data =>{
+        this.dataService.deleteDMType(params).then(data =>{
             if(data.data.message){
                 if(data.data.message == "NC_TYPE_NOT_FOUND"){
                     this.warningMessage = this.vari[0][data.data.message]
@@ -165,13 +165,13 @@ class NcTypeSetupController extends ComponentController {
                 this.preventWarningMessageClickOk = null
             }
             else{
-                if ( this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0 ) {
-                    let rowIndex = this.domain.ncTypeListGridData.indexOf( this.domain.ncType );
+                if ( this.domain.dmTypeListGridData && this.domain.dmTypeListGridData.length > 0 ) {
+                    let rowIndex = this.domain.dmTypeListGridData.indexOf( this.domain.dmType );
                     if ( rowIndex > -1 ) {
-                        this.domain.ncTypeListGridData.splice( rowIndex, 1 );
+                        this.domain.dmTypeListGridData.splice( rowIndex, 1 );
                     }
-                    this.domain.ncType = null;
-                    this.$state.go( 'app.dmtype.dmtypenctypelist', {}, { "reload": 'app.dmtype.dmtypenctypelist' });
+                    this.domain.dmType = null;
+                    this.$state.go( 'app.dmtype.dmtypelist', {}, { "reload": 'app.dmtype.dmtypelist' });
                 }
             }
         })
@@ -206,9 +206,9 @@ class NcTypeSetupController extends ComponentController {
     }
 
     setRecord(record) {
-        this.domain.ncType = record;
-        this.domain.ncTypeOriginal = angular.copy(this.domain.ncType);
-        this.domain.originalNcType = angular.copy(this.domain.ncType);
+        this.domain.dmType = record;
+        this.domain.dmTypeOriginal = angular.copy(this.domain.dmType);
+        this.domain.originalDMType = angular.copy(this.domain.dmType);
         this.ncscope.$broadcast('RECORD_CHANGED');
     }
 
@@ -225,9 +225,9 @@ class NcTypeSetupController extends ComponentController {
     }
 
     getNcProcessReportTypeList(){
-        if(this.domain.ncType && this.domain.ncType.typeCode){
+        if(this.domain.dmType && this.domain.dmType.typeCode){
             let params = {
-                businessUnit: this.domain.ncType.businessUnit
+                businessUnit: this.domain.dmType.businessUnit
             }
             this.dataService.getNcProcessReportTypeRecordsList(params).then(data =>{
                 if(data.data.message){
@@ -247,9 +247,9 @@ class NcTypeSetupController extends ComponentController {
         this.saveData();
     }
 
-    isNcTypeModuleViewOnly(){
-        if(this.domain.ncType.ncTypePk != 0 && this.domain.saveDataDisable == true){
-            if(this.domain.accessType != "E" || this.domain.ncType.businessUnit != this.userData.businessUnit){
+    isDMTypeModuleViewOnly(){
+        if(this.domain.dmType.dmTypePk != 0 && this.domain.saveDataDisable == true){
+            if(this.domain.accessType != "E" || this.domain.dmType.businessUnit != this.userData.businessUnit){
                 this.domain.screenIsViewOnly = true;
                 this.domain.createNewDisable = true;
                 this.domain.deleteDisable = true;
@@ -286,10 +286,10 @@ class NcTypeSetupController extends ComponentController {
         }
     }
 
-    setCommentTextInReqObj(ncTypeReq){
-        ncTypeReq.isCommentRevised = this.domain.ncType.isCommentRevised;
-        if(this.domain.ncType && this.domain.ncType.isCommentRevised == "T"){
-            ncTypeReq.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.ncType.commentText);
+    setCommentTextInReqObj(dmTypeReq){
+        dmTypeReq.isCommentRevised = this.domain.dmType.isCommentRevised;
+        if(this.domain.dmType && this.domain.dmType.isCommentRevised == "T"){
+            dmTypeReq.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.dmType.commentText);
         }
     }
 
@@ -302,8 +302,8 @@ class NcTypeSetupController extends ComponentController {
     }
 
     validateDispositionForce(){
-        if(this.domain.ncType.fillDisNew == "T" || this.domain.ncType.fillDisWpd == "T" || 
-            this.domain.ncType.fillDisSpr == "T" || this.domain.ncType.fillDisWd == "T"){
+        if(this.domain.dmType.fillDisNew == "T" || this.domain.dmType.fillDisWpd == "T" || 
+            this.domain.dmType.fillDisSpr == "T" || this.domain.dmType.fillDisWd == "T"){
                 return true;
         }
         this.warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
@@ -315,4 +315,4 @@ class NcTypeSetupController extends ComponentController {
     }
 }
 
-export default NcTypeSetupController;
+export default DMTypeController;

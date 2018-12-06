@@ -100,7 +100,7 @@ class DMTaskCodeListController extends DMTaskCodeController {
             },
             {            
                 alignment: 'center',
-                dataField: 'businessUnit',
+                dataField: 'taskPlanCompletion',
                 caption: lang.TASK_COMPLETION
             },
             {            
