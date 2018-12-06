@@ -1,17 +1,15 @@
-// LINT_TAG 9F8409581843170DECD1A42D9590173DA145BEB04056E1C87AA731F2D9957171
+// LINT_TAG 47C61176D398C5D59611CD7DF95468E039C557967D4D01F24663DAB7A68342DB
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from '../../../grid/grid';
 import ipGlobalParamsValidationComponent from './ipGlobalParamsValidation.component';
 import ipGlobalParamsValidationService from './ipGlobalParamsValidation.svc';
 
 let ipGlobalParamsValidation = angular.module('ipGlobalParamsValidation', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','ngSanitize','app.common'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

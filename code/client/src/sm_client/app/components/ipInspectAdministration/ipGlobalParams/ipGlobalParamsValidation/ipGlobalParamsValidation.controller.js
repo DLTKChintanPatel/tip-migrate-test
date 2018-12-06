@@ -1,9 +1,7 @@
-// LINT_TAG 753CCB43DEA43DE71C4CB5880633D7024374B8D74909D22131725A88D30D532
+// LINT_TAG 9AF9E3887F806C35086B848B02916301D3818FBC5B15755FD4B81C21F60B7BB7
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class IpGlobalParamsValidationController extends IpGlobalParamsController {
     constructor(ipGlobalParamsValidationService, dataService, $state, ipglobalparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -40,7 +38,8 @@ class IpGlobalParamsValidationController extends IpGlobalParamsController {
             self.vari = self.dataService.returnLanguage();
         } );
         
-
+        this.validationTypeArray = ["O","L","V","N"];
+        this.messageValidationArray = ["N","P","M"];
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
         //  });

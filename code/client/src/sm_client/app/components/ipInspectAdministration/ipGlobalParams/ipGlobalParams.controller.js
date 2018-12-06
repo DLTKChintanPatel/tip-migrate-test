@@ -1,4 +1,4 @@
-// LINT_TAG F1E6DF4346B3BCE8A6226E1DD8FFF5E7661ACAD0FAE1346E149D463F61B6A2E3
+// LINT_TAG D5E60C42D172929984A7CF033E0B1D4DF1D522ECBC8F124E837CF27A18B94C07
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -27,6 +27,29 @@ class IpGlobalParamsController extends ComponentController {
         // this.getRiSetup();
         // this.gridCanEdit = false
         // this.isCritCreated = false
+        this.getAqlSampleListByPlanCode();
+    }
+
+    getAqlSampleListByPlanCode () {
+        var deferred = this.$q.defer();
+        if ( this.domain.selectedListRow && this.domain.selectedListRow.sampMthdDflt && this.domain.selectedListRow.businessUnit ) {
+            let params = {
+                "businessUnit": this.domain.selectedListRow.businessUnit,
+                "planCode":     this.domain.selectedListRow.sampMthdDflt
+            };
+            this.dataService.getAqlSampleList( params ).then( data =>{
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
+                    deferred.reject();
+                } else {
+                    this.domain.aqlArrayList = [];
+                    this.domain.aqlArrayList =  data.data.aqlSampleList;
+                    deferred.resolve();
+                }
+            } );
+        }
+        return deferred.promise;
     }
 
 

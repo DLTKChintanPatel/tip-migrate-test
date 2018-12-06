@@ -1,17 +1,15 @@
-// LINT_TAG 9F8409581843170DECD1A42D9590173DA145BEB04056E1C87AA731F2D9957171
+// LINT_TAG CF72F29F2DC8040F3E797DB915940B1257641E8AA6EF93F028AF88E1BAFC6027
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from '../../../grid/grid';
 import ipGlobalParamsAutoSamplingComponent from './ipGlobalParamsAutoSampling.component';
 import ipGlobalParamsAutoSamplingService from './ipGlobalParamsAutoSampling.svc';
 
 let ipGlobalParamsAutoSampling = angular.module('ipGlobalParamsAutoSampling', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','ngSanitize','app.common'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

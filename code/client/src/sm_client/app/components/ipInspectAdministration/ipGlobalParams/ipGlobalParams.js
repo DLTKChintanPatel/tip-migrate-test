@@ -1,4 +1,4 @@
-// LINT_TAG F81EB885C7A49A0DD1C4383C5D9E560D14467356CA029119F83541BD816AC559
+// LINT_TAG 474C341A5FB69F466E4FB82518F6F5996C28F580CBA8677579A05556729A80BB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,7 +12,10 @@ import ipGlobalParamsService from './ipGlobalParams.svc';
 import ipGlobalParamsActivation from './ipGlobalParamsActivation/ipGlobalParamsActivation';
 import ipGlobalParamsHistory from './ipGlobalParamsHistory/ipGlobalParamsHistory';
 import ipGlobalParamsAutoSampling from './ipGlobalParamsAutoSampling/ipGlobalParamsAutoSampling';
-// import ipGlobalParamsReview from './ipGlobalParamsReview/ipGlobalParamsReview';
+import ipGlobalParamsValidation from './ipGlobalParamsValidation/ipGlobalParamsValidation';
+import ipGlobalParamsCriteria from './ipGlobalParamsCriteria/ipGlobalParamsCriteria';
+import ipGlobalParamsDefault from './ipGlobalParamsDefault/ipGlobalParamsDefault';
+import ipGlobalParamsComments from './ipGlobalParamsComments/ipGlobalParamsComments';
 import ipGlobalParamsDomain from './ipGlobalParams.domain';
 
 import 'angular-ui-sortable';
@@ -24,7 +27,10 @@ let ipGlobalParams = angular.module('app.ipglobalparams', [
     ipGlobalParamsActivation.name,
     ipGlobalParamsHistory.name,
     ipGlobalParamsAutoSampling.name,
-    // ipGlobalParamsUsage.name
+    ipGlobalParamsValidation.name,
+    ipGlobalParamsCriteria.name,
+    ipGlobalParamsDefault.name,
+    ipGlobalParamsComments.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

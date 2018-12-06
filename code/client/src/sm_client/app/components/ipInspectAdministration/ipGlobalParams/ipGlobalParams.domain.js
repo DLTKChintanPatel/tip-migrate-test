@@ -1,4 +1,4 @@
-// LINT_TAG F40ECB5F6870F62E31DDFC5DFD17CA55F3611948585CE80A40BF2E29E888C945
+// LINT_TAG 584E66A7CA31DFA15A21FC26AEAB6BCC8382AC6C402C854556168CE0543C5AC0
 'use strict';
 import $log from 'hlog';
 
@@ -61,6 +61,14 @@ class IpGlobalParamsDomain {
 
     dumpToLog () {
         $log.info( 'ipGlobalParamsDomain ', SC.get( this ) );
+    }
+
+    setScreenAccess(){
+        let isEditable = true;
+        if(!this.selectedListRow || this.selectedListRow.isActive != 'T' || this.accessType != 'E'){
+            isEditable = false;
+        }
+        return isEditable;
     }
 
     static factory () {

@@ -1,4 +1,4 @@
-// LINT_TAG 9F8409581843170DECD1A42D9590173DA145BEB04056E1C87AA731F2D9957171
+// LINT_TAG ABA2C48B45B35CDDBE603995E634639639CBE55557B872AE899A122EDEACB4A7
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,7 +11,7 @@ import ipGlobalParamsActivationComponent from './ipGlobalParamsActivation.compon
 import ipGlobalParamsActivationService from './ipGlobalParamsActivation.svc';
 
 let ipGlobalParamsActivation = angular.module('ipGlobalParamsActivation', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','ngSanitize','app.common'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
