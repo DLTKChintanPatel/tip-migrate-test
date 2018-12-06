@@ -1,4 +1,4 @@
-// LINT_TAG 7258A232662C2FFE4BA4BCF78A0FD443E0D67605BD82410A938EB798A01EB5CB
+// LINT_TAG 654FF4A775C29F84A5520F76D716416A83AE1B05FCB9B38EE65914856ED3A06C
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -140,27 +140,6 @@ class TraceableBOMUpperListController extends TraceableBOMController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.traceableBOMUpperListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-    }
-
-    loadTraceableConfiguration () {
-        const params = {
-            ulsn: this.domain.currentSelectedRecord.ulsn,
-            partNumber: this.domain.currentSelectedRecord.ulPartNumber,
-            rev: this.domain.currentSelectedRecord.ulRev,
-            businessUnit: this.userData.businessUnit
-        };
-
-        return this.traceableBOMUpperListService.getTraceableConfiguration(params).then(data => {
-            if (data.message) {
-                this.warningMessage = this.vari[0][data.message] || data.message;
-                angular.element('#traceableBOMUpperListWarningMessage').modal('show');
-            } else {
-                this.domain.currentTraceableBOMConfig = data;
-                Object.assign(this.domain.currentSelectedRecord, data.upperLevel);
-                this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
-                this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(data.lowerLevels);
-            }
-        });
     }
 }
 

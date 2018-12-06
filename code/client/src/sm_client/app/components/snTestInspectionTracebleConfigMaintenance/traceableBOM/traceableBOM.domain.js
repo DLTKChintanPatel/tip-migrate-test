@@ -1,4 +1,4 @@
-// LINT_TAG 75E5845C629199B721061E55CBCB87B669C8EF07DFEFA10FF50E4BB01337F2AB
+// LINT_TAG 6A72EF687F072DF16F5BC848DB52E2C5BAB6AC9B1516FEBCDDD7E46DA655394C
 'use strict';
 import $log from 'hlog';
 
@@ -22,14 +22,15 @@ class TraceableBOMDomain {
         this.traceableBOMUpperListGridData = [];
         this.query = {
             active: true
-        }
+        };
+        this.itemConfigRequired = null;
     }
 
     clearFlags() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
-        this.ulMemoTextEdited = false;
+        this.memoTextEdited = false;
     }
 
     dumpToLog () {
