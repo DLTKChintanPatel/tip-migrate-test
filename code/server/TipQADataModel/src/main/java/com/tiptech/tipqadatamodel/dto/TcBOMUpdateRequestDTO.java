@@ -24,14 +24,14 @@ public class TcBOMUpdateRequestDTO extends BaseRequestDTO{
     private SnBomUpper upper;
     private List<SnBomLower> lowerList;
     private String itemConfigRequired;
-    private boolean deleting;
+    private boolean rStatusToggle;
 
-    public boolean isDeleting() {
-        return deleting;
+    public boolean isrStatusToggle() {
+        return rStatusToggle;
     }
 
-    public void setDeleting(boolean deleting) {
-        this.deleting = deleting;
+    public void setrStatusToggle(boolean rStatusToggle) {
+        this.rStatusToggle = rStatusToggle;
     }
 
     public String getItemConfigRequired() {
