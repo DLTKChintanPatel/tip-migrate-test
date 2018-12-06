@@ -1341,15 +1341,34 @@ public class CommonCodeMaintService {
     public AssetStatusResponseDTO saveOrUpdateAssetStatusQueryScreen(AssetStatusRequestDTO req) throws Exception {
         AssetStatusResponseDTO response = new AssetStatusResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtStatus gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(), businessUnits);
+        GtStatus gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(),req.getStatus(), businessUnits);
         if (gtStatus != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_STATUS_CODE");
         } else {
             gtStatusDAO.saveOrUpdateAssetStatus(req, req.isIsNew());
-            response.setAssetStatus(gtStatusDAO.getAssetStatus(req.getGtStatusCode(), businessUnits));
+            response.setAssetStatus(gtStatusDAO.getAssetStatus(req.getGtStatusCode(),req.getStatus(), businessUnits));
         }
         return response;
     }
+    public AssetStatusResponseDTO deleteAssetLimitation(AssetStatusRequestDTO req)throws Exception{
+        AssetStatusResponseDTO response = new AssetStatusResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+         GtStatus gtStatus = null;
+        
+        if("I".equals(req.getStatus()))
+        gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(),"A",businessUnits);
+        else if("A".equals(req.getStatus()))
+        gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(),"I",businessUnits);
+        
+        if (gtStatus != null) {
+             gtStatus.setRStatus(req.getStatus());
+             gtStatusDAO.saveOrUpdateAssetStatus(req, req.isIsNew());
+        } else {
+            // msg
+        }
+        return response;
+    }
+
 
     public AssetLimitationResponseListDTO getAssetLimitation(AssetLimitationRequestDTO req) {
         AssetLimitationResponseListDTO response = new AssetLimitationResponseListDTO();

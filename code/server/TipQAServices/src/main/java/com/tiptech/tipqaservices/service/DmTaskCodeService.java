@@ -19,7 +19,10 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.DmTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTaskCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
@@ -60,13 +63,13 @@ public class DmTaskCodeService {
        
         if (gTaskCode == null) {
             gTaskCode = new GTaskCode();
-            gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), "TIP TECH MEMO TEXT", Long.MIN_VALUE));
+            gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getTaskPlanMtsn(), Long.MIN_VALUE));
             PropertyHelper.copyProperties(req, gTaskCode);
             isNew = true;
         } else {
                 gTaskCode.setTaskDesc(req.getTaskDesc());
                 gTaskCode.setTaskPlanCompletion(req.getTaskPlanCompletion());
-                gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), "TIP TECH MEMO TEXT", Long.MIN_VALUE));
+                gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getTaskPlanMtsn(), Long.MIN_VALUE));
                 updateInd = true;
             if (req.isIsDeleted()) {
                 if (req.getRStatus().equals("A")) {
@@ -119,16 +122,25 @@ public class DmTaskCodeService {
 
     public DmTaskCodeResponseDTO getDmTaskCode(DmTaskCodeRequestDTO req) {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
-
+        List<GTaskCode> finalTaskCodeList = new ArrayList<GTaskCode>();
+        
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         String rstat = req.getRStatus();
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";
         }
         List<GTaskCode> result = dmTaskCodeDAO.getDMTaskCode(buList, req.getTaskCode(), req.getTaskDesc(), req.getTaskPlanCompletion(), req.getAppliesToDM(), rstat);
-
-        response.setDmTaskCodeList(result);
-
+       int i = 0;
+        if(result.size()>0){
+            for(GTaskCode gTaskCodeObj:result){
+                gTaskCodeObj.setStringTaskPlanMtsn(getConvertedTextOfMemo("G", gTaskCodeObj.getBusinessUnit(), gTaskCodeObj.getTaskPlanMtsn(), gTaskCodeObj.getRStatus()));
+                finalTaskCodeList.add(gTaskCodeObj);
+            }
+        }
+        
+        
+        response.setDmTaskCodeList(finalTaskCodeList);
+        
         return response;
     }
 
@@ -150,6 +162,21 @@ public class DmTaskCodeService {
         List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCodeList();
         response.setDmTaskCodeList(dmTaskCodeList);
         return response;
+    }
+    
+    public String getConvertedTextOfMemo(String moduleType, String businessUnit, Long taskPlanMtsn, String RStatus) {
+        String memoText = "";
+        MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
+        MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
+        
+        memoRequestDTO.setModuleType(moduleType);
+        memoRequestDTO.setBusinessUnit(businessUnit);
+        memoRequestDTO.setMtsn(taskPlanMtsn);
+        memoRequestDTO.setrStatus(RStatus);
+        memoResponseDTO = memoService.getMemoText(memoRequestDTO, businessUnit, true);
+        memoText = memoResponseDTO.getText();
+        
+        return memoText;
     }
 
 }
