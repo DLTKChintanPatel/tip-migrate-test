@@ -1,4 +1,4 @@
-// LINT_TAG 13FB8BB0FA681FE7FDB777AFC07C95F34CA4AE27FB67951E1093958E00516C1B
+// LINT_TAG 1E7523A0B99F2EB2820C1BBAB5AE72D9FEDF5BCE589D896614234B7F8BAFFBC3
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -149,7 +149,12 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'defectCode' ) {
                     col.lookup = {
-                        "dataSource": self.domain.defectCodeList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.domain.defectCodeList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr": 'defectCode',
                         "displayExpr": 'defectCode'
                     };

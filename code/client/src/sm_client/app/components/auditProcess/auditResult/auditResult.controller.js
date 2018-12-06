@@ -1,4 +1,4 @@
-// LINT_TAG 6BE02F970CEA67002F7742AD40D6CDF9FBA3420A66A34BA381DA79F9B53CB3C9
+// LINT_TAG D88811E61972689C4C2ECFF8B2B850F860ADCE6E72AC447C4AA672291452F3CB
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -224,14 +224,24 @@ class AuditResultController extends AuditProcessController {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'amResult.pfCode') {
                     col.lookup = {
-                        dataSource: self1.auditCriteriaAndDetails.passFailCodesListDTO,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self1.auditCriteriaAndDetails.passFailCodesListDTO
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'pfCode',
                         displayExpr: 'pfCode'
                     }
                 }
                 if (col.dataField === 'amResult.operationStatus') {
                     col.lookup = {
-                        dataSource: self1.auditCriteriaAndDetails.gOperationStatusList,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self1.auditCriteriaAndDetails.gOperationStatusList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'statusCode',
                         displayExpr: 'statusCode'
                     }

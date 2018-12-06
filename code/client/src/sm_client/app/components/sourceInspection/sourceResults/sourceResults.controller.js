@@ -1,4 +1,4 @@
-// LINT_TAG 38E4916819E80BCFD4EE689A6F0F3AF0E11B56D22E592A1828374ED2145DDED5
+// LINT_TAG 3ED692F70E140453A955ADCB8B653329BD964E0CA832B2D5BEEB8FAF1522EEA0
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1867,7 +1867,12 @@ class SourceResultsController extends SourceInspectionController {
               $.each(columns, function (index, col) {
                     if (col.dataField === 'defectCode') {
                         col.lookup = {
-                            dataSource: self.defectCodes,
+                            dataSource: function (options) {
+                                var dataSourceConfiguration = {
+                                    store: self.defectCodes
+                                };
+                                return dataSourceConfiguration;
+                            },
                             valueExpr: 'defectCode',
                             displayExpr: 'defectCode'
                         }
@@ -1892,7 +1897,12 @@ class SourceResultsController extends SourceInspectionController {
                     }
                     if (col.dataField === 'operationStatus') {
                         col.lookup = {
-                            dataSource: self.operationStatus,
+                            dataSource: function (options) {
+                                var dataSourceConfiguration = {
+                                    store: self.operationStatus
+                                };
+                                return dataSourceConfiguration;
+                            },
                             valueExpr: 'statusCode',
                             displayExpr: 'statusCode'
                         }

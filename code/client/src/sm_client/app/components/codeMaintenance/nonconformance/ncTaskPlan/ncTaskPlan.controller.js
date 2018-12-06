@@ -1,4 +1,4 @@
-// LINT_TAG BDEA8560323EC23030E910CDEC49009466709E77A5919852E1F4EC34B7E3A3CE
+// LINT_TAG 2F877530772E18103D9DE0289F4DCF6812873E79FA1CF285F4091FD36B322FBF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -200,7 +200,12 @@ class NcTaskPlanController extends NonconformanceController {
                 if ( self1.ncType.consolidateTaskPlan == 'T' ) {
                     if ( col.dataField === 'ncLetter' ) {
                         col.lookup = {
-                            "dataSource":  self1.letterList,
+                            "dataSource": function (options) {
+                                var dataSourceConfiguration = {
+                                    store: self1.letterList
+                                };
+                                return dataSourceConfiguration;
+                            },
                             "valueExpr":   'letter',
                             "displayExpr": 'letter'
                         };

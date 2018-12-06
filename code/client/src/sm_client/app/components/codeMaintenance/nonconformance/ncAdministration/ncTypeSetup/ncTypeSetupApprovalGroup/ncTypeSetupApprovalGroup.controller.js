@@ -1,4 +1,4 @@
-// LINT_TAG 69FD7C6D80B743337A4E4C5482D5F1EE4619542C20405F021B48AEEB1344EEA6
+// LINT_TAG 8A02C5905A8852AC2D66C85EDD47CF5C665020D9DAD23BB3BCBCCF2989559031
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -160,7 +160,12 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                     //     // }
                     // };
                     col.lookup = {
-                        "dataSource": self.domain.dispositionCodeList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.domain.dispositionCodeList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr": 'disCode',
                         "displayExpr": 'disCode'
                     };

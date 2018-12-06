@@ -1,4 +1,4 @@
-// LINT_TAG 7A692741E6DE945B1BFE4D63AEF98749C41135ACE401A5720274A3DC28E3931B
+// LINT_TAG 89ACDDF6ABD5A83361BF30C51697113BAC6D798D536A8B86B3FCF869115934DC
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -217,14 +217,24 @@ class IpInspectInspectController extends IpInspectController {
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'defectCode' ) {
                     col.lookup = {
-                        "dataSource":  self.inspectionData.defectCodeList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.inspectionData.defectCodeList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr":   'defectCode',
                         "displayExpr": 'defectCode'
                     };
                 }
                 if ( col.dataField === 'serialNumber' ) {
                     col.lookup = {
-                        "dataSource":  self.inspectionData.serialList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.inspectionData.serialList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr":   'serialNum',
                         "displayExpr": 'serialNum'
                     };

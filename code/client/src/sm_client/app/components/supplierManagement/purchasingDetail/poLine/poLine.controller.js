@@ -1,4 +1,4 @@
-// LINT_TAG F9ADAA662B9ABD6FD74C36C145D7F8596413A6B8BFA57A88D38B06F5A374EDE4
+// LINT_TAG 7849E668ABF551C78669AC0F94AB576799B62632F49BEEC387D21D47ED9BBDE5
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -151,7 +151,12 @@ class PoLineController extends PurchasingDetailController{
             $.each(columns, function (index, col) {
                 if (col.dataField === 'clauseCode') {
                     col.lookup = {
-                        dataSource: self.poLineService.clauseList,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.poLineService.clauseList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'clauseCode',
                         displayExpr: 'clauseCode'
                     }
