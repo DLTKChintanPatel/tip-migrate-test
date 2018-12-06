@@ -1840,6 +1840,9 @@ public class TraceableConfigurationListService {
                     bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("AM", req.getBusinessUnit(), req.getUlMemoText(), bomUpperLevel.getUlBomMtsn()));
                 }
                 
+                //reset ulRev
+                bomUpperLevel.setUlRev(BigDecimal.ONE);
+                
                 //set lower level
                 List<SnBomLower> bomLowerList = new ArrayList<>();
                 for(SnBomLower temp : currentBom.getLowerLevels()){
@@ -1860,6 +1863,11 @@ public class TraceableConfigurationListService {
                     req.getUpper().setUlBomMtsn(memoService.saveMemoHtml("AM", req.getBusinessUnit(), req.getUlMemoText(), req.getUpper().getUlBomMtsn()));
                 }
                 itemDAO.updateTraceableBom(req.getUpper(), null, null);  
+            }
+            
+            if(StringHelper.isNullorEmpty(response.getMessage())){
+                TcBOMRequestDTO getRequest = new TcBOMRequestDTO(req.getUpper().getUlsn());
+                response = getTraceableBOM(getRequest);
             }
             
         } else if(req.isrStatusToggle()){
@@ -1897,6 +1905,11 @@ public class TraceableConfigurationListService {
                 //defered updateConfigFromBom 
                 itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, upperOld);
             }
+            
+            if(StringHelper.isNullorEmpty(response.getMessage())){
+                TcBOMRequestDTO getRequest = new TcBOMRequestDTO(req.getUpper().getUlsn());
+                response = getTraceableBOM(getRequest);
+            }
         } 
         return response;
     }
@@ -1932,6 +1945,7 @@ public class TraceableConfigurationListService {
         }
         for(int i = 0; i < bomLowerList.size(); i++){
             bomLowerList.get(i).setUlRev(bomUpperLevel.getUlRev());
+            bomLowerList.get(i).setBusinessUnit(userInfo.getBusinessUnit());
             if (bomLowerList.get(i).isMemoTextEdited()) {
                 bomLowerList.get(i).setLlCustMtsn(memoService.saveMemoHtml("AM", bomLowerList.get(i).getBusinessUnit(), bomLowerList.get(i).getMemoText(), bomLowerList.get(i).getLlCustMtsn()));
             }

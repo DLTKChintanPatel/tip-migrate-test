@@ -14,6 +14,18 @@ public class TcBOMRequestDTO extends BaseRequestDTO {
     private Long ulsn;
     private Long rev;
 
+    public TcBOMRequestDTO() {
+    }
+
+    public TcBOMRequestDTO(Long ulsn) {
+        this.ulsn = ulsn;
+    }
+
+    public TcBOMRequestDTO(Long ulsn, Long rev) {
+        this.ulsn = ulsn;
+        this.rev = rev;
+    }
+
     public Long getUlsn() {
         return ulsn;
     }
