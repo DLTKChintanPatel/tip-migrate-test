@@ -6541,3 +6541,4 @@ INSPECTION_CRITERIA = Inpsection Criteria
 DEFAULT_SAMPLE_METHOD = Default Sample Method
 CRITERIA_APPLIES_TO_INSP_TYPE = Criteria Applies to Inspection Type
 PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING = Please Enter a Machine Code before continuing
+INVALID_PART_NUMBER = Please enter a valid Part Number before continuing

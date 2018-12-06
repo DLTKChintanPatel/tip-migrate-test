@@ -1,4 +1,4 @@
-// LINT_TAG EB6CC86B763BA95E838EDD3D0EC961AE31C1E27602AFA266245A52F12F85A4DC
+// LINT_TAG F7F1C5F1A389549CCC695C53A4267A048F85FC62546E8BCC125E66207E1C2A43
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1905,11 +1905,11 @@ public class TraceableConfigurationListService {
         boolean isSuccessful = true;
         GItemMaster item = itemDAO.getItemMaster(req.getUpper().getUlPartNumber(), buList);
         if("F".equals(item.getConfigurationRequired()) && req.getLowerList() != null && req.getLowerList().size() > 0){
-            if(StringHelper.isNullorEmpty(req.getItemConfigRequired()) && "T".equals(req.getItemConfigRequired())){
+            if(!StringHelper.isNullorEmpty(req.getItemConfigRequired()) && "T".equals(req.getItemConfigRequired())){
                 //update item master
                 item.setConfigurationRequired("T");
                 itemDAO.saveOrUpdateItemMaster(item, false); 
-            } else if(StringHelper.isNullorEmpty(req.getItemConfigRequired()) && "F".equals(req.getItemConfigRequired())) {
+            } else if(!StringHelper.isNullorEmpty(req.getItemConfigRequired()) && "F".equals(req.getItemConfigRequired())) {
                 //return no action needed atm      
             } else {
                 response.setMessage("UPDATE_ITEM_MASTER_CONFIG_REQUIRED");
