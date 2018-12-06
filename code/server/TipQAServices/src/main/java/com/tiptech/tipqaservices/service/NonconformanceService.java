@@ -1,4 +1,4 @@
-// LINT_TAG 74C06FA1675B564D32EF487DC6B3AC6E293FC2D2094BE0293897B7105CB872F8
+// LINT_TAG AFA2A621E0EFF2C3C2EA1D4BE856F580A6374C193FA9B92A029C4806B54E12B8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2393,7 +2393,7 @@ public class NonconformanceService {
                 }
             }
         }else{
-            req.setMessage(PropertyUtil.getString("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK"));
+            req.setMessage(PropertyUtil.getString("NC_TYPE_CAN_NOT_BE_LEFT_BLANK"));
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 
@@ -4404,7 +4404,7 @@ public class NonconformanceService {
                 req.setNonconformance(ncRecord);
             }
         }else{
-            req.setMessage(PropertyUtil.getString("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK"));
+            req.setMessage(PropertyUtil.getString("NC_TYPE_CAN_NOT_BE_LEFT_BLANK"));
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 51B57ECF25B562B2AA6F10331550A314647930DC6EA2EC9845C0FD90D3ADC83D
+// LINT_TAG C3BB888837898E3477218A73B45D4A2114D4FD0F3CD4C8A2A4A4FACB0512E745
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -420,7 +420,7 @@ public class AuditService {
                 }
             }
         }else{
-            req.setMessage(PropertyUtil.getString("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK"));
+            req.setMessage(PropertyUtil.getString("AM_TYPE_CAN_NOT_BE_LEFT_BLANK"));
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } 
         
