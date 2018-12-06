@@ -1,4 +1,4 @@
-// LINT_TAG 6F8C4092254E8BAAE10B0E3F873EDDC0AD24E091A21293523BDCE6F53AD9B7F5
+// LINT_TAG 13B10DBEE9FC4E12D52AD3864DF3D8B12EB0A36EDDC58C955527A572689E93F3
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -149,7 +149,12 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'causeCode' ) {
                     col.lookup = {
-                        "dataSource": self.domain.causeCodeList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.domain.causeCodeList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr": 'causeCode',
                         "displayExpr": 'causeCode'
                     };

@@ -1,4 +1,4 @@
-// LINT_TAG B021B6441730F6D64A0DE20FA34EF79AA518138051337364418773A054420412
+// LINT_TAG 129BA40FAF475BEBAAFEF1F7B43849BE2FE34A626159BEB5BDEACB5E88600B41
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -389,7 +389,12 @@ class mdRoutingOpStepController extends mdRoutingController {
                 }
                 if ( col.dataField === 'operationCode' ) {
                     col.lookup = {
-                        "dataSource": self.operationCodes,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.operationCodes
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr":   'operationCode',
                         "displayExpr": 'operationCode'
                     };

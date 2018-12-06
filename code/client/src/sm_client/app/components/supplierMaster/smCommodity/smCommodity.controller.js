@@ -1,4 +1,4 @@
-// LINT_TAG CA5940326623D906F677447DDDA9B615A395E635CF114A0B6FDA4941686D2A9
+// LINT_TAG 92E69C480AF6D22957EDD8AC4C6E677084851DAAF99031AB682F9C6CAF1DA766
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -197,7 +197,12 @@ activate() {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'supplierStatus') {
                     col.lookup = {
-                        dataSource: self1.supplierStatusList1.supplierStatusCodes,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self1.supplierStatusList1.supplierStatusCodes
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'supplierStatus',
                         displayExpr: 'supplierStatus'
                     };
@@ -210,7 +215,12 @@ activate() {
                 }
                 if (col.dataField === 'commRefNum') {
                     col.lookup = {
-                        dataSource: self1.comodityCodeList,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self1.comodityCodeList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'commRefNum',
                         displayExpr: 'commRefNum'
                     };

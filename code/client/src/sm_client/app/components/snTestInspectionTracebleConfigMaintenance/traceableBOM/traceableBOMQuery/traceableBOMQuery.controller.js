@@ -1,4 +1,4 @@
-// LINT_TAG 2FBB2B75E9BCEEAC0CB4BB966EE077312EC44FD9D254388E8F9CD4E057F2529E
+// LINT_TAG 432C6022E16C6D0A458569279F0CC6FDC0BBC3131FF67C0B7BFC2E35CB6DC1EC
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -59,6 +59,7 @@ class TraceableBOMQueryController extends TraceableBOMController {
                     this.domain.traceableBOMUpperListGridData = [];
                 }
                 this.$state.go('app.traceablebom.traceablebomupperlist');
+                this.loadTraceableConfiguration();
             }
         })
     }

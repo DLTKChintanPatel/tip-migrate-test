@@ -1,3 +1,4 @@
+// LINT_TAG 597AE83C3B044886EF7574DCFFF373872718D5976EB5B0EF0841DD6C0A18D61D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -140,7 +141,12 @@ class CaTaskPlanController extends CorrectiveActionController {
                 if ( self.caData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA' ) {
                     if ( col.dataField === 'caLetter' ) {
                         col.lookup = {
-                            "dataSource":  self.letterList,
+                            "dataSource": function (options) {
+                                var dataSourceConfiguration = {
+                                    store: self.letterList
+                                };
+                                return dataSourceConfiguration;
+                            },
                             "valueExpr":   'letter',
                             "displayExpr": 'letter'
                         };

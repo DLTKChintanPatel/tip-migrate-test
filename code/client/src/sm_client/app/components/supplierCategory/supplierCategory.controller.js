@@ -1,4 +1,4 @@
-// LINT_TAG 10CB11DDC12433D1E8CE4BE68E25E30B77DD5F8CC3488810BDECBE275983EA90
+// LINT_TAG 8039D47680B7C8143B347F17734866DA7EB41991DCC3E8C65CF9B26B814038EB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -280,7 +280,12 @@ class SupplierCategoryController extends ComponentController {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'ncDisposition') {
                     col.lookup = {
-                        dataSource: scope.ncDispositionCodes,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: scope.ncDispositionCodes
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'disCode',
                         displayExpr: 'disCode'
                     }
@@ -781,7 +786,12 @@ class SupplierCategoryController extends ComponentController {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'qicCode') {
                     col.lookup = {
-                        dataSource: self.qualitativeQicCode,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.qualitativeQicCode
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'qicCode',
                         displayExpr: 'qicCode'
                     }

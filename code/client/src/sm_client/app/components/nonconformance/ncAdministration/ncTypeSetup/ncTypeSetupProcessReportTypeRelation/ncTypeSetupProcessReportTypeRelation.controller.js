@@ -1,4 +1,4 @@
-// LINT_TAG F4E3C617967C126F6A9244082CF67CBBE77C860A8D288ADDA667E5694E0398EF
+// LINT_TAG 7870A7E1529B7BA7F06DB0429AE77A0ACAFF1F459B66F41A026DD2C2624D680C
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -145,7 +145,12 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
             $.each( columns, function ( index, col ) {
                 if(col.dataField === 'ncRptType'){
                     col.lookup = {
-                        "dataSource": self.domain.processReportList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.domain.processReportList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr": 'ncRptType',
                         "displayExpr": 'ncRptType'
                     };
