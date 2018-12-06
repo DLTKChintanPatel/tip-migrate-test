@@ -72,6 +72,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
@@ -152,6 +153,8 @@ import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtCommToCritResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCommToCritResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
@@ -1814,5 +1817,33 @@ public class CommonCodeMaintController {
         return response;
     }
 
-
+    @RequestMapping(value = "/cm/getCommonRelation", method = RequestMethod.PUT)
+    public GtCommToCritResponseListDTO getCommonRelation(@RequestBody GtCommToCritRequestDTO req) {
+           GtCommToCritResponseListDTO response = null;
+        try {
+           if (req != null && req.validate()) {
+                response = commonCodeMaintService.getCommonRelation(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtCommToCritResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+   
+    @RequestMapping(value = "/cm/saveOrUpdateCommonRelation", method = RequestMethod.PUT)
+    public GtCommToCritResponseDTO  saveOrUpdateCommonRelation(@RequestBody GtCommToCritRequestDTO request) {
+        GtCommToCritResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateCommonRelation(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCommToCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
