@@ -22,6 +22,7 @@ public class GTaskCode extends DomainBase {
      private String businessUnit;
      private String appliesToDM;
      private String taskPlanCompletion;
+     private String stringTaskPlanMtsn;
 
     public GTaskCode() {
     }
@@ -36,7 +37,7 @@ public class GTaskCode extends DomainBase {
         this.appliesToDM = taskPlanCompletion;
         if(preventPriorTaskEditSeq == null) {}
     }
-    public GTaskCode(String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String RStatus, String businessUnit, String appliesToDM, String taskPlanCompletion) {
+    public GTaskCode(String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String RStatus, String businessUnit, String appliesToDM, String taskPlanCompletion, String stringTaskPlanMtsn) {
        this.taskCode = taskCode;
        this.taskDesc = taskDesc;
        this.taskPlanMtsn = taskPlanMtsn;
@@ -45,6 +46,7 @@ public class GTaskCode extends DomainBase {
        this.businessUnit = businessUnit;
        this.appliesToDM = appliesToDM;
        this.appliesToDM = taskPlanCompletion;
+       this.stringTaskPlanMtsn = stringTaskPlanMtsn;
     }
 
     
@@ -113,4 +115,12 @@ public class GTaskCode extends DomainBase {
         this.taskPlanCompletion = taskPlanCompletion;
     }
 
+    public String getStringTaskPlanMtsn() {
+        return stringTaskPlanMtsn;
+    }
+
+    public void setStringTaskPlanMtsn(String stringTaskPlanMtsn) {
+        this.stringTaskPlanMtsn = stringTaskPlanMtsn;
+    }
+    
 }
