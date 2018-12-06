@@ -349,6 +349,9 @@ class TraceableBOMController extends ComponentController {
                                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.domain.itemConfigRequired = 'T';
                                     return this.saveUpperLevelRecord();
+                                } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                                    this.domain.itemConfigRequired = 'F';
+                                    return this.saveUpperLevelRecord();
                                 }
                             });
                     } else {

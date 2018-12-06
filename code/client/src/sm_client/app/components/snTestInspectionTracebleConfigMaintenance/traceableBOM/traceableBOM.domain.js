@@ -31,6 +31,8 @@ class TraceableBOMDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.memoTextEdited = false;
+        this.itemConfigRequired = null;
+        this.modKeyData = false;
     }
 
     dumpToLog () {

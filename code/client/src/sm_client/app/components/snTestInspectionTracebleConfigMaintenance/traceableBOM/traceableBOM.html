@@ -287,7 +287,7 @@
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.ulPartNumber">
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartNumber">
                         <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);padding-top: 26px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                             <datalist id="partNumberMRUList">
@@ -299,13 +299,13 @@
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-6">
                         <label>{{vm.vari[0].DESIGN_REVISION}}</label>
-                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.ulPartRev">
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartRev">
                     </div>
                 </div>
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.workOrder">
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.workOrder">
                         <span ng-click="vm.openWorkOrderFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; left: calc(100% - 46px);padding-top: 26px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                             <datalist id="workOrderMRUList">
