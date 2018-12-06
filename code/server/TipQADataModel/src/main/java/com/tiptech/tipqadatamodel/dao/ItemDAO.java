@@ -1,4 +1,4 @@
-// LINT_TAG 80C545FB7D8415AFDBD99EF6F1E843DF33FB7A927454F5ECAF540A83B99DB321
+// LINT_TAG BB815D05BA7C6558EA337EC8861173167C2F575D97F12E13E0C8F3534118CF46
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2656,9 +2656,8 @@ public class ItemDAO extends BaseDAO {
     public void updateTraceableBom(SnBomUpper snUpperLevel, List<SnBomLower> snLowerLevel, SnBomUpper snUpperLevelOld) throws Exception  {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
         try {
-            
+            tx.setTimeout(10000);
             if(snUpperLevel.getUlsn() == 0){
                 ZNextId zNextIdSnUpperLevel = getNext("SN_BOM_UPPER", snUpperLevel.getBusinessUnit(), "ULSN");
                 snUpperLevel.setUlsn(zNextIdSnUpperLevel.getNextId());
@@ -2667,24 +2666,28 @@ public class ItemDAO extends BaseDAO {
             if(snUpperLevelOld != null){
                 snUpperLevelOld.setRStatus("I");
                 session.update(snUpperLevelOld);
+                session.flush();
             }
             session.save(snUpperLevel);
+            session.flush();
             if(snLowerLevel != null){
                 for(SnBomLower temp : snLowerLevel){
                     temp.setLlUlsn(snUpperLevel.getUlsn());
                     ZNextId zNextIdSnLowerLevel = getNext("SN_BOM_LOWER", temp.getBusinessUnit(), "LLSN");
                     temp.setLlsn(zNextIdSnLowerLevel.getNextId());
                     session.save(temp);
+                    session.flush();
                 }
             }
             
             tx.commit();
-            session.close();
         } catch (Exception e) {
             tx.rollback();
             session.close();
             throw e;
-        }                
+        } finally {
+            session.close();
+        }             
     }
     
     public List<SnBomUpper> getsnBomUpperLevelHist(Long ulsn, List<String> businessUnits) {
