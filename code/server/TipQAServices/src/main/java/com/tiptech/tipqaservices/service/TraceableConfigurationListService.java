@@ -1862,6 +1862,8 @@ public class TraceableConfigurationListService {
                 itemDAO.updateTraceableBom(req.getUpper(), null, null);  
             }
             
+        } else if(req.isDeleting()){
+            itemDAO.updateTraceableBom(null, null, req.getUpper());           
         } else {
             
             boolean checkConfigRequired = checkTcItemConfigurationRequired(req, response, buList);

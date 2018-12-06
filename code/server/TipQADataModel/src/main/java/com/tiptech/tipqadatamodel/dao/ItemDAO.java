@@ -2658,7 +2658,7 @@ public class ItemDAO extends BaseDAO {
         Transaction tx = session.beginTransaction();
         try {
             tx.setTimeout(10000);
-            if(snUpperLevel.getUlsn() == 0){
+            if(snUpperLevel != null && snUpperLevel.getUlsn() == 0){
                 ZNextId zNextIdSnUpperLevel = getNext("SN_BOM_UPPER", snUpperLevel.getBusinessUnit(), "ULSN");
                 snUpperLevel.setUlsn(zNextIdSnUpperLevel.getNextId());
             }
@@ -2668,15 +2668,17 @@ public class ItemDAO extends BaseDAO {
                 session.update(snUpperLevelOld);
                 session.flush();
             }
-            session.save(snUpperLevel);
-            session.flush();
-            if(snLowerLevel != null){
-                for(SnBomLower temp : snLowerLevel){
-                    temp.setLlUlsn(snUpperLevel.getUlsn());
-                    ZNextId zNextIdSnLowerLevel = getNext("SN_BOM_LOWER", temp.getBusinessUnit(), "LLSN");
-                    temp.setLlsn(zNextIdSnLowerLevel.getNextId());
-                    session.save(temp);
-                    session.flush();
+            if(snUpperLevel != null){
+                session.save(snUpperLevel);
+                session.flush();
+                if(snLowerLevel != null){
+                    for(SnBomLower temp : snLowerLevel){
+                        temp.setLlUlsn(snUpperLevel.getUlsn());
+                        ZNextId zNextIdSnLowerLevel = getNext("SN_BOM_LOWER", temp.getBusinessUnit(), "LLSN");
+                        temp.setLlsn(zNextIdSnLowerLevel.getNextId());
+                        session.save(temp);
+                        session.flush();
+                    }
                 }
             }
             

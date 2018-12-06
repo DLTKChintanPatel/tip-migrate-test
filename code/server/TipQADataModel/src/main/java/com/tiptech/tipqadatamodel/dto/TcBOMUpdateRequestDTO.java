@@ -24,6 +24,15 @@ public class TcBOMUpdateRequestDTO extends BaseRequestDTO{
     private SnBomUpper upper;
     private List<SnBomLower> lowerList;
     private String itemConfigRequired;
+    private boolean deleting;
+
+    public boolean isDeleting() {
+        return deleting;
+    }
+
+    public void setDeleting(boolean deleting) {
+        this.deleting = deleting;
+    }
 
     public String getItemConfigRequired() {
         return itemConfigRequired;
