@@ -8,7 +8,7 @@
                         <label ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                     </div>
                     <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.ncType.rNmbrValidate" ng-change="vm.domain.setEditedNcType('rNmbrValidate', vm.domain.ncType.rNmbrValidate);" ng-disabled="true" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.ncType.rNmbrValidate" ng-change="vm.domain.setEditedNcType('rNmbrValidate', vm.domain.ncType.rNmbrValidate);" ng-disabled="true" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -16,7 +16,7 @@
                         <label ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                     </div>
                     <div class="col-xs-3">
-                        <select class="form-control pull-right" ng-model="vm.domain.ncType.woValidate" ng-change="vm.domain.setEditedNcType('woValidate', vm.domain.ncType.woValidate);" ng-disabled="true" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.ncType.woValidate" ng-change="vm.domain.setEditedNcType('woValidate', vm.domain.ncType.woValidate);" ng-disabled="true" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -24,7 +24,7 @@
                         <label ng-attr-title="{{vm.vari[0].REQUIRE_MATCHING_PART}}">{{vm.vari[0].REQUIRE_MATCHING_PART}}</label>
                     </div>
                     <div class="col-xs-3">
-                        <select class="form-control pull-right" ng-model="vm.domain.ncType.forceMatchingPart" ng-change="vm.domain.setEditedNcType('forceMatchingPart', vm.domain.ncType.forceMatchingPart);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.ncType.forceMatchingPart" ng-change="vm.domain.setEditedNcType('forceMatchingPart', vm.domain.ncType.forceMatchingPart);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.nmpOptions"/>
                     </div>
                 </div>
             </fieldset>
@@ -39,7 +39,7 @@
                         <label ng-attr-title="{{vm.vari[0].VALIDATE_OP_CODE_STEP_ORDER}}">{{vm.vari[0].VALIDATE_OP_CODE_STEP_ORDER}}</label>
                     </div>
                     <div class="col-xs-3">
-                        <select class="form-control pull-right" ng-model="vm.domain.ncType.validateRouting" ng-change="vm.domain.setEditedNcType('validateRouting', vm.domain.ncType.validateRouting);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.ncType.validateRouting" ng-change="vm.domain.setEditedNcType('validateRouting', vm.domain.ncType.validateRouting);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.nmpOptions"/>
                     </div>
                 </div>
                 <div class="equal-margin">
@@ -58,7 +58,7 @@
                         <label ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REQUIRED_CLOSURE_COMMENTS}}</label>
                     </div>
                     <div class="col-xs-3">
-                        <select class="form-control pull-right" ng-model="vm.domain.ncType.mustEnterClosureComment" ng-change="vm.domain.setEditedNcType('mustEnterClosureComment', vm.domain.ncType.mustEnterClosureComment);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.ncType.mustEnterClosureComment" ng-change="vm.domain.setEditedNcType('mustEnterClosureComment', vm.domain.ncType.mustEnterClosureComment);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.nmpOptions"/>
                     </div>
                 </div>
                 <div class="equal-margin">
@@ -77,7 +77,7 @@
                         <label ng-attr-title="{{vm.vari[0].REQUIRED_NONCONFORMANCE_DESCRIPTION}}">{{vm.vari[0].REQUIRED_NONCONFORMANCE_DESCRIPTION}}</label>
                     </div>
                     <div class="col-xs-3">
-                        <select class="form-control pull-right" ng-model="vm.domain.ncType.mustEnterNonconformDesc" ng-change="vm.domain.setEditedNcType('mustEnterNonconformDesc', vm.domain.ncType.mustEnterClosureComment);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.ncType.mustEnterNonconformDesc" ng-change="vm.domain.setEditedNcType('mustEnterNonconformDesc', vm.domain.ncType.mustEnterClosureComment);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.nmpOptions"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -85,7 +85,7 @@
                         <label ng-attr-title="{{vm.vari[0].MUST_ENTER_INVESTIGATION}}">{{vm.vari[0].MUST_ENTER_INVESTIGATION}}</label>
                     </div>
                     <div class="col-xs-3">
-                        <select class="form-control pull-right" ng-model="vm.domain.ncType.mustEnterInvestigation" ng-change="vm.domain.setEditedNcType('mustEnterInvestigation', vm.domain.ncType.mustEnterInvestigation);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.ncType.mustEnterInvestigation" ng-change="vm.domain.setEditedNcType('mustEnterInvestigation', vm.domain.ncType.mustEnterInvestigation);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.nmpOptions"/>
                     </div>
                 </div>
             </fieldset>
@@ -98,7 +98,7 @@
                 <div class="row equal-margin">
                     <div class="col-xs-12">
                         <label ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</label>
-                        <select class="form-control pull-right" ng-model="vm.domain.ncType.validateOnSubassyAppliesTo" ng-change="vm.domain.setEditedNcType('validateOnSubassyAppliesTo', vm.domain.ncType.validateOnSubassyAppliesTo);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.cdbOptions"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.ncType.validateOnSubassyAppliesTo" ng-change="vm.domain.setEditedNcType('validateOnSubassyAppliesTo', vm.domain.ncType.validateOnSubassyAppliesTo);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.cdbOptions"/>
                         <label ng-attr-title="{{vm.vari[0].CREATE_DISPOSITION_BOTH}}">{{vm.vari[0].CREATE_DISPOSITION_BOTH}}</label>
                     </div>
                 </div>
@@ -107,7 +107,7 @@
                         <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-xs-3">
-                        <select class="form-control pull-right" ng-model="vm.domain.ncType.dispPnValidate" ng-disabled="true" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.ncType.dispPnValidate" ng-disabled="true" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -115,7 +115,7 @@
                         <label ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-xs-3">
-                        <select class="form-control pull-right" ng-model="vm.domain.ncType.dispSnValidate" ng-disabled="true" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.ncType.dispSnValidate" ng-disabled="true" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -123,7 +123,7 @@
                         <label ng-attr-title="{{vm.vari[0].REFERENCE_DESIGNATOR}}">{{vm.vari[0].REFERENCE_DESIGNATOR}}</label>
                     </div>
                     <div class="col-xs-3">
-                        <select class="form-control pull-right" ng-model="vm.domain.ncType.dispRefDesigValidate" ng-disabled="true" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.ncType.dispRefDesigValidate" ng-disabled="true" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
                     </div>
                 </div>
             </fieldset>
