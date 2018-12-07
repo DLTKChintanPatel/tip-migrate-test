@@ -1,4 +1,4 @@
-// LINT_TAG BB815D05BA7C6558EA337EC8861173167C2F575D97F12E13E0C8F3534118CF46
+// LINT_TAG A6F6DCB88F32B120DF97409C6713C32EBE74088B705025CCB1887CE3D6CB04C1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2629,13 +2629,13 @@ public class ItemDAO extends BaseDAO {
         return sql.toString();
     }
     
-    public SnBomUpper getBomUpper(long ulsn, Long rev, List<String> businessUnits) {
+    public SnBomUpper getBomUpper(long ulsn, BigDecimal rev, List<String> businessUnits) {
         Session session = sessionFactory.openSession();
         Criteria cr = session.createCriteria(SnBomUpper.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("ulsn", ulsn));
-        if(rev != null && rev > 0){
-           cr.add(Restrictions.eq("ulRev",  new BigDecimal(rev))); 
+        if(rev != null){
+           cr.add(Restrictions.eq("ulRev",  rev)); 
         } else {
             cr.add(Restrictions.eq("RStatus", "A")); 
         }
@@ -2653,30 +2653,36 @@ public class ItemDAO extends BaseDAO {
         return lower;
     }
     
-    public void updateTraceableBom(SnBomUpper snUpperLevel, List<SnBomLower> snLowerLevel, SnBomUpper snUpperLevelOld) throws Exception  {
+    public long updateTraceableBom(SnBomUpper snUpperLevel, List<SnBomLower> snLowerLevel, SnBomUpper snUpperLevelOld) throws Exception  {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
+        long ulsnReturn = 0;
         try {
             tx.setTimeout(10000);
-            if(snUpperLevel.getUlsn() == 0){
+            if(snUpperLevel != null && snUpperLevel.getUlsn() == 0){
                 ZNextId zNextIdSnUpperLevel = getNext("SN_BOM_UPPER", snUpperLevel.getBusinessUnit(), "ULSN");
                 snUpperLevel.setUlsn(zNextIdSnUpperLevel.getNextId());
+                ulsnReturn = zNextIdSnUpperLevel.getNextId();
             }
                 
             if(snUpperLevelOld != null){
-                snUpperLevelOld.setRStatus("I");
+                //moved to service so toggle is possible 
+                //snUpperLevelOld.setRStatus("I");
                 session.update(snUpperLevelOld);
                 session.flush();
             }
-            session.save(snUpperLevel);
-            session.flush();
-            if(snLowerLevel != null){
-                for(SnBomLower temp : snLowerLevel){
-                    temp.setLlUlsn(snUpperLevel.getUlsn());
-                    ZNextId zNextIdSnLowerLevel = getNext("SN_BOM_LOWER", temp.getBusinessUnit(), "LLSN");
-                    temp.setLlsn(zNextIdSnLowerLevel.getNextId());
-                    session.save(temp);
-                    session.flush();
+            if(snUpperLevel != null){
+                ulsnReturn = snUpperLevel.getUlsn();
+                session.save(snUpperLevel);
+                session.flush();
+                if(snLowerLevel != null){
+                    for(SnBomLower temp : snLowerLevel){
+                        temp.setLlUlsn(snUpperLevel.getUlsn());
+                        ZNextId zNextIdSnLowerLevel = getNext("SN_BOM_LOWER", temp.getBusinessUnit(), "LLSN");
+                        temp.setLlsn(zNextIdSnLowerLevel.getNextId());
+                        session.save(temp);
+                        session.flush();
+                    }
                 }
             }
             
@@ -2687,7 +2693,8 @@ public class ItemDAO extends BaseDAO {
             throw e;
         } finally {
             session.close();
-        }             
+        }   
+        return ulsnReturn;
     }
     
     public List<SnBomUpper> getsnBomUpperLevelHist(Long ulsn, List<String> businessUnits) {

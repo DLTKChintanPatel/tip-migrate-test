@@ -1,4 +1,4 @@
-// LINT_TAG A12160F0865A2530C5A62AB8BD980FBF03A99B8D8052C9FB6E03668C9115A661
+// LINT_TAG 5B5CCDFA389ED07E11FBFC17DB82883CB57CD321423E75F2516EA5F2E39E8504
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.RiCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
+import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
@@ -67,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.interfaces.SampleKeySelectIF;
@@ -210,6 +212,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private RiSetupDAO riSetupDAO;
+    
+    @Autowired
+    private RiToolUsageDAO riToolUsageDAO;
 
     @Autowired
     private RiTransactDAO riTransactDAO;
@@ -1452,6 +1457,7 @@ public class ReceivingInspectionService {
                     critRec.setActionCode(numRes.getActionCode());
                     critRec.setFindingCode(numRes.getFindingCode());
                     critRec.setRiNumResultPk(numRes.getRiNumResultPk());
+                    critRec.setNumCritType(numRes.getCritType());
 
                     recList.add(critRec);
                 }
@@ -3044,14 +3050,16 @@ public class ReceivingInspectionService {
         return response;
     }
     
-    public RICriteriaAuxResponseDTO getRiInspectAuxData(RICriteriaAuxRequestDTO req) {
+    public RICriteriaAuxResponseDTO getRiInspectAuxData(RICriteriaAuxRequestDTO req) throws Throwable {
         RICriteriaAuxResponseDTO response = new RICriteriaAuxResponseDTO();
         
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         
         List<GDefectCodes> dlist = defectCodesDAO.getDefectCodes("RI", buList);
-        
         response.setDefectCodes(dlist);
+        
+        List<RiToolUsageDTO> tlist = riToolUsageDAO.getRiToolUsage(req.getBusinessUnit(), req.getRisn());
+        response.setToolList(tlist);
         
         return response;
     }

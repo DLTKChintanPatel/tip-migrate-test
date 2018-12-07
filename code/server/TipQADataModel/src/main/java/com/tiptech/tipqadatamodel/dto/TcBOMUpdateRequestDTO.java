@@ -24,6 +24,15 @@ public class TcBOMUpdateRequestDTO extends BaseRequestDTO{
     private SnBomUpper upper;
     private List<SnBomLower> lowerList;
     private String itemConfigRequired;
+    private boolean rStatusToggle;
+
+    public boolean isrStatusToggle() {
+        return rStatusToggle;
+    }
+
+    public void setrStatusToggle(boolean rStatusToggle) {
+        this.rStatusToggle = rStatusToggle;
+    }
 
     public String getItemConfigRequired() {
         return itemConfigRequired;

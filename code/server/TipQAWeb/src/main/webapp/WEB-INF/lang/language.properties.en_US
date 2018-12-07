@@ -6522,8 +6522,11 @@ SEND_IP_TI_RULES_VIOLATION_EMAIL = Send IP - T/I Rules Violation Email
 SEND_SHOP_RULES_VIOLATION_EMAIL = Send Shop Rules Violation Email
 RI_EMAIL_RECIPIENT = RI Email Recipient
 IP_TI_EMAIL_RECIPIENT = IP - T/I Email Recipient
-SHOP_EMAIL_RECIPIENT = Shop Email RecipientREQUEST_PARAMS_MISSING = Request parameters are missing.OPTIONAL_COMMENTS_REASONS_FOR_CHANGE = Optional Comments / Reasons for Change
-UPDATE_ITEM_MASTER_CONFIG_REQUIRED = The Item Master record for this Upper Level Part Number %1% does not require a Traceable Configuration. \n\n Would you like to update this Item Master record to require a Traceable Configuration?NON_INSPECTION_VALIDATION_CODES = Non-Inspection Validation Codes
+SHOP_EMAIL_RECIPIENT = Shop Email Recipient
+REQUEST_PARAMS_MISSING = Request parameters are missing.
+OPTIONAL_COMMENTS_REASONS_FOR_CHANGE = Optional Comments / Reasons for Change
+UPDATE_ITEM_MASTER_CONFIG_REQUIRED = The Item Master record for this Upper Level Part Number %1% does not require a Traceable Configuration. \n\n Would you like to update this Item Master record to require a Traceable Configuration?
+NON_INSPECTION_VALIDATION_CODES = Non-Inspection Validation Codes
 TURN_OFF_USE_OF_PART_REVISION = Turn Off Use of Part Revision (Inspections, First Receipt, Skip Lot and Specific Criteria)
 SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL = Substitute Value to be Used When Part Number, Operation Code, or Process Code is Null
 VALIDATE_NUMBER_OF_TOOLS_ENTERED = Validate Number if Tools Entered 
@@ -6538,3 +6541,5 @@ REQUIRE_NEW_CRITERIA_TO_BE_SET_TO_READY_FOR_APPROVAL = Require New Criteria to b
 INSPECTION_CRITERIA = Inpsection Criteria
 DEFAULT_SAMPLE_METHOD = Default Sample Method
 CRITERIA_APPLIES_TO_INSP_TYPE = Criteria Applies to Inspection Type
+PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING = Please Enter a Machine Code before continuing
+INVALID_PART_NUMBER = Please enter a valid Part Number before continuing
