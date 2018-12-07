@@ -6378,7 +6378,7 @@ DATE_ROUTING_REVISED = Date Routing Revised
 WORK_ORDER_PRIORITY = Work Order Priority 
 WORK_ORDER_OFFSET = Work Order Offset
 ALW_CUR_INTR_CHK_SCR = Allow Current Interval to be Updated from the Check in Screen
-ALW_CUR_INTR_PM_SCR =_Allow Current Interval to be Updated from the PM Results Screen
+ALW_CUR_INTR_PM_SCR = Allow Current Interval to be Updated from the PM Results Screen
 ENTER_CATEGORY_CODE =  Please enter a Category Code before continuing.
 ENTER_CLASSIFICATION =  Please enter a Classification Code before continuing.DM_ESCALATION = DM Escalation
 ALLOW_DM_CATEGORY_DROPDOWN_SELECTION = Allow DM Categofy dropdown selection
@@ -6432,3 +6432,4 @@ DUPLICATE_STOCK_ROOM_CODE = A duplicate record already exists in the database. P
 OPERATION_NOT_POSSIBLE = Delete/Reactivate Operation Failed.
 DUPLICATE_TOOL_CRITICALITY_CODE = A duplicate record already exists in the database. Please re-enter.
 RECORD_UPDATED_SUCCESSFULLY = Record has been updated successfully.
+ENTER_INT_TYPE =  Please enter an Interval Type before continuing.
