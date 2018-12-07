@@ -2131,6 +2131,7 @@ public class CommonCodeMaintService {
 
             gtCommCritResponseDTO.setCritCode(cc.getCritCode());
             gtCommCritResponseDTO.setCritDesc(cc.getCritDesc());
+            gtCommCritResponseDTO.setBusinessUnit(cc.getBusinessUnit());
             
           commcritList.add(gtCommCritResponseDTO);
         }
