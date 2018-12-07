@@ -6401,6 +6401,7 @@ RECORD_SAVE = Record Inserted Successfully
 RECORD_UPDATED = Record Updated Successfully
 RECORD_DELETED = Record Deleted Successfully
 RECORD_RE_ACTIVE = Record is Reactivated
+RECORD_RETRIEVE = Record Retrieved
 DUPLICATE = Record is already existed
 DM_ESCALATION = DM Escalation 
 APPROVAL_NOTIFICATION = Approval/Notification

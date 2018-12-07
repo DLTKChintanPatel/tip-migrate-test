@@ -50,6 +50,8 @@ public class DMCategoryController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        response.setMessage("RECORD_RETRIEVE");
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         return response;
     }
 
@@ -75,7 +77,6 @@ public class DMCategoryController {
     public ResultDTO updateDMCategory(@RequestBody DMCategoryRequestDTO req) {
         ResultDTO response = new ResultDTO();
         try {
-
             if (req != null && req.validate()) {
                 if (req.getDmCategoryPk() == 0) {
                     if (dmCategoryDAO.dmCategoryCheck(req.getDmCategory())!=null) {
