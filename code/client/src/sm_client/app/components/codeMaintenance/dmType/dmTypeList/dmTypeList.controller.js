@@ -26,6 +26,7 @@ class dmTypeListController extends dmTypeController {
         this.dmtypelistGridConfig = null;
         this.$state = $state;
         this.getDMTypeList();
+        this.getNcTypeList();
 
         let self1 = this;
         $scope.$on('RECORD_CHANGED', function( event ){
@@ -41,7 +42,7 @@ class dmTypeListController extends dmTypeController {
         //Clear domain data
         this.dmtypelistGridConfig = this.getDMTypeListGridConfigs();
         if(!this.domain.dmtypelistGridData || this.domain.dmtypelistGridData.length == 0 || !this.$state.previousState.name.includes("app.dmtype") || refresh){
-            this.dmTypeListService.getDMTypeList()
+            this.dmTypeListService.getNcTypeList()
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {

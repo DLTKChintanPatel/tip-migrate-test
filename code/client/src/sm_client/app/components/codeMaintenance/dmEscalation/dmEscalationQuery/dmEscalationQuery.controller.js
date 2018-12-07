@@ -17,7 +17,7 @@ class dmEscalationQueryController extends dmEscalationController {
         this.domain.escalationDataEdited = false;
         this.domain.disabledNavigationBar = false;
         this.queryData = [];
-        this.queryData.selectedStatus = ["NEW","SPR","WCA","WPD","WD","WA","WCL"];
+        this.queryData.selectedStatus = ["WE","WA","WR","REL"];
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         var self = this;
@@ -111,7 +111,7 @@ class dmEscalationQueryController extends dmEscalationController {
 
     selectAllOpenStatus(){
         if(!this.allOpenStatusSelected){
-            this.queryData.selectedStatus = ["WE","WA","WR","REL","OBS","VD"];
+            this.queryData.selectedStatus = ["WE","WA","WR","REL"];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         }else{

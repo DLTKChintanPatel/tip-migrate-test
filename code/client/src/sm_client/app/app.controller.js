@@ -2419,18 +2419,24 @@ class AppController extends ComponentController {
                     },
                     {
                         "menuName": lang.SET_UP,
-                        "li": [
+                        "ul": [
                             {
-                                "isVisible": true,//TODO: need to update
-                                "name": lang.DM_TYPE,
-                                "url": "app.dmtype.dmtypelist"//TODO: need to update
-                            },
-                            {
-                                "isVisible": true,//TODO: need to update
-                                "name": lang.HEADER_PAGE_SETUP,
-                                "url": ""//TODO: need to update
+                                //"name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.DM_TYPE,
+                                        "url": "app.dmtype.dmtypelist"//TODO: need to update
+                                    },
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.HEADER_PAGE_SETUP,
+                                        "url": ""//TODO: need to update
+                                    }
+                                ]
                             }
                         ]
+                        
                     }
                 ]
             }

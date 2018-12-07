@@ -1,5 +1,5 @@
-<div role="tabpanel" class="tab-pane active">
-    <div id="" class="white-bk">
+
+        <div class="container-fluid white-bk">
         <div class="row">
             <div class="col-md-9">
                 <label>{{ vm.vari[0].EDITS_DO_NOT_IMPACT_HISTORY }}</label>
@@ -29,21 +29,21 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <tipgrid 
-                gridcontainer="vm.dmTypeCategoryRelationGridContainer" 
-                gridconfig="vm.dmTypeCategoryRelationGridConfig" 
-                results="vm.dmTypeCategoryRelationGridData"
-                stategenericname="vm.dmTypeCategoryRelationGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.dmTypeCategoryRelationGridContainer]"
-                lang="vm.vari[0]"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
-                pagescope="vm">
-                </tipgrid> 
+                    <tipgrid 
+                    gridcontainer="vm.ncTypeSetupCaTypeRelationGridContainer" 
+                    gridconfig="vm.ncTypeSetupCaTypeRelationGridConfig" 
+                    results="vm.ncTypeSetupCaTypeRelationGridData"
+                    stategenericname="vm.ncTypeSetupCaTypeRelationGenericName"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncTypeSetupCaTypeRelationGridContainer]"
+                    lang="vm.vari[0]"
+                    savestate="vm.saveGridConfigOkClick"
+                    deletestate="vm.onGridConfigDeleteClick"
+                    pagescope="vm">
+                    </tipgrid> 
             </div>
         </div>
     </div>
-</div>
+
 
 <!-- Warning Modal -->
 <div class="modal fade" id="caTypeRelWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

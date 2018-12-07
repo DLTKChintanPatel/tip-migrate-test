@@ -1,9 +1,9 @@
 // LINT_TAG BF87A6B82E4612777F1BC53B2F3F1FB49A56330616D413BE02BB13D729AC2055
 'use strict';
 import $log from 'hlog';
-import dmTypeSetupController from '../../dmTypeSetup.controller';
+import dmTypeController from '../dmType.controller';
 
-class dmTypeIntegrationController extends dmTypeSetupController {
+class dmTypeIntegrationController extends dmTypeController {
     constructor(dmTypeIntegrationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout){
         super('dmTypeIntegration', dataService, dmtypedomain, dmTypeIntegrationService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();

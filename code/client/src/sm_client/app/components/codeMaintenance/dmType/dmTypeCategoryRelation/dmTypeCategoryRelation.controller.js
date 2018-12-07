@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
-import GridController from '.../../../grid/grid.controller';
+import GridController from '../../../grid/grid.controller';
 //import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class dmTypeCategoryRelationController extends dmTypeController {
@@ -16,6 +16,7 @@ class dmTypeCategoryRelationController extends dmTypeController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
+        this.ncTypeSetupCaTypeRelationGridContainer = 'ncTypeSetupCaTypeRelationGridContainer';
         this.dmTypeCategoryRelationGridContainer = 'dmTypeCategoryRelationGridContainer';
         this.dmTypeCategoryRelationGenericName = 'dmTypeCategoryRelationGenericName';
         this.dmTypeCategoryRelationGridConfig = this.getDMTypeCategoryRelationGridConfigs();

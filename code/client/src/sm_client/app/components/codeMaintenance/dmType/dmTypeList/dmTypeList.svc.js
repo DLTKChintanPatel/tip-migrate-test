@@ -12,7 +12,7 @@ class dmTypeListService {
         let request = {
             "businessUnit": userData.businessUnit
         };
-        return this.dataService.getDMTypeListForCodeMaintenance( request ).then( result => result.data );
+        return this.dataService.getDmTypeList( request ).then( result => result.data );
     }
 
     getDMTypeListGridColumns ( lang ) {

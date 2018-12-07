@@ -24,7 +24,7 @@ import dmTypeCategoryRelation from './dmTypeCategoryRelation/dmtypecategoryrelat
 //import dmTypeCauseCodeRelation from './dmTypeCauseCodeRelation/dmTypeCauseCodeRelation';
 //import dmTypeDefectCodeRelation from './dmTypeDefectCodeRelation/dmTypeDefectCodeRelation';
 //import dmTypeDispCodeRelation from './dmTypeDispCodeRelation/dmTypeDispCodeRelation';
-//import dmTypeComments from './dmTypeComments/dmTypeComments';
+import dmTypeComments from './dmTypeComments/dmTypeComments';
 import dmTypeEscalation from './dmTypeEscalation/dmTypeEscalation';
 import dmTypeHistory from './dmTypeHistory/dmTypeHistory';
 
@@ -35,7 +35,7 @@ let dmtype = angular.module( 'app.dmtype', [
     dmTypeActivation.name,
     //dmTypeUiConfig.name,
     dmTypeIntegration.name,
-    dmTypeCodeUsage.name,
+    //dmTypeCodeUsage.name,
 	//dmTypePopup.name,
     dmTypeValidation.name,
     dmTypeVoidRevReassign.name,

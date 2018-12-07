@@ -2,8 +2,8 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import ComponentController from '../../../components.controller';
-import GridController from '../../../grid/grid.controller';
+import ComponentController from '../../components.controller';
+import GridController from '../../grid/grid.controller';
 
 class DMTypeController extends ComponentController {
     constructor ( name, dataService, dmtypedomain, dmtypeservice, $state, $stateParams, $q, $scope, $timeout ) {
