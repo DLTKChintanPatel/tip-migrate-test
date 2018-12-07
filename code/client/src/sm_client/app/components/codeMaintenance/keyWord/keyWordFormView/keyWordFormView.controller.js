@@ -55,7 +55,12 @@ class KeywordFormViewController extends KeywordController {
         } );
         
         $scope.$on('SAVE_CHANGES', (event) => {
-            self.saveData();
+            if (!this.record.keyword) {
+                let warningMessage = "Please Enter a DM Category Code before continuing.";
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.saveData();
+            }
         });
     }
 

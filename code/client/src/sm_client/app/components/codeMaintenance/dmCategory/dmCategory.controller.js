@@ -6,13 +6,14 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 
 class DMCategoryController extends ComponentController {
-    constructor ( name, dataService, dmcategorydomain, dmcategoryservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+    constructor ( name, dataService, dmcategorydomain, dmcategoryservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
+        super( name, dataService, $state, $q, $scope, messageDialogBoxService );
         this.domain = dmcategorydomain;
         this.Scope = $scope.vm;
         this.scope = $scope;
         this.$state = $state;
         // this.$stateParams = $stateParams;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.dmCategoryService = dmcategoryservice;
@@ -61,43 +62,8 @@ class DMCategoryController extends ComponentController {
         return relationForModule;
     }
 
-    // saveRecord(record) {
-    //     let idx = this.domain.approvalGroupGridData.findIndex( function(elem) {
-    //         return (elem.approvalGroup == record.approvalGroup && elem.businessUnit == record.businessUnit);
-    //     });
-    //     let done = false;
-    //     let params = angular.copy(record);
-    //     return this.dataService.updateApprovalGroup(params).then( data => {
-    //         $log.info("updateApprovalGroup:", data);
-    //         if (data.data.message) {
-    //             this.warningMessage = this.getVariMessage(data.data.message);
-    //             angular.element("#agWarningModal").modal("show");
-    //         } else {
-    //             done = data.data.success;
-    //             if (done) {
-    //                 if (idx < 0) {
-    //                     let newrec = angular.copy(record);
-    //                     this.domain.approvalGroupGridData.push(newrec);
-    //                     this.domain.currentSelectedRecord = newrec;
-    //                     this.domain.currentRecordIndex = this.domain.approvalGroupGridData.length - 1;
-    //                 } else {
-    //                     this.domain.currentSelectedRecord = this.domain.approvalGroupGridData[idx];
-    //                     angular.copy(record, this.domain.currentSelectedRecord);
-    //                     this.domain.currentRecordIndex = idx;
-    //                 }
-    //             } else {
-    //                 // should never get here
-    //                 this.warningMessage = this.vari[0].UPDATE_FAILED;
-    //                 angular.element("#agWarningModal").modal("show");
-    //             }
-    //         }
-    //     });
-    // }
 
     updateRecord(record, newStatus) {
-        // let idx = this.domain.approvalGroupGridData.findIndex( function(elem) {
-        //     return (elem.approvalGroup == record.approvalGroup && elem.businessUnit == record.businessUnit);
-        // });
 
         let idx = this.domain.dmCategoryGridData.findIndex( function(elem) {
             return (elem.dmCategory == record.dmCategory && elem.businessUnit == record.businessUnit);
@@ -153,7 +119,13 @@ class DMCategoryController extends ComponentController {
     }
 
     deleteRecord(){
-        this.updateRecord(this.domain.currentSelectedRecord, "A");
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updateRecord(this.domain.currentSelectedRecord, "A");
+                }
+            });
         // this.scope.$broadcast('DELETE_RECORD');
     }
 
