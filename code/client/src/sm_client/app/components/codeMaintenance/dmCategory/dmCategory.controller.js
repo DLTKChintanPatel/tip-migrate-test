@@ -61,38 +61,38 @@ class DMCategoryController extends ComponentController {
         return relationForModule;
     }
 
-    saveRecord(record) {
-        let idx = this.domain.approvalGroupGridData.findIndex( function(elem) {
-            return (elem.approvalGroup == record.approvalGroup && elem.businessUnit == record.businessUnit);
-        });
-        let done = false;
-        let params = angular.copy(record);
-        return this.dataService.updateApprovalGroup(params).then( data => {
-            $log.info("updateApprovalGroup:", data);
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#agWarningModal").modal("show");
-            } else {
-                done = data.data.success;
-                if (done) {
-                    if (idx < 0) {
-                        let newrec = angular.copy(record);
-                        this.domain.approvalGroupGridData.push(newrec);
-                        this.domain.currentSelectedRecord = newrec;
-                        this.domain.currentRecordIndex = this.domain.approvalGroupGridData.length - 1;
-                    } else {
-                        this.domain.currentSelectedRecord = this.domain.approvalGroupGridData[idx];
-                        angular.copy(record, this.domain.currentSelectedRecord);
-                        this.domain.currentRecordIndex = idx;
-                    }
-                } else {
-                    // should never get here
-                    this.warningMessage = this.vari[0].UPDATE_FAILED;
-                    angular.element("#agWarningModal").modal("show");
-                }
-            }
-        });
-    }
+    // saveRecord(record) {
+    //     let idx = this.domain.approvalGroupGridData.findIndex( function(elem) {
+    //         return (elem.approvalGroup == record.approvalGroup && elem.businessUnit == record.businessUnit);
+    //     });
+    //     let done = false;
+    //     let params = angular.copy(record);
+    //     return this.dataService.updateApprovalGroup(params).then( data => {
+    //         $log.info("updateApprovalGroup:", data);
+    //         if (data.data.message) {
+    //             this.warningMessage = this.getVariMessage(data.data.message);
+    //             angular.element("#agWarningModal").modal("show");
+    //         } else {
+    //             done = data.data.success;
+    //             if (done) {
+    //                 if (idx < 0) {
+    //                     let newrec = angular.copy(record);
+    //                     this.domain.approvalGroupGridData.push(newrec);
+    //                     this.domain.currentSelectedRecord = newrec;
+    //                     this.domain.currentRecordIndex = this.domain.approvalGroupGridData.length - 1;
+    //                 } else {
+    //                     this.domain.currentSelectedRecord = this.domain.approvalGroupGridData[idx];
+    //                     angular.copy(record, this.domain.currentSelectedRecord);
+    //                     this.domain.currentRecordIndex = idx;
+    //                 }
+    //             } else {
+    //                 // should never get here
+    //                 this.warningMessage = this.vari[0].UPDATE_FAILED;
+    //                 angular.element("#agWarningModal").modal("show");
+    //             }
+    //         }
+    //     });
+    // }
 
     updateRecord(record, newStatus) {
         // let idx = this.domain.approvalGroupGridData.findIndex( function(elem) {
@@ -109,7 +109,7 @@ class DMCategoryController extends ComponentController {
         params.isDeleted = true;
         this.dataService.saveDmCategoryData(params).then( data => {
             $log.info("updateApprovalGroup:", data);
-            if (data.data.message) {
+            if (!data.data.success) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element("#agWarningModal").modal("show");
             } else {

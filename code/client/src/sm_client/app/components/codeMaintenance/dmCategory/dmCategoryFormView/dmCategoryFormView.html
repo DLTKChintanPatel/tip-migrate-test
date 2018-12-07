@@ -5,12 +5,12 @@
                 <div class="equal-margin form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
                     <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly && !vm.isNew" ng-model="vm.segmentRecord.dmCategory"
-                        maxlength="8" capitalize="true" ng-change="vm.dataModified();">
+                        maxlength="10" capitalize="true" ng-change="vm.dataModified();">
                 </div>
     
                 <div class="equal-margin form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.dmCategoryDesc"
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.dmCategoryDesc"
                         maxlength="40" ng-change="vm.dataModified();">
                 </div>
                 <div class="equal-margin form-group"></div>
