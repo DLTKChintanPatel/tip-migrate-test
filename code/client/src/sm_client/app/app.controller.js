@@ -3021,6 +3021,12 @@ class AppController extends ComponentController {
                                         "name": lang.PART_CRITICALITY_CODE,
                                         "url": "app.codemaintenance.partcriticalitycode.partcriticalitycodequery",
                                         "accessType": this.userData.menuAccessMap.MDfrmPartCriticalityCode953 ? this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SPCfrmSpcMachine454'),
+                                        "name": lang.MACHINE_CODE,
+                                        "url": "app.codemaintenance.machinecode.machinecodequery",
+                                        "accessType": this.userData.menuAccessMap.SPCfrmSpcMachine454 ? this.userData.menuAccessMap.SPCfrmSpcMachine454.accessType : "N"
                                     }
                                 ]
                             }

@@ -1,4 +1,4 @@
-// LINT_TAG 57F5CB68CB1301EC3A4EFE34E95241D3A8FFE04158CD51453936506F9A9CFCD8
+// LINT_TAG 3509BD69B28D5E7253E9C68AC5795FA074790AFFF4E3590B7B56F43024127176
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -232,7 +232,12 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             $.each( e, function ( index, col ) {
                 if ( col.dataField === 'hostOrganization' ) {
                     col.lookup = {
-                        "dataSource":  this.hostOrganizationList,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: this.hostOrganizationList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr":   'pfCode',
                         "displayExpr": 'pfCode'
                     };

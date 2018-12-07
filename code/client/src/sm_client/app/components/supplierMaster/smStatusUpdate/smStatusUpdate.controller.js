@@ -1,3 +1,4 @@
+// LINT_TAG A8726968D3B75EDB59E881BCE1139536E9A0611B23EF5DE01BB8210684CF2D13
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -95,7 +96,12 @@ class SmStatusUpdateController extends SupplierMasterController {
                 $.each(columns, function (index, col) {
                     if (col.dataField === 'supplierStatus') {
                         col.lookup = {
-                            dataSource: self.statusCodes,
+                            dataSource: function (options) {
+                                var dataSourceConfiguration = {
+                                    store: self.statusCodes
+                                };
+                                return dataSourceConfiguration;
+                            },
                             valueExpr: 'supplierStatus',
                             displayExpr: 'supplierStatus'
                         }

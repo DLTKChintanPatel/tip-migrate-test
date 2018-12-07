@@ -1,4 +1,4 @@
-// LINT_TAG CA3DB9CB484D80615A2B98D4DCB12E66700B1A01E735AD016A064AF7E93A7041
+// LINT_TAG EDD4886F9A256C4FB05F506CDE55A0EC1B618281039A85238C950F6B1BC1EC9D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1075,7 +1075,12 @@ class NonconformanceController extends ComponentController {
                     }
                 } else if (col.dataField === 'subscriptionIdent') {
                     col.lookup = {
-                        dataSource: this.subscriptionIdentifiers,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: this.subscriptionIdentifiers
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'subscriptionIdent',
                         displayExpr: 'subscriptionIdent'
                     };

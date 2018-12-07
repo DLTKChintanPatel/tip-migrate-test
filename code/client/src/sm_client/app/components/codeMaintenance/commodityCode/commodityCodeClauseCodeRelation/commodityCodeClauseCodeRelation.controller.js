@@ -1,4 +1,4 @@
-// LINT_TAG 30A649DEF85FB907D3FEA5DA966DB2D5CE52C0D0AD7FE6F0BF12F3507BCEC9A1
+// LINT_TAG C44D892F31E57BAE247E74040327B1AA79D4067BA88913F77F200793A8A91241
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -118,7 +118,12 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
             $.each(columns, function (index, col) {
                 if (col.dataField === 'clauseCode') {
                     col.lookup = {
-                        dataSource: self.clauseList,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.clauseList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'clauseCode',
                         displayExpr: 'clauseCode'
                     }

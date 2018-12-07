@@ -1,4 +1,4 @@
-// LINT_TAG 1531E5EED67E32555F15FA61AD451F79248F118D0679693FC25EEBD42588CA5E
+// LINT_TAG 59A84060FFA43F3B6021578CD78A1AB99906B9EC9CE1E52526C90B3C33960F75
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -165,7 +165,12 @@ class SmListController extends SupplierMasterController {
                 
                 if (col.dataField === 'hostOrganization') {
                     col.lookup = {
-                        dataSource: self.hostOrganizationList,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.hostOrganizationList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'name',
                         displayExpr: 'name'
                     }

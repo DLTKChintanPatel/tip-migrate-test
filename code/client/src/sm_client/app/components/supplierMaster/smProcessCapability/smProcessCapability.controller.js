@@ -1,3 +1,4 @@
+// LINT_TAG F5CA36BB78C4CCDCF80FFDDCE36A30024EFF85EE1BA08D777E0D0ECF41A7E78E
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -135,7 +136,12 @@ class SmProcessCapabilityController extends SupplierMasterController {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'status') {
                     col.lookup = {
-                        dataSource: self.capabilityCodes,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.capabilityCodes
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'statusCode',
                         displayExpr: 'statusCode'
                     }

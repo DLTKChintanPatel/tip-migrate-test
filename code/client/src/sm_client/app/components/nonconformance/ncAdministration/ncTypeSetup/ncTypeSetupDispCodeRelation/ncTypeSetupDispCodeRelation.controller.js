@@ -1,4 +1,4 @@
-// LINT_TAG F25F067C8316C478CE75C5499B8376AF6DBBE4801F2FAEE474E20A347A780C10
+// LINT_TAG 3C9289B948B0A8E614D2FC931DB2D3E566A0A84317B548877A413660ACB62A2F
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -149,7 +149,12 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'disCode' ) {
                     col.lookup = {
-                        "dataSource": self.domain.disCodeList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.domain.disCodeList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr": 'disCode',
                         "displayExpr": 'disCode'
                     };
