@@ -6,15 +6,11 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dao.GDepartmentsDAO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.DmCatToApprovalsRequestDTO;
-import com.tiptech.tipqaservices.dto.GDepartmentToAprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.GDepartmentsListResponseDTO;
 import com.tiptech.tipqaservices.dto.GDepartmentsRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.GDepartmentsService;
-import static com.tiptech.tipqaweb.controller.DMCategoryController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,9 +31,6 @@ public class GDepartmentsController {
     
     @Autowired
     private GDepartmentsService gDepartmentsService;
-    
-    @Autowired
-    private GDepartmentsDAO gDepartmentsDAO;
 
     final static Logger logger = LogManager.getLogger(GDepartmentsController.class);
 
@@ -47,16 +40,7 @@ public class GDepartmentsController {
         ResultDTO response = null;
         try {
             if(req != null && req.validate()) {
-                if (req.getGdepartmentsPk()== 0) {
-                    if (gDepartmentsDAO.checkGDepartNumber(req.getDeptNumber())!=null) {
-                            response.setMessage("DUPLICATE");
-                            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                    }else {
-                    response = gDepartmentsService.updateGDepartments(req);
-                } 
-                }else {
-                    response = gDepartmentsService.updateGDepartments(req);
-                } 
+                response = gDepartmentsService.updateGDepartments(req);
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -82,44 +66,88 @@ public class GDepartmentsController {
         return response;
     }
     
-    
-    @RequestMapping(value = "dm/deleteGDeptToApprovalRecord", method = RequestMethod.PUT)
-    public ResultDTO deleteGDeptToApprovalRecord(@RequestBody GDepartmentToAprovalRequestDTO request) {
-        ResultDTO response = new ResultDTO();
-        boolean deleteResponse = false;
+    @RequestMapping(value = "gd/deleteGDepartmentsRecord", method = RequestMethod.PUT)
+    public @ResponseBody GDepartmentsListResponseDTO deleteGDepartmentsRecord(@RequestBody GDepartmentsRequestDTO request){
+        GDepartmentsListResponseDTO response = null;
         try {
-            deleteResponse = gDepartmentsService.deleteGDepartmentToApproval(request);
+            response = gDepartmentsService.deleteGDepartmentsRecord(request);
         } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        
-        if(deleteResponse){
-            response.setSuccess(deleteResponse);
-            response.setMessage("RECORD_DELETED");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        }
-        
-        return response;
-    }
-    
-    @RequestMapping(value = "dm/getGDepartmentsQueryList", method = RequestMethod.PUT)
-    public GDepartmentsListResponseDTO getGDepartmentsQueryList(@RequestBody GDepartmentsRequestDTO req) {
-        GDepartmentsListResponseDTO response = new GDepartmentsListResponseDTO();
-        try {
-            if (req != null && req.validate()) {
-                response = gDepartmentsService.getGDepartmentQueryResults(req);
-            }
-        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new GDepartmentsListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        response.setMessage("RECORD_RETRIEVE");
-        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        
         return response;
     }
     
+    
+    
+    
+//    @RequestMapping(value = "ac/getApprGroupsRelationList1223", method = RequestMethod.PUT)
+//    public ApprGroupsLoginRelationResponseDTO getApprovalGroupsToLoginRelList(@RequestBody ApprGroupsRequestDTO req) {
+//        ApprGroupsLoginRelationResponseDTO response = null;
+//        try {
+//            if(req != null && req.validate()) {
+//                response = approvalGroupService.getApprovalGroupsToLoginRelList(req);
+//            }
+//        } catch (Throwable e) {
+//            logger.error(e.getMessage(), e);
+//            response = new ApprGroupsLoginRelationResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
+    
+    
+    
+
+//    @RequestMapping(value = "ac/removeApprovalGroupRel122", method = RequestMethod.PUT)
+//    public ResultDTO removeGApprGroupsToLoginRel(@RequestBody removeApprGroupRelRequestDTO req) {
+//        ResultDTO response = null;
+//        try {
+//            if(req != null && req.validate()) {
+//                response = approvalGroupService.removeGApprGroupsToLoginRel(req);
+//            }
+//        } catch (Throwable e) {
+//            logger.error(e.getMessage(), e);
+//            response = new ResultDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
+
+//    @RequestMapping(value = "ac/updateApprovalGroupRel2123", method = RequestMethod.PUT)
+//    public ApprGroupsLoginRelationResponseDTO updateGApprGroupsToLoginRel(@RequestBody ApprGroupsRelUpdateRequestDTO req) {
+//        ApprGroupsLoginRelationResponseDTO response = null;
+//        try {
+//            if(req != null && req.validate()) {
+//                response = approvalGroupService.updateGApprGroupsToLoginRel(req);
+//            }
+//        } catch (Throwable e) {
+//            logger.error(e.getMessage(), e);
+//            response = new ApprGroupsLoginRelationResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
+    
+//    @RequestMapping(value = "ac/getApprGrpRelationOverview244", method = RequestMethod.PUT)
+//    public ApprGroupsOverviewResponseDTO getApprGroupsOverview(@RequestBody ApprGroupsRequestDTO req) {
+//        ApprGroupsOverviewResponseDTO response = null;
+//        try {
+//            if(req != null && req.validate()) {
+//                response = approvalGroupService.getApprGroupsOverview(req);
+//            }
+//        } catch (Throwable e) {
+//            logger.error(e.getMessage(), e);
+//            response = new ApprGroupsOverviewResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
 }

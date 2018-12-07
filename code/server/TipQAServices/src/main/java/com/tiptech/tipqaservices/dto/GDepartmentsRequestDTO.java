@@ -6,10 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
-import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
-import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 
 /**
@@ -18,40 +15,22 @@ import org.apache.commons.lang3.StringUtils;
  */
 public class GDepartmentsRequestDTO extends RequestDTO {
     
-     private long gdepartmentsPk;
+     private long gDepartmentsPk;
      private String deptCode;
      private String deptNumber;
      private String deptName;
      private String businessUnit;
      private String appliesToDmViewer;
-     private String rstatus;
-     private boolean isDeleted;
-    private List<GDepartmentToAprovals> gDepartmentToAprovalsList;
+     private String RStatus;
 
-    public long getGdepartmentsPk() {
-        return gdepartmentsPk;
+    public long getgDepartmentsPk() {
+        return gDepartmentsPk;
     }
 
-    public void setGdepartmentsPk(long gdepartmentsPk) {
-        this.gdepartmentsPk = gdepartmentsPk;
+    public void setgDepartmentsPk(long gDepartmentsPk) {
+        this.gDepartmentsPk = gDepartmentsPk;
     }
 
-    public String getRstatus() {
-        return rstatus;
-    }
-
-    public void setRstatus(String rstatus) {
-        this.rstatus = rstatus;
-    }
-
-    public boolean isIsDeleted() {
-        return isDeleted;
-    }
-
-    public void setIsDeleted(boolean isDeleted) {
-        this.isDeleted = isDeleted;
-    }
-    
     public String getDeptCode() {
         return deptCode;
     }
@@ -92,16 +71,13 @@ public class GDepartmentsRequestDTO extends RequestDTO {
         this.appliesToDmViewer = appliesToDmViewer;
     }
 
-    public List<GDepartmentToAprovals> getgDepartmentToAprovalsList() {
-        return gDepartmentToAprovalsList;
+    public String getRStatus() {
+        return RStatus;
     }
 
-    public void setgDepartmentToAprovalsList(List<GDepartmentToAprovals> gDepartmentToAprovalsList) {
-        this.gDepartmentToAprovalsList = gDepartmentToAprovalsList;
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
-
-    
-    
     
     
     @Override

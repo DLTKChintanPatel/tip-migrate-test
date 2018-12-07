@@ -63,13 +63,13 @@ public class DmTaskCodeService {
        
         if (gTaskCode == null) {
             gTaskCode = new GTaskCode();
-            gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getTaskPlanMtsn(), new Long(0)));
+            gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getTaskPlanMtsn(), Long.MIN_VALUE));
             PropertyHelper.copyProperties(req, gTaskCode);
             isNew = true;
         } else {
                 gTaskCode.setTaskDesc(req.getTaskDesc());
                 gTaskCode.setTaskPlanCompletion(req.getTaskPlanCompletion());
-                gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getTaskPlanMtsn(), gTaskCode.getTaskPlanMtsn()));
+                gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getTaskPlanMtsn(), Long.MIN_VALUE));
                 updateInd = true;
             if (req.isIsDeleted()) {
                 if (req.getRStatus().equals("A")) {
@@ -173,7 +173,7 @@ public class DmTaskCodeService {
         memoRequestDTO.setBusinessUnit(businessUnit);
         memoRequestDTO.setMtsn(taskPlanMtsn);
         memoRequestDTO.setrStatus(RStatus);
-        memoResponseDTO = memoService.getMemoText(memoRequestDTO, businessUnit, false);
+        memoResponseDTO = memoService.getMemoText(memoRequestDTO, businessUnit, true);
         memoText = memoResponseDTO.getText();
         
         return memoText;
