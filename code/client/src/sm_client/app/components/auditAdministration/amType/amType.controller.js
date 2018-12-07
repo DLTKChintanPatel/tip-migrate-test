@@ -1,4 +1,4 @@
-// LINT_TAG 6A2DDF2F9B63B51A6497D36DC6E726BB57F4F4B791E9A7F5B6AA1AFF3C502FE7
+// LINT_TAG 73D9D6F6797FB3FB62E48E46B5558E55C567F3F3BC9E758603BE7103D7553E31
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -178,6 +178,7 @@ class AmTypeController extends ComponentController {
     cancelChanges() {
         this.domain.clearFlags();
         this.domain.amTypeGridData = this.domain.amTypeGridOriginalData;
+        this.setRecord(this.domain.amTypeGridData[this.domain.currentRecordIndex]);
     }
 
     createNewAmType() {
@@ -201,7 +202,7 @@ class AmTypeController extends ComponentController {
             popupComplete: 'F',
             lockDateCompleted: 'T',
             passCritInstToCa: 'F',
-            reqPassFail: 'F',
+            reqPassFail: 'N',
             clearSupplier: 'F',
             clearProject: 'F',
             clearLocation: 'F',
