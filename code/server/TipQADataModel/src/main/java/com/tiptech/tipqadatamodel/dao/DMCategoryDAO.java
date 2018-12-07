@@ -49,9 +49,6 @@ public class DMCategoryDAO extends BaseDAO {
             tx.setTimeout(1000);
             if (isNew) {
                 session.save(dmCategory);
-//                for(DmCatToAprovals dmCatToAprovals: dmCatToAprovalsList){
-//                   session.save(dmCatToAprovals);
-//                }
             } else {
                 session.update(dmCategory);
             }
@@ -154,7 +151,7 @@ public class DMCategoryDAO extends BaseDAO {
             logger.error("Unable to load all fields from the database.", ex);
         }
 
-        return dmCategoryList;
+        return dmCategoryReturnList;
     }
 
     public List<DmCategory> getDMCategoryList() {

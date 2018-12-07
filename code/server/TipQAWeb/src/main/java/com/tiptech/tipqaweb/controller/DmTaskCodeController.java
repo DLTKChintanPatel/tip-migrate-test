@@ -38,17 +38,18 @@ public class DmTaskCodeController {
     
     @RequestMapping(value = "dm/getDMTaskCode", method = RequestMethod.PUT)
     public DmTaskCodeResponseDTO getDMTaskCode(@RequestBody DmTaskCodeRequestDTO req) {
-        DmTaskCodeResponseDTO response = null;
+        DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
         try {
             if(req != null && req.validate()) {
                 response = dmTaskCodeService.getDmTaskCode(req);
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            response = new DmTaskCodeResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        response.setMessage("RECORD_RETRIEVE");
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         return response;
     }
     
