@@ -83,7 +83,7 @@ public class GDepartmentsController {
     }
     
     
-    @RequestMapping(value = "dm/deleteGDeptToApprovalRecord", method = RequestMethod.PUT)
+    @RequestMapping(value = "gd/deleteGDeptToApprovalRecord", method = RequestMethod.PUT)
     public ResultDTO deleteGDeptToApprovalRecord(@RequestBody GDepartmentToAprovalRequestDTO request) {
         ResultDTO response = new ResultDTO();
         boolean deleteResponse = false;
@@ -104,7 +104,7 @@ public class GDepartmentsController {
         return response;
     }
     
-    @RequestMapping(value = "dm/getGDepartmentsQueryList", method = RequestMethod.PUT)
+    @RequestMapping(value = "gd/getGDepartmentsQueryList", method = RequestMethod.PUT)
     public GDepartmentsListResponseDTO getGDepartmentsQueryList(@RequestBody GDepartmentsRequestDTO req) {
         GDepartmentsListResponseDTO response = new GDepartmentsListResponseDTO();
         try {
