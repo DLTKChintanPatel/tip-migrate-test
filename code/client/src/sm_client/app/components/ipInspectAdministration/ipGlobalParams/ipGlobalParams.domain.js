@@ -1,4 +1,4 @@
-// LINT_TAG 584E66A7CA31DFA15A21FC26AEAB6BCC8382AC6C402C854556168CE0543C5AC0
+// LINT_TAG DDB08F1DDDB1B20E4666A3790ADDEA944375A635F1F53BF9BFA1DC0772E42095
 'use strict';
 import $log from 'hlog';
 
@@ -7,29 +7,17 @@ class IpGlobalParamsDomain {
     constructor () {
         SC.set( this, {} );
         this.newQueryExecuted = false;
-
-        this.createNewDisable = false;
-        this.deleteDisable = false;
-        this.saveDataDisable = false;
-        this.recordCreationInProcess = false;
-
-        this.recordModified = false;
+        this.saveDataDisable = true;
+        this.dataChanged = false;
+        this.defaultListsLoaded = false;
 
         this.mapSource = [];  
-        this.globalParamsGridData = []
-        this.selectedListRow = null
+        this.globalParamsGridData = [];
+        this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentIpGlobalParamsRecordIndex = 0
-        this.currentRecordIndex = 0
-        this.currentGridResults = []
-
-        this.modifiedCritRecord = null
-
-        this.riSetup = null
-
-        this.headerData = {}
-
-        this.queryObject = {}
+        this.currentIpGlobalParamsRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
     }
 
     clear () {

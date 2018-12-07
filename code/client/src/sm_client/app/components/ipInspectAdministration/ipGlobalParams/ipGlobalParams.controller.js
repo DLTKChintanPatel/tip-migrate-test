@@ -1,4 +1,4 @@
-// LINT_TAG D5E60C42D172929984A7CF033E0B1D4DF1D522ECBC8F124E837CF27A18B94C07
+// LINT_TAG CFE6CEE65CEF4B962D4F8B6ED9711068F3EA959AA59F03BBA3982BFF0A8BDC2F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -8,7 +8,7 @@ class IpGlobalParamsController extends ComponentController {
         super( name, dataService, $state, $q, $scope );
         this.domain = ipglobalparamsdomain;
         this.Scope = $scope.vm;
-        this.critCodeScope = $scope;
+        this.ipGlobalParamsScope = $scope;
         this.$state = $state;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -23,11 +23,10 @@ class IpGlobalParamsController extends ComponentController {
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-
-        // this.getRiSetup();
-        // this.gridCanEdit = false
-        // this.isCritCreated = false
-        this.getAqlSampleListByPlanCode();
+        if(!this.domain.isAqlListDataLoaded){
+            this.getAqlSampleListByPlanCode();
+        }
+        this.loadDefaultListsData();
     }
 
     getAqlSampleListByPlanCode () {
@@ -47,11 +46,128 @@ class IpGlobalParamsController extends ComponentController {
                     this.domain.aqlArrayList =  data.data.aqlSampleList;
                     deferred.resolve();
                 }
+                this.domain.isAqlListDataLoaded = true;
             } );
         }
         return deferred.promise;
     }
 
+    loadDefaultListsData () {
+        if(!this.domain.isDefaultListsLoaded){
+            this.domain.classCodeElementArrayList = [];
+            this.classCodeList = [];
+            this.methodList = [];
+            this.domain.methodElementArrayList = [];
+            this.levelList = [];
+            this.domain.inspectionLevelList = [];
+            this.autoLevelList = [];
+            this.domain.autoLevelElementArrayList = [];
+            let deferred = this.$q.defer();
+            this.dataService.getDescriptionListsData().then( data =>{
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( "#ipGlobalParamsParentWarningModal" ).modal( "show" );
+                    deferred.reject();
+                } else {
+                    this.classCodeList = data.data.classCodeList;
+                    this.methodList = data.data.methodList;
+                    this.levelList = data.data.inspectionLevelList;
+                    this.autoLevelList = data.data.autoInspectionList;
+                    this.generateElementArrayFromObjects( this.classCodeList, this.domain.classCodeElementArrayList, "classification" );
+                    this.generateElementArrayFromObjects( this.methodList, this.domain.methodElementArrayList, "planCode" );
+                    this.generateElementArrayFromObjects( this.levelList, this.domain.inspectionLevelList, "inspectionLevel" );
+                    this.generateElementArrayFromObjects( this.autoLevelList, this.domain.autoLevelElementArrayList, "autoLevel" );
+                    deferred.resolve();
+                }
+                this.domain.isDefaultListsLoaded = true;
+            } );
+            return deferred.promise;
+        }
+
+    }
+
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName ) {
+        if ( objectArrayToBeConverted ) {
+            resultElementArrayList.length = 0;
+            resultElementArrayList.push( "" );
+            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
+            }
+        }
+    }
+
+    // Navigation
+    prevRecord () {
+        $log.info( 'prevRecord' );
+        if ( !this.checkIfUnsavedDataAvailable() ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentIpGlobalParamsRecordIndex > 0 ) {
+                this.domain.currentIpGlobalParamsRecordIndex--;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex], this.Scope );
+            }
+        }
+    }
+
+    nextRecord () {
+        $log.info( 'nextRecord' );
+        if ( !this.checkIfUnsavedDataAvailable() ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentIpGlobalParamsRecordIndex < this.domain.currentGridResults.length - 1 ) {
+                this.domain.currentIpGlobalParamsRecordIndex++;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex], this.Scope );
+            }
+        }
+    }
+
+    firstRecord () {
+        $log.info( 'firstRecord' );
+        if ( !this.checkIfUnsavedDataAvailable() ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+                this.domain.currentIpGlobalParamsRecordIndex = 0;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex], this.Scope );
+            }
+        }
+    }
+
+    lastRecord () {
+        $log.info( 'lastRecord' );
+        if ( !this.checkIfUnsavedDataAvailable() ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+                this.domain.currentIpGlobalParamsRecordIndex = this.domain.currentGridResults.length - 1;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex], this.Scope );
+            }
+        }
+    }
+
+    checkIfUnsavedDataAvailable () {
+        if ( this.domain.recordModfied) {
+            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            angular.element( "#ipGlobalParamsParentWarningModal" ).modal( "show" );
+            return true;
+        }
+        return false;
+    }
+
+    setRecord ( record, scope ) {
+        this.domain.selectedListRow = record;
+        this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+        this.domain.dataChanged = false;
+        this.domain.saveDataDisable = true;
+        this.ipGlobalParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+    }
+
+    dataChanged(){
+        this.domain.dataChanged = true
+        this.domain.saveDataDisable = false;
+    }
+
+    cancelEdit(){
+        this.domain.saveDataDisable = true;
+        this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+        this.ipGlobalParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' ); 
+    }
+
+    checkSaveDataFlag () {
+        return this.domain.saveDataDisable;
+    }
 
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 32FB08790B25B08E6A8AB060184036A3CBFAABA11BECE25BB6B8E8B4EF34C32A
+// LINT_TAG 6143E2E90AD4ED46E108B8A025B3D1A664BB4C59F5F6AB66746F178E7AB84F1F
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -42,6 +42,8 @@ class IpGlobalParamsAutoSamplingController extends IpGlobalParamsController {
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
         //  });
+        this.initMinorMajorSampLevelArray = ["","1916-I","1916-II","1916-III","1916-IV","1916-V","1916-VI","1916-VII","1916-R","1916-T"];
+        this.initSampleLevelArray = ["Z14N","Z14R","Z14T"]
         this.loadScreenData();
     }
 

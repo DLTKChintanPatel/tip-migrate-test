@@ -1,4 +1,4 @@
-// LINT_TAG 8E10CB28E3EA79B8F6759E5D2A6437387BCC6913CECFDD7CE871ABFB0E674C41
+// LINT_TAG A99FD93F54EEA01E379D54BEC0B7402923C4A6D5F81DEFAC35B24446EDAFC6BF
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -39,9 +39,9 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
         } );
         
 
-        // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
-        //     self.changeSelectedRow();
-        //  });
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+            self.loadIpSetupCommentsData();
+         });
         this.initAttachmentBars();
         this.loadIpSetupCommentsData();
 
@@ -65,8 +65,9 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
 
     loadIpSetupCommentsData(){
         if(this.domain.selectedListRow){
-            // this.ipSetupAttachmentSettings.businessUnit = this.domain.selectedListRow.businessUnit
+            $('#ipSetupComments').attr('contenteditable',this.domain.setScreenAccess());
             this.ipSetupAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp
+            this.ipSetupAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
             let memoTextReqDto = {
                 "moduleType": "IP",
                 "rStatus": "A",
@@ -91,11 +92,19 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
                 $("#ipSetupComments").html("");
             }
         }
+        else{
+            $('#ipSetupComments').attr('contenteditable',false);
+        }
     }
 
     ipSetupAttachmentSaveEvent(attachmentGrp){
         this.domain.selectedListRow.attachmentGrp = attachmentGrp;
-        //dataChanged event
+        this.dataChanged()
+    }
+
+    commentChanged(){
+        this.domain.selectedListRow.isCommentTextModified = "T";
+        this.dataChanged()
     }
   
 }

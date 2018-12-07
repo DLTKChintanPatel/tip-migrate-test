@@ -1,4 +1,4 @@
-// LINT_TAG EC4D8741BD21E1B386BE16F00C7FB5B0B2BFE2896630AA2F11CAE3FDB0BF614B
+// LINT_TAG 5D84E80D58D434501CB9E53218691BDD59E9C7B9ABFB59DD407871CED01B710
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1177,82 +1177,87 @@ class AppController extends ComponentController {
     }
 
     hasModuleAccess(moduleName) {
-        let availableMenuItems = [];
-        switch (moduleName) {
-            case 'MD': {
-                availableMenuItems = this.getMDMenu(this.vari[0]);
-                break;
+        if(this.vari){
+            let availableMenuItems = [];
+            switch (moduleName) {
+                case 'MD': {
+                    availableMenuItems = this.getMDMenu();
+                    break;
+                }
+                case 'AM': {
+                    availableMenuItems = this.getAMMenu();
+                    break;
+                }
+                case 'CA': {
+                    availableMenuItems = this.getCAMenu();
+                    break;
+                }
+                case 'NC': {
+                    availableMenuItems = this.getNCMenu();
+                    break;
+                }
+                case 'SM': {
+                    availableMenuItems = this.getSMMenu();
+                    break;
+                }
+                case 'AC': {
+                    availableMenuItems = this.getACMenu();
+                    break;
+                }
+                case 'CH': {
+                    availableMenuItems = this.getCHMenu();
+                    break;
+                }
+                case 'GT': {
+                    availableMenuItems = this.getGTMenu();
+                    break;
+                }
+                case 'TM': {
+                    availableMenuItems = this.getTMMenu();
+                    break;
+                }
+                case 'SPC': {
+                    availableMenuItems = this.getSPCMenu();
+                    break;
+                }
+                case 'DM': {
+                    availableMenuItems = this.getDMMenu();
+                    break;
+                }
+                case 'IP': {
+                    availableMenuItems = this.getIPMenu();
+                    break;
+                }
+                case 'RI': {
+                    availableMenuItems = this.getRIMenu();
+                    break;
+                }
+                case 'SN': {
+                    availableMenuItems = this.getSNMenu();
+                    break;
+                }
+                case 'SFE': {
+                    availableMenuItems = this.getSFEMenu();
+                    break;
+                }
+                default:
+                    availableMenuItems = [];
+                    break;
             }
-            case 'AM': {
-                availableMenuItems = this.getAMMenu(this.vari[0]);
-                break;
+            let menuItemCount = 0;
+            for( let i =0; i < availableMenuItems.length; i++ ) {
+                if( availableMenuItems[i].isAMIAccess ) {
+                    menuItemCount++;
+                }
+                if( menuItemCount > 0 ) {
+                    break;
+                }
             }
-            case 'CA': {
-                availableMenuItems = this.getCAMenu(this.vari[0]);
-                break;
-            }
-            case 'NC': {
-                availableMenuItems = this.getNCMenu(this.vari[0]);
-                break;
-            }
-            case 'SM': {
-                availableMenuItems = this.getSMMenu(this.vari[0]);
-                break;
-            }
-            case 'AC': {
-                availableMenuItems = this.getACMenu(this.vari[0]);
-                break;
-            }
-            case 'CH': {
-                availableMenuItems = this.getCHMenu(this.vari[0]);
-                break;
-            }
-            case 'GT': {
-                availableMenuItems = this.getGTMenu(this.vari[0]);
-                break;
-            }
-            case 'TM': {
-                availableMenuItems = this.getTMMenu(this.vari[0]);
-                break;
-            }
-            case 'SPC': {
-                availableMenuItems = this.getSPCMenu(this.vari[0]);
-                break;
-            }
-            case 'DM': {
-                availableMenuItems = this.getDMMenu(this.vari[0]);
-                break;
-            }
-            case 'IP': {
-                availableMenuItems = this.getIPMenu(this.vari[0]);
-                break;
-            }
-            case 'RI': {
-                availableMenuItems = this.getRIMenu(this.vari[0]);
-                break;
-            }
-            case 'SN': {
-                availableMenuItems = this.getSNMenu(this.vari[0]);
-                break;
-            }
-            case 'SFE': {
-                availableMenuItems = this.getSFEMenu(this.vari[0]);
-                break;
-            }
-            default:
-                availableMenuItems = [];
-                break;
+            return menuItemCount > 0;
         }
-        let menuItemCount = 0;
-        for( let i =0; i < availableMenuItems.length; i++ ) {
-            if( availableMenuItems[i].isAMIAccess ) {
-                menuItemCount++;
-            }
-            if( menuItemCount > 0 ) {
-                break;
-            }
+        else{
+            return false;
         }
-        return menuItemCount > 0;
     }
 
     getDefaultFavoriteMenu() {
@@ -1936,7 +1941,7 @@ class AppController extends ComponentController {
                         "ul": [{
                             // "name": lang.IP_GLOBAL_SETUP_PARAMS,
                             "li": [{
-                                "isVisible": this.userCanViewPage('IPfrmIpSetup478'),
+                                "isVisible": this.userCanViewPage('IPfrmIpSetup478') && this.userData.businessUnitObj.buIsMasterBu =='F',
                                 "name": lang.IP_GLOBAL_SETUP_PARAMS,
                                 "url": "app.ipglobalparams.ipglobalparamshistory",
                                 "accessType": this.userData.menuAccessMap.IPfrmIpSetup478 ? this.userData.menuAccessMap.IPfrmIpSetup478.accessType : "N"

@@ -1,4 +1,4 @@
-// LINT_TAG 40490A7716D0AA383BD3AF2DA72B0581ED77F0EF39E02AE3AA57D6BAAB90814F
+// LINT_TAG F5B731D653A52A6CB2F765618EB76CF751D236427F535073122727208BC762BD
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -56,10 +56,9 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
             } );
         }
 
-        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
             self.changeSelectedRow();
          });
-
 
         // this.domain.createNewDisable = true;
         // this.domain.deleteDisable = true;

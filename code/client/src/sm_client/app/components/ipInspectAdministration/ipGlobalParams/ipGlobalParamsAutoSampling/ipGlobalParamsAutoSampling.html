@@ -8,7 +8,7 @@
                         <label style="float: right;">{{vm.vari[0].NUMBER_OF_GOOD_INSP_REQUIRED_FOR_GREATER_CONFIDENCE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="" ng-model="vm.domain.selectedListRow.ipGoodRcpts"/>
+                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodRcpts" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -16,7 +16,7 @@
                         <label style="float: right;">{{vm.vari[0].TIME_FRAME_IN_WHICH_INSPECTIONS_MUST_OCCUR}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="" ng-model="vm.domain.selectedListRow.ipGoodDays"/>
+                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodDays" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -24,7 +24,7 @@
                         <label style="float: right;">{{vm.vari[0].NUMBER_OF_NONCONFORMANCES_REQUIRED_FOR_REDUCED_CONFIDENCE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="" ng-model="vm.domain.selectedListRow.ncBadQty"/>
+                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ncBadQty" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -32,7 +32,7 @@
                         <label style="float: right;">{{vm.vari[0].TIME_FRAME_IN_WHICH_NCS_MUST_OCCUR}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="" ng-model="vm.domain.selectedListRow.ncBadDays"/>
+                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ncBadDays" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -40,7 +40,7 @@
                         <label style="float: right;">{{vm.vari[0].NUMBER_OF_DAYS_AFTER_DAYS_REDUCED_CONFIDENCE_BEFORE_A_CHANGE_TO_GREATER_CONFIDENCE_IS_ALLOWED}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="" ng-model="vm.domain.selectedListRow.dayOverrideTight"/>
+                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dayOverrideTight" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -48,7 +48,7 @@
                         <label style="float: right;">{{vm.vari[0].NUMBER_OF_SCRAPS_REQRUIED_FOR_REDUCED_CONFIDENCE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="" ng-model="vm.domain.selectedListRow.ipScrapRcpts"/>
+                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipScrapRcpts" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -56,7 +56,7 @@
                         <label style="float: right;">{{vm.vari[0].TIME_FRAME_IN_WHICH_SCRAPS_MUST_OCCUR}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="" ng-model="vm.domain.selectedListRow.ipScrapDays"/>
+                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipScrapDays" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -65,8 +65,8 @@
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
-                            <select class="form-control" ng-model="vm.domain.selectedListRow.ipInitAutoLevel">
-                                <option ng-repeat="select in vm.ipInspLevelArray" value="{{select}}">{{select}}</option>
+                            <select class="form-control" ng-model="vm.domain.selectedListRow.ipDfltInspLevel" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                                <option ng-repeat="select in vm.domain.inspectionLevelList" value="{{select}}">{{select}}</option>
                             </select> 
                         </span>
                     </div>
@@ -77,8 +77,8 @@
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
-                            <select class="form-control" ng-model="vm.domain.selectedListRow.opDfltInspLevel">
-                                <option ng-repeat="select in vm.opInspLevelArray" value="{{select}}">{{select}}</option>
+                            <select class="form-control" ng-model="vm.domain.selectedListRow.ipInitAutoLevel" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                                <option ng-repeat="select in vm.domain.autoLevelElementArrayList" value="{{select}}">{{select}}</option>
                             </select> 
                         </span>
                     </div>
@@ -88,7 +88,7 @@
                         <label style="float: right;">{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="text" class="form-control"  ng-attr-title="{{vm.autoSampRunDate}}" ng-change="" ng-model="vm.autoSampRunDate" readonly/ >
+                        <input type="text" class="form-control"  ng-attr-title="{{vm.autoSampRunDate}}" ng-change="vm.dataChanged()" ng-model="vm.autoSampRunDate" readonly/ >
                     </div>
                 </div>
             </fieldset>
@@ -103,7 +103,7 @@
                         <label style="float: right;">{{vm.vari[0].DISCONTINUE_SAMPLING_IF_ITEM_REMAINS_ON_Z1_4T_FOR_SPECIFIED_NUMBER_OF_CONSECUTIVE_INSPECTIONS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="" ng-model="vm.domain.selectedListRow.z14StopSampling"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.z14StopSampling" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -111,7 +111,7 @@
                         <label style="float: right;">{{vm.vari[0].NUMBER_OF_CONSECUTIVE_INSPECTIONS_UNDER_Z1_4T_BEFORE_DISCONTINUATION_OF_SAMPLING}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="" ng-model="vm.domain.selectedListRow.z14NumStopSamp"/>
+                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.z14NumStopSamp" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -119,7 +119,7 @@
                         <label style="float: right;">{{vm.vari[0].LOCKOUT_AND_IGNORE_CRITERIA_AQL_FOR_Z1_4}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="" ng-model="vm.domain.selectedListRow.lookoutZCritAql"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.lookoutZCritAql" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -127,7 +127,7 @@
                         <label style="float: right;">{{vm.vari[0].LOCKOUT_AND_IGNORE_CRITERIA_INSPECTION_LEVEL_FOR_Z1_4}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="" ng-model="vm.domain.selectedListRow.lookoutZCritInspLevel"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.lookoutZCritInspLevel" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -136,7 +136,7 @@
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
-                            <select class="form-control" ng-model="vm.domain.selectedListRow.z14InitSampLvl">
+                            <select class="form-control" ng-model="vm.domain.selectedListRow.z14InitSampLvl" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                 <option ng-repeat="select in vm.initSampleLevelArray" value="{{select}}">{{select}}</option>
                             </select> 
                         </span>
@@ -155,7 +155,7 @@
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
-                            <select class="form-control" ng-model="vm.domain.selectedListRow.initMinorSampLvl1916">
+                            <select class="form-control" ng-model="vm.domain.selectedListRow.initMinorSampLvl1916" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                 <option ng-repeat="select in vm.initMinorMajorSampLevelArray" value="{{select}}">{{select}}</option>
                             </select> 
                         </span>
@@ -167,7 +167,7 @@
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
-                            <select class="form-control" ng-model="vm.domain.selectedListRow.initMinorSampLvl1916">
+                            <select class="form-control" ng-model="vm.domain.selectedListRow.initMinorSampLvl1916" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                 <option ng-repeat="select in vm.initMinorMajorSampLevelArray" value="{{select}}">{{select}}</option>
                             </select> 
                         </span>                    
@@ -178,7 +178,7 @@
                         <label style="float: right;">{{vm.vari[0].TIME_FRAME_NORMAL_TO_REDUCED_STEADY_PRODUCTION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="" ng-model="vm.domain.selectedListRow.ipGoodDays1916"/>
+                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodDays1916" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -186,7 +186,7 @@
                         <label style="float: right;">{{vm.vari[0].TIME_FRAME_REDUCED_TO_NORMAL_IRREGULAR_PRODUCTION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="" ng-model="vm.domain.selectedListRow.ipBadDays1916"/>
+                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipBadDays1916" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
             </fieldset>

@@ -1,4 +1,4 @@
-// LINT_TAG 753CCB43DEA43DE71C4CB5880633D7024374B8D74909D22131725A88D30D532
+// LINT_TAG 69167EA07E79B5539EFB4BC1BBF897ACC61FD2CEC7EA202105AC45A8856F7477
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -38,7 +38,6 @@ class IpGlobalParamsDefaultController extends IpGlobalParamsController {
             self.vari = self.dataService.returnLanguage();
         } );
         
-        this.aqlArrayList = [];
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
         //  });
