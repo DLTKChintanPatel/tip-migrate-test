@@ -1,3 +1,4 @@
+// LINT_TAG 5D84F6185A8DC81FF76B15D4FC61936BBFAB29C4DBFC70C6DFC2B79A9E5C4278
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -23,6 +25,7 @@ public class IpCriteriaDetailDropDownInfoResponseDTO extends BaseDTO{
     private List<GDefectLocation> defectLocationList;
     private List<GSampleLevels> inspectionLevelList;
     private List<GSamplePlans> methodList;
+    private List<GAutoLevel> autoInspectionList;
 
     public List<GInspSkillLevel> getSkillLevelList() {
         return skillLevelList;
@@ -63,7 +66,13 @@ public class IpCriteriaDetailDropDownInfoResponseDTO extends BaseDTO{
     public void setMethodList(List<GSamplePlans> methodList) {
         this.methodList = methodList;
     }
-    
-    
+
+    public List<GAutoLevel> getAutoInspectionList() {
+        return autoInspectionList;
+    }
+
+    public void setAutoInspectionList(List<GAutoLevel> autoInspectionList) {
+        this.autoInspectionList = autoInspectionList;
+    }    
     
 }

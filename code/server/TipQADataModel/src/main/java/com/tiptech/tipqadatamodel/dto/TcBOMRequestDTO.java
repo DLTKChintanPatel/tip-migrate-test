@@ -1,4 +1,4 @@
-// LINT_TAG 603CA60EC0E5B34F1C4AE3D591ECA9816CD9E186A1079E035410768767AD5A2D
+// LINT_TAG BAB26E2FEBEBBA07C3C1C2EE64A0ABFD973D69AED919174BA19BC2FF1CD2269
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,13 +6,15 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
+
 /**
  *
  * @author rs
  */
 public class TcBOMRequestDTO extends BaseRequestDTO {
     private Long ulsn;
-    private Long rev;
+    private BigDecimal rev;
 
     public TcBOMRequestDTO() {
     }
@@ -21,7 +23,7 @@ public class TcBOMRequestDTO extends BaseRequestDTO {
         this.ulsn = ulsn;
     }
 
-    public TcBOMRequestDTO(Long ulsn, Long rev) {
+    public TcBOMRequestDTO(Long ulsn, BigDecimal rev) {
         this.ulsn = ulsn;
         this.rev = rev;
     }
@@ -34,11 +36,13 @@ public class TcBOMRequestDTO extends BaseRequestDTO {
         this.ulsn = ulsn;
     }
 
-    public Long getRev() {
+    public BigDecimal getRev() {
         return rev;
     }
 
-    public void setRev(Long rev) {
+    public void setRev(BigDecimal rev) {
         this.rev = rev;
     }
+
+
 }

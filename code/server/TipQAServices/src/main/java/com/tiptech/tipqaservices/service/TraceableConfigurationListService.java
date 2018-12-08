@@ -1,4 +1,4 @@
-// LINT_TAG F7F1C5F1A389549CCC695C53A4267A048F85FC62546E8BCC125E66207E1C2A43
+// LINT_TAG E06DC02564228D936424BC25CF15ADECB9585752C68B0C6CDE19C3B81F0E4726
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1856,17 +1856,18 @@ public class TraceableConfigurationListService {
                     return response;
                 }
                 //save
-                itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, null);
+                req.getUpper().setUlsn(itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, null));
                 
             } else {
                 if (req.isUlMemoTextEdited()) {
                     req.getUpper().setUlBomMtsn(memoService.saveMemoHtml("AM", req.getBusinessUnit(), req.getUlMemoText(), req.getUpper().getUlBomMtsn()));
                 }
-                itemDAO.updateTraceableBom(req.getUpper(), null, null);  
+                req.getUpper().setUlsn(itemDAO.updateTraceableBom(req.getUpper(), null, null));  
             }
             
             if(StringHelper.isNullorEmpty(response.getMessage())){
                 TcBOMRequestDTO getRequest = new TcBOMRequestDTO(req.getUpper().getUlsn());
+                getRequest.setBusinessUnit(userInfo.getBusinessUnit());
                 response = getTraceableBOM(getRequest);
             }
             
@@ -1908,6 +1909,7 @@ public class TraceableConfigurationListService {
             
             if(StringHelper.isNullorEmpty(response.getMessage())){
                 TcBOMRequestDTO getRequest = new TcBOMRequestDTO(req.getUpper().getUlsn());
+                getRequest.setBusinessUnit(userInfo.getBusinessUnit());
                 response = getTraceableBOM(getRequest);
             }
         } 
@@ -1939,7 +1941,7 @@ public class TraceableConfigurationListService {
         bomUpperLevel.setWhoModified(userInfo.getLoginId());
         //insert memo text update statement
         if(modifyKeyData){
-            bomUpperLevel.setUlRev(bomUpperLevel.getUlRev().setScale(0, BigDecimal.ROUND_CEILING));
+            bomUpperLevel.setUlRev((bomUpperLevel.getUlRev().add(BigDecimal.ONE)).setScale(0, RoundingMode.FLOOR));
         } else {
             bomUpperLevel.setUlRev((bomUpperLevel.getUlRev().add(new BigDecimal(".001"))).setScale(3, RoundingMode.FLOOR)); 
         }
@@ -2012,6 +2014,8 @@ public class TraceableConfigurationListService {
                 bomLowerList.get(i).setSoftwareRequired("F");
                 bomLowerList.get(i).setLineReplaceableUnit("F");
                 bomLowerList.get(i).setCustomerReportable("F");
+                bomLowerList.get(i).setTraceByHeatCode("F");
+                bomLowerList.get(i).setItemType("M");
                 
             } else {
                 bomLowerList.get(i).setTraceBySerialNumber(item.getTraceBySerialNumber());
@@ -2027,6 +2031,8 @@ public class TraceableConfigurationListService {
                 bomLowerList.get(i).setSoftwareRequired(item.getSoftwareRequired());
                 bomLowerList.get(i).setLineReplaceableUnit(item.getLineReplaceableUnit());
                 bomLowerList.get(i).setCustomerReportable(item.getCustomerReportable());
+                bomLowerList.get(i).setTraceByHeatCode(item.getTraceByHeatCode());
+                bomLowerList.get(i).setItemType(item.getItemType());
             }
         }
         return isSuccessful;

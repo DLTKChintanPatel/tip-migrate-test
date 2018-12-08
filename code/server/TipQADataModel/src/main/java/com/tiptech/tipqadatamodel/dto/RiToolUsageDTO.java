@@ -1,3 +1,4 @@
+// LINT_TAG CC20D74865ACD436E0FC3200D15ECFEFE91479CEED5651D72BE502AE6A8C907B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,47 +8,51 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  *
  * @author Anand
  */
-public class RiToolUsageDTO {
-   
-     private long riResultToolUsagePk;
-     private long usageSn;
-     private long risn;
-     private String toolNum;
-     private String critCode;
-     private String critType;
-     private Long critSn;
-     private String loginid;
-     private Date dateUsed;
-     private String businessUnit;
-     private long revision;
-     private String reasonModified;
+public class RiToolUsageDTO extends RequestDTO {
 
-     
-    public RiToolUsageDTO(){
+    private long riResultToolUsagePk;
+    private long usageSn;
+    private long risn;
+    private String toolNum;
+    private String critCode;
+    private String critType;
+    private Long critSn;
+    private String loginid;
+    private Date dateUsed;
+    private String businessUnit;
+    private long revision;
+    private String reasonModified;
+    private String toolNumDesc;
 
+    public RiToolUsageDTO() {
     }
-    
-    public RiToolUsageDTO(Object[] queryResult){
+
+    public RiToolUsageDTO(Object[] queryResult) {
         this.usageSn = ((BigDecimal)queryResult[0]).longValueExact();;
         this.risn = ((BigDecimal)queryResult[1]).longValueExact();
         this.toolNum = (String)queryResult[2];
         this.critCode = (String)queryResult[3];
         this.critType = (String)queryResult[4];
-        this.critSn = ((BigDecimal)queryResult[5]).longValueExact();
+        if(queryResult[5] != null) {
+            this.critSn = ((BigDecimal)queryResult[5]).longValueExact();
+        }
         this.loginid = (String)queryResult[6];
-        this.dateUsed = (Date)queryResult[7];
+        if(queryResult[7] != null) {
+            this.dateUsed = (Date)queryResult[7];
+        }
         this.businessUnit = (String)queryResult[8];
         this.revision = ((BigDecimal)queryResult[9]).longValueExact();
         this.reasonModified = (String)queryResult[10];
         this.riResultToolUsagePk = ((BigDecimal)queryResult[11]).longValueExact();
-        //this.toolNumDesc = (String)queryResult[12];
-    } 
-    
+        this.toolNumDesc = (String)queryResult[12];
+    }
+
     public long getRiResultToolUsagePk() {
         return riResultToolUsagePk;
     }
@@ -143,6 +148,30 @@ public class RiToolUsageDTO {
     public void setReasonModified(String reasonModified) {
         this.reasonModified = reasonModified;
     }
-     
-     
+
+    public String getToolNumDesc() {
+        return toolNumDesc;
+    }
+
+    public void setToolNumDesc(String toolNumDesc) {
+        this.toolNumDesc = toolNumDesc;
+    }
+
+    @Override
+    protected StringBuffer validateMsg() {
+        StringBuffer message = null;
+        if(StringUtils.isEmpty(getBusinessUnit())) {
+            message = addMessage(message, "\nBusiness Unit : ");
+            message.append(getBusinessUnit());
+        }
+        if(getRisn() == 0) {
+            message = addMessage(message, "\nRISN : ");
+            message.append(getRisn());
+        }
+        if(StringUtils.isEmpty(getToolNum())) {
+            message = addMessage(message, "\nTool Number : ");
+            message.append(getToolNum());
+        }
+        return message;
+    }
 }

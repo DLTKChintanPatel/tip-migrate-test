@@ -6525,7 +6525,8 @@ IP_TI_EMAIL_RECIPIENT = IP - T/I Email Recipient
 SHOP_EMAIL_RECIPIENT = Shop Email Recipient
 REQUEST_PARAMS_MISSING = Request parameters are missing.
 OPTIONAL_COMMENTS_REASONS_FOR_CHANGE = Optional Comments / Reasons for Change
-UPDATE_ITEM_MASTER_CONFIG_REQUIRED = The Item Master record for this Upper Level Part Number %1% does not require a Traceable Configuration. \n\n Would you like to update this Item Master record to require a Traceable Configuration?NON_INSPECTION_VALIDATION_CODES = Non-Inspection Validation Codes
+UPDATE_ITEM_MASTER_CONFIG_REQUIRED = The Item Master record for this Upper Level Part Number %1% does not require a Traceable Configuration. \n\n Would you like to update this Item Master record to require a Traceable Configuration?
+NON_INSPECTION_VALIDATION_CODES = Non-Inspection Validation Codes
 TURN_OFF_USE_OF_PART_REVISION = Turn Off Use of Part Revision (Inspections, First Receipt, Skip Lot and Specific Criteria)
 SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL = Substitute Value to be Used When Part Number, Operation Code, or Process Code is Null
 VALIDATE_NUMBER_OF_TOOLS_ENTERED = Validate Number if Tools Entered 

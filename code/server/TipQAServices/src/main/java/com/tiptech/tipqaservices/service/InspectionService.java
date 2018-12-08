@@ -1,4 +1,4 @@
-// LINT_TAG 26EFF5F41FB4E90CF0C7670D0A23C48675130135D32603A21106846E767C1DCE
+// LINT_TAG DE37B40D02D9A337A25A55E82954FD301F8B6871492F626AEED969D10701CDBA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
+import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
@@ -256,6 +257,9 @@ public class InspectionService {
     
     @Autowired
     private GAqlSampleDAO gAqlSampleDAO;
+    
+    @Autowired
+    private GAutoLevelDAO gAutoLevelDAO;
     
     @Autowired
     private AttachmentsService attachmentService;
@@ -3581,6 +3585,7 @@ public class InspectionService {
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(userInfo.getBusinessUnit(),"",""));
         response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), "IP"));
         response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "IP","T", businessUnitList));
+        response.setAutoInspectionList(gAutoLevelDAO.getAutoLevelsList(userInfo.getBusinessUnit()));
         return response;
     }
     

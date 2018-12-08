@@ -1,4 +1,4 @@
-// LINT_TAG 673AB5F6F04AED8655464DCCD8CEF509FD1FD0A65876B9193A127C4BE76B0FAA
+// LINT_TAG E8F16408DCF3D675EE6D2C65E61B83A8164A761BE321F5662B1E9ED2C99AC85E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaAuxRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaAuxResponseDTO;
@@ -36,7 +37,10 @@ import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiToolUsageSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
+import com.tiptech.tipqaservices.service.RiToolUsageService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,6 +52,9 @@ public class ReceivingInspectionController {
 
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
+    
+    @Autowired
+    private RiToolUsageService riToolUsageService;
 
     @RequestMapping(value = "ri/queryRIList", method = RequestMethod.PUT)
     public RIListResponseDTO queryRiList(@RequestBody QueryRequestDTO req) {
@@ -331,6 +338,42 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RICriteriaAuxResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    //riToolUsageService
+    @RequestMapping(value="ri/saveToolUsage", method = RequestMethod.PUT)
+    public RiToolUsageSaveResponseDTO saveRiToolUsage(@RequestBody RiToolUsageDTO req) {
+        RiToolUsageSaveResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = riToolUsageService.saveTool(req);
+            } else if (req == null) {
+                response = new RiToolUsageSaveResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RiToolUsageSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value="ri/deleteToolUsage", method = RequestMethod.PUT)
+    public SuccessDTO deleteRiToolUsage(@RequestBody RiToolUsageDTO req) {
+        SuccessDTO response = new SuccessDTO();
+        try {
+            if(req != null && req.validate()) {
+                riToolUsageService.deleteTool(req);
+                response.setSuccess(true);
+            } else if (req == null) {
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

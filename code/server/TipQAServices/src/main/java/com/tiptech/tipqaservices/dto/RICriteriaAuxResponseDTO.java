@@ -1,8 +1,9 @@
-// LINT_TAG 9FF9C0128F3D62A0524B789B71C267AE1CF5D1ABD6A3FBBA9F7BBB02E6F3B41B
+// LINT_TAG 3CCBB18D9F4962441EA458C137564EBAD35021B888608EDBBC0E6C5F1B46312E
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import java.util.List;
 
 /**
@@ -12,6 +13,7 @@ import java.util.List;
 public class RICriteriaAuxResponseDTO extends BaseDTO {
 
     private List<GDefectCodes> defectCodes;
+    private List<RiToolUsageDTO> toolList;
 
     public RICriteriaAuxResponseDTO() {
     }
@@ -22,6 +24,14 @@ public class RICriteriaAuxResponseDTO extends BaseDTO {
 
     public void setDefectCodes(List<GDefectCodes> defectCodes) {
         this.defectCodes = defectCodes;
+    }
+
+    public List<RiToolUsageDTO> getToolList() {
+        return toolList;
+    }
+
+    public void setToolList(List<RiToolUsageDTO> toolList) {
+        this.toolList = toolList;
     }
 
 }

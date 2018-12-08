@@ -1,4 +1,4 @@
-// LINT_TAG E257C3961547557C97DF1C574D01FCE2612B7F27625AA35DC70EF271120BDBAD
+// LINT_TAG 4DCF91F0A93D200382A4B7059AD3D4F92E3D4413F873AA67F04CB43CDE18AAA6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
@@ -53,6 +53,22 @@ public class GAutoLevelDAO {
         criteria.select(root).where(
                 builder.equal(root.get("businessUnit"), busUnit),
                 builder.equal(root.get("sampleType"), "1916")
+        );
+        criteria.orderBy(builder.asc(root.get("autoLevelOrder")));
+        
+        List<GAutoLevel> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+    
+    public List<GAutoLevel> getAutoLevelsList(String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GAutoLevel> criteria = builder.createQuery(GAutoLevel.class);
+        Root<GAutoLevel> root = criteria.from(GAutoLevel.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), busUnit)
         );
         criteria.orderBy(builder.asc(root.get("autoLevelOrder")));
         
