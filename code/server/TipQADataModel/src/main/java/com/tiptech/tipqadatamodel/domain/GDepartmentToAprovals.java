@@ -9,8 +9,7 @@ package com.tiptech.tipqadatamodel.domain;
  */
 public class GDepartmentToAprovals  extends DomainBase {
 
-
-     private long GDepartmentToAprovalsPk;
+     private long gdepartmentToAprovalsPk;
      private String deptNumber;
      private String approvalGroup;
      private Long asmntOrder;
@@ -22,16 +21,16 @@ public class GDepartmentToAprovals  extends DomainBase {
     }
 
 	
-    public GDepartmentToAprovals(long GDepartmentToAprovalsPk, String deptNumber, String approvalGroup, String approvals, String notification, String businessUnit) {
-        this.GDepartmentToAprovalsPk = GDepartmentToAprovalsPk;
+    public GDepartmentToAprovals(long gdepartmentToAprovalsPk, String deptNumber, String approvalGroup, String approvals, String notification, String businessUnit) {
+        this.gdepartmentToAprovalsPk = gdepartmentToAprovalsPk;
         this.deptNumber = deptNumber;
         this.approvalGroup = approvalGroup;
         this.approvals = approvals;
         this.notification = notification;
         this.businessUnit = businessUnit;
     }
-    public GDepartmentToAprovals(long GDepartmentToAprovalsPk, String deptNumber, String approvalGroup, Long asmntOrder, String approvals, String notification, String businessUnit) {
-       this.GDepartmentToAprovalsPk = GDepartmentToAprovalsPk;
+    public GDepartmentToAprovals(long gdepartmentToAprovalsPk, String deptNumber, String approvalGroup, Long asmntOrder, String approvals, String notification, String businessUnit) {
+       this.gdepartmentToAprovalsPk = gdepartmentToAprovalsPk;
        this.deptNumber = deptNumber;
        this.approvalGroup = approvalGroup;
        this.asmntOrder = asmntOrder;
@@ -39,14 +38,15 @@ public class GDepartmentToAprovals  extends DomainBase {
        this.notification = notification;
        this.businessUnit = businessUnit;
     }
+
+    public long getGdepartmentToAprovalsPk() {
+        return gdepartmentToAprovalsPk;
+    }
+
+    public void setGdepartmentToAprovalsPk(long gdepartmentToAprovalsPk) {
+        this.gdepartmentToAprovalsPk = gdepartmentToAprovalsPk;
+    }
    
-    public long getGDepartmentToAprovalsPk() {
-        return this.GDepartmentToAprovalsPk;
-    }
-    
-    public void setGDepartmentToAprovalsPk(long GDepartmentToAprovalsPk) {
-        this.GDepartmentToAprovalsPk = GDepartmentToAprovalsPk;
-    }
     public String getDeptNumber() {
         return this.deptNumber;
     }
