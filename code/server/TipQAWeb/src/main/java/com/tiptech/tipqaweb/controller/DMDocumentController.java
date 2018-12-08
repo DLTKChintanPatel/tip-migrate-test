@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
@@ -19,6 +20,8 @@ import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -141,6 +144,20 @@ public class DMDocumentController {
             response = new ApplyDMTemplateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/saveOrUpdateDmType", method = RequestMethod.PUT)
+    public ResultDTO saveOrUpdateAssetCategory(@RequestBody DmTypePageHeaderRequestDTO request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        try {
+            response = dmDocumentService.saveOrUpdateDmType(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
