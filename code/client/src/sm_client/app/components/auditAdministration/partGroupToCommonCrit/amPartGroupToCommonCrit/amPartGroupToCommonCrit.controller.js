@@ -1,4 +1,4 @@
-// LINT_TAG A2AC79871604F79E2C6C05A16693166F9079A3568CCF55D82DD190D5423E6DA1
+// LINT_TAG C5D718C0F7E7AC3FF1141954D6095E1D238B7D25B9CE5E7850B17D4EAA9186ED
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -20,7 +20,7 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         this.amPartGroupToCommonCritService = amPartGroupToCommonCritService;
         this.domain = ampartgrouptocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        if(this.userData.menuAccessMap.AMfrmAmAuditToCrit389.accessType == "V"){
+        if(this.userData.menuAccessMap.AMfrmAmPgrpToCrit389.accessType == "V"){
             this.isScreenReadOnly = true
         }
         this.amPartGroupToCommonCritListGridConfig = this.getPartGroupToCommonCritGridConfig();

@@ -1,4 +1,4 @@
-// LINT_TAG 368ED5486FBC013EEFDABFE2AE9DC20CA1DA022B7F0FA881715A8A1D336D6945
+// LINT_TAG 25FDAA6E3BB627C2BF983E21BC5609EAA1540E4DE8166DE2F9664F2D444E5FC0
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -28,6 +28,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
         this.commonCritListGridData = [];
         this.relatedCriteriaCodeList = [];
         this.gridcanupdate = !this.isScreenReadOnly;
+        this.relationDataEdited = false;
         this.loadCommonCritList();
         var self = this;
         $scope.$on('COMMODITY_CHANGED',function(event,arg){
@@ -201,7 +202,6 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                 this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
                 this.locationGridKey.rStatus = 'A';
                 this.locationGridKey.commRefNum = this.domain.getCurrentCommodityCodeData().commRefNum;
-                this.relationDataEdited = true;
                 this.relationNewRecord = true;
             } else {
                 for(let i=0;i<selectedCriterias.length ; i++){
@@ -259,6 +259,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                 angular.element('#commodityCritWarningModal').modal('show');
             }
             else{
+                this.relationDataEdited = false;
                 this.loadCommonCritList()
             }
         })
@@ -296,6 +297,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                 angular.element('#commodityCritWarningModal').modal('show');
             }
             else{
+                this.relationDataEdited = false;
                 this.loadCommonCritList()
             }
         })
@@ -320,6 +322,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                     angular.element('#commodityCritWarningModal').modal('show');
                 }
                 else{
+                    this.relationDataEdited = false;
                     this.loadCommonCritList()
                 }
             })
@@ -345,9 +348,11 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
         const dataGrid = getGridInstance(this.amCommodityToCommonCritListGridContainer);
         dataGrid.selectRowsByIndexes(newRowIndex);
         dataGrid.editRow(newRowIndex);
+        this.relationDataEdited = true;
     }
 
     rowCancelChanges() {
+        this.relationDataEdited = false;
         this.amCommodityToCommonCritListGridData = this.originalGridData;
     }
 
