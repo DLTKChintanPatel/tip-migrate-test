@@ -1,4 +1,4 @@
-// LINT_TAG 62DA47060D8021B39E9031220433B04FAF10991083EAF62D458FDED30E890F96
+// LINT_TAG F8FD6DA884347A02199B938D0C05A0591304E198E5EEEF6AFAB5AFAE12065DF8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,6 +16,7 @@ import amTypeDomain from './amType.domain';
 import amTypeList from './amTypeList/amTypeList';
 import amTypeActivation from './amTypeActivation/amTypeActivation';
 import amTypeIntegration from './amTypeIntegration/amTypeIntegration';
+import amTypeValidation from './amTypeValidation/amTypeValidation';
 import amTypeCriteria from './amTypeCriteria/amTypeCriteria';
 import amTypePopUp from './amTypePopUp/amTypePopUp';
 import amTypeCATypeRelation from './amTypeCATypeRelation/amTypeCATypeRelation';
@@ -31,6 +32,7 @@ let amType = angular.module('app.amType', [
         amTypeActivation.name,
         amTypeUiConfig.name,
         amTypeIntegration.name,
+        amTypeValidation.name,
         amTypeCriteria.name,
         amTypePopUp.name,
         amTypeCATypeRelation.name,
