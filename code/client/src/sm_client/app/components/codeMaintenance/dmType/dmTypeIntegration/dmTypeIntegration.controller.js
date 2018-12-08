@@ -1,72 +1,34 @@
-// LINT_TAG BF87A6B82E4612777F1BC53B2F3F1FB49A56330616D413BE02BB13D729AC2055
+// LINT_TAG E99079E7E31C5E53A9C353C250EB8271F2A8CA0953AD22BF3A3964D41BFE2098
 'use strict';
 import $log from 'hlog';
-import dmTypeController from '../dmType.controller';
+import DmTypeController from '../dmType.controller';
 
-class dmTypeIntegrationController extends dmTypeController {
-    constructor(dmTypeIntegrationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout){
-        super('dmTypeIntegration', dataService, dmtypedomain, dmTypeIntegrationService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
-        this.dataService = dataService;
+class DmTypeIntegrationController extends DmTypeController {
+	constructor(dataService, $state, dmTypeDomain, $stateParams, $q, $scope, $location, $timeout, dmTypeService) {
+        super("dmTypeIntegration", dmTypeService, dataService, $state, dmTypeDomain, $stateParams, $q, $scope, $timeout);
+		let self = this;
         this.scope = $scope;
-        this.domain = dmtypedomain;
-        this.dmTypeIntegrationService = dmTypeIntegrationService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        this.manageScreenAccess();
+        this.location = $location;
+        this.$state = $state;
+        this.domain = dmTypeDomain;
+        this.parentScope = $scope.$parent.$parent;
+		this.dmTypeService = dmTypeService;
 
-        let self = this;
-        
-        $scope.$on( 'LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "dmTypeIntegration tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
         } );
-
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
-
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
-
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
-    }
-
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isDMTypeModuleViewOnly()){
-            this.screenIsViewOnly = true;
-        }
-    }
-
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState()) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#moduleIntegrationWarningMess' ).modal( 'show' );
-                }
-                doLogout = false;
-
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                $log.info( "unloadHandler" );
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
+	}
 }
 
-export default dmTypeIntegrationController;
+
+export default DmTypeIntegrationController;

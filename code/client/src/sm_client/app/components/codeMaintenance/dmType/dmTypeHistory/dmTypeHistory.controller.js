@@ -1,61 +1,61 @@
-// LINT_TAG 7B6588E4865C41E60041C7468FC88657845836AE45222B848A2A188F59E9105A
+// LINT_TAG 9C83801C2D853223FE9D97B6B77E748604F58E095DDE7C59A46FD17745598A66
 'use strict';
 import $log from 'hlog';
-import dmTypeController from '../dmType.controller';
+import ncTypeSetupController from '../dmType.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
-class dmTypeHistoryController extends dmTypeController {
-    constructor(dmTypeHistoryService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout){
-        super('dmTypeHistory', dataService, dmtypedomain, dmTypeHistoryService, $state, $stateParams, $q, $scope, $timeout);
+class ncTypeSetupHistoryController extends ncTypeSetupController {
+    constructor(ncTypeSetupHistoryService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+        super('ncTypeSetupHistory', dataService, nctypesetupdomain, ncTypeSetupHistoryService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
-        this.domain = dmtypedomain;
-        this.dmTypeHistoryService = dmTypeHistoryService;
+        this.domain = nctypesetupdomain;
+        this.ncTypeSetupHistoryService = ncTypeSetupHistoryService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
-        this.dmTypeHistoryListGridContainer = this.enums.NC_TYPE_HISTORY_LIST_GRID_CONTAINER;
-        this.dmTypeHistoryListGenericName = this.enums.NC_TYPE_HISTORY_LIST_GRID_GENERIC_NAME;
+        this.ncTypeHistoryListGridContainer = this.enums.NC_TYPE_HISTORY_LIST_GRID_CONTAINER;
+        this.ncTypeHistoryListGenericName = this.enums.NC_TYPE_HISTORY_LIST_GRID_GENERIC_NAME;
 
         let self = this;
-        this.dmTypeHistoryList = [];
-        this.dmTypeHistoryListGridConfig = this.getHistoryGridConfig(self);
+        this.ncTypeHistoryList = [];
+        this.ncTypeHistoryListGridConfig = this.getHistoryGridConfig(self);
         this.initAttachmentBars();
-        this.loadDMTypeHistory();
+        this.loadNcTypeHistory();
         
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-            self.dmTypeHistoryListGridConfig = self.getHistoryGridConfig(self);
+            self.ncTypeHistoryListGridConfig = self.getHistoryGridConfig(self);
         } );
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            self.loadDMTypeHistory();
+            self.loadNcTypeHistory();
         } );
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            self.loadDMTypeHistory();
+            self.loadNcTypeHistory();
         } );
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.loadDMTypeHistory();
+            self.loadNcTypeHistory();
         } );
         
     }
 
-    loadDMTypeHistory(){
+    loadNcTypeHistory(){
         let params = {
-            businessUnit: this.domain.dmType.businessUnit,
-            typeCode:     this.domain.dmType.typeCode
+            businessUnit: this.domain.ncType.businessUnit,
+            typeCode:     this.domain.ncType.typeCode
         }
-        this.dmTypeHistoryService.dmTypeHistoryList(params).then(data =>{
+        this.ncTypeSetupHistoryService.ncTypeHistoryList(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message
                 angular.element("#warningMess").modal("show");
             }
             else{
-                this.dmTypeHistoryList = data.dmTypeHistList ? data.dmTypeHistList : []
+                this.ncTypeHistoryList = data.ncTypeHistList ? data.ncTypeHistList : []
             }
         })
     }
@@ -79,7 +79,7 @@ class dmTypeHistoryController extends dmTypeController {
     getHistoryGridConfig(){
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.dmTypeHistoryService.getDMTypeHistoryListGridColumns( this.vari[0] );
+        gridConfig.columns = this.ncTypeSetupHistoryService.getNcTypeHistoryListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -98,7 +98,7 @@ class dmTypeHistoryController extends dmTypeController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e); 
             let dataGrid = e.component;
-            if(this.dmTypeHistoryList.length > 0) {
+            if(this.ncTypeHistoryList.length > 0) {
                 let keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 ) {
                     e.component.selectRowsByIndexes(0);
@@ -113,9 +113,9 @@ class dmTypeHistoryController extends dmTypeController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
         }
-        gridConfig.stateStoring = initGridStateStoring(self, self.dmTypeListGridContainer, self.dmTypeListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.ncTypeListGridContainer, self.ncTypeListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.dmTypeListGridContainer, self.dmTypeListGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.ncTypeListGridContainer, self.ncTypeListGenericName, self.gridConfigList, self.vari[0]);
         }
         return gridConfig;
     }
@@ -127,14 +127,14 @@ class dmTypeHistoryController extends dmTypeController {
         }
     }
 
-    loadCommentData (dmTypeHist) {
+    loadCommentData (ncTypeHist) {
         $('#commentsText').attr('contenteditable',false);
-        if(dmTypeHist && dmTypeHist.commentsMtsn > 0){
+        if(ncTypeHist && ncTypeHist.commentsMtsn > 0){
             let memoRequestDto = {
                 "moduleType":   "NC",
                 "rStatus":      "A",
-                "mtsn":         dmTypeHist.commentsMtsn,
-                "businessUnit": dmTypeHist.businessUnit
+                "mtsn":         ncTypeHist.commentsMtsn,
+                "businessUnit": ncTypeHist.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.dataService.getMemo( memoRequestDto )
@@ -152,4 +152,4 @@ class dmTypeHistoryController extends dmTypeController {
 
 }
 
-export default dmTypeHistoryController;
+export default ncTypeSetupHistoryController;

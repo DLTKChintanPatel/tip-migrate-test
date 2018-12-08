@@ -1,3 +1,4 @@
+// LINT_TAG F419583FAEA5CA8A9B03DC150E786770011A2BB7FF93AE52547A2ED879ED14C7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -122,8 +123,7 @@ class DMCategoryFindFormController{
 export function openDMCategoryFindForm(pageScope, type){
     angular.element('#fndCatQuery').trigger('click');
     parentScope = pageScope;
-    //openTab(event, 'findDMCategoryQuery');
-    alert("yes");
+    openTab(event, 'findDMCategoryQuery');
 }
 
 export default DMCategoryFindFormController;

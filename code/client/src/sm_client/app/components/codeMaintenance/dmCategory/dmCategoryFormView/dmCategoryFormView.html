@@ -5,12 +5,13 @@
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
                 <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly && !vm.isNew" ng-model="vm.segmentRecord.dmCategory"
-                    maxlength="8" capitalize="true" ng-change="vm.dataModified();">
+                        maxlength="10" capitalize="true" ng-change="vm.dataModified();">
             </div>
 
+    
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.dmCategoryDesc"
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.dmCategoryDesc"
                     maxlength="40" ng-change="vm.dataModified();">
             </div>
             <div class="equal-margin form-group"></div>
@@ -36,6 +37,17 @@
     </div>
 </div>
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
+                <div class="equal-margin form-group-checkbox pl128 flex-box">
+                    <div id="" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDmViewer"></div>&nbsp;
+                    <!-- <label
+                        ng-attr-title="{{vm.ALLOW_DM_CATEGORY_CODE_ON_THE-AVALABLE_ON_DM-VIEWER_QUERY_DROPDOWN}}">{{vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE-AVALABLE_ON_DM-VIEWER_QUERY_DROPDOWN}}</label> -->
+                        <label
+                        ng-attr-title="{{vm.ALLOW_DM_CATEGORY_CODE_ON_THE-AVALABLE_ON_DM-VIEWER_QUERY_DROPDOWN}}">Allow DM Category Code to be available on the DM Viewer Query dropdown selections when the user is not logged in</label>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
     <label>{{APPROVAL_NOTIFICATION}}</label>
     <div class="row ">
         <div class="col-md-8 col-xs-12">
@@ -77,6 +89,17 @@
 <!-- Warning Modal -->
 <div class="modal fade" id="warningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridContainer]" lang="vm.vari[0]" securitygroups="vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick" pagescope="vm"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Find Form -->
+            <!-- <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform> -->
+        <!-- Warning Modal -->
+        <div class="modal fade" id="warningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+            <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
@@ -88,4 +111,4 @@
             </div>
         </div>
     </div>
-</div>
+</div>        </div>

@@ -77,6 +77,7 @@ import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalR
 import './codeMaintenance/dmType/dmType';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
+import './codeMaintenance/specificCalibration/specificCalibration';
 //import './codeMaintenance/assetStatus/assetStatus';
 
 import DataService from '../common/dataservice/dataService';
@@ -172,7 +173,8 @@ export default angular.module( 'app.components', [
     'app.dmvoiddocument',
     'app.approvalgroup',
     'app.dmdepartmenttoapprovalrelation',
-    'app.dmtype'
+    'app.dmtype',
+    'app.specificcalibration',
 ] )
     .controller( 'ComponentController', ComponentController );
 

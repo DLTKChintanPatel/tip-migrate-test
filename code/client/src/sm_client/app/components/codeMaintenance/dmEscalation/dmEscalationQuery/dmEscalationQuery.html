@@ -16,7 +16,7 @@
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_TYPE_NUMBER}}">{{vm.vari[0].DM_NUMBER}}</label>
                     <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.ncnumber" ng-disabled="vm.domain.screenIsViewOnly"><span
-                        ng-click="vm.openNcNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                    ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -38,7 +38,7 @@
                                 <!-- <label for="multipleSelect">{{vm.vari[0].STATUS_SELECTED}}</label><br/> -->
                     <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button><br/>
                     <br/>
-                    <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus" ng-disabled="vm.domain.screenIsViewOnly" style="height:130px;">
+                    <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus" ng-disabled="vm.domain.screenIsViewOnly" style="height:130px;width: 100%;">
                         <option value="WE">{{vm.vari[0].NC_STATUS_WE}}</option>
                         <option value="WA">{{vm.vari[0].NC_STATUS_WA}}</option>
                         <option value="WR">{{vm.vari[0].NC_STATUS_WR}}</option>
@@ -46,7 +46,7 @@
                         <option value="OBS">{{vm.vari[0].NC_STATUS_OBS}}</option>
                         <option value="VD">{{vm.vari[0].NC_STATUS_VD}}</option>
                     </select><br/>
-                            </fieldset>
+                  </fieldset>
                     
                 </div>
             </div>

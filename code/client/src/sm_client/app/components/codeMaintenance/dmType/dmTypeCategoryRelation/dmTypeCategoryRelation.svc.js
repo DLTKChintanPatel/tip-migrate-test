@@ -1,41 +1,36 @@
-// LINT_TAG 56CF7345E5323DDD1F8286128D95147F0EBA0E1E36F8E81EC520F2C24AD9A097
+// LINT_TAG 7383F0AB0AFAA4EAFB3B13BC5EFF7BB4FEC4571CB24DB3B23F90BE367C92021F
 'use strict';
+import $log from 'hlog';
 
-class dmTypeCategoryRelationService {
+class ncTypeSetupTaskPlanTemplateService {
     constructor (dataService) {
         this.dataService = dataService;
     }
 
-    getDMTypeCaRelation (params) {
-        return this.dataService.getDMTypeCaRelation( params ).then( result => result.data );
+    getTaskPlanTemplateListForNcType( params ) {
+        return this.dataService.getTaskPlanTemplateListForNcType(params).then(result => result.data);
     }
 
-    updateDMTypeCaRelation (params) {
-        return this.dataService.updateDMTypeCaRelation( params ).then( result => result.data );
+    updateTaskPlanTemplateListForNcType( params ) {
+        return this.dataService.updateTaskPlanTemplateListForNcType(params).then(result => result.data);
     }
 
-    getDMTypeCategoryRelationGridColumns ( lang ) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'type',
-                "caption":   lang.CA_TYPE,
-                "allowEditing": true,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeDesc',
-                "caption":   lang.DESCRIPTION,
-                "allowEditing": false,
-            },
-        ];
-        return columns;
+    getDispositionCodeListForNcType(request){
+        return this.dataService.getDispositionCodeListForNcType(request).then(result => result.data);
+    }
+
+    getTaskPlanTemplate(request) {
+        return this.dataService.getNcTaskPlanTemplate(request).then(result => result.data);
+    }
+
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
     }
 
     static factory (dataService) {
-        return new dmTypeCategoryRelationService(dataService);
+        return new ncTypeSetupTaskPlanTemplateService(dataService);
     }
 }
 
-dmTypeCategoryRelationService.factory.$inject = ['dataService'];
-export default dmTypeCategoryRelationService;
+ncTypeSetupTaskPlanTemplateService.factory.$inject = ['dataService'];
+export default ncTypeSetupTaskPlanTemplateService;

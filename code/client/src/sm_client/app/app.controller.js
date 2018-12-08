@@ -2862,6 +2862,20 @@ class AppController extends ComponentController {
                     {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
+                            {
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.SPECIFIC_CALIBRATION, 
+                                        "url": "app.specificcalibration.specificcalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    } ,
+                                ]
+                            },
+                            {
+                                "name": lang.GENERAL
+                            },
                             
                             {
                             "name": lang.CODE_MAINTENANCE,

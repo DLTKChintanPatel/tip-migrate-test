@@ -1,250 +1,663 @@
-// LINT_TAG F0109941459A9D041729534A296D62C935B2E15C3795FBF40BA5C79EA8483B1E
+// LINT_TAG 94739A798D87905789BF18C32B7C6402F81CAB07C6E8BADBA6A01C5D562384CC
 'use strict';
 import $log from 'hlog';
-import dmTypeController from '../dmType.controller';
+import ncTypeSetupController from '../dmType.controller';
 import GridController from '../../../grid/grid.controller';
-//import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetSelectedRowsDataAll, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
+import * as dx from 'DevExpress';
 
-class dmTypeCategoryRelationController extends dmTypeController {
-    constructor(dmTypeCategoryRelationService, dataService, $state, dmTypedomain, $stateParams, $q, $scope, $timeout){
-        super('dmTypeCategoryRelation', dataService, dmTypedomain, dmTypeCategoryRelationService, $state, $stateParams, $q, $scope, $timeout);
+class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
+    constructor(ncTypeSetupTaskPlanTemplateService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile){
+        super('ncTypeSetupTaskPlanTemplate', dataService, nctypesetupdomain, ncTypeSetupTaskPlanTemplateService, $state, $stateParams, $q, $scope, $timeout, $compile);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
-        this.domain = dmTypedomain;
-        this.dmTypeCategoryRelationService = dmTypeCategoryRelationService;
+        this.$compile = $compile;
+        this.domain = nctypesetupdomain;
+        this.ncTypeSetupTaskPlanTemplateService = ncTypeSetupTaskPlanTemplateService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        
+        this.taskPlanTemplateNcTypeListGridContainer = this.enums.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_CONTAINER;
+        this.taskPlanTemplateNcTypeListGenericName = this.enums.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.taskPlanTemplateUpperGridContainer = this.enums.TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
+        this.taskPlanTemplateLowerGridContainer = this.enums.TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
+        this.taskPlanTemplateNcTypeList = [];
+        this.taskPlanTemplateNcTypeListGridConfig = null;
+        this.selectedRelationIndex = 0;
+        this.newRecIndex = 0;
+        this.isGridDataModified = false;
+        this.warningMessOkAction = () => {};
+
+        let self = this;
+
+        $scope.$on( 'LANGUAGE_READY', () => {
+            self.vari = self.dataService.returnLanguage();
+            self.taskPlanTemplateNcTypeListGridConfig = self.getTaskPlanTemplateNcTypeListGridConfig( self );
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', ( event, arg ) => {
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
+            self.isGridDataModified = false;
+            self.loadGridData(self.domain.ncType);
+        } );
+
+        $scope.$on( 'CANCEL_DATA', ( event, arg ) => {
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
+            self.isGridDataModified = false;
+            self.loadGridData(self.domain.ncType);
+        } );
+
+        $scope.$on( 'SAVE_DATA', ( event, arg ) => {
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
+            self.isGridDataModified = false;
+            self.loadGridData(self.domain.ncType);
+        } );
+        
+
+        this.loadGridData(this.domain.ncType);
+
+        this.initAttachmentBars();
+    }
+
+    loadGridData() {
+        this.dataLoading = true;
         this.manageScreenAccess();
-        this.ncTypeSetupCaTypeRelationGridContainer = 'ncTypeSetupCaTypeRelationGridContainer';
-        this.dmTypeCategoryRelationGridContainer = 'dmTypeCategoryRelationGridContainer';
-        this.dmTypeCategoryRelationGenericName = 'dmTypeCategoryRelationGenericName';
-        this.dmTypeCategoryRelationGridConfig = this.getDMTypeCategoryRelationGridConfigs();
-        this.dmTypeCategoryRelationGridData = [];
-        this.isEdited = false;
-        this.selectedRow = null;
-        this.selectedRowIndex = null;
+        this.getTaskPlanTemplateNcTypeListData();
+        setTimeout( () => {
+            this.dataLoading = false;
+        }, 300 );
+        if ( this.vari ) {
+            this.taskPlanTemplateNcTypeListGridConfig = this.getTaskPlanTemplateNcTypeListGridConfig( this );
+        } 
+    }
 
-        this.getRelationList();
-
-        var self = this;
-
-        $scope.$on( 'LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();          
-        } );
-
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            self.manageScreenAccess();
-            self.selectedRow = null;
-            self.selectedRowIndex = null;
-            self.isEdited = false;
-            self.dmTypeCategoryRelationGridData = [];
-            self.getRelationList();
-        } );
-
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            self.manageScreenAccess();
-            self.selectedRow = null;
-            self.selectedRowIndex = null;
-            self.isEdited = false;
-            self.dmTypeCategoryRelationGridData = [];
-            self.getRelationList();
-        } );
-
-        $scope.$on( 'RECORD_CHANGED', function ( ) {
-            self.manageScreenAccess();
-            self.selectedRow = null;
-            self.selectedRowIndex = null;
-            self.isEdited = false;
-            self.dmTypeCategoryRelationGridData = [];
-            self.getRelationList();
-        } );
-
-        $scope.$on('$stateChangeStart', function (event) {
-            if (self.isEdited) {
-                event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
-                angular.element('#caTypeRelWarningMess').modal('show');
-            }
-        });
+    initAttachmentBars () {
+        this.ncTaskTemplateCodeAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars( this.ncTaskTemplateCodeAttachSettings );
     }
 
     manageScreenAccess(){
-        this.gridCanEdit = true;
-        if( this.isDMTypeModuleViewOnly()){
-            this.gridCanEdit = false;
+        this.isScreenReadOnlyGrid = this.domain.screenIsViewOnly;
+        this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        if(this.userData.businessUnit != this.domain.ncType.businessUnit){
+            this.isScreenReadOnlyGrid = true;
+            this.gridCanEdit = !this.isScreenReadOnlyGrid
         }
     }
 
-    getDMTypeCategoryRelationGridConfigs () {
-        let self = this;
+    isRowSelected() {
+        if (getGridInstance(this.taskPlanTemplateNcTypeListGridContainer)) {
+            return getGridInstance(this.taskPlanTemplateNcTypeListGridContainer).getSelectedRowKeys().length > 0;
+        } else {
+            return false;
+        }
+    }
+
+    getTaskPlanTemplateNcTypeListData(){
+        if(this.domain.ncType && this.domain.ncType.typeCode){
+            let params ={
+                ncType:         this.domain.ncType.typeCode,
+                businessUnit:   this.domain.ncType.businessUnit
+            }
+            this.ncTypeSetupTaskPlanTemplateService.getTaskPlanTemplateListForNcType(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element("#warningMess").modal("show");
+                }
+                else{
+                    this.taskPlanTemplateNcTypeList = data.taskPlanTemplateList ? data.taskPlanTemplateList : [];
+                    this.orignalGridData = angular.copy(this.taskPlanTemplateNcTypeList);
+                }
+            })
+        }
+    }
+
+    warningMessClickOk () {
+        let warningMessOkAction = this.warningMessOkAction;
+        this.warningMessOkAction = () => {};
+        warningMessOkAction();
+    }
+    
+    getTaskPlanTemplateNcTypeListGridConfig(self){
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.dmTypeCategoryRelationService.getDMTypeCategoryRelationGridColumns( this.vari[0] );
+        gridConfig.columns = this.getTaskPlanTemplateNcTypeListColumn( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 500;
+        gridConfig.pageSize = 10;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": this.gridCanEdit,
+            // "allowDeleting": this.gridCanEdit,
+            // "allowAdding":   this.gridCanEdit,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            if(self.dmTypeCategoryRelationGridData.length > 0){
-                var keys = e.component.getSelectedRowKeys();
-                if ( keys.length == 0 && self.selectedRow == null) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.selectedRowIndex = 0;
-                    self.selectedRow = (self.dmTypeCategoryRelationGridData && self.dmTypeCategoryRelationGridData.length > 0) ? self.dmTypeCategoryRelationGridData[0]: {};
-                }else{
-                    e.component.selectRowsByIndexes(self.selectedRowIndex);
-                }
+            superOnContentReady(e); 
+            var dataGrid = getGridInstance( self.taskPlanTemplateNcTypeListGridContainer );
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 && !this.newRecIndex) {
+                self.selectedRelationIndex = 0;
+                e.component.selectRowsByIndexes( 0 );
+            } else {
+                e.component.selectRowsByIndexes(this.newRecIndex);
             }
         };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            if ( e.selectedRowsData.length > 0 ) {
-                self.selectedRowIndex = self.dmTypeCategoryRelationGridData.indexOf( e.selectedRowsData[0] );
-                self.selectedRow = self.dmTypeCategoryRelationGridData[self.selectedRowIndex];
-            }
-        };
-        gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
-            self.selectedRowIndex = e.row.rowIndex;
-            self.selectedRow = self.dmTypeCategoryRelationGridData[self.selectedRowIndex];
-            e.component.selectRowsByIndexes( this.selectedRowIndex );
-
-            if ( e.dataField == "type" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.type = args.value;
-                    self.isEdited = true;
-                    self.updateDesc(e.row.data);
-                };
-            }
-        };
-
+        let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
+            superCustomizeColumns( columns );
             if ( refreshColumnOnly ) {
                 return;
             }
-            $.each( columns, function ( index, col ) {
-                if(col.dataField === 'type'){
-                    col.lookup = {
-                        "dataSource": self.caTypeList,
-                        "valueExpr": 'type',
-                        "displayExpr": 'type'
+            $.each( columns, ( index, col ) => {
+                if(col.dataField === 'disposition'){
+                    // col.cellTemplate = (container, options) => {
+                    //     if (options.data.disposition) {
+                    //         container.append(`${options.data.disposition} `);
+                    //     } else {
+                    //         container.append(`${""} `);
+                    //     }
+                    //     // if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
+                    //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
+                    //     // }
+                    // };
+                    if(this.domain.dispositionCodeList && this.domain.dispositionCodeList.length > 0) {
+                        col.lookup = {
+                            "dataSource": this.domain.dispositionCodeList,
+                            "valueExpr": 'disCode',
+                            "displayExpr": 'disCode'
+                        };
+                    }
+                } else if (col.dataField === 'templateName') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.templateName) {
+                            container.append(`${options.data.templateName} `);
+                        } else {
+                            container.append(` `);
+                        }
+                        if (this.domain.ncType.businessUnit === this.userData.businessUnit) {
+                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openTaskPlanTemplatesGrid(${options.rowIndex})"></i>`)(this.scope));
+                        }
                     };
                 }
-
             } );
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            // if ( e.parentType == 'dataRow' ) {
+                if ( e.dataField == 'disposition' ) {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.maxLength = 3;
+                    self.columnValueChanged(e, "disposition");
+                }
+                if ( e.dataField == 'templateName' ) {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.maxLength = 30;
+                    self.columnValueChanged(e, "templateName");
+                }
+            // }
+        };
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            let index = self.taskPlanTemplateNcTypeList.indexOf(e.data);
+            if (index != self.selectedRelationIndex || this.domain.ncType.businessUnit != this.userData.businessUnit) {
+                e.cancel = true;
+            }
+        };
+        gridConfig.onCellClick = (e) => {
+            $log.info('onCellClick', e);
+            if (e.data && (e.data.businessUnit != this.userData.businessUnit ) ) {
+                this.disableDeleteButton = true;
+                e.component.columnOption("disposition", "allowEditing", false);
+                e.component.columnOption("templateName", "allowEditing", false);
+            } else {
+                this.disableDeleteButton = false;
+                e.component.columnOption("disposition", "allowEditing", true);
+                e.component.columnOption("templateName", "allowEditing", true);
+            }
+
+            if (this.isGridDataModified == false) {
+                 this.newRecIndex = e.rowIndex;
+            }
+            e.component.selectRowsByIndexes(e.rowIndex);
+        }
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if (self.isGridDataModified == false) {
+                let data = e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
+                if(data){
+                    self.selectedRelationIndex = self.taskPlanTemplateNcTypeList.indexOf(data);
+                }
+                else{
+                    self.selectedRelationIndex = self.taskPlanTemplateNcTypeList.length-1;
+                }
+            }
+        };
+        gridConfig.onRowUpdating = ( e ) => {
+            if ( e.newData.disposition ) {
+                e.newData.disposition = e.newData.disposition ? e.newData.disposition.toUpperCase() : null;
+            }
+            if ( e.newData.templateName ) {
+                e.newData.templateName = e.newData.templateName ? e.newData.templateName.toUpperCase() : null;
+            }
+        };
+        gridConfig.onRowRemoving = ( e ) => {
+            $log.info( 'onRowRemoving', e );
+            // if ( this.itemMasterRecord.businessUnit != this.userData.businessUnit ) {
+            //     e.cancel = true;
+            // } else {
+                let defer = $.Deferred();
+                this.deleteRow( e.data, defer, e);
+                e.cancel = defer.promise();
+            // }
+        };
+        gridConfig.stateStoring = initGridStateStoring( self, self.taskPlanTemplateNcTypeListGridContainer, self.taskPlanTemplateNcTypeListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.taskPlanTemplateNcTypeListGridContainer, self.taskPlanTemplateNcTypeListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            //Add pivot grid button
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.taskPlanTemplateNcTypeList );
+        };
+        return gridConfig;
+    }
+
+    openTaskPlanTemplatesGrid (rowIndex) {
+        if(this.isScreenReadOnlyGrid) {
+            return;
+        }
+        this.taskPlanTemplateLookupKey = getGridInstance(this.taskPlanTemplateNcTypeListGridContainer).getKeyByRowIndex(rowIndex);
+        this.taskPlanTemplates = [];
+        this.taskPlanTemplateLower = null;
+        this.taskPlanTemplateUpper = null;
+        this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
+        this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
+        let request = {
+            "ncType":       this.domain.ncType.typeCode,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.taskPlanTemplates = this.ncTypeSetupTaskPlanTemplateService.getTaskPlanTemplate( request )
+            .then( data => {
+                $log.info( 'Received: taskPlanTemplates', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.taskPlanTemplates = data.taskPlanTemplates;
+                }
+            } );
+        angular.element( '#taskPlanTemplateSelect' ).modal( 'show' );
+    }
+
+    getTaskPlanTemplateUpperGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getTaskPlanGridTemplateUpperColumns( this.vari[0] );
+        gridConfig.height = 250;
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
+            this.taskPlanTemplateUpper = rows[0].ncTaskPlanTemplateUpper;
+            this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+        };
+        return gridConfig;
+    }
+
+    getTaskPlanTemplateLowerGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getTaskPlanGridTemplateLowerColumns( this.vari[0] );
+        gridConfig.height = 250;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
+            let dataGrid = getGridInstance( this.taskPlanTemplateLowerGridContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                let ncTaskCodeRowData = e.component.getSelectedRowsData( 0 )[0];
+                $log.info( 'onContentRead Template', ncTaskCodeRowData );
+                if ( ncTaskCodeRowData ) {
+                    this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            let ncTaskCodeRowData = e.data;
+            this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged Template', e );
+            this.loadNcTaskTemplateCodeMemoText( e );
         };
 
         return gridConfig;
     }
 
-    updateDesc(row){
-        for(var i = 0; i < this.caTypeList.length ; i++){
-            if(row.type == this.caTypeList[i].type){
-                row.typeDesc = this.caTypeList[i].typeDesc;
-                break;
-            }else{
-                row.typeDesc = "";
+    loadNcTaskTemplateCodeMemoText ( e ) {
+        var self = this;
+        e.currentSelectedRowKeys.forEach( function ( rowData ) {
+            let ncTaskTemplateCodeTextReqDto = {
+                "moduleType":   "NC",
+                "rStatus":      "A",
+                "mtsn":         rowData.taskPlanMtsn,
+                "businessUnit": self.userData.businessUnit
+            };
+            if ( ncTaskTemplateCodeTextReqDto.mtsn != null && ncTaskTemplateCodeTextReqDto.mtsn != 0 ) {
+                self.ncTypeSetupTaskPlanTemplateService.getMemoText( ncTaskTemplateCodeTextReqDto )
+                    .then( data => {
+                        rowData.ncTaskCodeText = data.text;
+                        self.ncTaskTemplateCodeText = data.text;
+                    } );
+            } else {
+                self.ncTaskTemplateCodeText = '';
+                rowData.ncTaskCodeText = '';
             }
+        } );
+    }
+
+    selectTaskPlanTemplate () {
+        $log.info( 'insertTask Template' );
+        angular.element( '#taskPlanTemplateSelect' ).modal( 'hide' );
+        if(this.taskPlanTemplateUpper) {
+            getGridInstance(this.taskPlanTemplateNcTypeListGridContainer).byKey(this.taskPlanTemplateLookupKey).then(data => {
+                data.templateName = this.taskPlanTemplateUpper.templateName;
+            });
         }
     }
+
+    getTaskPlanTemplateNcTypeListColumn(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'disposition',
+                allowEditing: true,
+                caption: lang.DISPOSITION_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'templateName',
+                allowEditing: true,
+                caption: lang.TASK_PLAN_TEMPLATE_NAME
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                allowEditing: false,
+                caption: lang.DATE_REVISED,
+                dataType: "date",
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                allowEditing: false,
+                caption: lang.REVISED_BY,
+                cssClass: 'readonly'
+            }
+        ];
+        return columns;
+    }
+
+    getTaskPlanGridTemplateUpperColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'ncTaskPlanTemplateUpper.templateName',
+                caption: lang.TASK_PLAN_TEMPLATES_NAME
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'ncTaskPlanTemplateUpper.templateDesc',
+                caption: lang.TASK_PLAN_DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncTaskPlanTemplateUpper.businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } 
+        ];
+        return columns;
+    }
+
+    getTaskPlanGridTemplateLowerColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'taskCode',
+                caption: lang.CORRECTIVE_ACTION_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'taskDesc',
+                caption: lang.CORRECTIVE_ACTION_CODE_DESC
+            },
+            {
+                alignment: 'center',
+                dataField: 'taskSequence',
+                caption: lang.TASK_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.TASK_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'skillLevel',
+                caption: lang.TASK_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } 
+        ];
+        return columns;
+    }
+
+    columnValueChanged(e, fieldName){
+        e.editorOptions.onValueChanged = (args) => {
+            $log.info('onValueChanged', args);
+            e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
+            e.row.data.isEdited = "T";
+            this.dataChangedInGrid();
+        };
+    }
+
+    dataChangedInGrid () {
+        if ( !this.dataLoading && !this.isScreenReadOnlyGrid ) {
+            this.isGridDataModified = true;
+        }
+    }
+
+    cancelChange(){
+        this.taskPlanTemplateNcTypeList = angular.copy(this.orignalGridData);
+        getGridInstance(this.taskPlanTemplateNcTypeListGridContainer).refresh();
+        this.isGridDataModified = false;
+    }
+
+    addRow(){
+        let row ={            
+            "ncTypeTaskPlanTemplatePk": 0,
+            "ncType":                   this.domain.ncType.typeCode,
+            "businessUnit":             this.domain.ncType.businessUnit,
+            "disposition":              "",
+            "templateName":             "",
+            "dateModified":             null,
+            "whoModified":              this.userData.loginId,
+            "isNew":                    "T",
+            "isEdited":                 "F",
+            "isDelete":                 "F"
+        }
+        this.taskPlanTemplateNcTypeList.push(row);
+        this.selectedRelationIndex = this.taskPlanTemplateNcTypeList.length - 1;
+        this.newRecIndex = this.selectedRelationIndex;
+        let dataGrid = getGridInstance(this.taskPlanTemplateNcTypeListGridContainer);
+        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+        this.dataChangedInGrid();
+    }
+
+    getFilteredTaskPlanTemplateNcTypeList () {
+        let dataGrid = getGridInstance(this.taskPlanTemplateNcTypeListGridContainer);
+        if( dataGrid ) {
+            let filterExpr = dataGrid.getCombinedFilter();
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
     
-    getRelationList(){ 
-        let params = {
-            dmType: this.domain.originalDMType.typeCode,
-            businessUnit: this.userData.businessUnit,
-        }
-        this.dmTypeCategoryRelationService.getDMTypeCaRelation(params)
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    self.scope.$emit("SET_WARNING_MESS", data.message);
-                    angular.element('#caTypeRelWarningMess').modal('show');
-                } else {
-                    this.originalRelationData = data.caRelation;
-                    this.dmTypeCategoryRelationGridData = angular.copy(this.originalRelationData);
-                    if(data.caRelation.length > 0){
-                        this.selectedRow = data.caRelation[0];
-                        this.selectedRowIndex = 0;
-                    }
-                    this.caTypeList = data.caTypeList;
-                }
-            } );
-    }
-
-    newRelation(){
-        this.isEdited = true;
-        let row = {
-            caType: "",
-            caDesc: "",
-        }
-        this.dmTypeCategoryRelationGridData.push(row);
-        this.selectedRow = row;
-        this.selectedRowIndex = this.dmTypeCategoryRelationGridData.length - 1;
-        this.updateGridRow();
-    }
-
-    deleteRelation(){
-        this.dmTypeCategoryRelationGridData.splice(this.selectedRowIndex,1);
-        if(this.dmTypeCategoryRelationGridData.length > 0){
-            if(this.selectedRowIndex == 0){
-                this.selectedRow = this.dmTypeCategoryRelationGridData[this.selectedRowIndex];
-            }else{
-                this.selectedRowIndex--;
-                this.selectedRow = this.dmTypeCategoryRelationGridData[this.selectedRowIndex];
+            let query = dx.data.query(this.taskPlanTemplateNcTypeList);
+            if(filterExpr) {
+                query = query.filter(filterExpr);
             }
-            this.updateGridRow();
-        }else{
-            this.selectedRow = null;
-            this.selectedRowIndex = null;
+            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
+        } else {
+            return [];
         }
-        this.isEdited = true;
     }
 
-    saveRelation(){
-        let params = {
-            caTypeRelation: this.dmTypeCategoryRelationGridData,
-            dmType: this.domain.originalDMType.typeCode,
-            businessUnit: this.userData.businessUnit,
+    setDelayEditCell(index, dataField) {
+        let ncTypeTaskPlanTemplatePk = this.taskPlanTemplateNcTypeList[index].ncTypeTaskPlanTemplatePk;
+        let rows = this.getFilteredTaskPlanTemplateNcTypeList();
+        for(let i = 0; i < rows.length; i++) {
+            if (rows[i].ncTypeTaskPlanTemplatePk === ncTypeTaskPlanTemplatePk) {
+                this.warningMessOkAction = () => {
+                    getGridInstance(this.taskPlanTemplateNcTypeListGridContainer).editCell(i, dataField);
+                }
+            }
         }
-        this.dmTypeCategoryRelationService.updateDMTypeCaRelation(params)
-            .then( data => {
+    }
+
+    saveData () {
+        let error = false;
+        for(let i = 0;i<this.taskPlanTemplateNcTypeList.length;i++){
+            if(!this.taskPlanTemplateNcTypeList[i].disposition){
+                this.warningMessage = this.vari[0].INVALID_DISPOSITION;
+                this.setDelayEditCell(i, 'disposition');
+                angular.element( "#warningMess" ).modal( "show" );
+                error = true;
+                break;
+            }
+            else if(!this.taskPlanTemplateNcTypeList[i].templateName){
+                this.warningMessage = this.vari[0].INVALID_TASK_PLAN_TEMPLATE;
+                this.setDelayEditCell(i, 'templateName');
+                angular.element( "#warningMess" ).modal( "show" );
+                error = true;
+                break;
+            }
+        }
+        if(!error){
+            for(let i = 0;i<this.taskPlanTemplateNcTypeList.length && !error;i++){
+                for(let j =0;j<this.orignalGridData.length && this.taskPlanTemplateNcTypeList[i].isEdited == "T" && !error;j++){
+                    if( this.orignalGridData[j].disposition == this.taskPlanTemplateNcTypeList[i].disposition && this.orignalGridData[j].templateName == this.taskPlanTemplateNcTypeList[i].templateName){
+                        this.warningMessage = this.vari[0].DUPLICATE_RECORD;
+                        this.setDelayEditCell(i, 'disposition');
+                        angular.element( "#warningMess" ).modal( "show" );
+                        error = true;
+                        break;
+                    }
+                }
+            }
+        }
+        if(!error){
+            let params = {
+                taskPlanTemplateList: this.taskPlanTemplateNcTypeList,
+                businessUnit: this.domain.ncType.businessUnit,
+            };
+            this.ncTypeSetupTaskPlanTemplateService.updateTaskPlanTemplateListForNcType( params ).then( data =>{
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    if(data.message = 'DUPLICATE_NC_RELATION_EXISTS'){
-                       this.scope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_NC_RELATION_EXISTS);
-                        angular.element('#caTypeRelWarningMess').modal('show'); 
-                    }else{
-                        this.scope.$emit("SET_WARNING_MESS", data.message);
-                        angular.element('#caTypeRelWarningMess').modal('show'); 
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    if (data.message === 'INVALID_DISPOSITION') {
+                        this.setDelayEditCell(data.errorIndex, 'disposition');
+                    } else if (data.message === 'INVALID_TASK_PLAN_TEMPLATE') {
+                        this.setDelayEditCell(data.errorIndex, 'templateName');
+                    } else if (data.message === 'DUPLICATE_RECORD') {
+                        this.setDelayEditCell(data.errorIndex, 'disposition');
                     }
-                    
+                    angular.element( "#warningMess" ).modal( "show" );
                 } else {
-                    this.originalRelationData = data.caRelation;
-                    this.dmTypeCategoryRelationGridData = angular.copy(this.originalRelationData);
-                    this.isEdited = false;
+                    this.getTaskPlanTemplateNcTypeListData();
+                    getGridInstance( this.taskPlanTemplateNcTypeListGridContainer ).refresh();
+                    this.isGridDataModified = false;
                 }
             } );
-    }
-
-    cancelRelation(){
-        this.dmTypeCategoryRelationGridData = angular.copy(this.originalRelationData);
-        if(this.dmTypeCategoryRelationGridData.length > 0){
-            this.selectedRow = this.dmTypeCategoryRelationGridData[0];
-            this.selectedRowIndex = 0;
-            this.updateGridRow();
         }
-        this.isEdited = false;
     }
 
-    updateGridRow(){
-        //let dataGrid = getGridInstance( this.dmTypeCategoryRelationGridContainer );
-        //dataGrid.selectRowsByIndexes( this.selectedRowIndex );
-        this.dmTypeCategoryRelationGridConfig = this.getDMTypeCategoryRelationGridConfigs();
+    deleteData () {
+        let dataGrid = getGridInstance( this.taskPlanTemplateNcTypeListGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if ( selectedRows ) {
+            let rowKeys = dataGrid.getSelectedRowKeys();
+            let self = this;
+            angular.forEach( rowKeys, ( row ) => {
+                $log.info( 'clickDelete row', row );
+                let rIndex = gridGetRowIndexByKey( self.taskPlanTemplateNcTypeListGridContainer, row );
+                gridDeleteRow( self.taskPlanTemplateNcTypeListGridContainer, rIndex );
+            } );
+        }
+    }
+
+    deleteRow ( row, defer, e) {
+        if ( row ) {
+            let taskPlanTemplateList = [];
+            row.isDelete = "T";
+            taskPlanTemplateList.push(row);
+            let params = {
+                taskPlanTemplateList: taskPlanTemplateList,
+                businessUnit: this.domain.ncType.businessUnit
+            };
+            this.ncTypeSetupTaskPlanTemplateService.updateTaskPlanTemplateListForNcType( params ).then( data =>{
+                if ( data.message ) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element( "#warningMess" ).modal( "show" );
+                    defer.reject( this.warningMessage );
+                    e.cancel();
+                } else {
+                    defer.resolve();
+                    this.orignalGridData.splice( gridGetRowIndexByKey( this.taskPlanTemplateNcTypeListGridContainer, row), 1 );
+                }
+            } );
+        } else {
+            defer.reject();
+            e.cancel();
+        }
+    }
+
+    openGridDispositionCode(index){
+        let datagrid = getGridInstance(this.taskPlanTemplateNcTypeListGridContainer);
+        this.gridDataKey = datagrid.getKeyByRowIndex(index);
+        angular.element("#dispositionCodeQuery").modal("show");
+        openDispositionCodeFindForm(this);
+    }
+
+    dispositionCodeFindFormGridClickOK(selectedRowData){
+        angular.element('#dispositionCodeQuery').modal('hide');
+        if(selectedRowData && selectedRowData.disCode){
+            this.gridDataKey.disposition = selectedRowData.disCode;
+            this.gridDataKey.isEdited = "T";
+            this.dataChangedInGrid()
+        }
     }
 
     cleanup ( eventType, event ) {
@@ -257,7 +670,7 @@ class dmTypeCategoryRelationController extends dmTypeController {
                 if ( this.isGridDataModified) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#caTypeRelWarningMess' ).modal( 'show' );
+                    angular.element( '#warningMess' ).modal( 'show' );
                 }
                 doLogout = false;
 
@@ -275,4 +688,4 @@ class dmTypeCategoryRelationController extends dmTypeController {
     }
 }
 
-export default dmTypeCategoryRelationController;
+export default ncTypeSetupTaskPlanTemplateController;

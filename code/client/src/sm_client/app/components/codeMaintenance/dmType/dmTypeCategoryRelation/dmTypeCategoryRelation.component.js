@@ -1,10 +1,10 @@
-// LINT_TAG 290AB6AD7649E10D405A0F83C81FFD2AEA35241BA348DA8ED8C4250C0D74F9C8
+// LINT_TAG 8F042CFE52C76D8105BC2FCE300E74758D896C5D5246FF1814DAE08C111AADFB
 'use strict';
 
 import template from './dmTypeCategoryRelation.html!text';
 import controller from './dmTypeCategoryRelation.controller';
 
-let dmTypeCategoryRelationComponent = function(){
+let ncTypeSetupTaskPlanTemplateComponent = function(){
     return {
 		template,
 		controller,
@@ -15,4 +15,4 @@ let dmTypeCategoryRelationComponent = function(){
 	};
 }
 
-export default dmTypeCategoryRelationComponent;
+export default ncTypeSetupTaskPlanTemplateComponent;

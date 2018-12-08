@@ -1,4 +1,4 @@
-// LINT_TAG 6827C7600E454F5DBAE0BCFB4AB66E01062DD877DDDF74AC178C2995A9B3DB5E
+// LINT_TAG AA73F092185603AACB096D22E9B5FC19434CDB778F6EDEED0BBEEBBFD83EE663
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -26,7 +26,7 @@ class dmTypeListController extends dmTypeController {
         this.dmtypelistGridConfig = null;
         this.$state = $state;
         this.getDMTypeList();
-        this.getNcTypeList();
+        //this.getNcTypeList();
 
         let self1 = this;
         $scope.$on('RECORD_CHANGED', function( event ){
@@ -40,9 +40,9 @@ class dmTypeListController extends dmTypeController {
 
     getDMTypeList ( refresh ) {
         //Clear domain data
-        this.dmtypelistGridConfig = this.getDMTypeListGridConfigs();
+        this.dmtypelistGridConfig = this.getNcTypeListGridConfigs();
         if(!this.domain.dmtypelistGridData || this.domain.dmtypelistGridData.length == 0 || !this.$state.previousState.name.includes("app.dmtype") || refresh){
-            this.dmTypeListService.getNcTypeList()
+            this.dmTypeListService.getNcTypeListGridConfigs()
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
