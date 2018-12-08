@@ -4,12 +4,13 @@ import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class DMTaskCodeController extends CodeMaintenanceController {
-    constructor(dmtaskcodeservice, dataService, $state, dmtaskcodedomain, $stateParams, $q, $scope) {
-        super('dmTaskCode', dataService, dmtaskcodedomain, $state, $stateParams, $q, $scope);
+    constructor(dmtaskcodeservice, dataService, $state, dmtaskcodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
+        super('dmTaskCode', dataService, dmtaskcodedomain, $state, $stateParams, $q, $scope, messageDialogBoxService);
         this.domain = dmtaskcodedomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.dmTaskCodeService = dmtaskcodeservice;
         this.vari = this.dataService.returnLanguage();
@@ -114,23 +115,23 @@ class DMTaskCodeController extends CodeMaintenanceController {
     }
 
     triggerDelete(){
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updateRecord(this.domain.currentSelectedRecord, "A");
+                }
+            });
     }
 
-    deleteSegment(){
-
-        let params = {
-            isNew: false,
-            taskRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
-        params.taskRecord.RStatus = "I";
-
+    updateRecord(record, status) {        
+        let params = angular.copy(record);
+        params.isDeleted = true;
+        param.rstatus = status;
         this.dataService.updateDMTaskCode( params )
             .then( data => {
                 $log.info( 'updateDMTaskCode: ', data );
-                if ( data.data.message ) {
+                if ( !data.data.message ) {
                     this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
@@ -150,7 +151,7 @@ class DMTaskCodeController extends CodeMaintenanceController {
                         this.navToQueryTab();
                     }
                 }
-            } );
+            });
     }
 
     reactivateSegment(){

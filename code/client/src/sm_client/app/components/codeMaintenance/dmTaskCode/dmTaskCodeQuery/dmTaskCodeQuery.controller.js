@@ -10,6 +10,7 @@ class DMTaskCodeQueryController extends DMTaskCodeController {
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.dataService = dataService;
         this.fromState = $stateParams.fromState;
         this.dmTaskCodeQueryService = dmTaskCodeQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -19,7 +20,6 @@ class DMTaskCodeQueryController extends DMTaskCodeController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-
     } 
 
     clearQuery(){
@@ -37,7 +37,7 @@ class DMTaskCodeQueryController extends DMTaskCodeController {
             businessUnit: this.userData.businessUnit,
             taskPlanCompletion: this.domain.queryData.appliesToDM
         };
-        this.dataService.getDmTaskCodeList( params )
+        this.dataService.getDMTaskCode( params )
             .then( data => {
                 $log.info( 'getTaskCodeList: ', data );
                 if ( data.data.message ) {

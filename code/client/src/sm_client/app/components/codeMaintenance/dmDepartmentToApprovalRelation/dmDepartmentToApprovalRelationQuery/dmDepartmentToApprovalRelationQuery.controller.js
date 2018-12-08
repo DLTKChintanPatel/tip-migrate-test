@@ -33,12 +33,11 @@ class dmDepartmentToApprovalRelationQueryController extends dmDepartmentToApprov
 
     queryProgram() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            programCode: this.queryData.programCode ? this.queryData.programCode.toUpperCase() : "",
-            programDesc: this.queryData.programDesc ? this.queryData.programDesc : "",
-            useProgramMrbAppr: this.queryData.useProgramMrbAppr == true ? 'T' : (this.queryData.useProgramMrbAppr == false ? 'F' : this.queryData.useProgramMrbAppr),
-        }
-        this.dataService.getNCProgramList(params)
+            deptNumber: this.queryData.programCode,
+            businessUnit: "ERP"
+        };
+
+        this.dataService.getGDepartmentsQueryList(params)
             .then(data => {
                 $log.info('ProgramList: ', data);
                 if (data.data.message) {
@@ -46,7 +45,7 @@ class dmDepartmentToApprovalRelationQueryController extends dmDepartmentToApprov
                     angular.element('#generalProgramWarningModal').modal('show');
                 }
                 else {
-                    this.domain.programCodeList = data.data.programList;
+                    this.domain.programCodeList = data.data.gdepartmentsList;
                     this.domain.selectedProgram = null;
                     this.navigateToListTab();
                 }
