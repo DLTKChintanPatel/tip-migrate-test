@@ -1,4 +1,4 @@
-// LINT_TAG 6252C087F42C6E4D88E16587D2D8D1E78374323E30594D55B2CFD33EB335506B
+// LINT_TAG FBEC7BAA787CB07F34D4282010C6440E12B6EB97E2A7146CCEE62905D5574124
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,9 @@ public class GtFedSupplyCodeResponseDTO extends BaseDTO{
     
      private String fedSupplyCode;
      private String fedSupplyCodeDesc;
+     private String businessUnit;
+     private String status;
+     
 
     public String getFedSupplyCode() {
         return fedSupplyCode;
@@ -31,6 +34,22 @@ public class GtFedSupplyCodeResponseDTO extends BaseDTO{
 
     public void setFedSupplyCodeDesc(String fedSupplyCodeDesc) {
         this.fedSupplyCodeDesc = fedSupplyCodeDesc;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
      
      

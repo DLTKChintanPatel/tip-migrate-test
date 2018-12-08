@@ -1,3 +1,4 @@
+// LINT_TAG 53419B4970392CC98A56908FAA5A5DD654627746563C86F51AA332983A9D91A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +15,7 @@ public class GtToolClassRequestDTO extends BaseDTO {
     private String toolClass;
     private String toolClassDesc;
     private String businessUnit;
-    private String RStatus;
+    private String status;
     private boolean isNew;
 
     public boolean isIsNew() {
@@ -50,12 +51,14 @@ public class GtToolClassRequestDTO extends BaseDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
+
+   
 
 }

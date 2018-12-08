@@ -1,12 +1,11 @@
+// LINT_TAG E588881F3EC5AA1A225740E11B338C6E00889AEB27D889B3B8EE34A26F0B95ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dao;
-
 import com.tiptech.tipqadatamodel.domain.GtCommCode;
-import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
@@ -33,39 +32,41 @@ public class GtCommCodeDAO {
     public List<GtCommCode> getProcedureCode(List<String> businessUnits, GtCommCodeRequestDTO req) {
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolCriticality.class);
+        Criteria cr = session.createCriteria(GtCommCode.class);
 
         if (!StringHelper.isNullorEmpty(req.getCommRefNum())) {
             if (req.getCommRefNum().contains("%") || req.getCommRefNum().contains("_")) {
-                cr.add(Restrictions.like("CommRefNum", req.getCommRefNum()));
+                cr.add(Restrictions.like("commRefNum", req.getCommRefNum()));
             } else {
-                cr.add(Restrictions.eq("CommRefNum", req.getCommRefNum()));
+                cr.add(Restrictions.eq("commRefNum", req.getCommRefNum()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getCommDesc())) {
             if (req.getCommDesc().contains("%") || req.getCommDesc().contains("_")) {
-                cr.add(Restrictions.like("CommDesc", req.getCommDesc()));
+                cr.add(Restrictions.like("commDesc", req.getCommDesc()));
             } else {
-                cr.add(Restrictions.eq("CommDesc", req.getCommDesc()));
+                cr.add(Restrictions.eq("commDesc", req.getCommDesc()));
             }
         }
         
-        if (!StringHelper.isNullorEmpty(req.getAppliesToCalibration())) {
-            if (req.getAppliesToCalibration().contains("%") || req.getAppliesToCalibration().contains("_")) {
-                cr.add(Restrictions.like("AppliesToCalibration", req.getAppliesToCalibration()));
-            } else {
-                cr.add(Restrictions.eq("AppliesToCalibration", req.getAppliesToCalibration()));
-            }
+         if("T".equals(req.getAppliesToCalibration())) {
+            cr.add(Restrictions.eq("appliesToCalibration", "T"));
+        } else if("F".equals(req.getAppliesToCalibration())) {
+            cr.add(Restrictions.eq("appliesToCalibration", "F"));
         }
         
-         if (!StringHelper.isNullorEmpty(req.getAppliesToPm())) {
-            if (req.getAppliesToPm().contains("%") || req.getAppliesToPm().contains("_")) {
-                cr.add(Restrictions.like("AppliesToPm", req.getAppliesToPm()));
-            } else {
-                cr.add(Restrictions.eq("AppliesToPm", req.getAppliesToPm()));
-            }
+         if("T".equals(req.getAppliesToPm())) {
+            cr.add(Restrictions.eq("appliesToPm", "T"));
+        } else if("F".equals(req.getAppliesToPm())) {
+            cr.add(Restrictions.eq("appliesToPm", "F"));
         }
+        
+         
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        
+         if(!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        }
         // RStaus & priority   
         //  cr.add(Restrictions.eq("RStatus", req.getRStatus()));       
 
@@ -74,10 +75,20 @@ public class GtCommCodeDAO {
 
     }
 
-    public GtCommCode getProcedureCode(String CommRefNum, List<String> businessUnits) {
+    public GtCommCode getProcedureCode(String commRefNum,String rstatus, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCommCode.class);
-        cr.add(Restrictions.eq("CommRefNum", CommRefNum));
+        cr.add(Restrictions.eq("commRefNum", commRefNum));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", rstatus));
+        GtCommCode response = (GtCommCode) cr.uniqueResult();
+        return response;
+    }
+    
+    public GtCommCode duplicateProcedureCode(String commRefNum, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCommCode.class);
+        cr.add(Restrictions.eq("commRefNum", commRefNum));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         GtCommCode response = (GtCommCode) cr.uniqueResult();
         return response;

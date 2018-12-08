@@ -1,4 +1,4 @@
-// LINT_TAG 1481945CDEE2A589185DEE7584978EB0B89043604E4233D8881EFE11A1ADC0E9
+// LINT_TAG 5893CDC4204260B9760243D7F6584DE47B722DDF84269931DACE4C9FB638516
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,55 +36,60 @@ public class GtIntervalDAO {
     public List<GtInterval> getIntervalType(List<String> businessUnits, GtIntervalRequestDTO req) {
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtLocation.class);
+        Criteria cr = session.createCriteria(GtInterval.class);
         
         if (!StringHelper.isNullorEmpty(req.getIntervalType())) {
             if (req.getIntervalType().contains("%") || req.getIntervalType().contains("_")) {
-                cr.add(Restrictions.like("IntervalType", req.getIntervalType()));
+                cr.add(Restrictions.like("intervalType", req.getIntervalType()));
             } else {
-                cr.add(Restrictions.eq("IntervalType", req.getIntervalType()));
+                cr.add(Restrictions.eq("intervalType", req.getIntervalType()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getIntervalDesc())) {
             if (req.getIntervalDesc().contains("%") || req.getIntervalDesc().contains("_")) {
-                cr.add(Restrictions.like("IntervalDesc", req.getIntervalDesc()));
+                cr.add(Restrictions.like("intervalDesc", req.getIntervalDesc()));
             } else {
-                cr.add(Restrictions.eq("IntervalDesc", req.getIntervalDesc()));
+                cr.add(Restrictions.eq("intervalDesc", req.getIntervalDesc()));
             }
         }
         
-        if (!StringHelper.isNullorEmpty(req.getAlwInterQtyCheckInUpdate())) {
-            if (req.getAlwInterQtyCheckInUpdate().contains("%") || req.getAlwInterQtyCheckInUpdate().contains("_")) {
-                cr.add(Restrictions.like("AlwInterQtyCheckInUpdate", req.getAlwInterQtyCheckInUpdate()));
-            } else {
-                cr.add(Restrictions.eq("AlwInterQtyCheckInUpdate", req.getAlwInterQtyCheckInUpdate()));
-            }
+        if("T".equals(req.getAlwInterQtyCheckInUpdate())) {
+            cr.add(Restrictions.eq("alwInterQtyCheckInUpdate", "T"));
+        } else if("F".equals(req.getAlwInterQtyCheckInUpdate())) {
+            cr.add(Restrictions.eq("alwInterQtyCheckInUpdate", "F"));
+        }
+        if("T".equals(req.getAlwInterQtyPmUpdate())) {
+            cr.add(Restrictions.eq("alwInterQtyPmUpdate", "T"));
+        } else if("F".equals(req.getAlwInterQtyPmUpdate())) {
+            cr.add(Restrictions.eq("alwInterQtyPmUpdate", "F"));
         }
         
-        if (!StringHelper.isNullorEmpty(req.getAlwInterQtyPmUpdate())) {
-            if (req.getAlwInterQtyPmUpdate().contains("%") || req.getAlwInterQtyPmUpdate().contains("_")) {
-                cr.add(Restrictions.like("AlwInterQtyPmUpdate", req.getAlwInterQtyPmUpdate()));
-            } else {
-                cr.add(Restrictions.eq("AlwInterQtyPmUpdate", req.getAlwInterQtyPmUpdate()));
-            }
-        }
-       
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        cr.add(Restrictions.eq("RStatus", "A"));
+         if(!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        }
         
         List<GtInterval> list = cr.list();
         return list;
 
     }
 
-    public GtInterval getIntervalType(String intervalType, List<String> businessUnits) {
+    public GtInterval getIntervalType(String intervalType, String rstatus,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtInterval.class);
         cr.add(Restrictions.eq("intervalType", intervalType));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rstatus));
+        GtInterval response = (GtInterval) cr.uniqueResult();
+        return response;
+    }
+    public GtInterval duplicateIntervalType(String intervalType, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtInterval.class);
+        cr.add(Restrictions.eq("intervalType", intervalType));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         GtInterval response = (GtInterval) cr.uniqueResult();
         return response;
     }

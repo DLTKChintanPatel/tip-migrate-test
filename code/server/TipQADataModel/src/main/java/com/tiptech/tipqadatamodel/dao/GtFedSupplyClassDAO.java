@@ -1,4 +1,4 @@
-// LINT_TAG F6A9F89ED6157730653B684893B8A313311A7A138891BCA284A97959AE3FAFD0
+// LINT_TAG CD21B92ED13098FE6B2CDC089EFD36F658580BC9677BAFB1242F9D17236114AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,33 +37,44 @@ public class GtFedSupplyClassDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GtFedSupplyClass.class);
         if (!StringHelper.isNullorEmpty(req.getFedSupplyClass())) {
             if (req.getFedSupplyClass().contains("%") || req.getFedSupplyClass().contains("_")) {
-                cr.add(Restrictions.like("FedSupplyClass", req.getFedSupplyClass()));
+                cr.add(Restrictions.like("fedSupplyClass", req.getFedSupplyClass()));
             } else {
-                cr.add(Restrictions.eq("FedSupplyClass", req.getFedSupplyClass()));
+                cr.add(Restrictions.eq("fedSupplyClass", req.getFedSupplyClass()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getFedSupplyClassDesc())) {
             if (req.getFedSupplyClassDesc().contains("%") || req.getFedSupplyClassDesc().contains("_")) {
-                cr.add(Restrictions.like("FedSupplyClassDesc", req.getFedSupplyClassDesc()));
+                cr.add(Restrictions.like("fedSupplyClassDesc", req.getFedSupplyClassDesc()));
             } else {
-                cr.add(Restrictions.eq("FedSupplyClassDesc", req.getFedSupplyClassDesc()));
+                cr.add(Restrictions.eq("fedSupplyClassDesc", req.getFedSupplyClassDesc()));
             }
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        cr.add(Restrictions.eq("RStatus", "A"));
+        if (!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        }
         
         List<GtFedSupplyClass> list = cr.list();
         return list;
 
     }
 
-    public GtFedSupplyClass getFederalSupplyClassification(String FedSupplyClass, List<String> businessUnits) {
+    public GtFedSupplyClass getFederalSupplyClassification(String fedSupplyClass,String rstatus, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtFedSupplyClass.class);
-        cr.add(Restrictions.eq("FedSupplyClass", FedSupplyClass));
+        cr.add(Restrictions.eq("fedSupplyClass", fedSupplyClass));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rstatus));
+        GtFedSupplyClass response = (GtFedSupplyClass) cr.uniqueResult();
+        return response;
+    }
+    public GtFedSupplyClass duplicateFederalSupplyClassification(String fedSupplyClass, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtFedSupplyClass.class);
+        cr.add(Restrictions.eq("fedSupplyClass", fedSupplyClass));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        //cr.add(Restrictions.eq("RStatus", rstatus));
         GtFedSupplyClass response = (GtFedSupplyClass) cr.uniqueResult();
         return response;
     }

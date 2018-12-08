@@ -1,6 +1,10 @@
-// LINT_TAG C4074384D1CE3B7CFEE1EE88D7633B4B6BD04A5E355E32FB3CB77EC57FDA040
+// LINT_TAG 54E118408916D5F5C69665DDD47D00CF01B2056C177B0B04CD06FFC1496E3C00
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import java.util.ArrayList;
+import java.util.List;
+
 
 
 
@@ -9,26 +13,42 @@ package com.tiptech.tipqadatamodel.domain;
  */
 public class GDepartments  extends DomainBase {
 
-
-     private long GDepartmentsPk;
+     private long gdepartmentsPk;
      private String deptCode;
      private String deptNumber;
      private String deptName;
      private String businessUnit;
      private String appliesToDmViewer;
      private String RStatus;
-
+     
+     private List<GDepartmentToAprovals> gDepartmentToAprovalsList = new ArrayList<GDepartmentToAprovals>();
+     
+     
+     
     public GDepartments() {
         super();
     }
 
-    public long getGDepartmentsPk() {
-        return this.GDepartmentsPk;
+    
+    public GDepartments(long gdepartmentsPk, String deptCode, String deptNumber, String deptName, String businessUnit, String appliesToDmViewer, String RStatus, List<GDepartmentToAprovals> gDepartmentToAprovalsList) {
+       this.gdepartmentsPk = gdepartmentsPk;
+       this.deptCode = deptCode;
+       this.deptNumber = deptNumber;
+       this.deptName = deptName;
+       this.businessUnit = businessUnit;
+       this.appliesToDmViewer = appliesToDmViewer;
+       this.RStatus = RStatus;
+       this.gDepartmentToAprovalsList = gDepartmentToAprovalsList;
+    }
+
+    public long getGdepartmentsPk() {
+        return gdepartmentsPk;
+    }
+
+    public void setGdepartmentsPk(long gdepartmentsPk) {
+        this.gdepartmentsPk = gdepartmentsPk;
     }
     
-    public void setGDepartmentsPk(long GDepartmentsPk) {
-        this.GDepartmentsPk = GDepartmentsPk;
-    }
     public String getDeptCode() {
         return this.deptCode;
     }
@@ -64,15 +84,23 @@ public class GDepartments  extends DomainBase {
     public void setAppliesToDmViewer(String appliesToDmViewer) {
         this.appliesToDmViewer = appliesToDmViewer;
     }
+
     public String getRStatus() {
-        return this.RStatus;
+        return RStatus;
     }
-    
+
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
     }
 
 
+    public List<GDepartmentToAprovals> getgDepartmentToAprovalsList() {
+        return gDepartmentToAprovalsList;
+    }
+
+    public void setgDepartmentToAprovalsList(List<GDepartmentToAprovals> gDepartmentToAprovalsList) {
+        this.gDepartmentToAprovalsList = gDepartmentToAprovalsList;
+    }
 
 
 }

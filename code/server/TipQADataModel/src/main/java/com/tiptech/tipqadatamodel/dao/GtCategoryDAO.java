@@ -1,4 +1,4 @@
-// LINT_TAG D1E7FB881121071F7C4F34E200094F456E154FB273F0D91F0675E106AE1A41FB
+// LINT_TAG 7942F1FF70584FEA9CE1A059C076CC1430CC673589A8617AD268FEBBE0B2698C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,33 +35,44 @@ public class GtCategoryDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GtCategory.class);
         if (!StringHelper.isNullorEmpty(req.getCategory())) {
             if (req.getCategory().contains("%") || req.getCategory().contains("_")) {
-                cr.add(Restrictions.like("Category", req.getCategory()));
+                cr.add(Restrictions.like("category", req.getCategory()));
             } else {
-                cr.add(Restrictions.eq("Category", req.getCategory()));
+                cr.add(Restrictions.eq("category", req.getCategory()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getCategoryDesc())) {
             if (req.getCategoryDesc().contains("%") || req.getCategoryDesc().contains("_")) {
-                cr.add(Restrictions.like("CategoryDesc", req.getCategoryDesc()));
+                cr.add(Restrictions.like("categoryDesc", req.getCategoryDesc()));
             } else {
-                cr.add(Restrictions.eq("CategoryDesc", req.getCategoryDesc()));
+                cr.add(Restrictions.eq("categoryDesc", req.getCategoryDesc()));
             }
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        cr.add(Restrictions.eq("RStatus", "A"));
+        if (!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        }
         
         List<GtCategory> list = cr.list();
         return list;
 
     }
 
-    public GtCategory getAssetCategory(String Category, List<String> businessUnits) {
+    public GtCategory getAssetCategory(String category,String rstatus,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCategory.class);
-        cr.add(Restrictions.eq("Category", Category));
+        cr.add(Restrictions.eq("category", category));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rstatus));
+        GtCategory response = (GtCategory) cr.uniqueResult();
+        return response;
+    }
+    public GtCategory duplicateAssetCategory(String category,List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCategory.class);
+        cr.add(Restrictions.eq("category", category));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        
         GtCategory response = (GtCategory) cr.uniqueResult();
         return response;
     }

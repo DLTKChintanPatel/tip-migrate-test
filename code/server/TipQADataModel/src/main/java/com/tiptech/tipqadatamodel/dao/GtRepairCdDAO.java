@@ -1,7 +1,7 @@
-// LINT_TAG 99B8F3BEAFB17B3FFD0CADECEA3765FF47544AE873335DAC47AB479ADD307E97
+// LINT_TAG 7E0A51B5F506F22D10758512E04E8B19EDABA4BA7C9F6C61F5F878A245CDCE15
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GtCategory;
+
 import com.tiptech.tipqadatamodel.domain.GtRepairCd;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -32,33 +32,44 @@ public class GtRepairCdDAO {
         Criteria cr = session.createCriteria(GtRepairCd.class);
         if (!StringHelper.isNullorEmpty(req.getRepairCode())) {
             if (req.getRepairCode().contains("%") || req.getRepairCode().contains("_")) {
-                cr.add(Restrictions.like("RepairCode", req.getRepairCode()));
+                cr.add(Restrictions.like("repairCode", req.getRepairCode()));
             } else {
-                cr.add(Restrictions.eq("RepairCode", req.getRepairCode()));
+                cr.add(Restrictions.eq("repairCode", req.getRepairCode()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getRepairDesc())) {
             if (req.getRepairDesc().contains("%") || req.getRepairDesc().contains("_")) {
-                cr.add(Restrictions.like("RepairDesc", req.getRepairDesc()));
+                cr.add(Restrictions.like("repairDesc", req.getRepairDesc()));
             } else {
-                cr.add(Restrictions.eq("RepairDesc", req.getRepairDesc()));
+                cr.add(Restrictions.eq("repairDesc", req.getRepairDesc()));
             }
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        cr.add(Restrictions.eq("RStatus", "A"));
+         if(!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        }
         
         List<GtRepairCd> list = cr.list();
         return list;
 
     }
 
-    public GtRepairCd getRepair(String RepairCode, List<String> businessUnits) {
+    public GtRepairCd getRepair(String repairCode, String rstatus,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCategory.class);
-        cr.add(Restrictions.eq("RepairCode", RepairCode));
+        Criteria cr = session.createCriteria(GtRepairCd.class);
+        cr.add(Restrictions.eq("repairCode", repairCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rstatus));
+        GtRepairCd response = (GtRepairCd) cr.uniqueResult();
+        return response;
+    }
+    
+    public GtRepairCd duplicateRepair(String repairCode,List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtRepairCd.class);
+        cr.add(Restrictions.eq("repairCode", repairCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         GtRepairCd response = (GtRepairCd) cr.uniqueResult();
         return response;
     }

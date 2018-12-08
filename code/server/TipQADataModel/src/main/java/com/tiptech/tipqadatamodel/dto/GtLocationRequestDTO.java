@@ -1,3 +1,4 @@
+// LINT_TAG C892E28F478534CD74D5FDE591D465D7D5D110C2F4EF30B10DC6A62BF2D6CB92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +17,7 @@ public class GtLocationRequestDTO extends BaseRequestDTO {
     private String stockRoom;
     private String gtype;
     private String businessUnit;
-    private String RStatus;
+    private String status;
     private String primaryGtLocationContact;
     private String secondaryGtLocationContact;
     private String alternateGtLocationContact;
@@ -70,13 +71,15 @@ public class GtLocationRequestDTO extends BaseRequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
+
+    
 
     public String getPrimaryGtLocationContact() {
         return primaryGtLocationContact;

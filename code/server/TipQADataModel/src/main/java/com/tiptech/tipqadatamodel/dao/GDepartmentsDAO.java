@@ -1,0 +1,204 @@
+// LINT_TAG 97133186B1A59C2CCEF666197CEFCB8884CA334D2765BD4AD7DA6ADD40A96249
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
+import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
+import com.tiptech.tipqadatamodel.domain.DmCategory;
+import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
+import java.util.List;
+import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import org.apache.commons.lang.StringUtils;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Ryali
+ */
+
+@Repository(value = "GDepartmentsDAO")
+@Transactional
+public class GDepartmentsDAO {
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    
+    public boolean saveGDepartments(GDepartments gDepartments, boolean isNew) throws Throwable {
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew) {
+                session.persist(gDepartments);
+            } else {
+                session.update(gDepartments);
+            }
+            tx.commit();
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+    
+    public GDepartments getGDepartments(List<String> businessUnitList, long deptPk, String rstatus) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDepartments.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if (StringUtils.isNotEmpty(rstatus)) {
+            cr.add(Restrictions.eq("RStatus", rstatus));
+        }
+        cr.add(Restrictions.eq("gdepartmentsPk", deptPk));
+        GDepartments gDepartmentsRecord = (GDepartments) cr.uniqueResult();
+        
+        
+        if(isNull(gDepartmentsRecord)){
+            return null;
+        }
+        return gDepartmentsRecord;
+    }
+    
+    public List<GDepartments> getGDepartmentsQueryList(String deptNumber) {
+        
+        List<GDepartments> gDepartmentsList = new ArrayList<GDepartments>();
+        List<GDepartmentToAprovals> gDepartmentToAprovalsList = new ArrayList<GDepartmentToAprovals>();
+        List<GDepartments> gDepartmentsReturnList = new ArrayList<GDepartments>();
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<GDepartments> criteria = builder.createQuery(GDepartments.class);
+            Root<GDepartments> root = criteria.from(GDepartments.class);
+
+            /**
+             * Build Predicate List Begins
+             */
+            final List<Predicate> predicates = new ArrayList<>(1);
+            if (!StringHelper.isNullorEmpty(deptNumber)) {
+                if (deptNumber.contains("%") || deptNumber.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("deptNumber"), deptNumber));
+                } else {
+                    predicates.add(builder.equal(root.get("deptNumber"), deptNumber));
+                }
+            }
+
+            
+            /**
+             * Build Predicate List Ends
+             */
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            gDepartmentsList = session.createQuery(criteria).getResultList();
+            
+            for(GDepartments gDepartmentsObject:gDepartmentsList){
+               Criteria cr = session.createCriteria(GDepartmentToAprovals.class); 
+              gDepartmentToAprovalsList =  cr.add(Restrictions.eq("deptNumber", gDepartmentsObject.getDeptNumber())).list(); 
+                gDepartmentsObject.setgDepartmentToAprovalsList(gDepartmentToAprovalsList);
+                gDepartmentsReturnList.add(gDepartmentsObject);
+            }
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
+        
+        
+        return gDepartmentsReturnList;
+    }
+    
+    
+    public GDepartments checkGDepartNumber(String gDepartmentNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDepartments.class);
+        
+        cr.add(Restrictions.eq("deptNumber", gDepartmentNumber));
+        GDepartments gDepartmentsRecord = (GDepartments) cr.uniqueResult();
+        if(isNull(gDepartmentsRecord)){
+            return null;
+        }
+        return gDepartmentsRecord;
+    }
+    
+     public List<GDepartments> getGDepartmentsList() {
+
+        List<GDepartments> gDepartmentsList = null;
+        List<GDepartmentToAprovals> gDepartmentToAprovalsList = null;
+        List<GDepartments> gDepartmentsReturnList = new ArrayList<GDepartments>();
+        try {
+            Session session = sessionFactory.getCurrentSession();
+           gDepartmentsList = session.createQuery("from GDepartments").list();
+           
+           for(GDepartments gDepartments:gDepartmentsList){
+               Criteria cr = session.createCriteria(GDepartmentToAprovals.class); 
+              gDepartmentToAprovalsList =  cr.add(Restrictions.eq("deptNumber", gDepartments.getDeptNumber())).list(); 
+                gDepartments.setgDepartmentToAprovalsList(gDepartmentToAprovalsList);
+                gDepartmentsReturnList.add(gDepartments);
+            }
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
+
+        return gDepartmentsList;
+    }
+     
+      public List<GDepartments> deleteGDepartments(long gDepartmentsPk) throws Exception{
+        Transaction tx = null;
+        List<GDepartments> gDepartmentsList = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            GDepartments gDepartments = session.load(GDepartments.class, gDepartmentsPk);
+            session.delete(gDepartments);
+            tx.commit();
+            gDepartmentsList = getGDepartmentsList();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return gDepartmentsList;
+    }
+      
+    public boolean deleteGDeptToApproval(long gDeptToAprovalsPk) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            GDepartmentToAprovals gDepartmentToAprovals = session.load(GDepartmentToAprovals.class, gDeptToAprovalsPk);
+            session.delete(gDepartmentToAprovals);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return true;
+    }
+    
+}

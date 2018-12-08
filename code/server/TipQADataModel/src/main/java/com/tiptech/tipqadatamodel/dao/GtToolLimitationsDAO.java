@@ -1,3 +1,4 @@
+// LINT_TAG 6B6581743866E6CA55519A9F57573E388A02A187F4E8FCE0A2420FCC3A858088
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,19 +50,30 @@ public class GtToolLimitationsDAO extends BaseDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        //cr.add(Restrictions.eq("RStatus", "A"));
+         if(!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        }//cr.add(Restrictions.eq("RStatus", "A"));
         
         List<GtToolLimitations> list = cr.list();
         return list;
 
     }
 
-    public GtToolLimitations getAssetLimitation(String toolLimitationCode, List<String> businessUnits) {
+    public GtToolLimitations getAssetLimitation(String toolLimitationCode,String rstatus, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtToolLimitations.class);
         cr.add(Restrictions.eq("toolLimitationCode", toolLimitationCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus",rstatus ));
+        GtToolLimitations response = (GtToolLimitations) cr.uniqueResult();
+        return response;
+    }
+    
+     public GtToolLimitations duplicateAssetLimitation(String toolLimitationCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtToolLimitations.class);
+        cr.add(Restrictions.eq("toolLimitationCode", toolLimitationCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         GtToolLimitations response = (GtToolLimitations) cr.uniqueResult();
         return response;
     }

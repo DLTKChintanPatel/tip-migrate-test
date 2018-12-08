@@ -1,3 +1,4 @@
+// LINT_TAG 17E3DD12E2CF60EDDCAF282E652E21AC127705B5576BB100212083483FDBD916
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,75 +40,85 @@ public class GtLocationDAO extends BaseDAO{
         
         if (!StringHelper.isNullorEmpty(req.getLocation())) {
             if (req.getLocation().contains("%") || req.getLocation().contains("_")) {
-                cr.add(Restrictions.like("Location", req.getLocation()));
+                cr.add(Restrictions.like("location", req.getLocation()));
             } else {
-                cr.add(Restrictions.eq("Location", req.getLocation()));
+                cr.add(Restrictions.eq("location", req.getLocation()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getLocationDesc())) {
             if (req.getLocationDesc().contains("%") || req.getLocationDesc().contains("_")) {
-                cr.add(Restrictions.like("LocationDesc", req.getLocationDesc()));
+                cr.add(Restrictions.like("locationDesc", req.getLocationDesc()));
             } else {
-                cr.add(Restrictions.eq("LocationDesc", req.getLocationDesc()));
+                cr.add(Restrictions.eq("locationDesc", req.getLocationDesc()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getStockRoom())) {
             if (req.getStockRoom().contains("%") || req.getStockRoom().contains("_")) {
-                cr.add(Restrictions.like("StockRoom", req.getStockRoom()));
+                cr.add(Restrictions.like("stockRoom", req.getStockRoom()));
             } else {
-                cr.add(Restrictions.eq("StockRoom", req.getStockRoom()));
+                cr.add(Restrictions.eq("stockRoom", req.getStockRoom()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getGtype())) {
             if (req.getGtype().contains("%") || req.getGtype().contains("_")) {
-                cr.add(Restrictions.like("Gtype", req.getGtype()));
+                cr.add(Restrictions.like("gtype", req.getGtype()));
             } else {
-                cr.add(Restrictions.eq("Gtype", req.getGtype()));
+                cr.add(Restrictions.eq("gtype", req.getGtype()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getPrimaryGtLocationContact())) {
             if (req.getPrimaryGtLocationContact().contains("%") || req.getPrimaryGtLocationContact().contains("_")) {
-                cr.add(Restrictions.like("PrimaryGtLocationContact", req.getPrimaryGtLocationContact()));
+                cr.add(Restrictions.like("primaryGtLocationContact", req.getPrimaryGtLocationContact()));
             } else {
-                cr.add(Restrictions.eq("PrimaryGtLocationContact", req.getPrimaryGtLocationContact()));
+                cr.add(Restrictions.eq("primaryGtLocationContact", req.getPrimaryGtLocationContact()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getSecondaryGtLocationContact())) {
             if (req.getSecondaryGtLocationContact().contains("%") || req.getSecondaryGtLocationContact().contains("_")) {
-                cr.add(Restrictions.like("SecondaryGtLocationContact", req.getSecondaryGtLocationContact()));
+                cr.add(Restrictions.like("secondaryGtLocationContact", req.getSecondaryGtLocationContact()));
             } else {
-                cr.add(Restrictions.eq("SecondaryGtLocationContact", req.getSecondaryGtLocationContact()));
+                cr.add(Restrictions.eq("secondaryGtLocationContact", req.getSecondaryGtLocationContact()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getAlternateGtLocationContact())) {
             if (req.getAlternateGtLocationContact().contains("%") || req.getAlternateGtLocationContact().contains("_")) {
-                cr.add(Restrictions.like("AlternateGtLocationContact", req.getAlternateGtLocationContact()));
+                cr.add(Restrictions.like("alternateGtLocationContact", req.getAlternateGtLocationContact()));
             } else {
-                cr.add(Restrictions.eq("AlternateGtLocationContact", req.getAlternateGtLocationContact()));
+                cr.add(Restrictions.eq("alternateGtLocationContact", req.getAlternateGtLocationContact()));
             }
         }
 
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        }
         
         List<GtLocation> list = cr.list();
         return list;
 
     }
 
-    public GtLocation getStockRoomLocation(String Location, List<String> businessUnits) {
+    public GtLocation getStockRoomLocation(String Location, String rstatus,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtLocation.class);
         cr.add(Restrictions.eq("Location", Location));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rstatus));
+        GtLocation response = (GtLocation) cr.uniqueResult();
+        return response;
+    }
+    public GtLocation duplicateStockRoomLocation(String Location,List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtLocation.class);
+        cr.add(Restrictions.eq("Location", Location));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         GtLocation response = (GtLocation) cr.uniqueResult();
         return response;
     }

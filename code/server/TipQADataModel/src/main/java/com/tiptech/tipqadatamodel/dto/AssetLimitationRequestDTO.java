@@ -1,3 +1,4 @@
+// LINT_TAG FB72717E77CF5FA49A63AE8E8D2E5D38A83D23EDE7B864D8FE66746A4660279B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +15,7 @@ public class AssetLimitationRequestDTO extends BaseRequestDTO {
     private String toolLimitationCode;
     private String toolLimitationDesc;
     private String businessUnit;
-    private String RStatus;
+    private String status;
     private boolean isNew;
 
     public String getToolLimitationCode() {
@@ -41,12 +42,12 @@ public class AssetLimitationRequestDTO extends BaseRequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public boolean isIsNew() {

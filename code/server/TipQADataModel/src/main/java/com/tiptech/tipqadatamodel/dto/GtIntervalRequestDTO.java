@@ -1,4 +1,4 @@
-// LINT_TAG 292207D98AF33F16FF5F5B7678754EA96D8B8D8094177B0D175FDAD60EAE2E5B
+// LINT_TAG A4AAF9190BFDDB299AE6A4483430052933272CB9666AFB23EAB6BA99ADAF9A43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,7 @@ public class GtIntervalRequestDTO extends BaseRequestDTO {
      private String alwInterQtyCheckInUpdate;
      private String alwInterQtyPmUpdate;
      private String businessUnit;
-     private String RStatus;
+     private String status;
      private boolean isNew;
 
     public String getIntervalType() {
@@ -60,14 +60,15 @@ public class GtIntervalRequestDTO extends BaseRequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
+    
     public boolean isIsNew() {
         return isNew;
     }
