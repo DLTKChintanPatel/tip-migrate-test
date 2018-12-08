@@ -6543,3 +6543,5 @@ DEFAULT_SAMPLE_METHOD = Default Sample Method
 CRITERIA_APPLIES_TO_INSP_TYPE = Criteria Applies to Inspection Type
 PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING = Please Enter a Machine Code before continuing
 INVALID_PART_NUMBER = Please enter a valid Part Number before continuing
+DO_YOU_WISH_TO_IMPLEMENT_THESE_CHANGES_TO_IP_SETUP = Do you wish to implement these changes to the IP Setup Parameters?
+PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMS_TO_MATCH_SETTINGS_OF_THE_HIGHLIGHTED_REVISION = Selecting a previsous will revert all parameters to macth the settings of the highlighted revision. Do you wish to continue? 
