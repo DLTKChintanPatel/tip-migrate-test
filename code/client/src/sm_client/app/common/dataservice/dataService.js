@@ -1,4 +1,4 @@
-// LINT_TAG 85A5B154592E2DA26C0A0B99BE3AC687096ACD70E5E77F34C12070382E4A89B5
+// LINT_TAG 71E51750A8D38EEBE051C3695B5194AEC1F644F666566159879A553A0D5135D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -538,6 +538,10 @@ class DataService {
 
     getIpGlobalParamsHistoryList(params){
         return this.doPut('ipsetup/getIpSetupHistoryList', params);
+    }
+
+    saveUpdateIpSetupRecord(params){
+        return this.doPut('ipsetup/saveUpdateIpSetup', params);
     }
 
     queryIpCommonCriteria(params) {

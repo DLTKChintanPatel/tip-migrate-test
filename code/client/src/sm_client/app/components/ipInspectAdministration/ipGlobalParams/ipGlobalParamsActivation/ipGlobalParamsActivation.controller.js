@@ -1,9 +1,9 @@
-// LINT_TAG 7CB73C76C18FA8F3287D317EC28AC97738474F9543C2A770D3DF6E282EC414B4
+// LINT_TAG F8613AED6A21981D9A8CCBADD1B6672D55BA1F875A124DF2BABD6D69AA9691FE
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
 
-class IpGlobalParamsHistoryController extends IpGlobalParamsController {
+class IpGlobalParamsActivationController extends IpGlobalParamsController {
     constructor(ipGlobalParamsActivationService, dataService, $state, ipglobalparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
         super('ipGlobalParamsActivation', dataService, ipglobalparamsdomain, ipGlobalParamsActivationService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
@@ -15,7 +15,6 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService
-        this.parentScope = $scope.$parent.$parent.vm;
 
         var self = this;
 
@@ -44,7 +43,11 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         //  });
 
     }
+
+    cleanup ( eventType, event ) {
+       return this.cleanupHandlerEvent ( eventType, event ) ;
+    }
   
 }
 
-export default IpGlobalParamsHistoryController;
+export default IpGlobalParamsActivationController;

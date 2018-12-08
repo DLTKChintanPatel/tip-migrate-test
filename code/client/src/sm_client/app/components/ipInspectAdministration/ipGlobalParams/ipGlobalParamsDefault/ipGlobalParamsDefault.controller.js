@@ -1,4 +1,4 @@
-// LINT_TAG 69167EA07E79B5539EFB4BC1BBF897ACC61FD2CEC7EA202105AC45A8856F7477
+// LINT_TAG C679C4CDC90C2B20CB52F9D207DF63F5B6360261239CEA1BF8AB724034EC83D
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -48,6 +48,10 @@ class IpGlobalParamsDefaultController extends IpGlobalParamsController {
         this.getAqlSampleListByPlanCode();
         this.dataChanged();
     }
+
+    cleanup ( eventType, event ) {
+        return this.cleanupHandlerEvent ( eventType, event ) ;
+     }
   
 }
 

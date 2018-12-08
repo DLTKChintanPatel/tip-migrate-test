@@ -1,4 +1,4 @@
-// LINT_TAG 6143E2E90AD4ED46E108B8A025B3D1A664BB4C59F5F6AB66746F178E7AB84F1F
+// LINT_TAG 7D763569F5E83F6BB51C6FAE50B4996DC56AD8EE274126E3FBBC3625366AC115
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -50,6 +50,10 @@ class IpGlobalParamsAutoSamplingController extends IpGlobalParamsController {
     loadScreenData(){
         this.autoSampRunDate = this.dataService.dateToFrmtDateDetailed(this.domain.selectedListRow.autoSampRunDate);
     }
+
+    cleanup ( eventType, event ) {
+        return this.cleanupHandlerEvent ( eventType, event ) ;
+     }
   
 }
 

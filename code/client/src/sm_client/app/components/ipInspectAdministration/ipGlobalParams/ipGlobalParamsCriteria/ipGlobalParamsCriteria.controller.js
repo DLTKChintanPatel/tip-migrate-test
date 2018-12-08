@@ -1,4 +1,4 @@
-// LINT_TAG 753CCB43DEA43DE71C4CB5880633D7024374B8D74909D22131725A88D30D532
+// LINT_TAG AD761B70D74B7BBCA7DE3EE950A92E12363A617E5FBCC366E96C342B9A6EE037
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -54,6 +54,10 @@ class IpGlobalParamsCriteriaController extends IpGlobalParamsController {
         this.domain.selectedListRow.approvalGroup = data.apprGrp;
         //dataChanged
     }
+
+    cleanup ( eventType, event ) {
+        return this.cleanupHandlerEvent ( eventType, event ) ;
+     }
   
 }
 

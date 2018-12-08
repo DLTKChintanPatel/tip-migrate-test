@@ -1,4 +1,4 @@
-// LINT_TAG DDB08F1DDDB1B20E4666A3790ADDEA944375A635F1F53BF9BFA1DC0772E42095
+// LINT_TAG E195DBBB3911D693B7F96D06D32914713A48A73E40DC0BB61FE3CC4C230D72B7
 'use strict';
 import $log from 'hlog';
 
@@ -9,7 +9,9 @@ class IpGlobalParamsDomain {
         this.newQueryExecuted = false;
         this.saveDataDisable = true;
         this.dataChanged = false;
-        this.defaultListsLoaded = false;
+        this.isDefaultListsLoaded = false;
+        this.isAqlListDataLoaded = false
+        this.screenEditable = false;
 
         this.mapSource = [];  
         this.globalParamsGridData = [];
@@ -53,7 +55,7 @@ class IpGlobalParamsDomain {
 
     setScreenAccess(){
         let isEditable = true;
-        if(!this.selectedListRow || this.selectedListRow.isActive != 'T' || this.accessType != 'E'){
+        if(!this.selectedListRow || !this.screenEditable || this.accessType != 'E'){
             isEditable = false;
         }
         return isEditable;

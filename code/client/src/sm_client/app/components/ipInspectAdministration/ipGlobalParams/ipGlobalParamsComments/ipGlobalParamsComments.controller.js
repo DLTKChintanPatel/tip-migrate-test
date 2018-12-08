@@ -1,4 +1,4 @@
-// LINT_TAG A99FD93F54EEA01E379D54BEC0B7402923C4A6D5F81DEFAC35B24446EDAFC6BF
+// LINT_TAG 44D431A83A76900E553F0288F6759E66A6AB2CB1D47641F0C2D6D8604ADBE73B
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -103,9 +103,14 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
     }
 
     commentChanged(){
-        this.domain.selectedListRow.isCommentTextModified = "T";
+        this.domain.selectedListRow.commentText = $("#ipSetupComments").html();
+        this.domain.selectedListRow.isCommentRevised = "T";
         this.dataChanged()
     }
+
+    cleanup ( eventType, event ) {
+        return this.cleanupHandlerEvent ( eventType, event ) ;
+     }
   
 }
 

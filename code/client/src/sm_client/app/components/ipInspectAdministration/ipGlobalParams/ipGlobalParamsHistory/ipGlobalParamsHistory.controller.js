@@ -1,4 +1,4 @@
-// LINT_TAG F5B731D653A52A6CB2F765618EB76CF751D236427F535073122727208BC762BD
+// LINT_TAG 63175107171059178B9895CA0B55FB6FAAE1BDF41929CFF5CF1AD02589D466DD
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -58,6 +58,10 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
 
         $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
             self.changeSelectedRow();
+         });
+
+         $scope.$on('NAV_TO_ACTIVATION', function(event,arg){
+            self.navigateToActivationPage();
          });
 
         // this.domain.createNewDisable = true;
@@ -140,8 +144,7 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 var lastSelectedRow = self.domain.getSelectedListRow();
-                var keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
+                if (lastSelectedRow == null ) {
                     e.component.selectRowsByIndexes( 0 );
                     self.ipGlobalRowData = e.component.getSelectedRowsData( 0 )[0];
                     self.domain.setSelectedListRow( self.ipGlobalRowData );
@@ -186,14 +189,23 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.navigateToDetailPage();
-            } else {
-                this.domain.currentIpGlobalParamsRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex];
-                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow()
+            $log.info( 'onRowClick', e );
+            if(!this.domain.dataChanged){
+                if (gridDoubleClick(e)) {
+                    this.navigateToActivationPage();
+                } else {
+                    this.domain.currentIpGlobalParamsRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex];
+                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    this.changeSelectedRow()
+                }
             }
+            else{
+                this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                angular.element( '#ipGlobalParamsHistoryWarningModal' ).modal( 'show' );
+                e.preventDefault();
+            }
+
 
         };
         gridConfig.onRowRemoving = ( e ) => {
@@ -229,9 +241,9 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
     }
 
     
-    // navigateToDetailPage(){
-    //     this.$state.go( 'app.ricommoncriteria.ricommoncriteriadetail' ); 
-    // }
+    navigateToActivationPage(){
+        this.$state.go( 'app.ipglobalparams.ipglobalparamsactivation' ); 
+    }
   
 }
 

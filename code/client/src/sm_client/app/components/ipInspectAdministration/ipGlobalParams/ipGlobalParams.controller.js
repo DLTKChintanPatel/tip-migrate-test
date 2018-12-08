@@ -1,4 +1,4 @@
-// LINT_TAG CFE6CEE65CEF4B962D4F8B6ED9711068F3EA959AA59F03BBA3982BFF0A8BDC2F
+// LINT_TAG 2A382A3ACAA265101C4077AC0626039C817CDCB70513783A17E5C9372B5FB948
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -102,7 +102,7 @@ class IpGlobalParamsController extends ComponentController {
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentIpGlobalParamsRecordIndex > 0 ) {
                 this.domain.currentIpGlobalParamsRecordIndex--;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex], this.Scope );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex] );
             }
         }
     }
@@ -112,7 +112,7 @@ class IpGlobalParamsController extends ComponentController {
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentIpGlobalParamsRecordIndex < this.domain.currentGridResults.length - 1 ) {
                 this.domain.currentIpGlobalParamsRecordIndex++;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex], this.Scope );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex] );
             }
         }
     }
@@ -122,7 +122,7 @@ class IpGlobalParamsController extends ComponentController {
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentIpGlobalParamsRecordIndex = 0;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex], this.Scope );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex] );
             }
         }
     }
@@ -132,7 +132,7 @@ class IpGlobalParamsController extends ComponentController {
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentIpGlobalParamsRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex], this.Scope );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex] );
             }
         }
     }
@@ -146,7 +146,7 @@ class IpGlobalParamsController extends ComponentController {
         return false;
     }
 
-    setRecord ( record, scope ) {
+    setRecord ( record ) {
         this.domain.selectedListRow = record;
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.domain.dataChanged = false;
@@ -160,13 +160,104 @@ class IpGlobalParamsController extends ComponentController {
     }
 
     cancelEdit(){
+        this.domain.dataChanged = false
         this.domain.saveDataDisable = true;
+        this.domain.screenEditable = false;
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
         this.ipGlobalParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' ); 
     }
 
     checkSaveDataFlag () {
         return this.domain.saveDataDisable;
+    }
+
+    createNewRevision(){
+        if(this.domain.selectedListRow.isActive != 'T'){
+            this.warningYesNoMessage =  this.vari[0].PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMS_TO_MATCH_SETTINGS_OF_THE_HIGHLIGHTED_REVISION;
+            angular.element( "#ipGlobalParamsYesNoParentWarningModal" ).modal( "show" );
+            this.softWarningMessageClickYes = this.enableScreens;
+        }
+        else{
+            this.enableScreens();
+        }
+    }
+
+    enableScreens(){
+        this.dataChanged();
+        this.domain.screenEditable = true;
+        this.ipGlobalParamsScope.$broadcast( 'NAV_TO_ACTIVATION' ); 
+    }
+
+    saveRecord(){
+        this.warningYesNoMessage =  this.vari[0].DO_YOU_WISH_TO_IMPLEMENT_THESE_CHANGES_TO_IP_SETUP;
+        angular.element( "#ipGlobalParamsYesNoParentWarningModal" ).modal( "show" );
+        this.softWarningMessageClickYes = this.saveDataToDb;
+    }
+
+    saveDataToDb () {
+        $log.info( "saveDataToDb" );
+        this.domain.selectedListRow.commentText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentText );
+        let params = {
+             "ipSetup":          this.domain.selectedListRow,
+        "businessUnit":          this.domain.selectedListRow.businessUnit,
+        //     "isCreating":           ( this.domain.selectedListRow.ipSetupPk != 0 && this.domain.selectedListRow.ipSetupPk > 0 ) ? false : true,
+        //     "isUpdating":            this.domain.selectedListRow.ipSetupPk > 0 ? true : false,
+        };
+        this.dataService.saveUpdateIpSetupRecord( params ).then( data =>{
+            $log.info( "saveDataToDb result: ", data );
+            if ( data.data.message && data.data.message != "NO_MODIFICATION_MADE" ) {
+                this.warningMessage = data.data.message;
+                angular.element( "#ipGlobalParamsParentWarningModal" ).modal( "show" );
+            } else {
+                if(data.data.message == "NO_MODIFICATION_MADE"){
+                    this.cancelEdit()
+                }
+                else{
+                    this.domain.globalParamsGridData.unshift( data.data.ipSetup );
+                    this.domain.currentIpGlobalParamsRecordIndex = 0;
+                    this.domain.selectedListRow.isActive = "F";
+                    this.setRecord( data.data.ipSetup );
+                }
+            }
+        } );
+    }
+
+    removeHeadAndBodyTagsFromHTML ( memoText ) {
+        let htmlText = memoText;
+        $log.info( 'Original text :' + htmlText );
+        let wrapped = $( "<div>" + htmlText + "</div>" );
+        wrapped.find( "meta" ).remove();
+        wrapped.find( "title" ).remove();
+        memoText = wrapped.html();
+        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        return memoText;
+    }
+
+    cleanupHandlerEvent ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.domain.dataChanged && !super.getGoingToState().includes("ipglobalparams")) {
+                    event.preventDefault();
+                    this.parentScope.ipGlobalParamsScope.vm.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#ipGlobalParamsParentWarningModal' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
 }

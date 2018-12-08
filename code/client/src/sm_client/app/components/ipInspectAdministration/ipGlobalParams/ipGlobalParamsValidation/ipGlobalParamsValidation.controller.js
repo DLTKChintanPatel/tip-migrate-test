@@ -1,4 +1,4 @@
-// LINT_TAG 9AF9E3887F806C35086B848B02916301D3818FBC5B15755FD4B81C21F60B7BB7
+// LINT_TAG 5E00CBC3CA858D270788878DC4BDE4D4383B7568B0EB6348BEC3E949F4003F74
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -45,6 +45,10 @@ class IpGlobalParamsValidationController extends IpGlobalParamsController {
         //  });
 
     }
+
+    cleanup ( eventType, event ) {
+        return this.cleanupHandlerEvent ( eventType, event ) ;
+     }
   
 }
 
