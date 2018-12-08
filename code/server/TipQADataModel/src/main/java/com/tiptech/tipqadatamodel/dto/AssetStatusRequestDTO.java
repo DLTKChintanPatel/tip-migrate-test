@@ -20,7 +20,7 @@ public class AssetStatusRequestDTO extends BaseRequestDTO {
     private String recalcCalDueChkOutEmp;
     private String recalcCalDueChkOutSup;
     private String recalcCalDueTransOut;
-    private String RStatus;
+    private String status;
     private String preventToolsFromReport;
     private boolean isNew;
 
@@ -104,12 +104,12 @@ public class AssetStatusRequestDTO extends BaseRequestDTO {
         this.recalcCalDueTransOut = recalcCalDueTransOut;
     }
 
-    public String getRStatus() {
-        return this.RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public String getPreventToolsFromReport() {

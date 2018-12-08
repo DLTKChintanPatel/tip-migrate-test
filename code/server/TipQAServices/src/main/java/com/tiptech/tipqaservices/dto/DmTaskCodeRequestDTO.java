@@ -18,7 +18,7 @@ public class DmTaskCodeRequestDTO extends RequestDTO {
      private long dmTaskCodePk;
      private String taskCode;
      private String taskDesc;
-     private Long taskPlanMtsn;
+     private String taskPlanMtsn;
      private long attachGrpTaskPlan;
      private String RStatus;
      private String businessUnit;
@@ -52,11 +52,11 @@ public class DmTaskCodeRequestDTO extends RequestDTO {
         this.taskDesc = taskDesc;
     }
 
-    public Long getTaskPlanMtsn() {
+    public String getTaskPlanMtsn() {
         return taskPlanMtsn;
     }
 
-    public void setTaskPlanMtsn(Long taskPlanMtsn) {
+    public void setTaskPlanMtsn(String taskPlanMtsn) {
         this.taskPlanMtsn = taskPlanMtsn;
     }
 

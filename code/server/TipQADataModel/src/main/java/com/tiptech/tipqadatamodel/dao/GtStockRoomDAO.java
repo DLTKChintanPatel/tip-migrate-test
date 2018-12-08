@@ -81,6 +81,15 @@ public class GtStockRoomDAO extends BaseDAO {
         GtStockRoom response = (GtStockRoom) cr.uniqueResult();
         return response;
     }
+    
+    public GtStockRoom duplicateStockRoom(String stockRoom, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtStockRoom.class);
+        cr.add(Restrictions.eq("stockRoom", stockRoom));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtStockRoom response = (GtStockRoom) cr.uniqueResult();
+        return response;
+    }
 
     public void saveOrUpdateStockRoom(GtStockRoom stockRoom, Boolean isNewRecord) throws Exception {
         Transaction tx = null;

@@ -83,6 +83,15 @@ public class GtToolCriticalityDAO extends BaseDAO {
         GtToolCriticality response = (GtToolCriticality) cr.uniqueResult();
         return response;
     }
+    
+    public GtToolCriticality duplicateAssetCriticalityCode(String toolCriticalityCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtToolCriticality.class);
+        cr.add(Restrictions.eq("toolCriticalityCode", toolCriticalityCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtToolCriticality response = (GtToolCriticality) cr.uniqueResult();
+        return response;
+    }
 
     public void saveOrUpdateAssetCriticalityCode(GtToolCriticality gtToolCriticality, Boolean isIsNew) throws Exception {
         Transaction tx = null;

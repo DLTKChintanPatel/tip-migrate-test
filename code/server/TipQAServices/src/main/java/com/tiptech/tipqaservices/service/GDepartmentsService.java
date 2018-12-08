@@ -6,9 +6,14 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GDepartmentToAprovalsDAO;
 import com.tiptech.tipqadatamodel.dao.GDepartmentsDAO;
+import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
+import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.GDepartmentToAprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.GDepartmentsListResponseDTO;
 import com.tiptech.tipqaservices.dto.GDepartmentsRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -32,63 +37,96 @@ public class GDepartmentsService {
     
     final static Logger logger = LogManager.getLogger(GDepartmentsService.class);
     
-//    @Autowired
-//    private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
     private BusinessUnitService businessUnitService;
-
-//    @Autowired
-//    private DateUtils dateUtils;
     
     @Autowired
     private GDepartmentsDAO gDepartmentsDAO;
     
-//    @Autowired
-//    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
-//    
-//    @Autowired
-//    private GSetupDAO gSetupDAO;
-//    
-//    @Autowired
-//    private UserDAO userDAO;
-//    
-//    @Autowired
-//    private UserInfo userInfo;
-//
-//    @Autowired
-//    private UserService userService;
-//    
-//    @Autowired
-//    private AccessControlDAO accessControlDao;
+    @Autowired
+    private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
     
+
     
     public ResultDTO updateGDepartments(GDepartmentsRequestDTO req) throws Throwable {
         ResultDTO response = new ResultDTO();
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GDepartments gDepartments = null;
+        GDepartmentToAprovals gDepartmentToAprovals  = new GDepartmentToAprovals();
+        boolean isApprovalRelationUpdate = false;
+        boolean isApprovalRelationNew = false;
         boolean isNew = false;
-        if(req.getgDepartmentsPk()!=0){
-        gDepartments = gDepartmentsDAO.getGDepartments(buList, req.getgDepartmentsPk(), "A");
+        if(req.getGdepartmentsPk()!=0){
+        gDepartments = gDepartmentsDAO.getGDepartments(buList, req.getGdepartmentsPk(), req.getRstatus());
         }
         else{
-            gDepartments = gDepartmentsDAO.getGDepartments(buList, req.getgDepartmentsPk(), null);
+            gDepartments = gDepartmentsDAO.getGDepartments(buList, req.getGdepartmentsPk(), null);
         }
         if (gDepartments == null) {
             gDepartments = new GDepartments();
             PropertyHelper.copyProperties(req, gDepartments);
+            if(req.getgDepartmentToAprovalsList().size()>0){
+                int i = 0;
+            for(GDepartmentToAprovals gDepartmentToAprovalsObj:req.getgDepartmentToAprovalsList()){
+                
+                gDepartmentToAprovalsObj.setDeptNumber(req.getDeptNumber());
+                gDepartmentToAprovalsObj.setApprovalGroup(req.getgDepartmentToAprovalsList().get(i).getApprovalGroup());
+                gDepartmentToAprovalsObj.setAsmntOrder(req.getgDepartmentToAprovalsList().get(i).getAsmntOrder());
+                gDepartmentToAprovalsObj.setApprovals(req.getgDepartmentToAprovalsList().get(i).getApprovals());
+                gDepartmentToAprovalsObj.setNotification(req.getgDepartmentToAprovalsList().get(i).getNotification());
+                gDepartmentToAprovalsObj.setBusinessUnit(req.getgDepartmentToAprovalsList().get(i).getBusinessUnit());
+                isApprovalRelationNew = true;
+                gDepartmentToAprovalsDAO.saveOrUpdateGDeptToApproval(gDepartmentToAprovalsObj, isApprovalRelationNew, false);
+                i++;
+            }
+            }
             isNew = true;
         } else {
             gDepartments.setDeptCode(req.getDeptCode());
-                       
+            gDepartments.setDeptName(req.getDeptName());
+            gDepartments.setDeptNumber(req.getDeptNumber());
+            
+            
+            if(req.getgDepartmentToAprovalsList().size()>0){
+                int i = 0;
+            for(GDepartmentToAprovals gDepartmentToAprovalsObj:req.getgDepartmentToAprovalsList()){
+                if(gDepartmentToAprovalsObj.getGdepartmentToAprovalsPk()!=0){
+                    gDepartmentToAprovalsObj.setDeptNumber(req.getDeptNumber());
+                    gDepartmentToAprovalsObj.setApprovalGroup(req.getgDepartmentToAprovalsList().get(i).getApprovalGroup());
+                    gDepartmentToAprovalsObj.setAsmntOrder(req.getgDepartmentToAprovalsList().get(i).getAsmntOrder());
+                    gDepartmentToAprovalsObj.setApprovals(req.getgDepartmentToAprovalsList().get(i).getApprovals());
+                    gDepartmentToAprovalsObj.setNotification(req.getgDepartmentToAprovalsList().get(i).getNotification());
+                    gDepartmentToAprovalsObj.setBusinessUnit(req.getgDepartmentToAprovalsList().get(i).getBusinessUnit());
+                    isApprovalRelationNew = false; 
+                    gDepartmentToAprovalsDAO.saveOrUpdateGDeptToApproval(gDepartmentToAprovalsObj, isApprovalRelationNew, false);
+                }else{
+                    isApprovalRelationNew = true;
+                    gDepartmentToAprovalsObj.setDeptNumber(req.getDeptNumber());
+                    gDepartmentToAprovalsObj.setApprovalGroup(req.getgDepartmentToAprovalsList().get(i).getApprovalGroup());
+                    gDepartmentToAprovalsObj.setAsmntOrder(req.getgDepartmentToAprovalsList().get(i).getAsmntOrder());
+                    gDepartmentToAprovalsObj.setApprovals(req.getgDepartmentToAprovalsList().get(i).getApprovals());
+                    gDepartmentToAprovalsObj.setNotification(req.getgDepartmentToAprovalsList().get(i).getNotification());
+                    gDepartmentToAprovalsObj.setBusinessUnit(req.getgDepartmentToAprovalsList().get(i).getBusinessUnit());
+                    gDepartmentToAprovalsDAO.saveOrUpdateGDeptToApproval(gDepartmentToAprovalsObj, isApprovalRelationNew, false);
+                }
+                i++;
+            }
+            }
+            if (req.isIsDeleted()) {
+                if (req.getRstatus().equals("A")) {
+                    gDepartments.setRStatus("I");
+                }
+                if (req.getRstatus().equals("I")) {
+                    gDepartments.setRStatus("A");
+                }
+            }
         }
 
-        if(req.getRStatus() == null || isNew) {
+        if(req.getRstatus()== null || isNew) {
             gDepartments.setRStatus("A");
-        } else if(req.getRStatus() != null) {
-            gDepartments.setRStatus(req.getRStatus());
-        }
+        } 
         
         if(req.getAppliesToDmViewer()== null || isNew) {
             gDepartments.setAppliesToDmViewer("F");
@@ -97,7 +135,31 @@ public class GDepartmentsService {
         }
 
         boolean res = gDepartmentsDAO.saveGDepartments(gDepartments, isNew);
-
+        
+        if (res) {
+            if (req.getGdepartmentsPk()!= 0) {
+                if (req.isIsDeleted()) {
+                    if (req.getRstatus().equals("I")) {
+                        response.setMessage("RECORD_RE_ACTIVE");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                        response.setSuccess(res);
+                    } else {
+                        response.setMessage("RECORD_DELETED");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                        response.setSuccess(res);
+                    }
+                } else {
+                    response.setMessage("RECORD_UPDATED");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    response.setSuccess(res);
+                }
+            } else {
+                response.setMessage("RECORD_SAVE");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setSuccess(res);
+            }
+        }
+        
         response.setSuccess(res);
         return response;
     }
@@ -113,11 +175,11 @@ public class GDepartmentsService {
         //GDepartmentsListResponseDTO response = new GDepartmentsListResponseDTO();
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        String rstat = req.getRStatus();
+        String rstat = req.getRstatus();
         if(StringUtils.isEmpty(rstat)) {
             rstat = "A";
         }
-        GDepartments result = gDepartmentsDAO.getGDepartments(buList, req.getgDepartmentsPk(), rstat);
+        GDepartments result = gDepartmentsDAO.getGDepartments(buList, req.getGdepartmentsPk(), rstat);
         
         return result;
     }
@@ -125,13 +187,36 @@ public class GDepartmentsService {
     public GDepartmentsListResponseDTO deleteGDepartmentsRecord(GDepartmentsRequestDTO request) throws Exception{
         GDepartmentsListResponseDTO response = new GDepartmentsListResponseDTO();
         
-        List<GDepartments> gDepartmentsList = gDepartmentsDAO.deleteGDepartments(request.getgDepartmentsPk());
+        List<GDepartments> gDepartmentsList = gDepartmentsDAO.deleteGDepartments(request.getGdepartmentsPk());
         if(!isNull(gDepartmentsList) && !gDepartmentsList.isEmpty()){
             
           response.setGDepartmentsList(gDepartmentsList);
             
         }
            
+        return response;
+    }
+    
+    public boolean deleteGDepartmentToApproval(GDepartmentToAprovalRequestDTO request) throws Exception {
+        GDepartmentsListResponseDTO response = new GDepartmentsListResponseDTO();
+
+        boolean deleteResponse = gDepartmentsDAO.deleteGDeptToApproval(request.getGdepartmentToAprovalsPk());
+        
+        return deleteResponse;
+    }
+    
+    public GDepartmentsListResponseDTO getGDepartmentQueryResults(GDepartmentsRequestDTO req) {
+        GDepartmentsListResponseDTO response = new GDepartmentsListResponseDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        String rstat = req.getRstatus();
+        if (StringUtils.isEmpty(rstat)) {
+            rstat = "A";
+        }
+        List<GDepartments> result = gDepartmentsDAO.getGDepartmentsQueryList(req.getDeptNumber());
+
+        response.setGDepartmentsList(result);
+
         return response;
     }
     

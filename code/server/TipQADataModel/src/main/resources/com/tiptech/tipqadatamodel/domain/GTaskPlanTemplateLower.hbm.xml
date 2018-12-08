@@ -9,26 +9,17 @@ and open the template in the editor.
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower" optimistic-lock="version" table="G_TASK_PLAN_TEMPLATE_LOWER">
     <composite-id>
-        <key-property name="templateLLSN" column="TEMPLATE_LLSN" type="long" precision="10" scale="0"/>
+        <key-property name="templateLLSN" column="TEMPLATE_LLSN" type="long"/>
         <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
     </composite-id>
-    <property name="templateULSN" type="long">
-      <column name="TEMPLATE_ULSN" not-null="true" precision="10" scale="0"/>
-    </property>
-    <property name="businessUnit" type="string">
-      <column length="3" name="BUSINESS_UNIT" not-null="true">
-        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
-                system.</comment>
-      </column>
-    </property>
-    <property name="templateULSN" type="long">
-      <column name="TEMPLATE_ULSN" not-null="true" precision="10" scale="0"/>
-    </property>
     <property name="taskCode" type="string">
       <column length="10" name="TASK_CODE"/>
     </property>
     <property name="taskDesc" type="string">
       <column length="50" name="TASK_DESC"/>
+    </property>
+    <property name="templateULSN" type="long">
+      <column length="50" name="TEMPLATE_ULSN"/>
     </property>
     <property name="taskPlanMTSN" type="java.lang.Long">
       <column name="TASK_PLAN_MTSN" precision="10" scale="0">
