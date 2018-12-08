@@ -84,6 +84,15 @@ public class GtCommCodeDAO {
         GtCommCode response = (GtCommCode) cr.uniqueResult();
         return response;
     }
+    
+    public GtCommCode duplicateProcedureCode(String commRefNum, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCommCode.class);
+        cr.add(Restrictions.eq("commRefNum", commRefNum));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtCommCode response = (GtCommCode) cr.uniqueResult();
+        return response;
+    }
 
     public void saveOrUpdateProcedureCode(GtCommCode gtCommCode, Boolean isIsNew) throws Exception {
         Transaction tx = null;

@@ -288,17 +288,13 @@ public class DMCategoryService {
         return response;
     }
 
-    public DMCategoryListResponseDTO deleteDMCategoryRecord(DMCategoryRequestDTO request) throws Exception {
+    public boolean deleteDmCatToApproval(DmCatToApprovalsRequestDTO request) throws Exception {
         DMCategoryListResponseDTO response = new DMCategoryListResponseDTO();
 
-        List<DmCategory> dmCategoryList = dmCategoryDAO.deleteDmCategory(request.getDmCategoryPk());
-        if (!isNull(dmCategoryList) && !dmCategoryList.isEmpty()) {
+        boolean deleteResponse = dmCategoryDAO.deleteDmCatToApproval(request.getDmCatToAprovalsPk());
+        
 
-            response.setDmCategoryList(dmCategoryList);
-
-        }
-
-        return response;
+        return deleteResponse;
     }
 
     public DMCategoryListResponseDTO getDmCategoryList() {

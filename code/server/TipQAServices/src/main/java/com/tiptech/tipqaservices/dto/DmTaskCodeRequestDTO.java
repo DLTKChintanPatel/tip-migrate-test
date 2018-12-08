@@ -18,7 +18,7 @@ public class DmTaskCodeRequestDTO extends RequestDTO {
      private long dmTaskCodePk;
      private String taskCode;
      private String taskDesc;
-     private Long taskPlanMtsn;
+     private String taskPlanMtsn;
      private long attachGrpTaskPlan;
      private String RStatus;
      private String businessUnit;
@@ -26,6 +26,7 @@ public class DmTaskCodeRequestDTO extends RequestDTO {
      private String taskPlanCompletion;
      private boolean newRecord;
      private boolean isDeleted;
+     private boolean isUpdate;
 
     public long getDmTaskCodePk() {
         return dmTaskCodePk;
@@ -51,11 +52,11 @@ public class DmTaskCodeRequestDTO extends RequestDTO {
         this.taskDesc = taskDesc;
     }
 
-    public Long getTaskPlanMtsn() {
+    public String getTaskPlanMtsn() {
         return taskPlanMtsn;
     }
 
-    public void setTaskPlanMtsn(Long taskPlanMtsn) {
+    public void setTaskPlanMtsn(String taskPlanMtsn) {
         this.taskPlanMtsn = taskPlanMtsn;
     }
 
@@ -115,7 +116,14 @@ public class DmTaskCodeRequestDTO extends RequestDTO {
         this.isDeleted = isDeleted;
     }
 
-    
+    public boolean isIsUpdate() {
+        return isUpdate;
+    }
+
+    public void setIsUpdate(boolean isUpdate) {
+        this.isUpdate = isUpdate;
+    }
+
      
     @Override
     protected StringBuffer validateMsg() {
