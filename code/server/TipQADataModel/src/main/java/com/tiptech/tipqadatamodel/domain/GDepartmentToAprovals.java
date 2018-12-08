@@ -9,7 +9,6 @@ package com.tiptech.tipqadatamodel.domain;
  */
 public class GDepartmentToAprovals  extends DomainBase {
 
-
      private long gdepartmentToAprovalsPk;
      private String deptNumber;
      private String approvalGroup;
@@ -48,7 +47,6 @@ public class GDepartmentToAprovals  extends DomainBase {
         this.gdepartmentToAprovalsPk = gdepartmentToAprovalsPk;
     }
    
-    
     public String getDeptNumber() {
         return this.deptNumber;
     }

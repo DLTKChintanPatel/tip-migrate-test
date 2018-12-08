@@ -78,18 +78,19 @@ public class DMCategoryService {
         if (dmCategory == null) {
             dmCategory = new DmCategory();
             PropertyHelper.copyProperties(req, dmCategory);
-            if(req.getDmCatToAprovalsList().size()>0){
+            if(req.getDmCatToApprovals().size()>0){
                 int i = 0;
-            for(DmCatToAprovals dmCatToApprovals:req.getDmCatToAprovalsList()){
+            for(DmCatToAprovals dmCatToApprovals:req.getDmCatToApprovals()){
                 
                 dmCatToApprovals.setDmCategory(req.getDmCategory());
-                dmCatToApprovals.setApprovalGroup(req.getDmCatToAprovalsList().get(i).getApprovalGroup());
+                dmCatToApprovals.setApprovalGroup(req.getDmCatToApprovals().get(i).getApprovalGroup());
                 dmCatToApprovals.setAsmntOrder(null);
-                dmCatToApprovals.setApprovals(req.getDmCatToAprovalsList().get(i).getApprovals());
-                dmCatToApprovals.setNotification(req.getDmCatToAprovalsList().get(i).getNotification());
-                dmCatToApprovals.setBusinessUnit(req.getDmCatToAprovalsList().get(i).getBusinessUnit());
+                dmCatToApprovals.setApprovals(req.getDmCatToApprovals().get(i).getApprovals());
+                dmCatToApprovals.setNotification(req.getDmCatToApprovals().get(i).getNotification());
+                dmCatToApprovals.setBusinessUnit("ERP");
                 isApprovalGroupNew = true;
                 dmCatToApprovalDAO.saveOrUpdateDmCatToApproval(dmCatToApprovals, isApprovalGroupNew, false);
+               // dmCatToAprovalsList.add(dmCatToApprovals);
                 i++;
             }
             }
@@ -99,28 +100,23 @@ public class DMCategoryService {
         } else {
             dmCategory.setDmCategory(req.getDmCategory());
             dmCategory.setDmCategoryDesc(req.getDmCategoryDesc());
-            if(req.getDmCatToAprovalsList().size()>0){
+            if(req.getDmCatToApprovals().size()>0){
                 int i = 0;
-            for(DmCatToAprovals dmCatToApprovals:req.getDmCatToAprovalsList()){
+            for(DmCatToAprovals dmCatToApprovals:req.getDmCatToApprovals()){
                 if(dmCatToApprovals.getDmCatToAprovalsPk()!=0){
                     dmCatToApprovals.setDmCategory(req.getDmCategory());
-                    dmCatToApprovals.setApprovalGroup(req.getDmCatToAprovalsList().get(i).getApprovalGroup());
-                    dmCatToApprovals.setAsmntOrder(req.getDmCatToAprovalsList().get(i).getAsmntOrder());
-                    dmCatToApprovals.setApprovals(req.getDmCatToAprovalsList().get(i).getApprovals());
-                    dmCatToApprovals.setNotification(req.getDmCatToAprovalsList().get(i).getNotification());
-                    dmCatToApprovals.setBusinessUnit(req.getDmCatToAprovalsList().get(i).getBusinessUnit());
+                    dmCatToApprovals.setApprovalGroup(req.getDmCatToApprovals().get(i).getApprovalGroup());
+                    dmCatToApprovals.setAsmntOrder(null);
+                    dmCatToApprovals.setApprovals(req.getDmCatToApprovals().get(i).getApprovals());
+                    dmCatToApprovals.setNotification(req.getDmCatToApprovals().get(i).getNotification());
+                    dmCatToApprovals.setBusinessUnit("ERP");
                     isApprovalGroupNew = false; 
                     dmCatToApprovalDAO.saveOrUpdateDmCatToApproval(dmCatToApprovals, isApprovalGroupNew, false);
                 }else{
-                    isApprovalGroupNew = true;
-                    dmCatToApprovals.setDmCategory(req.getDmCategory());
-                    dmCatToApprovals.setApprovalGroup(req.getDmCatToAprovalsList().get(i).getApprovalGroup());
-                    dmCatToApprovals.setAsmntOrder(req.getDmCatToAprovalsList().get(i).getAsmntOrder());
-                    dmCatToApprovals.setApprovals(req.getDmCatToAprovalsList().get(i).getApprovals());
-                    dmCatToApprovals.setNotification(req.getDmCatToAprovalsList().get(i).getNotification());
-                    dmCatToApprovals.setBusinessUnit(req.getDmCatToAprovalsList().get(i).getBusinessUnit());
+                    isApprovalGroupNew = true; 
                     dmCatToApprovalDAO.saveOrUpdateDmCatToApproval(dmCatToApprovals, isApprovalGroupNew, false);
                 }
+              //  dmCatToAprovalsList.add(dmCatToApprovals);
                 i++;
             }
             }
@@ -294,7 +290,10 @@ public class DMCategoryService {
 
     public boolean deleteDmCatToApproval(DmCatToApprovalsRequestDTO request) throws Exception {
         DMCategoryListResponseDTO response = new DMCategoryListResponseDTO();
+
         boolean deleteResponse = dmCategoryDAO.deleteDmCatToApproval(request.getDmCatToAprovalsPk());
+        
+
         return deleteResponse;
     }
 

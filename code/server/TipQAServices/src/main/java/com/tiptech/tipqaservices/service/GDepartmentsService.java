@@ -73,7 +73,7 @@ public class GDepartmentsService {
                 
                 gDepartmentToAprovalsObj.setDeptNumber(req.getDeptNumber());
                 gDepartmentToAprovalsObj.setApprovalGroup(req.getgDepartmentToAprovalsList().get(i).getApprovalGroup());
-                gDepartmentToAprovalsObj.setAsmntOrder(null);
+                gDepartmentToAprovalsObj.setAsmntOrder(req.getgDepartmentToAprovalsList().get(i).getAsmntOrder());
                 gDepartmentToAprovalsObj.setApprovals(req.getgDepartmentToAprovalsList().get(i).getApprovals());
                 gDepartmentToAprovalsObj.setNotification(req.getgDepartmentToAprovalsList().get(i).getNotification());
                 gDepartmentToAprovalsObj.setBusinessUnit(req.getgDepartmentToAprovalsList().get(i).getBusinessUnit());

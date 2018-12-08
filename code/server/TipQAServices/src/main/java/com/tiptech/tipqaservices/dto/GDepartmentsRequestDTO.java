@@ -101,9 +101,6 @@ public class GDepartmentsRequestDTO extends RequestDTO {
     }
 
     
-    
-    
-    
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
