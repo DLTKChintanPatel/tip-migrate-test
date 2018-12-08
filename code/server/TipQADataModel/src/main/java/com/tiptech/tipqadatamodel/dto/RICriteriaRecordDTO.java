@@ -1,4 +1,4 @@
-// LINT_TAG 9B32A94013572F117905245B56AAA687F49F6BCE1AE4AF2E20E1D07F33A1FAD2
+// LINT_TAG 9BD2C67D2DB28AFD6EA073A5DCDE4913C071B8851BB6BFA3E9696D88BE898F2
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -42,6 +42,8 @@ public class RICriteriaRecordDTO {
     private Long resultMtsn;
     private String resultText;
     private String loginId; // ri_result
+    private String blankInstText;
+    private String blankDescText;
 
     private String componentPartDesc; // unknown
     private String ncStatus; // from nonconform via childNcsn
@@ -465,6 +467,22 @@ public class RICriteriaRecordDTO {
 
     public void setNumCritType(String numCritType) {
         this.numCritType = numCritType;
+    }
+
+    public void setBlankInstText(String blankInstText) {
+        this.blankInstText = blankInstText;
+    }
+
+    public String getBlankInstText() {
+        return blankInstText;
+    }
+
+    public void setBlankDescText(String blankDescText) {
+        this.blankDescText = blankDescText;
+    }
+
+    public String getBlankDescText() {
+        return blankDescText;
     }
 
 }
