@@ -98,6 +98,12 @@ class RepairListController extends RepairController {
                 dataField: 'repairDesc',
                 caption: lang.DESCRIPTION
 
+           },
+           {            
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+
            }
            
             

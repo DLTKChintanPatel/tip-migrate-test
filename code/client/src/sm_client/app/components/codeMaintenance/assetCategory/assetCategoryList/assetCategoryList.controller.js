@@ -100,12 +100,6 @@ class AssetCategoryListController extends AssetCategoryController {
 
            },
            {            
-            alignment: 'center',
-            dataField: 'status',
-            caption: lang.ACTIVE
-
-          },
-           {            
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT

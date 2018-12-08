@@ -240,6 +240,9 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
     saveUpdateAssetCriticalitycode(params) {
         return this.dataService.saveUpdateAssetCriticalitycode(params).then(result => result.data);
     }
+    saveUpdateAssetCriticalitycode(params) {
+        return this.dataService.saveUpdateAssetCriticalitycode(params).then(result => result.data);
+    }
 }
 
 export default AssetCriticalitycodeController;

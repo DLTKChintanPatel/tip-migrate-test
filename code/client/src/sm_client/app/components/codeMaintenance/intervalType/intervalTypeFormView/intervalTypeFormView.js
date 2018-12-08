@@ -1,10 +1,11 @@
-// LINT_TAG 930FFEB90058F35B7CE53441B0EE3188650E540F02A7885FBB610E026D4A4B6
+// LINT_TAG 202ADC1354F69592A1B90EDD2D7BCE221299EB3FEDD8A94628AD90A2419491D1
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import intervalTypeFormViewComponent from './intervalTypeFormView.component';
 import intervalTypeFormViewService from './intervalTypeFormView.svc';
+
 
 let intervalTypeFormView = angular.module('intervalTypeFormView', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'

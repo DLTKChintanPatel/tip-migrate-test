@@ -75,7 +75,7 @@ class RepairController extends CodeMaintenanceController {
                 }
                 this.domain.currentSelectedRecord.repairCode = data.repairCode;
                 this.domain.currentSelectedRecord.repairDesc = data.repairDesc;
-                 this.domain.viewOnly = true;
+                 //this.domain.viewOnly = true;
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('RECORD_CHANGED');
             }

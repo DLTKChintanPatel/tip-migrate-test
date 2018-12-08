@@ -1,4 +1,4 @@
-// LINT_TAG 49F21E60EDC810A24D2FE04BEEE3C6817C4BF0201184754161B7C91697373E6A
+// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
 'use strict';
 import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller'
@@ -17,63 +17,64 @@ class IntervalTypeListController extends IntervalTypeController {
         this.intervalTypeService = intervaltypeservice;
         this.domain = intervaltypedomain;
 
-        this.gridListContainer = this.enums.ASSET_STATUS_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.ASSET_STATUS_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.INTERVAL_TYPE_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.INTERVAL_TYPE_LIST_GENERIC_NAME;
+
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
 
         this.routingListGridData = []
-        if(this.domain.originalGridData){
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
-        $scope.$on( 'RECORD_CHANGED', function ( ) {
+        $scope.$on('RECORD_CHANGED', function () {
             self.updateGridRow();
-        } );
-        $scope.$on( 'DELETE_DATA', function ( ) {
+        });
+        $scope.$on('DELETE_DATA', function () {
             self.updateGridRow();
-        } );
+        });
 
-    } 
-
-    updateGridRow(){
-        let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
 
-    getListGridConfigs (self) {
+    updateGridRow() {
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+    getListGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
+            if (self.domain.originalGridData.length > 0) {
+                if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                    e.component.selectRowsByIndexes(0);
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -86,71 +87,51 @@ class IntervalTypeListController extends IntervalTypeController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'intervaltype',
-               caption: lang.ASSET_ASTATUS
-           }, 
-           {            
+            {
                 alignment: 'center',
-                dataField: 'intervaltypeDesc',
+                dataField: 'intervalType',
+                caption: lang.INTERVAL_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'intervalDesc',
                 caption: lang.DESCRIPTION
 
-           },
-           {            
-            alignment: 'center',
-            dataField: 'Use/StandardToolonInspections',
-            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
+            },
+
+            {
+                alignment: 'center',
+                dataField: 'alwInterQtyCheckInUpdate',
+                caption: lang.ALW_CUR_INTR_CHK_SCR,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.alwInterQtyCheckInUpdate == 'T' || data.alwInterQtyCheckInUpdate == true) ? true : false;
+                    return cellvalue;
+                },
 
             },
-            {            
-                alignment: 'center',
-                dataField: 'PreventTransactionCheckout',
-                caption: lang.PREVENT_TRANSACTION_CHECKOUT
 
-           },
-           {            
-            alignment: 'center',
-            dataField: 'outbyEmployeeTransactions',
-            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
-
-            },
-            {            
+            {
                 alignment: 'center',
-                dataField: 'outtoSupplierTransactions',
-                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
+                dataField: 'alwInterQtyPmUpdate',
+                caption: lang.ALW_CUR_INTR_PM_SCR ,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.alwInterQtyPmUpdate == 'T' || data.alwInterQtyPmUpdate == true) ? true : false;
+                    return cellvalue;
+                },
 
             },
-            {            
+            {
                 alignment: 'center',
-                dataField: 'transferOutTransactions',
-                caption: lang.TRANSFER_OUT_TRANSACTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'filterAssetpopulatingonsystemReports',
-                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
 
             }
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'appliesToAm',
-            //     caption: lang.APPLIES_TO_AM,
-            //     calculateCellValue: function (data) {
-            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-            //         return cellvalue;
-            //     },
-            // },
-           
-            
         ]
         return columns;
     }
-  
+
 }
 
 export default IntervalTypeListController;

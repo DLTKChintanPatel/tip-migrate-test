@@ -75,7 +75,7 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
                     }
                     this.domain.currentSelectedRecord.industrialSecClass = data.industrialSecClass;
                     this.domain.currentSelectedRecord.industrialSecClassDesc = data.industrialSecClassDesc;
-                     this.domain.viewOnly = true;
+                     //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }

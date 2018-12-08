@@ -26,16 +26,12 @@ class ProcedureCodeQueryController extends ProcedureCodeController {
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            assetCode: this.domain.queryData.assetCode,
-            assetDesc: this.domain.queryData.assetDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
+            commRefNum: this.domain.queryData.commRefNum,
+            commDesc: this.domain.queryData.commDesc,
+            status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            appliesToAm: this.convertCheckbox(this.domain.queryData.appliesToAm),
-            appliesToIp: this.convertCheckbox(this.domain.queryData.appliesToIp),
-            appliesToRi: this.convertCheckbox(this.domain.queryData.appliesToRi),
-            appliesToNc: this.convertCheckbox(this.domain.queryData.appliesToNc),
-            appliesToCa: this.convertCheckbox(this.domain.queryData.appliesToCa),
-            appliesToDm: this.convertCheckbox(this.domain.queryData.appliesToDm)
+            appliesToCalibration : this.domain.queryData.appliesToCalibration == true ? "T" : "F",
+            appliesToPm : this.domain.queryData.appliesToPm  == true ? "T" : "F",
         };
         this.listProcedureCode( params )
             .then( data => {
@@ -44,7 +40,7 @@ class ProcedureCodeQueryController extends ProcedureCodeController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistProcedureCodeQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gProcedureCodeList;
+                    this.domain.originalGridData = data.gtCommCodeList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

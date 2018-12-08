@@ -25,6 +25,7 @@ class AssetCategoryDomain {
     recordIsEdited(){
         this.recordEdited = true;
         this.saveDataDisable = false;
+        
     }
 
     saveCancel(){

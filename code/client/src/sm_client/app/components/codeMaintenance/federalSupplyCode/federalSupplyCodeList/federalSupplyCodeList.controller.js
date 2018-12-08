@@ -98,6 +98,12 @@ class FederalSupplyCodeListController extends FederalSupplyCodeController {
                 dataField: 'fedSupplyCodeDesc',
                 caption: lang.DESCRIPTION
 
+           },
+           {            
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+
            }
            
             

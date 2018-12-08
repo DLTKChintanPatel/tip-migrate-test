@@ -1,15 +1,15 @@
-// LINT_TAG 1636AB600E5ED735F7572E5AA1B5201CAFE68E1789C0881A3E6B05886293D06
+// LINT_TAG 269F5124FEF03D66506FCEE080155C38FDA4DDD27D00E76D8E19B550D6BF68E7
 'use strict';
 
-class intervalTypeQueryService {
+class assetCategoryQueryService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
 
     static factory ( dataService ) {
-        return new intervalTypeQueryService( dataService );
+        return new assetCategoryQueryService( dataService );
     }
 }
 
-intervalTypeQueryService.factory.$inject = [ 'dataService' ];
-export default intervalTypeQueryService;
+assetCategoryQueryService.factory.$inject = [ 'dataService' ];
+export default assetCategoryQueryService;
