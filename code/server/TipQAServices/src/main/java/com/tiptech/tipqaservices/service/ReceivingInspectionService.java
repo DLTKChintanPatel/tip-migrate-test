@@ -1,4 +1,4 @@
-// LINT_TAG A9D8E176AD477D93689D2EE7AE8EB267171C9AD092F090CC8281DB960CCF0FBE
+// LINT_TAG 9F0E99FFBC84B8AA3D453208294F88DE738F431CD9C88D35F04DC5EC736499D6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1494,6 +1494,8 @@ public class ReceivingInspectionService {
                     critRec.setSpecMax(dto.getSpecMax());
                     critRec.setUnits2(dto.getUnits2());
                     critRec.setMinDecimalPrecision(dto.getMinDecimalPrecision());
+                    critRec.setPreloadQtyType(dto.getPreloadQtyType());
+                    critRec.setNumberRowsPerPiece(dto.getNumberRowsPerPiece());
                     critRec.setMeasurementType(numRes.getMeasurementType());
                     critRec.setActionCode(numRes.getActionCode());
                     critRec.setFindingCode(numRes.getFindingCode());
@@ -3116,10 +3118,11 @@ public class ReceivingInspectionService {
             buList.add(gBusinessUnit.getParentBu());
         }
 
-        long ordCnt = req.getCurrentOrdinal() + 10;
+        long ordCnt = receivingDAO.getMaxCritCodeOrder(req.getRisn(), req.getBusinessUnit()) + 10;
 
         InspectionPlanDTO dto = new InspectionPlanDTO();
         PropertyHelper.copyProperties(req.getCommonCriteria(), dto);
+        dto.setCritType("I");
 
         // get riSetup
         RiSetup riSetup = riSetupDAO.getSiConfig(businessUnit);
@@ -3159,6 +3162,8 @@ public class ReceivingInspectionService {
             critRec.setSpecMax(dto.getSpecMax());
             critRec.setUnits2(dto.getUnits2());
             critRec.setMinDecimalPrecision(dto.getMinDecimalPrecision());
+            critRec.setPreloadQtyType(dto.getPreloadQtyType());
+            critRec.setNumberRowsPerPiece(dto.getNumberRowsPerPiece());
             critRec.setMeasurementType(numRes.getMeasurementType());
             critRec.setActionCode(numRes.getActionCode());
             critRec.setFindingCode(numRes.getFindingCode());

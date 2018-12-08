@@ -1,4 +1,4 @@
-// LINT_TAG 9BD2C67D2DB28AFD6EA073A5DCDE4913C071B8851BB6BFA3E9696D88BE898F2
+// LINT_TAG 1440E152E7E19A85AB84626FC6E68014EBCC330F71A5B408A77FACEDF0B6879E
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -65,6 +65,8 @@ public class RICriteriaRecordDTO {
     private BigDecimal specMax;
     private String units2;
     private Long minDecimalPrecision;
+    private String preloadQtyType;
+    private Long numberRowsPerPiece;
 
     public RICriteriaRecordDTO() {
     }
@@ -483,6 +485,22 @@ public class RICriteriaRecordDTO {
 
     public String getBlankDescText() {
         return blankDescText;
+    }
+
+    public String getPreloadQtyType() {
+        return preloadQtyType;
+    }
+
+    public void setPreloadQtyType(String preloadQtyType) {
+        this.preloadQtyType = preloadQtyType;
+    }
+
+    public Long getNumberRowsPerPiece() {
+        return numberRowsPerPiece;
+    }
+
+    public void setNumberRowsPerPiece(Long numberRowsPerPiece) {
+        this.numberRowsPerPiece = numberRowsPerPiece;
     }
 
 }
