@@ -1,4 +1,4 @@
-// LINT_TAG 358EA2ADE062377DE5B7C24F16512784BC717FDA3ACDF205F11B464EC40B1531
+// LINT_TAG E4592F4D592C2A0FD1DE7092D589948AD59ADD1097F494D39D1794FF859A3F31
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -149,6 +149,11 @@ class TraceableBOMController extends ComponentController {
         }
     }
 
+    commentAttachmentSaveEvent ( attachmentGrp ) {
+        this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
+        this.dataChanged();
+    }
+
 
     openWorkOrderFind() {
         angular.element( '#WorkOrderFind' ).modal( 'show' );
@@ -197,15 +202,24 @@ class TraceableBOMController extends ComponentController {
         this.domain.modKeyData = true;
         this.dataChanged();
         angular.element('#modifyKeyDataModal').modal('show');
-        this.loadUlMemoText('#modifyKeyCommentsMemo');
     }
 
     modifyKeyDataClickOK() {
+        if (this.domain.modKeyMemo) {
+            this.domain.memoText = `${this.domain.memoText || ''}
+            
+            ************************
+
+            ${this.domain.modKeyMemo}`;
+            this.domain.memoTextEdited = true;
+            this.domain.modKeyMemo = '';
+        }
         this.saveUpperLevelRecord();
         angular.element('#modifyKeyDataModal').modal('hide');
     }
 
     modifyKeyDataClickCancel() {
+        this.domain.modKeyMemo = '';
         this.cancelChanges();
         angular.element('#modifyKeyDataModal').modal('hide');
     }
@@ -253,6 +267,12 @@ class TraceableBOMController extends ComponentController {
             );
         }
 
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.currentSelectedLowerHistoryRecord = e.selectedRowsData[0];
+            this.loadLlHistoryMemoText('#llHistoryCommentsMemo');
+        };
+
         return gridConfig;
     }
 
@@ -276,6 +296,7 @@ class TraceableBOMController extends ComponentController {
                 if (data.snBOMUpperList) {
                     this.traceableBOMUpperHistoryData = data.snBOMUpperList;
                     this.currentSelectedUpperHistoryRecord = data.snBOMUpperList[0];
+                    this.loadUlHistoryMemoText();
                     this.loadLowerHistoryData();
                 }
             }
@@ -299,6 +320,10 @@ class TraceableBOMController extends ComponentController {
                 } else {
                     if (data.lowerLevels) {
                         this.traceableBOMLowerHistoryData = data.lowerLevels;
+
+                        if (data.lowerLevels.length) {
+                            this.currentSelectedLowerHistoryRecord = data.lowerLevels[0];
+                        }
                     }
                 }
             })
@@ -460,6 +485,64 @@ class TraceableBOMController extends ComponentController {
         return deferred.promise;
     }
 
+    loadUlHistoryMemoText () {
+        $('#ulHistoryCommentsMemo').attr('contenteditable', false);
+        var deferred = this.$q.defer();
+        // crit instruction
+        let memoTextReqDto = {
+            "moduleType":   "SN",
+            "rStatus":      "A",
+            "mtsn":         this.currentSelectedUpperHistoryRecord.ulBomMtsn,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.traceableBOMService.getMemoText( memoTextReqDto )
+                .then( data => {
+                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
+                        this.ulHistoryMemoText = data.memoHtml;
+                    } else {
+                        this.ulHistoryMemoText = '';
+                    }
+                    this.dataLoading = false;
+                    deferred.resolve();
+                } );
+        } else {
+            deferred.resolve();
+        }
+
+        return deferred.promise;
+    }
+
+    loadLlHistoryMemoText () {
+        $('#llHistoryCommentsMemo').attr('contenteditable', false);
+        var deferred = this.$q.defer();
+        // crit instruction
+        let memoTextReqDto = {
+            "moduleType":   "SN",
+            "rStatus":      "A",
+            "mtsn":         this.currentSelectedLowerHistoryRecord.llCustMtsn,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.traceableBOMService.getMemoText( memoTextReqDto )
+                .then( data => {
+                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
+                        this.llHistoryMemoText = data.memoHtml;
+                    } else {
+                        this.llHistoryMemoText = '';
+                    }
+                    this.dataLoading = false;
+                    deferred.resolve();
+                } );
+        } else {
+            deferred.resolve();
+        }
+
+        return deferred.promise;
+    }
+
     updateMemoText() {
         this.domain.memoTextEdited = true;
     }
@@ -480,6 +563,8 @@ class TraceableBOMController extends ComponentController {
                 Object.assign(this.domain.currentSelectedRecord, data.upperLevel);
                 this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
                 this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(data.lowerLevels);
+                this.domain.memoText = '';
+                this.domain.modKeyMemo = '';
                 this.loadUlMemoText('#ulCommentsMemo');
             }
         });
