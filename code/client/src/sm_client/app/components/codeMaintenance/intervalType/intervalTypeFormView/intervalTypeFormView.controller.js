@@ -23,8 +23,8 @@ class IntervalTypeFormViewController extends IntervalTypeController {
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                alwInterQtyCheckInUpdate : this.convertCheckbox(this.domain.queryData.alwInterQtyCheckInUpdate),
-                alwInterQtyPmUpdate : this.convertCheckbox(this.domain.queryData.alwInterQtyPmUpdate),
+                alwInterQtyCheckInUpdate : this.domain.queryData.alwInterQtyCheckInUpdate,
+                alwInterQtyPmUpdate : this.domain.queryData.alwInterQtyPmUpdate
             }
         }
 
@@ -51,8 +51,8 @@ class IntervalTypeFormViewController extends IntervalTypeController {
             self.record = [];
              self.record = {
                 businessUnit: self.userData.businessUnit,
-                alwInterQtyCheckInUpdate : "T",
-                alwInterQtyPmUpdate : "T"
+                 alwInterQtyCheckInUpdate : "F",
+                 alwInterQtyPmUpdate : "F"
              }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {

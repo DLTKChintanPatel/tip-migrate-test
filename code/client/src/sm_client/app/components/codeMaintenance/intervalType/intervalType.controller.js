@@ -56,10 +56,8 @@ class IntervalTypeController extends CodeMaintenanceController {
             intervalType: record.intervalType,
             intervalDesc: record.intervalDesc,
             status: "A",
-            // alwInterQtyCheckInUpdate : this.convertCheckbox(this.domain.queryData.alwInterQtyCheckInUpdate),
-            // alwInterQtyPmUpdate : this.convertCheckbox(this.domain.queryData.alwInterQtyPmUpdate)
-            alwInterQtyCheckInUpdate :"T",
-            alwInterQtyPmUpdate : "T"
+            alwInterQtyCheckInUpdate : record.alwInterQtyCheckInUpdate == true ? "T" : "F",
+            alwInterQtyPmUpdate : record.alwInterQtyPmUpdate == true ? "T" : "F"
 
             
         }
@@ -71,17 +69,17 @@ class IntervalTypeController extends CodeMaintenanceController {
                     angular.element('#warningMessIntervalTypeFormView').modal('show');
                 } else {
                     if (this.domain.newRecord == true) {
-                        //this.domain.originalGridData.push(data.assetRecord);
-                        this.domain.originalGridData.push(data.intervalType);
-                        this.domain.originalGridData.push(data.intervalDesc);
+                        this.domain.originalGridData.push(params);
                         this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex].intervalType   = data.intervalType;
                         this.domain.originalGridData[this.domain.currentRecordIndex].intervalDesc   = data.intervalDesc;
                     }
                     this.domain.currentSelectedRecord.intervalType = data.intervalType;
                     this.domain.currentSelectedRecord.intervalDesc = data.intervalDesc;
-                     this.domain.viewOnly = true;
+                    
+                    this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate = data.alwInterQtyCheckInUpdate == "T" ? true : false,
+                    this.domain.currentSelectedRecord.alwInterQtyPmUpdate = data.alwInterQtyPmUpdate == "T" ? true : false
+                    // this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -162,7 +160,9 @@ class IntervalTypeController extends CodeMaintenanceController {
             businessUnit: this.userData.businessUnit,
             intervalType: this.domain.currentSelectedRecord.intervalType,
             intervalDesc: this.domain.currentSelectedRecord.intervalDesc,
-            status: "A"
+            status: "A",
+            alwInterQtyCheckInUpdate : this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
+            alwInterQtyPmUpdate : this.domain.currentSelectedRecord.alwInterQtyPmUpdate
         }
         this.deleteIntervalType(params)
             .then(data => {

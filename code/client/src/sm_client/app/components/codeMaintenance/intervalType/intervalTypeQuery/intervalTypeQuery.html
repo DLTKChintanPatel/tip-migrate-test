@@ -26,20 +26,21 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-6 col-sm-6">
-            <div class="row equal-margin form-group-checkbox">
-                <div id="preventModUsage" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                    ng-model="vm.domain.queryData.preventModUsage"></div>&nbsp;
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}">{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}</label>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-6">
-            <div class="row equal-margin form-group-checkbox">
-                <div id="preventTransChkOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                    ng-model="vm.domain.queryData.preventTransChkOut"></div>&nbsp;
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}">{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}</label>
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12">
+                    <div class="row equal-margin form-group-checkbox">
+                        <div id="alwInterQtyCheckInUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                            ng-model="vm.domain.queryData.alwInterQtyCheckInUpdate"></div>&nbsp;
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}">{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}</label>
+                    </div>
+                    <div class="row equal-margin form-group-checkbox">
+                        <div id="alwInterQtyPmUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                            ng-model="vm.domain.queryData.alwInterQtyPmUpdate"></div>&nbsp;
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}">{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}</label>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>

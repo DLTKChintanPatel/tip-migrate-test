@@ -2918,7 +2918,7 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtCommCode262'),
                                     "name": lang.PROCEDURE_CODE,
-                                    "url": "app.codemaintenance.programcode.programcodequery",
+                                    "url": "app.codemaintenance.procedurecode.procedurecodequery",
                                     "accessType": this.userData.menuAccessMap["GTfrmGtCommCode262"] ? this.userData.menuAccessMap["GTfrmGtCommCode262"].accessType : "N"
                                 }  ,                                
                                 {
@@ -3313,7 +3313,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmProgram953'),
                                         "name": lang.PROGRAM_CODE,
-                                        "url": "app.codemaintenance.programcode.programcodequery",
+                                        "url": "app.codemaintenance.procedurecode.procedurecodequery",
                                         "accessType": this.userData.menuAccessMap["MDfrmProgram953"] ? this.userData.menuAccessMap["MDfrmProgram953"].accessType : "N"
                                     },
                                     {

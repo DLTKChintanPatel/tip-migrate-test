@@ -23,12 +23,8 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+                appliesToCalibration: this.domain.queryData.appliesToCalibration,
+                appliesToPm: this.domain.queryData.appliesToPm               
             }
         }
 
@@ -55,12 +51,9 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+                appliesToCalibration: 'F',
+                appliesToPm: 'F'
+                
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -71,7 +64,7 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#warningMessProcedureCodeFormView').modal('show');
+                angular.element('#warningMessprocedureCodeFormView').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error

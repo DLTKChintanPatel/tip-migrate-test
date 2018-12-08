@@ -128,9 +128,6 @@ class IntervalTypeListController extends IntervalTypeController {
                 caption: lang.BUSINESS_UNIT
 
             }
-
-
-
         ]
         return columns;
     }

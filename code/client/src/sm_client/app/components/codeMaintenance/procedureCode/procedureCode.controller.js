@@ -52,8 +52,14 @@ class ProcedureCodeController extends CodeMaintenanceController {
 
         let params = {
             isNew: this.domain.newRecord,
-            assetRecord: record,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            commRefNum: record.commRefNum,
+            commDesc: record.commDesc,
+            status: "A",
+            appliesToCalibration : record.appliesToCalibration == true ? "T" : "F",
+            appliesToPm : record.appliesToPm == true ? "T" : "F"
+
+            
         }
 
         this.saveUpdateProcedureCode( params )
@@ -65,11 +71,13 @@ class ProcedureCodeController extends CodeMaintenanceController {
                 } else {
                     this.domain.currentSelectedRecord = data.assetRecord;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.assetRecord );
+                        this.domain.originalGridData.push( params);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].commDesc = data.commDesc;
                     }
+                    this.domain.currentSelectedRecord.commRefNum = data.commRefNum;
+                    this.domain.currentSelectedRecord.commDesc = data.commDesc;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -108,17 +116,22 @@ class ProcedureCodeController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+           
+            businessUnit: this.userData.businessUnit,
+            commRefNum: this.domain.currentSelectedRecord.commRefNum,
+            commDesc: this.domain.currentSelectedRecord.commDesc,
+            appliesToCalibration:  this.domain.currentSelectedRecord.appliesToCalibration,
+            appliesToPm:  this.domain.currentSelectedRecord.appliesToCalibration,
+            status: "I"
         }
-        params.assetRecord.RStatus = "I";
+     
 
-        this.saveUpdateProcedureCode( params )
+        this.deleteProcedureCode( params )
             .then( data => {
-                $log.info( 'saveUpdateProcedureCode: ', data );
+                $log.info( 'deleteProcedureCode: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessProcedureCode').modal('show');
+                    angular.element('#warningMessprocedureCodeFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -144,16 +157,21 @@ class ProcedureCodeController extends CodeMaintenanceController {
         let params = {
             isNew: false,
             assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            commRefNum: this.domain.currentSelectedRecord.commRefNum,
+            commDesc: this.domain.currentSelectedRecord.commDesc,
+            appliesToCalibration:  this.domain.currentSelectedRecord.appliesToCalibration,
+            appliesToPm:  this.domain.currentSelectedRecord.appliesToCalibration,
+            status: "A"
         }
-        params.assetRecord.RStatus = "A";
+        
 
-        this.saveUpdateProcedureCode( params )
+        this.deleteProcedureCode( params )
             .then( data => {
-                $log.info( 'saveUpdateProcedureCode: ', data );
+                $log.info( 'deleteProcedureCode: ', data );
                 if ( data.data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessProcedureCode').modal('show');
+                    angular.element('#warningMessprocedureCodeFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -216,15 +234,15 @@ class ProcedureCodeController extends CodeMaintenanceController {
     }
 
     navToListTab(){
-        this.$state.go('app.codemaintenance.procedurecodelist');
+        this.$state.go('app.codemaintenance.procedurecode.procedurecodelist');
     }
 
     navToQueryTab(){
-        this.$state.go('app.codemaintenance.procedurecodequery');
+        this.$state.go('app.codemaintenance.procedurecode.procedurecodequery');
     }
 
     navToFormViewTab(){
-        this.$state.go('app.codemaintenance.procedurecodeformview');
+        this.$state.go('app.codemaintenance.procedurecode.procedurecodeformview');
     }
 
     convertCheckbox(value) {
@@ -239,6 +257,9 @@ class ProcedureCodeController extends CodeMaintenanceController {
 
     saveUpdateProcedureCode(params) {
         return this.dataService.saveUpdateProcedureCode(params).then(result => result.data);
+    }
+    deleteProcedureCode(params) {
+        return this.dataService.deleteProcedureCode(params).then(result => result.data);
     }
 }
 

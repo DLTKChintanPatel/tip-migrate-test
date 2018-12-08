@@ -76,7 +76,7 @@ class StockRoomController extends CodeMaintenanceController {
                     }
                     this.domain.currentSelectedRecord.stockRoom = data.stockRoom;
                     this.domain.currentSelectedRecord.stockRoomDesc = data.stockRoomDesc;
-                     this.domain.viewOnly = true;
+                     //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }

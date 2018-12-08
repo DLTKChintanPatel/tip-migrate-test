@@ -30,9 +30,8 @@ class IntervalTypeQueryController extends IntervalTypeController {
             intervalDesc: this.domain.queryData.intervalDesc,
             status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            alwInterQtyCheckInUpdate : this.convertCheckbox(this.domain.queryData.alwInterQtyCheckInUpdate),
-            alwInterQtyPmUpdate : this.convertCheckbox(this.domain.queryData.alwInterQtyPmUpdate)
-           
+            alwInterQtyCheckInUpdate : this.domain.queryData.alwInterQtyCheckInUpdate == true ? "T" : "F",
+            alwInterQtyPmUpdate : this.domain.queryData.alwInterQtyPmUpdate  == true ? "T" : "F",
         };
         this.listIntervalType( params )
             .then( data => {
