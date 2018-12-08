@@ -2,12 +2,16 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
+import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.dto.GTaskPlanTemplateUpperRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateListResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -37,6 +41,9 @@ public class GTaskPlanTemplateService {
     @Autowired
     private GTaskPlanTemplateDAO gTaskPlanTemplateDAO;
 
+    @Autowired
+    private MemoService memoService;
+
     public ResultDTO saveOrUpdateGTaskPlanTempalte(GTaskPlanTemplateUpperRequestDTO req) throws Throwable {
         ResultDTO response = new ResultDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -49,6 +56,15 @@ public class GTaskPlanTemplateService {
                 gTaskPlanTemplateUpper = new GTaskPlanTemplateUpper();
                 PropertyHelper.copyProperties(req, gTaskPlanTemplateUpper);
                 gTaskPlanTemplateUpper.setRStatus("A");
+                if (gTaskPlanTemplateUpper.getGtaskPlanTemplateLower().size() > 0) {
+                    List<GTaskPlanTemplateLower> gtaskPlanTemplateLoweList = new ArrayList<GTaskPlanTemplateLower>();
+                    for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
+                        gTaskPlanTemplateLower.setTaskPlanMTSN(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMTSN(), new Long(0)));
+                        gtaskPlanTemplateLoweList.add(gTaskPlanTemplateLower);
+                    }
+                    gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(gtaskPlanTemplateLoweList);
+
+                }
                 boolean trueOFalse = gTaskPlanTemplateDAO.saveOrUpdateGTaskPlanTemplate(gTaskPlanTemplateUpper);
                 if (trueOFalse) {
                     response = forAllmessages(req);
@@ -63,8 +79,16 @@ public class GTaskPlanTemplateService {
                         gTaskPlanTemplateUpper.setRStatus("A");
                     }
                 }
-                if(req.getGtaskPlanTemplateLower().size()>0){
-                gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(req.getGtaskPlanTemplateLower());
+                if (req.getGtaskPlanTemplateLower().size() > 0) {
+                    List<GTaskPlanTemplateLower> gtaskPlanTemplateLoweList = null;
+                    for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
+                        GTaskPlanTemplateLower gTaskPlanTemplateLowerExisted = null;
+                        gTaskPlanTemplateLowerExisted = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerData(gTaskPlanTemplateLower.getTemplateLLSN(), gTaskPlanTemplateLower.getBusinessUnit());
+                        gTaskPlanTemplateLower.setTaskPlanMTSN(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMTSN(), gTaskPlanTemplateLowerExisted.getTaskPlanMTSN()));
+                        gtaskPlanTemplateLoweList.add(gTaskPlanTemplateLower);
+                    }
+                    gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(gtaskPlanTemplateLoweList);
+
                 }
                 boolean trueOFalse = gTaskPlanTemplateDAO.saveOrUpdateGTaskPlanTemplate(gTaskPlanTemplateUpper);
                 if (trueOFalse) {
@@ -79,13 +103,26 @@ public class GTaskPlanTemplateService {
         GTaskPlanTemplateListResponseDTO response = new GTaskPlanTemplateListResponseDTO();
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GTaskPlanTemplateUpper> finalResult = new ArrayList<GTaskPlanTemplateUpper>();
+        List<GTaskPlanTemplateLower> finalLowerResult = new ArrayList<GTaskPlanTemplateLower>();
         String rstat = req.getRstatus();
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";
         }
-        List<GTaskPlanTemplateUpper> result = gTaskPlanTemplateDAO.getTemplateNameList(req.getTemplateName(), rstat, buList,req.getTemplateULSN());
+        List<GTaskPlanTemplateUpper> result = gTaskPlanTemplateDAO.getTemplateNameList(req.getTemplateName(), rstat, buList, req.getTemplateULSN(), req.getAppliesToDM());
+        if (result.size() > 0) {
+            for (GTaskPlanTemplateUpper gTaskPlanTemplateUpper : result) {
 
-        response.setGtaskPlanTemplateUpper(result);
+                for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
+
+                    gTaskPlanTemplateLower.setStringTaskPlanMTSN(getConvertedTextOfMemo("G", gTaskPlanTemplateLower.getBusinessUnit(), gTaskPlanTemplateLower.getTaskPlanMTSN(), null));
+                    finalLowerResult.add(gTaskPlanTemplateLower);
+                }
+
+                finalResult.add(gTaskPlanTemplateUpper);
+            }
+        }
+        response.setGtaskPlanTemplateUpper(finalResult);
 
         return response;
     }
@@ -117,4 +154,20 @@ public class GTaskPlanTemplateService {
         return response;
 
     }
+
+    public String getConvertedTextOfMemo(String moduleType, String businessUnit, Long taskPlanMtsn, String RStatus) {
+        String memoText = "";
+        MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
+        MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
+
+        memoRequestDTO.setModuleType(moduleType);
+        memoRequestDTO.setBusinessUnit(businessUnit);
+        memoRequestDTO.setMtsn(taskPlanMtsn);
+        memoRequestDTO.setrStatus(RStatus);
+        memoResponseDTO = memoService.getMemoText(memoRequestDTO, businessUnit, false);
+        memoText = memoResponseDTO.getText();
+
+        return memoText;
+    }
+
 }
