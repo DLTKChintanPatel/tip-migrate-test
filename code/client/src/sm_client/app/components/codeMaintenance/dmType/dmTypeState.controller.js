@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import DMTypeController from './dmtype.controller';
 
-//Place any required functionality for dmtypeSetup state in DMTypeController, not here. 
+//Place any required functionality for dmtype state in DMTypeController, not here. 
 class DMTypeStateController extends DMTypeController{
       constructor(dataService, dmtypedomain,dmtypeservice, $state, $stateParams, $q, $scope, $timeout){
         super('dmtype', dataService, dmtypedomain,dmtypeservice, $state, $stateParams, $q, $scope, $timeout);

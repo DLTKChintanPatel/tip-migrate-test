@@ -1,359 +1,252 @@
-<div class="row">
-    <div class="col-md-5">
-        <fieldset class="scheduler-border">
-        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
-            <div class="row">
-                <div class="col-md-2">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].NC_TYPE}}</label>
-                </div>
-                <div class="col-md-2">
-                    <input type="text" id="dmtypeFld" class="form-control" maxlength="2" ng-disabled="vm.screenIsViewOnly || vm.domain.dmtype.dmtypePk > 0" ng-model="vm.domain.dmtype.typeCode" capitalize="true"
-                    ng-change="vm.domain.setEditedDMtype('typeCode', vm.domain.dmtype.typeCode);" ng-blur="vm.dmtypeBlur();" >
-                </div>
-                <div class="col-md-2">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                </div>
-                <div class="col-md-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.dmtype.typeDesc" ng-disabled="vm.screenIsViewOnly" 
-                ng-change="vm.domain.setEditedDMtype('typeDesc', vm.domain.dmtype.typeDesc);" >
-                </div>
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DMTYPE_TYPE_SR_CLASS}}">{{vm.vari[0].DMTYPE_TYPE_SR_CLASS}}</label>
-                <select class="form-control" ng-model="vm.domain.dmtype.typeSrClass" ng-disabled="vm.screenIsViewOnly" style="max-width:60px" ng-options="x for x in vm.prcOptions"
-                ng-change="vm.typeSrClassEdit(vm.domain.dmtype.typeSrClass);" ></select>
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
-                <input type="number" step="1" class="form-control" ng-model="vm.domain.dmtype.typeOrder" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" ng-disabled="vm.screenIsViewOnly"
-                ng-change="vm.domain.setEditedDMtype('typeOrder', vm.domain.dmtype.typeOrder);" >
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.dmtype.typeAdmin" ng-disabled="vm.screenIsViewOnly"
-                ng-change="vm.domain.setEditedDMtype('typeAdmin', vm.domain.dmtype.typeAdmin);" >
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REPORT_TITLE}}">{{vm.vari[0].REPORT_TITLE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.dmtype.typeSpecTitle" ng-disabled="vm.screenIsViewOnly"
-                ng-change="vm.domain.setEditedDMtype('typeSpecTitle', vm.domain.dmtype.typeSpecTitle);" >
-            </div>
-        </fieldset>
-    </div>    
-    <div class="col-md-5">
-        <fieldset class="scheduler-border">
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STATUS_ACTIVATION}}">{{vm.vari[0].STATUS_ACTIVATION}}</legend>
-            <div>
-                <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.activateSpr" ng-change="vm.activateSprEdit(vm.domain.dmtype.activateSpr);"/>
-                <label class="ng-binding">SPR - {{vm.vari[0].SPR}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.activateNca" ng-change="vm.activateNcaEdit(vm.domain.dmtype.activateNca);"/>
-                <label class="ng-binding">WCA - {{vm.vari[0].WCA}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="activatePre" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.activatePre" ng-change="vm.activatePreEdit(vm.domain.dmtype.activatePre);"/>
-                <label class="ng-binding">WPD - {{vm.vari[0].WPD}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="activateDis" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.activateDis" ng-change="vm.activateDisEdit(vm.domain.dmtype.activateDis);"/>
-                <label class="ng-binding">WD - {{vm.vari[0].WD}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="activateApp" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.activateApp" ng-change="vm.activateAppEdit(vm.domain.dmtype.activateApp)"/>
-                <label class="ng-binding">WA - {{vm.vari[0].WA}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="activateCls" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.activateCls" ng-change="vm.activateClsEdit(vm.domain.dmtype.activateCls);"/>
-                <label class="ng-binding">WCL - {{vm.vari[0].WCL}}</label>
-            </div>
-        </fieldset>
-    </div>
-    <div class="col-md-5">
-        <fieldset class="scheduler-border">
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
-                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.dmtype.typeRev">
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.dmtype.whoModified">
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.revDate">
-            </div>
-        </fieldset>
-    </div>
-    <div class="col-md-5 col-xs-12">
-        <fieldset class="scheduler-border">
-            <div>
-                <input type="checkbox" id="moveCcaToCls" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-                ng-disabled="vm.screenIsViewOnly || vm.domain.dmtype.activateNca != 'T'"
-                ng-model="vm.domain.dmtype.moveCcaToCls" ng-change="vm.domain.setEditedDMtype('moveCcaToCls', vm.domain.dmtype.moveCcaToCls);"/>
-                <label>{{vm.vari[0].DMTYPE_MOVE_CCA_TO_CLS}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="printLabels" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.printLabels" ng-change="vm.domain.setEditedDMtype('printLabels', vm.domain.dmtype.printLabels);"/>
-                <label>{{vm.vari[0].PRINT_LABELS}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="appliesToMultipleNc" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.appliesToMultipleNc" ng-change="vm.domain.setEditedDMtype('appliesToMultipleNc', vm.domain.dmtype.appliesToMultipleNc);"/>
-                <label>{{vm.vari[0].DMTYPE_APPLIES_TO_MULTIPLE_NC}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="appliesToMassProcess" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.appliesToMassProcess" ng-change="vm.domain.setEditedDMtype('appliesToMassProcess', vm.domain.dmtype.appliesToMassProcess);"/>
-                <label>{{vm.vari[0].DMTYPE_APPLIES_TO_MASS_PROCESS}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="appliesToMassReverse" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.appliesToMassReverse" ng-change="vm.domain.setEditedDMtype('appliesToMassReverse', vm.domain.dmtype.appliesToMassReverse);"/>
-                <label>{{vm.vari[0].DMTYPE_APPLIES_TO_MASS_REVERSE}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="notifyPriorSnPnUsage" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.notifyPriorSnPnUsage" ng-change="vm.domain.setEditedDMtype('notifyPriorSnPnUsage', vm.domain.dmtype.notifyPriorSnPnUsage);"/>
-                <label>{{vm.vari[0].DMTYPE_NOTIFY_PRIOR_SN_PN_USAGE}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="autoAllocateSnAtWcl" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.autoAllocateSnAtWcl" ng-change="vm.domain.setEditedDMtype('autoAllocateSnAtWcl', vm.domain.dmtype.autoAllocateSnAtWcl);"/>
-                <label>{{vm.vari[0].DMTYPE_AUTO_ALLOCATE_SN_AT_WCL}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="bypassStatusWa" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.bypassStatusWa" ng-change="vm.domain.setEditedDMtype('bypassStatusWa', vm.domain.dmtype.bypassStatusWa);"/>
-                <label>{{vm.vari[0].DMTYPE_BYPASS_STATUS_WA}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="enableNcHold" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.enableNcHold" ng-change="vm.domain.setEditedDMtype('enableNcHold', vm.domain.dmtype.enableNcHold);"/>
-                <label>{{vm.vari[0].DMTYPE_ENABLE_NC_HOLD}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="activateOutboundWorkflow" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.activateOutboundWorkflow" ng-change="vm.domain.setEditedDMtype('activateOutboundWorkflow', vm.domain.dmtype.activateOutboundWorkflow);"/>
-                <label>{{vm.vari[0].DMTYPE_ACTIVATE_OUTBOUND_WORKFLOW}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="activateDispositionManager" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.activateDispositionManager" ng-change="vm.domain.setEditedDMtype('activateDispositionManager', vm.domain.dmtype.activateDispositionManager);"/>
-                <label>{{vm.vari[0].DMTYPE_ACTIVATE_DISPOSITION_MANAGER}}</label>
-            </div>
-            <!-- <div> new checkbox that needs to be set
-                <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.zxcv" ng-change="vm.domain.setEditedDMtype('zxcv', vm.domain.dmtype.zxcv);"/>
-                <label>{{vm.vari[0].DMTYPE_}}</label>
-            </div> -->
-        </fieldset>
-    </div>
-    <div class="col-lg-5 col-xs-12">
-        <fieldset class="scheduler-border">
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ENHANCED_NC_SECTIONS}}">{{vm.vari[0].ENHANCED_NC_SECTIONS}}</legend>
-            <div>
-                <input type="checkbox" id="physicalAccountability" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.physicalAccountability" ng-change="vm.domain.setEditedDMtype('physicalAccountability', vm.domain.dmtype.physicalAccountability);"/>
-                <label>{{vm.vari[0].DMTYPE_PHYSICAL_ACCOUNTABILITY}}</label>
-            </div>
-            <div class="equal-margin">
-                <label ng-attr-title="{{vm.vari[0].DMTYPE_PREV_CLOSE_NOT_CHECKED_IN}}">{{vm.vari[0].DMTYPE_PREV_CLOSE_NOT_CHECKED_IN}}</label>
-                <select class="form-control" ng-model="vm.domain.dmtype.prevCloseNotCheckedIn" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedDMtype('prevCloseNotCheckedIn', vm.domain.dmtype.prevCloseNotCheckedIn)" style="max-width:80px" ng-options="x for x in vm.nmpOptions"/>
-            </div>
-        </fieldset>
-        <fieldset class="scheduler-border">
-            <div>
-                <input type="checkbox" id="notifyAuthorWhenCls" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.notifyAuthorWhenCls" ng-change="vm.domain.setEditedDMtype('notifyAuthorWhenCls', vm.domain.dmtype.notifyAuthorWhenCls);"/>
-                <label>{{vm.vari[0].DMTYPE_NOTIFY_AUTHOR_WHEN_CLS}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="activateGtFieldSection" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.activateGtFieldSection" ng-change="vm.domain.setEditedDMtype('activateGtFieldSection', vm.domain.dmtype.activateGtFieldSection);"/>
-                <label>{{vm.vari[0].DMTYPE_ACTIVATE_GT_FIELD_SECTION}}</label>
-            </div>
-        </fieldset>
-        <fieldset class="scheduler-border">
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DOCUMENT_REVIEW}}">{{vm.vari[0].DOCUMENT_REVIEW}}</legend>
-            <div>
-                <input type="checkbox" id="activateParallelEmails" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.activateParallelEmails" ng-change="vm.domain.setEditedDMtype('activateParallelEmails', vm.domain.dmtype.activateParallelEmails);"/>
-                <label>{{vm.vari[0].DMTYPE_ACTIVATE_PARALLEL_EMAILS}}</label>
-            </div>
-        </fieldset>
-    </div>
-    <div class="col-xs-12">
-        <div>
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].MULTI_WORK_ORDER_RECEIVERS}}">{{vm.vari[0].MULTI_WORK_ORDER_RECEIVERS}}</legend>        
-                <div>
-                    <div class="col-md-6 col-xs-12">
-                        <div>
-                            <input type="checkbox" id="allowMultipleWorkOrders" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-model="vm.domain.dmtype.allowMultipleWorkOrders" ng-change="vm.allowMultipleWorkOrdersEdit(vm.domain.dmtype.allowMultipleWorkOrders)"/>
-                            <label>{{vm.vari[0].DMTYPE_ALLOW_MULTIPLE_WORK_ORDERS}}</label>
-                        </div>
-                        <div>
-                            <input type="checkbox" id="adjustNcQtyToWoQty" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.dmtype.allowMultipleWorkOrders == 'F'" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-model="vm.domain.dmtype.adjustNcQtyToWoQty" ng-change="vm.domain.setEditedDMtype('adjustNcQtyToWoQty', vm.domain.dmtype.adjustNcQtyToWoQty);"/>
-                            <label>{{vm.vari[0].DMTYPE_ADJUST_NC_QTY_TO_WO_QTY}}</label>
-                        </div>
-                        <div>
-                            <input type="checkbox" id="autoAllocateWoSn" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.dmtype.allowMultipleWorkOrders == 'F'" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-model="vm.domain.dmtype.autoAllocateWoSn" ng-change="vm.domain.setEditedDMtype('autoAllocateWoSn', vm.domain.dmtype.autoAllocateWoSn);"/>
-                            <label>{{vm.vari[0].DMTYPE_AUTO_ALLOCATE_WO_SN}}</label>
-                        </div>
-                        <div>
-                            <input type="checkbox" id="activateMultiWoSnInt" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.dmtype.allowMultipleWorkOrders == 'F'" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-model="vm.domain.dmtype.activateMultiWoSnInt" ng-change="vm.domain.setEditedDMtype('activateMultiWoSnInt', vm.domain.dmtype.activateMultiWoSnInt);"/>
-                            <label>{{vm.vari[0].DMTYPE_ACTIVATE_MULTI_WO_SN_INT}}</label>
-                        </div>
+<div id="dmTypeActivation" class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header">{{ vm.vari[0].GENERAL }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}">{{vm.vari[0].AUDIT_TYPE }}</label>
+                        <input type="text" id="auditType" capitalize="true" class="form-control"
+                            ng-class="{'required-field': vm.element.drawRedBorder}"
+                            ng-disabled="!vm.domain.newRecord" 
+                            ng-model="vm.domain.currentSelectedRecord.auditTypeCode" 
+                            ng-change="vm.dataChanged()"
+                        />
                     </div>
-                        <!--2nd half-->
-                    <div class="col-md-6 col-xs-12">
-                        <div>
-                            <input type="checkbox" id="allowMultipleReceivers" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-model="vm.domain.dmtype.allowMultipleReceivers" ng-change="vm.allowMultipleReceiversEdit(vm.domain.dmtype.allowMultipleReceivers);"/>
-                            <label>{{vm.vari[0].DMTYPE_ALLOW_MULTIPLE_RECEIVERS}}</label>
-                        </div>
-                        <div>
-                            <input type="checkbox" id="adjustNcQtyToRiQty" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.dmtype.allowMultipleReceivers == 'F'" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-model="vm.domain.dmtype.adjustNcQtyToRiQty" ng-change="vm.domain.setEditedDMtype('adjustNcQtyToRiQty', vm.domain.dmtype.adjustNcQtyToRiQty);"/>
-                            <label>{{vm.vari[0].DMTYPE_ADJUST_NC_QTY_TO_RI_QTY}}</label>
-                        </div>
-                        <div>
-                            <input type="checkbox" id="autoAllocateRiSnTrace" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.dmtype.allowMultipleReceivers == 'F'" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-model="vm.domain.dmtype.autoAllocateRiSnTrace" ng-change="vm.domain.setEditedDMtype('autoAllocateRiSnTrace', vm.domain.dmtype.autoAllocateRiSnTrace);"/>
-                            <label>{{vm.vari[0].DMTYPE_AUTO_ALLOCATE_RI_SN_TRACE}}</label>
-                        </div>
-                        <div>
-                            <input type="checkbox" id="activateMultiRecTraceInt" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.dmtype.allowMultipleReceivers == 'F'" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-model="vm.domain.dmtype.activateMultiRecTraceInt" ng-change="vm.domain.setEditedDMtype('activateMultiRecTraceInt', vm.domain.dmtype.activateMultiRecTraceInt);"/>
-                            <label>{{vm.vari[0].DMTYPE_ACTIVATE_MULTI_REC_TRACE_INT}}</label>
-                        </div>
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
+                        <input type="text" class="form-control"
+                            ng-model="vm.domain.currentSelectedRecord.typeDesc"
+                            ng-disabled="vm.isScreenReadOnly"
+                            ng-change="vm.dataChanged()"
+                            ng-class="{'required-field': vm.element.drawRedBorder}"
+                        />
                     </div>
-                </div>
-            </fieldset>
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
+                        <input type="text" class="form-control"
+                            ng-model="vm.domain.currentSelectedRecord.typeOrder"
+                            ng-disabled="vm.isScreenReadOnly"
+                            ng-change="vm.dataChanged()"
+                            ng-class="{'required-field': vm.drawRedBorder}"
+                        />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR }}</label>
+                        <input type="text" class="form-control"
+                            ng-model="vm.domain.currentSelectedRecord.typeAdmin"
+                            ng-disabled="vm.isScreenReadOnly"
+                            ng-change="vm.dataChanged()"
+                            ng-class="{'required-field': vm.drawRedBorder}"
+                        />
+                    </div>
+                </div>       
+            </div>
         </div>
     </div>
-    <div class="col-xs-12">
-        <fieldset class="scheduler-border">
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TASK_PLANNING}}">{{vm.vari[0].TASK_PLANNING}}</legend>        
-            <div>
-                <input type="checkbox" id="activateTaskPlanningDis" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.activateTaskPlanningDis" ng-change="vm.domain.setEditedDMtype('activateTaskPlanningDis', vm.domain.dmtype.activateTaskPlanningDis);"/>
-                <label>{{vm.vari[0].DMTYPE_ACTIVATE_TASK_PLANNING_DIS}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="assignAuthorAfterTaskplan" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-                ng-disabled="vm.screenIsViewOnly"
-                ng-model="vm.domain.dmtype.assignAuthorAfterTaskplan" ng-change="vm.domain.setEditedDMtype('assignAuthorAfterTaskplan', vm.domain.dmtype.assignAuthorAfterTaskplan);"/>
-                <label>{{vm.vari[0].DMTYPE_ASSIGN_AUTHOR_AFTER_TASKPLAN}}</label>
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DMTYPE_MUST_ENTER_TASK_RESULTS}}">{{vm.vari[0].DMTYPE_MUST_ENTER_TASK_RESULTS}}</label>
-                <select class="form-control" ng-model="vm.domain.dmtype.mustEnterTaskResults" style="max-width:60px" ng-options="x for x in vm.nmpOptions" ng-disabled="vm.screenIsViewOnly"
-                ng-change="vm.domain.setEditedDMtype('mustEnterTaskResults', vm.domain.dmtype.mustEnterTaskResults)"/>
-            </div>
-            <div>
-                <input type="checkbox" id="autoCloseAfterTaskPlan" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.autoCloseAfterTaskPlan" ng-change="vm.domain.setEditedDMtype('autoCloseAfterTaskPlan', vm.domain.dmtype.autoCloseAfterTaskPlan);"/>
-                <label>{{vm.vari[0].DMTYPE_AUTO_CLOSE_AFTER_TASK_PLAN}}</label>
-            </div>
-            <div>
-                <input type="checkbox" id="restrictTaskComplete" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.restrictTaskComplete" ng-change="vm.domain.setEditedDMtype('restrictTaskComplete', vm.domain.dmtype.restrictTaskComplete);"/>
-                <label>{{vm.vari[0].DMTYPE_RESTRICT_TASK_COMPLETE}}</label>
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REQ_ASSIGN_BEFORE_COMPLETE}}">{{vm.vari[0].DMTYPE_REQ_ASSIGN_BEFORE_COMPLETE}}</label>
-                <select class="form-control" ng-model="vm.domain.dmtype.reqAssignBeforeComplete" style="max-width:60px" ng-options="x for x in vm.nmpOptions" ng-disabled="vm.screenIsViewOnly"
-                ng-change="vm.domain.setEditedDMtype('reqAssignBeforeComplete', vm.domain.dmtype.reqAssignBeforeComplete)"/>
-            </div>
-            <div>
-                <input type="checkbox" id="enableApprovalRelation" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.dmtype.enableApprovalRelation" ng-change="vm.enableApprovalRelationEdit(vm.domain.dmtype.enableApprovalRelation)"/>
-                <label>{{vm.vari[0].DMTYPE_ENABLE_APPROVAL_RELATION}}</label>
-            </div>
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SELECT_ONLY_ONE}}">{{vm.vari[0].SELECT_ONLY_ONE}}</legend>        
-                <div>
-                    <input type="checkbox" id="applyTaskPlanToEntireNc" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.dmtype.applyTaskPlanToEntireNc" ng-change="vm.applyTaskPlanToEntireNcEdit(vm.domain.dmtype.applyTaskPlanToEntireNc);"/>
-                    <label>{{vm.vari[0].DMTYPE_APPLY_TASK_PLAN_TO_ENTIRE_NC}}</label>
-                </div>
-                <div>
-                    <input type="checkbox" id="consolidateTaskPlan" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.dmtype.consolidateTaskPlan" ng-change="vm.consolidateTaskPlanEdit(vm.domain.dmtype.consolidateTaskPlan);"/>
-                    <label>{{vm.vari[0].DMTYPE_CONSOLIDATE_TASK_PLAN}}</label>
-                </div>                
-            </fieldset>
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DMTYPE_SPLIT_NC_WITH_TASK_PLAN}}">{{vm.vari[0].DMTYPE_SPLIT_NC_WITH_TASK_PLAN}}</legend>        
-                <div class="col-xs-12">
-                    <div class="col-xs-12">
-                        <input type="radio" value="K" ng-model="vm.domain.dmtype.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanK" ng-change="vm.domain.setEditedDMtype('splitNcWithTaskPlan', vm.domain.dmtype.splitNcWithTaskPlan)">
-                        <label class="ng-binding">{{vm.vari[0].DMTYPE_SPLIT_NC_WITH_TASK_PLAN_K}}</label>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header">{{ vm.vari[0].REVISION }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED }}</label>
+                        <input type="date" class="form-control"
+                            ng-model="vm.domain.currentSelectedRecord.revDate"
+                            ng-disabled="vm.isScreenReadOnly"
+                            ng-class="{'required-field': vm.drawRedBorder}" 
+                            readonly
+                        />                
                     </div>
-                    <div class="col-xs-12">
-                        <input type="radio" value="A" ng-model="vm.domain.dmtype.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanP" ng-change="vm.domain.setEditedDMtype('splitNcWithTaskPlan', vm.domain.dmtype.splitNcWithTaskPlan)">
-                        <label class="ng-binding">{{vm.vari[0].DMTYPE_SPLIT_NC_WITH_TASK_PLAN_P}}</label>
+                    <div class="col-sm-3">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY }}</label>
+                        <input type="text" class="form-control"
+                            ng-model="vm.domain.currentSelectedRecord.whoModified"
+                            ng-disabled="vm.isScreenReadOnly"
+                            ng-class="{'required-field': vm.drawRedBorder}" 
+                            readonly
+                        />                
                     </div>
-                    <div class="col-xs-12">
-                        <input type="radio" value="P" ng-model="vm.domain.dmtype.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanA" ng-change="vm.domain.setEditedDMtype('splitNcWithTaskPlan', vm.domain.dmtype.splitNcWithTaskPlan)">
-                        <label class="ng-binding">{{vm.vari[0].DMTYPE_SPLIT_NC_WITH_TASK_PLAN_A}}</label>
+                    <div class="col-sm-3">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION }}</label>
+                        <input type="text" class="form-control" 
+                            ng-model="vm.domain.currentSelectedRecord.typeRev"
+                            ng-disabled="vm.isScreenReadOnly"
+                            ng-class="{'required-field': vm.drawRedBorder}"
+                            readonly
+                        />                
                     </div>
-                </div>
-            </fieldset>
-        </fieldset>
+                </div>       
+            </div>
+        </div>
     </div>
-</div>
-<div class="modal fade" id="activateApprovalRelationCheckedModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].DMTYPE_ACTIVATE_APPROVAL_WARN}}
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header">{{ vm.vari[0].SHOW_SUB_TAB_FOR }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-true-value="'T'" 
+                                ng-false-value="'F'"
+                                ng-model="vm.domain.currentSelectedRecord.showTabProcessCode"
+                            />
+                            {{vm.vari[0].PROCESS_CODE}}
+                        </label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-true-value="'T'" 
+                                ng-false-value="'F'"
+                                ng-model="vm.domain.currentSelectedRecord.showTabCommCode"
+                            />
+                            {{vm.vari[0].COMMODITY_CODE}}
+                        </label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-true-value="'T'" 
+                                ng-false-value="'F'"
+                                ng-model="vm.domain.currentSelectedRecord.showTabPartGroup"
+                            />
+                            {{vm.vari[0].PART_GROUP}}
+                        </label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-true-value="'T'" 
+                                ng-false-value="'F'"
+                                ng-model="vm.domain.currentSelectedRecord.showTabPartNumber"
+                            />
+                            {{vm.vari[0].PART_NUMBER}}
+                        </label>
+                    </div>
+                </div>       
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click= "vm.activateApprovalRelationCheckedModalClickCancel()" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header">{{ vm.vari[0].AUDIT_SCHEDULING }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AUDIT_FREQUENCY}}">{{vm.vari[0].AUDIT_FREQUENCY }}</label>
+                        <input type="text" class="form-control" 
+                            ng-model="vm.domain.currentSelectedRecord.freqNumber"
+                            ng-disabled="vm.isScreenReadOnly"
+                            ng-class="{'required-field': vm.drawRedBorder}"
+                            readonly
+                        />                
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].FREQUENCY_TYPE}}">{{vm.vari[0].FREQUENCY_TYPE }}</label>
+                        <select class="form-control"
+                            ng-model="vm.domain.currentSelectedRecord.freqType"
+                            ng-change="vm.dataChanged()"
+                            ng-disabled="vm.isScreenReadOnly"
+                        >
+                            <option ng-repeat="select in vm.frequencyTypeList"value="{{select}}">{{select}}</option>
+                        </select>               
+                    </div>
+                    <div class="col-sm-12">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEXT_SCHEDULED_DATE_IS_BASED_OFF_TODAY_OR_CURRENT_DUE_DATE}}">{{vm.vari[0].NEXT_SCHEDULED_DATE_IS_BASED_OFF_TODAY_OR_CURRENT_DUE_DATE }}</label>
+                        <select class="form-control"
+                            ng-model="vm.domain.currentSelectedRecord.schedDateRelTo"
+                            ng-change="vm.dataChanged()"
+                            ng-disabled="vm.isScreenReadOnly"
+                        >
+                            <option value="T">T</option>
+                            <option value="C">C</option>
+                        </select>               
+                    </div>
+                    <div class="col-sm-3">
+                        <label>
+                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-true-value="'T'" 
+                                ng-false-value="'F'"
+                                ng-model="vm.domain.currentSelectedRecord.activateScheduleComments"
+                            />
+                            {{vm.vari[0].ACTIVATE_SCHEDULE_COMMENTS}}
+                        </label>
+                    </div>
+                </div>       
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-6">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header">{{ vm.vari[0].SCHEDULED_FIELDS }}</label>
+                <p>{{ vm.vari[0].CLEAR_THE_FOLLOWING_FIELD_VALUE_WHEN_INSERTING_THE_NEXT_SCHEDULED_AUDIT }}</p>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-true-value="'T'" 
+                                ng-false-value="'F'"
+                                ng-model="vm.domain.currentSelectedRecord.clearSupplier"
+                            />
+                            {{vm.vari[0].SUPPLIER}}
+                        </label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-true-value="'T'" 
+                                ng-false-value="'F'"
+                                ng-model="vm.domain.currentSelectedRecord.clearProject"
+                            />
+                            {{vm.vari[0].PROJECT}}
+                        </label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-true-value="'T'" 
+                                ng-false-value="'F'"
+                                ng-model="vm.domain.currentSelectedRecord.clearSiteCode"
+                            />
+                            {{vm.vari[0].SITE_CODE}}
+                        </label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-true-value="'T'" 
+                                ng-false-value="'F'"
+                                ng-model="vm.domain.currentSelectedRecord.clearLocation"
+                            />
+                            {{vm.vari[0].LOCATION_CODE}}
+                        </label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-true-value="'T'" 
+                                ng-false-value="'F'"
+                                ng-model="vm.domain.currentSelectedRecord.clearFactory"
+                            />
+                            {{vm.vari[0].FACTORY_CODE}}
+                        </label>
+                    </div>
+                </div>       
             </div>
         </div>
     </div>
 </div>
-<div class="modal fade" id="activateApprovalRelationUncheckedModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;">
-                    {{vm.vari[0].DMTYPE_ACTIVATE_APPROVAL_UNCHECK_WARN}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click= "vm.activateApprovalRelationUncheckedModalClickCancel()" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].NO}}</div></button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-                </div>
-            </div>
-        </div>
-    </div>
 
-<!-- Warning Modal -->
-<div class="modal fade" id="generalActivationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" >
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>

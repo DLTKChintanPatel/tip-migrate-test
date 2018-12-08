@@ -27,8 +27,10 @@
             <input ng-change="vm.updateTemplateDesc()" type="text" class="form-control" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.dataObject.templateDesc">
         </div>
         <div class="col-sm-6 col-md-4 col-lg-4">
-            <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label> {{vm.vari[0].ACTIVE}}</label>
+            <div class="active-box">
+            <div dx-check-box='{value: true}' ng-model="vm.domain.appliesToDm"></div><label> {{vm.vari[0].APPLIES_TO_DM}}</label>
         </div>
+    </div>
     </div>
     <hr/>
     <div class="row ">

@@ -1,7 +1,7 @@
 <div class="white-bk">
         <div class="row margin-btn-rows" style="padding-bottom:10px">
             <div>
-                <h4 class="col-xs-3">{{vm.vari[0].NC_TYPE_SETUP}}</h4>
+                <h4 class="col-xs-3">{{vm.vari[0].DM_TYPE_SETUP}}</h4>
                 <div class="col-xs-9">
                     <div class="pull-right">
                         <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev() || vm.domain.screenIsViewOnly" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -16,7 +16,7 @@
                 </div>
                 <div class="col-xs-12">
                     <div class="col-xs-2">
-                        <label>{{vm.vari[0].NC_TYPE}}</label>
+                        <label>{{vm.vari[0].DM_TYPE}}</label>
                     </div>
                     <div class="col-xs-2">
                         <input type="text" class="col-xs-3 form-control" ng-disabled="true" ng-model="vm.domain.dmType.typeCode"/>
@@ -30,9 +30,9 @@
     <div class="Header-drawable-wrapper" style="padding-bottom:10px">
         <ul class="nav nav-tabs" role="tablist">            
             <li id="dmtypelist" role="presentation" ui-sref-active="active" >
-                <a id="tab_0" ng-attr-title="NC Type List" class="inner_tab wrap-lablel" ui-sref="app.dmtype.dmtypelist"
+                <a id="tab_0" ng-attr-title="DM Type List" class="inner_tab wrap-lablel" ui-sref="app.dmtype.dmtypelist"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].NC_TYPE_LIST}}
+                    {{vm.vari[0].DM_TYPE_LIST}}
                 </a>
             </li>
             <li id="activation" role="presentation" ui-sref-active="active">
@@ -90,9 +90,9 @@
                 </a>
             </li> -->
             <li id="catyperelation" role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].CA_TYPE_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.dmtype.dmtypecategoryrelation"
+                <a id="tab_0" ng-attr-title="{{vm.vari[0].CATEGORY_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.dmtype.dmtypecategoryrelation"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].CA_TYPE_RELATION}}
+                    {{vm.vari[0].CATEGORY_RELATION}}
                 </a>
             </li>
             <!-- <li id="processreportrelation" role="presentation" ui-sref-active="active">
@@ -125,12 +125,12 @@
                     {{vm.vari[0].ESCALATION}}
                 </a>
             </li>
-            <!-- <li id="comments" role="presentation" ui-sref-active="active">
+            <li id="comments" role="presentation" ui-sref-active="active">
                 <a id="tab_0" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.dmtype.dmtypecomments"
                     aria-controls="" role="tab">
                     {{vm.vari[0].COMMENTS}}
                 </a>
-            </li> -->
+            </li>
             <li id="history" role="presentation" ui-sref-active="active">
                 <a id="tab_0" ng-attr-title="{{vm.vari[0].HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.dmtype.dmtypehistory"
                     aria-controls="" role="tab">
