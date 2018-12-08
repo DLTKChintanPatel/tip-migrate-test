@@ -4922,6 +4922,10 @@ class DataService {
     deleteGDepartmentsRecord(params) {
         return this.doPut("gd/deleteGDepartmentsRecord", params);
     }
+
+    deleteDMCatToApprovalRecord(params) {
+        return this.doPut("dm/deleteDMCatToApprovalRecord", params);
+    }
    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
