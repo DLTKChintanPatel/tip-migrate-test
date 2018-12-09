@@ -1,4 +1,4 @@
-// LINT_TAG 821DDD8C40C1E7576299A445FA5B1707C03872DFB48096A5BA9667931B48F38E
+// LINT_TAG EABED24789FE314FA99F472A2CDDEE86309737391073A4388B1C436D0F84D7CC
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditD
 import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class AmProcessToCommonCritController extends ProcessToCommonRelation {
-    constructor(amProcessToCommonCritService, dataService, $state, amprocesstocommonrelationdomain, $stateParams, $q, $scope, $compile) {
+    constructor(amProcessToCommonCritService, dataService, $state, amprocesstocommonrelationdomain, $stateParams, $q, $scope, $compile, messageDialogBoxService) {
         super('amProcessToCommonCrit', dataService, amprocesstocommonrelationdomain, amProcessToCommonCritService, $state, $stateParams, $q, $scope);
         // super.activate();
         this.$compile = $compile;
@@ -19,6 +19,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
         this.isScreenReadOnly = false;
         this.amProcessToCommonCritService = amProcessToCommonCritService;
         this.domain = amprocesstocommonrelationdomain;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         if(this.userData.menuAccessMap.AMfrmAmProcToCrit389.accessType == "V"){
             this.isScreenReadOnly = true
@@ -27,6 +28,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
         this.amProcessToCommonCritListGridData = [];
         this.commonCritListGridData = [];
         this.relatedCriteriaCodeList = [];
+        this.relationDataEdited = false;
         this.gridcanupdate = !this.isScreenReadOnly;
         this.loadCommonCritList();
         var self = this;
@@ -208,7 +210,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
             const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
 
             if (hasDuplicate) {
-                this.warningMessage = DUPLICATE_CRITERIA_EXISTS;
+                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                 angular.element('#processCodeCritWarningModal').modal('show');
             } else if(!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
@@ -218,8 +220,6 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
                 this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
                 this.locationGridKey.rStatus = 'A';
                 this.locationGridKey.processCode = this.domain.getCurrentProcessCodeData().processCode;
-                this.relationDataEdited = true;
-                this.relationNewRecord = true;
             } else {
                 for(let i=0;i<selectedCriterias.length ; i++){
                     let criteriaObj ={
@@ -301,6 +301,16 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
         }
     }
 
+    openDeleteConfirmationModal() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deactivateProcessToCommonCritData();
+                }
+            });
+    }
+
     deactivateProcessToCommonCritData(){
         let dataGrid = getGridInstance(this.amProcessToCommonCritListGridContainer);
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
@@ -344,10 +354,13 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
         const newRowIndex = this.amProcessToCommonCritListGridData.length - 1;
         const dataGrid = getGridInstance(this.amProcessToCommonCritListGridContainer);
         dataGrid.selectRowsByIndexes(newRowIndex);
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
     }
 
     rowCancelChanges() {
         this.amProcessToCommonCritListGridData = this.originalGridData;
+        this.relationDataEdited = false;
     }
 
 }
