@@ -1,4 +1,4 @@
-// LINT_TAG 7CC2DA027DA4696C9D7EF5DAABB25789B5EC495B8B09C40DD766EFBD0D5A964
+// LINT_TAG C07A20F1CB4247E5D92190389406CCED02B9865E436836513728B431EA8B6B46
 'use strict';
 import $log from 'hlog';
 
@@ -36,6 +36,18 @@ class AmAuditTypeToCommonCritService
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+                dataType: 'date',
+                format: 'M/d/yyyy'
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
             }
         ];
         return columns

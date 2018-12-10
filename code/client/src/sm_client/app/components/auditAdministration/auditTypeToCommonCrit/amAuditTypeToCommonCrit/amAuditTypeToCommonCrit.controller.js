@@ -1,4 +1,4 @@
-// LINT_TAG 2FDF8F620E267B42B4F60AE42D78A71416579E4103D5394AFDEB8E60FD9CC366
+// LINT_TAG A04831680BC18B149A28DC14705C9C046EF24A7DFFAC56B16F918B6C81272804
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -7,7 +7,7 @@ import { getGridInstance } from '../../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationController {
-    constructor(amAuditTypeToCommonCritService, dataService, $state, amaudittypetocommonrelationdomain, $stateParams, $q, $scope, $timeout, $compile) {
+    constructor(amAuditTypeToCommonCritService, dataService, $state, amaudittypetocommonrelationdomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
         super('amAuditTypeToCommonCrit', dataService, amaudittypetocommonrelationdomain, amAuditTypeToCommonCritService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.$compile = $compile;
@@ -19,6 +19,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         this.isScreenReadOnly = false;
         this.amAuditTypeToCommonCritService = amAuditTypeToCommonCritService;
         this.domain = amaudittypetocommonrelationdomain;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         if(this.userData.menuAccessMap.AMfrmAmAuditToCrit389.accessType == "V"){
             this.isScreenReadOnly = true
@@ -28,6 +29,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         this.amAuditTypeToCommonCritListGridData = [];
         this.commonCritListGridData = [];
         this.relatedCriteriaCodeList = [];
+        this.relationDataEdited = false;
         this.gridcanupdate = !this.isScreenReadOnly;
         this.loadCommonCritList();
         var self = this;
@@ -207,8 +209,8 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
 
             if (hasDuplicate) {
-                this.warningMessage = DUPLICATE_CRITERIA_EXISTS;
-                angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
+                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                angular.element('#auditTypeCritWarningModal').modal('show');
             } else if(!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
                 this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
@@ -217,8 +219,6 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
                 this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
                 this.locationGridKey.rStatus = 'A';
                 this.locationGridKey.auditTypeCode = this.domain.getCurrentAuditTypeCodeData().auditTypeCode;
-                this.relationDataEdited = true;
-                this.relationNewRecord = true;
             } else {
                 for(let i=0;i<selectedCriterias.length ; i++){
                     let criteriaObj ={
@@ -300,6 +300,16 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         }
     }
 
+    openDeleteConfirmationModal() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deactivateAuditTypeToCommonCritData();
+                }
+            });
+    }
+
     deactivateAuditTypeToCommonCritData(){
         let dataGrid = getGridInstance(this.amAuditTypeToCommonCritListGridContainer);
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
@@ -341,10 +351,13 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         const newRowIndex = this.amAuditTypeToCommonCritListGridData.length - 1;
         const dataGrid = getGridInstance(this.amAuditTypeToCommonCritListGridContainer);
         dataGrid.selectRowsByIndexes(newRowIndex);
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
     }
 
     rowCancelChanges() {
         this.amAuditTypeToCommonCritListGridData = this.originalGridData;
+        this.relationDataEdited = false;
     }
 }
 

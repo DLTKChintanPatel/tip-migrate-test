@@ -1,4 +1,4 @@
-// LINT_TAG 71E51750A8D38EEBE051C3695B5194AEC1F644F666566159879A553A0D5135D1
+// LINT_TAG BD3DB3E359AC799822999721F9DD76C93B2313427586508541E6E30A8E07582F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5025,6 +5025,30 @@ class DataService {
 
     deleteOrReactivateSpcMachine(params) {
         return this.doPut('spc/deleteOrReactivateSpcMachine', params);
+    }
+    
+    getRiInspectAuxData(params) {
+        return this.doPut("ri/getRiInspectAuxData", params);
+    }
+
+    getCommonCriteriaListForRiProcess(params) {
+        return this.doPut("ri/commonCriteriaList", params);
+    }
+    
+    riAddCritToInspection(params) {
+        return this.doPut("ri/addCritToInspection", params);
+    }
+
+    riSaveToolUsage(params) {
+        return this.doPut("ri/saveToolUsage", params);
+    }
+
+    riDeleteToolUsage(params) {
+        return this.doPut("ri/deleteToolUsage", params);
+    }
+
+    riSaveRiCriteriaList(params) {
+        return this.doPut("ri/saveRiCriteriaList", params);
     }
 
     static factory($q, $http, restService) {

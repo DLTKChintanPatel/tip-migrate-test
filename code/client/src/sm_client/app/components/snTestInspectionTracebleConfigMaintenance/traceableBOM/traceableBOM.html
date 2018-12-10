@@ -10,7 +10,7 @@
                         ng-model="vm.domain.currentSelectedRecord.ulPartNumber" 
                         ng-disabled="!vm.domain.newRecord"
                     >
-                    <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback">
+                    <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.newRecord">
                         <i class="fa fa-ellipsis-v"></i>
                         <datalist id="partNumberMRUList">
                             <option ng-repeat="mruData in vm.domain.partNumberMRUValues" value="{{mruData}}"></option>
@@ -28,7 +28,7 @@
                 <div class="col-sm-2">
                     <button class="btn btn-primary" title="{{vm.vari[0].COPY_BOM}}" 
                         ng-click="vm.openCopyBOMModal()"
-                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isUpperListState || vm.domain.recordEdited || vm.domain.lowerRelDataEdited"
+                        ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.isScreenReadOnly || !vm.domain.isUpperListState || vm.domain.recordEdited || vm.domain.lowerRelDataEdited"
                     >
                         {{vm.vari[0].COPY_BOM}}
                     </button>
@@ -36,7 +36,7 @@
                 <div class="col-sm-3">
                     <button class="btn btn-primary btn-block" title="{{vm.vari[0].MODIFY_KEY_DATA}}" 
                         ng-click="vm.openModifyKeyDataModal()"
-                        ng-disabled="!vm.domain.currentSelectedRecord || vm.domain.isScreenReadOnly || vm.domain.recordEdited"
+                        ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.isScreenReadOnly || vm.domain.recordEdited"
                         ng-hide="vm.domain.isLowerRelState"
                     >
                         {{vm.vari[0].MODIFY_KEY_DATA}}
@@ -53,7 +53,7 @@
                 <div class="col-sm-2">
                     <button class="btn btn-primary" title="{{vm.vari[0].AUDIT_TRAIL}}" 
                         ng-click="vm.openAuditTrailModal()"
-                        ng-disabled="!vm.domain.currentSelectedRecord || vm.domain.recordEdited"
+                        ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.recordEdited"
                     >
                         {{vm.vari[0].AUDIT_TRAIL}}
                     </button>
@@ -186,7 +186,7 @@
                     <attachmentbar class="dropdown" 
                         settings="vm.commentsAttachSettings" 
                         save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)" 
-                        ng-disabled="vm.screenIsViewOnly">
+                        ng-disabled="!vm.domain.newRecord">
                     </attachmentbar>
                 </div>
             </div>
@@ -320,7 +320,7 @@
                             <div class="col-sm-12">
                                 <label>{{ vm.vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE }}</label>
                                 <div id="modifyKeyCommentsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:170px" 
-                                    ng-model="vm.domain.memoText">
+                                    ng-model="vm.domain.modKeyMemo">
                                 </div>
                             </div>
                         </div>
@@ -362,7 +362,7 @@
                             <div class="col-sm-12">
                                 <label>{{ vm.vari[0].COMMENTS }}</label>
                                 <div id="ulHistoryCommentsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:70px" 
-                                    ng-model="vm.domain.memoText">
+                                    ng-model="vm.ulHistoryMemoText">
                                 </div>
                             </div>
                         </div>
@@ -370,7 +370,8 @@
                             <div class="col-sm-12" style="height:24px;">
                                 <attachmentbar class="dropdown" 
                                     settings="vm.commentsAttachSettings"
-                                    ng-disabled="true">
+                                    ng-disabled="true"
+                                >
                                 </attachmentbar>
                             </div>
                         </div>
@@ -396,7 +397,7 @@
                             <div class="col-sm-12">
                                 <label>{{ vm.vari[0].COMMENTS }}</label>
                                 <div id="llHistoryCommentsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:70px" 
-                                    ng-model="vm.domain.memoText">
+                                    ng-model="vm.llHistoryMemoText">
                                 </div>
                             </div>
                         </div>

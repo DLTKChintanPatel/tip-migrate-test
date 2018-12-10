@@ -1,4 +1,4 @@
-// LINT_TAG FAB9D046E43CD74E093B1238091C808CA456F3E53471D56F7084198EFCDEF346
+// LINT_TAG 7E06EBF6BA48E31D02ED72DC68139ADFA55FEED15232674987805B5FFDC1B9D2
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -364,6 +364,47 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             this.domain.traceableBOMLowerRelGridData = this.domain.unfilteredLowerRecords;
         }
         this.loadMapSource();
+    }
+
+    commentAttachmentSaveEvent ( attachmentGrp ) {
+        this.domain.currentSelectedLowerRecord.attachmentGrp = attachmentGrp;
+        this.dataChanged();
+    }
+
+    updateMemoText() {
+        this.domain.currentSelectedLowerRecord.memoTextEdited = true;
+        this.dataChanged();
+    }
+
+    loadUlMemoText () {
+        $('#llCommentsMemo').attr('contenteditable', !this.isScreenReadOnly && this.domain.newRecord);
+        var deferred = this.$q.defer();
+        // crit instruction
+        let memoTextReqDto = {
+            "moduleType":   "SN",
+            "rStatus":      "A",
+            "mtsn":         this.domain.currentSelectedRecord.llCustMtsn,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.traceableBOMService.getMemoText( memoTextReqDto )
+                .then( data => {
+                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
+                        this.domain.memoText = data.memoHtml;
+                    } else {
+                        this.domain.memoText = '';
+                    }
+                    this.dataLoading = false;
+                    deferred.resolve();
+                } );
+        } else {
+            this.domain.currentSelectedLowerRecord.memoText = '';
+            this.domain.currentSelectedLowerRecord.memoTextEdited = false;
+            deferred.resolve();
+        }
+
+        return deferred.promise;
     }
 }
 

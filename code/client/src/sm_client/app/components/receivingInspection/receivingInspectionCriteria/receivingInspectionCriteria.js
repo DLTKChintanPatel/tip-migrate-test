@@ -1,13 +1,18 @@
-// LINT_TAG CF8F0EDE03E67A4373DEDF42463A12211667633651220EF672CF4A125CB58DCF
+// LINT_TAG 658CD616F1F23F1541DE27097C6622CE3B7E08E7613400A3719702B3A000121B
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import receivingInspectionCriteriaComponent from './receivingInspectionCriteria.component';
 import receivingInspectionCriteriaService from './receivingInspectionCriteria.svc';
-
+import commonCriteriaFindForm from "../../common/commonCriteriaFindForm/commonCriteriaFindForm";
+import memoTextFindForm from "../../common/memoTextFindForm/memoTextFindForm";
+import infoDrilldownForm from "../../common/infoDrilldownForm/infoDrilldownForm";
 let receivingInspectionCriteria = angular.module('receivingInspectionCriteria', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router','dx','ngSanitize','app.common', 'grid',
+    commonCriteriaFindForm.name,
+    memoTextFindForm.name,
+    infoDrilldownForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

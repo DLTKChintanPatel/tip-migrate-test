@@ -1,16 +1,25 @@
-// LINT_TAG 22816750749E47F26DFDA6FC65BD90D03E132E53782B10DD6390E1663866056A
+// LINT_TAG 9CC6AF1FE7AC47C5436672A624EC8C80E28DF7917905E23DAAF979BAE6FF68B7
 'use strict';
 import $log from 'hlog';
-import ReceivingInspectionController from '../receivingInspection.controller'
+import ReceivingInspectionController from '../receivingInspection.controller';
+import moment from 'moment';
+import lodash from 'lodash';
 import GridController from '../../grid/grid.controller';
 import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
     activatePivotGrid,
-    updatePivotGridConfig
+    updatePivotGridConfig,
+    gridDeleteRow,
+    gridSaveEditData,
+    gridRefresh,
+    gridSelectRowsByIndexes,
+    gridGetRowIndexByKey,
+    gridGetSelectedRowsDataAll
 } from '../../grid/grid.controller';
-
+import { openCommonCriteriaFindForm } from "../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller";
+import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 class ReceivingInspectionCriteriaController extends ReceivingInspectionController {
     constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
         super("receivingInspectionCriteria",receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout, messageDialogBoxService)
@@ -24,23 +33,114 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.messageDialogBoxService = messageDialogBoxService;
         this.RICriteriaGridContainer = this.enums.RECEIVING_INSPECTION_CRITERIA_LIST_GRID_CONTAINER;
         this.RICriteriaGenericName = this.enums.RECEIVING_INSPECTION_CRITERIA_LIST_GENERIC_NAME;
-
+        this.RIToolUsageGridContainer = this.enums.RECEIVING_INSPECTION_CRITERIA_RECORD_TOOL_GRID_CONTAINER;
+        this.riFaiDetailGridContainer = this.enums.RECEIVING_INSPECTION_CRITERIA_FAI_GRID_CONTAINER;
+        this.$q = $q;
+        this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+        this.inspectionImage = this.transparentImage;
+        this.inspectionData = {};
+        this.toolNumEntry = {
+            "toolNum": "",
+            "toolNumDesc": "",
+            "toolBeingValidated": false
+        }; //Tool entered on record tools dialog
         let self = this;
 
-        $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', function (event, arg) {
-            self.changeSelectedRow();
+        $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {
+            this.fieldReadOnly = this.domain.currentSelectedRI.inspStatus == 'C';
+            this.loadData();
         });
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.RICriteriaListData.slice(),
             paginate: false
         });
-        this.RICriteriaGridConfig = this.getListGridConfig(this);
+        this.fieldReadOnly = true;
         this.getAttachmentSettings();
+        if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
+            this.fieldReadOnly = this.domain.currentSelectedRI.inspStatus == 'C';
+            this.loadData();
+        }
+        $scope.$on('SAVE_RECEIVING_INSPECTION_CHANGES', function () {
+            let rows = [];
+            for (var i = 0; i < self.domain.RICriteriaListData.length; i++) {
+                if (self.domain.RICriteriaListData[i].critCode == self.domain.currentSelectedRICriteria.critCode) {
+                    rows.push(self.domain.RICriteriaListData[i]);
+                }
+            }
+            self.defer = $.Deferred();
+            self.validateCriteria(rows);
+            self.defer.done(data => {
+                if (data == true) {
+                    var saveDefer = self.saveMultiRow(rows);
+                    saveDefer.then(() => {
+                        self.loadInspectionData();
+                    });
+                }
+            });
+        });
+        $scope.$on('CANCEL_RECEIVING_INSPECTION_CHANGES', function () {
+            self.domain.setFlagChange(false);
+            self.domain.RICriteriaListData = angular.copy(self.domain.actualCriteriaGridData);
+            self.loadInspectionData();
+        });
     }
 
     loadData() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            risn: this.domain.currentSelectedRI.risn
+        };
+        this.receivingInspectionCriteriaService.getRiCriteriaList(params).then(data => {
+            if(data.message) {
+                this.showWarningMessages(data.message);
+            } else {
+                this.domain.actualCriteriaGridData = data.riCriteriaRecords;
+                this.domain.RICriteriaListData = angular.copy(this.domain.actualCriteriaGridData);
+                this.inspectionData.specificCriteriaDTOList = this.domain.RICriteriaListData;
+                this.mapSource = new DevExpress.data.DataSource({
+                    store: this.domain.RICriteriaListData.slice(),
+                    paginate: false
+                });
+                this.loadAuxillaryData();
+            }
+        });
+    }
 
+    loadAuxillaryData() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            risn: this.domain.currentSelectedRI.risn
+        };
+        let identPromise = new Promise((resolve, reject) => {
+            if (!this.objectIsEmpty(this.domain.modifiedRiIdentRec) && this.domain.modifiedRiIdentRec.riRecord.risn == this.domain.currentSelectedRI.risn) {
+                resolve(this.domain.modifiedRiIdentRec);
+            }
+            this.dataService.getRIIdent(params).then(result => {
+                let data = result.data;
+                $log.info("getRIIdent results: ", data);
+                if (data.message) {
+                    this.showWarningMessages(data.message);
+                    reject();
+                } else {
+                    resolve(data);
+                }
+            });
+        });
+        identPromise.then(riIdent => {
+            this.receivingInspectionCriteriaService.getRiInspectAuxData(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessages(data.message);
+                } else {
+                    this.inspectionData = {
+                        ...riIdent,
+                        ...data
+                    };
+                    this.riToolUsageData = this.inspectionData.toolList;
+                    this.RICriteriaGridConfig = this.getListGridConfig(this);
+                }
+            });
+        });
     }
 
     changeSelectedRow() {
@@ -49,8 +149,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     getAttachmentSettings() {
-        this.instructionAttachSettings = {
-            "isViewOnly": false,
+        this.faiAttachSettings = {
+            "isViewOnly": true,
             "moduleType": "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize": 0,
@@ -58,93 +158,1713 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "canShowProprietary": false,
             "businessUnit": "",
             "attachmentGrp": 0,
-            "viewingDoc": false,
+            "viewingDoc": false
+        };
+        this.instructionAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "RI",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         this.resultAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "RI",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.instructionEditAttachSettings = {
             "isViewOnly": false,
             "moduleType": "RI",
-            "canInsertAttachment": false,
+            "canInsertAttachment": true,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
             "canShowProprietary": false,
             "businessUnit": "",
             "attachmentGrp": 0,
-            "viewingDoc": false,
+            "viewingDoc": false
         };
+        this.setupAttachBars(this.faiAttachSettings);
         this.setupAttachBars(this.instructionAttachSettings);
+        this.setupAttachBars(this.instructionEditAttachSettings);
         this.setupAttachBars(this.resultAttachSettings);
     }
 
+    criteriaStatusUpdate(rowData) {
+        if (rowData.row.data.failQty > 0) {
+            rowData.row.data.operationStatus = this.domain.riSetup.dfltCritStatus;
+        } else if (rowData.row.data.failQty < 1 && rowData.row.data.passQty > 0) {
+            rowData.row.data.operationStatus = this.domain.riSetup.dfltCritStatus;
+        } else if (rowData.row.data.failQty == 0 && rowData.row.data.passQty == 0) {
+            rowData.row.data.operationStatus = "";
+        }
+    }
+
+    loadInspectionData() {
+        this.zoom = 1;
+        $('#resultRemarks').attr('contenteditable', !(this.domain.currentSelectedRI.inspStatus == 'C'));
+        $('#instructions').attr('contenteditable', !(this.domain.currentSelectedRI.inspStatus == 'C'));
+        this.resultAttachSettings.attachmentGrp = this.domain.currentSelectedRICriteria.resultAttachmentGrp;
+        this.instructionAttachSettings.attachmentGrp = this.domain.currentSelectedRICriteria.attachmentGrp; // TODO:
+        this.getAttachmentImage(this.domain.currentSelectedRICriteria.attachmentGrp);
+        this.loadMemoTexts();
+    }
+
+    // on selection Changed
+    reqSerialMeasurement() {
+        var canContinue = true;
+        if (this.inspectionData.riRecord.isSerialized == 'T' && this.domain.riSetup.requireSerialMeasurements == 'T') {
+            if (this.domain.currentSelectedRICriteria.serialNum === 'undefined' || this.domain.currentSelectedRICriteria.serialNum == null) {
+                if (this.domain.currentSelectedRICriteria.measure) {
+                    canContinue = false;
+                    this.messageDialogBoxService.show(this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA,this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        }
+
+        return canContinue;
+    }
+
     getListGridConfig(self) {
+        self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0],this.domain.riSetup,this.domain.currentSelectedRI);
         gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            enabled: true
+        gridConfig.grouping = {
+            "autoExpandAll": false
         };
-        gridConfig.scrolling = {
-            mode: 'infinite'
+        gridConfig.groupPanel = {
+            "visible": false
         };
-        gridConfig.height = 250;
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": self.domain.currentSelectedRI.inspStatus != 'C',
+        };
+        gridConfig.paging = {
+            "pageSize": 5
+        };
         gridConfig.bindingOptions = {
             dataSource: 'vm.results'
         };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            superOnContentReady(e);
-            let dataGrid = getGridInstance(self.RICriteriaGridContainer);
+        gridConfig.height = 250;
 
-            if (this.domain.RICriteriaListData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
-
-                let lastSelectedRow = self.domain.currentSelectedRICriteria;
-                let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-                    e.component.selectRowsByIndexes(0);
-                    self.receivingInspectionCriteriaRowData = e.component.getSelectedRowsData(0)[0];
-                    if (self.receivingInspectionCriteriaRowData) {
-                        this.domain.currentSelectedRICriteria = self.receivingInspectionCriteriaRowData
-                    }
-                } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
+        // Drop Down
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'defectCode') {
+                    col.lookup = {
+                        "dataSource": self.inspectionData.defectCodes,
+                        "valueExpr": 'defectCode',
+                        "displayExpr": 'defectCode'
+                    };
                 }
-
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
-
-                self.domain.currentRICriteriaGridResults = self.mapSource.store()._array;
-
-                if (filter || sortOptions) {
-                    self.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self.domain.currentRICriteriaGridResults = items;
-                            if (!self.domain.firstRICriteriaLoad) {
-                                self.domain.currentRICriteriaIndex = 0;
-                                self.setRecord(self.domain.currentRICriteriaGridResults[self.domain.currentRICriteriaIndex]);
-                                self.changeSelectedRow();
-                            } else {
-                                self.domain.firstRICriteriaLoad = false;
+                if (col.dataField === 'serialNum') {
+                    col.lookup = {
+                        "dataSource": self.inspectionData.transactList,
+                        "valueExpr": 'beginningSn',
+                        "displayExpr": 'beginningSn'
+                    };
+                }
+                if (col.dataField === 'attribute') {
+                    col.lookup = {
+                        "dataSource": [{
+                                "key": 'PASS',
+                                "value": 'PASS'
+                            },
+                            {
+                                "key": 'FAIL',
+                                "value": 'FAIL'
+                            },
+                            {
+                                "key": '',
+                                "value": ''
                             }
-                        });
+                        ],
+                        "valueExpr": 'key',
+                        "displayExpr": 'value'
+                    };
+                }
+                if (col.dataField === 'operationStatus') {
+                    col.lookup = {
+                        "dataSource": [{
+                                "key": 'COMP',
+                                "value": 'COMP'
+                            },
+                            {
+                                "key": 'FAIL',
+                                "value": 'FAIL'
+                            },
+                            {
+                                "key": 'HOLD',
+                                "value": 'HOLD'
+                            },
+                            {
+                                "key": 'INCOMP',
+                                "value": 'INCOMP'
+                            },
+                            {
+                                "key": 'SOURCE',
+                                "value": 'SOURCE'
+                            },
+                            {
+                                "key": '',
+                                "value": ''
+                            }
+                        ],
+                        "valueExpr": 'key',
+                        "displayExpr": 'value'
+                    };
+                }
+            });
+        };
+
+        gridConfig.onRowPrepared = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == 'data') {
+                if (self.domain.riSetup.activateFirstArticle == 'T' && e.data.firstarticle == 'T') {
+                    $log.info('firstarticle', e);
+                    e.rowElement.css('background', 'yellow');
                 }
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.RICriteriaGridContainer, self.RICriteriaGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.RICriteriaGridContainer, self.RICriteriaGenericName, self.gridConfigList, self.vari[0]);
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            this.gridInstance = getGridInstance(this.RICriteriaGridContainer);
+            let keys = this.gridInstance.getSelectedRowKeys();
+            if (keys.length == 0) {
+                this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[0];
+                e.component.selectRowsByIndexes(0);
+                this.domain.currentRICriteriaIndex = 0;
+            } else {
+                this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
+                e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+            }
         };
-        gridConfig.onRowClick = (e) => {
-            this.domain.currentSelectedRICriteria = e.data
-            this.domain.currentRICriteriaIndex = this.domain.RICriteriaListData.indexOf(e.data);
-            this.changeSelectedRow();
+
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+
+            if (e.dataField == "serialNum") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.serialNum = args.value;
+                    self.domain.setFlagChange(true);
+                };
+            }
+
+            if (e.dataField == "piece") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.piece = args.value;
+                    self.domain.setFlagChange(true);
+                };
+            }
+
+            if (e.dataField == "measure") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (e.row.data.measurementType === 'A') {
+                        e.cancel = true;
+                    }
+                    e.row.data.measure = args.value;
+                    self.domain.setFlagChange(true);
+                    self.calculatePassFailQty(e.row.data);
+                };
+            }
+
+            if (e.dataField == "attribute") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (e.row.data.measurementType === 'V') {
+                        e.cancel = true;
+                    }
+                    e.row.data.attribute = args.value;
+                    if (args.value != args.previousValue) {
+                        self.domain.setFlagChange(true);
+                    }
+                    self.calculatePassFailQty(e.row.data);
+                };
+            }
+
+            if (e.dataField == "passQty") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.passQty = args.value;
+                    self.domain.setFlagChange(true);
+                    for (let i = 0; i < self.domain.RICriteriaListData.length; i++) { // TODO:
+                        if (self.domain.RICriteriaListData[i].critCode == e.row.data.critCode) {
+                            self.domain.RICriteriaListData[i].passQty = args.value;
+                        }
+                    }
+                };
+            }
+            if (e.dataField == "failQty") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.failQty = args.value;
+                    self.domain.setFlagChange(true);
+                    for (let i = 0; i < self.domain.RICriteriaListData.length; i++) { // TODO:
+                        if (self.domain.RICriteriaListData[i].critCode == e.row.data.critCode) {
+                            self.domain.RICriteriaListData[i].failQty = args.value;
+                        }
+                    }
+                };
+            }
+            if (e.dataField == "operationStatus") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.operationStatus = args.value;
+                    self.domain.setFlagChange(true);
+                };
+            }
+            if (e.dataField == "defectCode") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.defectCode = args.value;
+                    self.domain.setFlagChange(true);
+                    for (let i = 0; i < self.domain.RICriteriaListData.length; i++) { // TODO:
+                        if (self.domain.RICriteriaListData[i].critCode == e.row.data.critCode) {
+                            self.domain.RICriteriaListData[i].defectCode = args.value;
+                        }
+                    }
+                };
+            }
+            //had issues with focus after grid was updating
+            e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+            this.criteriaStatusUpdate(e);
+        };
+
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            if (e.column.dataField == "measure") {
+                if (e.data.measurementType === 'A') {
+                    e.cancel = true;
+                }
+            }
+
+            if (e.column.dataField == "attribute") {
+                if (e.data.measurementType === 'V') {
+                    e.cancel = true;
+                }
+            }
+            let currentRow = this.domain.RICriteriaListData.indexOf(e.data);
+            e.component.selectRowsByIndexes(currentRow);
+        };
+        
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && e.selectedRowsData.length > 0) {
+                let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
+                this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
+                this.domain.currentRICriteriaIndex = currentRow;
+                this.loadInspectionData();
+            } else if (e.selectedRowsData.length > 0) {
+                e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+                let futureRowIndex = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
+                if (futureRowIndex != this.domain.currentRICriteriaIndex) {
+                    if (this.domain.currentSelectedRICriteria.critCode != this.domain.RICriteriaListData[futureRowIndex].critCode) {
+                        let rows = [];
+                        for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+                            if (this.domain.RICriteriaListData[i].critCode == this.domain.currentSelectedRICriteria.critCode) {
+                                rows.push(this.domain.RICriteriaListData[i]);
+                            }
+                        }
+                        this.defer = $.Deferred();
+                        this.validateCriteria(rows);
+                        this.defer.done(data => {
+                            if (data == true) {
+                                let saveDefer = this.saveMultiRow(rows);
+                                saveDefer.then(() => {
+                                    let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
+                                    this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
+                                    this.domain.currentRICriteriaIndex = currentRow;
+                                    e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+                                    this.loadInspectionData();
+                                });
+                            }
+                        });
+
+                    } else {
+                        this.defer = $.Deferred();
+                        this.validateSingleRow(this.domain.currentSelectedRICriteria);
+                        this.defer.done(data => {
+                            if (data == true) {
+                                let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
+                                this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
+                                this.domain.currentRICriteriaIndex = currentRow;
+                                e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+                            }
+                        });
+                    }
+                }
+            }
+            if (e.selectedRowsData[0]) {
+                this.calculatePassFailQty(e.selectedRowsData[0]);
+            }
         };
 
         return gridConfig;
+    }
+
+    // Insert criteria
+    openInsertCriteria() {
+        this.insertCriteriaObj = [];
+        angular.element("#riInsertCriteria").modal("show");
+    }
+
+    insertCriteriaType(common) {
+        this.insertCriteriaObj = [];
+        if (common == true) {
+            this.insertCriteriaObj.insertCommon = true;
+            this.insertCriteriaObj.insertBlank = false;
+        } else {
+            this.insertCriteriaObj.insertBlank = true;
+            this.insertCriteriaObj.insertCommon = false;
+        }
+    }
+
+    insertCriteriaDone() {
+        if (this.insertCriteriaObj.commonCriteria != null) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+            };
+            let newCrit = [];
+            this.receivingInspectionCriteriaService.findCommonCriteriaRiList(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessages(data.message);
+                } else if (data.riCommCritList) {
+                    data.riCommCritList = data.riCommCritList.filter(criteria => criteria.critCode == this.insertCriteriaObj.commonCriteria);
+                    if (data.riCommCritList.length) {
+                        newCrit = data.riCommCritList[0];
+                        newCrit.critType = "I";
+                        
+                        let insert = {
+                            "risn": this.inspectionData.riRecord.risn,
+                            "commonCriteria": newCrit,
+                            "businessUnit": this.userData.businessUnit,
+                        };
+                        this.receivingInspectionCriteriaService.setInsertCommonCriteria(insert).then(data2 => {
+                            if (data2.message) {
+                                this.showWarningMessages(data2.message);
+                            } else {
+                                data2.riCriteriaRecords.forEach(row => {
+                                    row.passQty = 0;
+                                    row.failQty = 0;
+                                    this.domain.RICriteriaListData.splice(this.domain.currentRICriteriaIndex++, 0, row);
+                                });
+                            }
+                        });
+                    }
+                }
+            });
+        } else if (this.insertCriteriaObj.blankCriteria != null) {
+            let blankCriteria = {
+                "critType": 'X',
+                "critDesc": this.insertCriteriaObj.blankCriteria,
+                "critCode": this.domain.currentSelectedRICriteria.critCode,
+                "blankCritDesc": this.insertCriteriaObj.blankCriteria,
+                "blankInstructions": "",
+                "passQty": 0,
+                "failQty": 0,
+                "isNewCriteriaRow": true,
+                "measure": null,
+                "attribute": "",
+                "businessUnit": this.domain.currentSelectedRICriteria.businessUnit,
+                "instAttachmentGrp": 0,
+                "intCritType": "N",
+                "originatingBusinessUnit": this.domain.currentSelectedRICriteria.originatingBusinessUnit,
+                "resultAttachmentGrp": 0,
+                "revision": 1,
+                "critRev": 1,
+                "isSuppressedCriteriaClearing": true,
+
+            };
+            this.saveRow(blankCriteria);
+        } else if (this.insertCriteriaObj.blankDescription != null) {
+            this.domain.currentSelectedRICriteria.critDesc = this.insertCriteriaObj.blankDescription;
+        }
+    }
+
+    editCriteria(description) {
+        this.insertCriteriaObj = [];
+        if (description == true) {
+            this.insertCriteriaObj.editBlank = true;
+        } else {
+            this.insertCriteriaObj.editInstructions = true;
+        }
+    }
+
+    findFormCommonCrit() {
+        angular.element('#commonCriteriaQuery').modal('show');
+        openCommonCriteriaFindForm(this, "IP");
+    }
+
+    commonCriteriaFindFormGridClickOK(rowData) {
+        angular.element('#commonCriteriaQuery').modal('hide');
+        this.insertCriteriaObj.commonCriteria = rowData[0].critCode;
+    }
+
+    deleteCriteria() {
+        let params = {
+            "deleteCriteria": true,
+            "businessUnit": this.userData.businessUnit,
+            "risn": this.inspectionData.riRecord.risn,
+            "numResultSn": this.domain.currentSelectedRICriteria.numResultSn, // TODO: no number result sn in the record
+            "critCode": this.domain.currentSelectedRICriteria.critCode,
+            "critRev": this.domain.currentSelectedRICriteria.critRev,
+            "critSn": this.domain.currentSelectedRICriteria.critSn,
+            "critType": this.domain.currentSelectedRICriteria.critType,
+        };
+
+        this.receivingInspectionCriteriaService.riDeleteCriteria(params).then(data => {
+            if (data.message) {
+                this.showWarningMessages(data.message);
+            } else {
+                this.domain.RICriteriaListData.splice(this.domain.currentRICriteriaIndex, 1);
+            }
+        });
+    }
+
+    resetSaveChecks() {
+        for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+            let saveChecks = {
+                "isNewCriteriaRow": false,
+                "isNewMeasurement": false,
+                "isTextRevised": false,
+                "isBlankInstRevised": false,
+                "isSuppressedCriteriaClearing": false
+            };
+            this.domain.RICriteriaListData[i] = angular.merge(this.domain.RICriteriaListData[i], saveChecks);
+        }
+    }
+
+    saveRow(rowData) {
+        $log.info('saveRow', rowData);
+
+        let saveInspectionRowRequestDTO = {
+            "risn": this.inspectionData.riRecord.risn,
+            "businessUnit": this.inspectionData.riRecord.businessUnit,
+            "riCriteriaRecords": [],
+            userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+        };
+
+        if (rowData) {
+            let saveChecks = {
+                "isNewCriteriaRow": false,
+                "isNewMeasurement": false,
+                "isTextRevised": false,
+                "isBlankInstRevised": false,
+                "isSuppressedCriteriaClearing": false
+            };
+            if (!rowData.isNewCriteriaRow) {
+                rowData.isNewCriteriaRow = false;
+            }
+            if (!rowData.isNewMeasurement) {
+                rowData.isNewMeasurement = false;
+            }
+            if (!rowData.isTextRevised) {
+                rowData.isTextRevised = false;
+            }
+            if (!rowData.isBlankInstRevised) {
+                rowData.isBlankInstRevised = false;
+            }
+            if (!rowData.isSuppressedCriteriaClearing) {
+                rowData.isSuppressedCriteriaClearing = false;
+            }
+
+            this.processResultsRemarks(rowData);
+
+            saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+
+            rowData = angular.merge({}, saveChecks, rowData); //set some defaults.
+            $log.info("rowData: ", rowData);
+            saveInspectionRowRequestDTO.riCriteriaRecords.push(rowData);
+        }
+        $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
+        //$log.info('this.rowDelta', this.rowDelta); //could be useful
+        return this.receivingInspectionCriteriaService.riInspectionSave(saveInspectionRowRequestDTO).then(result => {
+            saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+            if(result.message){
+                this.saveFunction = this.saveRow;
+                this.handleSaveCriteriaValidation(result.message, rowData);
+                return;
+            }
+            if (rowData) {
+                if (angular.isArray(result.riCriteriaRecords)) {
+                    angular.merge(rowData, result.riCriteriaRecords[0]);
+                }
+            }
+            rowData.isSuppressedCriteriaClearing = false;
+            angular.merge(rowData, saveChecks); //Reset criteria save state.
+            this.domain.setFlagChange(false);
+            this.resetSaveChecks();
+        });
+    }
+
+    saveMultiRow(rowData) {
+        $log.info('saveMultiRow');
+
+        let saveInspectionRowRequestDTO = {
+            "risn": this.inspectionData.riRecord.risn,
+            "businessUnit": this.inspectionData.riRecord.businessUnit,
+            "riCriteriaRecords": [],
+            userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+        };
+
+        for (let i = 0; i < rowData.length; i++) {
+            if (rowData[i]) {
+                var saveChecks = {
+                    "isNewCriteriaRow": false,
+                    "isNewMeasurement": false,
+                    "isTextRevised": false,
+                    "isBlankInstRevised": false,
+                    "isSuppressedCriteriaClearing": false
+                };
+                if (!rowData[i].isNewCriteriaRow) {
+                    rowData[i].isNewCriteriaRow = false;
+                }
+                if (!rowData[i].isNewMeasurement) {
+                    rowData[i].isNewMeasurement = false;
+                }
+                if (!rowData[i].isTextRevised) {
+                    rowData[i].isTextRevised = false;
+                }
+                if (!rowData[i].isBlankInstRevised) {
+                    rowData[i].isBlankInstRevised = false;
+                }
+                if (!rowData[i].isSuppressedCriteriaClearing) {
+                    rowData[i].isSuppressedCriteriaClearing = false;
+                }
+
+                this.processResultsRemarks(rowData[i]);
+
+                saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+
+                rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
+                saveInspectionRowRequestDTO.riCriteriaRecords.push(rowData[i]);
+            }
+            $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
+            //$log.info('this.rowDelta', this.rowDelta); //could be useful
+        }
+
+        return this.receivingInspectionCriteriaService.riInspectionSave(saveInspectionRowRequestDTO).then(result => {
+            saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+            if(result.message){
+                this.saveFunction = this.saveMultiRow;
+                this.handleSaveCriteriaValidation(result.message, rowData);
+                return;
+            }
+            if (rowData) {
+                if (angular.isArray(result.riCriteriaRecords)) {
+                    for (let i = 0; i < rowData.length; i++) {
+                        angular.merge(rowData[i], result.riCriteriaRecords[i]);
+                        angular.merge(rowData[i], saveChecks); //Reset criteria save state.
+                    }
+                }
+            }
+            this.domain.setFlagChange(false);
+            this.resetSaveChecks();
+        });
+    }
+
+    // Standard Remarks
+    openStandardRemarks() {
+        angular.element('#memoTextQuery').modal('show');
+        openMemoTextFindForm(this, "appliesToRiCriteria");
+    }
+
+    memoTextFindFormGridClickOK(data) {
+        angular.element("#memoTextQuery").modal("hide");
+
+        if (this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex].resultText) {
+            this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex].resultText = data + this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex].resultText;
+        } else {
+            this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex].resultText = data;
+        }
+
+        this.processResultsRemarks(this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex]);
+        this.domain.setFlagChange(true);
+    }
+
+    // Record Tools
+
+    riRecordToolsClick() {
+        this.getRIRecordToolsGridSettings();
+        //JPC 8/18/16 ID#31946
+        //Filter by current criteria.
+        let rows = getGridInstance(this.RICriteriaGridContainer).getSelectedRowsData();
+        let currRow = rows[0];
+        this.criteriaToolUsageData = this.riToolUsageData.filter(row => {
+            return (row.critCode === currRow.critCode) && (row.critSn === currRow.critSn) && (row.critType === currRow.critType);
+        });
+        $log.info("criteriaToolUsageData", this.criteriaToolUsageData);
+        //modal is already launched by button click.
+    }
+
+    getRIRecordToolsGridSettings() {
+        $log.info('IpInspectionDetailController.getRIRecordToolsGridSettings()');
+
+        this.riToolUsageGridConfiguration = this.getRiToolUsageGridConfig(this.vari[0]);
+        // 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
+        //focus on the window is shown instead of using auto focus in the html
+        $('#riRecordTools').on('shown.bs.modal', function () {
+            $('#txtToolNumber').focus();
+        });
+        // 4/15/2016 #31946 - if we are in the tool number text box, we want to tab (keyCode 9) and enter (keyCode 13)
+        //keys to process the tool number entered in the text box
+        $(document).delegate('#txtToolNumber', 'keydown', (e) => {
+            var keyCode = e.keyCode || e.which;
+            if (keyCode == 9 || keyCode == 13) {
+                e.preventDefault(); //stops the tab key from moving to the next field
+                this.addTool();
+            }
+        });
+    }
+
+    getRiToolUsageGridConfig(lang) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.receivingInspectionCriteriaService.getRIToolUsageColumns(lang);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 300;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            this.gridInstance = getGridInstance(this.RIToolUsageGridContainer);
+            var keys = this.gridInstance.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        };
+        return gridConfig;
+    }
+
+    addTool() { //Validate entered Tool Number and save.
+        if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
+            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.validateAndSaveToolNumberEntry();
+        }
+    }
+
+    validateAndSaveToolNumberEntry() {
+        //Check for duplicate entry for this criteria.
+        this.toolNumEntry.toolBeingValidated = true;
+        this.receivingInspectionCriteriaService.validateToolNumber(this.toolNumEntry.toolNum, this.domain.currentSelectedRICriteria, this.riToolUsageData, this.inspectionData.gSkillsToEmpList, this.domain.riSetup.gageValidate).then(validation => {
+            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            $('#txtToolNumber').focus();
+            this.focusId = "txtToolNumber";
+            if (!validation.validated) {
+                this.toolNumEntry.toolBeingValidated = false;
+                this.warningMessage = validation.message;
+                if (validation.askToContinue) {
+                    if (validation.message == "YES_NO_VARIABLE") {
+                        this.warningMessage = this.vari[0].ENTER_VALID_TOOL_SOFT_WARN;
+                    }
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
+                        if(clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveToolNumEntered();
+                        }
+                        this.domain.suffixFocusId = "";
+                        this.doFocus();
+                    });
+                } else {
+                    this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.toolNumEntry.toolNum = "";
+                    this.toolNumEntry.toolNumDesc = "";
+                }
+            } else {
+                this.saveToolNumEntered();
+            }
+        });
+    }
+
+    saveToolNumEntered() {
+        this.saveToolNumUsage(this.toolNumEntry, this.domain.currentSelectedRICriteria, this.inspectionData.riRecord.risn, this.inspectionData.riRecord.businessUnit, this.userData.loginId, this.riToolUsageData, this.criteriaToolUsageData).then(() => {
+            let dataGrid = getGridInstance(this.RIToolUsageGridContainer);
+            dataGrid.refresh();
+            this.toolNumEntry.toolBeingValidated = false;
+            $('#txtToolNumber').focus();
+        });
+        this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
+        this.toolNumEntry.toolNumDesc = "";
+    }
+
+    saveToolNumUsage(toolNum, currentCriteriaRow, risn, businessUnit, loginId, riToolUsageData, criteriaToolUsageData) {
+        //add tool to grid.
+        let newTool = {
+            "usageSn": 0,
+            "risn": risn,
+            "toolNum": toolNum.toolNum,
+            "toolNumDesc": toolNum.toolNumDesc,
+            "critCode": currentCriteriaRow.critCode,
+            "critType": currentCriteriaRow.critType,
+            "critSn": currentCriteriaRow.critSn,
+            "loginid": loginId,
+            "dateUsed": 0,
+            "businessUnit": businessUnit,
+            "revision": 1,
+            "reasonModified": "I",
+        };
+        //Save to database
+        return this.receivingInspectionCriteriaService.riSaveToolUsage(newTool).then(result => {
+            if(result.message){
+                this.showWarningMessages(result.message);
+            }
+            if (result.riToolUsage) {
+                riToolUsageData.push(result.riToolUsage);
+                criteriaToolUsageData.push(result.riToolUsage);
+            }
+        });
+    }
+
+    deleteTool() {
+        let rows = getGridInstance(this.RIToolUsageGridContainer).getSelectedRowsData();
+        let toolRow = rows[0];
+        if (toolRow) {
+            this.receivingInspectionCriteriaService.riDeleteToolUsage(toolRow.toolNum, this.criteriaToolUsageData, this.riToolUsageData).then(data => {
+                if(data.message) {
+                    this.showWarningMessages(data.message);
+                }
+            });
+        }
+    }
+
+    // Manage rows
+
+    addMeasurement() {
+        //Find current row
+        let row = gridGetSelectedRowsDataAll(this.RICriteriaGridContainer);
+        // let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let insertCopyRow = row[0];
+
+        //copy the values from the current row.
+        $log.info("Insert row.  Previous row is:", insertCopyRow);
+        let rowIndex = this.domain.RICriteriaListData.indexOf(insertCopyRow);
+        var newRow = angular.merge({}, this.domain.RICriteriaListData[rowIndex]); //SHALLOW COPY the row.
+        this.appendMeasurement(newRow, rowIndex);
+        newRow.isNewMeasurement = true;
+        this.saveRow(newRow).then(() => {
+            this.recalculateRowOrder();
+        });
+    }
+
+    addRemainingMeasureRows() {
+        //Find current row
+        let row = gridGetSelectedRowsDataAll(this.RICriteriaGridContainer);
+        // let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let insertCopyRow = row[0];
+        //copy the values from the current row.
+        $log.info("Insert row.  Previous row is:", insertCopyRow);
+        let rowIndex = this.domain.RICriteriaListData.indexOf(insertCopyRow);
+        var newRow = lodash.merge({}, this.domain.RICriteriaListData[rowIndex]); //SHALLOW COPY the row.
+
+        //get total number of rows
+        var critList = this.domain.RICriteriaListData.filter(c => {
+            return (c.critCode === newRow.critCode) && (c.critSn === newRow.critSn) && (c.critType === newRow.critType);
+        });
+
+        var rowList = [];
+        var remainingRows = this.inspectionData.riRecord.lotQty - critList.length;
+        for (var i = 0; i < remainingRows; i++) {
+            newRow = lodash.merge({}, this.domain.RICriteriaListData[rowIndex]);
+            this.appendMeasurement(newRow, rowIndex);
+            newRow.isNewMeasurement = true;
+            rowList.push(newRow);
+        }
+
+        if (rowList.length > 0) {
+            this.saveMultiRow(rowList).then(() => {
+                this.recalculateRowOrder();
+            });
+        }
+    }
+
+    appendMeasurement(newRow, rowIndex) {
+        newRow.numResultSn = 0; // this will be added at the server
+        newRow.attribute = "";
+        newRow.measure = null;
+        newRow.passQty = 0;
+        newRow.failQty = 0;
+        newRow.serialNum = null;
+        newRow.piece = null;
+        //newRow.serialNum = "";
+        //Auto fill serial number if serial count = 1.
+        if (this.inspectionData.transactList) {
+            if (this.inspectionData.transactList.length === 1 && this.domain.riSetup.requireSerialMeasurements === 'T') {
+                newRow.serialNum = this.inspectionData.transactList[0].beginningSn;
+            }
+        }
+        this.domain.RICriteriaListData.splice(rowIndex + 1, 0, newRow); //Insert row into the grid after the selected row.
+        this.recalculateRowOrder();
+    }
+
+    deleteMeasurement() {
+        //Calculate the minium number of rows for this currently selected criteria. if serialized skip preload type 1.
+        //Find current row
+        let rows = gridGetSelectedRowsDataAll(this.RICriteriaGridContainer); //dataGrid.getSelectedRowsData();
+        let selectedRow = rows[0];
+        let numRows = this.getMeasurementQtyRows(selectedRow).numRows;
+        let measurementRows = 0;
+        this.domain.RICriteriaListData.forEach(c => {
+            if ((c.critCode === selectedRow.critCode) && (c.critSn === selectedRow.critSn) && (c.critType === selectedRow.critType)) {
+                measurementRows++;
+            }
+        });
+        //Allow delete if the number of rows for the criteria is above the minimum requirement.
+        if (measurementRows > numRows) {
+            let deleteRequest = {
+                "deleteCriteria": false, //Delete row not the entire criteria.
+                "businessUnit": this.inspectionData.riRecord.businessUnit,
+                "risn": this.inspectionData.riRecord.risn,
+                "numResultSn": selectedRow.numResultSn,
+                "critCode": selectedRow.critCode,
+                "critRev": selectedRow.critRev,
+                "critSn": selectedRow.critSn,
+                "critType": selectedRow.critType
+            };
+            this.receivingInspectionCriteriaService.riDeleteCriteria(deleteRequest);
+
+            let rowIndex = gridGetRowIndexByKey(this.RICriteriaGridContainer, selectedRow); //dataGrid.getRowIndexByKey(selectedRow);
+            gridDeleteRow(this.RICriteriaGridContainer, rowIndex); //dataGrid.deleteRow(rowIndex);
+            gridSaveEditData(this.RICriteriaGridContainer); //dataGrid.saveEditData();
+            let indexes = [];
+            indexes.push(rowIndex - 1);
+            this.recalculateRowOrder();
+            gridRefresh(this.RICriteriaGridContainer); //dataGrid.refresh();
+            gridSelectRowsByIndexes(this.RICriteriaGridContainer, indexes); //dataGrid.selectRowsByIndexes(indexes);
+        } else {
+            this.showWarningMessages("THE_ROW_CANNOT_BE_DELETED");
+        }
+    }
+
+    getMeasurementQtyRows(criteria) {
+        let preLoad = "";
+        if (criteria.preloadQtyType) {
+            preLoad = criteria.preloadQtyType.toUpperCase();
+        }
+        let sampleSize = criteria.sampleSize < 1 ? 1 : criteria.sampleSize;
+        let rowsPerPiece = criteria.numberRowsPerPiece ? criteria.numberRowsPerPiece : 0;
+        let numRows = 0;
+        let rpp = 1;
+        switch (preLoad) {
+            case "1":
+                numRows = (this.inspectionData.riRecord.isSerialized === 'T') ? sampleSize : 1;
+                break;
+            case "M":
+                numRows = sampleSize;
+                break;
+            case "S":
+                numRows = sampleSize * rowsPerPiece;
+                rpp = rowsPerPiece;
+                break;
+            default:
+                $log.warn("Unknown preloadQtyType value when evaluating deletion of measurement row.");
+        }
+        if (numRows < 1) {
+            numRows = 1;
+        }
+        let response = {
+            "numRows": numRows,
+            "rowsPerPiece": rpp //For looping, to count pieces.
+        };
+        return response;
+    }
+
+    recalculateRowOrder() {
+        for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+            this.domain.RICriteriaListData[i].rowOrder = i + 1;
+        }
+    }
+
+    // TimeStamp
+    
+    createTimeStamp () {
+        $log.info( 'createTimeStamp()' );
+        let currentTime = moment().format( "MMM DD, YYYY" ) + " at " + moment().format( "h:mm:ss A" );
+
+        let userData = this.userData;
+        let timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
+        let input = document.getElementById( "resultRemarks" );
+
+        if ( input == undefined ) {
+            return;
+        }
+        let scrollPos = input.scrollTop;
+        let pos = 0; // holds current cursor position
+        let browser = ( ( input.selectionStart || input.selectionStart == "0" ) ?
+            "ff" : ( document.selection ? "ie" : false ) );
+        if ( browser == "ie" ) { // pre IE9
+            input.focus();
+            let range = document.selection.createRange();
+            range.moveStart( "character", -input.value.length );
+            pos = range.text.length;
+        } else {
+            pos = input.selectionStart;
+        }
+
+        // if the text in this.resultRemarks does not have a line break
+        // at the end, put one there.
+        let remarks = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex].resultText;
+        if ( remarks && remarks.indexOf( '\n' ) < remarks.length - 1 ) {
+            remarks = remarks + '\n';
+            if ( pos != 0 ) {
+                pos++; // add 1 to the cursor position for the line break
+            }
+        }
+        let front = remarks ? remarks.substring( 0, pos ) : ''; // text before the cursor (plus \n)
+        let back = remarks ? remarks.substring( pos, remarks.length ) : ''; // text after the cursor
+        input.value = front + timeStamp + "\n" + back; // new text with time stamp
+
+        pos = pos + timeStamp.length;
+        if ( browser == "ie" ) { // pre IE9
+            input.focus();
+            range = document.selection.createRange();
+            range.moveStart( "character", -input.value.length );
+            range.moveStart( "character", pos );
+            range.moveEnd( "character", 0 );
+            range.select();
+        } else {
+            // put cursor at next position after time stamp
+            input.selectionStart = pos + 1;
+            input.selectionEnd = pos + 1;
+            input.focus();
+        }
+        input.scrollTop = scrollPos;
+        $log.info( angular.element( input ).val() );
+        this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex].resultText = input.value || '';
+        this.processResultsRemarks( this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex]);
+        this.domain.setFlagChange( true );
+    }
+
+    // FAI Details
+    faiDetailOpen() {
+        this.riFaiDetailGridConfig = this.getFaiGridConfig(this.vari[0]);
+        this.getFaiDetailList();
+    }
+
+    getFaiDetailList() {
+        let params = {
+            "risn": this.domain.currentSelectedRI.risn,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.receivingInspectionCriteriaService.getIpFaiDetailList(params).then(data => {
+            if (data.message) {
+                this.showWarningMessages(data.message);
+            } else {
+                this.riFaiDetailGridData = data.faiDetailList;
+                angular.element('#riFaiDetail').modal('show');
+            }
+        });
+    }
+
+    getFaiTextArea(selectedRow) {
+        this.faiAttachSettings.attachmentGrp = selectedRow.data.faiScopeAttachGrp;
+
+        this.getMemoText(selectedRow.data.faiScopeMtsn).then(data => {
+            this.faiTextArea = data;
+        }).catch(message => {
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        });
+    }
+
+    getFaiGridConfig(lang) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.receivingInspectionCriteriaService.getRiFaiColumns(lang, this.$scope, this.$compile);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.paging = {
+            "pageSize": 5
+        };
+        gridConfig.height = 200;
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            this.getFaiTextArea(e);
+        };
+        return gridConfig;
+    }
+
+    // memo
+    changedMemotext() {
+        this.domain.setFlagChange(true);
+        this.processResultsRemarks(this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex]);
+    }
+
+    changedInstructionsMemotext() {
+        this.domain.setFlagChange(true);
+        this.processInstructionsRemarks(this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex]);
+    }
+
+    processResultsRemarks(rowData) {
+        rowData.isTextRevised = true;
+        let critList = this.domain.RICriteriaListData.filter(c => {
+            return (c.critCode === rowData.critCode) && (c.critSn === rowData.critSn) && (c.critType === rowData.critType);
+        });
+        critList.forEach(e => {
+            e.resultText = rowData.resultText;
+        });
+    }
+
+    processInstructionsRemarks(rowData) {
+        rowData.isTextRevised = true;
+        let critList = this.domain.RICriteriaListData.filter(c => {
+            return (c.critCode === rowData.critCode) && (c.critSn === rowData.critSn) && (c.critType === rowData.critType);
+        });
+        critList.forEach(e => {
+            e.instructionsText = rowData.instructionsText;
+        });
+    }
+
+    loadMemoTexts() {
+        this.getMemoText(this.domain.currentSelectedRICriteria.resultMtsn).then(data => {
+            this.domain.currentSelectedRICriteria.resultText = data;
+        }).catch(err => {
+            this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+        });
+
+        this.getMemoText(this.domain.currentSelectedRICriteria.instMtsn).then(data => {
+            this.domain.currentSelectedRICriteria.instructionsText = data;
+        }).catch(err => {
+            this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+        });
+    }
+
+    getMemoText(mtsn) {
+        if (!mtsn) {
+            return new Promise((resolve, reject) => {
+                resolve('');
+            });
+        }
+        return new Promise((res, rej) => {
+            if (this.domain.currentSelectedRevision) {
+                let riMemoTextRequestDTO = {
+                    "moduleType": "RI",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
+                    "businessUnit": this.domain.currentSelectedRevision.businessUnit
+                };
+                if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
+                    this.riParametersService.getMemoText(riMemoTextRequestDTO).then(data => {
+                        if (data.message) {
+                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                        } else {
+                            res(data.memoHtml);
+                        }
+                    });
+                } else {
+                    res('');
+                }
+            } else {
+                res('');
+            }
+        });
+    }
+
+    // Attachment
+
+    getAttachmentImage(attachmentGrpSignature) {
+        let self= this;
+        if (attachmentGrpSignature) {
+            let params = {
+                moduleType: 'RI',
+                rStatus: 'A',
+                businessUnit: this.userData.businessUnit,
+                atSn: 0,
+                atRev: 0,
+                attachmentGrp: attachmentGrpSignature
+            }
+
+            self.dataService.getAdhocAttachment(params).then(result => {
+                if (result.data.attachment) {
+                    self.domain.currentSelectedRICriteria.inspectionImage = result.data.attachment;
+                } else {
+                    self.domain.currentSelectedRICriteria.inspectionImage = this.transparentImage;
+                }
+            })
+        } else {
+            self.domain.currentSelectedRICriteria.inspectionImage = this.transparentImage;
+        }
+    }
+
+    zoomIn() {
+        this.zoom++;
+        $('#ipImageDiv img').css('transform', 'scale(' + this.zoom + ')');
+    }
+
+    zoomOut() {
+        if (this.zoom > 0) {
+            this.zoom--;
+            $('#ipImageDiv img').css('transform', 'scale(' + this.zoom + ')');
+        }
+    }
+
+    saveResultRemarksAttachments(attachmentGrp) {
+        this.domain.setFlagChange(true);
+        this.domain.currentSelectedRICriteria.resultAttachmentGrp = attachmentGrp;
+        this.processResultsAttachment(this.domain.RICriteriaListData[this.domain.currentSelectedRICriteria]);
+    }
+
+    processResultsAttachment(rowData) {
+        let critList = this.domain.RICriteriaListData.filter(c => {
+            return (c.critCode === rowData.critCode) && (c.critSn === rowData.critSn) && (c.critType === rowData.critType);
+        });
+        critList.forEach(e => {
+            e.resultAttachmentGrp = rowData.resultAttachmentGrp;
+        });
+    }
+
+    saveInstructionsAttachments(attachmentGrp) {
+        this.domain.setFlagChange(true);
+        this.domain.currentSelectedRICriteria.instAttachmentGrp = attachmentGrp;
+        this.processInstructionsAttachment(this.domain.RICriteriaListData[this.domain.currentSelectedRICriteria]);
+    }
+
+    processInstructionsAttachment(rowData) {
+        let critList = this.domain.RICriteriaListData.filter(c => {
+            return (c.critCode === rowData.critCode) && (c.critSn === rowData.critSn) && (c.critType === rowData.critType);
+        });
+        critList.forEach(e => {
+            e.instAttachmentGrp = rowData.instAttachmentGrp;
+        });
+    }
+
+    // validation Part
+    
+    //on rowChange with same criteria
+    validateSingleRow(rows) {
+        let self = this;
+        this.singleRowValidations(rows).then(e => {
+            self.defer.resolve(true);
+        }, reason => {
+            self.warningMessage = reason;
+        });
+
+    }
+
+    singleRowValidations(rows) {
+        let self = this;
+        return new Promise((resolve, reject) => {
+            self.measurementsValidation(self, rows).then(d => {
+                self.duplicateSnCheckValidation(self).then(e => {
+                    resolve(true);
+                }, reason => {
+                    reject(reason);
+                });
+            }, reason => {
+                reject(reason);
+            });
+        });
+    }
+
+    //save on change criteria. Validates all rows for criteria
+    validateCriteria(rows) {
+        let self = this;
+        this.completeValadations(rows).then(e => {
+            self.defer.resolve(true);
+        }, reason => {
+            self.warningMessage = reason;
+        });
+    }
+
+    completeValadations(rows) {
+        let self = this;
+        return new Promise((resolve, reject) => {
+            self.forceDefectValidation(self, rows).then(a => {
+                self.requireTextValidation(self, rows).then(b => {
+                    self.requirePassFailValidation(self, rows).then(c => {
+                        self.measurementsValidation(self, rows).then(d => {
+                            self.duplicateSnCheckValidation(self).then(e => {
+                                resolve(true);
+                            }, reason => {
+                                reject(reason);
+                            });
+                        }, reason => {
+                            reject(reason);
+                        });
+                    }, reason => {
+                        reject(reason);
+                    });
+                }, reason => {
+                    reject(reason);
+                });
+            }, reason => {
+                reject(reason);
+            });
+        });
+    }
+
+    forceDefectValidation(self, rows) {
+        //Force Defect Code For Failed Criteria
+        return new Promise((resolve, reject) => {
+            if (self.domain.riSetup.frcDefectCodeFailCrit == "M" || self.domain.riSetup.frcDefectCodeFailCrit == "P") {
+                self.riInspectInspectWarningData = [];
+
+                for (var i = 0; i < rows.length; i++) {
+                    if (rows[i].operationStatus == 'FAIL' && rows[i].defectCode == null) {
+                        self.riInspectInspectWarningData(rows[i].critCode);
+                    }
+                }
+
+                if (self.riInspectInspectWarningData.length > 0 && self.domain.riSetup.frcDefectCodeFailCrit == "M") {
+                    self.ipInspectInspectMessage = self.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace("%1%", self.riInspectInspectWarningData);
+                    angular.element('#riInspectInspectOk').modal('show');
+                    self.validationDefer = $.Deferred();
+                    self.validationDefer.done(e => {
+                        resolve(true);
+                    });
+                } else if (self.riInspectInspectWarningData.length > 0 && self.domain.riSetup.frcDefectCodeFailCrit == "P") {
+                    self.ipInspectInspectMessage = self.vari[0].DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA.replace("%1%", self.riInspectInspectWarningData);
+                    angular.element('#riInspectInspectWarn').modal('show');
+                    reject(self.ipInspectInspectMessage);
+                } else {
+                    resolve(true);
+                }
+            } else {
+                resolve(true);
+            }
+        });
+    }
+
+    requireTextValidation(self, rows) {
+        //Require Text to be entered in results feild
+        return new Promise((resolve, reject) => {
+            self.riInspectInspectWarningData = [];
+
+            for (let i = 0; i < rows.length; i++) {
+                if (rows[i].resultText == '' || rows[i].resultText == null) {
+                    self.riInspectInspectWarningData(rows[i].critCode);
+                }
+            }
+
+            if (self.domain.riSetup.reqResultText == "M" && self.riInspectInspectWarningData.length > 0) {
+                self.ipInspectInspectMessage = self.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace("%1%", self.riInspectInspectWarningData);
+                angular.element('#riInspectInspectOk').modal('show');
+                self.validationDefer = $.Deferred();
+                self.validationDefer.done(e => {
+                    resolve(true);
+                });
+            } else if (self.domain.riSetup.reqResultText == "P" && self.riInspectInspectWarningData > 0) {
+                self.ipInspectInspectMessage = self.vari[0].ENTER_RESULT_TEXT_FOR_CRITERIA.replace("%1%", self.riInspectInspectWarningData);
+                angular.element('#riInspectInspectWarn').modal('show');
+                reject(self.ipInspectInspectMessage);
+            } else {
+                resolve(true);
+            }
+        });
+    }
+
+    requirePassFailValidation(self, rows) {
+        //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
+        return new Promise((resolve, reject) => {
+            if (self.domain.riSetup.reqPassFail == "M" || self.domain.riSetup.reqPassFail == "P") {
+                self.riInspectInspectWarningData = [];
+
+                for (var i = 0; i < rows.length; i++) {
+                    if ((rows[i].passQty + rows[i].failQty) < rows[i].sampleSize) {
+                        self.riInspectInspectWarningData(rows[i].critCode);
+                    }
+                }
+
+                if (self.riInspectInspectWarningData.length > 0 && self.domain.riSetup.reqPassFail == "M") {
+                    self.ipInspectInspectMessage = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", self.riInspectInspectWarningData);
+                    angular.element('#riInspectInspectOk').modal('show');
+                    self.validationDefer = $.Deferred();
+                    self.validationDefer.done(e => {
+                        resolve(true);
+                    });
+                } else if (self.riInspectInspectWarningData.length > 0 && self.domain.riSetup.reqPassFail == "P") {
+                    self.ipInspectInspectMessage = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", self.riInspectInspectWarningData);
+                    angular.element('#riInspectInspectWarn').modal('show');
+                    reject(self.ipInspectInspectMessage);
+                } else {
+                    resolve(true);
+                }
+            } else {
+                resolve(true);
+            }
+        });
+    }
+
+    measurementsValidation(self, rows) {
+        //Suppress required Criteria Measurements when used
+        return new Promise((resolve, reject) => {
+            self.riInspectInspectWarningData = [];
+
+            for (var i = 0; i < rows.length; i++) {
+                if (rows[i].measurementReq == true) {
+                    if (rows[i].measure == '' || rows[i].measure == null) {
+                        self.riInspectInspectWarningData.push(rows[i].critCode);
+                    }
+                }
+            }
+
+            if (self.riInspectInspectWarningData.length > 0) {
+                self.ipInspectInspectMessage = self.vari[0].MEASUREMENT_REQUIRED.replace("%1%", self.riInspectInspectWarningData);
+                angular.element('#riInspectInspectWarn').modal('show');
+                reject(self.ipInspectInspectMessage);
+            } else {
+                resolve(true);
+            }
+        });
+    }
+
+    duplicateSnCheckValidation(self) {
+        //Duplicate SN Check on Crit
+        return new Promise((resolve, reject) => {
+            self.riInspectInspectWarningData = [];
+            if (self.inspectionData.riRecord.isSerialized == true) {
+                if (self.domain.RICriteriaListData.length > 2) {
+                    for (var i = 0; i <= self.domain.RICriteriaListData.length - 1; i++) {
+                        for (var a = 1; a < self.domain.RICriteriaListData.length - 1; a++) {
+                            if (self.domain.RICriteriaListData[i].critCode == self.domain.RICriteriaListData[a].critCode) {
+                                if (self.domain.RICriteriaListData[i].serialNum == self.domain.RICriteriaListData[a].serialNum && self.domain.RICriteriaListData[i].piece != self.domain.RICriteriaListData[a].piece) {
+                                    self.riInspectInspectWarningData.push(self.domain.RICriteriaListData[i].serialNum);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            var warningmess = [];
+            $.each(self.riInspectInspectWarningData, function (j, col) {
+                if ($.inArray(col, warningmess) === -1) {
+                    warningmess.push(col);
+                }
+            });
+            self.riInspectInspectWarningData = warningmess;
+            if (self.riInspectInspectWarningData.length > 0) {
+                self.ipInspectInspectMessage = self.vari[0].SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER.replace("%1%", self.riInspectInspectWarningData);
+                angular.element('#riInspectInspectWarn').modal('show');
+                reject(self.ipInspectInspectMessage);
+            } else {
+                resolve(true);
+            }
+        });
+    }
+
+    modalContinue() {
+        if (this.ipInspectInspectMessage == this.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace("%1%", this.riInspectInspectWarningData)) {
+            angular.element('#riInspectInspectOk').modal('hide');
+            this.validationDefer.resolve(true);
+        }
+        if (this.ipInspectInspectMessage == this.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace("%1%", this.riInspectInspectWarningData)) {
+            angular.element('#riInspectInspectOk').modal('hide');
+            this.validationDefer.resolve(true);
+        }
+        if (this.ipInspectInspectMessage == this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", this.riInspectInspectWarningData)) {
+            angular.element('#riInspectInspectOk').modal('hide');
+            this.validationDefer.resolve(true);
+        }
+    }
+
+    modalClickNo() {
+        if (this.ipInspectInspectMessage == this.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace("%1%", this.riInspectInspectWarningData)) {
+            angular.element('#riInspectInspectOk').modal('hide');
+            //focus
+        }
+        if (this.ipInspectInspectMessage == this.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace("%1%", this.riInspectInspectWarningData)) {
+            angular.element('#riInspectInspectOk').modal('hide');
+            //focus
+        }
+        if (this.ipInspectInspectMessage == this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", this.riInspectInspectWarningData)) {
+            angular.element('#riInspectInspectOk').modal('hide');
+            //focus
+        }
+    }
+
+    handleSaveCriteriaValidation(message, rowData) {
+        return new Promise((resolve, reject) => {
+            let errors;
+            let isJson = true;
+            let self = this;
+            try {
+                errors = JSON.parse(message);
+            } catch (e) {
+                isJson = false;
+            }
+            if (message.indexOf("exception") >= 0 || !isJson) {
+                if (this.vari[0][message]) {
+                    this.warningMessage = this.vari[0][message];
+                } else {
+                    this.warningMessage = message;
+                }
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        reject(response);
+                    }
+                });
+            } else {
+                this.validData = true;
+                this.domain.savedDataConfirmMsgs = [];
+                this.userAcceptedWarnings = [];
+
+                let str = "";
+                let errorMsg = "";
+                let ekey = "";
+                let dkey = "";
+
+                Object.keys(errors).forEach(key => {
+                    let valType = errors[key][0];
+                    if (valType == 'V' || valType == 'N') {
+                        self.validData = false;
+                        ekey = errors[key][1];
+                        str = self.vari[0][ekey];
+                        dkey = key;
+                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                    } else {
+                        ekey = errors[key][1];
+                        let pair = [key, ekey];
+                        self.domain.savedDataConfirmMsgs.push(pair);
+                    }
+                });
+
+                if (!this.validData) {
+                    // If there are Errors, user cannot continue.
+                    this.domain.savedDataConfirmMsgs = [];
+                    this.warningMessage = errorMsg;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                            reject(response);
+                        }
+                    });
+                } else {
+                    // If there are Warnings, user must accept them to continue
+                    if (this.domain.savedDataConfirmMsgs != []) {
+                        this.showNextCriteriaWarningMessage(rowData).then(res => resolve(res).catch(err => reject(err)));
+                    } else {
+                        resolve();
+                    }
+                }
+            }
+        });
+    }
+
+    showNextCriteriaWarningMessage(rowData) {
+        return new Promise((resolve, reject) => {
+            if (this.domain.savedDataConfirmMsgs.length) {
+                let key = this.domain.savedDataConfirmMsgs[0][0];
+                let ekey = this.domain.savedDataConfirmMsgs[0][1];
+                let dkey = key;
+
+                this.domain.focusId = key;
+                let createWarningMessage = this.vari[0][ekey];
+                createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+                this.confirmMessage = createWarningMessage;
+                this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        reject(response);
+                    } else {
+                        this.userAcceptedWarnings.push(this.domain.focusId);
+                        this.showNextCriteriaWarningMessage(rowData).then(res => resolve(res).catch(err => reject(err)));
+                    }
+                });
+            } else {
+                this.saveFunction(rowData).then(res => resolve(res).catch(err => reject(err)));
+            }
+        });
+    }
+
+    // Drill downs
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.riFaiDetailGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownReviewedBy(index) {
+        let datagrid = getGridInstance(this.riFaiDetailGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.reviewedBy, this.vari[0].REVIEWED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownCompletedBy(index) {
+        let datagrid = getGridInstance(this.riFaiDetailGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.completedBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    // utils
+    showWarningMessages(message){
+        message = this.vari[0][message] ? this.vari[0][message] : message;
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    calculatePassFailQty(data) {
+        //Variable Actual
+        if (data.measurementType == "V") {
+            let dupRows = [];
+            for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
+                if (this.domain.RICriteriaListData[i].critCode == data.critCode) {
+                    dupRows.push(this.domain.RICriteriaListData[i]);
+                }
+            }
+            if (dupRows.length > 1) {
+                //one row per piece
+                if (dupRows.length == data.sampleSize) {
+                    let multiComplete = 0;
+                    let multiFailed = 0;
+                    for (var i = 0; i < dupRows.length; i++) {
+                        if (dupRows[i].measure != null && this.isMeasurementPass(dupRows[i].measure, dupRows[i].specMin, dupRows[i].specMax, dupRows[i].toleranceType)) {
+                            multiComplete++;
+                            data.isMeasurementFailed = false;
+                        } else if (dupRows[i].measure != null) {
+                            multiFailed++;
+                            data.isMeasurementFailed = true;
+                        }
+                    }
+                    data.passQty = multiComplete;
+                    data.failQty = multiFailed;
+                }
+                //multiple rows per piece
+                else {
+                    let totalDone = 0;
+                    for (var i = 0; i < dupRows.length; i++) {
+                        if (dupRows[i].serialNumber == data.serialNumber && dupRows[i].piece == data.piece && dupRows[i].measure != null) {
+                            totalDone++;
+                        }
+                    }
+                    if (totalDone < 2) {
+                        if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.toleranceType)) {
+                            data.passQty++;
+                            data.isMeasurementFailed = false;
+                        } else if (data.measure != null) {
+                            data.failQty++;
+                            data.isMeasurementFailed = true;
+                        }
+                    }
+                }
+            }
+            //one row per criteria
+            else {
+                if (data.measure >= data.specMin && data.measure <= data.specMax) {
+                    data.passQty = data.sampleSize;
+                    data.failQty = 0;
+                    data.isMeasurementFailed = false;
+                } else {
+                    data.passQty = 0;
+                    data.failQty = data.sampleSize;
+                    data.isMeasurementFailed = true;
+                }
+            }
+        }
+
+        //Pass/Fail
+        if (data.measurementType == "A") {
+            let dupRows = [];
+            for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
+                if (this.domain.RICriteriaListData[i].critCode == data.critCode) {
+                    dupRows.push(this.domain.RICriteriaListData[i]);
+                }
+            }
+            if (dupRows.length > 1) {
+                //one row per piece
+                if (dupRows.length == data.sampleSize) {
+                    let multiComplete = 0;
+                    let multiFailed = 0;
+                    for (var i = 0; i < dupRows.length; i++) {
+                        if (dupRows[i].attribute == "PASS") {
+                            multiComplete++;
+                        } else if (dupRows[i].attribute == "FAIL") {
+                            multiFailed++;
+                        }
+                    }
+                    data.passQty = multiComplete;
+                    data.failQty = multiFailed;
+                }
+                //multiple rows per piece
+                else {
+                    let totalDone = 0;
+                    for (var i = 0; i < dupRows.length; i++) {
+                        if (dupRows[i].serialNumber == data.serialNumber && dupRows[i].piece == data.piece && dupRows[i].attribute != null) {
+                            totalDone++;
+                        }
+                    }
+                    if (totalDone < 2) {
+                        if (data.attribute == "PASS") {
+                            data.passQty++;
+                        } else if (data.attribute == "FAIL") {
+                            data.failQty++;
+                        }
+                    }
+                }
+
+            }
+            //one row per criteria
+            else {
+                if (data.attribute == "PASS") {
+                    data.passQty = data.sampleSize;
+                    data.failQty = 0;
+                } else if (data.attribute == "FAIL") {
+                    data.passQty = 0;
+                    data.failQty = data.sampleSize;
+                } else {
+                    data.passQty = 0;
+                    data.failQty = 0;
+                }
+            }
+        }
+
+        for (let c = 0; c < this.domain.RICriteriaListData.length; c++) {
+            if (this.domain.RICriteriaListData[c].critCode == data.critCode) {
+                this.domain.RICriteriaListData[c].passQty = data.passQty;
+                this.domain.RICriteriaListData[c].failQty = data.failQty;
+            }
+        }
+
+    }
+
+    isMeasurementPass(measure, specMin, specMax, toleranceType) {
+        let measurementPass = true;
+        if (toleranceType == null) toleranceType = "T"; //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
+        switch (toleranceType.toUpperCase()) {
+            case "B":
+            case "U":
+            case "M": // Strict
+                measurementPass = ((specMin <= measure) && (measure <= specMax));
+                break;
+            case "N": //Min only
+                measurementPass = (measure >= specMin);
+                break;
+            case "X": //Max only
+                measurementPass = (measure <= specMax);
+                break;
+            case "T":
+            case "D":
+                measurementPass = true;
+                break;
+            default:
+                $log.warn("Unknown Tolernace type when evaluating new measurement.");
+        }
+        return measurementPass;
     }
 }
 

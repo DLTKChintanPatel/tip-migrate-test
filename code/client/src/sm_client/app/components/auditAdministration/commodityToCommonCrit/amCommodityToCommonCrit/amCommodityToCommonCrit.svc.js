@@ -1,4 +1,4 @@
-// LINT_TAG 935BF73DF61D7A20A1B0DF44D9473D4FB31E308076F6A377971A106CA98A72E3
+// LINT_TAG 878F567B46F08DE65F61CF01D3F205B78D25BBD15663DCE6AD8895076865B88A
 'use strict';
 import $log from 'hlog';
 
@@ -36,6 +36,18 @@ class AmCommodityToCommonCritService
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+                dataType: 'date',
+                format: 'M/d/yyyy'
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
             }
         ];
         return columns;
