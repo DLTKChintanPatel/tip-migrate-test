@@ -104,15 +104,15 @@
                                         <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].DM_TYPE}}" title="{{vm.vari[0].DM_TYPE}}">{{vm.vari[0].DM_TYPE}}</legend>
                             <label for="multipleSelect">{{vm.vari[0].ALL_TYPE}}</label><br/>
                             <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenType()">{{vm.toggleBtn}}</button><br/><br/>
-                            <select multiple name="multipleSelect" id="multipleSelect2" ng-model="vm.queryData.selectedStatus" ng-disabled="vm.domain.screenIsViewOnly" style="width:95%;">
-                                <option value="{{vm.vari[0].DM_TYPE_710RESTRICTED}}">{{vm.vari[0].DM_TYPE_710RESTRICTED}}</option>
-                                <option value="{{vm.vari[0].DM_TYPE_710UNRESTRICTED}}">{{vm.vari[0].DM_TYPE_710UNRESTRICTED}}</option>
-                                <option value="{{vm.vari[0].DM_TYPE_CERTIFICATION}}">{{vm.vari[0].DM_TYPE_CERTIFICATION}}</option>
-                                <option value="{{vm.vari[0].DM_TYPE_DM}}">{{vm.vari[0].DM_TYPE_DM}}</option>
-                                <option value="{{vm.vari[0].TITLE}}">{{vm.vari[0].TITLE}}</option>
-                                <option value="{{vm.vari[0].TEST}}">{{vm.vari[0].TEST}}</option>
-                                <option value="{{vm.vari[0].DM_TYPE_MBU_DOCUMENT}}">{{vm.vari[0].DM_TYPE_MBU_DOCUMENT}}</option>
-                                <option value="{{vm.vari[0].DM_TYPE_PRAP}}">{{vm.vari[0].DM_TYPE_PRAP}}</option>
+                            <select multiple name="multipleSelect2" id="multipleSelect2" ng-model="vm.queryData.selectedType" ng-disabled="vm.domain.screenIsViewOnly" style="width:95%;height: 140px;">
+                                <option value="710RESTRICTED">{{vm.vari[0].DM_TYPE_710RESTRICTED}}</option>
+                                <option value="710UNRESTRICTED">{{vm.vari[0].DM_TYPE_710UNRESTRICTED}}</option>
+                                <option value="CERTIFICATION">{{vm.vari[0].DM_TYPE_CERTIFICATION}}</option>
+                                <option value="DMTYPE">{{vm.vari[0].DM_TYPE_DM}}</option>
+                                <option value="TITLE">{{vm.vari[0].TITLE}}</option>
+                                <option value="TEST">{{vm.vari[0].TEST}}</option>
+                                <option value="DOCUMENT">{{vm.vari[0].DM_TYPE_MBU_DOCUMENT}}</option>
+                                <option value="PRAP">{{vm.vari[0].DM_TYPE_PRAP}}</option>
                             </select><br/>
                         </fieldset>
                         </div>

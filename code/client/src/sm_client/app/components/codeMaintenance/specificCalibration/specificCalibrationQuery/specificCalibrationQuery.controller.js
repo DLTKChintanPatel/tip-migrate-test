@@ -1,5 +1,6 @@
 'use strict';
 import $log from 'hlog';
+<<<<<<< HEAD
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
@@ -11,6 +12,19 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
         super.activate();
         this.commodityToCommonQueryService = commodityToCommonQueryService;
         this.domain = ipcommoditytocommonrelationdomain;
+=======
+import SpecificCalibrationController from '../specificCalibration.controller';
+import GridController from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+
+
+class SpecificCalibrationQueryController extends SpecificCalibrationController {
+    constructor(specificCalibrationQueryService, dataService, $state, specificcalibrationdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('specificCalibrationQuery', dataService, specificcalibrationdomain,specificCalibrationQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super.activate();
+        this.specificCalibrationQueryService = specificCalibrationQueryService;
+        this.domain = specificcalibrationdomain;
+>>>>>>> 84618139789b020c1db1866921ccd673a48440d1
         this.warningMessage = "";
         if($stateParams && $stateParams.accessType){
             this.domain.accessType = $stateParams.accessType
@@ -50,11 +64,19 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
             parentBusinessUnit: this.userData.masterBusinessUnit,
             allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
         }
+<<<<<<< HEAD
         this.commodityToCommonQueryService.getCommodityList(params).then(data =>{
             $log.info( "performQuery", data );
             if(data.message){
                 this.warningMessage = data.message;
                 angular.element("#commodityToCommonQueryWarningModal").modal("show");
+=======
+        this.specificCalibrationQueryService.getCommodityList(params).then(data =>{
+            $log.info( "performQuery", data );
+            if(data.message){
+                this.warningMessage = data.message;
+                angular.element("#specificCalibrationQueryWarningModal").modal("show");
+>>>>>>> 84618139789b020c1db1866921ccd673a48440d1
             }
             else{
                 if(data.commodityCodeList){
@@ -65,7 +87,11 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
                 }   
                 this.domain.newQueryExecuted = true
                 this.domain.currentSelectedCommodityRecord = null;
+<<<<<<< HEAD
                 this.$state.go("app.ipcommoditytocommonrelation.commoditytocommonlist");
+=======
+                this.$state.go("app.specificcalibration.specificcalibrationlist");
+>>>>>>> 84618139789b020c1db1866921ccd673a48440d1
             }
         });
     }
@@ -76,4 +102,8 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
     }
 }
 
+<<<<<<< HEAD
 export default CommodityToCommonQueryController;
+=======
+export default SpecificCalibrationQueryController;
+>>>>>>> 84618139789b020c1db1866921ccd673a48440d1

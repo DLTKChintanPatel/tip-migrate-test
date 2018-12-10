@@ -2,9 +2,15 @@
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
+<<<<<<< HEAD
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+=======
+import GridController from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+>>>>>>> 84618139789b020c1db1866921ccd673a48440d1
 
 class SpecificCalibrationCriteriaController extends SpecificCalibrationController {
     constructor ( specificCalibrationCriteriaService, dataService, $state, specificcalibrationdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {

@@ -7,6 +7,7 @@ class OperationToCommonCriteriaService {
         this.dataService = dataService;
     }
 
+<<<<<<< HEAD
     getIpCommToCommonCriteria ( params ) {
         return this.dataService.getIpCommToCommonCriteria( params ).then( result => result.data );
     }
@@ -25,6 +26,26 @@ class OperationToCommonCriteriaService {
 
     deleteIpCommToCommonCriteria ( params ) {
         return this.dataService.deleteIpCommToCommonCriteria( params ).then( result => result.data );
+=======
+    getSpecificCalibrationCriteria ( params ) {
+        return this.dataService.getSpecificCalibrationCriteria( params ).then( result => result.data );
+    }
+
+    getSpecificCalibrationCriteriaList ( params ) {
+        return this.dataService.getSpecificCalibrationCriteriaList( params ).then( result => result.data );
+    }
+
+    saveOrUpdateSpecificCalibrationCriteria ( params ) {
+        return this.dataService.saveOrUpdateSpecificCalibrationCriteria( params ).then( result => result.data );
+    }
+
+    saveMultipleSpecificCalibrationCriteria ( params ) {
+        return this.dataService.saveMultipleSpecificCalibrationCriteria( params ).then( result => result.data );
+    }
+
+    deleteSpecificCalibrationCriteria ( params ) {
+        return this.dataService.deleteSpecificCalibrationCriteria( params ).then( result => result.data );
+>>>>>>> 84618139789b020c1db1866921ccd673a48440d1
     }
 
     getCriteriaGridColumns ( lang, $scope, $compile ) {

@@ -1,6 +1,7 @@
 // LINT_TAG 7032D1B609E7D16B629326622A9596F805F5CAD2C7331FC0E5448948EC38B3
 'use strict';
 import $log from 'hlog';
+<<<<<<< HEAD
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
@@ -12,6 +13,19 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
         this.parentScope = $scope.$parent.$parent.vm;
         this.commodityToCommonListService = commodityToCommonListService;
         this.domain = ipcommoditytocommonrelationdomain;
+=======
+import SpecificCalibrationController from '../specificCalibration.controller';
+import GridController from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+
+class SpecificCalibrationListController extends SpecificCalibrationController {
+    constructor(specificCalibrationListService, dataService, $state, specificcalibrationdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('specificCalibrationList', dataService, specificcalibrationdomain, specificCalibrationListService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super.activate();
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.specificCalibrationListService = specificCalibrationListService;
+        this.domain = specificcalibrationdomain;
+>>>>>>> 84618139789b020c1db1866921ccd673a48440d1
         this.queryButton = false;
         this.commodityListGridContainer = this.enums.IP_COMMODITY_LIST_GRID_CONTAINER;
         this.commodityListGenericName = this.enums.IP_COMMODITY_LIST_GENERIC_NAME;
@@ -65,7 +79,11 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+<<<<<<< HEAD
         gridConfig['columns'] = this.commodityToCommonListService.getCommodityListGridColumns(this.vari[0]);
+=======
+        gridConfig['columns'] = this.specificCalibrationListService.getCommodityListGridColumns(this.vari[0]);
+>>>>>>> 84618139789b020c1db1866921ccd673a48440d1
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['scrolling'] = {
@@ -138,7 +156,11 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
+<<<<<<< HEAD
                 this.$state.go("app.ipcommoditytocommonrelation.commoditytocommoncriteria");
+=======
+                this.$state.go("app.specificcalibration.specificcalibrationcriteria");
+>>>>>>> 84618139789b020c1db1866921ccd673a48440d1
             } else {
                 this.domain.currentCommodityRecordIndex = this.domain.currentCommodityCodeGridResults.indexOf( e.data );
                 this.domain.currentSelectedCommodityRecord = this.domain.currentCommodityCodeGridResults[this.domain.currentCommodityRecordIndex];
@@ -169,4 +191,8 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
 
 }
 
+<<<<<<< HEAD
 export default CommodityToCommonListController;
+=======
+export default SpecificCalibrationListController;
+>>>>>>> 84618139789b020c1db1866921ccd673a48440d1
