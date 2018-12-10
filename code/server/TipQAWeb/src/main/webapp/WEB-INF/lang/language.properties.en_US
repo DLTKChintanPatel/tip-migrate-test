@@ -6545,3 +6545,4 @@ PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING = Please Enter a Machine Code befo
 INVALID_PART_NUMBER = Please enter a valid Part Number before continuing
 DO_YOU_WISH_TO_IMPLEMENT_THESE_CHANGES_TO_IP_SETUP = Do you wish to implement these changes to the IP Setup Parameters?
 PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMS_TO_MATCH_SETTINGS_OF_THE_HIGHLIGHTED_REVISION = Selecting a previsous will revert all parameters to macth the settings of the highlighted revision. Do you wish to continue? 
+THE_ROW_CANNOT_BE_DELETED = The row cannot be deleted.

@@ -1,4 +1,4 @@
-// LINT_TAG 709E2B7B38C79AB40A9FA63E8B7DFA6CF530630312708C47670CACC58558BD3C
+// LINT_TAG 414DB0E9F1E287976A2C2C2013D57A5FCC78999F99C3AE727DBBAAAE44FF4314
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -89,7 +89,7 @@ public class ReceivingInspectionController {
     }
 
     @RequestMapping(value = "ri/commonCriteriaList", method = RequestMethod.PUT)
-    public RiCommonCritListResponseDTO getRiCommCritList(BusinessUnitOnlyRequestDTO req) {
+    public RiCommonCritListResponseDTO getRiCommCritList(@RequestBody BusinessUnitOnlyRequestDTO req) {
         RiCommonCritListResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
