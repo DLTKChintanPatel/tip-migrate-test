@@ -1,4 +1,4 @@
-// LINT_TAG 1440E152E7E19A85AB84626FC6E68014EBCC330F71A5B408A77FACEDF0B6879E
+// LINT_TAG 61112A06C105B13B479D5352EE94AF35F29433770CA4950858C1147FA82956C7
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -41,11 +41,11 @@ public class RICriteriaRecordDTO {
     private BigDecimal rejectQty; // confused: as "C"
     private Long resultMtsn;
     private String resultText;
+    private long resultAttachmentGrp;
     private String loginId; // ri_result
-    private String blankInstText;
-    private String blankDescText;
-
-    private String componentPartDesc; // unknown
+    private String faiResultTrace;
+    
+    private String componentPartDesc; // gItemMaster
     private String ncStatus; // from nonconform via childNcsn
 
     // fields added to list from ri_num_result
@@ -67,6 +67,7 @@ public class RICriteriaRecordDTO {
     private Long minDecimalPrecision;
     private String preloadQtyType;
     private Long numberRowsPerPiece;
+    private String toleranceType;
 
     public RICriteriaRecordDTO() {
     }
@@ -471,22 +472,6 @@ public class RICriteriaRecordDTO {
         this.numCritType = numCritType;
     }
 
-    public void setBlankInstText(String blankInstText) {
-        this.blankInstText = blankInstText;
-    }
-
-    public String getBlankInstText() {
-        return blankInstText;
-    }
-
-    public void setBlankDescText(String blankDescText) {
-        this.blankDescText = blankDescText;
-    }
-
-    public String getBlankDescText() {
-        return blankDescText;
-    }
-
     public String getPreloadQtyType() {
         return preloadQtyType;
     }
@@ -501,6 +486,30 @@ public class RICriteriaRecordDTO {
 
     public void setNumberRowsPerPiece(Long numberRowsPerPiece) {
         this.numberRowsPerPiece = numberRowsPerPiece;
+    }
+
+    public long getResultAttachmentGrp() {
+        return resultAttachmentGrp;
+    }
+
+    public void setResultAttachmentGrp(long resultAttachmentGrp) {
+        this.resultAttachmentGrp = resultAttachmentGrp;
+    }
+
+    public String getFaiResultTrace() {
+        return faiResultTrace;
+    }
+
+    public void setFaiResultTrace(String faiResultTrace) {
+        this.faiResultTrace = faiResultTrace;
+    }
+
+    public String getToleranceType() {
+        return toleranceType;
+    }
+
+    public void setToleranceType(String toleranceType) {
+        this.toleranceType = toleranceType;
     }
 
 }
