@@ -151,6 +151,7 @@ class IpGlobalParamsController extends ComponentController {
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.domain.dataChanged = false;
         this.domain.saveDataDisable = true;
+        this.domain.screenEditable = false;
         this.ipGlobalParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 

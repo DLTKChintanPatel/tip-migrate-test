@@ -16,7 +16,7 @@
                         <label style="float: right;">{{vm.vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input  type="checkbox" ng-true-value="'T'" ng-false-value="'F'"   ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.reqApprovalDiff" ng-disabled="!vm.domain.setScreenAccess()"/>
+                        <input  type="checkbox" ng-true-value="'T'" ng-false-value="'F'"   ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.reqApprovalDiff" ng-disabled="vm.domain.selectedListRow.reqCritApproval =='F' || !vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -24,7 +24,7 @@
                         <label style="float: right;">{{vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEW_APPROVAL_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 has-feedback">
-                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.approvalGroup" ng-disabled="!vm.domain.setScreenAccess()"><span ng-click="vm.domain.setScreenAccess() && vm.openApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.approvalGroup" ng-disabled="vm.domain.selectedListRow.reqCritApproval =='F' || !vm.domain.setScreenAccess()" capitalize="true"><span ng-click="vm.domain.setScreenAccess() && vm.openApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
@@ -33,7 +33,7 @@
                         <label style="float: right;">{{vm.vari[0].REQUIRE_NEW_CRITERIA_TO_BE_SET_TO_READY_FOR_APPROVAL}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.reqNewCritReadyAppr" ng-disabled="!vm.domain.setScreenAccess()"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.reqNewCritReadyAppr" ng-disabled="vm.domain.selectedListRow.reqCritApproval =='F' || !vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
             </fieldset>
