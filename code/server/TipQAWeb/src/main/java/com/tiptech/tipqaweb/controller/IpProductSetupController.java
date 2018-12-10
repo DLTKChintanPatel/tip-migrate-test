@@ -1,3 +1,4 @@
+// LINT_TAG 5E5705F7B9DD02B12B6622678553F4EEDF15954E8A075EC68F81B3FAA8120BB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpSetupListResponseDTO;
+import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
 import com.tiptech.tipqaservices.service.IpGlobalParamsSetupService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -39,6 +41,21 @@ public class IpProductSetupController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new IpSetupListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ipsetup/saveUpdateIpSetup", method = RequestMethod.PUT)
+    public @ResponseBody IpSetupUpdateRequestDTO saveUpdateIpSetup(@RequestBody IpSetupUpdateRequestDTO req){
+        IpSetupUpdateRequestDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return ipGlobalParamsSetupService.saveUpdateIpSetup(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new IpSetupUpdateRequestDTO();
             response.setMessage(e.getMessage());
         }
         return response;

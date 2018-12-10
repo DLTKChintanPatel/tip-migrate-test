@@ -1,4 +1,4 @@
-// LINT_TAG E8F16408DCF3D675EE6D2C65E61B83A8164A761BE321F5662B1E9ED2C99AC85E
+// LINT_TAG 414DB0E9F1E287976A2C2C2013D57A5FCC78999F99C3AE727DBBAAAE44FF4314
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaAuxRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaAuxResponseDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaInsertRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
@@ -28,6 +29,7 @@ import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMaintainLocByInspListResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityListResponseDTO;
@@ -52,7 +54,7 @@ public class ReceivingInspectionController {
 
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
-    
+
     @Autowired
     private RiToolUsageService riToolUsageService;
 
@@ -86,6 +88,24 @@ public class ReceivingInspectionController {
         return response;
     }
 
+    @RequestMapping(value = "ri/commonCriteriaList", method = RequestMethod.PUT)
+    public RiCommonCritListResponseDTO getRiCommCritList(@RequestBody BusinessUnitOnlyRequestDTO req) {
+        RiCommonCritListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getRiCommCritList(req);
+            } else if(req == null) {
+                response = new RiCommonCritListResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RiCommonCritListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "ri/getRiCriteriaList", method = RequestMethod.PUT)
     public RICriteriaListResponseDTO getRiCriteriaList(@RequestBody RICriteriaRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
         RICriteriaListResponseDTO response = null;
@@ -100,7 +120,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/saveRiCriteriaList", method = RequestMethod.PUT)
     public RICriteriaListResponseDTO saveRiCriteriaList(@RequestBody RIInspectSaveRequestDTO req) {
         RICriteriaListResponseDTO response = null;
@@ -205,8 +225,8 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
-    @RequestMapping(value="ri/getRiPriorityByInspList", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "ri/getRiPriorityByInspList", method = RequestMethod.PUT)
     public RiPriorityByInspListResponseDTO getRiPriorityByInspList(@RequestBody RiPriorityByInspListRequestDTO req) {
         RiPriorityByInspListResponseDTO response = null;
         try {
@@ -220,8 +240,8 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
-    @RequestMapping(value="ri/updateRiRecordPriority", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "ri/updateRiRecordPriority", method = RequestMethod.PUT)
     public RiRecordPriorityUpdateResponseDTO updateRiRecordPriority(@RequestBody RiRecordPriorityUpdateRequestDTO req) {
         RiRecordPriorityUpdateResponseDTO response = null;
         try {
@@ -235,8 +255,8 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
-    @RequestMapping(value="ri/getRiMaintainLocByInspList", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "ri/getRiMaintainLocByInspList", method = RequestMethod.PUT)
     public RiMaintainLocByInspListResponseDTO getRiMaintainLocByInspList(@RequestBody RiMaintainLocByInspListRequestDTO req) {
         RiMaintainLocByInspListResponseDTO response = null;
         try {
@@ -250,8 +270,8 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
-    @RequestMapping(value="ri/updateRiRecordLocation", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "ri/updateRiRecordLocation", method = RequestMethod.PUT)
     public RiRecordLocationUpdateResponseDTO updateRiRecordLocation(@RequestBody RiRecordLocationUpdateRequestDTO req) {
         RiRecordLocationUpdateResponseDTO response = null;
         try {
@@ -265,8 +285,8 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
-    @RequestMapping(value="ri/getRiPriorityList", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "ri/getRiPriorityList", method = RequestMethod.PUT)
     public RiPriorityListResponseDTO getRiPriorityList(@RequestBody RiPriorityListRequestDTO req) {
         RiPriorityListResponseDTO response = null;
         try {
@@ -280,8 +300,8 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
-    @RequestMapping(value="ri/updateSaveRiPriority", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "ri/updateSaveRiPriority", method = RequestMethod.PUT)
     public RiPriorityUpdateResponseDTO updateSaveRiPriority(@RequestBody RiPriorityUpdateRequestDTO req) {
         RiPriorityUpdateResponseDTO response = null;
         try {
@@ -295,8 +315,8 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
-    @RequestMapping(value="ri/deleteRiPriority", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "ri/deleteRiPriority", method = RequestMethod.PUT)
     public BaseDTO deleteRiPriority(@RequestBody RiPriorityDeleteRequestDTO req) {
         BaseDTO response = null;
         try {
@@ -310,8 +330,8 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
-    @RequestMapping(value="ri/saveRiTransactList", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "ri/saveRiTransactList", method = RequestMethod.PUT)
     public RITransactListResponseDTO saveRiTransactList(@RequestBody RITransactListRequestDTO req) {
         RITransactListResponseDTO response = null;
         try {
@@ -325,14 +345,14 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
-    @RequestMapping(value="ri/getRiInspectAuxData", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "ri/getRiInspectAuxData", method = RequestMethod.PUT)
     public RICriteriaAuxResponseDTO getRiInspectAuxData(@RequestBody RICriteriaAuxRequestDTO req) {
         RICriteriaAuxResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
                 response = receivingInspectionService.getRiInspectAuxData(req);
-            } else if (req == null) {
+            } else if(req == null) {
                 response = new RICriteriaAuxResponseDTO();
                 response.setMessage("REQUEST_PARAMS_MISSING");
             }
@@ -343,15 +363,15 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     //riToolUsageService
-    @RequestMapping(value="ri/saveToolUsage", method = RequestMethod.PUT)
+    @RequestMapping(value = "ri/saveToolUsage", method = RequestMethod.PUT)
     public RiToolUsageSaveResponseDTO saveRiToolUsage(@RequestBody RiToolUsageDTO req) {
         RiToolUsageSaveResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
                 response = riToolUsageService.saveTool(req);
-            } else if (req == null) {
+            } else if(req == null) {
                 response = new RiToolUsageSaveResponseDTO();
                 response.setMessage("REQUEST_PARAMS_MISSING");
             }
@@ -362,18 +382,36 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
-    @RequestMapping(value="ri/deleteToolUsage", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "ri/deleteToolUsage", method = RequestMethod.PUT)
     public SuccessDTO deleteRiToolUsage(@RequestBody RiToolUsageDTO req) {
         SuccessDTO response = new SuccessDTO();
         try {
             if(req != null && req.validate()) {
                 riToolUsageService.deleteTool(req);
                 response.setSuccess(true);
-            } else if (req == null) {
+            } else if(req == null) {
                 response.setMessage("REQUEST_PARAMS_MISSING");
             }
         } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/addCritToInspection", method = RequestMethod.PUT)
+    public RICriteriaListResponseDTO addCritToInspection(RICriteriaInsertRequestDTO req) {
+        RICriteriaListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.addCritToInspection(req);
+            } else if(req == null) {
+                response = new RICriteriaListResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RICriteriaListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

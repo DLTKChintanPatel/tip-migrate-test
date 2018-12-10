@@ -1,4 +1,4 @@
-// LINT_TAG 31242370EA46EDC34005573CC239E9FACD7569947C78D551ECD37C9E820AF01F
+// LINT_TAG 1B3F0048983C3F3797CDA44ED147D6F35AF00BC5DB8DC976761FA978936C90B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -922,9 +922,16 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  NONCONFORM.NC_STATUS, \n");
         sql.append("  RI_CRITERIA.CRIT_DESC, \n");
         sql.append("  RI_COMM_CRIT.CRIT_DESC AS CRIT_DESC2, \n");  // 60
-        sql.append("  RI_NUM_RESULT.CRIT_TYPE AS NUM_CRIT_TYPE \n");
+        sql.append("  RI_NUM_RESULT.CRIT_TYPE AS NUM_CRIT_TYPE, \n");
+        sql.append("  RI_RESULT.BLANK_INST_MTSN, \n");
+        sql.append("  RI_RESULT.BLANK_CRIT_DESC,  \n");
+        sql.append("  RI_CRITERIA.PRELOAD_QTY_TYPE, \n");
+        sql.append("  RI_COMM_CRIT.PRELOAD_QTY_TYPE AS PRELOAD_QTY_TYPE2, \n");  // 65
+        sql.append("  RI_CRITERIA.NUMBER_ROWS_PER_PIECE, \n");
+        sql.append("  RI_COMM_CRIT.NUMBER_ROWS_PER_PIECE AS NUMBER_ROWS_PER_PIECE2 \n");
+        
         sql.append("FROM RI_RESULT \n");
-        sql.append("INNER JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE \n");
+        sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE \n");
         sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RI_RESULT.CRIT_SN AND RI_CRITERIA.CRIT_REV = RI_RESULT.CRIT_REV AND RI_CRITERIA.BUSINESS_UNIT = RI_RESULT.ORIGINATING_BUSINESS_UNIT \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_CRITERIA.COMPONENT_PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN RI_COMM_CRIT_HIST ON RI_COMM_CRIT_HIST.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_COMM_CRIT_HIST.CRIT_REV = RI_RESULT.CRIT_REV AND RI_COMM_CRIT_HIST.BUSINESS_UNIT = RI_RESULT.ORIGINATING_BUSINESS_UNIT \n");
@@ -1003,6 +1010,13 @@ public class ReceivingDAO extends BaseDAO {
             }
             dto.setNcStatus((String)item[58]);
             dto.setNumCritType((String)item[61]);
+            // handle 'blank' criteria
+            if(item[62] != null) {
+                dto.setInstMtsn(((BigDecimal)item[62]).longValue());
+            }
+            if(StringUtils.isNotEmpty((String)item[63])) {
+                dto.setCritDesc((String)item[63]);
+            }
             if(item[22] != null) {
                 // RI_CRITERIA
                 dto.setAttachmentGrp(((BigDecimal)item[22]).longValue());
@@ -1024,9 +1038,13 @@ public class ReceivingDAO extends BaseDAO {
                 }
                 dto.setUnits2((String)item[47]);
                 if(item[49] != null) {
-                    dto.setMinDecimalPrecision((Long)item[49]);
+                    dto.setMinDecimalPrecision(((BigDecimal)item[49]).longValue());
                 }
                 dto.setCritDesc((String)item[59]);
+                dto.setPreloadQtyType((String)item[64]);
+                if(item[66] != null) {
+                    dto.setNumberRowsPerPiece(((BigDecimal)item[66]).longValue());
+                }
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
@@ -1046,9 +1064,13 @@ public class ReceivingDAO extends BaseDAO {
                 }
                 dto.setUnits2((String)item[48]);
                 if(item[50] != null) {
-                    dto.setMinDecimalPrecision((Long)item[50]);
+                    dto.setMinDecimalPrecision(((BigDecimal)item[50]).longValue());
                 }
                 dto.setCritDesc((String)item[60]);
+                dto.setPreloadQtyType((String)item[65]);
+                if(item[67] != null) {
+                    dto.setNumberRowsPerPiece(((BigDecimal)item[67]).longValue());
+                }
             }
 
             response.add(dto);
@@ -2331,6 +2353,20 @@ public class ReceivingDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addScalar("MAXSN", StandardBasicTypes.LONG);
         query.setParameter("bu", businessUnit);
+        long max = (Long) query.uniqueResult();
+        return max;
+    }
+    
+    public long getMaxCritCodeOrder(long risn, String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT MAX(CRIT_CODE_ORDER) AS MAXORD FROM RI_RESULT \n");
+        sql.append("WHERE BUSINESS_UNIT = :bu and RISN = :sn ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXORD", StandardBasicTypes.LONG);
+        query.setParameter("bu", businessUnit);
+        query.setParameter("sn", risn);
         long max = (Long) query.uniqueResult();
         return max;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 3CCD465048E806031A3A701E4FF1FB2F786F2AB731A184555805B4E865330DFD
+// LINT_TAG 9E4A52B2D88248EDEB202C4C8131A881553C3FFF50F8AFE56D316C5CCC936503
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,14 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.IpSetupDAO;
+import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.IpSetupListResponseDTO;
+import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -29,13 +34,53 @@ public class IpGlobalParamsSetupService {
     @Autowired
     private IpSetupDAO ipSetupDAO;
     
+    @Autowired
+    private InspectionDAO inspectionDAO;
+    
+    @Autowired
+    private MemoService memoService;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private DateUtils dateUtil;
+    
     public IpSetupListResponseDTO getIpSetupList(BaseRequestDTO request){
         IpSetupListResponseDTO response = new IpSetupListResponseDTO();
         response.setIpSetupList(ipSetupDAO.getIpSetupList(request.getBusinessUnit()));
         if(!isNull(response.getIpSetupList()) && !response.getIpSetupList().isEmpty()){
             response.getIpSetupList().get(0).setIsActive("T");
+            for(int i=0;i<response.getIpSetupList().size();i++){
+                response.getIpSetupList().get(i).setIsCommentRevised("F");
+            }
         }
-        
+        return response;
+    }
+    
+    public IpSetupUpdateRequestDTO saveUpdateIpSetup(IpSetupUpdateRequestDTO request) throws Exception{
+        IpSetupUpdateRequestDTO response = new IpSetupUpdateRequestDTO();
+        IpSetup requestData = request.getIpSetup();
+        if(!isNull(requestData.getIsCommentRevised()) && requestData.getIsCommentRevised().equals("T")){
+            long instMtsn = memoService.saveMemoHtml("IP", requestData.getBusinessUnit(), requestData.getCommentText(), requestData.getCommentsMtsn());
+            requestData.setCommentsMtsn(instMtsn);
+        }
+        IpSetup ipSetupFromDb = inspectionDAO.getIpSetup(request.getBusinessUnit());
+        String[] excludedProperties = {"revisionDate","ipSetupPk","isActive","isCommentRevised","commentText","ipsetupSn"};
+        boolean isModified = (PropertyHelper.isModified(ipSetupFromDb, requestData, false, excludedProperties));
+        if(isModified){
+            requestData.setRevisedBy(userInfo.getLoginId());
+            requestData.setRevisionDate(dateUtil.getCurrentDBDate());
+            requestData.setIpsetupSn(ipSetupFromDb.getIpsetupSn());
+            ipSetupDAO.saveUpdateIpSetup(requestData);
+            requestData.setIsActive("T");
+            requestData.setIsCommentRevised("F");
+        }
+        else{
+            response.setMessage("NO_MODIFICATION_MADE");
+        }
+
+        response.setIpSetup(requestData);
         return response;
     }
 }

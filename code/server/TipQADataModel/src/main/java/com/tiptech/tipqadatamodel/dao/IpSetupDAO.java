@@ -1,3 +1,4 @@
+// LINT_TAG F28B7F24FADB22762BD4FC67B034B474ED919B6E807E76FACCCAC47D96617A98
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +18,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,7 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "IpSetupDAO")
 @Transactional
-public class IpSetupDAO {
+public class IpSetupDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(IpSetupDAO.class);
     
     @Autowired
@@ -56,5 +58,25 @@ public class IpSetupDAO {
             logger.error("Unable to load all fields from the database.", ex);
         }
         return responseList;
+    }
+    
+    public void saveUpdateIpSetup( IpSetup ipSetup) throws Exception {
+        Transaction tx = null;
+        ipSetup.setIpsetupSn(ipSetup.getIpsetupSn() + 1);
+
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.save( ipSetup );
+            tx.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A5120869226346DE18A7624BEE5F85BCA2D9B9B656F4E71B8C8E54E327D455EC
+// LINT_TAG C39B3B7250517C35C2C5C5C4BBA18A48840AEF5B0B46927854B6987B77753C13
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,6 +6,7 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -21,7 +22,7 @@ public class IpSetup  extends DomainBase {
      private String skipactive;
      private String ignorePartRev;
      @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date revisionDate;
      private String revisedBy;
      private String dfltKeyValue;
@@ -72,6 +73,8 @@ public class IpSetup  extends DomainBase {
      
      //NonDbFields
      private String isActive;
+     private String isCommentRevised;
+     private String commentText;
 
      // This transient value is used to handle special characters in the DFLT_KEY_VALUE column
     // private String cleanDfltKeyValue;
@@ -516,6 +519,23 @@ public class IpSetup  extends DomainBase {
     public void setIsActive(String isActive) {
         this.isActive = isActive;
     }
+
+    public String getIsCommentRevised() {
+        return isCommentRevised;
+    }
+
+    public void setIsCommentRevised(String isCommentRevised) {
+        this.isCommentRevised = isCommentRevised;
+    }
+
+    public String getCommentText() {
+        return commentText;
+    }
+
+    public void setCommentText(String commentText) {
+        this.commentText = commentText;
+    }
+    
     
     
     
