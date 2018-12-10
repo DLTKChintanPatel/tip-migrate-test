@@ -1,7 +1,7 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_secGrpToNcType">
     <div class="row ">
         <!-- <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="((!vm.domain.currentSelectedRecord) || vm.domain.screenIsViewOnly)" ng-click="vm.openNcTypeGroupFindFormToInsertMultiple()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.domain.screenIsViewOnly)" ng-click="vm.openNcTypeGroupFindFormToInsertMultiple()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div> -->
         <div class="col-md-9 col-xs-12">
             <label>{{vm.vari[0].TYPE_ACCESS}}</label>
@@ -11,11 +11,11 @@
         </div>
         <div class="col-md-3 col-xs-12">
             <div class="pull-right">
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="((!vm.domain.currentSelectedRecord) || vm.relationDataEdited == true || vm.domain.screenIsViewOnly)"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true || vm.domain.screenIsViewOnly)"
                     ng-click="vm.addSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="((!vm.domain.currentSelectedRecord) || vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton)"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton)"
                     ng-click="vm.deleteSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
