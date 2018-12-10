@@ -1,4 +1,4 @@
-// LINT_TAG 646D9BC5A8C7B45BA6C5E334BD81CD032B29239AE500A3FEAA2E2C7E0AE16975
+// LINT_TAG DD092B14CD746944B15ACB0EBA68F70D3A2ECE202F06C41A310849B8A0DDD6F3
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -69,15 +69,18 @@ class ProcedureCodeController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessProcedureCode').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push( params);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].commDesc = data.commDesc;
                     }
-                    this.domain.currentSelectedRecord.commRefNum = data.commRefNum;
-                    this.domain.currentSelectedRecord.commDesc = data.commDesc;
+                    this.domain.currentSelectedRecord.appliesToCalibration = data.appliesToCalibration;
+                    this.domain.currentSelectedRecord.appliesToPm = data.appliesToPm;
+
+                    this.domain.currentSelectedRecord.appliesToCalibration = data.appliesToCalibration == "T" ? true : false;
+                    this.domain.currentSelectedRecord.appliesToPm = data.appliesToPm == "T" ? true : false;
+
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -121,7 +124,7 @@ class ProcedureCodeController extends CodeMaintenanceController {
             commRefNum: this.domain.currentSelectedRecord.commRefNum,
             commDesc: this.domain.currentSelectedRecord.commDesc,
             appliesToCalibration:  this.domain.currentSelectedRecord.appliesToCalibration,
-            appliesToPm:  this.domain.currentSelectedRecord.appliesToCalibration,
+            appliesToPm:  this.domain.currentSelectedRecord.appliesToPm,
             status: "I"
         }
      
@@ -156,12 +159,11 @@ class ProcedureCodeController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit,
             commRefNum: this.domain.currentSelectedRecord.commRefNum,
             commDesc: this.domain.currentSelectedRecord.commDesc,
             appliesToCalibration:  this.domain.currentSelectedRecord.appliesToCalibration,
-            appliesToPm:  this.domain.currentSelectedRecord.appliesToCalibration,
+            appliesToPm:  this.domain.currentSelectedRecord.appliesToPm,
             status: "A"
         }
         

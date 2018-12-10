@@ -2,14 +2,14 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_STATUS}}">{{vm.vari[0].ASSET_STATUS}}</label><span class="red-color" ng-hide="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true">*</span>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_STATUS}}">{{vm.vari[0].ASSET_STATUS}}</label>
                 <input type="text" maxlength="10" id="gtStatusCode" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.gtStatusCode;" ng-change="vm.domain.recordIsEdited()" capitalize="true">
             </div>
         </div>
     </div>
 
 
-    <fieldset ng-disabled="vm.domain.currentSelectedRecord.status == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
+    <fieldset ng-disabled="vm.domain.currentSelectedRecord.status == 'I'">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
@@ -29,11 +29,10 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_RECORD}}">{{vm.vari[0].PREVENT_RECORD}}</label>                    
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="row equal-margin form-group-checkbox">
                             <div id="preventModUsage" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.preventModUsage"></div>&nbsp;
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].USE_STANDARD_TOOL_ON_INSPECTION}}">{{vm.vari[0].USE_STANDARD_TOOL_ON_INSPECTION}}</label>                           
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}">{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}</label>                           
                         </div>
                         <div class="row equal-margin form-group-checkbox">
                             <div id="preventTransChkOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.preventTransChkOut"></div>&nbsp;
