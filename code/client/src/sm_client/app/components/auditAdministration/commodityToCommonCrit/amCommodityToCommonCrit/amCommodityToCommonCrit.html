@@ -11,7 +11,7 @@
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
                     <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.domain.getCurrentCommodityCodeData() || vm.relationDataEdited  || vm.isScreenReadOnly)"
-                        ng-click="vm.deactivateCommodityToCommonCritData()">
+                        ng-click="vm.openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
                     <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.relationDataEdited || vm.isScreenReadOnly"

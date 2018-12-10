@@ -1,4 +1,4 @@
-// LINT_TAG 25FDAA6E3BB627C2BF983E21BC5609EAA1540E4DE8166DE2F9664F2D444E5FC0
+// LINT_TAG 59FAD798260C42C40D8B0BFBCC654B664B7C7CEA12AD938E661CC3924F66F601
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditD
 import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class AmCommodityToCommonCritController extends CommodityToCommonRelation {
-    constructor(amCommodityToCommonCritService, dataService, $state, amcommoditytocommonrelationdomain, $stateParams, $q, $scope, $compile) {
+    constructor(amCommodityToCommonCritService, dataService, $state, amcommoditytocommonrelationdomain, $stateParams, $q, $scope, $compile, messageDialogBoxService) {
         super('amCommodityToCommonCrit', dataService, amcommoditytocommonrelationdomain, amCommodityToCommonCritService, $state, $stateParams, $q, $scope);
         // super.activate();
         this.amCommodityToCommonCritListGridContainer = 'amCommodityToCommonCritListGridContainer';
@@ -19,6 +19,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
         this.scope = $scope;
         this.amCommodityToCommonCritService = amCommodityToCommonCritService;
         this.domain = amcommoditytocommonrelationdomain;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         if(this.userData.menuAccessMap.AMfrmAmCommodityToCriteria389.accessType == "V"){
             this.isScreenReadOnly = true
@@ -192,7 +193,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
             const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
 
             if (hasDuplicate) {
-                this.warningMessage = DUPLICATE_CRITERIA_EXISTS;
+                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                 angular.element('#commodityCritWarningModal').modal('show');
             } else if(!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
@@ -301,6 +302,16 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                 this.loadCommonCritList()
             }
         })
+    }
+
+    openDeleteConfirmationModal() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deactivateCommodityToCommonCritData();
+                }
+            });
     }
 
     deactivateCommodityToCommonCritData(){
