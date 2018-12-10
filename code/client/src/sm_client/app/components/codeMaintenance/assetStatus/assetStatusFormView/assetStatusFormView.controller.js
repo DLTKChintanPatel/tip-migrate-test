@@ -15,25 +15,33 @@ class AssetStatusFormViewController extends AssetStatusController {
         this.domain = assetstatusdomain;
         this.warningMessOkClickAction = null;
 
+
+        // if(this.domain.recordEdited){
+        //     this.record = {
+        //     isNew : this.domain.isNew,
+        //     gtStatusCode: this.domain.queryData.gtStatusCode,
+        //     statusDesc: this.domain.queryData.assetDesc,
+        //     businessUnit: this.userData.businessUnit,
+        //     status: this.domain.active == true ? "A" : "I",
+        //     preventModUsage : this.domain.queryData.preventModUsage,
+        //     preventTransChkOut : this.domain.queryData.preventTransChkOut,
+        //     recalcCalDueChkOutEmp : this.domain.queryData.recalcCalDueChkOutEmp,
+        //     recalcCalDueChkOutSup : this.domain.queryData.recalcCalDueChkOutSup,
+        //     recalcCalDueTransOut : this.domain.queryData.recalcCalDueTransOut,            
+        //     preventToolsFromReport : this.domain.queryData.preventToolsFromReport
+        //    }
+        // }
+
+
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
-        }
-
-        if(this.domain.recordEdited){
-            this.record = {
-            isNew : this.domain.isNew,
-            gtStatusCode: this.domain.queryData.gtStatusCode,
-            statusDesc: this.domain.queryData.assetDesc,
-            businessUnit: this.userData.businessUnit,
-            status: this.domain.active == true ? "A" : "I",
-            preventModUsage : this.domain.queryData.preventModUsage,
-            preventTransChkOut : this.domain.queryData.preventTransChkOut,
-            recalcCalDueChkOutEmp : this.domain.queryData.recalcCalDueChkOutEmp,
-            recalcCalDueChkOutSup : this.domain.queryData.recalcCalDueChkOutSup,
-            recalcCalDueTransOut : this.domain.queryData.recalcCalDueTransOut,            
-            preventToolsFromReport : this.domain.queryData.preventToolsFromReport
-           }
+            this.record.preventModUsage = this.record.preventModUsage == 'T' ? true : false,
+            this.record.preventTransChkOut = this.record.preventTransChkOut == 'T' ? true : false,
+            this.record.recalcCalDueChkOutEmp = this.record.recalcCalDueChkOutEmp == 'T' ? true : false,
+            this.record.recalcCalDueChkOutSup = this.record.recalcCalDueChkOutSup == 'T' ? true : false,
+            this.record.recalcCalDueTransOut = this.record.recalcCalDueTransOut == 'T' ? true : false,
+            this.record.preventToolsFromReport = this.record.preventToolsFromReport == 'T' ? true : false
         }
 
         let self = this;
@@ -49,7 +57,7 @@ class AssetStatusFormViewController extends AssetStatusController {
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#gtStatusCode').focus(); }, 500);
                 }
-                angular.element('#warningMessAssetStatusFormView').modal('show');
+                angular.element('#warningMessassetStatusFormView').modal('show');
             }
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {

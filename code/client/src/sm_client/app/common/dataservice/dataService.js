@@ -4753,7 +4753,7 @@ class DataService {
         return this.doPut('ri/getRiSetupVersion', params);
     }
 
-    saveOrUpdateAssetStatus(params) {
+    saveUpdateAssetStatus(params) {
         return this.doPut('cm/saveOrUpdateAssetStatusQueryScreen', params);
     }
 

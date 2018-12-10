@@ -69,7 +69,7 @@ class AssetStatusController extends CodeMaintenanceController {
                 $log.info( 'saveUpdateAssetStatus: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetStatus').modal('show');
+                    angular.element('#warningMessassetStatusFormView').modal('show');
                 } else {
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push(params);
@@ -105,7 +105,7 @@ class AssetStatusController extends CodeMaintenanceController {
             }
         }else{
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            // this.segmentScope.$broadcast('CANCEL_DATA');
         }
         
     }
@@ -141,7 +141,7 @@ class AssetStatusController extends CodeMaintenanceController {
                 $log.info( 'deleteAssetStatusQueryScreen: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetStatus').modal('show');
+                    angular.element('#warningMessassetStatusFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -182,7 +182,7 @@ class AssetStatusController extends CodeMaintenanceController {
                 $log.info( 'deleteAssetStatusQueryScreen: ', data );
                 if ( data.data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetStatus').modal('show');
+                    angular.element('#warningMessassetStatusFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){

@@ -2880,26 +2880,18 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.GENERAL,
                                 "li": [
-                                    
-                                    "ul": [
-                                        {
-                                            "name": lang.GENERAL,
-                                            "li": [
-                                                {
-                                                    "isVisible": true,
-                                                    "name": lang.SPECIFIC_CALIBRATION_PM_CRITERIA, 
-                                                    "url": "app.specificcalibration.specificcalibrationquery",
-                                                    //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
-                                                } ,
-                                                {
-                                                    "isVisible": true,
-                                                    "name": lang.COMMON_CALIBRATION_PM_CRITERIA, 
-                                                    "url": "app.commoncalibration.commoncalibrationquery",
-                                                    //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
-                                                } ,
-                                            ]
-                                        },
-                                    ]
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.SPECIFIC_CALIBRATION_PM_CRITERIA, 
+                                        "url": "app.specificcalibration.specificcalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    } ,
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.COMMON_CALIBRATION_PM_CRITERIA, 
+                                        "url": "app.commoncalibration.commoncalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    } ,
                                 ]
                             },
                             {
