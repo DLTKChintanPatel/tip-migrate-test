@@ -1,4 +1,4 @@
-// LINT_TAG 49AE0698DD8014B8D65A36C304D996589F9F11B7E5CDE3BA140325462A6238FF
+// LINT_TAG AE6220E68F65F3FEEDC9F556034C6B451C444521E22A3D5171385382D12F24E4
 'use strict';
 import $log from 'hlog';
 
@@ -57,6 +57,7 @@ class ReceivingInspectionDomain {
         };
 
         // Criteria Tab
+        this.actualCriteriaGridData = [];
         this.RICriteriaListData = [];
         this.currentSelectedRICriteria = {};
         this.currentRICriteriaGridResults = [];
@@ -98,9 +99,14 @@ class ReceivingInspectionDomain {
         this.modifiedRiIdentRec = angular.copy(this.riIdentRec);
     }
 
+    clearCriteriaTab() {
+        this.RICriteriaListData = angular.copy(this.actualCriteriaGridData);
+    }
+
     cancelChanges() {
         this.recordIsEdited = false;
         this.clearIdentificationTab();
+        this.clearCriteriaTab();
     }
 
     checkEditStatusForAllTab() {
@@ -117,6 +123,14 @@ class ReceivingInspectionDomain {
     }
     setPsPwAdmin(psPwAdmin) {
         this.psPwAdmin = psPwAdmin;
+    }
+
+    getFlagChange(){
+        return this.recordIsEdited;
+    }
+
+    setFlagChange(value){
+        this.recordIsEdited = value;
     }
 
     dumpToLog() {
