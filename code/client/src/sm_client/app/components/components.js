@@ -80,7 +80,11 @@ import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';//import './codeMaintenance/assetStatus/assetStatus';
+import './codeMaintenance/commonCalibration/commonCalibration';
+//import './codeMaintenance/sessionVariables/sessionVariables';
 
+//import './codeMaintenance/assetStatus/assetStatus';
+//import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -175,7 +179,11 @@ export default angular.module( 'app.components', [
     'app.approvalgroup',
     'app.dmdepartmenttoapprovalrelation',
     //'app.dmtype',
-   'app.specificcalibration',
-    'app.commoncalibration'] )
+    'app.specificcalibration',
+    'app.commoncalibration',
+    'app.commoncalibration',
+    //'app.dmtypeescalation'
+    //'app.sessionvariables'
+] )
     .controller( 'ComponentController', ComponentController );
 
