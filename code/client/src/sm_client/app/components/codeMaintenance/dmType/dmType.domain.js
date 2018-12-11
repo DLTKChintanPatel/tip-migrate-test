@@ -26,7 +26,7 @@ class dmTypeDomain{
 
     }
 
-    /**Call on new NC Type creation */
+    /**Call on new DM Type creation */
     setDefaults(userData){
         this.dmType = {
             "dmTypePk": 0,

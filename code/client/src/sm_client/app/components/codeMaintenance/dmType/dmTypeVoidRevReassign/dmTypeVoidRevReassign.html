@@ -5,21 +5,21 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
+                        <!-- <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend> -->
                         <div class="row">
                             <div class="col-xs-12 col-sm-12  col-md-12">
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.restrictCls" ng-change="vm.dataModified();" />
-                                        <label>{{vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_GROUP_USER}}</label>
+                                        <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.rvrsCmntPrmpt" ng-change="vm.dataModified();" />
-                                        <label>{{vm.vari[0].WHEN_REVERSING_THIS_DOC_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                        <label>{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
@@ -27,21 +27,21 @@
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.rvrsCmntPrmpt == 'F'"
                                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.forceReverseComment"
                                             ng-change="vm.dataModified();" />
-                                        <label>{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
+                                        <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.alwRvrsFromCls" ng-change="vm.dataModified();" />
-                                        <label>{{vm.vari[0].ALLOW_NC_TO_BE_REVERSED_FROM_CLS_STATUS}}</label>
+                                        <label>{{vm.vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.alwRvrsFromCls3" ng-change="vm.dataModified();" />
-                                        <label>{{vm.vari[0].ALLOW_NC_TO_BE_REVERSED_FROM_CLS_STATUS}}</label>
+                                        <label>{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -52,14 +52,14 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REASSIGNMENT}}">{{vm.vari[0].REASSIGNMENT}}</legend>
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PARENT_CHILD_ASSOCIATION}}">{{vm.vari[0].PARENT_CHILD_ASSOCIATION}}</legend>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-md-12">
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.reasCmntPrmpt" ng-change="vm.dataModified();" />
-                                        <label>{{vm.vari[0].WHEN_REASSIGNMENT_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                        <label>{{vm.vari[0].ANY_CHILD_DOCUMENTS_WITH_THE_SAME_STATUS_AS_PARENT}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -70,7 +70,7 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REASSIGNMENT}}">{{vm.vari[0].REASSIGNMENT}}</legend>
+                        <!-- <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REASSIGNMENT}}">{{vm.vari[0].REASSIGNMENT}}</legend> -->
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-md-12">
                                 <div class="row equal-margin">
@@ -78,7 +78,7 @@
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.reasCmntPrmpt == 'F'"
                                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.forceReassignComment"
                                             ng-change="vm.dataModified();" />
-                                        <label>{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
+                                        <label>{{vm.vari[0].DEFAULT_VALUE_FOR_REVISION_SUPERSEDS_PREVISION_REVISIONS_CHECK_BOX}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
@@ -86,7 +86,7 @@
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.resetEscIfReassign"
                                             ng-change="vm.dataModified();" />
-                                        <label>{{vm.vari[0].WHEN_REASSIGNMENT_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
+                                        <label>{{vm.vari[0].LOCK_THE_REVISION_SUPERSEDES_PREVIOUS_REVISIONS_CHECK_BOX}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -99,57 +99,57 @@
     <div class="row">
         <div class="col-xs-12 col-sm-12 col-md-8">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOW_EDIT_WITHOUT_REVERSING}}">{{vm.vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOW_EDIT_WITHOUT_REVERSING}}</legend>
+                <!-- <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOW_EDIT_WITHOUT_REVERSING}}">{{vm.vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOW_EDIT_WITHOUT_REVERSING}}</legend> -->
                 <div class="row">
 
                     <div class="col-xs-12 col-sm-8 col-md-8">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CAUSE_CORRECTIVE_TAB}}">{{vm.vari[0].CAUSE_CORRECTIVE_TAB}}</legend>
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OBSOLETE_DOCUMENTS}}">{{vm.vari[0].OBSOLETE_DOCUMENTS}}</legend>
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12 col-md-12">
                                     <div>
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.editCauseOnCauseTab"
                                             ng-change="vm.dataModified()" />
-                                        <label>{{vm.vari[0].CAUSE_CODE}}</label>
+                                        <label>{{vm.vari[0].ALLOW_REVERSE_FROM_STATUS_OBS}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.editCauseDescOnCauseTab"
                                             ng-change="vm.dataModified()" />
-                                        <label>{{vm.vari[0].CAUSE_DESCRIPTION}}</label>
+                                        <label>{{vm.vari[0].RESET_REVERSED_STATUS_REVISION_TO_WE}}</label>
                                     </div>
                                 </div>
                         </fieldset>
                     </div>
                     <div class="col-xs-12 col-sm-4 col-md-4">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DISPOSITION_TAB}}">{{vm.vari[0].DISPOSITION_TAB}}</legend>
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ALLOW_VOID_FROM_STATUS}}">{{vm.vari[0].ALLOW_VOID_FROM_STATUS}}</legend>
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12 col-md-12">
                                     <div>
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.editCauseOnDispTab"
                                             ng-change="vm.dataModified()" />
-                                        <label>{{vm.vari[0].CAUSE_CODE}}</label>
+                                        <label>{{vm.vari[0].WE}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.editDispOnDispTab"
                                             ng-change="vm.dataModified()" />
-                                        <label>{{vm.vari[0].DISPOSITION_CODE}}</label>
+                                        <label>{{vm.vari[0].WA}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.editDispInstOnDispTab"
                                             ng-change="vm.dataModified()" />
-                                        <label>{{vm.vari[0].DISPOSITION_INSTRUCTIONS}}</label>
+                                        <label>{{vm.vari[0].WR}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.editPopupWoReverseWd"
                                             ng-change="vm.dataModified()" />
-                                        <label>{{vm.vari[0].INVESTIGATION}}</label>
+                                        <label>{{vm.vari[0].REL}}</label>
                                     </div>
                                 </div>
                         </fieldset>
@@ -161,26 +161,26 @@
     <div class="row">
         <div class="col-xs-12 col-sm-12 col-md-8">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REASSIGNMENT}}">{{vm.vari[0].REASSIGNMENT}}</legend>
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOWS}}">{{vm.vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOWS}}</legend>
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REASSIGNMENT}}">{{vm.vari[0].REASSIGNMENT}}</legend>
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EVALUATION_TAB}}">{{vm.vari[0].EVALUATION_TAB}}</legend>
                     <div class="row">
-                        <label>{{vm.vari[0].DISPOSITION_CODE}}</label>
+                        <label>{{vm.vari[0].THIS_PARAMETER_APPLIES_TO_DM_STATUS_WA_WR_REL_ONLY}}</label>
                         <div class="col-xs-12 col-sm-6 col-md-6">
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editCauseOnDispTab" ng-change="vm.dataModified()" />
-                                <label>{{vm.vari[0].CAUSE_CODE}}</label>
+                                <label>{{vm.vari[0].COMMENTS}}</label>
                             </div>
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editDispOnDispTab" ng-change="vm.dataModified()" />
-                                <label>{{vm.vari[0].DISPOSITION_CODE}}</label>
+                                <label>{{vm.vari[0].KEYWORD}}</label>
                             </div>
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editDispInstOnDispTab" ng-change="vm.dataModified()" />
-                                <label>{{vm.vari[0].DISPOSITION_INSTRUCTIONS}}</label>
+                                <label>{{vm.vari[0].PARENT_DOCUMENT}}</label>
                             </div>
 
                         </div>
@@ -189,28 +189,28 @@
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editCauseOnDispTab" ng-change="vm.dataModified()" />
-                                <label>{{vm.vari[0].CAUSE_CODE}}</label>
+                                <label>{{vm.vari[0].TITLE}}</label>
                             </div>
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editDispOnDispTab" ng-change="vm.dataModified()" />
-                                <label>{{vm.vari[0].DISPOSITION_CODE}}</label>
+                                <label>{{vm.vari[0].IDENTIFIER}}</label>
                             </div>
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editDispInstOnDispTab" ng-change="vm.dataModified()" />
-                                <label>{{vm.vari[0].DISPOSITION_INSTRUCTIONS}}</label>
+                                <label>{{vm.vari[0].AUTHOR}}</label>
                             </div>
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editPopupWoReverseWd" ng-change="vm.dataModified()" />
-                                <label>{{vm.vari[0].INVESTIGATION}}</label>
+                                <label>{{vm.vari[0].OWNER}}</label>
                             </div>
-                            <div>
+                            <!-- <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editPopupWoReverseWd" ng-change="vm.dataModified()" />
                                 <label>{{vm.vari[0].INVESTIGATION}}</label>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
                 </fieldset>
