@@ -1,4 +1,4 @@
-// LINT_TAG AE6220E68F65F3FEEDC9F556034C6B451C444521E22A3D5171385382D12F24E4
+// LINT_TAG A8196FEBA7F45BAFB26C653B8C067522B152A557BBC1CB07F75FA23CB312F78A
 'use strict';
 import $log from 'hlog';
 
@@ -63,6 +63,8 @@ class ReceivingInspectionDomain {
         this.currentRICriteriaGridResults = [];
         this.firstRICriteriaLoad = false;
         this.currentRICriteriaIndex = 0;
+        this.previewCriteria = false;
+        this.initiationCriteria = false;
 
         // non-traceable Result
         this.RINonTraceableResultData = [];
