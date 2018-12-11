@@ -124,7 +124,7 @@ class DMTaskCodeController extends CodeMaintenanceController {
             });
     }
 
-    updateRecord(record, status) {        
+    updateRecord(record, status) {     
         let params = angular.copy(record);
         params.isDeleted = true;
         param.rstatus = status;
@@ -156,37 +156,13 @@ class DMTaskCodeController extends CodeMaintenanceController {
 
     reactivateSegment(){
 
-        let params = {
-            isNew: false,
-            taskRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
-        params.taskRecord.RStatus = "A";
-
-        this.dataService.updateDMTaskCode( params )
-            .then( data => {
-                $log.info( 'updateDMTaskCode: ', data );
-                if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updateRecord(this.domain.currentSelectedRecord, "I");
                 }
-            } );
+            });
     }
 
     prevRecord() {

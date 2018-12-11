@@ -16,7 +16,7 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
         this.domain = dmdepartmenttoapprovalrelationdomain;
         this.dmDepartmentToApprovalRelationFormViewService = dmDepartmentToApprovalRelationFormViewService;
         this.userData = this.dataService.getUser().getUserData();
-
+        this.domain.screenIsViewOnly = false;
         this.dmDepartmentToApprovalRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
@@ -25,7 +25,7 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
 
         if (this.domain.programCodeNcrApprovalData && this.domain.programCodeNcrApprovalData.length > 0) {
             this.dmDepartmentToApprovalRelationGridData = this.domain.programCodeNcrApprovalData;
-        } else if ( this.domain.selectedProgram ){
+        } else if (this.domain.selectedProgram) {
             this.loadProgramToNcrApprovalData();
         }
 
@@ -77,27 +77,31 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
     }
 
     loadProgramToNcrApprovalData() {
-        let params = {
-            businessUnit: this.userData.businessUnit,
-            programCode: this.domain.selectedProgram.programCode,
-        }
-        this.dataService.getProgramNcrApprovalData(params)
-            .then(data => {
-                $log.info('programNcrApprovalData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#programToNcrApprovalRelWarningModal').modal('show');
-                }
-                else {
-                    if (data.data.programNcrApprovalData) {
-                        this.domain.programCodeNcrApprovalData = data.data.programNcrApprovalData;
-                    } else {
-                        this.domain.programCodeNcrApprovalData = [];
-                    }
-                    this.dmDepartmentToApprovalRelationGridData = this.domain.programCodeNcrApprovalData;
-                    getGridInstance(this.gridListContainer).refresh();
-                }
-            });
+        // let params = {
+        //     businessUnit: this.userData.businessUnit,
+        //     programCode: this.domain.selectedProgram.programCode,
+        // }
+        // this.dataService.getProgramNcrApprovalData(params)
+        //     .then(data => {
+        //         $log.info('programNcrApprovalData: ', data);
+        //         if (data.data.message) {
+        //             this.warningMessage = data.data.message;
+        //             angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+        //         }
+        //         else {
+        //             if (data.data.programNcrApprovalData) {
+        //                 this.domain.programCodeNcrApprovalData = data.data.programNcrApprovalData;
+        //             } else {
+        //                 this.domain.programCodeNcrApprovalData = [];
+        //             }
+        //             this.dmDepartmentToApprovalRelationGridData = this.domain.programCodeNcrApprovalData;
+        //             getGridInstance(this.gridListContainer).refresh();
+        //         }
+        //     });
+        this.dmDepartmentToApprovalRelationGridData = angular.copy(this.domain.selectedProgram.gDepartmentToAprovalsList);
+        this.domain.selectedProgram.deptNumber = this.domain.selectedProgram.deptNumber;
+        this.domain.selectedProgram.departcode = this.domain.selectedProgram.deptCode;
+        this.domain.selectedProgram.businessUnit = this.domain.selectedProgram.businessUnit;
     }
 
     addLoginIdlRelation() {
@@ -105,9 +109,8 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            origBusinessUnit: this.userData.businessUnit,
             businessUnit: this.userData.businessUnit,
-            ncProgramToLoginPk: 0
+            deptNumber: this.domain.selectedProgram.programCode
         }
         this.dmDepartmentToApprovalRelationGridData.push(params);
         this.selectedRelationIndex = this.dmDepartmentToApprovalRelationGridData.length - 1;
@@ -127,12 +130,9 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
     }
 
     deleteRelation() {
-        let params = {
-            "ncProgramToLoginPk": this.selectedRelation.ncProgramToLoginPk,
-            "programCode": this.domain.selectedProgram.programCode
-        };
-        this.dataService.deleteProgramToNcrApprovalCode(params).then(data => {
-            if (data.data.message) {
+        let params = angular.copy(this.selectedRelation);
+        this.dataService.deleteGDeptToApprovalRecord(params).then(data => {
+            if (!data.data.success) {
                 this.warningMessage = data.data.message;
                 angular.element('#programToNcrApprovalRelWarningModal').modal('show');
             } else {
@@ -148,23 +148,140 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
                     let dataGrid = getGridInstance(this.gridListContainer);
                     dataGrid.selectRows(this.selectedRelation, false);
                 }
-                this.dmDepartmentToApprovalRelationGridData = data.data.programNcrApprovalData;
+                // this.domain.programCodeList
                 getGridInstance(this.gridListContainer).refresh();
             }
         });
     }
 
     saveLoginIdRelation() {
-        let data = [];
-        let param = {
-            "ncProgramToLoginPk": 0,
-            "loginid": this.selectedRelation.loginid ? this.selectedRelation.loginid : null,
-            "businessUnit": this.selectedRelation.businessUnit
-        };
-        data.push(param);
-        if (!this.multiSelectLoginIdFindForm) {
-            this.saveProgramToNcrApprovalRel(data);
-        }
+        // if (!this.multiSelectLoginIdFindForm) {
+        //     this.saveProgramToNcrApprovalRel(data);
+        // }
+
+        // for (var i = 0; i < this.dmDepartmentToApprovalRelationGridData.length; i++) { 
+        //     if (this.dmDepartmentToApprovalRelationGridData[i].)
+        // }
+        this.saveProgramToNcrApprovalRel();
+    }
+
+    saveProgramToNcrApprovalRel(data) {
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.newRec = this.selectedRelationIndex;
+        let param = angular.copy(this.domain.selectedProgram);
+        // param.deptNumber = this.dmDepartmentToApprovalRelationGridData;
+        param.gDepartmentToAprovalsList = this.dmDepartmentToApprovalRelationGridData;
+
+        return this.dataService.updateGDepartments(param).then(data => {
+            $log.info("saveDmCategoryData:", data);
+            if (!data.data.success) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                //    let done = data.data.success;
+                //     if (done) {
+                //         if (idx < 0) {
+                //             let newrec = angular.copy(record);
+                //             this.domain.saveDmCategoryDataGridData.push(newrec);
+                //             this.domain.dmCategoryGridData.push(newrec);
+                //             this.domain.currentSelectedRecord = newrec;
+                //             this.domain.currentRecordIndex = this.domain.saveDmCategoryDataGridData.length - 1;
+                //         } else {
+                //             this.domain.dmCategoryGridData[idx] = angular.copy(params);
+                //             this.domain.currentSelectedRecord = this.domain.dmCategoryGridData[idx];
+                //             this.domain.currentRecordIndex = idx;
+
+                //             angular.copy(record, this.domain.currentSelectedRecord);
+
+                //         }
+                //     } else {
+                //         // should never get here
+                //         this.warningMessage = this.vari[0].UPDATE_FAILED;
+                //         angular.element("#agWarningModal").modal("show");
+                //     }
+                this.domain.programCodeList[this.selectedProgramIndex].gDepartmentToAprovalsList = this.dmDepartmentToApprovalRelationGridData;
+            }
+        });
+        // this.domain.dmDepartmentToApprovalRelationGridData = this.domain.selectedProgram.gDepartmentToAprovalsList;
+
+        // let params = {
+        //     "gDepartmentToAprovalsList": [],
+        //     "gdepartmentsPk": 161,
+        //     "deptCode": "MK-1",
+        //     "deptNumber": "7101",
+        //     "deptName": "MK-DEPT1",
+        //     "businessUnit": "ERP",
+        //     "appliesToDmViewer": "T",
+        //     "rstatus": "A"
+        // };
+        // for (var i = 0; i < data.length; i++) {
+        //     if(data[i].loginId ? data[i].loginId : data[i].loginid){
+        //         var exists = false;
+        //         let loginId = data[i].loginId ? data[i].loginId : data[i].loginid
+        //         for (var j = 0; j < this.dmDepartmentToApprovalRelationGridData.length; j++) {
+        //             exists = false;
+
+        //             if (!this.multiSelectLoginIdFindForm && this.dmDepartmentToApprovalRelationGridData[j].loginid == loginId) {
+        //                 exists = true;
+        //                 break;
+        //             } else if (this.multiSelectLoginIdFindForm && this.dmDepartmentToApprovalRelationGridData[j].loginid == loginId) {
+        //                 exists = true;
+        //                 break;
+        //             }
+
+        //         }
+        //         if (!exists) {
+        //             var ProgramDmApprovalRel = {
+        //                 "programCode": this.domain.selectedProgram.programCode,
+        //                 "approvalGroup": loginId,
+        //                 "businessUnit": this.userData.businessUnit,
+        //             };
+        //             this.domain.selectedProgram.gDepartmentToAprovalsList.push(ProgramDmApprovalRel);
+        //             // params.oldRecordKey = this.oldRecord.ncProgramToLoginPk ? this.oldRecord.ncProgramToLoginPk : 0;
+        //         } else {
+        //             this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST
+        //             angular.element('#programToNcrApprovalRelWarningModal').modal('show'); 
+        //             if (data[i].ncProgramToLoginPk == 0) {
+        //                 this.setParamOnError();
+        //             } else {
+        //                 this.multiSelectLoginIdFindForm = false;
+        //             }
+
+        //         }
+        //         params.programCode = this.domain.selectedProgram.programCode;
+        //     } else{
+        //         var exists = true;
+        //         this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+        //         angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+        //         this.setParamOnError();
+        //     }
+        // }
+        // if (!exists) {
+        //     this.dataService.saveProgramToNcrApprovalCode(params).then(result => {
+        //         if (result.data.message) {
+        //             if (result.data.message == "ENTER_VALID_LOGIN_ID") {
+        //                 this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+        //                 angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+        //                 if (this.oldRecord.ncProgramToLoginPk != 0) {
+        //                     this.loadProgramToNcrApprovalData();
+        //                 }
+        //             } else {
+        //                 this.warningMessage = result.data.message;
+        //                 angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+        //             }
+
+        //         } else {
+        //             if (this.multiSelectLoginIdFindForm) {
+        //                 this.relationDataEdited = false;
+        //                 this.relationNewRecord = false;
+        //                 this.multiSelectLoginIdFindForm = false;
+        //             }
+        //             this.dmDepartmentToApprovalRelationGridData = result.data.programNcrApprovalData;
+        //             getGridInstance(this.gridListContainer).refresh();
+        //         }
+        //     });
+        // }
     }
 
     rowCancelChanges() {
@@ -233,10 +350,10 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
         gridConfig.onCellClick = (e) => {
             if (e.data && e.data.businessUnit != self.userData.businessUnit) {
                 self.disableDeleteButton = true;
-                e.component.columnOption("loginid", "allowEditing", false);
+                e.component.columnOption("approvalGroup", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
-                e.component.columnOption("loginid", "allowEditing", true);
+                e.component.columnOption("approvalGroup", "allowEditing", true);
             }
             if (self.relationDataEdited == false) {
                 self.newRec = self.dmDepartmentToApprovalRelationGridData.indexOf(e.data);
@@ -265,10 +382,10 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
                 return;
             }
             $.each(columns, function (index, col) {
-                if (col.dataField === 'loginid') {
+                if (col.dataField === 'approvalGroup') {
                     col.cellTemplate = (container, options) => {
-                        if (options.data.loginid) {
-                            container.append(`${options.data.loginid} `);
+                        if (options.data.approvalGroup) {
+                            container.append(`${options.data.approvalGroup} `);
                         } else {
                             container.append(`${""} `);
                         }
@@ -289,10 +406,10 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "loginid") {
+            if (e.dataField == "approvalGroup") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.loginid = args.value;
+                    e.row.data.approvalGroup = args.value;
                     self.relationDataEdited = true;
                 };
             }
@@ -326,105 +443,73 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
         if (this.multiSelectLoginIdFindForm) {
-            this.saveProgramToNcrApprovalRel(data);
+            this.saveProgramToDmApprovalRelMul(data);
         } else {
-            this.LocationGridkey.loginid = data[0].loginId;
-            this.LocationGridkey.firstname = data[0].firstName;
-            this.LocationGridkey.lastname = data[0].lastName;
-            this.LocationGridkey.whoModified = this.userData.loginId;
-            this.LocationGridkey.dateRevised = this.getCurrentDate();
-            this.LocationGridkey.businessUnit = data[0].businessUnit;
-            this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
-            this.relationDataEdited = true;
-            this.relationNewRecord = true;
-        }
-
-    }
-    //Find Form End
-
-    saveProgramToNcrApprovalRel(data) {
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
-        this.newRec = this.selectedRelationIndex;
-
-        let params = {
-            "ncProgramToLoginRel": [],
-            "programCode": null
-        };
-        for (var i = 0; i < data.length; i++) {
-            if(data[i].loginId ? data[i].loginId : data[i].loginid){
-                var exists = false;
-                let loginId = data[i].loginId ? data[i].loginId : data[i].loginid
-                for (var j = 0; j < this.dmDepartmentToApprovalRelationGridData.length; j++) {
-                    exists = false;
-    
-                    if (!this.multiSelectLoginIdFindForm && this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == loginId)) {
-                        exists = true;
-                        break;
-                    } else if (this.multiSelectLoginIdFindForm && this.dmDepartmentToApprovalRelationGridData[j].loginid == loginId) {
-                        exists = true;
-                        break;
-                    }
-    
-                }
-                if (!exists) {
-                    var ProgramNcrApprovalRel = {
-                        "ncProgramToLoginPk": 0,
-                        "programCode": this.domain.selectedProgram.programCode,
-                        "loginid": loginId,
-                        "whoModified": this.userData.loginId,
-                        "dateModified": this.getCurrentDate(),
-                        "businessUnit": this.userData.businessUnit,
-                        "origBusinessUnit": this.userData.businessUnit,
-                    };
-                    params.ncProgramToLoginRel.push(ProgramNcrApprovalRel);
-                    params.oldRecordKey = this.oldRecord.ncProgramToLoginPk ? this.oldRecord.ncProgramToLoginPk : 0;
+            let exist = false;
+            for (let j = 0; j < this.dmDepartmentToApprovalRelationGridData.length; j++) {
+                if (data[0].loginId === this.dmDepartmentToApprovalRelationGridData[j].approvalGroup) {
+                    exist = true;
+                    break;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST
-                    angular.element('#programToNcrApprovalRelWarningModal').modal('show'); 
-                    if (data[i].ncProgramToLoginPk == 0) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectLoginIdFindForm = false;
-                    }
-    
+                    exist = false;
                 }
-                params.programCode = this.domain.selectedProgram.programCode;
-            }else{
-                var exists = true;
-                this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+            }
+            if (!exist) {
+                this.dmDepartmentToApprovalRelationGridData[this.selectedRelationIndex].approvalGroup = data[0].loginId;
+                this.dmDepartmentToApprovalRelationGridData[this.selectedRelationIndex].businessUnit = this.userData.businessUnit;
+                this.dmDepartmentToApprovalRelationGridData[this.selectedRelationIndex].deptNumber = this.domain.selectedProgram.deptNumber;
+                this.dmDepartmentToApprovalRelationGridData[this.selectedRelationIndex].notification = "T";
+                this.dmDepartmentToApprovalRelationGridData[this.selectedRelationIndex].approvals = "T";
+                this.dmDepartmentToApprovalRelationGridData[this.selectedRelationIndex].asmntOrder = 0;
+                this.relationDataEdited = true;
+                this.relationNewRecord = true;
+            } else {
+                this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST
                 angular.element('#programToNcrApprovalRelWarningModal').modal('show');
-                this.setParamOnError();
             }
         }
-        if (!exists) {
-            this.dataService.saveProgramToNcrApprovalCode(params).then(result => {
-                if (result.data.message) {
-                    if (result.data.message == "ENTER_VALID_LOGIN_ID") {
-                        this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
-                        angular.element('#programToNcrApprovalRelWarningModal').modal('show');
-                        if (this.oldRecord.ncProgramToLoginPk != 0) {
-                            this.loadProgramToNcrApprovalData();
-                        }
-                    } else {
-                        this.warningMessage = result.data.message;
-                        angular.element('#programToNcrApprovalRelWarningModal').modal('show');
-                    }
-
+    }
+    //Find Form End
+    saveProgramToDmApprovalRelMul(data) {
+        let dataToSave = [];
+        let exist = false;
+        for (let i = 0; i < data.length; i++) {
+            for (let j = 0; j < this.dmDepartmentToApprovalRelationGridData.length; j++) {
+                if (data[i].loginId === this.dmDepartmentToApprovalRelationGridData[j].approvalGroup) {
+                    exist = true;
+                    break;
                 } else {
-                    if (this.multiSelectLoginIdFindForm) {
-                        this.relationDataEdited = false;
-                        this.relationNewRecord = false;
-                        this.multiSelectLoginIdFindForm = false;
-                    }
-                    this.dmDepartmentToApprovalRelationGridData = result.data.programNcrApprovalData;
-                    getGridInstance(this.gridListContainer).refresh();
+                    exist = false;
+                    // param.gDepartmentToAprovalsList = this.dmDepartmentToApprovalRelationGridData;
                 }
-            });
+            }
+            if (exist) {
+                this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST
+                angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+            }
+
+            if (!exist) {
+                this.relationDataEdited = false;
+                this.relationNewRecord = false;
+                this.newRec = this.selectedRelationIndex;
+                // let param  = angular.copy(this.domain.selectedProgram);
+                let param = {
+                    approvalGroup: data[i].loginId,
+                    approvals: "T",
+                    asmntOrder: 0,
+                    businessUnit: this.userData.businessUnit,
+                    deptNumber: this.domain.selectedProgram.deptNumber,
+                    notification: "T",
+                }
+                dataToSave.push(param);
+                this.dmDepartmentToApprovalRelationGridData.push(param);
+            }
+        }
+        if (dataToSave.length > 0) {
+            this.saveProgramToNcrApprovalRel();
         }
     }
-
-    setParamOnError(){
+    setParamOnError() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

@@ -36,11 +36,10 @@ class dmDepartmentToApprovalRelationQueryController extends dmDepartmentToApprov
             deptNumber: this.queryData.programCode,
             businessUnit: "ERP"
         };
-
-        this.dataService.getGDepartmentsQueryList(params)
+            this.dataService.getGDepartmentsQueryList(params)
             .then(data => {
                 $log.info('ProgramList: ', data);
-                if (data.data.message) {
+                if (!data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalProgramWarningModal').modal('show');
                 }
