@@ -180,7 +180,7 @@ export default angular.module( 'app.components', [
     'app.dmdepartmenttoapprovalrelation',
     //'app.dmtype',
     'app.specificcalibration',
-    'app.commoncalibration'] )
+    'app.commoncalibration',
     'app.commoncalibration',
     //'app.dmtypeescalation'
     //'app.sessionvariables'
