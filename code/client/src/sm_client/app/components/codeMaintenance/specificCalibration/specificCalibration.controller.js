@@ -1,16 +1,9 @@
 'use strict';
 import $log from 'hlog';
-<<<<<<< HEAD
-import ComponentController from '../components.controller';
-import GridController from '../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
-// import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-=======
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
->>>>>>> 84618139789b020c1db1866921ccd673a48440d1
 
 //insert code here
 class SpecificCalibrationController extends ComponentController {
@@ -23,11 +16,7 @@ class SpecificCalibrationController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-<<<<<<< HEAD
-        this.operationToCommmonRelationService = specificCalibrationService;
-=======
         this.operationTospecificCalibrationService = specificCalibrationService;
->>>>>>> 84618139789b020c1db1866921ccd673a48440d1
         if (!this.vari) {
             this.initLanguage($timeout);
         }

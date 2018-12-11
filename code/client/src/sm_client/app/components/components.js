@@ -79,6 +79,7 @@ import './codeMaintenance/dmType/dmType';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 import './codeMaintenance/specificCalibration/specificCalibration';
+import './codeMaintenance/commonCalibration/commonCalibration';//import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
 //import './codeMaintenance/sessionVariables/sessionVariables';
 
@@ -177,8 +178,9 @@ export default angular.module( 'app.components', [
     'app.dmvoiddocument',
     'app.approvalgroup',
     'app.dmdepartmenttoapprovalrelation',
-    'app.dmtype',
+    //'app.dmtype',
     'app.specificcalibration',
+    'app.commoncalibration'] )
     'app.commoncalibration',
     //'app.dmtypeescalation'
     //'app.sessionvariables'
