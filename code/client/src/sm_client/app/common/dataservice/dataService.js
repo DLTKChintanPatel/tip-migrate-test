@@ -4753,7 +4753,7 @@ class DataService {
         return this.doPut('ri/getRiSetupVersion', params);
     }
 
-    saveOrUpdateAssetStatus(params) {
+    saveUpdateAssetStatus(params) {
         return this.doPut('cm/saveOrUpdateAssetStatusQueryScreen', params);
     }
 
@@ -4919,6 +4919,10 @@ class DataService {
         return this.doPut("gd/getGDepartmentsList", params);
     }
 
+    getGDepartmentsQueryList(params) {
+        return this.doPut("gd/getGDepartmentsQueryList", params);
+    }
+
     deleteGDepartmentsRecord(params) {
         return this.doPut("gd/deleteGDepartmentsRecord", params);
     }
@@ -4926,6 +4930,11 @@ class DataService {
     deleteDMCatToApprovalRecord(params) {
         return this.doPut("dm/deleteDMCatToApprovalRecord", params);
     }
+
+    deleteGDeptToApprovalRecord(params) {
+        return this.doPut("gd/deleteGDeptToApprovalRecord", params);
+    }
+
    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

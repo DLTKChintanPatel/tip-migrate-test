@@ -2885,6 +2885,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true,
                                         "name": lang.SPECIFIC_CALIBRATION,
+                                        "name": lang.SPECIFIC_CALIBRATION, 
                                         "url": "app.specificcalibration.specificcalibrationquery",
                                         //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                     },
@@ -2903,14 +2904,28 @@ class AppController extends ComponentController {
                                         "url": "app.specificcalibration.specificcalibrationquery",
                                         //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                     },
+                                        "isVisible": true,
+                                        "name": lang.SPECIFIC_CALIBRATION_PM_CRITERIA, 
+                                        "url": "app.specificcalibration.specificcalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    } ,
                                     {
                                         "isVisible": true,
                                         "name": lang.COMMON_CALIBRATION_PM_CRITERIA,
                                         "url": "app.commoncalibration.commoncalibrationquery",
                                         //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+<<<<<<< .mine
                                     },
+=======
+                            },
+>>>>>>> .theirs
+<<<<<<< .mine
                                 ]
                             },
+=======
+
+
+>>>>>>> .theirs
                             {
                                 "name": lang.SETUP,
                                 "li": [

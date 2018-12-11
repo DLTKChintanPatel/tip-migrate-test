@@ -9,8 +9,13 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import 'angular-ui-sortable';
+<<<<<<< HEAD
+import Grid from '../../grid/grid';
+import commonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
+=======
 import Grid from '../../../grid/grid';
 import openCommonCriteriaFindForm from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm';
+>>>>>>> 84618139789b020c1db1866921ccd673a48440d1
 
 let specificCalibrationCriteria = angular.module('specificcalibrationcriteria', [
     'ui.router','dx','ngSanitize','app.common','ui.sortable', 'commoncriteriafindform'
