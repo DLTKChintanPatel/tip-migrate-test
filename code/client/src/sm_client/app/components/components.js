@@ -74,8 +74,9 @@ import './codeMaintenance/dmEscalation/dmEscalation';
 import './codeMaintenance/dmVoidDocument/dmVoidDocument';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
-import './dmType/dmTypeList/dmTypeList';
-import './codeMaintenance/dmType/dmType';import './auditAdministration/amCommonCriteria/amCommonCriteria';
+//import './dmType/dmTypeList/dmTypeList';
+import './codeMaintenance/dmType/dmType';
+import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';//import './codeMaintenance/assetStatus/assetStatus';
@@ -173,7 +174,7 @@ export default angular.module( 'app.components', [
     'app.dmvoiddocument',
     'app.approvalgroup',
     'app.dmdepartmenttoapprovalrelation',
-    'app.dmtype',
+    //'app.dmtype',
    'app.specificcalibration',
     'app.commoncalibration'] )
     .controller( 'ComponentController', ComponentController );
