@@ -10,9 +10,12 @@ import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +30,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class DMTypeDAO {
 
+    
+    final static Logger logger = LogManager.getLogger(DMTypeDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -61,6 +67,23 @@ public class DMTypeDAO {
             resList = new ArrayList<>();
         }
         return resList;
+    }
+    
+    public boolean saveOrUpdateDmType(DmType dmType) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmType);
+            tx.commit();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
     }
 
 }

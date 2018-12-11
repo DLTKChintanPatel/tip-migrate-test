@@ -64,6 +64,15 @@ public class GtRepairCdDAO {
         GtRepairCd response = (GtRepairCd) cr.uniqueResult();
         return response;
     }
+    
+    public GtRepairCd duplicateRepair(String repairCode,List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtRepairCd.class);
+        cr.add(Restrictions.eq("repairCode", repairCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtRepairCd response = (GtRepairCd) cr.uniqueResult();
+        return response;
+    }
 
     public void saveOrUpdateRepair(GtRepairCd gtRepairCd, Boolean isNewRecord) throws Exception {
         Transaction tx = null;

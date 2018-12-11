@@ -67,6 +67,15 @@ public class GtCategoryDAO extends BaseDAO{
         GtCategory response = (GtCategory) cr.uniqueResult();
         return response;
     }
+    public GtCategory duplicateAssetCategory(String category,List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCategory.class);
+        cr.add(Restrictions.eq("category", category));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        
+        GtCategory response = (GtCategory) cr.uniqueResult();
+        return response;
+    }
 
     public void saveOrUpdateAssetCategory(GtCategory gtCategory, Boolean isNewRecord) throws Exception {
         Transaction tx = null;

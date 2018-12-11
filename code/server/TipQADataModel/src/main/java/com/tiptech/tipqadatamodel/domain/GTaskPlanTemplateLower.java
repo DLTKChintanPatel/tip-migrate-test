@@ -26,6 +26,7 @@ public class GTaskPlanTemplateLower extends DomainBase {
      private Date dateModified;
      private Long taskSequence;
      private String assignTo;
+     private String stringTaskPlanMTSN;
 
     public GTaskPlanTemplateLower() {
     }
@@ -37,7 +38,7 @@ public class GTaskPlanTemplateLower extends DomainBase {
         this.businessUnit = businessUnit;
         this.attachGrpTaskPlan = attachGrpTaskPlan;
     }
-    public GTaskPlanTemplateLower(long templateLLSN, String businessUnit, long templateULSN, String taskCode, String taskDesc, Long taskPlanMTSN, long attachGrpTaskPlan, String whoModified, Date dateModified, Long taskSequence, String assignTo) {
+    public GTaskPlanTemplateLower(long templateLLSN, String businessUnit, long templateULSN, String taskCode, String taskDesc, Long taskPlanMTSN, long attachGrpTaskPlan, String stringTaskPlanMTSN,String whoModified, Date dateModified, Long taskSequence, String assignTo) {
        this.templateLLSN = templateLLSN;
        this.businessUnit = businessUnit;
        this.templateULSN = templateULSN;
@@ -49,6 +50,7 @@ public class GTaskPlanTemplateLower extends DomainBase {
        this.dateModified = dateModified;
        this.taskSequence = taskSequence;
        this.assignTo = assignTo;
+       this.stringTaskPlanMTSN = stringTaskPlanMTSN;
     }
 
     public long getTemplateLLSN() {
@@ -137,6 +139,14 @@ public class GTaskPlanTemplateLower extends DomainBase {
 
     public void setAssignTo(String assignTo) {
         this.assignTo = assignTo;
+    }
+
+    public String getStringTaskPlanMTSN() {
+        return stringTaskPlanMTSN;
+    }
+
+    public void setStringTaskPlanMTSN(String stringTaskPlanMTSN) {
+        this.stringTaskPlanMTSN = stringTaskPlanMTSN;
     }
     
     

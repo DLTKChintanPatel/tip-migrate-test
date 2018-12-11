@@ -101,6 +101,8 @@ public class DMCategoryDAO extends BaseDAO {
             String rStatus) {
 
         List<DmCategory> dmCategoryList = null;
+        List<DmCatToAprovals> dmCatToAprovalsList = null;
+        List<DmCategory> dmCategoryReturnList = new ArrayList<DmCategory>();
         try {
             Session session = sessionFactory.getCurrentSession();
             CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -139,6 +141,15 @@ public class DMCategoryDAO extends BaseDAO {
              */
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
             dmCategoryList = session.createQuery(criteria).getResultList();
+            
+            for(DmCategory dmCategoryObject:dmCategoryList){
+               Criteria cr = session.createCriteria(DmCatToAprovals.class); 
+              dmCatToAprovalsList =  cr.add(Restrictions.eq("dmCategory", dmCategoryObject.getDmCategory())).list(); 
+                dmCategoryObject.setDmCatToAprovalsList(dmCatToAprovalsList);
+                dmCategoryReturnList.add(dmCategoryObject);
+            }
+            
+            
         } catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
         }

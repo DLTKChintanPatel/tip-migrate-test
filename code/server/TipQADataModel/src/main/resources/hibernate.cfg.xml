@@ -85,6 +85,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrdersPickList.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GMemoText.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GMemoHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnTransCurr.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnTransCurrAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnTransHist.hbm.xml"/>
@@ -325,6 +326,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWitnessTrans.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnCustomPopup.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GDepartments.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GDepartmentToAprovals.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmType.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmTypeHist.hbm.xml"/>
@@ -423,12 +425,16 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GKeyword.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GTaskCode.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GEscalationDocument.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GEscalationDocument.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GEscalationDocumentHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmCatToAprovals.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtCommCode.hbm.xml"/>
+<<<<<<< .mine
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtCommCrit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtCommToCrit.hbm.xml"/>
+=======
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GTaskPlanTemplateUpper.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GTaskPlanTemplateLower.hbm.xml"/>
+>>>>>>> .theirs
     
   </session-factory>
 </hibernate-configuration>
