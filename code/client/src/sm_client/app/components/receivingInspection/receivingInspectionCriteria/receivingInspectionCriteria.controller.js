@@ -1,4 +1,4 @@
-// LINT_TAG 9CC6AF1FE7AC47C5436672A624EC8C80E28DF7917905E23DAAF979BAE6FF68B7
+// LINT_TAG B4FCEC1C7061B7C81F9E636DB817C51E473CADCB2A08C035FF534D6C3F2250F6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -92,6 +92,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             risn: this.domain.currentSelectedRI.risn
         };
         this.receivingInspectionCriteriaService.getRiCriteriaList(params).then(data => {
+            $log.info("getRiCriteriaList result: ", data);
             if(data.message) {
                 this.showWarningMessages(data.message);
             } else {
