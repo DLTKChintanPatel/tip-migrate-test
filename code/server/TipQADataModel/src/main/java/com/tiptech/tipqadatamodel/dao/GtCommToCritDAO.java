@@ -38,6 +38,8 @@ public class GtCommToCritDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(req.getCommRefNum())) {
             if (req.getCommRefNum().contains("%") || req.getCommRefNum().contains("_")) {
                 cr.add(Restrictions.like("commRefNum", req.getCommRefNum()));
+                
+                
             } else {
                 cr.add(Restrictions.eq("commRefNum", req.getCommRefNum()));
             }

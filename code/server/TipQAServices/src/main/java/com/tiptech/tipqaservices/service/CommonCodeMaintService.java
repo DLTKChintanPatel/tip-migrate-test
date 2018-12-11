@@ -2172,16 +2172,6 @@ public class CommonCodeMaintService {
         }
         return response;
     }
-
-    public GtCommCritResponseDTO deleteCommonCalibration(GtCommCritRequestDTO req) {
-        GtCommCritResponseDTO response = new GtCommCritResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtCommCrit gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
-        if (gtCommCrit != null) {
-            gtCommCritDAO.deleteCommonCalibration(gtCommCrit);
-        }
-        return response;
-    }
     
     // GtCommToCrit Services
     public GtCommToCritResponseListDTO getCommonRelation(GtCommToCritRequestDTO req){

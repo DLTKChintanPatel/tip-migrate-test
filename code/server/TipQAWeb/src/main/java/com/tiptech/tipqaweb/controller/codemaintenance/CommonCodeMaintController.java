@@ -1802,20 +1802,6 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
-    @RequestMapping(value = "/cm/deleteCommonCalibration", method = RequestMethod.PUT)
-    public  GtCommCritResponseDTO deleteCommonCalibration(@RequestBody GtCommCritRequestDTO request) {
-         GtCommCritResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.deleteCommonCalibration(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new  GtCommCritResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
 
     @RequestMapping(value = "/cm/getCommonRelation", method = RequestMethod.PUT)
     public GtCommToCritResponseListDTO getCommonRelation(@RequestBody GtCommToCritRequestDTO req) {
