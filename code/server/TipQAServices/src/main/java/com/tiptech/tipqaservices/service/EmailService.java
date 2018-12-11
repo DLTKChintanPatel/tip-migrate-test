@@ -1,4 +1,4 @@
-// LINT_TAG 1FA65C1E06ABFB757EC14C28C1C4F7FE1287E64491B451EF840BF818AE751708
+// LINT_TAG EA63358E28AE5E66B6C443023D4FAF49CFE59EAE6D2E7A85C3C28E5B6880D3BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,7 +78,7 @@ public class EmailService {
         List<ApprovalGroupToLoginDTO> approvalGroupToLogins;
         // key functionality from TSharedData.RecordEmailInfo that was missed.. 
         //  Don't send emails to ourselves, we already know we processed the record
-        if (whoResp.equals(loginId)) {
+        if (whoResp.equals(loginId)  && !"SPC".equalsIgnoreCase(module)) {
             return;
         }
             
@@ -202,6 +202,8 @@ public class EmailService {
            messageText = generateSiEmailText(documentNumber, memoText, whoResp, whoRespFormattedName, whoRespEmail, loginId, whoByFormattedName, whoByEmail, dateResponseDue); 
         } else if ( "AM".equalsIgnoreCase(module) ) {
            messageText = generateAmEmailText(documentNumber, whoResp, whoRespFormattedName, whoRespEmail, loginId, whoByFormattedName, whoByEmail);
+        } else if ( "SPC".equalsIgnoreCase(module) ) {
+            messageText = generateSpcEmailText(documentNumber, status, businessUnit, loginId, whoByFormattedName, whoByEmail);
         }
         
         
@@ -405,5 +407,86 @@ public class EmailService {
         
         return emailText.toString();
         
+    }
+
+    private String generateSpcEmailText(String documentNumber, String status, String businessUnit, 
+                                        String loginId, String whoByFormattedName,
+                                        String whoByEmail ) throws SQLException{
+        StringBuffer sb = new StringBuffer(512);
+        
+        String[] documentParts = documentNumber.split(" ");
+        
+        sb.append("SPC criterion ");
+        sb.append(documentParts[0]);
+        sb.append(" and SPC session ");
+        sb.append(documentParts[1]);
+        sb.append(" in Business Unit ");
+        sb.append(businessUnit);
+        sb.append(" had the following control failures in response to data point(s) entered by ");
+        sb.append(loginId);
+        sb.append(" ( ");
+        sb.append(whoByFormattedName);
+        
+        if (!StringHelper.isNullorEmpty(whoByEmail)) {
+            sb.append(" - ");
+            sb.append(whoByEmail);
+        }        
+        
+        sb.append(" )  on ");
+        sb.append(dateUtils.getCurrentDBDate().toString());
+        sb.append(": ");
+        
+        String[] events = status.split(" ");
+        
+        for(int i = 0; i < events.length; i++) {
+            if("WECO_1_OUTSIDE_ZONE_A".equals(events[i])) {
+                sb.append("1 point outside Zone A");
+                break;
+            }
+        }
+        for(int i = 0; i < events.length; i++) {
+            if("WECO_2_OF_3_SUCC_IN_ZONE_A".equals(events[i])) {
+                sb.append("2 out of 3 successive points in or beyond Zone A");
+                break;
+            }
+        }
+        for(int i = 0; i < events.length; i++) {
+            if("WECO_4_OF_5_SUCC_IN_ZONE_B".equals(events[i])) {
+                sb.append("4 out of 5 successive points in or beyond Zone B");
+                break;
+            }
+        }
+        for(int i = 0; i < events.length; i++) {
+            if("WECO_8_SUCC_IN_ZONE_C".equals(events[i])) {
+                sb.append("8 successive points on one side of Zone C");
+                break;
+            }
+        }
+        for(int i = 0; i < events.length; i++) {
+            if("WECO_6_CONS_TREND".equals(events[i])) {
+                sb.append("6 consecutive points trending up or down");
+                break;
+            }
+        }
+        for(int i = 0; i < events.length; i++) {
+            if("WECO_14_CONS_ALT".equals(events[i])) {
+                sb.append("14 consecutive points on alternating sides");
+                break;
+            }
+        }
+        for(int i = 0; i < events.length; i++) {
+            if("WECO_8_CONS_NOT_IN_ZONE_C".equals(events[i])) {
+                sb.append("8 consecutive points not in Zone C");
+                break;
+            }
+        }
+        for(int i = 0; i < events.length; i++) {
+            if("WECO_15_CONS_IN_ZONE_C".equals(events[i])) {
+                sb.append("15 consecutive points in Zone C");
+                break;
+            }
+        }
+        
+        return sb.toString();
     }
 }
