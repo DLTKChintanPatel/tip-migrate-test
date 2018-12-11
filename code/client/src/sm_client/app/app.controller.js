@@ -1,4 +1,4 @@
-// LINT_TAG ABFB6BF3D1C3FD166D89C601E25A92577B4DB943EDBFC864A7BE8CA6E60C528F
+// LINT_TAG 99F1E2D158AE6393E8A223A437C0CE9C1532AD6B71401CA8332C8C47FF0B52AE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2099,7 +2099,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true, //this.userCanViewPage('SPCfrmSpcSetup481'),
                                         "name": "SPC Past Result",
-                                        "url": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails"
+                                        "url": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery"
                                         //"accessType": this.userData.menuAccessMap["SPCfrmSpcSetup481"] ? this.userData.menuAccessMap["SPCfrmSpcSetup481"].accessType : "N"
                                     }
                                 ]
