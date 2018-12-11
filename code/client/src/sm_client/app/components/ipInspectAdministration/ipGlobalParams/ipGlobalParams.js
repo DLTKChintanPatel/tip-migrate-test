@@ -1,4 +1,4 @@
-// LINT_TAG 474C341A5FB69F466E4FB82518F6F5996C28F580CBA8677579A05556729A80BB
+// LINT_TAG EF3E58DCC5AC9C4C0AC1A60454E6C32726C7C7B5509CE72663C77570D71000C4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -23,7 +23,6 @@ import 'angular-ui-sortable';
 let ipGlobalParams = angular.module('app.ipglobalparams', [
     'ui.router',
     'ui.bootstrap',
-    // ipGlobalParamsQuery.name,
     ipGlobalParamsActivation.name,
     ipGlobalParamsHistory.name,
     ipGlobalParamsAutoSampling.name,

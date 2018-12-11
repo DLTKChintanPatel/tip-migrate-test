@@ -1,4 +1,4 @@
-// LINT_TAG 5D84E80D58D434501CB9E53218691BDD59E9C7B9ABFB59DD407871CED01B710
+// LINT_TAG 7CB749A5C0B4FBCD66428821EF73F8D17B8D5788E8FC83709ACC4D50CD08FFE0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1680,6 +1680,17 @@ class AppController extends ComponentController {
                             }
                         ]
                     },
+                    {
+                        "menuName": lang.SET_UP,
+                        "ul": [{
+                            "li": [{
+                                "isVisible": this.userCanViewPage('IPfrmIpSetup478') && this.userData.businessUnitObj.buIsMasterBu =='F',
+                                "name": lang.IP_GLOBAL_SETUP_PARAMS,
+                                "url": "app.ipglobalparams.ipglobalparamshistory",
+                                "accessType": this.userData.menuAccessMap.IPfrmIpSetup478 ? this.userData.menuAccessMap.IPfrmIpSetup478.accessType : "N"
+                            }, ]
+                        }]
+                    }
                 ]
             }
         };
@@ -1945,7 +1956,13 @@ class AppController extends ComponentController {
                                 "name": lang.IP_GLOBAL_SETUP_PARAMS,
                                 "url": "app.ipglobalparams.ipglobalparamshistory",
                                 "accessType": this.userData.menuAccessMap.IPfrmIpSetup478 ? this.userData.menuAccessMap.IPfrmIpSetup478.accessType : "N"
-                            }, ]
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('IPfrmIpType478') && this.userData.businessUnitObj.buIsMasterBu =='F',
+                                "name": lang.IP_TYPE_PARAMS,
+                                "url": "app.iptypeparams.iptypeparamslist",
+                                "accessType": this.userData.menuAccessMap.IPfrmIpType478 ? this.userData.menuAccessMap.IPfrmIpType478.accessType : "N"
+                            },]
                         }]
                     }
                 ]

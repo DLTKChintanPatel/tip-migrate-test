@@ -1,4 +1,4 @@
-// LINT_TAG 11FAF70035ECB12CF7E47CC1BF430F1B561BE51BEB81CCFB00355B1287F5FDBE
+// LINT_TAG 85486A24EDD8D33ACE38CF3CEB0CF27030063A840F7172E8936B802E88A7DBDC
 'use strict';
 
 class Enums {
@@ -79,6 +79,8 @@ class Enums {
         this.FAI_LIST_GRID_GENERIC_NAME = 'failist';
         this.IP_SETUP_HISTORY_LIST_GRID_CONTAINER = "ipSetupHistoryListGridContainer";
         this.IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME = "ipSetupHistoryListGridGenericName";
+        this.IP_SETUP_TYPE_LIST_GRID_CONTAINER = "ipTypeSetupListGridContainer";
+        this.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME = "ipTypeSetupListGridGenericName";
 
         //TC grids
         this.TC_LIST_GRID_CONTAINER = 'tcGridContainer';

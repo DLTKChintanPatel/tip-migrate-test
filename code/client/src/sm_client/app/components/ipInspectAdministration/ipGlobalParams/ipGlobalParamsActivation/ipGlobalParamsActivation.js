@@ -1,4 +1,4 @@
-// LINT_TAG ABA2C48B45B35CDDBE603995E634639639CBE55557B872AE899A122EDEACB4A7
+// LINT_TAG 67D12281DB2BEF332D9EA13A74D8F3CF306DA03C4A2F9B8DD0CD4E31816EEE50
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -20,9 +20,6 @@ let ipGlobalParamsActivation = angular.module('ipGlobalParamsActivation', [
             .state('app.ipglobalparams.ipglobalparamsactivation', {
                 url: '/ipglobalparamsactivation',
                 template: '<ipglobalparamsactivation></ipglobalparamsactivation>',
-                params: {
-                    accessType : null, 
-                },
             });
     })
 .directive('ipglobalparamsactivation', ipGlobalParamsActivationComponent)
