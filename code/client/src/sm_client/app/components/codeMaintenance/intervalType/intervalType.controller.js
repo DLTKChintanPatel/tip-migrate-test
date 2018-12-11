@@ -1,4 +1,4 @@
-// LINT_TAG 736CE68F9169CD6B961D1B682A704A78352DE8A021955D94EBE0AE88FA6DCA9
+// LINT_TAG FCB53DAB6A853E6E9302B7C2ECB55A4AC7DBD23067DAEB9F430C9899F002D381
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -14,25 +14,25 @@ class IntervalTypeController extends CodeMaintenanceController {
         this.intervalTypeService = intervaltypeservice;
         this.vari = this.dataService.returnLanguage();
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
+        if (!this.vari) {
+            this.initLanguage($timeout);
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
-        $scope.$on('UPDATE_LANG', function ( ) {
+        $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
         });
-        $scope.$on('tip:logout', ( ) => {
+        $scope.$on('tip:logout', () => {
             $log.info("OperationCodeController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -44,134 +44,149 @@ class IntervalTypeController extends CodeMaintenanceController {
 
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
+    saveData(record) {
 
         let params = {
             isNew: this.domain.newRecord,
-            assetRecord: record,
-            businessUnit: this.userData.businessUnit
-        }
+            businessUnit: this.userData.businessUnit,
+            intervalType: record.intervalType,
+            intervalDesc: record.intervalDesc,
+            status: "A",
+            alwInterQtyCheckInUpdate : record.alwInterQtyCheckInUpdate == true ? "T" : "F",
+            alwInterQtyPmUpdate : record.alwInterQtyPmUpdate == true ? "T" : "F"
 
-        this.saveUpdateIntervalType( params )
-            .then( data => {
-                $log.info( 'saveUpdateIntervalType: ', data );
-                if ( data.message ) {
+            
+        }
+            this.saveUpdateIntervalType(params)
+            .then(data => {
+                $log.info('saveUpdateIntervalType: ', data);
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIntervalType').modal('show');
+                    angular.element('#warningMessIntervalTypeFormView').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.assetRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    if (this.domain.newRecord == true) {
+                        this.domain.originalGridData.push(params);
+                        this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].intervalDesc   = data.intervalDesc;
                     }
+                    this.domain.currentSelectedRecord.intervalType = data.intervalType;
+                    this.domain.currentSelectedRecord.intervalDesc = data.intervalDesc;
+                    
+                    this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate = data.alwInterQtyCheckInUpdate == "T" ? true : false;
+                    this.domain.currentSelectedRecord.alwInterQtyPmUpdate = data.alwInterQtyPmUpdate == "T" ? true : false;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-            } );
-        
+
+            });
+
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
+
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
+    deleteSegment() {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            intervalType: this.domain.currentSelectedRecord.intervalType,
+            intervalDesc: this.domain.currentSelectedRecord.intervalDesc,
+            status: "I",
+            alwInterQtyCheckInUpdate : this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
+            alwInterQtyPmUpdate : this.domain.currentSelectedRecord.alwInterQtyPmUpdate
         }
-        params.assetRecord.RStatus = "I";
 
-        this.saveUpdateIntervalType( params )
-            .then( data => {
-                $log.info( 'saveUpdateIntervalType: ', data );
-                if ( data.message ) {
+        this.deleteIntervalType(params)
+            .then(data => {
+                $log.info('deleteIntervalType: ', data);
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIntervalType').modal('show');
+                    angular.element('#warningMessIntervalTypeFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
                 }
-            } );
+            });
     }
 
-    reactivateSegment(){
+    reactivateSegment() {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            intervalType: this.domain.currentSelectedRecord.intervalType,
+            intervalDesc: this.domain.currentSelectedRecord.intervalDesc,
+            status: "A",
+            alwInterQtyCheckInUpdate : this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
+            alwInterQtyPmUpdate : this.domain.currentSelectedRecord.alwInterQtyPmUpdate
         }
-        params.assetRecord.RStatus = "A";
-
-        this.saveUpdateIntervalType( params )
-            .then( data => {
-                $log.info( 'saveUpdateIntervalType: ', data );
-                if ( data.data.message ) {
+        this.deleteIntervalType(params)
+            .then(data => {
+                $log.info('deleteIntervalType: ', data);
+                if (1 === 0) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIntervalType').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
                 }
-            } );
+            });
     }
 
     prevRecord() {
@@ -207,24 +222,24 @@ class IntervalTypeController extends CodeMaintenanceController {
         this.segmentScope.$broadcast('RECORD_CHANGED');
     }
 
-    allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    allowPrev() {
+        return (this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true : false;
     }
 
-    allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+    allowNext() {
+        return (this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.originalGridData.length - 1)) ? true : false;
     }
 
-    navToListTab(){
-        this.$state.go('app.codemaintenance.intervaltypelist');
+    navToListTab() {
+        this.$state.go('app.codemaintenance.intervaltype.intervaltypelist');
     }
 
-    navToQueryTab(){
-        this.$state.go('app.codemaintenance.intervaltypequery');
+    navToQueryTab() {
+        this.$state.go('app.codemaintenance.intervaltype.intervaltypequery');
     }
 
-    navToFormViewTab(){
-        this.$state.go('app.codemaintenance.intervaltypeformview');
+    navToFormViewTab() {
+        this.$state.go('app.codemaintenance.intervaltype.intervaltypeformview');
     }
 
     convertCheckbox(value) {
@@ -239,6 +254,10 @@ class IntervalTypeController extends CodeMaintenanceController {
 
     saveUpdateIntervalType(params) {
         return this.dataService.saveUpdateIntervalType(params).then(result => result.data);
+    }
+
+    deleteIntervalType(params) {
+        return this.dataService.deleteIntervalType(params).then(result => result.data);
     }
 }
 

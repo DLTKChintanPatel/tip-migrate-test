@@ -1,4 +1,4 @@
-// LINT_TAG 2BAE7A984B57E1D95CB393E43F7DFADF6B04FB4FD1864FB44F21A1511DA6B53A
+// LINT_TAG A22B17CBAF4956FBD30523CC8D23FB6DFA59664944A9DA1E4FA406C4FD04FCDC
 'use strict';
 import ProcedureCodeController from '../procedureCode.controller'
 
@@ -23,12 +23,8 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+                appliesToCalibration: this.domain.queryData.appliesToCalibration,
+                appliesToPm: this.domain.queryData.appliesToPm               
             }
         }
 
@@ -38,12 +34,12 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.procedureCode && self.record.procedureCode != ""){
+            if(self.record.commRefNum && self.record.commRefNum != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].PROCEDURE_CODE;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#procedureCode').focus(); }, 500);
+                    setTimeout(() => { $('#commRefNum').focus(); }, 500);
                 }
                 angular.element('#warningMessProcedureCodeFormView').modal('show');
             }
@@ -55,12 +51,9 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+                appliesToCalibration: 'F',
+                appliesToPm: 'F'
+                
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -71,7 +64,7 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#warningMessProcedureCodeFormView').modal('show');
+                angular.element('#warningMessprocedureCodeFormView').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error

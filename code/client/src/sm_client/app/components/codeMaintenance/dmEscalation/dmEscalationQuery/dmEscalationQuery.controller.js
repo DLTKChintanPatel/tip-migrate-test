@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import dmEscalationController from '../dmEscalation.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
+import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 
 class dmEscalationQueryController extends dmEscalationController {
     constructor(dmEscalationQueryService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout) {
@@ -17,7 +18,7 @@ class dmEscalationQueryController extends dmEscalationController {
         this.domain.escalationDataEdited = false;
         this.domain.disabledNavigationBar = false;
         this.queryData = [];
-        this.queryData.selectedStatus = ["NEW","SPR","WCA","WPD","WD","WA","WCL"];
+        this.queryData.selectedStatus = ["WE","WA","WR","REL"];
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         var self = this;
@@ -105,13 +106,25 @@ class dmEscalationQueryController extends dmEscalationController {
         angular.element('#nonconformanceQuery').modal('hide');
         this.queryData.ncnumber = rowData.ncnumber;
     }
+    openDepartmentFindForm() {
+        angular.element( '#departmentQuery' ).modal( 'show' );
+        openDepartmentFindForm( this );
+    }
 
+    departmentFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#departmentQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].deptNumber) {
+            this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNumber;
+            this.domain.currentBusinessUnitDetail.deptNumDescription = selectedRow[0].deptName;
+            this.currentBusinessUnitDataChanged();
+        }
+    }
 
     //Find Form End
 
     selectAllOpenStatus(){
         if(!this.allOpenStatusSelected){
-            this.queryData.selectedStatus = ["WE","WA","WR","REL","OBS","VD"];
+            this.queryData.selectedStatus = ["WE","WA","WR","REL"];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         }else{

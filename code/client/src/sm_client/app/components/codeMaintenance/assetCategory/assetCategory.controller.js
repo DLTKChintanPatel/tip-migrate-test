@@ -75,7 +75,7 @@ class AssetCategoryController extends CodeMaintenanceController {
                     }
                     this.domain.currentSelectedRecord.category = data.category;
                     this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
-                     this.domain.viewOnly = true;
+                     //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }

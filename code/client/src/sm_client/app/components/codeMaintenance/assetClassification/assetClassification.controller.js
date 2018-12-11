@@ -73,7 +73,7 @@ class AssetClassificationController extends CodeMaintenanceController {
                     }
                     this.domain.currentSelectedRecord.toolClass = data.toolClass;
                     this.domain.currentSelectedRecord.toolClassDesc = data.toolClassDesc;
-                     this.domain.viewOnly = true;
+                     //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }

@@ -67,17 +67,18 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
                     angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');
                 } else {
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push(data.fedSupplyClass);
-                        this.domain.originalGridData.push(data.fedSupplyClassDesc);
+                        this.domain.originalGridData.push( params );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+
+                        this.domain.currentSelectedRecord.fedSupplyClass = data.fedSupplyClass;
+                        this.domain.currentSelectedRecord.fedSupplyClassDesc = data.fedSupplyClassDesc;
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex].fedSupplyClass   = data.fedSupplyClass;
+                       // this.domain.originalGridData[this.domain.currentRecordIndex].fedSupplyClass   = data.fedSupplyClass;
                         this.domain.originalGridData[this.domain.currentRecordIndex].fedSupplyClassDesc   = data.fedSupplyClassDesc;
                     }
 
-                    this.domain.currentSelectedRecord.fedSupplyClass = data.fedSupplyClass;
-                    this.domain.currentSelectedRecord.fedSupplyClassDesc = data.fedSupplyClassDesc;
-                     this.domain.viewOnly = true;
+                  
+                    // this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }

@@ -4753,7 +4753,7 @@ class DataService {
         return this.doPut('ri/getRiSetupVersion', params);
     }
 
-    saveOrUpdateAssetStatus(params) {
+    saveUpdateAssetStatus(params) {
         return this.doPut('cm/saveOrUpdateAssetStatusQueryScreen', params);
     }
 
@@ -4843,7 +4843,7 @@ class DataService {
     listIntervalType(params) {
         return this.doPut("cm/getIntervalType", params);
     }
-    saveOrUpdateIntervalType(params) {
+    saveUpdateIntervalType(params) {
         return this.doPut("cm/saveOrUpdateIntervalType", params);
     }
 
@@ -4854,7 +4854,7 @@ class DataService {
     listProcedureCode(params) {
         return this.doPut("cm/getProcedureCode", params);
     }
-    saveOrUpdateProcedureCode(params) {
+    saveUpdateProcedureCode(params) {
         return this.doPut("cm/saveOrUpdateProcedureCode", params);
     }
 

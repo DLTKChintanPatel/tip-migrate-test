@@ -143,7 +143,7 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
             {
                 "alignment":    'center',
                 "dataField":    'ncProject',
-                "caption":      lang.DM_CATEGORY_CODE,
+                "caption":      lang.DM_TYPE_CODE,
                 "cssClass":     'readonly'
             },
             {

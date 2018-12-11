@@ -1,29 +1,28 @@
-// LINT_TAG FE2DAE74555C38263E5795C60854501502E4309AE20E658A513D5F95F6E3E7DD
+// LINT_TAG 38CADE6D66FFE41CE42B481A5C95514C7D2CAAE310DC170C798AB9AB1CCE9D93
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import 'angular-sanitize';
 import dmTypeActivationComponent from './dmTypeActivation.component';
 import dmTypeActivationService from './dmTypeActivation.svc';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
 
-let dmtypeactivation = angular.module( 'dmtypeactivation', [
-    'ui.router',
-    'ui.bootstrap'
-] )
-    .config( ( $stateProvider, $urlRouterProvider )=>{
-        $urlRouterProvider.otherwise( '/' );
+let dmTypeActivationModule = angular.module('app.dmtype.dmtypeactivation', [
+	'ui.router', 'ui.bootstrap'
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state( 'app.dmtype.dmtypeactivation', {
-                //"abstract": true,
-                "url":      '/dmtypeactivation',
-                "template": '<dmtypeactivation></dmtypeactivation>',
-                "params": {
-                    "focus": null
-                }
-            } );
-    } )
-    .directive( 'dmtypeactivation', dmTypeActivationComponent )
-    .factory( 'dmTypeActivationService', dmTypeActivationService.factory );
-export default dmtypeactivation;
+            .state('app.dmtype.dmtypeactivation', {
+                url: '/dmtypeactivation',
+                template: '<dmtypeactivation></dmtypeactivation>'
+            });
+    })
+    .directive('dmtypeactivation', dmTypeActivationComponent)
+    .factory('dmTypeActivationService', dmTypeActivationService.factory);
+
+export default dmTypeActivationModule;

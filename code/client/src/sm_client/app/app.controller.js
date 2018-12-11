@@ -2419,18 +2419,24 @@ class AppController extends ComponentController {
                     },
                     {
                         "menuName": lang.SET_UP,
-                        "li": [
+                        "ul": [
                             {
-                                "isVisible": true,//TODO: need to update
-                                "name": lang.DM_TYPE,
-                                "url": "app.dmtype.dmtypelist"//TODO: need to update
-                            },
-                            {
-                                "isVisible": true,//TODO: need to update
-                                "name": lang.HEADER_PAGE_SETUP,
-                                "url": ""//TODO: need to update
+                                //"name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.DM_TYPE,
+                                        "url": "app.dmtype.dmtypelist"//TODO: need to update
+                                    },
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.HEADER_PAGE_SETUP,
+                                        "url": ""//TODO: need to update
+                                    }
+                                ]
                             }
                         ]
+                        
                     }
                 ]
             }
@@ -2856,7 +2862,56 @@ class AppController extends ComponentController {
                     {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
+                            {
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.SPECIFIC_CALIBRATION, 
+                                        "url": "app.specificcalibration.specificcalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    } ,
+                                ]
+                            },
+                            {
+                                "name": lang.GENERAL
+                            },
                             
+                            {
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.SPECIFIC_CALIBRATION_PM_CRITERIA, 
+                                        "url": "app.specificcalibration.specificcalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    } ,
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.COMMON_CALIBRATION_PM_CRITERIA, 
+                                        "url": "app.commoncalibration.commoncalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    } ,
+                                ]
+                            },
+                            {
+                                "name": lang.SETUP,
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.GT_SETUP_ASSET_FAMILY, 
+                                        "url": "app.specificcalibration.specificcalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    } ,
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.GT_TYPE, 
+                                        "url": "app.commoncalibration.commoncalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    } ,
+                                ]
+                            },
+                                                  
                             {
                             "name": lang.CODE_MAINTENANCE,
                             "li": [

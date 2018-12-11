@@ -75,7 +75,7 @@ class AssetLimitationController extends CodeMaintenanceController {
                     }
                     this.domain.currentSelectedRecord.toolLimitationCode = data.toolLimitationCode;
                     this.domain.currentSelectedRecord.toolLimitationDesc = data.toolLimitationDesc;
-                     this.domain.viewOnly = true;
+                    // this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }

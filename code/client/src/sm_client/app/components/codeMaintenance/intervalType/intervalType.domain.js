@@ -1,4 +1,4 @@
-// LINT_TAG 9D944290317FF88F0A7AB26CEB37878E587880708DEC3C2A91AACBE2C1AC8519
+// LINT_TAG 1679B104668B90DCEEAE600260F36F391FCAFE8EBA91FA86873445BB372E1F20
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,7 @@ class IntervalTypeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentSelectedRecord = [];
     }
 
     createRecord(){

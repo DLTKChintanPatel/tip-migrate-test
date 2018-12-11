@@ -2,17 +2,18 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_STATUS}}">{{vm.vari[0].ASSET_STATUS}}</label><span class="red-color" ng-hide="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true">*</span>
-                <input type="text" maxlength="10" id="procedureCode" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.procedureCode" ng-change="vm.domain.recordIsEdited()" capitalize="true">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}">{{vm.vari[0].PROCEDURE_CODE}}</label>
+                <input type="text" maxlength="10" id="commRefNum" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
+                class="form-control" ng-model="vm.record.commRefNum" ng-change="vm.domain.recordIsEdited()" capitalize="true">
             </div>
         </div>
     </div>
-    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
+    <fieldset ng-disabled="vm.domain.currentSelectedRecord.status == 'I'">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="60" class="form-control" ng-model="vm.record.factoryDesc" ng-change="vm.domain.recordIsEdited()">
+                    <input type="text" maxlength="60" class="form-control" ng-model="vm.record.commDesc" ng-change="vm.domain.recordIsEdited()" id="commDesc">
                 </div>
             </div>
         </div>
@@ -25,125 +26,26 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-md-6 col-sm-12">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_RECORD}}">{{vm.vari[0].PREVENT_RECORD}}</label>                    
-                    <div class="col-xs-12 col-sm-12 col-md-12">
-                        <div class="row equal-margin form-group-checkbox">
-                            <div id="usestarndardtools" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.usestarndardtools"></div>&nbsp;
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].USE_STANDARD_TOOL_ON_INSPECTION}}">{{vm.vari[0].USE_STANDARD_TOOL_ON_INSPECTION}}</label>                           
-                        </div>
-                        <div class="row equal-margin form-group-checkbox">
-                            <div id="preventtransactioncheckout" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.preventtransactioncheckout"></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}">{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
             <div class="col-xs-12 col-sm-6 col-md-6 mb10">
                 <fieldset class="scheduler-border form-group">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RECALCULATED_CALIBRATION_DUE_DATE}}">{{vm.vari[0].RECALCULATED_CALIBRATION_DUE_DATE}}</legend>
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</legend>
                     <div class="row">
                         <div class="col-xs-12 col-sm-12  col-md-12">
                             <div class="equal-margin form-group-checkbox pl10">
-                                <!-- <div class="col-md-8">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}">{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
-                                </div>
-                                <div class="col-md-1">
-                                    <div id="" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.outbyemployeetrans"></div>
-                                </div> -->
-
-                                <div id="outbyemployeetrans" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.outbyemployeetrans"></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}">{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
+                                <div id="appliesToCalibration" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCalibration" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION}}">{{vm.vari[0].CALIBRATION}}</label>
                             </div>
                             <div class="equal-margin form-group-checkbox pl10">
-                                <div id="outotsuppliertrans" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.outotsuppliertrans"></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}">{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>                              
-                            </div>
-                            <div class="equal-margin form-group-checkbox pl10">
-                                    <div id="transferouttrans" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.transferouttrans"></div>&nbsp;<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANSFER_OUT_TRANSACTION}}">{{vm.vari[0].TRANSFER_OUT_TRANSACTION}}</label>
-                                
+                                <div id="appliesToPm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToPm" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENTIVE_MAINTENANCE}}">{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>                              
                             </div>
                         </div>
                     </div>
                 </fieldset>
             </div>
         </div>
-        <div class="row">
-            <div class="col-xs-12 col-sm-6 col-md-6">
-                <div class="equal-margin form-group-checkbox pl10">
-                        <div id="" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.filterassetwithstatus"></div>&nbsp;
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}">{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}</label>
-                  
-                </div>
-            </div>
-        </div>
-        <!-- <div class="row">
-            <div class="col-xs-12 col-sm-6 col-md-4">
-                <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
-                    <div class="row">
-                        <div class="col-xs-12 col-sm-12 col-md-12">
-                            <div class="row equal-margin has-feedback">
-                                <div class="col-md-1 col-sm-1">
-                                    <label>AM</label>
-                                </div>
-                                <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToAm"/>
-                                </div>
-                            </div>
-                            <div class="row equal-margin has-feedback">
-                                <div class="col-md-1 col-sm-1">
-                                    <label>CA</label>
-                                </div>
-                                <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCa"/>
-                                </div>
-                            </div>
-                            <div class="row equal-margin has-feedback">
-                                <div class="col-md-1 col-sm-1">
-                                    <label>DM</label>
-                                </div>
-                                <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToDm"/>
-                                </div>
-                            </div>
-                            <div class="row equal-margin has-feedback">
-                                <div class="col-md-1 col-sm-1">
-                                    <label>IP</label>
-                                </div>
-                                <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToIp"/>
-                                </div>
-                            </div>
-                            <div class="row equal-margin has-feedback">
-                                <div class="col-md-1 col-sm-1">
-                                    <label>NC</label>
-                                </div>
-                                <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToNc"/>
-                                </div>
-                            </div>
-                            <div class="row equal-margin has-feedback">
-                                <div class="col-md-1 col-sm-1">
-                                    <label>RI</label>
-                                </div>
-                                <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToRi"/>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </fieldset>
-            </div>
-        </div> -->
     </fieldset>
 </div>
-
 <div class="modal" id="warningMessprocedureCodeFormView" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">

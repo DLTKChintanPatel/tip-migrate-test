@@ -1,25 +1,26 @@
+// LINT_TAG BB50A171EF0B9F3BE9B8DE7952E75F1926EA8DA447C4813288E367CE44B3533B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import 'angular-sanitize';
 import dmTypeIntegrationComponent from './dmTypeIntegration.component';
-import dmTypeIntegrationService from './dmTypeIntegration.svc';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
 
-let dmtypeintegration = angular.module( 'dmtypeintegration', [
-    'ui.router',
-    'ui.bootstrap'
-] )
-    .config( ( $stateProvider, $urlRouterProvider )=>{
-        $urlRouterProvider.otherwise( '/' );
+let dmTypeIntegrationModule = angular.module('app.dmtype.dmtypeintegration', [
+	'ui.router', 'ui.bootstrap'
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state( 'app.dmtype.dmtypeintegration', {
-                //"abstract": true,
-                "url":      '/type',
-                "template": '<dmtypeintegration></dmtypeintegration>'
-            } );
-    } )
-    .directive( 'dmtypeintegration', dmTypeIntegrationComponent )
-    .factory( 'dmTypeIntegrationService', dmTypeIntegrationService.factory );
-export default dmtypeintegration;
+            .state('app.dmtype.dmtypeintegration', {
+                url: '/dmtypeintegration',
+                template: '<dmtypeintegration></dmtypeintegration>'
+            });
+    })
+.directive('dmtypeintegration', dmTypeIntegrationComponent);
+
+export default dmTypeIntegrationModule;
