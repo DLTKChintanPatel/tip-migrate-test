@@ -20,6 +20,21 @@ class dmDepartmentToApprovalRelationFormViewService {
                 "dataField":    'asmntOrder',
                 "caption":      lang.ASSIGNMENT_ORDER,
             },
+            {
+                "alignment":    'center',
+                "dataField":    '',
+                "caption":      lang.REVISED_BY,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    '',
+                "caption":      lang.REVISED_DATE,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    '',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+            },
 			{
                 "alignment":    'center',
                 "dataField":    'approvals',

@@ -4,7 +4,7 @@ import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
-import { openNcTaskCodeFindForm } from '../../../common/ncTaskCodeFindForm/ncTaskCodeFindForm.controller';
+import { openDmTaskCodeFindForm } from '../../../common/dmTaskCodeFindForm/dmTaskCodeFindForm.controller';
 
 class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     constructor(dmTaskPlanTemplateResultService, dataService, $state, dmtaskplantemplatedomain, $stateParams, $q, $scope, $compile, $timeout) {
@@ -254,28 +254,28 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     loadTaskCodeTemplateData() {
-        if(this.domain.selectedTemplateName) {
-            let params = {
-                businessUnit: this.userData.businessUnit,
-                templateUlsn: this.domain.selectedTemplateName.templateUlsn
-            }
-            this.dataService.getDMTaskPlanTemplateNameData(params)
-                .then(data => {
-                    $log.info('getDMTaskPlanTemplateNameData: ', data);
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element('#taskCodeDataWarningModal').modal('show');
-                    }
-                    else {
-                        this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
-                        this.templateTaskCodeGridData = data.data.taskPlanTemplateNameData;
-                        getGridInstance(this.gridListContainer).refresh();
-                    }
-                });
-        } else {
-            this.domain.taskPlanTemplateNameData = [];
-            this.templateTaskCodeGridData = [];
-        }
+        // if(this.domain.selectedTemplateName) {
+        //     let params = {
+        //         businessUnit: this.userData.businessUnit,
+        //         templateUlsn: this.domain.selectedTemplateName.templateUlsn
+        //     }
+        //     this.dataService.getDMTaskPlanTemplateNameData(params)
+        //         .then(data => {
+        //             $log.info('getDMTaskPlanTemplateNameData: ', data);
+        //             if (data.data.message) {
+        //                 this.warningMessage = data.data.message;
+        //                 angular.element('#taskCodeDataWarningModal').modal('show');
+        //             }
+        //             else {
+        //                 this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
+        //                 this.templateTaskCodeGridData = data.data.taskPlanTemplateNameData;
+        //                 getGridInstance(this.gridListContainer).refresh();
+        //             }
+        //         });
+        // } else {
+        //     this.domain.taskPlanTemplateNameData = [];
+        //     this.templateTaskCodeGridData = [];
+        // }
     }
 
     addTaskCodeData() {
@@ -503,9 +503,9 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     //Find Form Start
     openTaskCodeFindForm() {
-        angular.element('#taskCodeQuery').modal('show');
+        angular.element('#dmTaskCodeQuery').modal('show');
         this.multiSelectTaskCodeFindForm = true;
-        openNcTaskCodeFindForm(this, true);
+        openDmTaskCodeFindForm(this, true);
     }
 
     openGridTaskCodeFindForm(index) {
@@ -513,13 +513,12 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         this.LocationGridkey = datagrid.getKeyByRowIndex(index);
         //this.gridDataCopyBeforeInserting = angular.copy(this.templateTaskCodeGridData);
         this.oldRecord = this.LocationGridkey;
-
         angular.element('#taskCodeQuery').modal('show');
         this.multiSelectTaskCodeFindForm = true;
-        openNcTaskCodeFindForm(this, false);
+        openDmTaskCodeFindForm(this, false);
     }
 
-    ncTaskCodeFindFormGridClickOK(data) {
+    dmTaskCodeFindFormGridClickOK(data) {
         angular.element('#taskCodeQuery').modal('hide');
         if (this.multiSelectTaskCodeFindForm) {
             this.saveNctaskCodeTemplateData(data);

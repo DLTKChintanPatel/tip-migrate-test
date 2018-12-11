@@ -4899,7 +4899,7 @@ class DataService {
     //DM Task Code
     //query
     getDMTaskCode(params) {
-        return this.doPut(" dm/getDMTaskCode", params);
+        return this.doPut("dm/getDMTaskCode", params);
     }
     //Update
     updateDMTaskCode(params) {
@@ -4935,6 +4935,17 @@ class DataService {
         return this.doPut("gd/deleteGDeptToApprovalRecord", params);
     }
 
+    getGTaskPlanTemplate(params) {
+        return this.doPut("g/getGTaskPlanTemplate", params);
+    }
+
+    SaveOrUpdateGTaskPlanTemplate(params) {
+        return this.doPut("g/SaveOrUpdateGTaskPlanTemplate", params);
+    }
+
+    deleteGTaskPlanTemplateLower(params) {
+        return this.doPut("g/deleteGTaskPlanTemplateLower", params);
+    }
    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

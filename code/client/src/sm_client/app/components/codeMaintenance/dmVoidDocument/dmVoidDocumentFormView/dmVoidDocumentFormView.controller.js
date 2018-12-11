@@ -4,6 +4,7 @@ import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
 import GridController from '../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openDMCategoryFindForm } from '../../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class dmVoidDocumentFormViewController extends dmVoidDocumentController {
