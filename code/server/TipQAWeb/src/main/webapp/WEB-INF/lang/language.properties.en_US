@@ -6553,3 +6553,5 @@ REQUIRE_A_SUPPLIER_SITE_CODE_TO_BE_ENTERED_WHEN_INIRIATING_AN_AUDIT_ON_THE_AUDIT
 REQUIRE_APPROVAL_OF_AN_AUDIT_PRIOR_TO_COMPLETION = Require Approval of an Audit Prior to Completion
 ONLY_INSERT_CRIT_CAN_DELETE = Only manually inserted criteria may be deleted.
 NO_MEASURE_ROWS_FOUND = No Measurement Rows were found.
+DUPLICATE_SPC_CRITERIA = Duplicate SPC Criteria.
+DUPLICATE_SPC_SESSION = Duplicate SPC Session.

@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.SpcResult;
+import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -14,14 +14,14 @@ import java.util.List;
  *
  * @author rs
  */
-public class SpcResultListResponseDTO extends BaseDTO {
-    private List<SpcResult> spcResultList;
+public class SpcCriteriaListResponseDTO extends BaseDTO {
+    private List<SpcCriteria> spcCriteriaList;
 
-    public List<SpcResult> getSpcResultList() {
-        return spcResultList;
+    public List<SpcCriteria> getSpcCriteriaList() {
+        return spcCriteriaList;
     }
 
-    public void setSpcResultList(List<SpcResult> spcResultList) {
-        this.spcResultList = spcResultList;
+    public void setSpcCriteriaList(List<SpcCriteria> spcCriteriaList) {
+        this.spcCriteriaList = spcCriteriaList;
     }
 }
