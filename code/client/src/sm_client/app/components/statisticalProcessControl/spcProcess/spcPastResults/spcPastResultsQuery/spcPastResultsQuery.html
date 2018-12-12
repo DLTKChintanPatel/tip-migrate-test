@@ -5,7 +5,7 @@
                 <div class="col-sm-3 text-right">
                     <label>{{vm.vari[0].SPC_SESSION}}</label>
                 </div>
-                <div class="col-sm-9">
+                <div class="col-sm-2">
                     <input type="number" class="form-control" ng-model="vm.domain.queryData.spcSessionNum" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
                 </div>
             </div>
@@ -13,31 +13,34 @@
                 <div class="col-sm-3 text-right">
                     <label>{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
-                <div class="col-sm-9">
+                <div class="col-sm-9 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.spcSession" capitalize="true">
+                    <span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
                     <label>{{vm.vari[0].RECEIVER_NUMBER}}</label>
                 </div>
-                <div class="col-sm-9">
+                <div class="col-sm-9 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.spcSession">
+                    <span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
                     <label>{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
-                <div class="col-sm-9">
+                <div class="col-sm-9 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.spcSession" capitalize="true">
+                    <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
                     <label>{{vm.vari[0].PART_REVISION}}</label>
                 </div>
-                <div class="col-sm-9">
+                <div class="col-sm-4">
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.spcSession">
                 </div>
             </div>
@@ -45,15 +48,16 @@
                 <div class="col-sm-3 text-right">
                     <label>{{vm.vari[0].OPERATION_CODE}}</label>
                 </div>
-                <div class="col-sm-9">
+                <div class="col-sm-3 has-feedback">
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.spcSession" capitalize="true">
+                    <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
                     <label>{{vm.vari[0].MACHINE_CODE}}</label>
                 </div>
-                <div class="col-sm-9">
+                <div class="col-sm-3">
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.spcSession" capitalize="true">
                 </div>
             </div>
@@ -61,7 +65,7 @@
                 <div class="col-sm-3 text-right">
                     <label>{{vm.vari[0].DATE_OF_SESSION}}</label>
                 </div>
-                <div class="col-sm-9">
+                <div class="col-sm-4">
                     <input type="date" class="form-control" ng-model="vm.domain.queryData.spcSession">
                 </div>
             </div>
@@ -69,7 +73,7 @@
                 <div class="col-sm-3 text-right">
                     <label>{{vm.vari[0].EMPLOYEE}}</label>
                 </div>
-                <div class="col-sm-9">
+                <div class="col-sm-4">
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.spcSession">
                 </div>
             </div>
@@ -77,7 +81,7 @@
                 <div class="col-sm-3 text-right">
                     <label>{{vm.vari[0].OPERATION_CODE}}</label>
                 </div>
-                <div class="col-sm-9">
+                <div class="col-sm-5">
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.spcSession">
                 </div>
             </div>
@@ -85,7 +89,7 @@
                 <div class="col-sm-3 text-right">
                     <label>{{vm.vari[0].STEP_ORDER}}</label>
                 </div>
-                <div class="col-sm-9">
+                <div class="col-sm-3">
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.spcSession">
                 </div>
             </div>
@@ -93,7 +97,7 @@
                 <div class="col-sm-3 text-right">
                     <label>{{vm.vari[0].SUB_STEP_ORDER}}</label>
                 </div>
-                <div class="col-sm-9">
+                <div class="col-sm-3">
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.spcSession">
                 </div>
             </div>
@@ -101,7 +105,7 @@
                 <div class="col-sm-3 text-right">
                     <label>{{vm.vari[0].CRITERIA_CODE}}</label>
                 </div>
-                <div class="col-sm-9">
+                <div class="col-sm-6">
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.spcSession">
                 </div>
             </div>
@@ -117,3 +121,8 @@
         </div>
     </div>
 </div>
+
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>

@@ -1,4 +1,4 @@
-// LINT_TAG E63C98771540E2D26ACD410AE1A06A447111FD529E9CDED2213C9D260033D16B
+// LINT_TAG 35D6238F449579EC72C0D269D1DAB3ED126FF1D1C641960267938B1A78D20098
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller'
@@ -48,14 +48,14 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                 max: 20,
                 constantLines: [
                     {
-                        value: 15,
+                        value: 17,
                         width: 2,
                         dashStyle: 'solid',
                         color: '#ff0000',
                         label: {
                             position: 'outside',
                             horizontalAlignment: 'right',
-                            text: 'UCL' + ' 15'
+                            text: 'UCL' + ' 17'
                         }
                     },
                     {
@@ -66,7 +66,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                         label: {
                             position: 'outside',
                             horizontalAlignment: 'right',
-                            text: 'LCL' + ' -15'
+                            text: 'LCL' + ' -12'
                         }
                     },
                     {
@@ -95,7 +95,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                 {x:1, y:5},
                 {x:2, y:7},
                 {x:3, y:12},
-                {x:4, y:15},
+                {x:4, y:12},
                 {x:5, y:10},
                 {x:6, y:11},
                 {x:7, y:7},
@@ -170,6 +170,85 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                 visible: false
             },
         }
+
+        this.runChart = {
+            dataSource: [
+                {x:-10, y:4},
+                {x:-8, y:9},
+                {x:-6, y:-5},
+                {x:-4, y:7},
+                {x:-2, y:12},
+                {x:0, y:3},
+                {x:2, y:0},
+                {x:4, y:-5},
+                {x:6, y:-2}
+            ],
+            commonSeriesSettings: {
+                argumentField: "x",
+                valueField: "y",
+                type: 'line',
+                hoverMode: "allArgumentPoints",
+                selectionMode: "allArgumentPoints",
+                color: "#00ced1"
+            },
+            commonAxisSettings: {
+                grid: {
+                    visible: true
+                }
+            },
+            title: 'X Bar Chart',
+            series: [
+                {
+                    name: 'YAXIS',
+                    valueField: 'y',
+                    type: 'line'
+                }
+            ],
+            valueAxis: {
+                min: -20,
+                max: 20,
+                constantLines: [
+                    {
+                        value: 17,
+                        width: 2,
+                        dashStyle: 'solid',
+                        color: '#ff0000',
+                        label: {
+                            position: 'outside',
+                            horizontalAlignment: 'right',
+                            text: 'UCL' + ' 17'
+                        }
+                    },
+                    {
+                        value: -12,
+                        width: 2,
+                        dashStyle: 'solid',
+                        color: '#ff0000',
+                        label: {
+                            position: 'outside',
+                            horizontalAlignment: 'right',
+                            text: 'LCL' + ' -12'
+                        }
+                    },
+                    {
+                        value: 2.5,
+                        width: 2,
+                        dashStyle: 'solid',
+                        color: '#00FF00',
+                        label: {
+                            position: 'outside',
+                            horizontalAlignment: 'right',
+                            text: 'X' + ' 2.5'
+                        }
+                    }
+                ]
+            },
+            legend: {
+                verticalAlignment: "bottom",
+                horizontalAlignment: "center",
+                visible: false
+            },
+        };
     }
 }
 
