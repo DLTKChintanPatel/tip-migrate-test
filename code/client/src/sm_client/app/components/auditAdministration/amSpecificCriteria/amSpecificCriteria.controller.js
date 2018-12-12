@@ -1,4 +1,4 @@
-// LINT_TAG DC0F404FCC1C748ED4B46DEFB11062CBB9EB3379D3D4A564E96813379F385158
+// LINT_TAG 63F27B96A9BF163DCA3F14AC96BEF35EC90F97A4B2EDB1E10594564D8AFB53AA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -302,7 +302,7 @@ class AmSpecificCriteriaController extends ComponentController {
     reactivateCrit () {
         $log.info( "reactivateCrit" );
         let params = {
-            "amCriteria": this.domain.modifiedCritRecord,
+            "amCriteria": this.domain.query.active ? this.domain.modifiedCritRecord : this.domain.selectedListRow,
             "businessUnit": this.userData.businessUnit,
             "memoText": this.domain.memoText,
             "memoTextEdited": this.domain.memoTextEdited,
@@ -315,10 +315,24 @@ class AmSpecificCriteriaController extends ComponentController {
                 this.warningMessage = this.vari[0][data.message];
                 angular.element( "#amSpecificCriteriaParentWarningModal" ).modal( "show" );
             } else {
-                // this.domain.criteriaGridData.push( data.critRecord );
-                this.domain.currentGridResults.push( data.amCriteria );
-                this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( data.amCriteria, this.Scope );
+                if (this.domain.query.active) {
+                    this.domain.currentGridResults.push( data.auditCommonCriteria );
+                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                    this.setRecord( data.auditCommonCriteria, this.Scope );
+                } else {
+                    if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
+                        let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.criteriaGridData.splice( rowIndex, 1 );
+                        }
+                    }
+                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
+                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.currentGridResults.splice( rowIndex, 1 );
+                        }
+                    }
+                }
             }
         });
     }

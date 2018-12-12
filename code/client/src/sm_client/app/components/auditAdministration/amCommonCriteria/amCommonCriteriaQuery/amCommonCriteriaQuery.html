@@ -15,13 +15,11 @@
             </div>
             <div class="col-sm-5">
                 <div class="row">
-                        <div class="col-sm-9 col-xs-6"></div>
-                        <div class="col-sm-3 col-xs-6">
-                            <div class="row">
-                                <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
-                                <button class="btn btn-primary" type="button" ng-click="vm.queryOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
-                            </div>
-                        </div>
+                    <div class="pull-right">
+                        <div dx-check-box='{value: true}' ng-model="vm.amcommoncriteriadomain.query.active"></div><label>{{vm.vari[0].ACTIVE}}</label>
+                        <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
+                        <button class="btn btn-primary" type="button" ng-click="vm.queryOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
+                    </div>
                 </div>
             </div>
         </div>

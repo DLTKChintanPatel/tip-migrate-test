@@ -1,4 +1,4 @@
-// LINT_TAG 8C2A7C36179EDCE0BD5F6E8806C0FBF9BA530AB8CE6DD726603A35DDFB53C5EB
+// LINT_TAG 715E902EE2A3C25CFE01509B15970690D0FCF3D1F2D8FBDB365B564BA95A41C3
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -52,8 +52,7 @@ class AmCommonCriteriaQueryController extends AmCommonCriteriaController {
             "businessUnit": this.userData.businessUnit,
             "commonCritCode": this.amcommoncriteriadomain.query.critCode || "",
             "description": this.amcommoncriteriadomain.query.critDesc || "",
-            //"rStatus":  "I", String I or A, Add reactivate button which hits update endpoint with record 
-            
+            "rStatus": this.amcommoncriteriadomain.query.active ? 'A' : 'I'
         };
         this.amCommonCriteriaService.getAmCommonCriteriaList( params ).then( data => {
             if ( data.message ) {

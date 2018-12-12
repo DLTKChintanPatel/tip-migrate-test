@@ -1,4 +1,4 @@
-// LINT_TAG D2CA130D3964BF42D27B8A174C3CB6FB1B3FD62CCFDF57B5B445EDDE12801C61
+// LINT_TAG 4C78272C7CDA1D71E88EDFA529B52E06C39B48BD30D6D6B15DB56BDDF2FB34DD
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -201,16 +201,20 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 targetSequence = targetRowKey.critCodeOrder;
                 var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
                 var moveTo = angular.copy(self.amPartGroupToCommonCritListGridData[targetIndex]);
+                const changedCriterias = [];
                 for (var dataIndex = 0; dataIndex < self.amPartGroupToCommonCritListGridData.length; dataIndex++) {
                     if ((self.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (self.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
                         self.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
+                        changedCriterias.push(self.amPartGroupToCommonCritListGridData[dataIndex]);
                     }
                 }
                 self.amPartGroupToCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
                 self.amPartGroupToCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
+                changedCriterias.push(self.amPartGroupToCommonCritListGridData[targetIndex]);
+                changedCriterias.push(self.amPartGroupToCommonCritListGridData[draggingIndex]);
                 $gridElement.dxDataGrid("instance").refresh();
                 $gridElement.dxDataGrid("instance").repaint();
-                self.saveAMPartGroupToCommonCritData()
+                self.saveAMPartGroupToCommonCritList(changedCriterias)
             }
         });
     }
@@ -262,6 +266,7 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 this.locationGridKey.rStatus = 'A';
                 this.locationGridKey.partGroup = this.domain.getCurrentPartGroupData().partGroup;
             } else {
+                const newCriterias = [];
                 for(let i=0;i<selectedCriterias.length ; i++){
                     let criteriaObj ={
                         critCode: selectedCriterias[i].critCode,
@@ -272,18 +277,22 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                         partGroup: this.domain.getCurrentPartGroupData().partGroup,
                         rStatus: "A"
                     }
-                    this.amPartGroupToCommonCritListGridData.push(criteriaObj)
+                    newCriterias.push(criteriaObj)
                 }
 
-                this.saveAMPartGroupToCommonCritData();
+                this.saveAMPartGroupToCommonCritList(newCriterias);
             }
         }
     }
 
     saveAMPartGroupToCommonCritData(){
+        this.saveAMPartGroupToCommonCritList([this.currentSelectedRecord]);
+    }
+
+    saveAMPartGroupToCommonCritList(criteriaList){
         if(this.amPartGroupToCommonCritListGridData && this.amPartGroupToCommonCritListGridData.length > 0){
             let params = {
-                auditPgrpToCommonCritList: this.amPartGroupToCommonCritListGridData,
+                auditPgrpToCommonCritList: criteriaList,
                 partGroup: this.domain.getCurrentPartGroupData().partGroup,
                 businessUnit: this.userData.businessUnit,
                 parentBusinessUnit: this.userData.masterBusinessUnit,
