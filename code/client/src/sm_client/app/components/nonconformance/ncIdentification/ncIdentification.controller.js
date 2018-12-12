@@ -1,4 +1,4 @@
-// LINT_TAG 5F3FE18496C567C070E908C09EFB5464A6643EB7ED5AC2FD0766A59397F8BAD8
+// LINT_TAG 6F72EDDCD5F5C7EBB0CA2D4DB7FB73D869B126314438C7BCFBCD985657FCEE21
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -38,6 +38,7 @@ class NcIdentificationController extends NonconformanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.ncPwAdmin = this.domain.getPwadmin();
         this.ncIdentificationService = ncIdentificationService;
+        this.ncTypeUpdateListGridContainer = "ncTypeUpdateListGridContainer"
         this.traceGridContainer = "traceGridContainer";
         this.assignGridContainer = "assignGridContainer";
         this.traceByLotGridContainer = 'traceByLotGridContainer';
@@ -4593,6 +4594,55 @@ class NcIdentificationController extends NonconformanceController {
     displayErrorMessage(message) {
         this.warningMessage = message;
         angular.element('#warningMessNcIdent').modal('show');
+    }
+
+    openNcTypeChangeModal() {
+        // let parentScope = this.$scope.$parent.$parent.vm;
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs( this.ncTypeUpdateListGridContainer );
+        let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
+        let modLinkFrom = ""; 
+
+        this.ncIdentificationService.getNcTypeList( modLinkFrom, typeSrClass )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.ncTypeListGridData = data.ncTypeList;
+                    for(let i = 0; i < this.ncTypeListGridData.length; i++) {
+                        if(this.ncTypeListGridData[i].typeCode == this.ncRecord.ncType) {
+                            this.ncTypeListGridData.splice(i, 1);
+                            break;
+                        }
+                    }
+                    angular.element( '#NcTypeChange' ).modal( 'show' );
+                    // this.updateNcType = true;
+                }
+            } );
+    }
+
+    changeDocumentType( confirm ) {
+        angular.element( '#NcTypeChange' ).modal( 'hide' );
+        angular.element( '#warningMessYesNoNcTypeChangeWarning' ).modal( 'hide' );
+        if( confirm ) {
+            let dataGrid = getGridInstance( this.ncTypeUpdateListGridContainer );
+            let selectedRows = dataGrid.getSelectedRowsData( 0 );
+            if ( selectedRows.length > 0 ) {
+                let ncType = selectedRows[0];
+                this.domain.setNcType( ncType );
+                // this.navigateToIdentification( null, true);
+                this.ncRecord.ncnumber = this.ncRecord.ncnumber.replace(this.ncRecord.ncType, ncType.typeCode);
+                this.ncRecord.ncType = ncType.typeCode;
+                this.ncRecord.ncTypeRev = ncType.typeRev;
+                this.ncType = this.domain.getNcType();
+                super.setHeaderInfo(this.ncRecord, this.parentScope);
+                this.dataModified();
+                this.loadUILayout();
+            }
+        } else {
+            this.warningMessage = this.vari[0].NC_TYPE_CHANGE_WARNING;
+            angular.element( '#warningMessYesNoNcTypeChangeWarning' ).modal( 'show' );
+        }
     }
 
     findPartNumberDetails () {

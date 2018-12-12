@@ -1,4 +1,4 @@
-// LINT_TAG A802952FFBC36C3D2204B71B018287A67F7D916E084100083A0C57EBAC19725D
+// LINT_TAG F5579300D275D1C77CFA8918CC64C15FE94D6124FBCB4B4E125F4A994B8CF95E
 'use strict';
 
 class ncIdentificationService {
@@ -40,6 +40,16 @@ class ncIdentificationService {
 
     getWoSerialNumbers ( params ) {
         return this.dataService.getWoSerialNumbers( params ).then( result => result.data );
+    }
+
+    getNcTypeList ( modLinkFrom, typeSrClass ) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "businessUnit": userData.businessUnit,
+            "modLinkFrom":  modLinkFrom,
+            "typeSrClass":  typeSrClass ? typeSrClass : "",
+        };
+        return this.dataService.getNcTypeList( request ).then( result => result.data );
     }
 
     getAssociatedReceiversGridColumns ( lang, $scope, $compile ) {

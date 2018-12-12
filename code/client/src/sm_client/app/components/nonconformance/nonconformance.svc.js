@@ -1,4 +1,4 @@
-// LINT_TAG 10A69761790298AFAFCF5AAC05116D293280FA21D5AEE91E98007E7D09A14801
+// LINT_TAG 86F66EDFE0F25FAC902DAF32D74770ED48D6B55003766D00D3FDD69ED243A4AA
 'use strict';
 
 class NonconformanceService {
@@ -46,27 +46,6 @@ class NonconformanceService {
 
     getSubscriptionIdentifierList(params) {
         return this.dataService.getSubscriptionIdentsForCodeMaintenance(params).then(result => result.data);
-    }
-
-    getNcTypeListGridColumns ( lang ) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'typeCode',
-                "caption":   lang.NC_TYPE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeDesc',
-                "caption":   lang.NC_TYPE_DESCRIPTION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeSrClass',
-                "caption":   lang.TYPE_CLASSIFICATION
-            }
-        ];
-        return columns;
     }
 
     getNcSubscriptionGridColumns ( lang ) {
