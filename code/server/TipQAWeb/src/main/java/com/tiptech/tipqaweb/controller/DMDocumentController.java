@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
@@ -18,9 +19,11 @@ import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import java.util.List;
@@ -158,6 +161,70 @@ public class DMDocumentController {
             response = new ResultDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/getDmVoidDocumentList", method = RequestMethod.PUT)
+    public GEscalationResponseDTO getDmVoidDocumentList(@RequestBody GEscalationDocumentQueryRequestDTO req) throws Exception {
+        GEscalationResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.getDmVoidDocumentList(req);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GEscalationResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/getDmNumberVoidDocumentList", method = RequestMethod.PUT)
+    public GEscalationResponseDTO getDmNumberVoidDocumentList(@RequestBody GEscalationDocumentQueryRequestDTO req) throws Exception {
+        GEscalationResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.getDmNumberVoidDocumentList(req);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GEscalationResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/getDmTypeDocumentList", method = RequestMethod.PUT)
+    public DMTypeRespListResponseDTO getDmTypeDocumentList(@RequestBody DmTypeListRequestDTO req) throws Exception {
+        DMTypeRespListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.getDmTypeDocumentList(req);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DMTypeRespListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/updateDmVoidDocument", method = RequestMethod.PUT)
+    public ResultDTO updateDmVoidDocument(@RequestBody GEscalationDocumentQueryRequestDTO req) throws Exception, Throwable {
+        ResultDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.updateVoidDocument(req);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }
