@@ -1,4 +1,4 @@
-// LINT_TAG 715E902EE2A3C25CFE01509B15970690D0FCF3D1F2D8FBDB365B564BA95A41C3
+// LINT_TAG D91095BE4C6F8A1F99B8ACCC3EED1F177606B9DEFB8898CC489620315B3457FC
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -75,7 +75,8 @@ class AmCommonCriteriaQueryController extends AmCommonCriteriaController {
         this.amcommoncriteriadomain.query = {
             "critCode":          "",
             "description":        "",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "active" : true,
         };
         // this.amcommoncriteriadomain.clear();
     }

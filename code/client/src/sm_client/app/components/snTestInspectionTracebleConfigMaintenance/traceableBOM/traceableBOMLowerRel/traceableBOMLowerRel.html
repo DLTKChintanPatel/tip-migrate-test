@@ -12,12 +12,12 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-danger" ng-attr-title="{{vm.vari[0].CANCEL}}" 
+                <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].CANCEL}}" 
                     ng-disabled="(!vm.domain.lowerRelDataEdited || vm.domain.isScreenReadOnly  || vm.traceableOnly)"
                     ng-click="vm.cancelModification()">
                     {{ vm.vari[0].CANCEL }}
                 </button>
-                <button class="btn btn-success" ng-attr-title="{{vm.vari[0].COMPLETE}}" 
+                <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].COMPLETE}}" 
                     ng-disabled="(!vm.domain.lowerRelDataEdited  || vm.domain.isScreenReadOnly  || vm.traceableOnly)"
                     ng-click="vm.completeModification()">
                     {{ vm.vari[0].COMPLETE }}
@@ -63,7 +63,7 @@
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" 
                     ng-disabled="!vm.domain.lowerRelDataEdited || vm.domain.isScreenReadOnly || vm.traceableOnly || vm.saveDeleteEnabled"
-                    ng-click="vm.cancelCurrentChange">
+                    ng-click="vm.cancelCurrentChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>

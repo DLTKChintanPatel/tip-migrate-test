@@ -1,4 +1,4 @@
-// LINT_TAG 65E8BB868660E7549E716A903D0A994B946B0C7010B94D7DA1D63E3592ED7FD
+// LINT_TAG 97CE9CB23A26CB92C6CD45150178C8D7D1EE1B9774E7E6724B6C808F1A3A7E9B
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -95,7 +95,8 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
             "siteCode": '',
             "locationCode": '',
             "auditType": '',
-            "orderBy": ''
+            "orderBy": '',
+            "active" : true,
         };
         // this.amspecificcriteriadomain.clear();
     }

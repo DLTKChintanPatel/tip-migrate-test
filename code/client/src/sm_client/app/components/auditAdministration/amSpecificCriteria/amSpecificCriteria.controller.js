@@ -1,7 +1,10 @@
-// LINT_TAG 63F27B96A9BF163DCA3F14AC96BEF35EC90F97A4B2EDB1E10594564D8AFB53AA
+// LINT_TAG 210D01FFC3A9EA2CA8AE34C6CF006D0A4076F741BF9A7587528D74B224D15CF6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class AmSpecificCriteriaController extends ComponentController {
     constructor ( name, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -13,6 +16,8 @@ class AmSpecificCriteriaController extends ComponentController {
         this.critCodeScope = $scope;
         this.$state = $state;
         this.vari = this.dataService.returnLanguage();
+
+        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -497,6 +502,43 @@ class AmSpecificCriteriaController extends ComponentController {
             return false;
         }
         return true;
+    }
+
+    openPartNumberFind() {
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK ( row ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(row && row[0].partNumber){
+            this.domain.headerData.partNumber = row[0].partNumber;
+        }
+    }
+
+    openLocationFind() {
+        angular.element( '#locationQuery' ).modal( 'show' );
+        let lookupParams = {
+            moduleType : "AM"
+        }
+        openLocationFindForm(this, lookupParams, false);
+    }
+
+    locationFindFormGridClickOK ( row ) {
+        angular.element( '#locationQuery' ).modal( 'hide' );
+        if(row && row[0].locateCode){
+            this.domain.headerData.location = row[0].locateCode;
+        }
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
+            };
+            showInfoDrilldown(this, caption, params)
+        }
     }
 }
 

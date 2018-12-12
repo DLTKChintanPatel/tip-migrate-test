@@ -1,4 +1,4 @@
-// LINT_TAG 432C6022E16C6D0A458569279F0CC6FDC0BBC3131FF67C0B7BFC2E35CB6DC1EC
+// LINT_TAG ABB8DE3F05B88F4BEBFA87228BEF0353BBCFE4055BA5DBDC6192826C76D15511
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -152,6 +152,7 @@ class TraceableBOMQueryController extends TraceableBOMController {
 
     clear() {
         this.domain.query = {};
+        this.domain.query.active = true;
     }
 }
 
