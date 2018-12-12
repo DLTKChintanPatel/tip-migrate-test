@@ -10,7 +10,10 @@ package com.tiptech.tipqadatamodel.dto;
  * @author Anand
  */
 public class DmTypeListRequestDTO {
+
     private String businessUnit;
+    private String dmTypeCode;
+    private String typeDesc;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -19,7 +22,23 @@ public class DmTypeListRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
+
+    public String getDmTypeCode() {
+        return dmTypeCode;
+    }
+
+    public void setDmTypeCode(String dmTypeCode) {
+        this.dmTypeCode = dmTypeCode;
+    }
+
+    public String getTypeDesc() {
+        return typeDesc;
+    }
+
+    public void setTypeDesc(String typeDesc) {
+        this.typeDesc = typeDesc;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

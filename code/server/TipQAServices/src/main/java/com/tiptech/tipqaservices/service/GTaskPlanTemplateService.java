@@ -80,7 +80,7 @@ public class GTaskPlanTemplateService {
                     }
                 }
                 if (req.getGtaskPlanTemplateLower().size() > 0) {
-                    List<GTaskPlanTemplateLower> gtaskPlanTemplateLoweList = null;
+                    List<GTaskPlanTemplateLower> gtaskPlanTemplateLoweList = new ArrayList<GTaskPlanTemplateLower>();
                     for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
                         GTaskPlanTemplateLower gTaskPlanTemplateLowerExisted = null;
                         gTaskPlanTemplateLowerExisted = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerData(gTaskPlanTemplateLower.getTemplateLLSN(), gTaskPlanTemplateLower.getBusinessUnit());
