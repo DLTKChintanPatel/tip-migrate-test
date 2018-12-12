@@ -1,4 +1,4 @@
-// LINT_TAG A9D8E176AD477D93689D2EE7AE8EB267171C9AD092F090CC8281DB960CCF0FBE
+// LINT_TAG 47ACBEAEFC22D6F970BE5C2F3EDE6C03A6A36EDAFEE42BA49E77AFF13FC8D77E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -82,11 +82,13 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.RIBlankCritInsertRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaAuxRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaAuxResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaInsertRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.RIDeleteCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.RIInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
@@ -106,6 +108,7 @@ import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -1374,6 +1377,12 @@ public class ReceivingInspectionService {
             if(StringUtils.isNotEmpty(req.getReinspect()) && !StringUtils.equals(riRecord.getReinspect(), req.getReinspect())) {
                 riRecord.setReinspect(req.getReinspect());
             }
+            riRecord.setInspStatus("S"); //Started
+            Date now = dateUtils.getCurrentDBDate();
+            riRecord.setDateInsp(now);
+            riRecord.setInspBy(userInfo.getLoginId());
+            riRecord.setDateModified(now);
+            riRecord.setWhoModified(userInfo.getLoginId());
 
             Transaction tx = null;
             try(Session session = sessionFactory.openSession()) {
@@ -1494,6 +1503,8 @@ public class ReceivingInspectionService {
                     critRec.setSpecMax(dto.getSpecMax());
                     critRec.setUnits2(dto.getUnits2());
                     critRec.setMinDecimalPrecision(dto.getMinDecimalPrecision());
+                    critRec.setPreloadQtyType(dto.getPreloadQtyType());
+                    critRec.setNumberRowsPerPiece(dto.getNumberRowsPerPiece());
                     critRec.setMeasurementType(numRes.getMeasurementType());
                     critRec.setActionCode(numRes.getActionCode());
                     critRec.setFindingCode(numRes.getFindingCode());
@@ -3104,6 +3115,61 @@ public class ReceivingInspectionService {
         return response;
     }
 
+    public RICriteriaListResponseDTO addBlankCriteria(RIBlankCritInsertRequestDTO req) throws Throwable {
+        RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
+
+        RiResult exist = receivingDAO.getRiResult(req.getAddAfter());
+        long order = 0;
+        if(exist != null) {
+            order = (exist.getCritCodeOrder() != null ? exist.getCritCodeOrder() : 0);
+        }
+        order++;
+
+        RiResult riResult = new RiResult();
+        riResult.setRisn(req.getRisn());
+        riResult.setBusinessUnit(req.getBusinessUnit());
+        riResult.setCritCodeOrder(order);
+        riResult.setFaiComplete("F");
+        riResult.setIntCritType("N");
+        riResult.setOriginatingBusinessUnit(req.getBusinessUnit());
+        riResult.setResultAttachmentGrp(0L);
+        riResult.setRevision(1L);
+        riResult.setCritType("X");
+
+        riResult.setBlankCritDesc(req.getBlankCritDesc());
+        riResult.setInstAttachmentGrp(req.getInstAttachmentGrp());
+
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            long newInstMtsn = memosDAO.updateMemo(session, "RI", req.getBlankInstText(), req.getBusinessUnit(), 0L);
+            riResult.setBlankInstMtsn(newInstMtsn);
+
+            receivingDAO.saveRiResult(session, riResult);
+
+            tx.commit();
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw (e);
+        }
+
+        RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
+        PropertyHelper.copyProperties(riResult, dto);
+        dto.setAttachmentGrp(riResult.getInstAttachmentGrp());
+        dto.setInstMtsn(riResult.getBlankInstMtsn());
+        dto.setCritDesc(riResult.getBlankCritDesc());
+
+        List<RICriteriaRecordDTO> critList = new ArrayList<>();
+        critList.add(dto);
+        response.setRiCriteriaRecords(critList);
+
+        return response;
+    }
+
     public RICriteriaListResponseDTO addCritToInspection(RICriteriaInsertRequestDTO req) throws Throwable {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
 
@@ -3116,10 +3182,11 @@ public class ReceivingInspectionService {
             buList.add(gBusinessUnit.getParentBu());
         }
 
-        long ordCnt = req.getCurrentOrdinal() + 10;
+        long ordCnt = receivingDAO.getMaxCritCodeOrder(req.getRisn(), req.getBusinessUnit()) + 10;
 
         InspectionPlanDTO dto = new InspectionPlanDTO();
         PropertyHelper.copyProperties(req.getCommonCriteria(), dto);
+        dto.setCritType("I");
 
         // get riSetup
         RiSetup riSetup = riSetupDAO.getSiConfig(businessUnit);
@@ -3159,6 +3226,8 @@ public class ReceivingInspectionService {
             critRec.setSpecMax(dto.getSpecMax());
             critRec.setUnits2(dto.getUnits2());
             critRec.setMinDecimalPrecision(dto.getMinDecimalPrecision());
+            critRec.setPreloadQtyType(dto.getPreloadQtyType());
+            critRec.setNumberRowsPerPiece(dto.getNumberRowsPerPiece());
             critRec.setMeasurementType(numRes.getMeasurementType());
             critRec.setActionCode(numRes.getActionCode());
             critRec.setFindingCode(numRes.getFindingCode());
@@ -3169,6 +3238,57 @@ public class ReceivingInspectionService {
         }
 
         response.setRiCriteriaRecords(recList);
+        return response;
+    }
+
+    public SuccessDTO deleteCriteria(RIDeleteCriteriaRequestDTO req) throws Throwable {
+        SuccessDTO response = new SuccessDTO();
+
+        RiResult riResult = receivingDAO.getRiResult(req.getRiResultPk());
+        if(riResult == null) {
+            //already gone
+            response.setSuccess(true);
+            return response;
+        }
+        String critType = riResult.getCritType();
+        if(!"I".equals(critType) && !"X".equals(critType)) {
+            response.setMessage("ONLY_INSERT_CRIT_CAN_DELETE");
+            return response;
+        }
+
+        if(req.isDeleteCriteria()) {
+            // remove entire criteria and all num
+            Transaction tx = null;
+            try(Session session = sessionFactory.openSession()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+                if(!"X".equals(critType)) {
+                    int cnt = receivingDAO.deleteNumResults(session, req.getBusinessUnit(), riResult.getCritCode(), riResult.getCritSn(), userInfo.getLoginId());
+                    if (cnt < 1) {
+                        response.setMessage("NO_MEASURE_ROWS_FOUND");
+                    }
+                }
+                receivingDAO.deleteRiResult(session, riResult, userInfo.getLoginId());
+                tx.commit();
+                response.setSuccess(true);
+            } catch (Throwable e) {
+                if(tx != null) {
+                    tx.rollback();
+                }
+                throw (e);
+            }
+        } else {
+            // just remove a ri_num_result entry
+            RiNumResult riNumResult = receivingDAO.getRiNumResult(req.getRiNumResultPk());
+            if(riNumResult == null) {
+                response.setSuccess(false);
+                return response;
+            }
+            riNumResult.setRStatus("I");
+            receivingDAO.updateRiNumResult(riNumResult, userInfo.getLoginId());
+            
+            response.setSuccess(true);
+        }
         return response;
     }
 

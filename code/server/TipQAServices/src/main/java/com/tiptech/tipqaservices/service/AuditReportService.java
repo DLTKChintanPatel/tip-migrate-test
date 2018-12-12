@@ -7,12 +7,15 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
+import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionDetailGroupsDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionReportDTO;
+import com.tiptech.tipqadatamodel.dto.AuditCompletionSummaryGroupsDTO;
 import com.tiptech.tipqadatamodel.dto.AuditScheduleCalendarReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditScheduleReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.auditCompletionAmsnReport;
 import com.tiptech.tipqadatamodel.dto.auditScheduleCalendarDataDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleDataDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -25,8 +28,10 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -115,8 +120,13 @@ public class AuditReportService {
     public ReportResponseDTO generateAuditCompletionReport(AuditCompletionReportDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"auditCompletionReport" + File.separator + "auditCompletionReport.jasper";
-        response = this.fillAuditCompletionDetailReport(compiledReportFilePath, request);
+        if("D".equals(request.getReportOption())){
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"auditCompletionReport" + File.separator + "auditCompletionReport.jasper";
+            response = this.fillAuditCompletionDetailReport(compiledReportFilePath, request);
+        }else{
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"auditCompletionReport" + File.separator + "auditSummaryCompletionReport.jasper";
+            response = this.fillAuditCompletionSummaryDetailReport(compiledReportFilePath, request);
+        }
         return response;
     }
     
@@ -174,13 +184,130 @@ public class AuditReportService {
         List<AuditCompletionDetailGroupsDTO>  response = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, businessUnits, userInfo.getLoginId());
+        
         for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
             AuditCompletionDetailGroupsDTO amsnResult = new AuditCompletionDetailGroupsDTO();
-            amsnResult.setCount(tempGroup.getCount());
             amsnResult.setGroupBy(tempGroup.getGroupBy());
-            amsnResult.setAudits(auditDAO.auditCompletionReport(request, tempGroup.getGroupBy(), businessUnits, userInfo.getLoginId()));
+            List<Long> amsnGroup = auditDAO.auditCompletionAmsnGroupReport(request, tempGroup.getGroupBy(), businessUnits, userInfo.getLoginId());
+            amsnResult.setCount(Long.valueOf(amsnGroup.size()));
+            for(Long tempAmsn : amsnGroup){
+                auditCompletionAmsnReport addAmsnGroup = new auditCompletionAmsnReport();
+                addAmsnGroup.setAmsn(tempAmsn);
+                List<AmCompletionReportDTO> auditList = auditDAO.auditCompletionReport(request, tempGroup.getGroupBy(), businessUnits, userInfo.getLoginId(), tempAmsn);
+                
+                addAmsnGroup.setDateScheduled(auditList.get(0).getScheduledDate());
+                addAmsnGroup.setDateStarted(auditList.get(0).getDateStarted());
+                addAmsnGroup.setDateCompleted(auditList.get(0).getDateCompleted());
+                addAmsnGroup.setTotalCriteria(Long.valueOf(auditList.size()));
+                addAmsnGroup.setWeightedMax(auditList.get(0).getPcntMaxWeighted());
+                addAmsnGroup.setWeightedActual(auditList.get(0).getTotalPosWeighted());
+                addAmsnGroup.setWeightedTotal(auditList.get(0).getTotalWeighted());
+                
+                Set<String> caList = new LinkedHashSet<>();
+                
+                for(AmCompletionReportDTO temp : auditList){
+                    if("P".equals(temp.getPfCodeStatus())){
+                        addAmsnGroup.setConformingCount(addAmsnGroup.getConformingCount() + 1);
+                    }else{
+                        addAmsnGroup.setNonconformingCount(addAmsnGroup.getNonconformingCount() + 1);
+                    }  
+                    if(!StringHelper.isNullorEmpty(temp.getCaNumber())){
+                        caList.add(temp.getCaNumber());
+                    }
+                }
+                
+                if(caList.size() > 0){
+                    addAmsnGroup.setCaInitial(caList.iterator().next());
+                    if(caList.size() > 1){
+                        addAmsnGroup.setCaOther("Yes");
+                    } else {
+                        addAmsnGroup.setCaOther("No");
+                    }
+                }
+                addAmsnGroup.setConformingPercent(((double)addAmsnGroup.getConformingCount() / addAmsnGroup.getTotalCriteria()) * 100);
+                addAmsnGroup.setNonconformingPercent(((double)addAmsnGroup.getNonconformingCount() / addAmsnGroup.getTotalCriteria()) * 100);
+                amsnResult.addAmsnList(addAmsnGroup);
+            }
             response.add(amsnResult);
         }
+        return response;
+    }
+    
+    public ReportResponseDTO fillAuditCompletionSummaryDetailReport(String compiledReportFilePath, AuditCompletionReportDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException { 
+        //set date
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getToDate());
+        String dateFrom = df.format(request.getFromDate());
+        String dateRange = dateFrom + " TO " + dateTo;
+        request.setDateFrom(dateFrom);
+        request.setDateTo(dateTo);
+        
+        
+        List<AuditCompletionSummaryGroupsDTO> completionData = new ArrayList<>();
+        completionData = fillCompletionSummaryData(request);
+        JRBeanCollectionDataSource completionDetailedData = new JRBeanCollectionDataSource(completionData);
+        
+        Map parameters = new HashMap();
+        
+        parameters.put("reportHeader", "Audit Completion");
+        
+        String groupBy = new String();
+        switch(request.getGroupBy())
+        {
+            case "A":
+                groupBy = "Audit Type";
+                break;
+            case "L":
+                groupBy = "Location";
+                break;
+            case "T":
+                groupBy = "Assigned To";
+                break;
+            case "B":
+                groupBy = "Inspected By";
+                break;
+            default:
+                break;
+        }
+        parameters.put("groupBy", groupBy);
+        parameters.put("dateRange", dateRange);
+        parameters.put("completionDetailedData", completionDetailedData);
+        
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Audit Completion.pdf");
+        
+        return response;
+   
+    }
+    
+    private List<AuditCompletionSummaryGroupsDTO>  fillCompletionSummaryData(AuditCompletionReportDTO request){
+        List<AuditCompletionSummaryGroupsDTO>  response = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, businessUnits, userInfo.getLoginId());
+        
+        for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
+            AuditCompletionSummaryGroupsDTO summaryGroup = new AuditCompletionSummaryGroupsDTO();
+            summaryGroup.setGroupBy(tempGroup.getGroupBy());
+            summaryGroup.setTotalGroup(tempGroup.getCount());
+            List<AmCompletionReportDTO> auditList = auditDAO.auditCompletionReport(request, tempGroup.getGroupBy(), businessUnits, userInfo.getLoginId(), 0);
+            for(AmCompletionReportDTO amsnList : auditList){
+                if("P".equals(amsnList.getPfCodeStatus())){
+                    summaryGroup.setConformingCount(summaryGroup.getConformingCount() + 1);
+                }else{
+                    summaryGroup.setNonconformingCount(summaryGroup.getNonconformingCount() + 1);
+                }  
+            }
+            summaryGroup.setTotalCriteria(Long.valueOf(auditList.size()));
+            summaryGroup.setConformingPercent(((double)summaryGroup.getConformingCount() / summaryGroup.getTotalCriteria()) * 100);
+            summaryGroup.setNonconformingPercent(((double)summaryGroup.getNonconformingCount() / summaryGroup.getTotalCriteria()) * 100);
+            response.add(summaryGroup);
+            
+        }
+        
+        
         return response;
     }
     

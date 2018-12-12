@@ -1,4 +1,4 @@
-// LINT_TAG 7E452998140FFC9FEF0FA763230EB18D59785AB99562C66F452B96196D5F01E4
+// LINT_TAG E9D3029DF956C729C7068116290A88FCD5DE67D32A235C29A0EA0724FAFF6EC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -114,15 +114,19 @@ public class SpcDAO {
         }
     }
     
-    public List<SpcNumResult> listNumResults(String businessUnit, long sessionSn, long critSn, Integer count) {
+    public List<SpcNumResult> listNumResults(String businessUnit, Long sessionSn, Long critSn, Integer count) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<SpcNumResult> criteria = builder.createQuery(SpcNumResult.class);
         Root<SpcNumResult> root = criteria.from(SpcNumResult.class);
         final List<Predicate> predicates = new ArrayList<>(3);
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(root.get("sessionSn"), sessionSn));
-        predicates.add(builder.equal(root.get("critSn"), critSn));
+        if(!isNull(sessionSn)) {
+            predicates.add(builder.equal(root.get("sessionSn"), sessionSn));
+        }
+        if(!isNull(critSn)) {
+            predicates.add(builder.equal(root.get("critSn"), critSn));
+        }
         if(!isNull(count)) {
             criteria.orderBy(builder.desc(root.get("resultCounter")));
         } else {
@@ -140,14 +144,19 @@ public class SpcDAO {
         }
     }
     
-    public List<SpcResult> listResults(String businessUnit, long critSn,  Integer count) {
+    public List<SpcResult> listResults(String businessUnit, Long sessionSn, Long critSn, Integer count) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<SpcResult> criteria = builder.createQuery(SpcResult.class);
         Root<SpcResult> root = criteria.from(SpcResult.class);
-        final List<Predicate> predicates = new ArrayList<>(2);
+        final List<Predicate> predicates = new ArrayList<>(3);
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(root.get("critSn"), critSn));
+        if(!isNull(sessionSn)) {
+            predicates.add(builder.equal(root.get("sessionSn"), sessionSn));
+        }
+        if(!isNull(critSn)) {
+            predicates.add(builder.equal(root.get("critSn"), critSn));
+        }
         if(!isNull(count)) {
             criteria.orderBy(builder.desc(root.get("resultId")));
         } else {
@@ -163,6 +172,15 @@ public class SpcDAO {
         } else {
             return query.getResultList();
         }
+    }
+    
+    public int countResultsNumResults(String businessUnit, long critSn, Integer count) {
+        List<SpcResult> results = listResults(businessUnit, null, critSn, count);
+        int numResultCount = 0;
+        for(SpcResult result : results) {
+            numResultCount += countNumResults(businessUnit, result.getSessionSn(), result.getCritSn());
+        }
+        return numResultCount;
     }
     
     public SpcCriteria getCriteria(String businessUnit, long critSn) {
@@ -197,6 +215,11 @@ public class SpcDAO {
         numResult.setBusinessUnit(businessUnit);
         Session session = sessionFactory.getCurrentSession();
         session.save(numResult);
+    }
+    
+    public void saveOrUpdateResult(SpcResult result) {
+        Session session = sessionFactory.getCurrentSession();
+        session.saveOrUpdate(result);
     }
     
     public long getNextResultId(String businessUnit, long critSn, String operationCode, String partNumber, String machine) {

@@ -1788,8 +1788,8 @@ public class AuditService {
             if (!canSave) {
                 continue;
             }
-//            amPartGroupToCritUpdate.setDateModified(dateUtils.getCurrentDBDate());
-//            amPartGroupToCritUpdate.setWhoModified(request.getLoginId());
+            amPartGroupToCritUpdate.setDateModified(dateUtils.getCurrentDBDate());
+            amPartGroupToCritUpdate.setWhoModified(request.getLoginId());
             if (isNew){
                 amPartGroupToCritUpdate.setrStatus("A");
                 criteriaDAO.writeAmPartGroupToCrit(amPartGroupToCritUpdate, isNew);

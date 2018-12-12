@@ -1,0 +1,84 @@
+// LINT_TAG DF4224E7E36FED0C4F9DA224ED655232BBE5BCB336329504356E63D37EE2B1BB
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.RequestDTO;
+import org.apache.commons.lang3.StringUtils;
+
+/**
+ *
+ * @author Paul
+ */
+public class RIBlankCritInsertRequestDTO extends RequestDTO {
+
+    private String businessUnit;
+    private Long risn;
+    private Long addAfter;
+    private String blankCritDesc;
+    private String blankInstText;
+    private long instAttachmentGrp;
+
+    public RIBlankCritInsertRequestDTO() {
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
+    }
+
+    public Long getAddAfter() {
+        return addAfter;
+    }
+
+    public void setAddAfter(Long addAfter) {
+        this.addAfter = addAfter;
+    }
+
+    public String getBlankCritDesc() {
+        return blankCritDesc;
+    }
+
+    public void setBlankCritDesc(String blankCritDesc) {
+        this.blankCritDesc = blankCritDesc;
+    }
+
+    public String getBlankInstText() {
+        return blankInstText;
+    }
+
+    public void setBlankInstText(String blankInstText) {
+        this.blankInstText = blankInstText;
+    }
+
+    public long getInstAttachmentGrp() {
+        return instAttachmentGrp;
+    }
+
+    public void setInstAttachmentGrp(long instAttachmentGrp) {
+        this.instAttachmentGrp = instAttachmentGrp;
+    }
+
+    @Override
+    protected StringBuffer validateMsg() {
+        StringBuffer message = null;
+        if(StringUtils.isEmpty(getBusinessUnit())) {
+            message = addMessage(message, "\nBusiness Unit : ");
+            message.append(getBusinessUnit());
+        }
+        if(getRisn() == null || getRisn() == 0) {
+            message = addMessage(message, "\nRISN : ");
+            message.append(getRisn());
+        }
+        return message;
+    }
+}

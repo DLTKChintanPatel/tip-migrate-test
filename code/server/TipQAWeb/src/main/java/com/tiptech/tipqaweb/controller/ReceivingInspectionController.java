@@ -1,4 +1,4 @@
-// LINT_TAG 709E2B7B38C79AB40A9FA63E8B7DFA6CF530630312708C47670CACC58558BD3C
+// LINT_TAG F902AAF4599AD10B0BD659EA3BA4E104E733F2B181AFC8C88E5CE01FD7C7A8BD
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -10,11 +10,13 @@ import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
+import com.tiptech.tipqaservices.dto.RIBlankCritInsertRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaAuxRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaAuxResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaInsertRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.RIDeleteCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.RIInspectSaveRequestDTO;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -89,7 +91,7 @@ public class ReceivingInspectionController {
     }
 
     @RequestMapping(value = "ri/commonCriteriaList", method = RequestMethod.PUT)
-    public RiCommonCritListResponseDTO getRiCommCritList(BusinessUnitOnlyRequestDTO req) {
+    public RiCommonCritListResponseDTO getRiCommCritList(@RequestBody BusinessUnitOnlyRequestDTO req) {
         RiCommonCritListResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
@@ -399,9 +401,27 @@ public class ReceivingInspectionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "ri/addBlankCritToInspect", method = RequestMethod.PUT)
+    public RICriteriaListResponseDTO addBlankCriteria(@RequestBody RIBlankCritInsertRequestDTO req) {
+        RICriteriaListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.addBlankCriteria(req);
+            } else if(req == null) {
+                response = new RICriteriaListResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RICriteriaListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
     @RequestMapping(value = "ri/addCritToInspection", method = RequestMethod.PUT)
-    public RICriteriaListResponseDTO addCritToInspection(RICriteriaInsertRequestDTO req) {
+    public RICriteriaListResponseDTO addCritToInspection(@RequestBody RICriteriaInsertRequestDTO req) {
         RICriteriaListResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
@@ -412,6 +432,23 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RICriteriaListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/deleteCriteria", method = RequestMethod.PUT)
+    public SuccessDTO deleteCriteriaRow(@RequestBody RIDeleteCriteriaRequestDTO req) {
+        SuccessDTO response = new SuccessDTO();
+        try {
+            if(req != null && req.validate()) {
+                receivingInspectionService.deleteCriteria(req);
+                response.setSuccess(true);
+            } else if(req == null) {
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

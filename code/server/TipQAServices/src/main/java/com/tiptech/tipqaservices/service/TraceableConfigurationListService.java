@@ -1,4 +1,4 @@
-// LINT_TAG E06DC02564228D936424BC25CF15ADECB9585752C68B0C6CDE19C3B81F0E4726
+// LINT_TAG 4D800D4B4E96DBFE6B968955964CBAB7E47ABCD2260A2845CF55B262EDFD3DC1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1837,7 +1837,7 @@ public class TraceableConfigurationListService {
                 //copy defaults over
                 BeanUtils.copyProperties(bomUpperLevel, req.getUpper());
                 if (req.isUlMemoTextEdited()) {
-                    bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("AM", req.getBusinessUnit(), req.getUlMemoText(), bomUpperLevel.getUlBomMtsn()));
+                    bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("SN", req.getBusinessUnit(), req.getUlMemoText(), bomUpperLevel.getUlBomMtsn()));
                 }
                 
                 //reset ulRev
@@ -1860,7 +1860,7 @@ public class TraceableConfigurationListService {
                 
             } else {
                 if (req.isUlMemoTextEdited()) {
-                    req.getUpper().setUlBomMtsn(memoService.saveMemoHtml("AM", req.getBusinessUnit(), req.getUlMemoText(), req.getUpper().getUlBomMtsn()));
+                    req.getUpper().setUlBomMtsn(memoService.saveMemoHtml("SN", req.getBusinessUnit(), req.getUlMemoText(), req.getUpper().getUlBomMtsn()));
                 }
                 req.getUpper().setUlsn(itemDAO.updateTraceableBom(req.getUpper(), null, null));  
             }
@@ -1893,7 +1893,7 @@ public class TraceableConfigurationListService {
             SnBomUpper upperOld = itemDAO.getBomUpper(bomUpperLevel.getUlsn(), null, buList);
             upperOld.setRStatus("I");
             if (req.isUlMemoTextEdited()) {
-                bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("AM", req.getBusinessUnit(), req.getUlMemoText(), bomUpperLevel.getUlBomMtsn()));
+                bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("SN", req.getBusinessUnit(), req.getUlMemoText(), bomUpperLevel.getUlBomMtsn()));
             }   
             if(req.isModKeyData()){
                 itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, upperOld);
@@ -1949,7 +1949,7 @@ public class TraceableConfigurationListService {
             bomLowerList.get(i).setUlRev(bomUpperLevel.getUlRev());
             bomLowerList.get(i).setBusinessUnit(userInfo.getBusinessUnit());
             if (bomLowerList.get(i).isMemoTextEdited()) {
-                bomLowerList.get(i).setLlCustMtsn(memoService.saveMemoHtml("AM", bomLowerList.get(i).getBusinessUnit(), bomLowerList.get(i).getMemoText(), bomLowerList.get(i).getLlCustMtsn()));
+                bomLowerList.get(i).setLlCustMtsn(memoService.saveMemoHtml("SN", bomLowerList.get(i).getBusinessUnit(), bomLowerList.get(i).getMemoText(), bomLowerList.get(i).getLlCustMtsn()));
             }
         }
         

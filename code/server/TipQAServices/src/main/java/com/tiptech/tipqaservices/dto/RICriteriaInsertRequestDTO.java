@@ -1,4 +1,4 @@
-// LINT_TAG 9CF0C9D99051A3D77DBF27019159177B3D94CC6C75D6DBE4D9D6244C62D7517E
+// LINT_TAG AAF16BF075030A53049AABCAE0855BA9B885629269344E8272A79E74CFE215B3
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
@@ -13,7 +13,6 @@ public class RICriteriaInsertRequestDTO extends RequestDTO {
 
     private String businessUnit;
     private Long risn;
-    private Long currentOrdinal;
     private RiCommCrit commonCriteria;
 
     public RICriteriaInsertRequestDTO() {
@@ -33,14 +32,6 @@ public class RICriteriaInsertRequestDTO extends RequestDTO {
 
     public void setRisn(Long risn) {
         this.risn = risn;
-    }
-
-    public Long getCurrentOrdinal() {
-        return currentOrdinal;
-    }
-
-    public void setCurrentOrdinal(Long currentOrdinal) {
-        this.currentOrdinal = currentOrdinal;
     }
 
     public RiCommCrit getCommonCriteria() {

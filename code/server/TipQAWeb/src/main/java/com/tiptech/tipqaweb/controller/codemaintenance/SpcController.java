@@ -1,4 +1,4 @@
-// LINT_TAG 9239DA72892E03DB46CCA1D23CF38422C9DEF6907842A33257F25BC7F0CDCC44
+// LINT_TAG 940DC43BFB86A62F4171AAFC58F373B91FA1781A067A080CA991CBA44938B78A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,7 @@ package com.tiptech.tipqaweb.controller.codemaintenance;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SpcMachineListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcMachineListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.SpcMachineUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcMachineUpdateResponseDTO;
