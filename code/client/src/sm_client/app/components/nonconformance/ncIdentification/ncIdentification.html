@@ -4,7 +4,7 @@
             <div class="col-sm-6">
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].SERIAL_NUMBERS}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].TRACEABILITY}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.openNcTypeChangeModal()">{{vm.vari[0].MODIFY_NC_TYPE}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.isFromNcUIConfig" ng-click="vm.openNcTypeChangeModal()">{{vm.vari[0].MODIFY_NC_TYPE}}</button>
             </div>
             <div class="col-sm-6">
                 <div class="pull-right">
