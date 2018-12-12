@@ -1,4 +1,4 @@
-// LINT_TAG D47C6E245F764FCB934E1CD38220621E1A0524F16E32D9A5233D2321B0AC4CF1
+// LINT_TAG 81CC1642029FC1E066C8C21833E99BEDE0E274206A9C16CBF3E2AB7FE2B3A2E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2111,7 +2111,7 @@ public class AuditDAO extends BaseDAO{
         return result;
     }
     
-    public List<AmCompletionReportDTO> auditCompletionReport(AuditCompletionReportDTO req, String group, List<String> businessUnitList, String loginId){
+    public List<AmCompletionReportDTO> auditCompletionReport(AuditCompletionReportDTO req, String group, List<String> businessUnitList, String loginId, long amsn){
         
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT AM_RECORD.AUDIT_TYPE as groupBy, AM_RECORD.AMSN, \n" +
@@ -2125,14 +2125,18 @@ public class AuditDAO extends BaseDAO{
                 " AM_RECORD.R_STATUS,AM_RECORD.TOTAL_POS_WEIGHTED, \n" +
                 " AM_RECORD.TOTAL_WEIGHTED, AM_RECORD.PCNT_MAX_WEIGHTED, \n" +
                 " AM_RESULT.CRIT_CODE_ORDER, AM_RESULT.CRIT_SN, \n" +
-                " AM_RESULT.CRIT_GROUP_ORDER \n" +
+                " AM_RESULT.CRIT_GROUP_ORDER, AM_RESULT.CA_NUMBER \n" +
                 " FROM  AM_RECORD \n" +
                 " LEFT JOIN AM_RESULT ON  (AM_RECORD.AMSN=AM_RESULT.AMSN)  AND  (AM_RECORD.BUSINESS_UNIT=AM_RESULT.BUSINESS_UNIT) \n" +
                 " LEFT JOIN AM_PF_CODES ON  (AM_RESULT.PF_CODE=AM_PF_CODES.PF_CODE)  AND  (AM_RESULT.BUSINESS_UNIT=AM_PF_CODES.BUSINESS_UNIT) \n" +
                 " WHERE 1=1 \n" +
                 " AND AM_RECORD.BUSINESS_UNIT in :businessUnitList \n" +
-                " AND AM_RECORD.AUDIT_TYPE in :auditType \n");
-                
+                " AND AM_RECORD.AUDIT_TYPE in :auditType \n" );
+        
+        if(amsn != 0){
+           sql.append(" AND AM_RECORD.AMSN = :amsn \n");
+        }
+        
         //add in query parameters     
         sql.append(setAmCompletionQuery(req));
                 
@@ -2146,19 +2150,35 @@ public class AuditDAO extends BaseDAO{
                 " AND (AM_RECORD.R_STATUS = 'A') \n");
         
         if(req.getGroupBy().equals("A")){
-          sql.append(" AND AM_RECORD.AUDIT_TYPE = :group \n");  
+            if(!StringHelper.isNullorEmpty(group)){
+                sql.append(" AND AM_RECORD.AUDIT_TYPE = :group \n"); 
+            } else {
+                sql.append(" AND AM_RECORD.AUDIT_TYPE IS NULL \n"); 
+            }
         }
         
         if(req.getGroupBy().equals("L")){
-          sql.append("AND AM_RECORD.LOCATION = :group \n");  
+            if(!StringHelper.isNullorEmpty(group)){
+                sql.append("AND AM_RECORD.LOCATION = :group \n");
+            } else {
+                sql.append("AND AM_RECORD.LOCATION IS NULL \n");
+            } 
         }
         
         if(req.getGroupBy().equals("T")){
-          sql.append(" AND AM_RECORD.ASSIGNED_TO = :group \n");  
+            if(!StringHelper.isNullorEmpty(group)){
+                sql.append(" AND AM_RECORD.ASSIGNED_TO = :group \n");
+            } else {
+                sql.append(" AND AM_RECORD.ASSIGNED_TO IS NULL \n");
+            }  
         }
         
         if(req.getGroupBy().equals("B")){
-          sql.append(" AND AM_RECORD.INSP_BY = :group \n");  
+            if(!StringHelper.isNullorEmpty(group)){
+                sql.append(" AND AM_RECORD.INSP_BY = :group \n"); 
+            } else {
+                sql.append(" AND AM_RECORD.INSP_BY IS NULL \n"); 
+            }
         }
            
         Session session = sessionFactory.getCurrentSession();
@@ -2167,7 +2187,13 @@ public class AuditDAO extends BaseDAO{
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("auditType", req.getAuditType());
         query.setParameter("loginId", loginId);
-        query.setParameter("group", group);
+        
+        if(!StringHelper.isNullorEmpty(group)){
+            query.setParameter("group", group);   
+        } 
+        if(amsn != 0){
+            query.setParameter("amsn", amsn);
+        }  
         
         List<Object[]> queryResponse = query.list();
         List<AmCompletionReportDTO> response = new ArrayList<>();
@@ -2193,21 +2219,110 @@ public class AuditDAO extends BaseDAO{
             temp.setrStatus((String)item[17]);
             temp.setTotalPosWeighted(((Number) item[18]).longValue());
             temp.setTotalWeighted(((Number) item[19]).longValue());
-            temp.setPcntMaxWeighted(((Number) item[20]).longValue());
+            temp.setPcntMaxWeighted((BigDecimal) item[20]);
             temp.setCritCodeOrder(((Number) item[21]).longValue());
             temp.setCritSn(((Number) item[22]).longValue());
             temp.setCritGroupOrder(((Number) item[23]).longValue());  
+            temp.setCaNumber((String)item[24]);
             response.add(temp);
         }
         
         return response;
       }
     
+    public List<Long> auditCompletionAmsnGroupReport(AuditCompletionReportDTO req, String group, List<String> businessUnitList, String loginId){
+        
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" SELECT DISTINCT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE \n" +
+                " FROM  AM_RECORD \n" +
+                " LEFT JOIN AM_RESULT ON  (AM_RECORD.AMSN=AM_RESULT.AMSN)  AND  (AM_RECORD.BUSINESS_UNIT=AM_RESULT.BUSINESS_UNIT) \n" +
+                " LEFT JOIN AM_PF_CODES ON  (AM_RESULT.PF_CODE=AM_PF_CODES.PF_CODE)  AND  (AM_RESULT.BUSINESS_UNIT=AM_PF_CODES.BUSINESS_UNIT) \n" +
+                " WHERE 1=1 \n" +
+                " AND AM_RECORD.BUSINESS_UNIT in :businessUnitList \n" +
+                " AND AM_RECORD.AUDIT_TYPE in :auditType \n");
+                
+        //add in query parameters     
+        sql.append(setAmCompletionQuery(req));
+                
+        sql.append(" AND ( SUBSTRING(am_record.Project,1,25)  not in (select  SUBSTRING(PROJECT,1,25) \n" +
+                " from G_PROJECT_ID_REL WHERE  ( LOGINID = :loginId ) \n" +
+                " AND (BUSINESS_UNIT in :businessUnitList))) \n" +
+                " AND (AM_RECORD.DATE_COMPLETED is not null) \n" +
+                " AND (AM_PF_CODES.PF_CODE_STATUS = 'P'  or \n" +
+                " AM_PF_CODES.PF_CODE_STATUS = 'F' ) \n" +
+                " AND (AM_RECORD.AUDIT_STATUS = 'C') \n" +
+                " AND (AM_RECORD.R_STATUS = 'A') \n");
+        
+        if(req.getGroupBy().equals("A")){
+            if(!StringHelper.isNullorEmpty(group)){
+                sql.append(" AND AM_RECORD.AUDIT_TYPE = :group \n"); 
+            } else {
+                sql.append(" AND AM_RECORD.AUDIT_TYPE IS NULL \n"); 
+            }
+        }
+        
+        if(req.getGroupBy().equals("L")){
+            if(!StringHelper.isNullorEmpty(group)){
+                sql.append("AND AM_RECORD.LOCATION = :group \n");
+            } else {
+                sql.append("AND AM_RECORD.LOCATION IS NULL \n");
+            } 
+        }
+        
+        if(req.getGroupBy().equals("T")){
+            if(!StringHelper.isNullorEmpty(group)){
+                sql.append(" AND AM_RECORD.ASSIGNED_TO = :group \n");
+            } else {
+                sql.append(" AND AM_RECORD.ASSIGNED_TO IS NULL \n");
+            }  
+        }
+        
+        if(req.getGroupBy().equals("B")){
+            if(!StringHelper.isNullorEmpty(group)){
+                sql.append(" AND AM_RECORD.INSP_BY = :group \n"); 
+            } else {
+                sql.append(" AND AM_RECORD.INSP_BY IS NULL \n"); 
+            }
+        }
+           
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("auditType", req.getAuditType());
+        query.setParameter("loginId", loginId);
+        if(!StringHelper.isNullorEmpty(group)){
+            query.setParameter("group", group);   
+        } 
+        
+        List<Object[]> queryResponse = query.list();
+        List<Long> response = new ArrayList<>();
+        for (Object item[] : queryResponse) {
+            response.add(((BigDecimal) item[0]).longValue());
+        }
+        return response;
+    }
+    
     public List<AuditCompletionDetailGroupsDTO> auditCompletionAuditsReport(AuditCompletionReportDTO req, List<String> businessUnitList, String loginId){
         
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT AM_RECORD.AUDIT_TYPE, count(DISTINCT AM_RECORD.AMSN) \n" +
-                " FROM  AM_RECORD \n" +
+        if(req.getGroupBy().equals("A")){
+          sql.append(" SELECT AM_RECORD.AUDIT_TYPE, count(DISTINCT AM_RECORD.AMSN) \n");  
+        }
+        
+        if(req.getGroupBy().equals("L")){
+          sql.append(" SELECT AM_RECORD.LOCATION, count(DISTINCT AM_RECORD.AMSN) \n");    
+        }
+        
+        if(req.getGroupBy().equals("T")){
+          sql.append(" SELECT AM_RECORD.ASSIGNED_TO, count(DISTINCT AM_RECORD.AMSN) \n");   
+        }
+        
+        if(req.getGroupBy().equals("B")){
+          sql.append(" SELECT AM_RECORD.INSP_BY, count(DISTINCT AM_RECORD.AMSN) \n");   
+        }
+        
+        sql.append(" FROM  AM_RECORD \n" +
                 " LEFT JOIN AM_RESULT ON  (AM_RECORD.AMSN=AM_RESULT.AMSN)  AND  (AM_RECORD.BUSINESS_UNIT=AM_RESULT.BUSINESS_UNIT) \n" +
                 " LEFT JOIN AM_PF_CODES ON  (AM_RESULT.PF_CODE=AM_PF_CODES.PF_CODE)  AND  (AM_RESULT.BUSINESS_UNIT=AM_PF_CODES.BUSINESS_UNIT) \n");
         

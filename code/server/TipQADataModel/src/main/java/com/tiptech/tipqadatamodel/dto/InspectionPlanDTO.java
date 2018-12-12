@@ -1,4 +1,4 @@
-// LINT_TAG 7B5D3AB551093D4744AF3A3D9A4A58A80F1166ED8543BD84F2069CE35EE227B8
+// LINT_TAG D9382CB3B40B009B8F4DF53B2CB6B636F52C4F4BEFCB962D25F150B957AF1034
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,7 +64,7 @@ public class InspectionPlanDTO extends BaseDTO {
     public InspectionPlanDTO(Object[] item) {
         this.critCode = (String)item[0];
         this.critDesc = (String)item[1];
-        this.critType = (String)item[2];
+        this.critType = item[2].toString();
         if(!isNull(item[3])) {
             this.critRev = ((BigDecimal)item[3]).longValue();
         }

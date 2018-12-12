@@ -1,4 +1,4 @@
-// LINT_TAG CDA5050157B4D4A18892FDA1650006D0514D80F745E6092F088205AC01F6DAB5
+// LINT_TAG 711EF15AF41712C9DD45940455FB811E88FDD2246CEE51DC38D38F51040827C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -44,10 +45,19 @@ public class AmCompletionReportDTO {
     private String rStatus;
     private Long totalPosWeighted;
     private Long totalWeighted;
-    private Long pcntMaxWeighted;
+    private BigDecimal pcntMaxWeighted;
     private Long critCodeOrder;
     private Long critSn;
     private Long critGroupOrder;
+    private String caNumber;
+
+    public String getCaNumber() {
+        return caNumber;
+    }
+
+    public void setCaNumber(String caNumber) {
+        this.caNumber = caNumber;
+    }
 
     public String getGroupBy() {
         return groupBy;
@@ -209,11 +219,11 @@ public class AmCompletionReportDTO {
         this.totalWeighted = totalWeighted;
     }
 
-    public Long getPcntMaxWeighted() {
+    public BigDecimal getPcntMaxWeighted() {
         return pcntMaxWeighted;
     }
 
-    public void setPcntMaxWeighted(Long pcntMaxWeighted) {
+    public void setPcntMaxWeighted(BigDecimal pcntMaxWeighted) {
         this.pcntMaxWeighted = pcntMaxWeighted;
     }
 
