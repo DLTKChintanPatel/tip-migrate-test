@@ -1,4 +1,4 @@
-// LINT_TAG 21751B4D05A0A5674BB3C643DF7DD17F811D1A5006DAC6F7EE0876133768980C
+// LINT_TAG EEDEA8CC98CC5DFA622AC5AC8318A705835C77A03D6BFEE43E50CC58B1C52353
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -35,6 +35,7 @@ class AmProcessQueryController extends ProcessToCommonRelation {
                 this.domain.clearProcessToCommCritDomain();
                 if (data.processCodeList && data.processCodeList.length) {
                     this.domain.setProcessListForUI(data.processCodeList);
+                    this.domain.currentRecordIndex = 0;
                 } else {
                     this.domain.setProcessListForUI([]);
                 }
