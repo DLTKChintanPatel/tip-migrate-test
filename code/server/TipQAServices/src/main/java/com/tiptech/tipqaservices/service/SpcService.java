@@ -1,4 +1,4 @@
-// LINT_TAG A46CAC5819E673111D3B4B1F0C2F9ADAFE7522B91E2248A65B52A4F1470B4C85
+// LINT_TAG A09AFAD040E2BDB4B3662A90D15F6DFD424EA9747C00B2E63C9E2B17F26B4B72
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -491,17 +491,14 @@ public class SpcService {
         }
     }
         
-    private boolean testWeco1OutsideZoneA(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
+    private void testWeco1OutsideZoneA(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
         if(subgroups.size() < 1) {
-            return false;
+            return;
         }
         BigDecimal point = subgroups.get(subgroups.size() - 1);
         BigDecimal sigmaTimes3 = sigma.multiply(new BigDecimal("3"));
         if((point.compareTo(mean.subtract(sigmaTimes3)) < 0) || (point.compareTo(mean.add(sigmaTimes3)) > 0)) {
             setTestWeco1OutsideZoneFail(-1, wecoResults, forRange);
-            return true;
-        } else {
-            return false;
         }
     }
     
@@ -515,10 +512,10 @@ public class SpcService {
         spcDAO.updateSaveWecoResult(wecoResult);
     }
 
-    private boolean testWeco2Of3SuccInZoneA(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
+    private void testWeco2Of3SuccInZoneA(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
         int start = -2;
         if(subgroups.size() < 2) {
-            return false;
+            return;
         } else if(subgroups.size() >= 3) {
             start = -3;
         }
@@ -534,9 +531,6 @@ public class SpcService {
             for(Integer i : indices) {
                 setTestWeco2Of3SuccInZoneAFail(i, wecoResults, forRange);
             }
-            return true;
-        } else {
-            return false;
         }
     }
     
@@ -550,10 +544,10 @@ public class SpcService {
         spcDAO.updateSaveWecoResult(wecoResult);
     }
     
-    private boolean testWeco4Of5SuccInZoneB(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
+    private void testWeco4Of5SuccInZoneB(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
         int start = -4;
         if(subgroups.size() < 4) {
-            return false;
+            return;
         } else if(subgroups.size() >= 5) {
             start = -5;
         }
@@ -568,9 +562,6 @@ public class SpcService {
             for(Integer i : indices) {
                 setTestWeco4Of5SuccInZoneBFail(i, wecoResults, forRange);
             }
-            return true;
-        } else {
-            return false;
         }
     }
     
@@ -584,9 +575,9 @@ public class SpcService {
         spcDAO.updateSaveWecoResult(wecoResult);
     }
     
-    private boolean testWeco8SuccInZoneC(List<BigDecimal> subgroups, BigDecimal mean, List<SpcWecoResult> wecoResults, boolean forRange) {
+    private void testWeco8SuccInZoneC(List<BigDecimal> subgroups, BigDecimal mean, List<SpcWecoResult> wecoResults, boolean forRange) {
         if(subgroups.size() < 8) {
-            return false;
+            return;
         }
         int countBelow = 0;
         int countAbove = 0;
@@ -602,9 +593,6 @@ public class SpcService {
             for(int i = -8; i < 0; i++) {
                 setTestWeco8SuccInZoneCFail(i, wecoResults, forRange);
             }
-            return true;
-        } else {
-            return false;
         }
     }
     
@@ -618,9 +606,9 @@ public class SpcService {
         spcDAO.updateSaveWecoResult(wecoResult);
     }
     
-    private boolean testWeco6ConsTrend(List<BigDecimal> subgroups, List<SpcWecoResult> wecoResults, boolean forRange) {
+    private void testWeco6ConsTrend(List<BigDecimal> subgroups, List<SpcWecoResult> wecoResults, boolean forRange) {
         if(subgroups.size() < 6) {
-            return false;
+            return;
         }
         int countBelow = 0;
         int countAbove = 0;
@@ -637,9 +625,6 @@ public class SpcService {
             for(int i = -5; i < 0; i++) {
                 setTestWeco6ConsTrendFail(i, wecoResults, forRange);
             }
-            return true;
-        } else {
-            return false;
         }
     }
     
@@ -653,9 +638,9 @@ public class SpcService {
         spcDAO.updateSaveWecoResult(wecoResult);
     }
 
-    private boolean testWeco14ConsAlt(List<BigDecimal> subgroups, BigDecimal mean, List<SpcWecoResult> wecoResults, boolean forRange) {
+    private void testWeco14ConsAlt(List<BigDecimal> subgroups, BigDecimal mean, List<SpcWecoResult> wecoResults, boolean forRange) {
         if(subgroups.size() < 14) {
-            return false;
+            return;
         }
         BigDecimal point0 = subgroups.get(subgroups.size() - 14);
         int count = 0;
@@ -678,9 +663,6 @@ public class SpcService {
             for(int i = -14; i < 0; i++) {
                 setTestWeco14ConsAltFail(i, wecoResults, forRange);
             }
-            return true;
-        } else {
-            return false;
         }
     }
     
@@ -694,9 +676,9 @@ public class SpcService {
         spcDAO.updateSaveWecoResult(wecoResult);
     }
     
-    private boolean testWeco8ConsNotInZoneC(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
+    private void testWeco8ConsNotInZoneC(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
         if(subgroups.size() < 8) {
-            return false;
+            return;
         }
         int count = 0;
         for(int i = -8; i < 0; i++) {
@@ -709,9 +691,6 @@ public class SpcService {
             for(int i = -8; i < 0; i++) {
                 setTestWeco8ConsNotInZoneCFail(i, wecoResults, forRange);
             }
-            return true;
-        } else {
-            return false;
         }
     }
     
@@ -725,9 +704,9 @@ public class SpcService {
         spcDAO.updateSaveWecoResult(wecoResult);
     }
     
-    private boolean testWeco15ConsInZoneC(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
+    private void testWeco15ConsInZoneC(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
         if(subgroups.size() < 15) {
-            return false;
+            return;
         }
         int count = 0;
         for(int i = -15; i < 0; i++) {
@@ -740,9 +719,6 @@ public class SpcService {
             for(int i = -15; i < 0; i++) {
                 setTestWeco15ConsInZoneCFail(i, wecoResults, forRange);
             }
-            return true;
-        } else {
-            return false;
         }
     }
     
