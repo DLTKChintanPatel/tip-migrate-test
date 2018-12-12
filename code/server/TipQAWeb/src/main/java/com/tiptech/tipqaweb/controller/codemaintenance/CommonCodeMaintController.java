@@ -75,6 +75,7 @@ import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
@@ -1898,5 +1899,16 @@ public class CommonCodeMaintController {
                 
         return responseDTO ;
     }
-   
+     @RequestMapping(value = "/cm/saveOrUpdateProceduretoCommonRelation", method = RequestMethod.PUT)
+    public GtCommToCritResponseListDTO saveandUpdate(@RequestBody GtCommToCritRequestListDTO req){
+        GtCommToCritResponseListDTO response = null;
+        try{
+          response =   commonCodeMaintService.saveAndUpdateProceduretoCommonRelation(req);
+        }catch(Exception e){
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        return response;
+        
+    }
 }
