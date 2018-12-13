@@ -24,7 +24,7 @@
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
-                        <input type="text" class="form-control"
+                        <input type="number" class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.typeOrder"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-change="vm.dataChanged()"
@@ -91,6 +91,7 @@
                                 ng-disabled="vm.screenIsViewOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
+                                ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.showTabProcessCode"
                             />
                             {{vm.vari[0].PROCESS_CODE}}
@@ -102,6 +103,7 @@
                                 ng-disabled="vm.screenIsViewOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
+                                ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.showTabCommCode"
                             />
                             {{vm.vari[0].COMMODITY_CODE}}
@@ -113,6 +115,7 @@
                                 ng-disabled="vm.screenIsViewOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
+                                ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.showTabPartGroup"
                             />
                             {{vm.vari[0].PART_GROUP}}
@@ -124,6 +127,7 @@
                                 ng-disabled="vm.screenIsViewOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
+                                ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.showTabPartNumber"
                             />
                             {{vm.vari[0].PART_NUMBER}}
@@ -140,11 +144,11 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AUDIT_FREQUENCY}}">{{vm.vari[0].AUDIT_FREQUENCY }}</label>
-                        <input type="text" class="form-control" 
+                        <input type="number" class="form-control" 
                             ng-model="vm.domain.currentSelectedRecord.freqNumber"
+                            ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-class="{'required-field': vm.drawRedBorder}"
-                            readonly
                         />                
                     </div>
                     <div class="col-sm-6">
@@ -174,6 +178,7 @@
                                 ng-disabled="vm.screenIsViewOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
+                                ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.activateScheduleComments"
                             />
                             {{vm.vari[0].ACTIVATE_SCHEDULE_COMMENTS}}
@@ -195,6 +200,7 @@
                                 ng-disabled="vm.screenIsViewOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
+                                ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.clearSupplier"
                             />
                             {{vm.vari[0].SUPPLIER}}
@@ -206,6 +212,7 @@
                                 ng-disabled="vm.screenIsViewOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
+                                ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.clearProject"
                             />
                             {{vm.vari[0].PROJECT}}
@@ -217,6 +224,7 @@
                                 ng-disabled="vm.screenIsViewOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
+                                ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.clearSiteCode"
                             />
                             {{vm.vari[0].SITE_CODE}}
@@ -228,6 +236,7 @@
                                 ng-disabled="vm.screenIsViewOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
+                                ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.clearLocation"
                             />
                             {{vm.vari[0].LOCATION_CODE}}
@@ -239,6 +248,7 @@
                                 ng-disabled="vm.screenIsViewOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
+                                ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.clearFactory"
                             />
                             {{vm.vari[0].FACTORY_CODE}}
