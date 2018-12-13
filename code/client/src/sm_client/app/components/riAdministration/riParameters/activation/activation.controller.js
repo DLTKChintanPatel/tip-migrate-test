@@ -1,4 +1,4 @@
-// LINT_TAG D404A752B247D6F0146B92829DD5AA188965BA5725129D968040AC6F00A7D438
+// LINT_TAG 6CA8B931766F7CCD7C91A1167314E6BCB4CBA1FE6CC16B3C52E6E2354AF64484
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -39,7 +39,7 @@ class ActivationController extends RiParametersController {
 
     loadOptions() {
         this.dispRiNcBthHstOptions = ['N', 'R', 'C', 'B'];
-        this.srStatusNotifyOptions = ['', 'A', 'D', 'U'];
+        this.srStatusNotifyOptions = ['', 'A', 'U', 'D'];
     }
 }
 
