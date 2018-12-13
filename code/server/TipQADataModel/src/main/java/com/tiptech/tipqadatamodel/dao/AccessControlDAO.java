@@ -1,4 +1,4 @@
-// LINT_TAG 941C3034D45CEF93604C4235081D07E61C795E7D316F846F593DEE63B733E172
+// LINT_TAG D1974807E85512F03256A09A44FC28595B6C104739FF72BC19C69E31CF1DDC4A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -52,6 +52,7 @@ import org.hibernate.Criteria;
 
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
@@ -66,6 +67,8 @@ public class AccessControlDAO extends BaseDAO {
     @Autowired
     private DateUtils dateUtils;
     
+    @Autowired
+    private SessionFactory sessionFactory;
 
     private final class IS_DEFAULT {
         public static final String TRUE = "T";

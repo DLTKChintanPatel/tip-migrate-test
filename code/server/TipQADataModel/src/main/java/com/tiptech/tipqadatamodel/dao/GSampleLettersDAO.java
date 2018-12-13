@@ -1,4 +1,4 @@
-// LINT_TAG 9F5CF5ABAB621CD0FD285556B28168BFB6F65FB120FD5A8FCCDC51C8B8B6D045
+// LINT_TAG 53EDD20F75B5880B641B47DE8DE13D47FF55124A486187C4A86B7A3634E72925
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,15 +22,19 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Paul
  */
 @Repository(value = "GSampleLettersDAO")
-@Transactional
 public class GSampleLettersDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-
+    
+    @Transactional
     public List<GSampleLetters> getGSampleLettersList(String busUnit, String inspectLevel) {
         Session session = sessionFactory.getCurrentSession();
 
+        return getGSampleLettersList(session, busUnit, inspectLevel);
+    }
+
+    public List<GSampleLetters> getGSampleLettersList(Session session, String busUnit, String inspectLevel) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GSampleLetters> criteria = builder.createQuery(GSampleLetters.class);
         Root<GSampleLetters> root = criteria.from(GSampleLetters.class);

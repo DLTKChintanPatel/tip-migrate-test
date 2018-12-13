@@ -1,3 +1,4 @@
+// LINT_TAG 3CF0F567F448DBB7381E7713ABD4A45AEFE2CF6DDEEAC39C85DA385E51C493CC
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -125,7 +126,11 @@ public class AttachmentResponseDTO extends BaseDTO {
     }
 
     public void setDmsn(BigDecimal dmsn){
-        this.dmsn = dmsn.longValue();
+        if(dmsn != null) {
+            this.dmsn = dmsn.longValue();
+        } else {
+            this.dmsn = null;
+        }
     }
     
     public String getProprietary() {

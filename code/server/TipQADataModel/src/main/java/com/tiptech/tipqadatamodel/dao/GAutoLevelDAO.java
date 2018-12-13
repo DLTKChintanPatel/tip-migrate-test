@@ -1,4 +1,4 @@
-// LINT_TAG 4DCF91F0A93D200382A4B7059AD3D4F92E3D4413F873AA67F04CB43CDE18AAA6
+// LINT_TAG AB6259D95A39F315F13B6C2E46FC9DCD5BF90DA9C7746C2AFF9CD0982C1E1E44
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
@@ -18,15 +18,18 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Paul
  */
 @Repository(value = "GAutoLevelDAO")
-@Transactional
 public class GAutoLevelDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
     
+    @Transactional
     public GAutoLevel getAutoLevel(String autoLevel, String busUnit) {
         Session session = sessionFactory.getCurrentSession();
-
+        return getAutoLevel(session, autoLevel, busUnit);
+    }
+        
+    public GAutoLevel getAutoLevel(Session session, String autoLevel, String busUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GAutoLevel> criteria = builder.createQuery(GAutoLevel.class);
         Root<GAutoLevel> root = criteria.from(GAutoLevel.class);
@@ -44,9 +47,14 @@ public class GAutoLevelDAO {
         return response;
     }
     
+    @Transactional
     public List<GAutoLevel> get1916Levels(String busUnit) {
         Session session = sessionFactory.getCurrentSession();
-
+        return get1916Levels(session, busUnit);
+    }
+    
+    public List<GAutoLevel> get1916Levels(Session session, String busUnit) {
+        
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GAutoLevel> criteria = builder.createQuery(GAutoLevel.class);
         Root<GAutoLevel> root = criteria.from(GAutoLevel.class);

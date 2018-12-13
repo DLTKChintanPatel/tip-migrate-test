@@ -1,4 +1,4 @@
-// LINT_TAG A59FE980B95DACB2DC7F814A5D8E44824435A2B64B7873A4A2B59F903DE24FE4
+// LINT_TAG 3CF28A9B4827EA6334CD673873BAD3155F8C150F3F738E9DC6C508DB8743EC78
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -11,13 +11,13 @@ import java.math.BigDecimal;
 public class GAqlSample  extends DomainBase {
 
 
-     private long GAqlSamplePk;
+     private long gAqlSamplePk;
      private BigDecimal aql;
      private String sampleCode;
      private String planCode;
      private Long sampleSize;
      private Long rejectQty;
-     private String RStatus;
+     private String rStatus;
      private String businessUnit;
      private String tipDefault;
      private String samplePlanType;
@@ -26,32 +26,32 @@ public class GAqlSample  extends DomainBase {
     }
 
 	
-    public GAqlSample(long GAqlSamplePk, String RStatus, String businessUnit, String tipDefault) {
-        this.GAqlSamplePk = GAqlSamplePk;
-        this.RStatus = RStatus;
+    public GAqlSample(long gAqlSamplePk, String rStatus, String businessUnit, String tipDefault) {
+        this.gAqlSamplePk = gAqlSamplePk;
+        this.rStatus = rStatus;
         this.businessUnit = businessUnit;
         this.tipDefault = tipDefault;
     }
-    public GAqlSample(long GAqlSamplePk, BigDecimal aql, String sampleCode, String planCode, Long sampleSize, Long rejectQty, String RStatus, String businessUnit, String tipDefault) {
-       this.GAqlSamplePk = GAqlSamplePk;
+    public GAqlSample(long gAqlSamplePk, BigDecimal aql, String sampleCode, String planCode, Long sampleSize, Long rejectQty, String rStatus, String businessUnit, String tipDefault) {
+       this.gAqlSamplePk = gAqlSamplePk;
        this.aql = aql;
        this.sampleCode = sampleCode;
        this.planCode = planCode;
        this.sampleSize = sampleSize;
        this.rejectQty = rejectQty;
-       this.RStatus = RStatus;
+       this.rStatus = rStatus;
        this.businessUnit = businessUnit;
        this.tipDefault = tipDefault;
     }
 
-    public GAqlSample(long GAqlSamplePk, BigDecimal aql, String sampleCode, String planCode, Long sampleSize, Long rejectQty, String RStatus, String businessUnit, String tipDefault, String samplePlanType) {
-        this.GAqlSamplePk = GAqlSamplePk;
+    public GAqlSample(long gAqlSamplePk, BigDecimal aql, String sampleCode, String planCode, Long sampleSize, Long rejectQty, String rStatus, String businessUnit, String tipDefault, String samplePlanType) {
+        this.gAqlSamplePk = gAqlSamplePk;
         this.aql = aql;
         this.sampleCode = sampleCode;
         this.planCode = planCode;
         this.sampleSize = sampleSize;
         this.rejectQty = rejectQty;
-        this.RStatus = RStatus;
+        this.rStatus = rStatus;
         this.businessUnit = businessUnit;
         this.tipDefault = tipDefault;
         this.samplePlanType = samplePlanType;
@@ -69,12 +69,12 @@ public class GAqlSample  extends DomainBase {
     
     
    
-    public long getGAqlSamplePk() {
-        return this.GAqlSamplePk;
+    public long getgAqlSamplePk() {
+        return this.gAqlSamplePk;
     }
     
-    public void setGAqlSamplePk(long GAqlSamplePk) {
-        this.GAqlSamplePk = GAqlSamplePk;
+    public void setgAqlSamplePk(long gAqlSamplePk) {
+        this.gAqlSamplePk = gAqlSamplePk;
     }
     public BigDecimal getAql() {
         return this.aql;
@@ -111,12 +111,12 @@ public class GAqlSample  extends DomainBase {
     public void setRejectQty(Long rejectQty) {
         this.rejectQty = rejectQty;
     }
-    public String getRStatus() {
-        return this.RStatus;
+    public String getrStatus() {
+        return this.rStatus;
     }
     
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
     public String getBusinessUnit() {
         return this.businessUnit;
