@@ -65,13 +65,17 @@ import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GProjectProgramRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
@@ -146,13 +150,19 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GProjectProgramRelResponseDTO;
+import com.tiptech.tipqaservices.dto.GProjectProgramRelResponseListDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
+import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtCommToCritResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCommToCritResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
@@ -1814,20 +1824,106 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
-    @RequestMapping(value = "/cm/deleteCommonCalibration", method = RequestMethod.PUT)
-    public  GtCommCritResponseDTO deleteCommonCalibration(@RequestBody GtCommCritRequestDTO request) {
-         GtCommCritResponseDTO response = null;
+
+    @RequestMapping(value = "/cm/getCommonRelation", method = RequestMethod.PUT)
+    public GtCommToCritResponseListDTO getCommonRelation(@RequestBody GtCommToCritRequestDTO req) {
+           GtCommToCritResponseListDTO response = null;
         try {
-            response = commonCodeMaintService.deleteCommonCalibration(request);
+           if (req != null && req.validate()) {
+                response = commonCodeMaintService.getCommonRelation(req);
+            }
         } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new  GtCommCritResponseDTO();
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtCommToCritResponseListDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-
-
+   
+    @RequestMapping(value = "/cm/saveOrUpdateCommonRelation", method = RequestMethod.PUT)
+    public GtCommToCritResponseDTO  saveOrUpdateCommonRelation(@RequestBody GtCommToCritRequestDTO request) {
+        GtCommToCritResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateCommonRelation(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCommToCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getSpecificCalibration", method = RequestMethod.PUT)
+    public GtCalCriteriaSpecificCalibrationResponseListDTO getSpecificCalibration(@RequestBody GtCalCriteriaSpecificCalibrationRequestDTO req) {
+         GtCalCriteriaSpecificCalibrationResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getSpecificCalibration(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtCalCriteriaSpecificCalibrationResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateSpecificCalibration", method = RequestMethod.PUT)
+    public GtCalCriteriaSpecificCalibrationResponseDTO  saveOrUpdateSpecificCalibration(@RequestBody GtCalCriteriaSpecificCalibrationRequestDTO request) {
+       GtCalCriteriaSpecificCalibrationResponseDTO  response = null;
+        try {
+           response = commonCodeMaintService.saveorUpdateSpecificCalibration(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+          response = new GtCalCriteriaSpecificCalibrationResponseDTO ();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/getProgramtoNotificationRelation", method = RequestMethod.PUT)
+    public GProjectProgramRelResponseListDTO getProgramtoNotificationRelation(@RequestBody GProjectProgramRelRequestDTO req){
+        GProjectProgramRelResponseListDTO responseDTO = null;
+        try{
+            if (req != null && req.validate()) {
+            responseDTO = commonCodeMaintService.getProgramtoNotificationRelation(req);
+            }  
+        }catch(Exception e){
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            responseDTO.setMessage(e.getMessage());
+            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }
+        
+        return responseDTO;
+        
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateProgramtoNotificationRelation", method = RequestMethod.PUT)
+    public GProjectProgramRelResponseDTO saveorUpdateProgramCodeRelation(@RequestBody GProjectProgramRelRequestDTO req){
+        GProjectProgramRelResponseDTO responseDTO = null;
+        try{
+            responseDTO =commonCodeMaintService.saveOrUpdateGetprgrmRelation(req);
+        }catch(Exception e){
+            logger.error(e.getMessage(), e);
+            responseDTO = new GProjectProgramRelResponseDTO();
+            responseDTO.setMessage(e.getMessage());
+            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+             }
+                
+        return responseDTO ;
+    }
+     @RequestMapping(value = "/cm/saveOrUpdateProceduretoCommonRelation", method = RequestMethod.PUT)
+    public GtCommToCritResponseListDTO saveandUpdate(@RequestBody GtCommToCritRequestListDTO req){
+        GtCommToCritResponseListDTO response = null;
+        try{
+          response =   commonCodeMaintService.saveAndUpdateProceduretoCommonRelation(req);
+        }catch(Exception e){
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        return response;
+        
+    }
 }
