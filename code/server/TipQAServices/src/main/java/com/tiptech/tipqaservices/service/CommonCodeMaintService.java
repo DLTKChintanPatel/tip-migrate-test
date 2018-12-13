@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommToCritDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommToCritandComcodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtIndustrialSecClassDAO;
@@ -174,6 +175,7 @@ import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
@@ -292,6 +294,7 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import java.util.ArrayList;
+import java.util.ListIterator;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -446,6 +449,9 @@ public class CommonCodeMaintService {
     private GProjectProgramRelDAO gProjectProgramRelDao;
     @Autowired
     private GtCalCriteriaSpecificCalibrationDAO gtCalCriteriaSpecificDAO;
+    
+    @Autowired
+    private GtCommToCritandComcodeDAO gtCommToCritandComcodeDAO;
             
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
@@ -2388,4 +2394,22 @@ public class CommonCodeMaintService {
         return responseDTO;
         
     }
+    public GtCommToCritResponseListDTO saveAndUpdateProceduretoCommonRelation(GtCommToCritRequestListDTO req) throws Exception{
+     GtCommToCritResponseDTO response = new GtCommToCritResponseDTO();
+       GtCommToCritResponseListDTO responseList = new GtCommToCritResponseListDTO();
+      GtCommToCrit gtCommmtoCrit = null;
+      List<String> bussinessUnit = businessUnitService.getChildBusinessUnits(req.getBusinessUnit());
+      gtCommmtoCrit = gtCommToCritandComcodeDAO.getCommonRelation(req.getCommRefNum(), bussinessUnit);
+    
+      for(GtCommToCritRequestDTO list : req.getGtCommtoCritRequest()){
+        list.setCommRefNum(req.getCommRefNum());
+        PropertyHelper.copyProperties(list, gtCommmtoCrit);
+        gtCommToCritandComcodeDAO.saveOrUpdateCommonRelation(gtCommmtoCrit, true);
+    }
+      
+        return null;
+    }
+   
+        
+    
 }
