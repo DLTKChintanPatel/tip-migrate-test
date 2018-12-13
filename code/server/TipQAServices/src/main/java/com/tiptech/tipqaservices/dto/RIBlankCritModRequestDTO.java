@@ -1,4 +1,4 @@
-// LINT_TAG AC330802263B78EB71AC7CBA53D8B16569075A380E22D04362475FAF3409DC0D
+// LINT_TAG 813336A9F43CFAE2B255E31D337F862E97EA16428C691F1F0726814A075C2781
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ public class RIBlankCritModRequestDTO extends RequestDTO {
     private long riResultPk;
     private String blankCritDesc;
     private String blankInstText;
+    private boolean blankInstChanged;
 
     public RIBlankCritModRequestDTO() {
     }
@@ -43,6 +44,14 @@ public class RIBlankCritModRequestDTO extends RequestDTO {
 
     public void setBlankInstText(String blankInstText) {
         this.blankInstText = blankInstText;
+    }
+
+    public boolean isBlankInstChanged() {
+        return blankInstChanged;
+    }
+
+    public void setBlankInstChanged(boolean blankInstChanged) {
+        this.blankInstChanged = blankInstChanged;
     }
 
     @Override
