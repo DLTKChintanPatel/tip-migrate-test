@@ -1,4 +1,4 @@
-// LINT_TAG 40A37279FD92FCACE495C4242EC3429256507A84A67D0235806382CFCB1B1AD5
+// LINT_TAG D6203D7B2D6678915E49B3BBA869387B80564546089F439EE0F5A29BA55188FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SpcCriteriaDTO;
 import java.util.List;
 
 /**
@@ -15,13 +15,13 @@ import java.util.List;
  * @author rs
  */
 public class SpcCriteriaListResponseDTO extends BaseDTO {
-    private List<SpcCriteria> spcCriteriaList;
+    private List<SpcCriteriaDTO> spcCriteriaList;
 
-    public List<SpcCriteria> getSpcCriteriaList() {
+    public List<SpcCriteriaDTO> getSpcCriteriaList() {
         return spcCriteriaList;
     }
 
-    public void setSpcCriteriaList(List<SpcCriteria> spcCriteriaList) {
+    public void setSpcCriteriaList(List<SpcCriteriaDTO> spcCriteriaList) {
         this.spcCriteriaList = spcCriteriaList;
     }
 }

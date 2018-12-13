@@ -1,4 +1,4 @@
-// LINT_TAG A09AFAD040E2BDB4B3662A90D15F6DFD424EA9747C00B2E63C9E2B17F26B4B72
+// LINT_TAG 45577FDB82677E0EA017B9611C4FDEAF89E61FF3CB0D075BA56D13EBA7D61E16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.SpcResult;
 import com.tiptech.tipqadatamodel.domain.SpcSession;
 import com.tiptech.tipqadatamodel.domain.SpcWecoResult;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SpcCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcMachineListResponseDTO;
@@ -160,8 +161,8 @@ public class SpcService {
     public SpcCriteriaListResponseDTO listCriteria(SpcCriteriaListRequestDTO request) {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         SpcCriteriaListResponseDTO response = new SpcCriteriaListResponseDTO();
-        List<SpcCriteria> criteriaList;
-        criteriaList = spcDAO.listCriteria(businessUnits, request.getCritSn(), request.getPartNumber(), request.getPartRevision(), request.getOperationCode(), request.getCritCode(), null);
+        List<SpcCriteriaDTO> criteriaList;
+        criteriaList = spcDAO.listCriteriaExt(businessUnits, request.getCritSn(), request.getPartNumber(), request.getPartRevision(), request.getOperationCode(), request.getCritCode());
         response.setSpcCriteriaList(criteriaList);
         return response;
     }
@@ -179,26 +180,26 @@ public class SpcService {
         SpcCriteriaUpdateResponseDTO response = new SpcCriteriaUpdateResponseDTO();
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getSpcCriteria().getBusinessUnit());
-        List<SpcCriteria> criteriaList = spcDAO.listCriteria(businessUnits, request.getSpcCriteria().getCritSn(), null, null, null, null, 1);
+        List<SpcCriteriaDTO> criteriaList = spcDAO.listCriteriaExt(businessUnits, request.getSpcCriteria().getCritSn(), null, null, null, null);
         if (!criteriaList.isEmpty() && request.isIsNew()) {
             response.setMessage("DUPLICATE_SPC_CRITERIA");
         } else {
-            SpcCriteria criteria;
+            SpcCriteriaDTO criteria;
             if (!criteriaList.isEmpty() && !request.isIsNew()) {
-                criteria = criteriaList.get(0);
+                criteria = criteriaList.get(criteriaList.size() - 1);
                 String[] excluded = {"spcCriteriaPk", "critSn", "critRev"};
                 copyProperties(request.getSpcCriteria(), criteria, excluded);
                 criteria.setCritRev(criteria.getCritRev() + 1);
             } else {
-                criteria = new SpcCriteria();                                                                 
+                criteria = new SpcCriteriaDTO();                                                                 
                 criteria.setCritRev(1);
             }
             criteria.setCritDate(utilDAO.getDBCurrentDate());
             criteria.setWhoModified(userInfo.getLoginId());
-            spcDAO.updateSaveCriteria(criteria, request.isIsNew());
-            criteriaList = spcDAO.listCriteria(businessUnits, criteria.getCritSn(), null, null, null, null, 1);
+            spcDAO.updateSaveCriteriaExt(criteria, request.isIsNew());
+            criteriaList = spcDAO.listCriteriaExt(businessUnits, criteria.getCritSn(), null, null, null, null);
             if (!criteriaList.isEmpty()) {
-                response.setSpcCriteria(criteriaList.get(0));
+                response.setSpcCriteria(criteriaList.get(criteriaList.size() - 1));
             }
         }
         return response;

@@ -435,6 +435,9 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SpcResult.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SpcWecoResult.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SpcCriteria.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SpcCriteriaHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SpcCriteriaExt.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SpcCriteriaExtHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SpcSession.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SpcResultId.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GAutoLevel.hbm.xml"/>
