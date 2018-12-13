@@ -1,4 +1,4 @@
-// LINT_TAG A04831680BC18B149A28DC14705C9C046EF24A7DFFAC56B16F918B6C81272804
+// LINT_TAG 241598C1A32968A822E30EA29EAE2DE06978DA64C140FE2899FD5E4071DE5B67
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -24,11 +24,12 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         if(this.userData.menuAccessMap.AMfrmAmAuditToCrit389.accessType == "V"){
             this.isScreenReadOnly = true
         }
-        this.amAuditTypeToCommonCritListGridConfig = this.getAuditTypeToCommonCritGridConfig();
         this.originalGridData = [];
         this.amAuditTypeToCommonCritListGridData = [];
         this.commonCritListGridData = [];
         this.relatedCriteriaCodeList = [];
+        this.refreshMapSource();
+        this.amAuditTypeToCommonCritListGridConfig = this.getAuditTypeToCommonCritGridConfig();
         this.relationDataEdited = false;
         this.gridcanupdate = !this.isScreenReadOnly;
         this.loadCommonCritList();
@@ -37,6 +38,13 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             self.loadCommonCritList();
          });
 
+    }
+
+    refreshMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.amAuditTypeToCommonCritListGridData.slice(),
+            paginate: false
+        }); 
     }
 
     getActiveInactiveCriterias(){
@@ -61,6 +69,12 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
                 else{
                     this.amAuditTypeToCommonCritListGridData = data.auditTypeToCommonCritList
                     this.originalGridData = angular.copy(data.auditTypeToCommonCritList)
+                    this.refreshMapSource();
+                    this.relationDataEdited = false;
+                    if (this.amAuditTypeToCommonCritListGridData.length) {
+                        this.currentSelectedRecord = this.amAuditTypeToCommonCritListGridData[0];
+                        this.changeSelectedRow();
+                    }
                 }
             })
         }
@@ -84,16 +98,40 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             superOnContentReady(e);   
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.amAuditTypeToCommonCritListGridContainer);
+            let lastSelectedRow = self.currentSelectedRecord;
             let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
+            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes(0);
+            } else if (lastSelectedRow) {
+                this.changeSelectedRow();
             }
             if(!this.isScreenReadOnly ){
                 this.initDragging(e.element, this);
             }
+
+            let filter =  dataGrid.getCombinedFilter();
+            let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+            this.mapSource.filter(filter ? filter: null);
+            this.mapSource.sort(sortOptions ? sortOptions:null);
+            this.domain.auditTypeCritList = this.mapSource.store()._array;
+            // dataGrid.filter(filter);
+            let self_ = this
+            if (filter || sortOptions){
+                this.mapSource.load()
+                .done(function (items) {
+                    $log.info('My filtered datasource', items);
+                    
+                    self_.domain.auditTypeCritList= items;
+                });
+            }
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
+            if (!this.currentSelectedRecord) {
+                this.currentSelectedRecord = e.selectedRowsData[0];
+            } else if (this.relationDataEdited) {
+                this.changeSelectedRow();
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -128,6 +166,11 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         };
         return gridConfig;   
     }
+    
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.amAuditTypeToCommonCritListGridContainer);
+        dataGrid.selectRows(this.currentSelectedRecord, false);
+    }
 
     initDragging($gridElement, self) {
         $gridElement.find('.myRow').draggable({
@@ -159,16 +202,21 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
                 targetSequence = targetRowKey.critCodeOrder;
                 var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
                 var moveTo = angular.copy(self.amAuditTypeToCommonCritListGridData[targetIndex]);
+
+                const changedCriterias = [];
                 for (var dataIndex = 0; dataIndex < self.amAuditTypeToCommonCritListGridData.length; dataIndex++) {
                     if ((self.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (self.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
                         self.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
+                        changedCriterias.push(self.amAuditTypeToCommonCritListGridData[dataIndex]);
                     }
                 }
                 self.amAuditTypeToCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
                 self.amAuditTypeToCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
+                changedCriterias.push(self.amAuditTypeToCommonCritListGridData[targetIndex]);
+                changedCriterias.push(self.amAuditTypeToCommonCritListGridData[draggingIndex]);
                 $gridElement.dxDataGrid("instance").refresh();
                 $gridElement.dxDataGrid("instance").repaint();
-                self.saveAuditTypeToCommonCritData()
+                self.saveAuditTypeToCommonCritList(changedCriterias)
             }
         });
     }
@@ -220,6 +268,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
                 this.locationGridKey.rStatus = 'A';
                 this.locationGridKey.auditTypeCode = this.domain.getCurrentAuditTypeCodeData().auditTypeCode;
             } else {
+                const newCriterias = [];
                 for(let i=0;i<selectedCriterias.length ; i++){
                     let criteriaObj ={
                         critCode: selectedCriterias[i].critCode,
@@ -230,18 +279,22 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
                         auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
                         rStatus: "A"
                     }
-                    this.amAuditTypeToCommonCritListGridData.push(criteriaObj)
+                    newCriterias.push(criteriaObj)
                 }
 
-                this.saveAuditTypeToCommonCritData();
+                this.saveAuditTypeToCommonCritList(newCriterias);
             }
         }
     }
 
     saveAuditTypeToCommonCritData(){
+        this.saveAuditTypeToCommonCritList([this.currentSelectedRecord]);
+    }
+
+    saveAuditTypeToCommonCritList(criteriaList){
         if(this.amAuditTypeToCommonCritListGridData && this.amAuditTypeToCommonCritListGridData.length > 0){
             let params = {
-                auditAuditTypeToCommonCritList: this.amAuditTypeToCommonCritListGridData,
+                auditAuditTypeToCommonCritList: criteriaList,
                 auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
                 businessUnit: this.userData.businessUnit,
                 parentBusinessUnit: this.userData.masterBusinessUnit,
@@ -348,16 +401,22 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
         };
         this.amAuditTypeToCommonCritListGridData.push(newAuditTypeToCommonCrit);
-        const newRowIndex = this.amAuditTypeToCommonCritListGridData.length - 1;
-        const dataGrid = getGridInstance(this.amAuditTypeToCommonCritListGridContainer);
-        dataGrid.selectRowsByIndexes(newRowIndex);
+        this.refreshMapSource();
+        this.currentSelectedRecord = newAuditTypeToCommonCrit;
+        this.changeSelectedRow();
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }
 
     rowCancelChanges() {
-        this.amAuditTypeToCommonCritListGridData = this.originalGridData;
+        this.amAuditTypeToCommonCritListGridData = angular.copy(this.originalGridData);
         this.relationDataEdited = false;
+        this.refreshMapSource();
+
+        if (this.amAuditTypeToCommonCritListGridData.length) {
+            this.currentSelectedRecord = this.amAuditTypeToCommonCritListGridData[0];
+            this.changeSelectedRow();
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7E06EBF6BA48E31D02ED72DC68139ADFA55FEED15232674987805B5FFDC1B9D2
+// LINT_TAG C80EF5E282E59C7D7A863760326D7B82F2D6967D5556629E01589CC6B445E5B5
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -163,6 +163,16 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.traceableBOMLowerRelGridContainer, self.traceableBOMLowerRelGenericName, self.traceableBOMLowerRelGridConfig, self.vari[0]);
         };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if ( this.saveDeleteEnabled ) {
+                this.domain.currentSelectedLowerRecord = e.selectedRowsData[0];
+                this.orgSelectRowStatus = angular.copy(e.selectedRowsData[0]);
+            } else {
+                this.changeSelectedRow();
+            }
+        };
+        
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
@@ -187,13 +197,30 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             });
         };
         gridConfig.onRowUpdated = e => {
-            this.domain.lowerRelDataEdited = true;
+            self.domain.lowerRelDataEdited = true;
+            self.saveDeleteEnabled = false;
         }
         gridConfig.onEditingStart = e => {
             if (this.traceableOnly) {
                 e.cancel = true;
+            } else if (!this.saveDeleteEnabled) {
+                if (e.data !== this.domain.currentSelectedLowerRecord) {
+                    e.cancel = true;
+                }
+            } else {
+                this.domain.currentSelectedLowerRecord = e.data;
             }
         };
+
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+
+            e.editorOptions.onValueChanged = function ( args ) {
+                self.saveDeleteEnabled = false;
+                self.domain.lowerRelDataEdited = true;
+                e.row.data[e.dataField] = args.value;
+            };
+        }
 
         return gridConfig;
     }
@@ -292,6 +319,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerRelGridData.length - 1;
         this.domain.currentSelectedLowerRecord = newRecord;
         this.domain.lowerRelDataEdited = true;
+        this.saveDeleteEnabled = false;
         this.loadMapSource();
         this.changeSelectedRow();
     }
@@ -314,11 +342,13 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     completeModification() {
         this.scope.$emit('SAVE_SN_TRACEABLE_BOM_RECORD');
         this.domain.lowerRelDataEdited = false;
+        this.saveCurrentChange();
     }
 
     cancelModification() {
         this.domain.traceableBOMLowerRelGridData = this.domain.traceableBOMLowerRelOriginalGridData;
         this.domain.lowerRelDataEdited = false;
+        this.saveDeleteEnabled = true;
     }
 
     saveCurrentChange() {
@@ -331,6 +361,10 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord),
                 1
             );
+        } else {
+            this.domain.traceableBOMLowerRelGridData[this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord)] = angular.copy(this.orgSelectRowStatus);
+            this.domain.currentSelectedLowerRecord = angular.copy(this.orgSelectRowStatus);
+
         }
         this.saveDeleteEnabled = true;
     }

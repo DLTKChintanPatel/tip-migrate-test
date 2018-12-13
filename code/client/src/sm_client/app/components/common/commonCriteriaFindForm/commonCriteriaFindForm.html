@@ -27,14 +27,14 @@
                             </div>
                         </div>
                         </br> 
-                        <div id="ipCriteria" ng-hide="vm.moduleType != 'IP'" style="display: none">
+                        <div id="ipCriteria" ng-hide="vm.moduleType != 'IP' && vm.moduleType != 'RI'" style="display: none">
                             <div class="row">
                                 <div class="col-sm-3">
                                     <label for="CommonCriteria">{{vm.vari[0].COMMON_CRITERIA}}</label>
                                 </div>
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control input-sm " list="commonCriteriaMRUList" ng-model="vm.findForm.critCode" capitalize="true"/>
-                                    <datalist id="commonCriteriaMRUList">
+                                    <datalist id="commonCriteriaMRUList" ng-hide="vm.moduleType == 'RI'">
                                         <option ng-repeat="mruData in vm.commonCriteriaMRUValues" value="{{mruData}}"></option>
                                     </datalist>
                                 </div>

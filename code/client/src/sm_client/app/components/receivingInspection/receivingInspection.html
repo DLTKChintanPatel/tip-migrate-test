@@ -36,8 +36,8 @@
     <div id="reverseButton">
         <button class="btn btn-primary" type="button" ng-click="vm.clickReverseButton()" ng-attr-title="{{vm.vari[0].REVERSE}}" style="width: 80px;">{{vm.vari[0].REVERSE}}</button>
     </div>
-    <div id="initiate">
-        <button class="btn btn-primary" type="button" ng-click="vm.openPreviewCriteriaModal()" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vm.vari[0].PREVIEW_CRITERIA}}</button>
+    <div id="previewCriteria">
+        <button class="btn btn-primary" type="button" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="vm.domain.recordIsEdited || vm.domain.currentSelectedRI.inspStatus != 'W'" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vm.vari[0].PREVIEW_CRITERIA}}</button>
     </div>
 
     <div class="pull-right">
@@ -253,7 +253,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].PREVIEW }}" ng-click="vm.previewCriteria()">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].PREVIEW }}" ng-click="vm.previewCriteria()">
                     {{ vm.vari[0].PREVIEW }}
                 </button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearPreviewCriteriaFields()">

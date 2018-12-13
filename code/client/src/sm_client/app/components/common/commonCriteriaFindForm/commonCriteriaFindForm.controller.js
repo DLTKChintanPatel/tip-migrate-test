@@ -1,4 +1,4 @@
-// LINT_TAG 345EF651954495740198297BB14C5479F654285A4FDA46183D51B08FC940A647
+// LINT_TAG 623BBDB47A0EA7287F8BAB79AEDDFA96053B8A383E0949FCBDE78621EB2C83D7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -61,6 +61,24 @@ class CommonCriteriaFindFormController {
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
                     this.commonCriteriaListGridData = data.data.commonCriteriaList;
+                }
+            } );
+        }
+
+        if ( moduleType == "RI" ) {
+            let params = {
+                "critCode":       this.findForm.critCode,
+                "critDesc":       this.findForm.critDesc,
+                "classification": this.findForm.classification,
+                "businessUnit":   this.userData.businessUnit
+            };
+
+            this.dataService.getRiCommonCriteriaList(params).then(data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    this.commonCriteriaListGridData = data.data.riCommCritList;
                 }
             } );
         }
@@ -174,6 +192,9 @@ class CommonCriteriaFindFormController {
 export function openCommonCriteriaFindForm ( pageScope, type, selectionModeMultiple ) {
     angular.element( '#commonCriteriaQueryTab' ).trigger( 'click' );
     if ( type == "IP" ) {
+        angular.element( '#ipCriteria' ).show();
+    }
+    if ( type == "RI" ) {
         angular.element( '#ipCriteria' ).show();
     }
     if ( type == "AM" ) {

@@ -1,4 +1,4 @@
-// LINT_TAG B74AA464F43CDA672832E2BE954210E491E74BEEE42EDF55A56E96E733843A11
+// LINT_TAG 5ECA91E0FB132EBE7325396F4376FC57EB31D419DBA16D511DCD7264F5E23187
 'use strict';
 import $log from 'hlog';
 
@@ -37,7 +37,7 @@ class AmCommonCriteriaDomain {
             "whoModified":       null,
             "critStatus":        null,
             "revisionRequired":  undefined,
-            "active":            false
+            "active":            true
         };
 
         this.locus = 'IP';

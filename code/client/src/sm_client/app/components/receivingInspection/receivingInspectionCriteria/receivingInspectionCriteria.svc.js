@@ -1,4 +1,4 @@
-// LINT_TAG F8CEB27603ED26AF69957C1A2646274AB687A2E3A247E9139B0360B96CDA1D1E
+// LINT_TAG 3A083E537EBBBD3F4F7E0F2848339DDBB4D8EBBBB29B2C1129F5C6A1678A8571
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -25,6 +25,10 @@ class ReceivingInspectionCriteriaService {
 
     riSaveToolUsage(params) {
         return this.dataService.riSaveToolUsage(params).then(result => result.data);
+    }
+
+    riAddBlankCriteria(params) {
+        return this.dataService.riAddBlankCriteria(params).then(result => result.data);
     }
 
     riDeleteToolUsage(toolNum, criteriaToolUsageData, riToolUsageData) {
@@ -57,10 +61,8 @@ class ReceivingInspectionCriteriaService {
         return this.dataService.riSaveRiCriteriaList(params).then(result => result.data);
     }
 
-    riDeleteCriteria(params) { // TODO:
-        return new Promise((resolve, reject) => {
-          resolve({});
-        });
+    riDeleteCriteria(params) {
+        return this.dataService.riDeleteCriteria(params).then(result =>  result.data);
     }
 
     getIpFaiDetailList(params){ // TODO:
@@ -133,6 +135,10 @@ class ReceivingInspectionCriteriaService {
                 dataField: 'faiComplete',
                 caption: lang.FAI_COMPLETE,
                 visible: (riSetup.activateFirstArticle == 'T') ? true : false,
+                calculateCellValue: (data) => {
+                    let cellValue = (data.faiComplete == 'T') ? true : false;
+                    return cellValue;
+                },
             },
             {
                 alignment: 'center',
@@ -276,6 +282,10 @@ class ReceivingInspectionCriteriaService {
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
                 cssClass: 'readonly',
+                calculateCellValue: (data) => {
+                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.revisionDate) : '';
+                    return cellValue;
+                },
             },
             {
                 alignment: 'center',
@@ -319,7 +329,7 @@ class ReceivingInspectionCriteriaService {
                     container[0].innerText = options.data.measure;
                     if ( options.data.measurementType == 'A' ) {
                         container.addClass( 'readonly' );
-                    } else {
+                    } else if(options.data.measurementType == 'V') {
                         container.css('background-color', 'cyan');
                     }
                 }
@@ -374,7 +384,7 @@ class ReceivingInspectionCriteriaService {
                     container[0].innerText = options.data.measure;
                     if ( options.data.measurementType == 'V' ) {
                         container.addClass('readonly');
-                    } else {
+                    } else if (options.data.measurementType == 'A') {
                         container.css('background-color', 'cyan');
                     }
                 }
@@ -597,6 +607,33 @@ class ReceivingInspectionCriteriaService {
                 "caption": lang.CUSTOMER_OVERSIGHT_REQUIRED
             },
         ];
+    }
+
+    dateToFrmtDateDetailed(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
     }
 
     static factory(dataService, $q) {

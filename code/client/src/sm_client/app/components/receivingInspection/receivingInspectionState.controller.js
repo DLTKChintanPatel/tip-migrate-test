@@ -1,4 +1,4 @@
-// LINT_TAG 780C8D75D052ABA688A72B51B8D5E801DE9D5CAD7B02A115C944C6200B2EDCEA
+// LINT_TAG 33EF6C6ADBBAA318A4E82C451633C97F50F97F1ED0F9EDCF0B3F59D06D07868E
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -161,7 +161,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.handleValidationErrors(data.message);
             } else {
                 angular.element('#riinitiationmodal').modal('hide');
-                this.scope.$broadcast('INITIATION_COMPLETE');
+                this.domain.initiationCriteria = true;
+                this.domain.actualCriteriaGridData = data.riCriteriaRecords;
+                this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
+                if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
+                    this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
+                } else {
+                    this.$state.go('app.receivinginspection.receivinginspectioncriteria');
+                }
             }
         });
     }
@@ -292,7 +299,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#riinspwarningmodal').modal('show');
             } else {
-                // TODO:
+                this.domain.previewCriteria = true;
+                this.domain.actualCriteriaGridData = data.riCriteriaRecords;
+                this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
+                if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria"){
+                    this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
+                } else {
+                    this.$state.go('app.receivinginspection.receivinginspectioncriteria');
+                }
             }
         });
     }
