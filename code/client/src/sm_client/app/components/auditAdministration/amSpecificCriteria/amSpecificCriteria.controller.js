@@ -4,6 +4,8 @@ import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openAuditTypeFindForm } from '../../common/auditTypeFindForm/auditTypeFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class AmSpecificCriteriaController extends ComponentController {
@@ -70,6 +72,12 @@ class AmSpecificCriteriaController extends ComponentController {
         this.domain.headerData.critCode = critRecord ? critRecord.critCode : "";
         this.domain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
         this.domain.headerData.businessUnit = critRecord ? critRecord.businessUnit : "";
+        this.domain.headerData.auditType = critRecord ? critRecord.auditType : "";
+        this.domain.headerData.location = critRecord ? critRecord.location : "";
+        this.domain.headerData.siteCode = critRecord ? critRecord.siteCode : "";
+        this.domain.headerData.partNumber = critRecord ? critRecord.partNumber : "";
+        this.domain.headerData.auditType = supplier ? critRecord.supplier : "";
+
     }
 
     checkIfUnsavedDataAvailable () {
@@ -505,7 +513,9 @@ class AmSpecificCriteriaController extends ComponentController {
     }
 
     openPartNumberFind() {
-        openPartNumberFindForm(this, true);
+        if(this.domain.recordCreationInProcess){
+            openPartNumberFindForm(this, true);
+        }
     }
 
     partNumberFindFormGridClickOK ( row ) {
@@ -516,17 +526,48 @@ class AmSpecificCriteriaController extends ComponentController {
     }
 
     openLocationFind() {
-        angular.element( '#locationQuery' ).modal( 'show' );
-        let lookupParams = {
-            moduleType : "AM"
+        if(this.domain.recordCreationInProcess){
+            angular.element( '#locationQuery' ).modal( 'show' );
+            let lookupParams = {
+                moduleType : "AM"
+            }
+            openLocationFindForm(this, lookupParams, false);
         }
-        openLocationFindForm(this, lookupParams, false);
     }
 
     locationFindFormGridClickOK ( row ) {
         angular.element( '#locationQuery' ).modal( 'hide' );
         if(row && row[0].locateCode){
             this.domain.headerData.location = row[0].locateCode;
+        }
+    }
+
+    openAuditTypeFind() {
+        if(this.domain.recordCreationInProcess){
+            angular.element( '#auditTypeQuery' ).modal( 'show' );
+            openAuditTypeFindForm(this, false);
+        }
+        
+    }
+
+    auditTypeFindFormGridClickOK ( row ) {
+        angular.element( '#auditTypeQuery' ).modal( 'hide' );
+        if(row ){
+            this.domain.headerData.auditType = row.auditTypeCode;
+        }
+    }
+
+    openSupplierFind() {
+        if(this.domain.recordCreationInProcess){
+            angular.element( '#supplierQuery' ).modal( 'show' );
+            openSupplierFindForm(this);
+        }
+    }
+
+    supplierFindFormGridClickOK ( row ) {
+        angular.element( '#supplierQuery' ).modal( 'hide' );
+        if(row){
+            this.domain.headerData.supplier = row.supplierNumber;
         }
     }
 

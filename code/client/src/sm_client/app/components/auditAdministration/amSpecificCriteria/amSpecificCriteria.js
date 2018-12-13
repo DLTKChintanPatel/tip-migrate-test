@@ -20,6 +20,8 @@ import amSpecificCriteriaDetail from './amSpecificCriteriaDetail/amSpecificCrite
 // Find forms
 import partNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import locationFindForm from '../../common/locationFindForm/locationFindForm';
+import auditTypeFindForm from '../../common/auditTypeFindForm/auditTypeFindForm';
+import supplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 
 let AmSpecificCriteria = angular.module( 'app.amspecificcriteria', [
     'ui.router',
@@ -32,6 +34,8 @@ let AmSpecificCriteria = angular.module( 'app.amspecificcriteria', [
     amSpecificCriteriaDetail.name,
     partNumberFindForm.name,
     locationFindForm.name,
+    auditTypeFindForm.name,
+    supplierFindForm.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
