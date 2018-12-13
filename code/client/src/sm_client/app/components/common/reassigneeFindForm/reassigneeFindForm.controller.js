@@ -1,4 +1,4 @@
-// LINT_TAG F951B2F16031901BFA1D288D2614D6508777E43DBEE2B73C142A174A07FD7036
+// LINT_TAG BB21096A10DF5A10E54DE3B0F928B2860F4E7F49AFF8F3162741FCA4F6949BA6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -172,7 +172,7 @@ class ReassigneeFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.loginId) {
                         container.append(`${options.data.loginId} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
@@ -188,7 +188,7 @@ class ReassigneeFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.apprGrp) {
                         container.append(`${options.data.apprGrp} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownApprovalGroup(${options.rowIndex})"></i>`)(this.$scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownApprovalGroup(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },

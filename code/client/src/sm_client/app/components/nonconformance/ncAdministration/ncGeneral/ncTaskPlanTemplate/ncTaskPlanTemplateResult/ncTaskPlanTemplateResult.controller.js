@@ -1,4 +1,4 @@
-// LINT_TAG E728B3F40AA2C31BF2AA09527480E8B67AA6B6D81B6CCA2D5CDF06BFA146FD0F
+// LINT_TAG E2C2EB5CED3B6AB04774C66AD242B7C0857F1BD32DAFEF9F3D3B74811C73B96A
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -465,7 +465,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridTaskCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridTaskCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [

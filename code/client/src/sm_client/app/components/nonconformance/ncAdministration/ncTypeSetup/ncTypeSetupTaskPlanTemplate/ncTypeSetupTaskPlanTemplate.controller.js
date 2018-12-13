@@ -1,4 +1,4 @@
-// LINT_TAG 5B15FF935848CC6B21E4FC8BF23E88D14132C5C54E3ED66C66486DFE9A0F1A08
+// LINT_TAG CAAF9C34D3412AD378FB5B4C879B5064B6299141211490D2C4065C563346B8FA
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -182,7 +182,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                     //         container.append(`${""} `);
                     //     }
                     //     // if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
-                    //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
+                    //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
                     //     // }
                     // };
                     if(this.domain.dispositionCodeList && this.domain.dispositionCodeList.length > 0) {
@@ -200,7 +200,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                             container.append(` `);
                         }
                         if (this.domain.ncType.businessUnit === this.userData.businessUnit) {
-                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openTaskPlanTemplatesGrid(${options.rowIndex})"></i>`)(this.scope));
+                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openTaskPlanTemplatesGrid(${options.rowIndex})"></i>`)(this.scope));
                         }
                     };
                 }

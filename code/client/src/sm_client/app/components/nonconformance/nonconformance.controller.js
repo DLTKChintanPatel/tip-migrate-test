@@ -1,4 +1,4 @@
-// LINT_TAG 484A3E1CBC0165C673755FF5866FC8BD72EC3646D33F8838EBF677A7BEAF4DB7
+// LINT_TAG 2E0E04BEAB3C020EFE9D33388435140A077EDA9C6244F69D8BA07CE7CB1C594
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1091,7 +1091,7 @@ class NonconformanceController extends ComponentController {
                             } else {
                                 container.append(`${""} `);
                             }
-                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(this.ncscope));
+                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(this.ncscope));
                         };
                     }
                 } else if (col.dataField === 'subscriptionIdent') {

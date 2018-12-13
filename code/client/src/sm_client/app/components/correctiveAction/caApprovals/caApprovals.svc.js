@@ -1,3 +1,4 @@
+// LINT_TAG 644889D76329607331C18AD00C986FEF2BE3D150AE266636CE72DFBE004B7B6F
 'use strict';
 import $log from 'hlog';
 
@@ -54,7 +55,7 @@ class caApprovalsService {
                 cellTemplate: (container, options) => {
                     if (options.data.approvedby) {
                         container.append(`${options.data.approvedby} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownApprovedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownApprovedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },

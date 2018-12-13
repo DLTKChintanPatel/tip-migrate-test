@@ -1,3 +1,4 @@
+// LINT_TAG 8D8512C99101EAC44BD01A9DCA3C49528DBBFDD7C2408B246D341CB605D98CB9
 'use strinct';
 import $log from 'hlog';
 
@@ -61,7 +62,7 @@ class NcActionHistoryService {
                 cellTemplate: (container, options) => {
                     if(options.data.actionBy) {
                         container.append(`${options.data.actionBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownActionBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownActionBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },

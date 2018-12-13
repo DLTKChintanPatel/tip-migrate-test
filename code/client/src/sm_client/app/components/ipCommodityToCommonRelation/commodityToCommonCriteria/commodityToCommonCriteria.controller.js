@@ -1,4 +1,4 @@
-// LINT_TAG 1BD2BC6C9383A35433F4F82D08F3DD15833D7D38A82E19AABCD7C6B0ADE3CE80
+// LINT_TAG 6E52F62481E250B938F709DBD4C212434407EB8657B830BAE309F8D5DF84ECF8
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -217,7 +217,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
                         
                     };
                     col.validationRules = [

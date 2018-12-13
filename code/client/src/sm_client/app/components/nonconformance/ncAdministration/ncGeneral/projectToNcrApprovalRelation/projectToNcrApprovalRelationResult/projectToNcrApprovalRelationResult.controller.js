@@ -1,4 +1,4 @@
-// LINT_TAG F6CA8F5A7859C13903E15A09DD61DB9D1CD06C71E0408455DE35D168DD8DCD76
+// LINT_TAG 2C187692A776AE9063C59526A6B812F45FCDD57FC097FD85CDC073FBEB1B1C5
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -273,7 +273,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [

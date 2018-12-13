@@ -1,3 +1,4 @@
+// LINT_TAG 538DC6C5C030F304C07C6299181AB4A1849E8FDE4CCDA3ED77FC2465D3993FE1
 'use strict';
 import $log from 'hlog';
 
@@ -187,7 +188,7 @@ class AuditResultService
                 cellTemplate: (container, options) => {
                     if(options.data.amResult.whoModified) {
                         container.append(`${options.data.amResult.whoModified} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },

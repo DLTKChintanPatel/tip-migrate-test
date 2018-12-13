@@ -1,4 +1,4 @@
-// LINT_TAG 9557952DF660014664974F0A8D82A5A98604E6B2D09AC4BC339C54936590EF32
+// LINT_TAG B5AA942C0317B06529A3356E5A09CB1F1C0A8D78FF44F929890AC7D3540AB98B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -202,7 +202,7 @@ class WorkOrderFindFormController extends ComponentController {
                 cellTemplate: (container, options) => {
                     if(options.data.workSupervisor) {
                         container.append(`${options.data.workSupervisor} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)(this.$scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
@@ -253,7 +253,7 @@ class WorkOrderFindFormController extends ComponentController {
                 cellTemplate: (container, options) => {
                     if(options.data.workSupervisor) {
                         container.append(`${options.data.workSupervisor} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownWorkSupervisor(${options.rowIndex})"></i>`)(this.$scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownWorkSupervisor(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },

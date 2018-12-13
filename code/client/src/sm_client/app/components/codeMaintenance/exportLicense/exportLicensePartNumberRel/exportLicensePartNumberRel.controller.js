@@ -1,4 +1,4 @@
-// LINT_TAG 185486EB657258EDD3FDB5DEC1822A5A9C1EA5876A50A5473A4D1FC15C1D50A4
+// LINT_TAG 3F6E55B91AD6004D5E24928E46492153A0682A257309318E1DEE1AA000CF5E31
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -174,7 +174,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridUpperPartFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridUpperPartFieldModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
@@ -655,7 +655,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridLowerPartFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridLowerPartFieldModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }

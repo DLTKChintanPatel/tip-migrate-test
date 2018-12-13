@@ -1,3 +1,4 @@
+// LINT_TAG 13CCD1C4E4742E4F661CC5C90D578AE5DC94BD93A06BE2B6760635DDE352A603
 'use strict';
 
 class ipInspectResultService {
@@ -114,7 +115,7 @@ class ipInspectResultService {
                 "cellTemplate": ( container, options ) => {
                     if ( options.data.whoResp ) {
                         container.append( `${options.data.whoResp} ` );
-                        container.append( $compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>` )( $scope ) );
+                        container.append( $compile( `<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>` )( $scope ) );
                     }
                 }
             },

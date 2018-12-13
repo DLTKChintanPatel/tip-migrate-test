@@ -1,4 +1,4 @@
-// LINT_TAG F3CBD7F7B0B7BC252CB7340F1C5378FC32E6FA412A96FDCB32C33D0AD2EDC35A
+// LINT_TAG F29A19F184E5A09AA842A99A97702C1FA369102EC983B5644526F78A821CC92A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -187,7 +187,7 @@ class AlternatePartFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.whoModified) {
                         container.append(`${options.data.whoModified} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },

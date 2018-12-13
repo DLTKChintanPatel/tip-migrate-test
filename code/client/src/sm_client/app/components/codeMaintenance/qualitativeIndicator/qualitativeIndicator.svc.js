@@ -1,3 +1,4 @@
+// LINT_TAG EB0C7EB66F7FAECF755407FE671C82F400CA02DB01B08A0BFD0370DDD49CD333
 'use strict';
 import $log from 'hlog';
 
@@ -60,7 +61,7 @@ class QualitativeIndicatorService
                 cellTemplate: (container, options) => {
                     if(options.data.revisedBy) {
                         container.append(`${options.data.revisedBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             }

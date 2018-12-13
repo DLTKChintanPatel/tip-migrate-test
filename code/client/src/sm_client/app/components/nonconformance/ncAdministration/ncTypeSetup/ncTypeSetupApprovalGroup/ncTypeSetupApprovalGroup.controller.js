@@ -1,4 +1,4 @@
-// LINT_TAG DAEDDAF8C15D3FE4F6A2FE803C2853B57D58778543AB4BA0F1CACB70CCEF002A
+// LINT_TAG 5DF11F6ED283C4FFC3644A5048819AC362AC80FD2E7663F2A5349D72A84F260E
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -156,7 +156,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                     //         container.append(`${""} `);
                     //     }
                     //     // if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
-                    //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
+                    //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
                     //     // }
                     // };
                     col.lookup = {
@@ -173,7 +173,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                             container.append(`${""} `);
                         }
                         if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
@@ -205,7 +205,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                             container.append(`${""} `);
                         }
                         if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }

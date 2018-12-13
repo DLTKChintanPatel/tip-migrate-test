@@ -1,4 +1,4 @@
-// LINT_TAG A7DAAABFEE265B22D54DBAB4064A56541A60BDF5657BB8478586381D57DDAB44
+// LINT_TAG 87240ADB11F61C903676D6F6BF94A1B3C91C08815622E58F4B8D39319D1FB217
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
@@ -289,7 +289,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.lookupPartNumber(${options.rowIndex})"></i>`)(self.scope));
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.lookupPartNumber(${options.rowIndex})"></i>`)(self.scope));
                     };
                     col.validationRules = [
                         {
