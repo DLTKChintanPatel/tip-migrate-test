@@ -1,4 +1,4 @@
-// LINT_TAG 3A083E537EBBBD3F4F7E0F2848339DDBB4D8EBBBB29B2C1129F5C6A1678A8571
+// LINT_TAG 4CEC02D77E5806FA9CD43CE654F03699070D67D6A49FB9493C0A0E509A6ADEAD
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -63,6 +63,10 @@ class ReceivingInspectionCriteriaService {
 
     riDeleteCriteria(params) {
         return this.dataService.riDeleteCriteria(params).then(result =>  result.data);
+    }
+
+    modifyBlankCriteria(params) {
+        return this.dataService.modifyBlankCriteria(params).then(result =>  result.data);
     }
 
     getIpFaiDetailList(params){ // TODO:
