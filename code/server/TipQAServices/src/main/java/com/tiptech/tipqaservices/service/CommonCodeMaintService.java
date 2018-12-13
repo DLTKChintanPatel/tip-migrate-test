@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriticalityDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolLimitationsDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
@@ -106,6 +107,7 @@ import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolClass;
 import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
+import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.GtToolLimitations;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
@@ -186,6 +188,7 @@ import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListResponseDTO;
@@ -285,6 +288,8 @@ import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtToolFamilyResponseDTO;
+import com.tiptech.tipqaservices.dto.GtToolFamilyResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import java.sql.SQLException;
@@ -294,7 +299,6 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import java.util.ArrayList;
-import java.util.ListIterator;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -452,6 +456,8 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GtCommToCritandComcodeDAO gtCommToCritandComcodeDAO;
+    @Autowired
+    private GtToolFamilyDAO gtToolFamilyDAO;
             
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
@@ -2410,6 +2416,61 @@ public class CommonCodeMaintService {
         return null;
     }
    
+    public GtToolFamilyResponseListDTO getGtToolFamily(GtToolFamilyRequestDTO req) {
+         GtToolFamilyResponseListDTO response = new GtToolFamilyResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtToolFamily> gtToolFamily = gtToolFamilyDAO.getGtToolFamily(businessUnits, req);
+        List<GtToolFamilyResponseDTO> gtToolFamilytList = new ArrayList<GtToolFamilyResponseDTO>();
+        for (GtToolFamily gtToolFam : gtToolFamily) {
+             GtToolFamilyResponseDTO gtToolFamilyResponseDTO = new GtToolFamilyResponseDTO();
+
+            gtToolFamilyResponseDTO.setToolFamily(gtToolFam.getToolFamily());
+            gtToolFamilyResponseDTO.setStatus(gtToolFam.getRStatus());
+            gtToolFamilyResponseDTO.setBusinessUnit(gtToolFam.getBusinessUnit());
+            gtToolFamilyResponseDTO.setToolFamilyDesc(gtToolFam.getToolFamilyDesc());
+            gtToolFamilyResponseDTO.setRevision(gtToolFam.getRevision());
+            gtToolFamilyResponseDTO.setGtGoodCal(gtToolFam.getGtGoodCal());
+            gtToolFamilyResponseDTO.setGtBadCal(gtToolFam.getGtBadCal());
+            gtToolFamilyResponseDTO.setPrcntGoodFreq(gtToolFam.getPrcntGoodFreq());
+            gtToolFamilyResponseDTO.setPrcntBadFreq(gtToolFam.getPrcntBadFreq());
+            gtToolFamilyResponseDTO.setMinFreq(gtToolFam.getMinFreq());
+            gtToolFamilyResponseDTO.setMaxFreq(gtToolFam.getMaxFreq());
+            gtToolFamilyResponseDTO.setDateModified(gtToolFam.getDateModified());
+            gtToolFamilyResponseDTO.setWhoModified(gtToolFam.getWhoModified());
+            gtToolFamilyResponseDTO.setActivateFreqAdj(gtToolFam.getActivateFreqAdj());
+            gtToolFamilyResponseDTO.setReqCalAdjustment(gtToolFam.getReqCalAdjustment());
+            gtToolFamilyResponseDTO.setGtCronRunDate(gtToolFam.getGtCronRunDate());
+            
+          gtToolFamilytList.add(gtToolFamilyResponseDTO);
+        }
+        response.setGtToolFamilyResponseList(gtToolFamilytList);
+        return response;
+    } 
+    
+    public GtToolFamilyResponseDTO saveOrUpdateGtToolFamily(GtToolFamilyRequestDTO req)throws Exception{
         
+         GtToolFamilyResponseDTO response=new GtToolFamilyResponseDTO();         
+         GtToolFamily gtToolFamily = null;         
+         List<String> busineesUnits=businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+         gtToolFamily=gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), busineesUnits);
+         if(gtToolFamily !=null && req.isIsnew()){
+             
+             response.setMessage("DUPLICATE_COMM_CRIT_CODE");
+         }else{
+             if(req.isIsnew()){
+                 PropertyHelper.copyProperties(req,gtToolFamily);                
+                gtToolFamilyDAO.saveOrUpdateGtToolFamily(gtToolFamily, req.isIsnew());
+             }else{
+                 //PropertyHelper.copyProperties(req,gtToolFamily);                
+                 
+                gtToolFamilyDAO.saveOrUpdateGtToolFamily(gtToolFamily, req.isIsnew());
+             }
+             
+             PropertyHelper.copyProperties(req,response);                
+         }
+         
+         return response;
+    }
+    
     
 }
