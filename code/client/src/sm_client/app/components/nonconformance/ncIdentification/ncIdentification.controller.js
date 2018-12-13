@@ -1,4 +1,4 @@
-// LINT_TAG 6F72EDDCD5F5C7EBB0CA2D4DB7FB73D869B126314438C7BCFBCD985657FCEE21
+// LINT_TAG 23BFC6F50EAA6ED94FB654CCFE0A679D6C64E242231CEC74E2B7FEA5A571E104
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -21,7 +21,7 @@ import { openTwoPaneForm } from '../../common/twoPaneForm/twoPaneForm.controller
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../grid/grid.controller';
+import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes, gridDoubleClick } from '../../grid/grid.controller';
 import NonconformanceController from '../nonconformance.controller';
 
 class NcIdentificationController extends NonconformanceController {
@@ -4599,6 +4599,11 @@ class NcIdentificationController extends NonconformanceController {
     openNcTypeChangeModal() {
         // let parentScope = this.$scope.$parent.$parent.vm;
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs( this.ncTypeUpdateListGridContainer );
+        this.ncTypeListGridConfig.onRowClick = ( e ) => {
+            if ( gridDoubleClick( e ) ) {
+                this.changeDocumentType();
+            }
+        };
         let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
         let modLinkFrom = ""; 
 
