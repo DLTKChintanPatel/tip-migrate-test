@@ -1,4 +1,4 @@
-// LINT_TAG 5628601C8792A6D85BFA39E47964AAB1D49E53586489542C9A08EE62E722A7A
+// LINT_TAG 6DB75730B6DE2F7A85973A19DCF52FEDB434702BA2B6DEA7F3D945D281B48DB8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3171,9 +3171,48 @@ public class ReceivingInspectionService {
         return response;
     }
     
-    public RICriteriaListResponseDTO modifyBlankCriteria(RIBlankCritModRequestDTO req) {
+    public RICriteriaListResponseDTO modifyBlankCriteria(RIBlankCritModRequestDTO req) throws Throwable {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
-        //TTODO
+        RiResult riResult = null;
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+        
+            riResult = receivingDAO.getRiResult(session, req.getRiResultPk());
+            if(!"X".equals(riResult.getCritType())) {
+                response.setMessage("NOT_BLANK_CRITERIA");
+                return response;
+            }
+            
+            if(StringUtils.isNotEmpty(req.getBlankCritDesc())) {
+                riResult.setBlankCritDesc(req.getBlankCritDesc());
+            }
+            
+            if(req.isBlankInstChanged()){
+                long existMtsn = (riResult.getBlankInstMtsn() != null ? riResult.getBlankInstMtsn() : 0);
+                long mtsn = memosDAO.updateMemo(session, "RI", req.getBlankInstText(), req.getBusinessUnit(), existMtsn);
+                riResult.setBlankInstMtsn(mtsn);
+            }
+            if(req.getInstAttachmentGrp() > 0){
+                riResult.setInstAttachmentGrp(req.getInstAttachmentGrp());
+            }
+            tx.commit();
+            
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw (e);
+        }
+        RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
+        PropertyHelper.copyProperties(riResult, dto);
+        dto.setInstMtsn(riResult.getBlankInstMtsn());
+        dto.setCritDesc(riResult.getBlankCritDesc());
+        List<RICriteriaRecordDTO> list = new ArrayList<>();
+        list.add(dto);
+        
+        response.setRiCriteriaRecords(list);
         return response;
     }
 

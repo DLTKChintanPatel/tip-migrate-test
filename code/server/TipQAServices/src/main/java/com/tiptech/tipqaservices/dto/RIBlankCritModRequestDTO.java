@@ -1,4 +1,4 @@
-// LINT_TAG 813336A9F43CFAE2B255E31D337F862E97EA16428C691F1F0726814A075C2781
+// LINT_TAG 4AC07D98AFA73A9A75CE4FAD4A16E4DA48181B2BFA90594E06DA5C69C1B1EB55
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,12 +14,22 @@ import com.tiptech.tipqadatamodel.dto.RequestDTO;
  */
 public class RIBlankCritModRequestDTO extends RequestDTO {
 
+    private String businessUnit;
     private long riResultPk;
     private String blankCritDesc;
     private String blankInstText;
     private boolean blankInstChanged;
+    private long instAttachmentGrp;
 
     public RIBlankCritModRequestDTO() {
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     public long getRiResultPk() {
@@ -52,6 +62,14 @@ public class RIBlankCritModRequestDTO extends RequestDTO {
 
     public void setBlankInstChanged(boolean blankInstChanged) {
         this.blankInstChanged = blankInstChanged;
+    }
+
+    public long getInstAttachmentGrp() {
+        return instAttachmentGrp;
+    }
+
+    public void setInstAttachmentGrp(long instAttachmentGrp) {
+        this.instAttachmentGrp = instAttachmentGrp;
     }
 
     @Override
