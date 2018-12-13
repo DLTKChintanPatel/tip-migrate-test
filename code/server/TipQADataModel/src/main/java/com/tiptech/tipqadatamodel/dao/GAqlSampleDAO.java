@@ -44,7 +44,7 @@ public class GAqlSampleDAO {
             ca.add(Restrictions.like("planCode", planCode + "%"));
         }
         ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("RStatus", "A"));
+        ca.add(Restrictions.eq("rStatus", "A"));
         ca.add(Restrictions.isNotNull("aql"));
         ca.setProjection(Projections.distinct(Projections.property("aql")));
         List<GAqlSample> repsonse = ca.list();

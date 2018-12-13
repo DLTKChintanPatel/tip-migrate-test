@@ -69,6 +69,7 @@ public class GAutoLevelDAO {
         return response;
     }
     
+    @Transactional
     public List<GAutoLevel> getAutoLevelsList(String busUnit) {
         Session session = sessionFactory.getCurrentSession();
 
