@@ -1,4 +1,4 @@
-// LINT_TAG BD3DB3E359AC799822999721F9DD76C93B2313427586508541E6E30A8E07582F
+// LINT_TAG 67EE79081BB1D723A93A49E81E97601B25659185A48D739A16E9640EA8352277
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -543,6 +543,18 @@ class DataService {
     saveUpdateIpSetupRecord(params){
         return this.doPut('ipsetup/saveUpdateIpSetup', params);
     }
+
+    //Ip Type Setup Start
+
+    saveIpdateDeleteIpType(params){
+        return this.doPut('ip/saveIpdateDeleteIpType', params);
+    }
+
+    getIpTypeHistoryList(params){
+        return this.doPut('ip/getIpTypeHistoryList', params);
+    }
+
+    //Ip Type Setup Start End
 
     queryIpCommonCriteria(params) {
         return this.doPut('find/queryIpCommonCriteriaList', params);

@@ -1,4 +1,4 @@
-// LINT_TAG 474C341A5FB69F466E4FB82518F6F5996C28F580CBA8677579A05556729A80BB
+// LINT_TAG 5B0C6A1E028EFD527FB8599B9693D8F40DB025BBE9326CB14F44E6E78F5EC15A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,10 +12,11 @@ import ipTypeParamsService from './ipTypeParams.svc';
 import ipTypeParamsActivation from './ipTypeParamsActivation/ipTypeParamsActivation';
 import ipTypeParamsList from './ipTypeParamsList/ipTypeParamsList';
 import ipTypeParamsIntegration from './ipTypeParamsIntegration/ipTypeParamsIntegration';
-// import ipTypeParamsValidation from './ipTypeParamsValidation/ipTypeParamsValidation';
-// import ipTypeParamsCriteria from './ipTypeParamsCriteria/ipTypeParamsCriteria';
-// import ipTypeParamsDefault from './ipTypeParamsDefault/ipTypeParamsDefault';
-// import ipTypeParamsComments from './ipTypeParamsComments/ipTypeParamsComments';
+import ipTypeParamsCodeUsage from './ipTypeParamsCodeUsage/ipTypeParamsCodeUsage';
+import ipTypeParamsCriteria from './ipTypeParamsCriteria/ipTypeParamsCriteria';
+import ipTypeParamsDefault from './ipTypeParamsDefault/ipTypeParamsDefault';
+import ipTypeParamsComments from './ipTypeParamsComments/ipTypeParamsComments';
+import ipTypeParamsReportSetup from './ipTypeParamsReportSetup/ipTypeParamsReportSetup';
 import ipTypeParamsDomain from './ipTypeParams.domain';
 
 import 'angular-ui-sortable';
@@ -26,10 +27,12 @@ let ipTypeParams = angular.module('app.iptypeparams', [
     ipTypeParamsActivation.name,
     ipTypeParamsList.name,
     ipTypeParamsIntegration.name,
-    // ipTypeParamsValidation.name,
-    // ipTypeParamsCriteria.name,
-    // ipTypeParamsDefault.name,
-    // ipTypeParamsComments.name
+    ipTypeParamsCodeUsage.name,
+    ipTypeParamsCriteria.name,
+    ipTypeParamsDefault.name,
+    ipTypeParamsComments.name,
+    ipTypeParamsReportSetup.name
+    
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

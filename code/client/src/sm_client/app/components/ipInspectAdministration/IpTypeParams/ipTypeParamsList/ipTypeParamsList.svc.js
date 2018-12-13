@@ -1,4 +1,4 @@
-// LINT_TAG EA7BB46CAD5B755F0D093F17BBE4B626D3F611D5BF4CB710FDCDF65826F81F6A
+// LINT_TAG 592F2B4E7032DA7746F84F7DD40F02A7C7ED78C34E7F9E6F519D774B979EC8F6
 'use strict';
 
 class ipTypeParamsListService {
@@ -6,20 +6,20 @@ class ipTypeParamsListService {
         this.dataService = dataService;
     }
 
-    getIpGlobalParamsHistoryList(request){
-        return this.dataService.getIpGlobalParamsHistoryList(request).then(result => result.data);
+    getIPTypeList(){
+        return this.dataService.getIPTypeList().then(result => result.data);
     }
 
     getIpTypeListGridColumns(lang){
         let columns = [
             {            
                 alignment: 'center',
-                dataField: 'ipsetupSn',
+                dataField: 'typeCode',
                 caption: lang.INSPECTION_TYPE
             },
             {            
                 alignment: 'center',
-                dataField: 'ipsetupSn',
+                dataField: 'typeDesc',
                 caption: lang.DESCRIPTION
             },
             {            
@@ -36,12 +36,12 @@ class ipTypeParamsListService {
             },
             {
                 alignment: 'center',
-                dataField: 'revisedBy',
+                dataField: 'typeRev',
                 caption: lang.REVISION
             }, 
             {
                 alignment: 'center',
-                dataField: 'revisedBy',
+                dataField: 'typeAdmin',
                 caption: lang.ADMINISTRATOR
             }, 
         ];

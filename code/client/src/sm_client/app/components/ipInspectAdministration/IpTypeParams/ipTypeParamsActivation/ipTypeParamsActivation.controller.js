@@ -1,16 +1,16 @@
-// LINT_TAG F8613AED6A21981D9A8CCBADD1B6672D55BA1F875A124DF2BABD6D69AA9691FE
+// LINT_TAG 20E2D4EC18CADD3443067D6B58C162E102FE811554A271250FC69AEFA593C46B
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
 
 class IpTypeParamsActivationController extends IpTypeParamsController {
-    constructor(ipTypeParamsActivationService, dataService, $state, ipglobalparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ipTypeParamsActivation', dataService, ipglobalparamsdomain, ipTypeParamsActivationService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(ipTypeParamsActivationService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('ipTypeParamsActivation', dataService, iptypeparamsdomain, ipTypeParamsActivationService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
-        this.domain = ipglobalparamsdomain;
+        this.domain = iptypeparamsdomain;
         this.ipTypeParamsActivationService = ipTypeParamsActivationService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
@@ -38,10 +38,18 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
         } );
         
 
-        // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
-        //     self.changeSelectedRow();
-        //  });
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+            self.displayRevisedDate();
+         });
 
+        this.displayInspMenuItemsArray = ["N","I","C","B"]
+        this.displayRevisedDate();
+        setTimeout($("#typeCodeFld").focus(),500);
+
+    }
+
+    displayRevisedDate(){
+        this.revisionDate = this.dataService.dateToFrmtDateDetailed(this.domain.selectedListRow? this.domain.selectedListRow.revisionDate: null)
     }
 
     cleanup ( eventType, event ) {
