@@ -1,4 +1,4 @@
-// LINT_TAG E818E81E13DE580E21119AF5A60375F0512CCDA216EEE133FDC4982A34578647
+// LINT_TAG 67EE79081BB1D723A93A49E81E97601B25659185A48D739A16E9640EA8352277
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -543,6 +543,18 @@ class DataService {
     saveUpdateIpSetupRecord(params){
         return this.doPut('ipsetup/saveUpdateIpSetup', params);
     }
+
+    //Ip Type Setup Start
+
+    saveIpdateDeleteIpType(params){
+        return this.doPut('ip/saveIpdateDeleteIpType', params);
+    }
+
+    getIpTypeHistoryList(params){
+        return this.doPut('ip/getIpTypeHistoryList', params);
+    }
+
+    //Ip Type Setup Start End
 
     queryIpCommonCriteria(params) {
         return this.doPut('find/queryIpCommonCriteriaList', params);
@@ -5049,14 +5061,6 @@ class DataService {
 
     riSaveRiCriteriaList(params) {
         return this.doPut("ri/saveRiCriteriaList", params);
-    }
-
-    riAddBlankCriteria(params) {
-        return this.doPut("ri/addBlankCritToInspect", params);
-    }
-
-    riDeleteCriteria(params) {
-        return this.doPut("ri/deleteCriteria", params);
     }
 
     static factory($q, $http, restService) {

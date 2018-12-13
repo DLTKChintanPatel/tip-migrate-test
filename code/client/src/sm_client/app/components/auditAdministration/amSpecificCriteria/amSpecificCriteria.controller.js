@@ -1,7 +1,10 @@
-// LINT_TAG DC0F404FCC1C748ED4B46DEFB11062CBB9EB3379D3D4A564E96813379F385158
+// LINT_TAG 210D01FFC3A9EA2CA8AE34C6CF006D0A4076F741BF9A7587528D74B224D15CF6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class AmSpecificCriteriaController extends ComponentController {
     constructor ( name, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -13,6 +16,8 @@ class AmSpecificCriteriaController extends ComponentController {
         this.critCodeScope = $scope;
         this.$state = $state;
         this.vari = this.dataService.returnLanguage();
+
+        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -302,7 +307,7 @@ class AmSpecificCriteriaController extends ComponentController {
     reactivateCrit () {
         $log.info( "reactivateCrit" );
         let params = {
-            "amCriteria": this.domain.modifiedCritRecord,
+            "amCriteria": this.domain.query.active ? this.domain.modifiedCritRecord : this.domain.selectedListRow,
             "businessUnit": this.userData.businessUnit,
             "memoText": this.domain.memoText,
             "memoTextEdited": this.domain.memoTextEdited,
@@ -315,10 +320,24 @@ class AmSpecificCriteriaController extends ComponentController {
                 this.warningMessage = this.vari[0][data.message];
                 angular.element( "#amSpecificCriteriaParentWarningModal" ).modal( "show" );
             } else {
-                // this.domain.criteriaGridData.push( data.critRecord );
-                this.domain.currentGridResults.push( data.amCriteria );
-                this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( data.amCriteria, this.Scope );
+                if (this.domain.query.active) {
+                    this.domain.currentGridResults.push( data.auditCommonCriteria );
+                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                    this.setRecord( data.auditCommonCriteria, this.Scope );
+                } else {
+                    if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
+                        let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.criteriaGridData.splice( rowIndex, 1 );
+                        }
+                    }
+                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
+                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.currentGridResults.splice( rowIndex, 1 );
+                        }
+                    }
+                }
             }
         });
     }
@@ -483,6 +502,43 @@ class AmSpecificCriteriaController extends ComponentController {
             return false;
         }
         return true;
+    }
+
+    openPartNumberFind() {
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK ( row ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(row && row[0].partNumber){
+            this.domain.headerData.partNumber = row[0].partNumber;
+        }
+    }
+
+    openLocationFind() {
+        angular.element( '#locationQuery' ).modal( 'show' );
+        let lookupParams = {
+            moduleType : "AM"
+        }
+        openLocationFindForm(this, lookupParams, false);
+    }
+
+    locationFindFormGridClickOK ( row ) {
+        angular.element( '#locationQuery' ).modal( 'hide' );
+        if(row && row[0].locateCode){
+            this.domain.headerData.location = row[0].locateCode;
+        }
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
+            };
+            showInfoDrilldown(this, caption, params)
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 32B59A9947308338A6F02109BCEB913B250EB209376732C0F2D2D9E183D79202
+// LINT_TAG 97CE9CB23A26CB92C6CD45150178C8D7D1EE1B9774E7E6724B6C808F1A3A7E9B
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -67,7 +67,7 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
             "location": this.amspecificcriteriadomain.query.locationCode,
             "auditType": this.amspecificcriteriadomain.query.auditType,
             "orderBy": this.amspecificcriteriadomain.query.orderBy,
-            "rStatus": "A" // String I or A Add reactivate button which hits update endpoint with record 
+            "rStatus": this.amspecificcriteriadomain.query.active ? 'A' : 'I'
         };
         this.amSpecificCriteriaService.queryAmSpecificCriteria( params ).then( data => {
             if ( data.message ) {
@@ -95,7 +95,8 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
             "siteCode": '',
             "locationCode": '',
             "auditType": '',
-            "orderBy": ''
+            "orderBy": '',
+            "active" : true,
         };
         // this.amspecificcriteriadomain.clear();
     }

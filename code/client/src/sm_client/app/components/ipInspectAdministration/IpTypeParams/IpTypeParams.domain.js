@@ -1,4 +1,4 @@
-// LINT_TAG E195DBBB3911D693B7F96D06D32914713A48A73E40DC0BB61FE3CC4C230D72B7
+// LINT_TAG CEF651D945A9DE3BF9142E6C395828AF8E4528892EEAD717467DD2219F9DD38A
 'use strict';
 import $log from 'hlog';
 
@@ -55,7 +55,7 @@ class IpTypeParamsDomain {
 
     setScreenAccess(){
         let isEditable = true;
-        if(!this.selectedListRow || !this.screenEditable || this.accessType != 'E'){
+        if(!this.selectedListRow || this.accessType != 'E' || this.selectedListRow.rstatus != "A"){
             isEditable = false;
         }
         return isEditable;

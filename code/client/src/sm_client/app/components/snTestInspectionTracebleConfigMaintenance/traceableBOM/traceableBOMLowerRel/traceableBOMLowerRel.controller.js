@@ -1,4 +1,4 @@
-// LINT_TAG DF52E7CB0F81B696028DBC14E4EDA4935490488E909CDE7D858321AEE2B983F5
+// LINT_TAG C80EF5E282E59C7D7A863760326D7B82F2D6967D5556629E01589CC6B445E5B5
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -167,6 +167,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             $log.info('onSelectionChanged', e);
             if ( this.saveDeleteEnabled ) {
                 this.domain.currentSelectedLowerRecord = e.selectedRowsData[0];
+                this.orgSelectRowStatus = angular.copy(e.selectedRowsData[0]);
             } else {
                 this.changeSelectedRow();
             }
@@ -196,7 +197,8 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             });
         };
         gridConfig.onRowUpdated = e => {
-            this.domain.lowerRelDataEdited = true;
+            self.domain.lowerRelDataEdited = true;
+            self.saveDeleteEnabled = false;
         }
         gridConfig.onEditingStart = e => {
             if (this.traceableOnly) {
@@ -215,6 +217,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
             e.editorOptions.onValueChanged = function ( args ) {
                 self.saveDeleteEnabled = false;
+                self.domain.lowerRelDataEdited = true;
                 e.row.data[e.dataField] = args.value;
             };
         }
@@ -345,6 +348,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     cancelModification() {
         this.domain.traceableBOMLowerRelGridData = this.domain.traceableBOMLowerRelOriginalGridData;
         this.domain.lowerRelDataEdited = false;
+        this.saveDeleteEnabled = true;
     }
 
     saveCurrentChange() {
@@ -357,6 +361,10 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord),
                 1
             );
+        } else {
+            this.domain.traceableBOMLowerRelGridData[this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord)] = angular.copy(this.orgSelectRowStatus);
+            this.domain.currentSelectedLowerRecord = angular.copy(this.orgSelectRowStatus);
+
         }
         this.saveDeleteEnabled = true;
     }

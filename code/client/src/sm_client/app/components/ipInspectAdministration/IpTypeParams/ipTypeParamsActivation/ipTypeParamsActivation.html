@@ -8,7 +8,7 @@
                         <label>{{vm.vari[0].INSPECTION_TYPE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6  ">
-                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeCode"/>
+                        <input id="typeCodeFld" type="text" class="form-control" max-length="10" ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.ipTypePk > 0 ||!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeCode"/>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
                         <label>{{vm.vari[0].DESCRIPTION}}</label>
@@ -39,19 +39,19 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-2 col-sm-6 col-xs-6 ">
+                    <div class="col-md-1 col-sm-6 col-xs-6 ">
                         <label>{{vm.vari[0].REVISION}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6  ">
                         <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.domain.selectedListRow.typeRev"/>
                     </div>
-                    <div class="col-md-2 col-sm-6 col-xs-6 ">
+                    <div class="col-md-1 col-sm-6 col-xs-6 ">
                         <label>{{vm.vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6  ">
                         <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.revisionDate"/>
                     </div>
-                    <div class="col-md-2 col-sm-6 col-xs-6 ">
+                    <div class="col-md-1 col-sm-6 col-xs-6 ">
                         <label>{{vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6  ">
@@ -100,7 +100,7 @@
                                             <label style="float:right">{{vm.vari[0].PREVENT_FAILED_CRITERIA_FROM_BEING_MARKED_FAI_COMPLETE}}</label>
                                         </div>
                                         <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.prevfailCritFailComplete"/>
+                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.prevFailCritFaiComplete"/>
                                         </div>
                                     </div>
                                     <div class="row  margin-btn-rows">
@@ -140,7 +140,7 @@
                                             <label style="float:right">{{vm.vari[0].LOCK_MANUFACTURING_PROCESS_REFERENCE_FIELD}}</label>
                                         </div>
                                         <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.locManProcRef"/>
+                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.lockManProcRef"/>
                                         </div>
                                     </div>
                                 </div>
@@ -150,10 +150,10 @@
                                             <fieldset class="scheduler-border">
                                                 <div class="row">
                                                     <div class="col-md-6 col-sm-6 col-xs-12 ">
-                                                        <input type="radio" value=""><label>{{vm.vari[0].STANDARD}}</label>
+                                                        <input type="radio" value="S" ng-model="vm.domain.selectedListRow.faiProcessType" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"><label>{{vm.vari[0].STANDARD}}</label>
                                                     </div>
                                                     <div class="col-md-6 col-sm-6 col-xs-12 ">
-                                                        <input type="radio" value=""><label>{{vm.vari[0].AS9102}}</label>
+                                                        <input type="radio" value="A" ng-model="vm.domain.selectedListRow.faiProcessType" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"><label>{{vm.vari[0].AS9102}}</label>
                                                     </div>
                                                 </div>
                                             </fieldset>
@@ -165,10 +165,10 @@
                                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].FIRST_ARTICLE_INSPECTION}}">{{vm.vari[0].FIRST_ARTICLE_INSPECTION}}</legend>
                                                 <div class="row">
                                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                                        <input type="radio" value=""><label>{{vm.vari[0].PART_NUMBER_TO_OPERATION}}</label>
+                                                        <input type="radio" value="O" ng-model="vm.domain.selectedListRow.firstArticleKeyRel" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"><label>{{vm.vari[0].PART_NUMBER_TO_OPERATION}}</label>
                                                     </div>
                                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                                        <input type="radio" value=""><label>{{vm.vari[0].PART_NUMBER}}</label>
+                                                        <input type="radio" value="P" ng-model="vm.domain.selectedListRow.firstArticleKeyRel" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"><label>{{vm.vari[0].PART_NUMBER}}</label>
                                                     </div>
                                                 </div>
                                             </fieldset>
@@ -214,7 +214,7 @@
                                 </div>
                                 <div class="col-md-3 col-sm-3 col-xs-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.dispIpNcBthHst" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                                        <option ng-repeat="select in vm.initMinorMajorSampLevelArray" value="{{select}}">{{select}}</option>
+                                        <option ng-repeat="select in vm.displayInspMenuItemsArray" value="{{select}}">{{select}}</option>
                                     </select> 
                                 </div>
                             </div>

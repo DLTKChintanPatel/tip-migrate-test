@@ -1,4 +1,4 @@
-// LINT_TAG ACA94757A78CE137AC96205A65E24602D6F1E43BE6C1F454A44AA10FC5011908
+// LINT_TAG 2CFC086ED48744773E5395281D836F55A5E04C0E8E6C5F3B116A0BB9AC535BA5
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -204,16 +204,21 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                 targetSequence = targetRowKey.critCodeOrder;
                 var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
                 var moveTo = angular.copy(self.amCommodityToCommonCritListGridData[targetIndex]);
+
+                const changedCriterias = [];
                 for (var dataIndex = 0; dataIndex < self.amCommodityToCommonCritListGridData.length; dataIndex++) {
                     if ((self.amCommodityToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (self.amCommodityToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
                         self.amCommodityToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
+                        changedCriterias.push(self.amCommodityToCommonCritListGridData[dataIndex]);
                     }
                 }
                 self.amCommodityToCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
                 self.amCommodityToCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
+                changedCriterias.push(self.amCommodityToCommonCritListGridData[targetIndex]);
+                changedCriterias.push(self.amCommodityToCommonCritListGridData[draggingIndex]);
                 $gridElement.dxDataGrid("instance").refresh();
                 $gridElement.dxDataGrid("instance").repaint();
-                self.saveCommodityToCommonCritData()
+                self.saveCommodityToCommonCritList(changedCriterias)
             }
         });
     }
@@ -249,6 +254,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                 this.locationGridKey.commRefNum = this.domain.getCurrentCommodityCodeData().commRefNum;
                 this.relationNewRecord = true;
             } else {
+                const newCriterias = [];
                 for(let i=0;i<selectedCriterias.length ; i++){
                     let criteriaObj ={
                         critCode: selectedCriterias[i].critCode,
@@ -259,10 +265,10 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                         commRefNum: this.domain.getCurrentCommodityCodeData().commRefNum,
                         rStatus: "A"
                     }
-                    this.amCommodityToCommonCritListGridData.push(criteriaObj)
+                    newCriterias.push(criteriaObj)
                 }
 
-                this.saveCommodityToCommonCritData();
+                this.saveCommodityToCommonCritList(newCriterias);
             }
         }
     }
@@ -289,8 +295,12 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
     }
 
     saveCommodityToCommonCritData(){
+        this.saveCommodityToCommonCritList([this.currentSelectedRecord]);
+    }
+
+    saveCommodityToCommonCritList(criteriaList){
         let params = {
-            auditCommodityCodeToCommonCritList: this.amCommodityToCommonCritListGridData,
+            auditCommodityCodeToCommonCritList: criteriaList,
             commRefNum: this.domain.getCurrentCommodityCodeData().commRefNum,
             businessUnit: this.userData.businessUnit,
             parentBusinessUnit: this.userData.masterBusinessUnit,

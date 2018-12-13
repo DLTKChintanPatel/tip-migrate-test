@@ -1,4 +1,4 @@
-// LINT_TAG D4029608C0274ACD8AB79E73C3B20EE2CC8E0846F6C604E35E4068404901C5B3
+// LINT_TAG 3A083E537EBBBD3F4F7E0F2848339DDBB4D8EBBBB29B2C1129F5C6A1678A8571
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -329,7 +329,7 @@ class ReceivingInspectionCriteriaService {
                     container[0].innerText = options.data.measure;
                     if ( options.data.measurementType == 'A' ) {
                         container.addClass( 'readonly' );
-                    } else {
+                    } else if(options.data.measurementType == 'V') {
                         container.css('background-color', 'cyan');
                     }
                 }
@@ -384,7 +384,7 @@ class ReceivingInspectionCriteriaService {
                     container[0].innerText = options.data.measure;
                     if ( options.data.measurementType == 'V' ) {
                         container.addClass('readonly');
-                    } else {
+                    } else if (options.data.measurementType == 'A') {
                         container.css('background-color', 'cyan');
                     }
                 }

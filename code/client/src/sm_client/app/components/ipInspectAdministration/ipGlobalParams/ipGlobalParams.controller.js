@@ -1,4 +1,4 @@
-// LINT_TAG 2A382A3ACAA265101C4077AC0626039C817CDCB70513783A17E5C9372B5FB948
+// LINT_TAG 47336BB6ABFF939674DEAA5E93046B403720EF31B22C87078859A22CE65EE133
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -138,7 +138,7 @@ class IpGlobalParamsController extends ComponentController {
     }
 
     checkIfUnsavedDataAvailable () {
-        if ( this.domain.recordModfied) {
+        if ( this.domain.dataChanged) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element( "#ipGlobalParamsParentWarningModal" ).modal( "show" );
             return true;

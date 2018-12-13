@@ -1,4 +1,4 @@
-// LINT_TAG 2A382A3ACAA265101C4077AC0626039C817CDCB70513783A17E5C9372B5FB948
+// LINT_TAG 5D6E246D3FAD4741F5071DE364BB6F0C54949C4C22F14DE39096AA6CD386C8A6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -93,81 +93,81 @@ class IpTypeParamsController extends ComponentController {
     //     }
     // }
 
-    // // Navigation
-    // prevRecord () {
-    //     $log.info( 'prevRecord' );
-    //     if ( !this.checkIfUnsavedDataAvailable() ) {
-    //         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentIpGlobalParamsRecordIndex > 0 ) {
-    //             this.domain.currentIpGlobalParamsRecordIndex--;
-    //             this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex] );
-    //         }
-    //     }
-    // }
+    // Navigation
+    prevRecord () {
+        $log.info( 'prevRecord' );
+        if ( !this.checkIfUnsavedDataAvailable() ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentIpTypeParamsRecordIndex > 0 ) {
+                this.domain.currentIpTypeParamsRecordIndex--;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] );
+            }
+        }
+    }
 
-    // nextRecord () {
-    //     $log.info( 'nextRecord' );
-    //     if ( !this.checkIfUnsavedDataAvailable() ) {
-    //         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentIpGlobalParamsRecordIndex < this.domain.currentGridResults.length - 1 ) {
-    //             this.domain.currentIpGlobalParamsRecordIndex++;
-    //             this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex] );
-    //         }
-    //     }
-    // }
+    nextRecord () {
+        $log.info( 'nextRecord' );
+        if ( !this.checkIfUnsavedDataAvailable() ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentIpTypeParamsRecordIndex < this.domain.currentGridResults.length - 1 ) {
+                this.domain.currentIpTypeParamsRecordIndex++;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] );
+            }
+        }
+    }
 
-    // firstRecord () {
-    //     $log.info( 'firstRecord' );
-    //     if ( !this.checkIfUnsavedDataAvailable() ) {
-    //         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-    //             this.domain.currentIpGlobalParamsRecordIndex = 0;
-    //             this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex] );
-    //         }
-    //     }
-    // }
+    firstRecord () {
+        $log.info( 'firstRecord' );
+        if ( !this.checkIfUnsavedDataAvailable() ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+                this.domain.currentIpTypeParamsRecordIndex = 0;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] );
+            }
+        }
+    }
 
-    // lastRecord () {
-    //     $log.info( 'lastRecord' );
-    //     if ( !this.checkIfUnsavedDataAvailable() ) {
-    //         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-    //             this.domain.currentIpGlobalParamsRecordIndex = this.domain.currentGridResults.length - 1;
-    //             this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex] );
-    //         }
-    //     }
-    // }
+    lastRecord () {
+        $log.info( 'lastRecord' );
+        if ( !this.checkIfUnsavedDataAvailable() ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+                this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.length - 1;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] );
+            }
+        }
+    }
 
-    // checkIfUnsavedDataAvailable () {
-    //     if ( this.domain.recordModfied) {
-    //         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //         angular.element( "#ipTypeParamsParentWarningModal" ).modal( "show" );
-    //         return true;
-    //     }
-    //     return false;
-    // }
+    checkIfUnsavedDataAvailable () {
+        if ( this.domain.dataChanged) {
+            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            angular.element( "#ipTypeParamsParentWarningModal" ).modal( "show" );
+            return true;
+        }
+        return false;
+    }
 
-    // setRecord ( record ) {
-    //     this.domain.selectedListRow = record;
-    //     this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-    //     this.domain.dataChanged = false;
-    //     this.domain.saveDataDisable = true;
-    //     this.domain.screenEditable = false;
-    //     this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
-    // }
+    setRecord ( record ) {
+        this.domain.selectedListRow = record;
+        this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+        this.domain.dataChanged = false;
+        this.domain.saveDataDisable = true;
+        this.domain.screenEditable = false;
+        this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+    }
 
-    // dataChanged(){
-    //     this.domain.dataChanged = true
-    //     this.domain.saveDataDisable = false;
-    // }
+    dataChanged(){
+        this.domain.dataChanged = true
+        this.domain.saveDataDisable = false;
+    }
 
-    // cancelEdit(){
-    //     this.domain.dataChanged = false
-    //     this.domain.saveDataDisable = true;
-    //     this.domain.screenEditable = false;
-    //     this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
-    //     this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' ); 
-    // }
+    cancelEdit(){
+        this.domain.dataChanged = false
+        this.domain.saveDataDisable = true;
+        this.domain.screenEditable = false;
+        this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+        this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' ); 
+    }
 
-    // checkSaveDataFlag () {
-    //     return this.domain.saveDataDisable;
-    // }
+    checkSaveDataFlag () {
+        return this.domain.saveDataDisable;
+    }
 
     // createNewRevision(){
     //     if(this.domain.selectedListRow.isActive != 'T'){
@@ -186,50 +186,216 @@ class IpTypeParamsController extends ComponentController {
     //     this.ipTypeParamsScope.$broadcast( 'NAV_TO_ACTIVATION' ); 
     // }
 
-    // saveRecord(){
-    //     this.warningYesNoMessage =  this.vari[0].DO_YOU_WISH_TO_IMPLEMENT_THESE_CHANGES_TO_IP_SETUP;
-    //     angular.element( "#ipTypeParamsYesNoParentWarningModal" ).modal( "show" );
-    //     this.softWarningMessageClickYes = this.saveDataToDb;
-    // }
+    deleteWarning(){
+        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        angular.element( "#ipTypeParamsYesNoParentWarningModal" ).modal( "show" );
+        this.softWarningMessageClickYes = this.deleteRecord
+    }
 
-    // saveDataToDb () {
-    //     $log.info( "saveDataToDb" );
-    //     this.domain.selectedListRow.commentText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentText );
-    //     let params = {
-    //          "ipSetup":          this.domain.selectedListRow,
-    //     "businessUnit":          this.domain.selectedListRow.businessUnit,
-    //     //     "isCreating":           ( this.domain.selectedListRow.ipSetupPk != 0 && this.domain.selectedListRow.ipSetupPk > 0 ) ? false : true,
-    //     //     "isUpdating":            this.domain.selectedListRow.ipSetupPk > 0 ? true : false,
-    //     };
-    //     this.dataService.saveUpdateIpSetupRecord( params ).then( data =>{
-    //         $log.info( "saveDataToDb result: ", data );
-    //         if ( data.data.message && data.data.message != "NO_MODIFICATION_MADE" ) {
-    //             this.warningMessage = data.data.message;
-    //             angular.element( "#ipTypeParamsParentWarningModal" ).modal( "show" );
-    //         } else {
-    //             if(data.data.message == "NO_MODIFICATION_MADE"){
-    //                 this.cancelEdit()
-    //             }
-    //             else{
-    //                 this.domain.globalParamsGridData.unshift( data.data.ipSetup );
-    //                 this.domain.currentIpGlobalParamsRecordIndex = 0;
-    //                 this.domain.selectedListRow.isActive = "F";
-    //                 this.setRecord( data.data.ipSetup );
-    //             }
-    //         }
-    //     } );
-    // }
+    deleteRecord(){
+        if(this.userData.businessUnitObj.ipTypeCodeDefault == this.domain.selectedListRow.typeCode){
+            this.warningMessage = this.vari[0].CANNOT_DELETE_THIS_IP_TYPE_AS_IT_IS_BEING_USED_AS_INTERFACE_IP_TYPE_FOR_BUSINESS_UNIT;
+            angular.element( "#ipTypeParamsParentWarningModal" ).modal( "show" );
+        }
+        else{
+            this.saveDataToDb(true);
+        }
+    }
 
-    // removeHeadAndBodyTagsFromHTML ( memoText ) {
-    //     let htmlText = memoText;
-    //     $log.info( 'Original text :' + htmlText );
-    //     let wrapped = $( "<div>" + htmlText + "</div>" );
-    //     wrapped.find( "meta" ).remove();
-    //     wrapped.find( "title" ).remove();
-    //     memoText = wrapped.html();
-    //     $log.info( 'Modified text with Head and Body removed :' + memoText );
-    //     return memoText;
-    // }
+    saveRecord(){
+        if(!this.domain.selectedListRow.typeCode){
+            this.warningMessage = this.vari[0].PLEASE_ENTER_IP_TYPE;
+            angular.element( "#ipTypeParamsParentWarningModal" ).modal( "show" );
+            return
+        }
+        this.saveDataToDb(false);
+    }
+
+    saveDataToDb (isDeleting) {
+        $log.info( "saveDataToDb" );
+        this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText );
+        this.domain.selectedListRow.reportHeaderCommentsText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportHeaderCommentsText );
+        this.domain.selectedListRow.reportFooterCommentsText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportFooterCommentsText );
+        let params = {
+            "ipTypeRecord":          this.domain.selectedListRow,
+            "businessUnit":          this.domain.selectedListRow.businessUnit,
+            "isCreating":           ( this.domain.selectedListRow.ipTypePk != 0 && this.domain.selectedListRow.ipTypePk > 0 ) ? false : true,
+            "isUpdating":             !isDeleting && this.domain.selectedListRow.ipTypePk > 0 ? true : false,
+            "isDeleting":             isDeleting? isDeleting : false
+        };
+        this.dataService.saveIpdateDeleteIpType( params ).then( data =>{
+            $log.info( "saveDataToDb result: ", data );
+            if ( data.data.message) {
+                this.warningMessage = this.vari[0][data.data.message]?  this.vari[0][data.data.message]:data.data.message;
+                angular.element( "#ipTypeParamsParentWarningModal" ).modal( "show" );
+            } else {
+                // if(data.data.message == "NO_MODIFICATION_MADE"){
+                //     this.cancelEdit()
+                // }
+
+                if ( params.isUpdating ) {
+                    this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] = data.data.ipTypeRecord;
+                } else if(params.isCreating) {
+                    this.domain.ipTypeParamsGridData.push( data.data.ipTypeRecord );
+                    this.domain.currentIpTypeParamsRecordIndex = this.domain.ipTypeParamsGridData.length - 1;
+                } else if(params.isDeleting) {
+                    // if ( this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 ) {
+                    //     let rowIndex = this.domain.ipTypeParamsGridData.indexOf( this.domain.selectedListRow );
+                    //     if ( rowIndex > -1 ) {
+                    //         this.domain.ipTypeParamsGridData.splice( rowIndex, 1 );
+                    //     }
+                    // }
+                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
+                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.currentGridResults.splice( rowIndex, 1 );
+                        }
+                    }
+                    this.domain.selectedListRow = null;
+                    this.domain.originalRecord = null;
+                    this.$state.go( "app.iptypeparams.iptypeparamslist", {},  { "reload": 'app.iptypeparams.iptypeparamslist' } );
+                    return;
+                }
+                
+                this.setRecord( data.data.ipTypeRecord);
+            }
+        } );
+    }
+
+    removeHeadAndBodyTagsFromHTML ( memoText ) {
+        let htmlText = memoText;
+        $log.info( 'Original text :' + htmlText );
+        let wrapped = $( "<div>" + htmlText + "</div>" );
+        wrapped.find( "meta" ).remove();
+        wrapped.find( "title" ).remove();
+        memoText = wrapped.html();
+        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        return memoText;
+    }
+
+
+    createNewRecord(){
+            // this.domain.recordCreationInProcess = true;
+            this.domain.deleteDisable = true;
+            this.domain.createNewDisable = true;
+            this.domain.selectedListRow = {};
+            this.domain.selectedListRow.activateCompReplacement = "F";
+            this.domain.selectedListRow.activateFaiButton = "F";
+            this.domain.selectedListRow.activateFaiRslt = "F";
+            this.domain.selectedListRow.activateSupersededParts = "F";
+            this.domain.selectedListRow.activateTimeTrac =  "F";
+            this.domain.selectedListRow.addPageFooter =  "F";
+            this.domain.selectedListRow.addPageHeader = "F";
+            this.domain.selectedListRow.allowCauseCode = 'P';
+            this.domain.selectedListRow.allowDefectCode = "F";
+            this.domain.selectedListRow.allowModPartRev = "F";
+            this.domain.selectedListRow.allowNcWoMrb = "F";
+            this.domain.selectedListRow.alwDtEntOnLot = "F";
+            this.domain.selectedListRow.attachmentGrp = 0;
+            this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
+            this.domain.selectedListRow.checkForOpenNc = "F";
+            this.domain.selectedListRow.checkPartRev = "F";
+            this.domain.selectedListRow.commCodeValidate = "F";
+            this.domain.selectedListRow.contractValidate = "F";
+            this.domain.selectedListRow.createSnTransRecord = 0;
+            this.domain.selectedListRow.createTraceableTransRecord = "F";
+            this.domain.selectedListRow.createWorkorderTransRecord = "F";
+            this.domain.selectedListRow.critInstHeaderToNc = "F";
+            this.domain.selectedListRow.critInstToNc = "F";
+            this.domain.selectedListRow.critRemrkHeaderToNc = "F";
+            this.domain.selectedListRow.critRmrkToNc = "F";
+            this.domain.selectedListRow.defaultManProcRefToWo = "F";
+            this.domain.selectedListRow.defaultReportLayout = "T";
+            this.domain.selectedListRow.defPassCritFaiComplete = "F";
+            this.domain.selectedListRow.dispLotNmbrLabl = null;
+            this.domain.selectedListRow.editContract = null;
+            this.domain.selectedListRow.editExpirDate = null;
+            this.domain.selectedListRow.editExpirDate = null;
+            this.domain.selectedListRow.editPn = null;
+            this.domain.selectedListRow.editProject = null;
+            this.domain.selectedListRow.enableConfigUpdate = null;
+            this.domain.selectedListRow.faiProcessType = null;
+            this.domain.selectedListRow.filterOpcodeFindForm = null;
+            this.domain.selectedListRow.firstArticleKeyRel = null;
+            this.domain.selectedListRow.firstReceipt = null;
+            this.domain.selectedListRow.forceFiIfFirst = null;
+            this.domain.selectedListRow.forceWoSn = null;
+            this.domain.selectedListRow.fracasIdValidate = null;
+            this.domain.selectedListRow.frcCmpltLotPop = null;
+            this.domain.selectedListRow.frcDefectCodeFailCrit = null;
+            this.domain.selectedListRow.holdOpenInMrb = null;
+            this.domain.selectedListRow.hostOrderNumValidate = null;
+            this.domain.selectedListRow.ipTypePk = 0;
+            this.domain.selectedListRow.labelPrompt = null;
+            this.domain.selectedListRow.labelSn = 0;
+            this.domain.selectedListRow.locationValidate = null;
+            this.domain.selectedListRow.lockInspectedBy = null;
+            this.domain.selectedListRow.lockManProcRef = null;
+            this.domain.selectedListRow.lockProcessCode = null;
+            this.domain.selectedListRow.lockWorkSupervisorFld = null;
+            this.domain.selectedListRow.manPartNumValidate = null;            
+            this.domain.selectedListRow.manProcessRefValidate = null;
+            this.domain.selectedListRow.notifyFai = null;
+            this.domain.selectedListRow.partGroupValidate = null;
+            this.domain.selectedListRow.pcValidate = null;
+            this.domain.selectedListRow.plannerValidate = null;
+            this.domain.selectedListRow.preventCompleteWoNc = null;
+            this.domain.selectedListRow.prmptBfLblPrint = null;
+            this.domain.selectedListRow.productGroupValidate = null;
+            this.domain.selectedListRow.productSubGroupValidate = null;
+            this.domain.selectedListRow.programValidate = null;
+            this.domain.selectedListRow.projectValidate = null;
+            this.domain.selectedListRow.prvntCmpltOnNcr = null;
+            this.domain.selectedListRow.prvntInspCmplt = null;
+            this.domain.selectedListRow.requireSerialMeasurement = null;
+            this.domain.selectedListRow.requireStepOrder = null;
+            this.domain.selectedListRow.requireStepOrderSub = null;
+            this.domain.selectedListRow.reqInspectRemarkAttach = null;
+            this.domain.selectedListRow.rNmbrValidate = null;
+            this.domain.selectedListRow.rStatus = null;
+            this.domain.selectedListRow.salesOrdLineNumValidate = null;
+            this.domain.selectedListRow.salesOrdNumValidate = null;
+            this.domain.selectedListRow.saveNumInIpSpc = null;
+            this.domain.selectedListRow.statusRequried = null;
+            this.domain.selectedListRow.supplierPartNumValidate = null;
+            this.domain.selectedListRow.typeCode = null;
+            this.domain.selectedListRow.typeLotPopup = null;
+            this.domain.selectedListRow.typeRev = 0;
+            this.domain.selectedListRow.useDefectLocRel = null;
+            this.domain.selectedListRow.useDefIfnoCrit = null;
+            this.domain.selectedListRow.useProcessToDefect = null;
+            this.domain.selectedListRow.useProjectToProgram = null;
+            this.domain.selectedListRow.useSerialFromSn = null;
+            this.domain.selectedListRow.usingNcTrace = null;
+            this.domain.selectedListRow.warnIpCantComplete = null;
+            this.domain.selectedListRow.wdsBarCode = null;
+            this.domain.selectedListRow.workSupervisorValidate = null;
+
+            $( "#ipTypeComments" ).html( "" );
+            $( "#reportHeaderComments" ).html( "" );
+            $( "#reportFooterComments" ).html( "" );
+            this.dataChanged();
+            this.$state.go( "app.iptypeparams.iptypeparamsactivation", {},  { "reload": 'app.iptypeparams.iptypeparamsactivation' } );
+    }
+
+
+    getHistoryList(){
+        let params = {
+            businessUnit: this.domain.selectedListRow.businessUnit,
+            typeCode: this.domain.selectedListRow.typeCode
+        }
+        this.dataService.getIpTypeHistoryList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message
+                angular.element( '#ipTypeParamsParentWarningModal' ).modal( 'show' );
+            }
+            else{
+                this.domain.ipTypeParamsGridData = data.data.types? data.data.types : []
+                this.domain.selectedListRow = null;
+                this.$state.go( "app.iptypeparams.iptypeparamslist", {},  { "reload": 'app.iptypeparams.iptypeparamslist' } );
+            }
+        })
+    }
 
     cleanupHandlerEvent ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );

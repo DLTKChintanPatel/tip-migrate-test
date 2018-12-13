@@ -1,4 +1,4 @@
-// LINT_TAG 63175107171059178B9895CA0B55FB6FAAE1BDF41929CFF5CF1AD02589D466DD
+// LINT_TAG BCDFBAF3861750631375A1B69D8288112ED8BBF202728DE7A1F97125FBC78898
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -64,50 +64,47 @@ class IpTypeParamsListController extends IpTypeParamsController {
             self.navigateToActivationPage();
          });
 
-        this.domain.createNewDisable = true;
-        this.domain.deleteDisable = true;
-        // this.loadListData()
+        // this.domain.createNewDisable = true;
+        // this.domain.deleteDisable = true;
+        this.loadListData()
         
 
     }
 
-    // loadListData(){
-    //     if(this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 && this.$state.previousState.name.includes("ipglobalparams")){
-    //         this.ipTypeParamsList = this.domain.ipTypeParamsGridData? this.domain.ipTypeParamsGridData: [];
-    //         this.resetGridSettings();
-    //     }
-    //     else{
-    //         let params ={
-    //             businessUnit: this.userData.businessUnit
-    //         }
-    //         this.ipTypeParamsListService.getIpGlobalParamsHistoryList(params).then(data =>{
-    //             if(data.message){
-    //                 this.warningMessage = data.message;
-    //                 angular.element("#ipTypeParamsListWarningModal").modal("show");
-    //             }
-    //             else{
-    //                 this.domain.ipTypeParamsGridData = data.ipSetupList;
-    //                 this.ipTypeParamsList = this.domain.ipTypeParamsGridData;
-    //                 this.resetGridSettings();
-    //             }
-    //         })
-    //     }
-    // }
+    loadListData(){
+        if(this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 && this.$state.previousState.name.includes("iptypeparams")){
+            this.ipTypeParamsList = this.domain.ipTypeParamsGridData? this.domain.ipTypeParamsGridData: [];
+            this.resetGridSettings();
+        }
+        else{
+            this.ipTypeParamsListService.getIPTypeList().then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element("#ipTypeParamsListWarningModal").modal("show");
+                }
+                else{
+                    this.domain.ipTypeParamsGridData = data.types;
+                    this.ipTypeParamsList = this.domain.ipTypeParamsGridData;
+                    this.resetGridSettings();
+                }
+            })
+        }
+    }
 
-    // resetGridSettings(){
-    //     this.pivotGridConfig = updatePivotGridConfig( this.ipTypeParamsList );
-    //     let self_ = this
-    //     this.mapSource = new DevExpress.data.DataSource( {
-    //         "store":    self_.ipTypeParamsList,
-    //         "paginate": false
-    //     } );
-    //     if(this.domain.newQueryExecuted){
-    //         this.firstLoad = true;
-    //         this.repaintGrid = true;
-    //         this.domain.newQueryExecuted = false
-    //         this.domain.currentRecordIndex = 0;
-    //     }
-    // }
+    resetGridSettings(){
+        this.pivotGridConfig = updatePivotGridConfig( this.ipTypeParamsList );
+        let self_ = this
+        this.mapSource = new DevExpress.data.DataSource( {
+            "store":    self_.ipTypeParamsList,
+            "paginate": false
+        } );
+        if(this.domain.newQueryExecuted){
+            this.firstLoad = true;
+            this.repaintGrid = true;
+            this.domain.newQueryExecuted = false
+            this.domain.currentRecordIndex = 0;
+        }
+    }
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -242,7 +239,7 @@ class IpTypeParamsListController extends IpTypeParamsController {
 
     
     navigateToActivationPage(){
-        this.$state.go( 'app.iptypeparams.iptypeparams' ); 
+        this.$state.go( 'app.iptypeparams.iptypeparamsactivation' ); 
     }
   
 }

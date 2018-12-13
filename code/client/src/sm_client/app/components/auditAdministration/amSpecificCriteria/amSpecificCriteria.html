@@ -19,22 +19,29 @@
                 <button class="btn" title="End" ng-click="vm.lastRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex >= vm.domain.currentGridResults.length - 1 : true">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" id="createNewCritButton" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.domain.createNewDisable">
+                <button class="btn" id="createNewCritButton" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.domain.createNewDisable" ng-hide="!vm.domain.query.active">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" id="deleteRecordButton" title="Delete" ng-click="vm.deleteRecord()" ng-disabled="vm.domain.deleteDisable">
+                <button class="btn" id="deleteRecordButton" title="Delete" ng-click="vm.deleteRecord()" ng-disabled="vm.domain.deleteDisable" ng-hide="!vm.domain.query.active">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" id="saveRecordButton" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.domain.saveDataDisable">
+                <button class="btn" id="saveRecordButton" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.domain.saveDataDisable" ng-hide="!vm.domain.query.active">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" id="cancelRecordChangesButton" title="Cancel" ng-click="vm.cancelRecordChanges()" ng-disabled="vm.domain.saveDataDisable">
+                <button class="btn" id="cancelRecordChangesButton" title="Cancel" ng-click="vm.cancelRecordChanges()" ng-disabled="vm.domain.saveDataDisable" ng-hide="!vm.domain.query.active">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" 
+                    ng-show="!vm.domain.query.active"
+                    ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.selectedListRow"
+                    ng-click="vm.reactivateCrit()"
+                >
+                    {{vm.vari[0].REACTIVATE}}
                 </button>
             </div>
         </div>
         <div class="row margin-btn-rows">
-            <div class="col-sm-9">
+            <!-- <div class="col-sm-9">
                 <div class="row">
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
@@ -47,6 +54,55 @@
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true" />
+                    </div>
+                </div>
+            </div> -->
+            <div class="col-sm-9">
+                <div class="row">
+                    <div class="col-sm-4 form-group has-feedback">
+                        <label>{{vm.vari[0].AUDIT_TYPE}}</label>
+                        <input id="auditType" type="text" class="form-control input" ng-model="vm.domain.headerData.auditType" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"/>
+                    </div>
+                    <div class="col-sm-8 form-group has-feedback">
+                        <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.location" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"/>
+                        <span ng-click="vm.openLocationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].SUPPLIER}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.supplier" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"/>
+                    </div>
+                    <div class="col-sm-4 form-group has-feedback">
+                        <label>{{vm.vari[0].SITE_CODE}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.siteCode" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"/>
+                    </div>
+                    <div class="col-sm-2 form-group has-feedback">
+                        <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true" capitalize="true"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 form-group has-feedback">
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.partNumber" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"/>
+                        <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
+                            <i class="fa fa-ellipsis-v"></i>
+                            <datalist id="partNumberMRUList">
+                                <option ng-repeat="mruData in vm.domain.partNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </span>
+                        <span 
+                            ng-click="vm.showInfoDrilldownFrom(vm.domain.headerData.partNumber, vm.vari[0].PART_NUMBER, vm.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER)" 
+                            ng-disabled="!vm.domain.recordCreationInProcess" 
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                            class="form-control-feedback"
+                        >
+                            <i class="glyphicon glyphicon-info-sign" />
+                        </span>
                     </div>
                 </div>
             </div>
@@ -122,3 +178,8 @@
         </div>
     </div>
 </div>
+
+<!-- Find Form -->
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm"></tipinfodrilldownform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>

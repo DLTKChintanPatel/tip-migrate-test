@@ -1,4 +1,4 @@
-// LINT_TAG A0CA56D2F05FE91639FB6EDE6FBC51996632DE92C6DF7161E598BDB2FCCB8B20
+// LINT_TAG A3A8FE3B9F0E5D4BFF29B8EDBDBAFC9901C68E34A3AEA1A14585D03C288E3681
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -615,7 +615,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 "risn": this.domain.currentSelectedRI.risn,
                 "businessUnit": this.userData.businessUnit,
                 "instAttachmentGrp": this.insertCriteriaObj.attachmentGrp,
-                "addAfter": 0 // TODO: unknown
+                "addAfter": this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.riResultPk : 0
             };
             this.receivingInspectionCriteriaService.riAddBlankCriteria(blankCriteria).then(data => {
                 if(data.message){
@@ -623,8 +623,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 } else {
                     if (angular.isArray(data.riCriteriaRecords)) {
                         for (let i = 0; i < data.riCriteriaRecords.length; i++) {
-                            this.domain.RICriteriaListData.push(data.riCriteriaRecords[i]); // TODO:
+                            this.domain.RICriteriaListData.splice(this.domain.currentRICriteriaIndex++, 0, data.riCriteriaRecords[i]);
                         }
+                        this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
+                        this.changeSelectedRow();
                     }
                 }
             });

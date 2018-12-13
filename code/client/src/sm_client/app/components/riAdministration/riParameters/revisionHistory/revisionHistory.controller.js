@@ -1,4 +1,4 @@
-// LINT_TAG 7A8C261B35833439A9CA73E61A189841D5DFA393AFA5DF7B5B9CC9305C43169E
+// LINT_TAG 311342F8C26D2DC0AA0569A577021CEB086F4525A46860495E3161E7A4BAFDA4
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller'
@@ -116,6 +116,7 @@ class RevisionHistoryController extends RiParametersController {
             } else {
                 if (this.domain.currentSelectedRevision.risetupSn != e.data.risetupSn) {
                     this.domain.currentSelectedRevision = e.data;
+                    this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
                     this.domain.loadRiSetupByRevision = true;
                 }
                 this.domain.currentRevisionHistoryIndex = this.domain.revisionHistoryData.indexOf(e.data);
