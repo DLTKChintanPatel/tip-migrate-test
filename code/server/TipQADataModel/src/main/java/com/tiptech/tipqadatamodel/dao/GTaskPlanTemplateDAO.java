@@ -38,8 +38,9 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(GTaskPlanTemplateDAO.class);
     @Autowired
     private SessionFactory sessionFactory;
+    
 
-    public List<GTaskPlanTemplateUpper> getTemplateNameList(String templateName, String rstatus, List<String> businessUnit, long templateULSN) {
+    public List<GTaskPlanTemplateUpper> getTemplateNameList(String templateName, String rstatus, List<String> businessUnit, long templateULSN,String appliesToDM) {
 
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GTaskPlanTemplateUpper.class);
@@ -49,6 +50,9 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(rstatus)) {
             cr.add(Restrictions.eq("RStatus", rstatus));
+        }
+        if (!StringHelper.isNullorEmpty(appliesToDM)) {
+            cr.add(Restrictions.eq("appliesToDM", appliesToDM));
         }
         cr.add(Restrictions.in("businessUnit", businessUnit));
         cr.addOrder(Order.asc("templateName"));
@@ -67,14 +71,14 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         return gTaskPlantemplateNameList;
     }
 
-    public List<GTaskPlanTemplateLower> getGTaskPlanTemplateLowerData(long templateULSN, List<String> businessUnits) {
+    public GTaskPlanTemplateLower getGTaskPlanTemplateLowerData(long templateLLSN, String businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GTaskPlanTemplateLower.class);
-        cr.add(Restrictions.eq("templateULSN", templateULSN));
+        cr.add(Restrictions.eq("templateLLSN", templateLLSN));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.addOrder(Order.asc("taskSequence"));
         cr.addOrder(Order.asc("taskCode"));
-        List<GTaskPlanTemplateLower> gTaskPlanTemplateLower = cr.list();
+       GTaskPlanTemplateLower gTaskPlanTemplateLower = (GTaskPlanTemplateLower) cr.uniqueResult();
         return gTaskPlanTemplateLower;
     }
 
@@ -102,6 +106,9 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
                 gTaskPlanTemplateUpper.setTemplateULSN(gTaskPlanTemplateUpperNext.getNextId());
             }
             session.saveOrUpdate(gTaskPlanTemplateUpper);
+            if(gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()== null){
+                gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(new ArrayList<GTaskPlanTemplateLower>());
+            }
             if (gTaskPlanTemplateUpper.getGtaskPlanTemplateLower().size() > 0) {
                 for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
                     ZNextId gTaskPlanTemplateLowerNext = null;
@@ -144,5 +151,4 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         }
         return gTaskPlanTemplateUpper;
     }
-
 }

@@ -6,8 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
+import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -86,4 +90,125 @@ public class DMTypeDAO {
         return true;
     }
 
+    
+    public List<DmDocument> getDmVoidDocumentList(List<String> businessUnit, GEscalationDocumentQueryRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmDocument.class);
+        if (req.getDmsn() > 0) {
+            cr.add(Restrictions.eq("dmsn", req.getDmsn()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDocTitle())) {
+            cr.add(Restrictions.eq("docTitle", req.getDocTitle()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDmReferenceDoc())) {
+            cr.add(Restrictions.eq("dmReferenceDoc", req.getDmReferenceDoc()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDmCategory())) {
+            cr.add(Restrictions.eq("dmCategory", req.getDmCategory()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDeptNumber())) {
+            cr.add(Restrictions.eq("deptNumber", req.getDeptNumber()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDeptNumber())) {
+            cr.add(Restrictions.eq("docAuthor", req.getDocAuthor()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getOwner())) {
+            cr.add(Restrictions.eq("owner", req.getOwner()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getWhoResp())) {
+            cr.add(Restrictions.eq("whoResp", req.getWhoResp()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDocumentIdentifier())) {
+            cr.add(Restrictions.eq("documentIdentifier", req.getDocumentIdentifier()));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        if (req.getDmStatusList().size() > 0) {
+            cr.add(Restrictions.in("dmStatus", req.getDmStatusList()));
+        }
+        if (req.getDmTypeList().size() > 0) {  // this should be multiple
+            cr.add(Restrictions.in("dmTypeCode", req.getDmTypeList()));
+        }
+
+        if (req.getNextEscDate() != null) {
+            cr.add(Restrictions.eq("nextEscDate", req.getNextEscDate()));
+        }
+        List<DmDocument> dmVoidDocumentList = cr.list();
+        return dmVoidDocumentList;
+    }
+
+    public List<DmDocument> getDmNumberVoidDocumentList(List<String> businessUnit, GEscalationDocumentQueryRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmDocument.class);
+        if (req.getDmsn() > 0) {
+            cr.add(Restrictions.eq("dmsn", req.getDmsn()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDocTitle())) {
+            cr.add(Restrictions.eq("docTitle", req.getDocTitle()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDmReferenceDoc())) {
+            cr.add(Restrictions.eq("dmReferenceDoc", req.getDmReferenceDoc()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDmTypeCode())) {  // this should be multiple
+            cr.add(Restrictions.eq("dmTypeCode", req.getDmTypeCode()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDmCategory())) {
+            cr.add(Restrictions.eq("dmCategory", req.getDmCategory()));
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getFactoryCode())) {
+            cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getLocation())) {
+            cr.add(Restrictions.eq("location", req.getLocation()));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+
+        List<DmDocument> dmVoidDocumentList = cr.list();
+        return dmVoidDocumentList;
+    }
+
+    public List<DmType> getDmTypeDocumentList(List<String> businessUnit, String dmTypeCode, String typeDesc) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmType.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        if (!StringHelper.isNullorEmpty(typeDesc)) {
+            cr.add(Restrictions.eq("dmTypeCode", dmTypeCode));
+        }
+
+        if (!StringHelper.isNullorEmpty(typeDesc)) {
+            cr.add(Restrictions.eq("typeDesc", typeDesc));
+        }
+        List<DmType> dmTypeList = (List<DmType>) cr.list();
+        return dmTypeList;
+    }
+
+    public boolean updateVoidDocument(DmDocument dmDocument) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            DmDocumentHist docHist = new DmDocumentHist();
+            org.apache.commons.beanutils.BeanUtils.copyProperties(docHist, dmDocument);
+            session.update(dmDocument);
+            session.save(docHist);
+            tx.commit();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+
+    public DmDocument getDmDocument(List<String> businessUnitList, GEscalationDocumentQueryRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmDocument.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("dmDocumentPk", req.getDmDocumentPk()));
+        ca.add(Restrictions.eq("dmsn", req.getDmsn()));
+        DmDocument dmDocument = (DmDocument) ca.uniqueResult();
+        return dmDocument;
+    }
 }
