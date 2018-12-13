@@ -1,8 +1,12 @@
-// LINT_TAG 938D36CF4838F2DFF3C3EBD8F9B4798502EF3F3DC4210FF279FFF12270018148
+// LINT_TAG 14241D048C6A2BB5AC8ECB8AE34DE15F6B2FE44C34F35B347C24643F1F19967D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -44,6 +48,8 @@ public class IpType  extends DomainBase {
      private String dfltNewInspType;
      private String saveNumInIpSpc;
      private String wdsBarCode;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date revisionDate;
      private String revisedBy;
      private String alwDtEntOnLot;
