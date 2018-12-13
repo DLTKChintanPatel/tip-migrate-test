@@ -1377,10 +1377,10 @@ public class CommonCodeMaintService {
                gtStatus.setGtStatusCode(req.getGtStatusCode());
                gtStatus.setStatusDesc(req.getStatusDesc());
                gtStatus.setPreventModUsage(req.getPreventModUsage());
-               gtStatus.setStatusDesc(req.getPreventTransChkOut());
-               gtStatus.setStatusDesc(req.getRecalcCalDueChkOutEmp());
-               gtStatus.setStatusDesc(req.getRecalcCalDueChkOutSup());
-               gtStatus.setStatusDesc(req.getRecalcCalDueTransOut());
+               gtStatus.setPreventTransChkOut(req.getPreventTransChkOut());
+               gtStatus.setRecalcCalDueChkOutEmp(req.getRecalcCalDueChkOutEmp());
+               gtStatus.setRecalcCalDueChkOutEmp(req.getRecalcCalDueChkOutEmp());
+               gtStatus.setRecalcCalDueTransOut(req.getRecalcCalDueTransOut());
                 gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
             }
             response.setGtStatusCode(gtStatus.getGtStatusCode());
