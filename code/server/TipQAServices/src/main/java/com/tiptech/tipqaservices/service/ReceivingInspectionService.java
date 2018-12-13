@@ -1,4 +1,4 @@
-// LINT_TAG E82F3E25CE8D87316BF387E85ABAFDA652332D05B5D8D1C7FF3DDF137812E31B
+// LINT_TAG 5628601C8792A6D85BFA39E47964AAB1D49E53586489542C9A08EE62E722A7A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1565,6 +1565,7 @@ public class ReceivingInspectionService {
                     critRec.setFindingCode(numRes.getFindingCode());
                     critRec.setRiNumResultPk(numRes.getRiNumResultPk());
                     critRec.setNumCritType(numRes.getCritType());
+                    critRec.setCritDesc(dto.getCritDesc());
 
                     recList.add(critRec);
                 }
@@ -3303,6 +3304,7 @@ public class ReceivingInspectionService {
             critRec.setFindingCode(numRes.getFindingCode());
             critRec.setRiNumResultPk(numRes.getRiNumResultPk());
             critRec.setNumCritType(numRes.getCritType());
+            critRec.setCritDesc(dto.getCritDesc());
 
             recList.add(critRec);
         }

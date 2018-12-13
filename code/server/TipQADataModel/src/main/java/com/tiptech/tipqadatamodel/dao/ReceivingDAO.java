@@ -1,4 +1,4 @@
-// LINT_TAG 61071D5648996FA480E79CAC57BABC2881040955F76DED0B61CE1757740F9BB1
+// LINT_TAG CF60B63FCD33F904F129DA44FCA1094B5D4A9960A91ED91BDE77091D931FAD0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -975,7 +975,9 @@ public class ReceivingDAO extends BaseDAO {
             if(item[55] != null) {
                 dto.setRiNumResultPk(((BigDecimal)item[55]).longValue());
             }
-            dto.setResultMtsn(((BigDecimal)item[56]).longValue());
+            if(item[56] != null) {
+                dto.setResultMtsn(((BigDecimal)item[56]).longValue());
+            }
             if(item[57] != null) {
                 dto.setCritSn(((BigDecimal)item[57]).longValue());
             }
