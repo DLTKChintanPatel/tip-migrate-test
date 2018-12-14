@@ -1,4 +1,4 @@
-// LINT_TAG 7DAE093A127947EAF3F29C7408810F9EFA545D3176B9BB6722B31F86D7125C00
+// LINT_TAG CA0E20CE422DF24F08ADD8F4E8DAEA8C01AADCE43BD62F3C273764BEE20E29F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1008,6 +1008,12 @@ public class BusinessUnitHelperDAO {
         
         query.setParameter("MACHINE", "FROMRI");
         query.setParameter("MACHINE_DESC", "MACHINE CODE FOR RI RESULT FLOW");
+        query.setParameter("R_STATUS", "A");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+        
+        query.setParameter("MACHINE", "FROMSHOP");
+        query.setParameter("MACHINE_DESC", "MACHINE CODE FOR SHOP RESULT FLOW");
         query.setParameter("R_STATUS", "A");
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.executeUpdate();

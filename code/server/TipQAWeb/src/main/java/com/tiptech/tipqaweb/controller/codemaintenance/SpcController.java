@@ -1,4 +1,4 @@
-// LINT_TAG 1B2A4E1A011C01EDE0F30B7A88BDBA4DF00A18BED578BAB8CB335854DE8BBE4E
+// LINT_TAG FEBADC92820BE46378BAC9845AD1E6E9643CE6CC4A00B6A8FA9C28D429E4E035
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,7 @@ import com.tiptech.tipqaservices.dto.SpcSetupListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
 import com.tiptech.tipqaservices.service.SpcService;
 import org.apache.logging.log4j.LogManager;

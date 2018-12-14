@@ -1,4 +1,4 @@
-// LINT_TAG 25BFBF81C4B059EFA223CA50988EADB8C9B42244550517652CEEDD36B8862A15
+// LINT_TAG 4621EFD4C01E15EA9431EDF401006C2A6132714AF3AD9D95910A19FC2E5DE3D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.SpcSession;
 import com.tiptech.tipqadatamodel.domain.SpcWecoResult;
 import com.tiptech.tipqadatamodel.dto.SpcCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupDTO;
+import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
@@ -422,18 +423,18 @@ public class SpcDAO extends BaseDAO {
         }
     }
     
-    public List<SpcSubgroupDTO> listSubgroups(List<String> businessUnits, Long critSn) {
+    public List<SpcSubgroupDTO> listSubgroups(List<String> businessUnits, SpcSubgroupListRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
         StringBuffer sb = new StringBuffer(2048);
         sb.append("SELECT\n");
-        sb.append("       R.SESSION_SN,\n"); 
+        sb.append("       S.SESSION_SN,\n"); 
         sb.append("       R.CRIT_SN,\n"); 
-        sb.append("       R.WORK_ORDER,\n"); 
-        sb.append("       R.OPERATION_CODE,\n"); 
-        sb.append("       R.PART_NUMBER,\n");
-        sb.append("       R.PART_REVISION,\n"); 
-        sb.append("       R.EMPLOYEE,\n"); 
-        sb.append("       R.MACHINE,\n"); 
+        sb.append("       S.WORK_ORDER,\n"); 
+        sb.append("       S.OPERATION_CODE,\n"); 
+        sb.append("       S.PART_NUMBER,\n");
+        sb.append("       S.PART_REVISION,\n"); 
+        sb.append("       S.EMPLOYEE,\n"); 
+        sb.append("       S.MACHINE,\n"); 
         sb.append("       R.CRIT_REV,\n"); 
         sb.append("       R.CRIT_TYPE,\n"); 
         sb.append("       R.XBAR,\n"); 
@@ -470,17 +471,162 @@ public class SpcDAO extends BaseDAO {
         sb.append("       WR.RANGE_14_CONS_ALT,\n"); 
         sb.append("       WR.RANGE_8_CONS_NOT_IN_ZONE_C,\n"); 
         sb.append("       WR.RANGE_15_CONS_IN_ZONE_C\n");
-        sb.append("FROM SPC_RESULT R INNER JOIN SPC_WECO_RESULT WR ON\n");
-        sb.append("         R.BUSINESS_UNIT = WR.BUSINESS_UNIT\n");
-        sb.append("     AND R.SESSION_SN = WR.SESSION_SN\n");
+        sb.append("       S.SESSION_DATE,\n");
+        sb.append("       S.MTSN,\n");
+        sb.append("       S.MOD_LINK_SN,\n");
+        sb.append("       S.MOD_LINK_FROM,\n");
+        sb.append("       X.STEP_ORDER,\n");
+        sb.append("       X.STEP_ORDER_SUB,\n");
+        sb.append("       C.CRIT_CODE,\n");
+        sb.append("       C.CRIT_DESC,\n");
+        sb.append("       I.PART_DESC,\n");
+        sb.append("       RI.RECEIVER_NUM,\n");
+        sb.append("       A.FIRSTNAME,\n");
+        sb.append("       A.LASTNAME,\n");
+        sb.append("       C.AQL,\n"); 
+        sb.append("       C.CRIT_DATE,\n"); 
+        sb.append("       C.WHO_MODIFIED,\n"); 
+        sb.append("       C.SAMPLE_SIZE,\n"); 
+        sb.append("       C.SPEC_MIN,\n"); 
+        sb.append("       C.TARGET,\n"); 
+        sb.append("       C.SPEC_MAX,\n"); 
+        sb.append("       C.UNITS2,\n"); 
+        sb.append("       C.DISPLAY_ORDER,\n"); 
+        sb.append("       C.INST_MTSN,\n");
+        sb.append("       C.NUM_SUBGROUPS,\n"); 
+        sb.append("       C.CHART_LIMIT_STYLE,\n"); 
+        sb.append("       C.CHART_TYPE,\n"); 
+        sb.append("       C.PCHART_FRAC_DEF,\n"); 
+        sb.append("       C.PCHART_PLOT_LCL,\n"); 
+        sb.append("       C.CHART_SUBTYPE,\n"); 
+        sb.append("       C.ATTACHMENT_GRP\n"); 
+        sb.append("FROM SPC_SESSION S LEFT JOIN SPC_RESULT R ON\n");
+        sb.append("         S.BUSINESS_UNIT = R.BUSINESS_UNIT");
+        sb.append("     AND S.SESSION_SN = R.SESSION_SN\n");
+        sb.append("     LEFT JOIN SPC_WECO_RESULT WR ON\n");
+        sb.append("         S.BUSINESS_UNIT = WR.BUSINESS_UNIT\n");
+        sb.append("     AND S.SESSION_SN = WR.SESSION_SN\n");
         sb.append("     AND R.CRIT_SN = WR.CRIT_SN\n");
         sb.append("     AND R.RESULT_ID = WR.RESULT_ID\n");
-        sb.append("WHERE     R.BUSINESS_UNIT IN (:businessUnits)\n");
-        sb.append("      AND R.CRIT_SN = :critSn\n");
+        sb.append("     LEFT JOIN SPC_CRITERIA C ON S.BUSINESS_UNIT = C.BUSINESS_UNIT AND R.CRIT_SN = C.CRIT_SN\n");
+        sb.append("     LEFT JOIN SPC_CRITERIA_EXT X ON S.BUSINESS_UNIT = X.BUSINESS_UNIT AND R.CRIT_SN = X.CRIT_SN\n");
+        sb.append("     LEFT JOIN RI_RECORD RI ON S.MOD_LINK_SN = RI.RISN AND S.MOD_LINK_FROM = 'RI'\n");
+        sb.append("     LEFT JOIN G_ITEM_MASTER I ON S.PART_NUMBER = I.PART_NUMBER\n");
+        sb.append("     LEFT JOIN AC_IDS A ON S.EMPLOYEE = A.LOGINID\n");
+        sb.append("WHERE S.BUSINESS_UNIT IN (:businessUnits)\n");
+        if(!isNull(request.getSessionSn())) {
+            sb.append("      AND S.SESSION_SN = :sessionSn\n");
+        }
+        if(!isNull(request.getCritSn())) {
+            sb.append("      AND R.CRIT_SN = :critSn\n");
+        }
+        if(!isNullorEmpty(request.getWorkOrder())) {
+            if(request.getWorkOrder().contains("%") || request.getWorkOrder().contains("_")) {
+                sb.append("      AND S.WORK_ORDER LIKE :workOrder\n");
+            } else {
+                sb.append("      AND S.WORK_ORDER = :workOrder\n");
+            }
+        }
+        if(!isNullorEmpty(request.getReceiverNum())) {
+            if(request.getReceiverNum().contains("%") || request.getReceiverNum().contains("_")) {
+                sb.append("      AND RI.RECEIVER_NUM LIKE :receiverNum\n");
+            } else {
+                sb.append("      AND RI.RECEIVER_NUM = :receiverNum\n");
+            }
+        }
+        if(!isNullorEmpty(request.getPartNumber())) {
+            if(request.getPartNumber().contains("%") || request.getPartNumber().contains("_")) {
+                sb.append("      AND S.PART_NUMBER LIKE :partNumber\n");
+            } else {
+                sb.append("      AND S.PART_NUMBER = :partNumber\n");
+            }
+        }
+        if(!isNullorEmpty(request.getPartRevision())) {
+            if(request.getPartRevision().contains("%") || request.getPartRevision().contains("_")) {
+                sb.append("      AND S.PART_REVISION LIKE :partRevision\n");
+            } else {
+                sb.append("      AND S.PART_REVISION = :partRevision\n");
+            }
+        }
+        if(!isNullorEmpty(request.getOperationCode())) {
+            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")) {
+                sb.append("      AND S.OPERATION_CODE LIKE :operationCode\n");
+            } else {
+                sb.append("      AND S.OPERATION_CODE = :operationCode\n");
+            }
+        }
+        if(!isNullorEmpty(request.getMachine())) {
+            if(request.getMachine().contains("%") || request.getMachine().contains("_")) {
+                sb.append("      AND S.MACHINE LIKE :machine\n");
+            } else {
+                sb.append("      AND S.MACHINE = :machine\n");
+            }
+        }
+        if(!isNull(request.getSessionDate())) {
+            sb.append("      AND S.SESSION_DATE = :sessionDate\n");
+        }
+        if(!isNullorEmpty(request.getEmployee())) {
+            if(request.getEmployee().contains("%") || request.getEmployee().contains("_")) {
+                sb.append("      AND S.EMPLOYEE LIKE :employee\n");
+            } else {
+                sb.append("      AND S.EMPLOYEE = :employee\n");
+            }
+        }
+        if(!isNull(request.getStepOrder())) {
+            sb.append("      AND X.STEP_ORDER = :stepOrder\n");
+        }
+        if(!isNull(request.getStepOrderSub())) {
+            sb.append("      AND X.STEP_ORDER_SUB = :stepOrderSub\n");
+        }
+        if(!isNullorEmpty(request.getCritCode())) {
+            if(request.getCritCode().contains("%") || request.getCritCode().contains("_")) {
+                sb.append("      AND C.CRIT_CODE LIKE :critCode\n");
+            } else {
+                sb.append("      AND C.CRIT_CODE = :critCode\n");
+            }
+        }
         sb.append("ORDER BY R.RESULT_ID\n");
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("critSn", critSn);
+        if(!isNull(request.getSessionSn())) {
+            query.setParameter("sessionSn", request.getSessionSn());
+        }
+        if(!isNull(request.getCritSn())) {
+            query.setParameter("critSn", request.getCritSn());
+        }
+        if(!isNullorEmpty(request.getWorkOrder())) {
+            query.setParameter("workOrder", request.getWorkOrder());
+        }
+        if(!isNullorEmpty(request.getReceiverNum())) {
+            query.setParameter("receiverNum", request.getReceiverNum());
+        }
+        if(!isNullorEmpty(request.getPartNumber())) {
+            query.setParameter("partNumber", request.getPartNumber());
+        }
+        if(!isNullorEmpty(request.getPartRevision())) {
+            query.setParameter("partRevision", request.getPartRevision());
+        }
+        if(!isNullorEmpty(request.getOperationCode())) {
+            query.setParameter("operationCode", request.getOperationCode());
+        }
+        if(!isNullorEmpty(request.getMachine())) {
+            query.setParameter("machine", request.getMachine());
+        }
+        if(!isNull(request.getSessionDate())) {
+            query.setParameter("sessionDate", request.getSessionDate());
+        }
+        if(!isNullorEmpty(request.getEmployee())) {
+            query.setParameter("employee", request.getEmployee());
+        }
+        if(!isNull(request.getStepOrder())) {
+            query.setParameter("stepOrder", request.getStepOrder());
+        }
+        if(!isNull(request.getStepOrderSub())) {
+            query.setParameter("stepOrderSub", request.getStepOrderSub());
+        }
+        if(!isNullorEmpty(request.getCritCode())) {
+            query.setParameter("critCode", request.getCritCode());
+        }
         List<Object[]> results = query.list();
         List<SpcSubgroupDTO> response = new ArrayList<>();
         if(!isNull(results) && !results.isEmpty()) {
@@ -530,6 +676,42 @@ public class SpcDAO extends BaseDAO {
                 dto.setRange14ConsAlt((String)result[41]);
                 dto.setRange8ConsNotInZoneC((String)result[42]);
                 dto.setRange15ConsInZoneC((String)result[43]);
+                dto.setSessionDate((Date)result[44]);
+                dto.setMtsn(!isNull(result[45]) ? Long.parseLong(((Number)result[45]).toString()) : null);
+                dto.setModLinkSn(!isNull(result[46]) ? Long.parseLong(((Number)result[46]).toString()) : null);
+                dto.setModLinkFrom((String)result[47]);
+                dto.setStepOrder(!isNull(result[48]) ? Long.parseLong(((Number)result[48]).toString()) : null);
+                dto.setStepOrderSub(!isNull(result[49]) ? Long.parseLong(((Number)result[49]).toString()) : null);
+                dto.setCritCode((String)result[50]);
+                dto.setCritDesc((String)result[51]);
+                dto.setPartDesc((String)result[52]);
+                dto.setReceiverNum((String)result[53]);
+                if(!isNull(result[54]) && !isNull(result[55])) {
+                    dto.setEmployeeName((String)result[54] + " " + (String)result[55]);
+                } else if(!isNull(result[54])) {
+                    dto.setEmployeeName((String)result[54]);
+                } else if(!isNull(result[55])) {
+                    dto.setEmployeeName((String)result[55]);
+                } else {
+                    dto.setEmployeeName("");
+                }
+                dto.setAql(!isNull(result[56]) ? new BigDecimal(((Number)result[7]).toString()) : null);
+                dto.setCritDate((Date)result[57]);
+                dto.setWhoModified((String)result[58]);
+                dto.setSampleSize(!isNull(result[59]) ? Long.parseLong(((Number)result[59]).toString()) : null);
+                dto.setSpecMin(!isNull(result[60]) ? new BigDecimal(((Number)result[60]).toString()) : null);
+                dto.setTarget(!isNull(result[61]) ? new BigDecimal(((Number)result[61]).toString()) : null);
+                dto.setSpecMax(!isNull(result[62]) ? new BigDecimal(((Number)result[62]).toString()) : null);
+                dto.setUnits2((String)result[63]);
+                dto.setDisplayOrder(!isNull(result[64]) ? Long.parseLong(((Number)result[64]).toString()) : null);
+                dto.setInstMtsn(!isNull(result[65]) ? Long.parseLong(((Number)result[65]).toString()) : null );
+                dto.setNumSubgroups(!isNull(result[66]) ? Long.parseLong(((Number)result[66]).toString()) : null);
+                dto.setChartLimitStyle((String)result[67]);
+                dto.setChartType((String)result[68]);
+                dto.setPchartFracDef(!isNull(result[69]) ? new BigDecimal(((Number)result[69]).toString()) : null);
+                dto.setPchartPlotLcl((String)result[70]);
+                dto.setChartSubtype((String)result[71]);
+                dto.setAttachmentGrp(!isNull(result[72]) ? Long.parseLong(((Number)result[72]).toString()) : null);
                 response.add(dto);
             }
             return response;
