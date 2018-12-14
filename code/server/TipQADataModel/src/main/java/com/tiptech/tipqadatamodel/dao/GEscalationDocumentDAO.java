@@ -280,11 +280,11 @@ public class GEscalationDocumentDAO extends BaseDAO {
         sql.append( " t.alw_view_superseded_doc, \n" );
         sql.append( " t.alw_view_exp_review_date_doc, \n" );
         sql.append( " r.document_stored_as\n" );
-        if ( "T".equals( req.getIsOwnedByParent() ) ) {
-            sql.append( " FROM  dm_released r, dm_type t, DM_CHILD_DOCS CHD, DM_DOCUMENT_HIST D \n" );
-        } else {
-            sql.append( " FROM  dm_released r, dm_type t, DM_DOCUMENT_HIST D \n" );
-        }
+//        if ( "T".equals( req.getIsOwnedByParent() ) ) {
+//            sql.append( " FROM  dm_released r, dm_type t, DM_CHILD_DOCS CHD, DM_DOCUMENT_HIST D \n" );
+//        } else {
+//            sql.append( " FROM  dm_released r, dm_type t, DM_DOCUMENT_HIST D \n" );
+//        }
         sql.append( " WHERE (r.dmsn = d.dmsn \n" );
         sql.append( " AND r.business_unit = d.business_unit \n" );
         sql.append( " AND r.doc_rev = d.doc_rev) \n" );
@@ -307,11 +307,11 @@ public class GEscalationDocumentDAO extends BaseDAO {
         sql.append( " AND business_unit = d.business_unit) \n" );
         sql.append( " AND deny_view_edit = 'T') \n" );
         sql.append( " AND ( (d.dm_status <> 'VD')) \n" );
-        if ( "F".equals( dmPwAdmin.getAlwSupersededDocPrint() ) || ( "F".equals( req.getIsdocSuperseded() ) && "T".equals( dmPwAdmin.getAlwSupersededDocPrint() ) ) ) {
-            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F')) \n" );
-        } else {
-            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') ) \n" );
-        }
+//        if ( "F".equals( dmPwAdmin.getAlwSupersededDocPrint() ) || ( "F".equals( req.getIsdocSuperseded() ) && "T".equals( dmPwAdmin.getAlwSupersededDocPrint() ) ) ) {
+//            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F')) \n" );
+//        } else {
+//            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') ) \n" );
+//        }
 
 //         AND (    r.dmsn = d.dmsn
 //            AND r.business_unit = d.business_unit
@@ -327,17 +327,17 @@ public class GEscalationDocumentDAO extends BaseDAO {
             sql.append( " AND (t.alw_view_obs_doc <> 'P') \n" );
         }
 
-        if ( "F".equals( dmPwAdmin.getAlwSupersededDocPrint() ) || ( "F".equals( req.getIsdocSuperseded() ) && "T".equals( dmPwAdmin.getAlwSupersededDocPrint() ) ) ) {
-            sql.append( " AND (r.doc_superseded = 'F') \n" );
-        }
-        sql.append( " AND (D.BUSINESS_UNIT = :businessUnit) \n" );
-
-        if ( "T".equals( req.getIsParentDocument() ) ) {
-            sql.append( " AND (d.Parent_Document = :isParentDocument) \n" );
-        }
-        if ( "T".equals( req.getIsOwnedByParent() ) ) {
-            sql.append( " AND (chd.owned_by_parent = :isOwnedByParent) \n" );
-        }
+//        if ( "F".equals( dmPwAdmin.getAlwSupersededDocPrint() ) || ( "F".equals( req.getIsdocSuperseded() ) && "T".equals( dmPwAdmin.getAlwSupersededDocPrint() ) ) ) {
+//            sql.append( " AND (r.doc_superseded = 'F') \n" );
+//        }
+//        sql.append( " AND (D.BUSINESS_UNIT = :businessUnit) \n" );
+//
+//        if ( "T".equals( req.getIsParentDocument() ) ) {
+//            sql.append( " AND (d.Parent_Document = :isParentDocument) \n" );
+//        }
+//        if ( "T".equals( req.getIsOwnedByParent() ) ) {
+//            sql.append( " AND (chd.owned_by_parent = :isOwnedByParent) \n" );
+//        }
         if ( "T".equals( req.getIsFillInTemplate() ) ) {
             sql.append( " AND (D.IS_FILL_IN_TEMPLATE = :isFillInTemplate) \n" );
         }
@@ -390,48 +390,48 @@ public class GEscalationDocumentDAO extends BaseDAO {
         sql.append( " FROM G_PROJECT_ID_REL \n" );
         sql.append( " WHERE (loginid = :loginid) AND (business_unit = :businessUnit)) \n" );
         sql.append( " OR (d.project IS NULL))) \n" );
-        if ( !StringHelper.isNullorEmpty( req.getPartNumber() ) ) {
-            sql.append( " AND r.dmsn IN \n" );
-            sql.append( " (SELECT dmsn \n" );
-            sql.append( " FROM G_DM_ITEM_MASTER_REL \n" );
-            sql.append( " WHERE (PART_NUMBER = :partNumber) \n" );
-            sql.append( " AND business_unit = r.business_unit) \n" );
-        }
-        if ( !StringHelper.isNullorEmpty( req.getCustomerNumber() ) ) {
-            sql.append( " AND r.dmsn IN \n" );
-            sql.append( " (SELECT DISTINCT DR.DMSN \n" );
-            sql.append( " FROM DM_RELEASED DR, \n" );
-            sql.append( " G_DM_CUSTOMER_REL  DCL, \n" );
-            sql.append( " DM_DOCUMENT DD,\n" );
-            sql.append( " G_CUSTOMER_SITES GCS \n" );
-            sql.append( " WHERE DCL.G_CUSTOMER_PK IN \n" );
-            sql.append( " (SELECT G_CUSTOMER_PK \n" );
-            sql.append( " FROM G_CUSTOMER \n" );
-            sql.append( " WHERE     (CUSTOMER_NUMBER = :customerNumber) \n" );
-            sql.append( " AND business_unit = :businessUnit \n" );
-            sql.append( " AND DD.DM_DOCUMENT_PK = DCL.DM_DOCUMENT_PK \n" );
-            sql.append( " AND DR.DMSN = DD.DMSN \n" );
-            sql.append( " AND DR.BUSINESS_UNIT = DD.BUSINESS_UNIT)) \n" );
-        }
-        if ( allowedTypes != null && !allowedTypes.isEmpty() ) {
-            sql.append( " AND (d.DM_TYPE_CODE IN (:DM_TYPE_CODES)) \n" );
-        } else {
-            sql.append( " AND (d.DM_TYPE_CODE = '999') \n" );
-        }
-        if ( !StringHelper.isNullorEmpty( req.getSupplier() ) ) {
-            sql.append( " AND r.dmsn IN \n" );
-            sql.append( " (SELECT dmsn \n" );
-            sql.append( " FROM G_DM_VENDOR_REL \n" );
-            sql.append( " WHERE (SUPPLIER = :supplier) AND business_unit = r.business_unit) \n" );
-        }
-        if ( !StringHelper.isNullorEmpty( req.getSiteCode() ) ) {
-            sql.append( " AND r.dmsn IN \n" );
-            sql.append( " (SELECT dmsn \n" );
-            sql.append( " FROM G_DM_VENDOR_REL \n" );
-            sql.append( " WHERE (SITE_CODE = :siteCode) \n" );
-            sql.append( " AND business_unit = r.business_unit) \n" );
-        }
-        sql.append( "order by d.dmsn ASC" );
+//        if ( !StringHelper.isNullorEmpty( req.getPartNumber() ) ) {
+//            sql.append( " AND r.dmsn IN \n" );
+//            sql.append( " (SELECT dmsn \n" );
+//            sql.append( " FROM G_DM_ITEM_MASTER_REL \n" );
+//            sql.append( " WHERE (PART_NUMBER = :partNumber) \n" );
+//            sql.append( " AND business_unit = r.business_unit) \n" );
+//        }
+//        if ( !StringHelper.isNullorEmpty( req.getCustomerNumber() ) ) {
+//            sql.append( " AND r.dmsn IN \n" );
+//            sql.append( " (SELECT DISTINCT DR.DMSN \n" );
+//            sql.append( " FROM DM_RELEASED DR, \n" );
+//            sql.append( " G_DM_CUSTOMER_REL  DCL, \n" );
+//            sql.append( " DM_DOCUMENT DD,\n" );
+//            sql.append( " G_CUSTOMER_SITES GCS \n" );
+//            sql.append( " WHERE DCL.G_CUSTOMER_PK IN \n" );
+//            sql.append( " (SELECT G_CUSTOMER_PK \n" );
+//            sql.append( " FROM G_CUSTOMER \n" );
+//            sql.append( " WHERE     (CUSTOMER_NUMBER = :customerNumber) \n" );
+//            sql.append( " AND business_unit = :businessUnit \n" );
+//            sql.append( " AND DD.DM_DOCUMENT_PK = DCL.DM_DOCUMENT_PK \n" );
+//            sql.append( " AND DR.DMSN = DD.DMSN \n" );
+//            sql.append( " AND DR.BUSINESS_UNIT = DD.BUSINESS_UNIT)) \n" );
+//        }
+//        if ( allowedTypes != null && !allowedTypes.isEmpty() ) {
+//            sql.append( " AND (d.DM_TYPE_CODE IN (:DM_TYPE_CODES)) \n" );
+//        } else {
+//            sql.append( " AND (d.DM_TYPE_CODE = '999') \n" );
+//        }
+//        if ( !StringHelper.isNullorEmpty( req.getSupplier() ) ) {
+//            sql.append( " AND r.dmsn IN \n" );
+//            sql.append( " (SELECT dmsn \n" );
+//            sql.append( " FROM G_DM_VENDOR_REL \n" );
+//            sql.append( " WHERE (SUPPLIER = :supplier) AND business_unit = r.business_unit) \n" );
+//        }
+//        if ( !StringHelper.isNullorEmpty( req.getSiteCode() ) ) {
+//            sql.append( " AND r.dmsn IN \n" );
+//            sql.append( " (SELECT dmsn \n" );
+//            sql.append( " FROM G_DM_VENDOR_REL \n" );
+//            sql.append( " WHERE (SITE_CODE = :siteCode) \n" );
+//            sql.append( " AND business_unit = r.business_unit) \n" );
+//        }
+//        sql.append( "order by d.dmsn ASC" );
 
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -439,25 +439,25 @@ public class GEscalationDocumentDAO extends BaseDAO {
         //Add parameters in:
         query.setParameterList( "businessUnitList", businessUnits );
         query.setParameter( "businessUnit", req.getBusinessUnit() );
-        query.setParameter( "loginid", req.getLoginId() );
-        if ( !StringHelper.isNullorEmpty( req.getSiteCode() ) ) {
-            query.setParameter( "siteCode", req.getSiteCode() );
-        }
-        if ( !StringHelper.isNullorEmpty( req.getSupplier() ) ) {
-            query.setParameter( "supplier", req.getSupplier() );
-        }
-        if ( !StringHelper.isNullorEmpty( req.getPartNumber() ) ) {
-            query.setParameter( "partNumber", req.getPartNumber() );
-        }
-        if ( !StringHelper.isNullorEmpty( req.getCustomerNumber() ) ) {
-            query.setParameter( "customerNumber", req.getCustomerNumber() );
-        }
-        if ( "T".equals( req.getIsParentDocument() ) ) {
-            query.setParameter( "isParentDocument", req.getIsParentDocument() );
-        }
-        if ( "T".equals( req.getIsOwnedByParent() ) ) {
-            query.setParameter( "isOwnedByParent", req.getIsOwnedByParent() );
-        }
+        //query.setParameter( "loginid", req.getLoginId() );
+//        if ( !StringHelper.isNullorEmpty( req.getSiteCode() ) ) {
+//            query.setParameter( "siteCode", req.getSiteCode() );
+//        }
+//        if ( !StringHelper.isNullorEmpty( req.getSupplier() ) ) {
+//            query.setParameter( "supplier", req.getSupplier() );
+//        }
+//        if ( !StringHelper.isNullorEmpty( req.getPartNumber() ) ) {
+//            query.setParameter( "partNumber", req.getPartNumber() );
+//        }
+//        if ( !StringHelper.isNullorEmpty( req.getCustomerNumber() ) ) {
+//            query.setParameter( "customerNumber", req.getCustomerNumber() );
+//        }
+//        if ( "T".equals( req.getIsParentDocument() ) ) {
+//            query.setParameter( "isParentDocument", req.getIsParentDocument() );
+//        }
+//        if ( "T".equals( req.getIsOwnedByParent() ) ) {
+//            query.setParameter( "isOwnedByParent", req.getIsOwnedByParent() );
+//        }
         if ( "T".equals( req.getIsFillInTemplate() ) ) {
             query.setParameter( "isFillInTemplate", req.getIsFillInTemplate() );
         }

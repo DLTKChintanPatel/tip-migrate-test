@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -14,53 +15,93 @@ import java.util.Date;
  */
 public class GEscalationDocumentQueryRequestDTO {
     
-    private String loginId;
-    private String businessUnit;
+    private long dmDocumentPk;
     private long dmsn;
-    private String documentIdentifier;
-    private String docTitle;
-    private String dmReferenceDoc;
-    private String dmTypeCode;
-    private String dmCategory;
-    private String deptNumber;
-    //customer
+    private long revision;
+    private String docRev;
+    private String dmStatus;
+    private String whoResp;
     private String docAuthor;
     private String owner;
-    private Date dateCreate;
-    private Date dateReleased;
+    private String docTitle;
+    private String dmCategory;
+    private String deptNumber;
+    private String dmTypeCode;
+    private Date dateCheckedout;
+    private String checkedoutBy;
+    private Long evalMtsn;
+    private long attachGrpEval;
+    private Long relMtsn;
+    private long attachGrpRel;
+    private String whoModified;
+    private Date dateModified;
+    private String revSupersedesPreRev;
+    private Date dateVerified;
+    private String verifiedBy;
     private Date docReviewDate;
+    private String isVerified;
+    private String businessUnit;
+    private String filename;
+    private Long approvalMtsn;
+    private long attachGrpAppr;
+    private Date nextEscDate;
+    private String lastEscLoginid;
+    private String docPath;
+    private long dmrsn;
+    private String docSuperseded;
+    private Date dateReleased;
     private String factoryCode;
     private String location;
-    private String programCode;
-    //Keyword
+    private String dmReferenceDoc;
+    private String documentRevision;
+    private String documentIdentifier;
+    private String isApprovalTextRevised;
+    private String isApprovalAttachmentRevised;
+    private String parentDocument;
+    private Long docLinkSn;
+    private String docLinkFrom;
+    private String docLinkActive;
+    private Long ncsn;
+    private String poNumber;
+    private Long poLine;
+    private Date dateCreate;
     private String contract;
     private String project;
     private String priorityRating;
-    private String isdocSuperseded;
-    //show Obsolete Document
+    private String allowViewFromPortal;
     private String isFillInTemplate;
-    private String partNumber;
-    private String customerNumber;
-    private String supplier;
-    private String siteCode;
-    //show where used
-    private String isParentDocument;
-    private String isOwnedByParent;
+    private String productGroup;
+    private String productSubgroup;
+    private String fracasIdentifier;
+    private String programCode;
+    private Long escsn;
+    private String whoModifiedSecondary;
+    private Date dateModifiedSecondary;
+    private Date dateCreateSecondary;
+    private String filenameSecondary;
+    private Date dateFileModifiedPrimary;
+    private Date dateFileModifiedSecondary;
+    private String statusSecondary;
+    private String alwReleaseSecdOnly;
+    private String docPathSecondary;
+    private long dmrsnSecondary;
+    private String alwEditPeriodicReviewC;
+    private Date dateCheckedin;
+    private String checkedinBy;
+    private String statusChkoutinundo;
+    private Long releaseNum;
+    private String detailTaskPlanReq;
+    private String taskPlanReadyToExecute;
+    
+     private List<String> dmStatusList;
+     private List<String> dmTypeList;
 
-    public String getLoginId() {
-        return loginId;
+    public long getDmDocumentPk() {
+        return dmDocumentPk;
     }
 
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
+    public void setDmDocumentPk(long dmDocumentPk) {
+        this.dmDocumentPk = dmDocumentPk;
     }
 
     public long getDmsn() {
@@ -71,52 +112,36 @@ public class GEscalationDocumentQueryRequestDTO {
         this.dmsn = dmsn;
     }
 
-    public String getDocumentIdentifier() {
-        return documentIdentifier;
+    public long getRevision() {
+        return revision;
     }
 
-    public void setDocumentIdentifier(String documentIdentifier) {
-        this.documentIdentifier = documentIdentifier;
+    public void setRevision(long revision) {
+        this.revision = revision;
     }
 
-    public String getDocTitle() {
-        return docTitle;
+    public String getDocRev() {
+        return docRev;
     }
 
-    public void setDocTitle(String docTitle) {
-        this.docTitle = docTitle;
+    public void setDocRev(String docRev) {
+        this.docRev = docRev;
     }
 
-    public String getDmReferenceDoc() {
-        return dmReferenceDoc;
+    public String getDmStatus() {
+        return dmStatus;
     }
 
-    public void setDmReferenceDoc(String dmReferenceDoc) {
-        this.dmReferenceDoc = dmReferenceDoc;
+    public void setDmStatus(String dmStatus) {
+        this.dmStatus = dmStatus;
     }
 
-    public String getDmTypeCode() {
-        return dmTypeCode;
+    public String getWhoResp() {
+        return whoResp;
     }
 
-    public void setDmTypeCode(String dmTypeCode) {
-        this.dmTypeCode = dmTypeCode;
-    }
-
-    public String getDmCategory() {
-        return dmCategory;
-    }
-
-    public void setDmCategory(String dmCategory) {
-        this.dmCategory = dmCategory;
-    }
-
-    public String getDeptNumber() {
-        return deptNumber;
-    }
-
-    public void setDeptNumber(String deptNumber) {
-        this.deptNumber = deptNumber;
+    public void setWhoResp(String whoResp) {
+        this.whoResp = whoResp;
     }
 
     public String getDocAuthor() {
@@ -135,20 +160,124 @@ public class GEscalationDocumentQueryRequestDTO {
         this.owner = owner;
     }
 
-    public Date getDateCreate() {
-        return dateCreate;
+    public String getDocTitle() {
+        return docTitle;
     }
 
-    public void setDateCreate(Date dateCreate) {
-        this.dateCreate = dateCreate;
+    public void setDocTitle(String docTitle) {
+        this.docTitle = docTitle;
     }
 
-    public Date getDateReleased() {
-        return dateReleased;
+    public String getDmCategory() {
+        return dmCategory;
     }
 
-    public void setDateReleased(Date dateReleased) {
-        this.dateReleased = dateReleased;
+    public void setDmCategory(String dmCategory) {
+        this.dmCategory = dmCategory;
+    }
+
+    public String getDeptNumber() {
+        return deptNumber;
+    }
+
+    public void setDeptNumber(String deptNumber) {
+        this.deptNumber = deptNumber;
+    }
+
+    public String getDmTypeCode() {
+        return dmTypeCode;
+    }
+
+    public void setDmTypeCode(String dmTypeCode) {
+        this.dmTypeCode = dmTypeCode;
+    }
+
+    public Date getDateCheckedout() {
+        return dateCheckedout;
+    }
+
+    public void setDateCheckedout(Date dateCheckedout) {
+        this.dateCheckedout = dateCheckedout;
+    }
+
+    public String getCheckedoutBy() {
+        return checkedoutBy;
+    }
+
+    public void setCheckedoutBy(String checkedoutBy) {
+        this.checkedoutBy = checkedoutBy;
+    }
+
+    public Long getEvalMtsn() {
+        return evalMtsn;
+    }
+
+    public void setEvalMtsn(Long evalMtsn) {
+        this.evalMtsn = evalMtsn;
+    }
+
+    public long getAttachGrpEval() {
+        return attachGrpEval;
+    }
+
+    public void setAttachGrpEval(long attachGrpEval) {
+        this.attachGrpEval = attachGrpEval;
+    }
+
+    public Long getRelMtsn() {
+        return relMtsn;
+    }
+
+    public void setRelMtsn(Long relMtsn) {
+        this.relMtsn = relMtsn;
+    }
+
+    public long getAttachGrpRel() {
+        return attachGrpRel;
+    }
+
+    public void setAttachGrpRel(long attachGrpRel) {
+        this.attachGrpRel = attachGrpRel;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getRevSupersedesPreRev() {
+        return revSupersedesPreRev;
+    }
+
+    public void setRevSupersedesPreRev(String revSupersedesPreRev) {
+        this.revSupersedesPreRev = revSupersedesPreRev;
+    }
+
+    public Date getDateVerified() {
+        return dateVerified;
+    }
+
+    public void setDateVerified(Date dateVerified) {
+        this.dateVerified = dateVerified;
+    }
+
+    public String getVerifiedBy() {
+        return verifiedBy;
+    }
+
+    public void setVerifiedBy(String verifiedBy) {
+        this.verifiedBy = verifiedBy;
     }
 
     public Date getDocReviewDate() {
@@ -157,6 +286,94 @@ public class GEscalationDocumentQueryRequestDTO {
 
     public void setDocReviewDate(Date docReviewDate) {
         this.docReviewDate = docReviewDate;
+    }
+
+    public String getIsVerified() {
+        return isVerified;
+    }
+
+    public void setIsVerified(String isVerified) {
+        this.isVerified = isVerified;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getFilename() {
+        return filename;
+    }
+
+    public void setFilename(String filename) {
+        this.filename = filename;
+    }
+
+    public Long getApprovalMtsn() {
+        return approvalMtsn;
+    }
+
+    public void setApprovalMtsn(Long approvalMtsn) {
+        this.approvalMtsn = approvalMtsn;
+    }
+
+    public long getAttachGrpAppr() {
+        return attachGrpAppr;
+    }
+
+    public void setAttachGrpAppr(long attachGrpAppr) {
+        this.attachGrpAppr = attachGrpAppr;
+    }
+
+    public Date getNextEscDate() {
+        return nextEscDate;
+    }
+
+    public void setNextEscDate(Date nextEscDate) {
+        this.nextEscDate = nextEscDate;
+    }
+
+    public String getLastEscLoginid() {
+        return lastEscLoginid;
+    }
+
+    public void setLastEscLoginid(String lastEscLoginid) {
+        this.lastEscLoginid = lastEscLoginid;
+    }
+
+    public String getDocPath() {
+        return docPath;
+    }
+
+    public void setDocPath(String docPath) {
+        this.docPath = docPath;
+    }
+
+    public long getDmrsn() {
+        return dmrsn;
+    }
+
+    public void setDmrsn(long dmrsn) {
+        this.dmrsn = dmrsn;
+    }
+
+    public String getDocSuperseded() {
+        return docSuperseded;
+    }
+
+    public void setDocSuperseded(String docSuperseded) {
+        this.docSuperseded = docSuperseded;
+    }
+
+    public Date getDateReleased() {
+        return dateReleased;
+    }
+
+    public void setDateReleased(Date dateReleased) {
+        this.dateReleased = dateReleased;
     }
 
     public String getFactoryCode() {
@@ -175,12 +392,108 @@ public class GEscalationDocumentQueryRequestDTO {
         this.location = location;
     }
 
-    public String getProgramCode() {
-        return programCode;
+    public String getDmReferenceDoc() {
+        return dmReferenceDoc;
     }
 
-    public void setProgramCode(String programCode) {
-        this.programCode = programCode;
+    public void setDmReferenceDoc(String dmReferenceDoc) {
+        this.dmReferenceDoc = dmReferenceDoc;
+    }
+
+    public String getDocumentRevision() {
+        return documentRevision;
+    }
+
+    public void setDocumentRevision(String documentRevision) {
+        this.documentRevision = documentRevision;
+    }
+
+    public String getDocumentIdentifier() {
+        return documentIdentifier;
+    }
+
+    public void setDocumentIdentifier(String documentIdentifier) {
+        this.documentIdentifier = documentIdentifier;
+    }
+
+    public String getIsApprovalTextRevised() {
+        return isApprovalTextRevised;
+    }
+
+    public void setIsApprovalTextRevised(String isApprovalTextRevised) {
+        this.isApprovalTextRevised = isApprovalTextRevised;
+    }
+
+    public String getIsApprovalAttachmentRevised() {
+        return isApprovalAttachmentRevised;
+    }
+
+    public void setIsApprovalAttachmentRevised(String isApprovalAttachmentRevised) {
+        this.isApprovalAttachmentRevised = isApprovalAttachmentRevised;
+    }
+
+    public String getParentDocument() {
+        return parentDocument;
+    }
+
+    public void setParentDocument(String parentDocument) {
+        this.parentDocument = parentDocument;
+    }
+
+    public Long getDocLinkSn() {
+        return docLinkSn;
+    }
+
+    public void setDocLinkSn(Long docLinkSn) {
+        this.docLinkSn = docLinkSn;
+    }
+
+    public String getDocLinkFrom() {
+        return docLinkFrom;
+    }
+
+    public void setDocLinkFrom(String docLinkFrom) {
+        this.docLinkFrom = docLinkFrom;
+    }
+
+    public String getDocLinkActive() {
+        return docLinkActive;
+    }
+
+    public void setDocLinkActive(String docLinkActive) {
+        this.docLinkActive = docLinkActive;
+    }
+
+    public Long getNcsn() {
+        return ncsn;
+    }
+
+    public void setNcsn(Long ncsn) {
+        this.ncsn = ncsn;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public Long getPoLine() {
+        return poLine;
+    }
+
+    public void setPoLine(Long poLine) {
+        this.poLine = poLine;
+    }
+
+    public Date getDateCreate() {
+        return dateCreate;
+    }
+
+    public void setDateCreate(Date dateCreate) {
+        this.dateCreate = dateCreate;
     }
 
     public String getContract() {
@@ -207,12 +520,12 @@ public class GEscalationDocumentQueryRequestDTO {
         this.priorityRating = priorityRating;
     }
 
-    public String getIsdocSuperseded() {
-        return isdocSuperseded;
+    public String getAllowViewFromPortal() {
+        return allowViewFromPortal;
     }
 
-    public void setIsdocSuperseded(String isdocSuperseded) {
-        this.isdocSuperseded = isdocSuperseded;
+    public void setAllowViewFromPortal(String allowViewFromPortal) {
+        this.allowViewFromPortal = allowViewFromPortal;
     }
 
     public String getIsFillInTemplate() {
@@ -223,55 +536,198 @@ public class GEscalationDocumentQueryRequestDTO {
         this.isFillInTemplate = isFillInTemplate;
     }
 
-    public String getPartNumber() {
-        return partNumber;
+    public String getProductGroup() {
+        return productGroup;
     }
 
-    public void setPartNumber(String partNumber) {
-        this.partNumber = partNumber;
+    public void setProductGroup(String productGroup) {
+        this.productGroup = productGroup;
     }
 
-    public String getCustomerNumber() {
-        return customerNumber;
+    public String getProductSubgroup() {
+        return productSubgroup;
     }
 
-    public void setCustomerNumber(String customerNumber) {
-        this.customerNumber = customerNumber;
+    public void setProductSubgroup(String productSubgroup) {
+        this.productSubgroup = productSubgroup;
     }
 
-    public String getSupplier() {
-        return supplier;
+    public String getFracasIdentifier() {
+        return fracasIdentifier;
     }
 
-    public void setSupplier(String supplier) {
-        this.supplier = supplier;
+    public void setFracasIdentifier(String fracasIdentifier) {
+        this.fracasIdentifier = fracasIdentifier;
     }
 
-    public String getSiteCode() {
-        return siteCode;
+    public String getProgramCode() {
+        return programCode;
     }
 
-    public void setSiteCode(String siteCode) {
-        this.siteCode = siteCode;
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
     }
 
-    public String getIsParentDocument() {
-        return isParentDocument;
+    public Long getEscsn() {
+        return escsn;
     }
 
-    public void setIsParentDocument(String isParentDocument) {
-        this.isParentDocument = isParentDocument;
+    public void setEscsn(Long escsn) {
+        this.escsn = escsn;
     }
 
-    public String getIsOwnedByParent() {
-        return isOwnedByParent;
+    public String getWhoModifiedSecondary() {
+        return whoModifiedSecondary;
     }
 
-    public void setIsOwnedByParent(String isOwnedByParent) {
-        this.isOwnedByParent = isOwnedByParent;
+    public void setWhoModifiedSecondary(String whoModifiedSecondary) {
+        this.whoModifiedSecondary = whoModifiedSecondary;
     }
-    
-    
+
+    public Date getDateModifiedSecondary() {
+        return dateModifiedSecondary;
+    }
+
+    public void setDateModifiedSecondary(Date dateModifiedSecondary) {
+        this.dateModifiedSecondary = dateModifiedSecondary;
+    }
+
+    public Date getDateCreateSecondary() {
+        return dateCreateSecondary;
+    }
+
+    public void setDateCreateSecondary(Date dateCreateSecondary) {
+        this.dateCreateSecondary = dateCreateSecondary;
+    }
+
+    public String getFilenameSecondary() {
+        return filenameSecondary;
+    }
+
+    public void setFilenameSecondary(String filenameSecondary) {
+        this.filenameSecondary = filenameSecondary;
+    }
+
+    public Date getDateFileModifiedPrimary() {
+        return dateFileModifiedPrimary;
+    }
+
+    public void setDateFileModifiedPrimary(Date dateFileModifiedPrimary) {
+        this.dateFileModifiedPrimary = dateFileModifiedPrimary;
+    }
+
+    public Date getDateFileModifiedSecondary() {
+        return dateFileModifiedSecondary;
+    }
+
+    public void setDateFileModifiedSecondary(Date dateFileModifiedSecondary) {
+        this.dateFileModifiedSecondary = dateFileModifiedSecondary;
+    }
+
+    public String getStatusSecondary() {
+        return statusSecondary;
+    }
+
+    public void setStatusSecondary(String statusSecondary) {
+        this.statusSecondary = statusSecondary;
+    }
+
+    public String getAlwReleaseSecdOnly() {
+        return alwReleaseSecdOnly;
+    }
+
+    public void setAlwReleaseSecdOnly(String alwReleaseSecdOnly) {
+        this.alwReleaseSecdOnly = alwReleaseSecdOnly;
+    }
+
+    public String getDocPathSecondary() {
+        return docPathSecondary;
+    }
+
+    public void setDocPathSecondary(String docPathSecondary) {
+        this.docPathSecondary = docPathSecondary;
+    }
+
+    public long getDmrsnSecondary() {
+        return dmrsnSecondary;
+    }
+
+    public void setDmrsnSecondary(long dmrsnSecondary) {
+        this.dmrsnSecondary = dmrsnSecondary;
+    }
+
+    public String getAlwEditPeriodicReviewC() {
+        return alwEditPeriodicReviewC;
+    }
+
+    public void setAlwEditPeriodicReviewC(String alwEditPeriodicReviewC) {
+        this.alwEditPeriodicReviewC = alwEditPeriodicReviewC;
+    }
+
+    public Date getDateCheckedin() {
+        return dateCheckedin;
+    }
+
+    public void setDateCheckedin(Date dateCheckedin) {
+        this.dateCheckedin = dateCheckedin;
+    }
+
+    public String getCheckedinBy() {
+        return checkedinBy;
+    }
+
+    public void setCheckedinBy(String checkedinBy) {
+        this.checkedinBy = checkedinBy;
+    }
+
+    public String getStatusChkoutinundo() {
+        return statusChkoutinundo;
+    }
+
+    public void setStatusChkoutinundo(String statusChkoutinundo) {
+        this.statusChkoutinundo = statusChkoutinundo;
+    }
+
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+
+    public String getDetailTaskPlanReq() {
+        return detailTaskPlanReq;
+    }
+
+    public void setDetailTaskPlanReq(String detailTaskPlanReq) {
+        this.detailTaskPlanReq = detailTaskPlanReq;
+    }
+
+    public String getTaskPlanReadyToExecute() {
+        return taskPlanReadyToExecute;
+    }
+
+    public void setTaskPlanReadyToExecute(String taskPlanReadyToExecute) {
+        this.taskPlanReadyToExecute = taskPlanReadyToExecute;
+    }
+
+    public List<String> getDmStatusList() {
+        return dmStatusList;
+    }
+
+    public void setDmStatusList(List<String> dmStatusList) {
+        this.dmStatusList = dmStatusList;
+    }
+
+    public List<String> getDmTypeList() {
+        return dmTypeList;
+    }
+
+    public void setDmTypeList(List<String> dmTypeList) {
+        this.dmTypeList = dmTypeList;
+    }
+   
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
