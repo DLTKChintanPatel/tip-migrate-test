@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.GFindingCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
@@ -289,6 +290,8 @@ import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
+import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
+import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
@@ -455,6 +458,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GtCommCritDAO gtCommCritDAO;
+    
+    @Autowired
+    private GOperationStatusDAO gOperationStatusDAO;
             
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
@@ -2258,5 +2264,15 @@ public class CommonCodeMaintService {
         }
         return response;
     }
+    
+    
+    public OperationStatusListResponseDTO getOperationStatusList(OperationStatusListRequestDTO req) {
+        OperationStatusListResponseDTO response = new OperationStatusListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response.setStatusCodeList(gOperationStatusDAO.getOperationStatusCodeListForIp(businessUnits, req.getModule()));
+        return response;
+    }
+    
+    
         
 }

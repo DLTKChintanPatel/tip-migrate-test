@@ -1,4 +1,4 @@
-// LINT_TAG CF60B63FCD33F904F129DA44FCA1094B5D4A9960A91ED91BDE77091D931FAD0E
+// LINT_TAG 175C55BA3CFD4257679ACEB5FD5FB8820FF973FF7A8025DF62C6D65A7A46DDE0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -784,21 +784,24 @@ public class ReceivingDAO extends BaseDAO {
         query.setParameter("risn", risn);
         query.executeUpdate();
     }
-
+    
     @Transactional
     public RiResult getRiResult(long pk) {
         Session session = sessionFactory.getCurrentSession();
+        return getRiResult(session, pk);
+    }
 
+    public RiResult getRiResult(Session session, long pk) {       
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiResult> criteria = builder.createQuery(RiResult.class);
         Root<RiResult> root = criteria.from(RiResult.class);
         criteria.select(root).where(
                 builder.equal(root.get("riResultPk"), pk));
         List<RiResult> riList = session.createQuery(criteria).getResultList();
-        if(!riList.isEmpty()) {
-            return riList.get(0);
+        if(riList.isEmpty()) {
+            return null;
         }
-        return null;
+        return riList.get(0);       
     }
 
     @Transactional

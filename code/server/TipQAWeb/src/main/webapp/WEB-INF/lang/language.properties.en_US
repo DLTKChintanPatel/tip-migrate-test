@@ -6585,13 +6585,14 @@ SET_CRITERIA_STATUS_FOR_PASS_QUANTITY = Set Criteria Status for Pass Quantity
 SET_CRITERIA_STATUS_FOR_FAIL_QUANTITY = Set Criteria Status for Fail Quantity
 ACTIVATE_COMPONENT_REPLACEMENT_COURTING = Activate Component Replacement Courting
 REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_BEFORE_COMPLETING_INSPECTION = Require Criteria Status Field to be Filled Before Completing Inspection
-AUTOSAVE_AFTER_EDITING_SPECIFIED_NUMBER_OF_RECORDS = Autosave After Editing Specified Number of Records 
+AUTOSAVE_AFTER_EDITING_SPECIFIED_NUMBER_OF_RECORDS = Autosave After Editing Specified Number of Records
 INSPECTION_RESULTS = Inspection Results
 DISPLAY_ORDER_OF_OPERATION_CODE_CRITERIA = Display Order of Operation Code Criteria
 DEFAULT_INSPECTION_TYPE = Default Inspection Type
 STANDARD_INSPECTION_REPORT = Standard Inspection Report
 ABBREVIATED_SUMMARY_REPORT = Abbreviated
-REPORT_LAYOUT = Report LayoutPREVIOUS_REVISION_WILL_REVERT_ALL_PARAMS_TO_MATCH_SETTINGS_OF_THE_HIGHLIGHTED_REVISION = Selecting a previsous will revert all parameters to macth the settings of the highlighted revision. Do you wish to continue?
+REPORT_LAYOUT = Report Layout
+PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMS_TO_MATCH_SETTINGS_OF_THE_HIGHLIGHTED_REVISION = Selecting a previsous will revert all parameters to macth the settings of the highlighted revision. Do you wish to continue?
 THE_ROW_CANNOT_BE_DELETED = The row cannot be deleted.
 ALLOW_ENTRY_OF_DATE_STARTED_FIELD = Allow Entry of Date Started Field
 ALLOW_ENTRY_OF_DATE_COMPLETED_FIELD = Allow Entry of Date Completed Field
@@ -6612,4 +6613,8 @@ X_BAR_UPPER_LIMIT = X Bar Upper Limit
 RANGE_LOWER_LIMIT = Range Lower Limit
 RANGE_UPPER_LIMIT = Range Upper Limit
 CHART_STYLE = Chart Style
-RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING = Reset Skiplot Status values 'Lots Skipped' and 'Qualification Lots' Based on 'Cause Code Setting' 'Reset Skip Lot Values'
+CANNOT_DELETE_THIS_IP_TYPE_AS_IT_IS_BEING_USED_AS_INTERFACE_IP_TYPE_FOR_BUSINESS_UNIT = Cannot delete this IP Type as it is being used as a Interface IP Type for the Business Unit
+PLEASE_ENTER_IP_TYPE = Please enter a IP Type
+TRANSFER_CRITERIA_INSPECTIONTION_TEXT_WHEN_GENERATING_A_NONCONFORMANCE = Transfer Criteria Instruction Text When Generating a Nonconformance
+INCLUDE_A_HEADER_WHEN_CRITERIA_REMARKS_FLOW_OVER = Include a Header When Criteria Remarks Flow OverRESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING = Reset Skiplot Status values 'Lots Skipped' and 'Qualification Lots' Based on 'Cause Code Setting' 'Reset Skip Lot Values'
+NOT_BLANK_CRITERIA = Result provided is not a "Blank" criteria.

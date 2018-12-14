@@ -1,8 +1,9 @@
-// LINT_TAG 14241D048C6A2BB5AC8ECB8AE34DE15F6B2FE44C34F35B347C24643F1F19967D
+// LINT_TAG 238403D0291C0A8848EB91C2FA0ACD4B31B50913D75633B796E75E8FFD971F3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -131,6 +132,7 @@ public class IpType  extends DomainBase {
      private String defPassCritFaiComplete;
      private String prevFailCritFaiComplete;
      private String reqInspectRemarkAttach;
+     @JsonProperty("rnmbrValidate")
      private String RNmbrValidate;
      private String filterOpcodeFindForm;
      private String activateSupersededParts;
@@ -151,6 +153,14 @@ public class IpType  extends DomainBase {
      private String useProjectToProgram;
      private String requireStepOrder;
      private String requireStepOrderSub;
+     //NonDb Fields
+     
+     private String commentsText;
+     private String isCommentRevised;
+     private String reportHeaderCommentsText;
+     private String reportFooterCommentsText;
+     private String isHeaderTextRevised;
+     private String isFooterTextRevised;
 
     public IpType() {
     }
@@ -1315,6 +1325,54 @@ public class IpType  extends DomainBase {
     
     public void setRequireStepOrderSub(String requireStepOrderSub) {
         this.requireStepOrderSub = requireStepOrderSub;
+    }
+
+    public String getCommentsText() {
+        return commentsText;
+    }
+
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
+    }
+
+    public String getIsCommentRevised() {
+        return isCommentRevised;
+    }
+
+    public void setIsCommentRevised(String isCommentRevised) {
+        this.isCommentRevised = isCommentRevised;
+    }
+
+    public String getReportHeaderCommentsText() {
+        return reportHeaderCommentsText;
+    }
+
+    public void setReportHeaderCommentsText(String reportHeaderCommentsText) {
+        this.reportHeaderCommentsText = reportHeaderCommentsText;
+    }
+
+    public String getReportFooterCommentsText() {
+        return reportFooterCommentsText;
+    }
+
+    public void setReportFooterCommentsText(String reportFooterCommentsText) {
+        this.reportFooterCommentsText = reportFooterCommentsText;
+    }
+
+    public String getIsHeaderTextRevised() {
+        return isHeaderTextRevised;
+    }
+
+    public void setIsHeaderTextRevised(String isHeaderTextRevised) {
+        this.isHeaderTextRevised = isHeaderTextRevised;
+    }
+
+    public String getIsFooterTextRevised() {
+        return isFooterTextRevised;
+    }
+
+    public void setIsFooterTextRevised(String isFooterTextRevised) {
+        this.isFooterTextRevised = isFooterTextRevised;
     }
 
 
