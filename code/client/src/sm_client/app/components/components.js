@@ -1,4 +1,4 @@
-// LINT_TAG E5043E92D892AF4EFE2C852108E841FE5E14745C552A92ECC45FD78A791D370A
+// LINT_TAG 7BFDA3D0018E5170BBAE457A7CBAA9E80A021C450B534C68C9C78067C4FE96DF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -82,6 +82,11 @@ import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';//import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/sessionVariables/sessionVariables';
+import './codeMaintenance/procedureToCommonRelation/procedureToCommonRelation';
+import './codeMaintenance/programToNotificationRelation/programToNotificationRelation';
+
+//import './codeMaintenance/assetFamily/assetFamily';
+//import './codeMaintenance/sessionVariables/sessionVariables';
 
 //import './codeMaintenance/assetStatus/assetStatus';
 //import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
@@ -181,7 +186,9 @@ export default angular.module( 'app.components', [
     'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
-    'app.commoncalibration',
+    'app.proceduretocommonrelation',
+    'app.programtonotificationrelation',
+   // 'app.assetfamily',
     //'app.dmtypeescalation'
     'app.sessionvariables'
 ] )
