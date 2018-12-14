@@ -1,4 +1,4 @@
-// LINT_TAG 73D9D6F6797FB3FB62E48E46B5558E55C567F3F3BC9E758603BE7103D7553E31
+// LINT_TAG D2E1078BA1D02969311E497E13DBAFD1F5C8E84CEECE659EE644D0FA0860ACAD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -177,7 +177,7 @@ class AmTypeController extends ComponentController {
 
     cancelChanges() {
         this.domain.clearFlags();
-        this.domain.amTypeGridData = this.domain.amTypeGridOriginalData;
+        this.domain.amTypeGridData = angular.copy(this.domain.amTypeGridOriginalData);
         this.setRecord(this.domain.amTypeGridData[this.domain.currentRecordIndex]);
     }
 

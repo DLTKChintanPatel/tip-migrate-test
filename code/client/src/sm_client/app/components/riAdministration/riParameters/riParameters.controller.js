@@ -1,4 +1,4 @@
-// LINT_TAG 108CAF9EDFA03634682A77AB674764DA0D5FC9074B39C4F01D2BAA6D400BF957
+// LINT_TAG 2665DE38D3BFC3A0089A3346634D3D5176602C5CC072D71BBE2068E710EF0407
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -58,7 +58,7 @@ class RiParametersController extends ComponentController {
         }
         
         if (!this.$state.current.name.includes('revisionhistory')) {
-            if (this.domain.loadRiSetupByRevision && !this.domain.recordIsEdited) {
+            if (this.domain.loadRiSetupByRevision) {
                 this.domain.loadRiSetupByRevision = false;
                 this.getRiSetupVersion(this.domain.currentSelectedRevision).then(()=>{
                     this.segmentScope.$broadcast('RI_SETUP_LOADED');
@@ -94,7 +94,7 @@ class RiParametersController extends ComponentController {
     getRiSetupVersion(revisionData) {
         let params = {
             businessUnit: this.userData.businessUnit,
-            risetupSn: revisionData.risetupSn,
+            risetupSn: this.domain.recordIsEdited ? this.domain.currentRiSetupSn : revisionData.risetupSn,
         };
         return new Promise((resolve, reject) => {
             this.riParametersService.getRiSetupVersion(params).then(data => {
@@ -133,7 +133,7 @@ class RiParametersController extends ComponentController {
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                if (super.getGoingToState() == 'app.riparameters.revisionhistory' && this.checkNavigationValidity()) {
+                if ((super.getGoingToState() == 'app.riparameters.revisionhistory' || !super.getGoingToState().includes('app.riparameters')) && this.checkNavigationValidity()) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
@@ -241,8 +241,8 @@ class RiParametersController extends ComponentController {
             ncStatusRate: '',
             activateSamplingOverride: 'F',
             numGoodRiSampOverride: 30,
-            numNcStopSampOverride: '1',
-            numBadRiStopSampOverride: '1',
+            numNcStopSampOverride: 1,
+            numBadRiStopSampOverride: 1,
             riGoodRcpts: '',
             riGoodDays: '',
             riInitAutoLevel: '',

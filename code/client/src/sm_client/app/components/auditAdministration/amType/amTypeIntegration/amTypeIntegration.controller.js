@@ -1,4 +1,4 @@
-// LINT_TAG 8107132427C9B6E045EFE885B1C63E4A9CEFE2EF287C0B542CFE699C08016872
+// LINT_TAG 650EC2AC9628BC68D54CA3FFB4E3CBDDE296EED73016946A4630A91D07DB4ACB
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -12,7 +12,9 @@ class AmTypeIntegrationController extends AmTypeController {
         this.$state = $state;
         this.domain = amTypeDomain;
         this.parentScope = $scope.$parent.$parent;
-		this.amTypeService = amTypeService;
+        this.amTypeService = amTypeService;
+        this.statusCodeList = [];
+        this.getSupplierStatusList();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "amTypeIntegration tip:logout" );
@@ -27,7 +29,21 @@ class AmTypeIntegrationController extends AmTypeController {
                 self.springlogout();
             }
         } );
-	}
+    }
+    
+    getSupplierStatusList() {
+        const params = { 
+            businessUnit: this.userData.businessUnit, 
+            loginId: this.userData.loginId, 
+            statusCodeType: "SUPPLIER" 
+        };
+
+        this.amTypeService.getSupplierStatusList(params).then(data => {
+            if (!data.message && data.supplierStatusCodes && data.supplierStatusCodes.length) {
+                this.statusCodeList = data.map(item => item.statusCode);
+            }
+        })
+    }
 }
 
 

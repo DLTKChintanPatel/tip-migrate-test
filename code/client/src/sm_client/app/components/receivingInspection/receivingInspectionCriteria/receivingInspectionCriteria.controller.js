@@ -1,4 +1,4 @@
-// LINT_TAG A3A8FE3B9F0E5D4BFF29B8EDBDBAFC9901C68E34A3AEA1A14585D03C288E3681
+// LINT_TAG A8E1B4AB20E39BE39FE113AC3087D8E0F81C3393042CD9340C6E6B8583E0CAF8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -630,9 +630,30 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     }
                 }
             });
-        } else if (this.insertCriteriaObj.blankDescription != null) {
-            this.domain.currentSelectedRICriteria.critDesc = this.insertCriteriaObj.blankDescription;
+        } else {
+            this.modifyBlankCriteria();
         }
+    }
+
+    modifyBlankCriteria() {
+        let params = {
+            riResultPk: this.domain.currentSelectedRICriteria.riResultPk
+        };
+        if (this.insertCriteriaObj.blankDescription) {
+            params.blankCritDesc = this.insertCriteriaObj.blankDescription;
+        }
+        if (this.insertCriteriaObj.editInstructions && this.instructionsEditMemo) {
+            params.blankInstText = this.instructionsEditMemo;
+        }
+        this.receivingInspectionCriteriaService.modifyBlankCriteria(params).then(data => {
+            if (data.message) {
+                this.showWarningMessages(data.message);
+            } else if (data.riCriteriaRecords) {
+                this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex] = { ...this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex],
+                    ...data.riCriteriaRecords[0]
+                };
+            }
+        })
     }
 
     editCriteria(description) {

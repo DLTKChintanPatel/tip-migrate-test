@@ -10,7 +10,7 @@
                     <div class="col-sm-3">
                         <input type="text" capitalize="true" class="form-control"
                             ng-class="{'required-field': vm.element.drawRedBorder}"
-                            ng-disabled="!vm.domain.newRecord" 
+                            ng-disabled="vm.screenIsViewOnly" 
                             ng-model="vm.domain.currentSelectedRecord.assigneeDelay" 
                             ng-change="vm.dataChanged()"
                         />
@@ -19,7 +19,7 @@
                     <div class="col-sm-3">
                         <input type="text" capitalize="true" class="form-control"
                             ng-class="{'required-field': vm.element.drawRedBorder}"
-                            ng-disabled="!vm.domain.newRecord" 
+                            ng-disabled="vm.screenIsViewOnly" 
                             ng-model="vm.domain.currentSelectedRecord.auditedDelay"
                             ng-change="vm.dataChanged()"
                         />
@@ -33,7 +33,7 @@
                     <div class="col-sm-3">
                         <input type="text" capitalize="true" class="form-control"
                             ng-class="{'required-field': vm.element.drawRedBorder}"
-                            ng-disabled="!vm.domain.newRecord" 
+                            ng-disabled="vm.screenIsViewOnly" 
                             ng-model="vm.domain.currentSelectedRecord.escNotify" 
                             ng-change="vm.dataChanged()"
                         />
@@ -42,7 +42,7 @@
                     <div class="col-sm-3">
                         <input type="text" capitalize="true" class="form-control"
                             ng-class="{'required-field': vm.element.drawRedBorder}"
-                            ng-disabled="!vm.domain.newRecord" 
+                            ng-disabled="vm.screenIsViewOnly" 
                             ng-model="vm.domain.currentSelectedRecord.escOverdue"
                             ng-change="vm.dataChanged()"
                         />
@@ -57,6 +57,7 @@
                             ng-disabled="vm.screenIsViewOnly" 
                             ng-true-value="'T'" 
                             ng-false-value="'F'"
+                            ng-change="vm.dataChanged()"
                             ng-model="vm.domain.currentSelectedRecord.resetEscIfReassign"
                         />     
                     </div>

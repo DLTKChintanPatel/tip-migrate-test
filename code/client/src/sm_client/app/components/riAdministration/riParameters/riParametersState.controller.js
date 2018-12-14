@@ -1,4 +1,4 @@
-// LINT_TAG B453E328B2F2E07D3F08FFF80B805D77EFBA1C20872124FE04BF591D292A720A
+// LINT_TAG FE513550B120329179A0791C7C571E98912B67400F71D49D26ED71E0C340AADF
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {
@@ -149,9 +149,9 @@ class RiParametersStateController extends RiParametersController {
         this.domain.currentRevisionHistoryIndex = 0;
         this.domain.currentSelectedRevision = newRevision;
         this.domain.recordIsEdited = true;
-        if (this.$state.current.name.includes('revisionhistory')) {
-            this.$state.go('app.riparameters.activation');
-        }
+        // if (this.$state.current.name.includes('revisionhistory')) {
+        this.$state.go('app.riparameters.activation'); // WR-VI-35484-0050.01
+        // }
         this.segmentScope.$broadcast('CREATE_RI_PARAMETER_REVISION');
     }
 

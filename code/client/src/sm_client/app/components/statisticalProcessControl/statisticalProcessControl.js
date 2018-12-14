@@ -1,4 +1,4 @@
-// LINT_TAG 68A9666382265FEB5CE7F14D56AEB4B85249E594318175B94C3F8B49E0598C24
+// LINT_TAG A5E48D6B4BDB1FDE70535035B5E0FF70183EE3CA6B9F6E08AD77C87D6896A361
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,12 +10,14 @@ import * as dx from 'DevExpress';
 import statisticalProcessControlComponent from './statisticalProcessControl.component';
 import statisticalProcessControlDomain from './statisticalProcessControl.domain';
 import spcParameters from './spcAdministration/spcModuleSetup/spcParameters/spcParameters';
+import spcPastResults from './spcProcess/spcPastResults/spcPastResults';
 import 'angular-ui-sortable';
 
 let statisticalProcessControl = angular.module('app.statisticalprocesscontrol', [
         'ui.router',
         'ui.bootstrap',
-        spcParameters.name
+        spcParameters.name,
+        spcPastResults.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

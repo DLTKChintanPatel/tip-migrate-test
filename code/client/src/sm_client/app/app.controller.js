@@ -1,4 +1,4 @@
-// LINT_TAG 7CB749A5C0B4FBCD66428821EF73F8D17B8D5788E8FC83709ACC4D50CD08FFE0
+// LINT_TAG 99F1E2D158AE6393E8A223A437C0CE9C1532AD6B71401CA8332C8C47FF0B52AE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2095,6 +2095,12 @@ class AppController extends ComponentController {
                                         "name": lang.SPC_PARAMETERS,
                                         "url": "app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory",
                                         "accessType": this.userData.menuAccessMap["SPCfrmSpcSetup481"] ? this.userData.menuAccessMap["SPCfrmSpcSetup481"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true, //this.userCanViewPage('SPCfrmSpcSetup481'),
+                                        "name": "SPC Past Result",
+                                        "url": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery"
+                                        //"accessType": this.userData.menuAccessMap["SPCfrmSpcSetup481"] ? this.userData.menuAccessMap["SPCfrmSpcSetup481"].accessType : "N"
                                     }
                                 ]
                             }
