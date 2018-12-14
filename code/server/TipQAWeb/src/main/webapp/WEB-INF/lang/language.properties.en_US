@@ -6618,3 +6618,4 @@ PLEASE_ENTER_IP_TYPE = Please enter a IP Type
 TRANSFER_CRITERIA_INSPECTIONTION_TEXT_WHEN_GENERATING_A_NONCONFORMANCE = Transfer Criteria Instruction Text When Generating a Nonconformance
 INCLUDE_A_HEADER_WHEN_CRITERIA_REMARKS_FLOW_OVER = Include a Header When Criteria Remarks Flow OverRESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING = Reset Skiplot Status values 'Lots Skipped' and 'Qualification Lots' Based on 'Cause Code Setting' 'Reset Skip Lot Values'
 NOT_BLANK_CRITERIA = Result provided is not a "Blank" criteria.
+NO_SPC_SETUP_AVAILABLE = No SPC Setup is available
