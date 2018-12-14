@@ -1,4 +1,4 @@
-// LINT_TAG DEABA6B40580E9E36051B3293574344AF7A77B38BE775B915C2B80874FB19DC8
+// LINT_TAG 7FC97DFA9B01788F895F8ADC879B4C8E2F23B3406DF25DB81ACF807F2AF100A7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2882,38 +2882,35 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.GENERAL,
                                 "li": [
-                                    {
-                                        "isVisible": true,
-                                        "name": lang.SPECIFIC_CALIBRATION,
-                                        "name": lang.SPECIFIC_CALIBRATION,
-                                        "url": "app.specificcalibration.specificcalibrationquery",
-                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
-                                    },
-                                ]
-                            },
-                            {
-                                "name": lang.GENERAL
-                            },
-
-                            {
-                                "name": lang.GENERAL,
-                                "li": [
-                                    {
-                                        "isVisible": true,
-                                        "name": lang.SPECIFIC_CALIBRATION_PM_CRITERIA,
-                                        "url": "app.specificcalibration.specificcalibrationquery",
-
-                                    },
-                                    {
-                                        "isVisible": true,
-                                        "name": lang.SPECIFIC_CALIBRATION_PM_CRITERIA,
-                                        "url": "app.specificcalibration.specificcalibrationquery",
-                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
-                                    },
+                                  
                                     {
                                         "isVisible": true,
                                         "name": lang.COMMON_CALIBRATION_PM_CRITERIA,
                                         "url": "app.commoncalibration.commoncalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.DEFAULT_CALIBRATION_PM_CRITERIA,
+                                        "url": "app.commoncalibration.commoncalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.PROCEDURE_TO_COMMON_RELATION,
+                                        "url": "app.proceduretocommonrelation.proceduretocommonrelationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.SPECIFIC_CALIBRATION_PM_CRITERIA,
+                                        "url": "app.specificcalibration.specificcalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.PROGRAM_TO_NOTIFICATION_RELATION,
+                                        "url": "app.programtonotificationrelation.programtonotificationrelationquery",
                                         //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                     },
                                 ]
@@ -2925,7 +2922,7 @@ class AppController extends ComponentController {
                                             {
                                                 "isVisible": true,
                                                 "name": lang.GT_SETUP_ASSET_FAMILY,
-                                                "url": "app.specificcalibration.specificcalibrationquery",
+                                                "url": "app.programtonotificationrelation.programtonotificationrelationquery",
                                                 //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                             },
                                             {
@@ -2940,7 +2937,12 @@ class AppController extends ComponentController {
                                     {
                                         "name": lang.CODE_MAINTENANCE,
                                         "li": [
-
+                                            {
+                                                "isVisible": true,
+                                                "name": lang.ASSET_STATUS,
+                                                "url": "app.codemaintenance.assetstatus.assetstatusquery",
+                                               // "accessType": this.userData.menuAccessMap["GTtsToolStatus262"] ? this.userData.menuAccessMap["GTtsToolStatus262"].accessType : "N"
+                                            },
                                             {
                                                 "isVisible": this.userCanViewPage('GTfrmGtCategoryCodes262'),
                                                 "name": lang.ASSET_CATEGORY,
