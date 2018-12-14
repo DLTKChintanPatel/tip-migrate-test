@@ -1,4 +1,4 @@
-// LINT_TAG 4621EFD4C01E15EA9431EDF401006C2A6132714AF3AD9D95910A19FC2E5DE3D0
+// LINT_TAG D2F2333C128EA656197D3097651D22B77DB0497A55656B8E8E705AB5C892D158
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -470,7 +470,7 @@ public class SpcDAO extends BaseDAO {
         sb.append("       WR.RANGE_6_CONS_TREND,\n"); 
         sb.append("       WR.RANGE_14_CONS_ALT,\n"); 
         sb.append("       WR.RANGE_8_CONS_NOT_IN_ZONE_C,\n"); 
-        sb.append("       WR.RANGE_15_CONS_IN_ZONE_C\n");
+        sb.append("       WR.RANGE_15_CONS_IN_ZONE_C,\n");
         sb.append("       S.SESSION_DATE,\n");
         sb.append("       S.MTSN,\n");
         sb.append("       S.MOD_LINK_SN,\n");
@@ -510,8 +510,8 @@ public class SpcDAO extends BaseDAO {
         sb.append("     AND R.RESULT_ID = WR.RESULT_ID\n");
         sb.append("     LEFT JOIN SPC_CRITERIA C ON S.BUSINESS_UNIT = C.BUSINESS_UNIT AND R.CRIT_SN = C.CRIT_SN\n");
         sb.append("     LEFT JOIN SPC_CRITERIA_EXT X ON S.BUSINESS_UNIT = X.BUSINESS_UNIT AND R.CRIT_SN = X.CRIT_SN\n");
-        sb.append("     LEFT JOIN RI_RECORD RI ON S.MOD_LINK_SN = RI.RISN AND S.MOD_LINK_FROM = 'RI'\n");
-        sb.append("     LEFT JOIN G_ITEM_MASTER I ON S.PART_NUMBER = I.PART_NUMBER\n");
+        sb.append("     LEFT JOIN RI_RECORD RI ON S.MOD_LINK_SN = RI.RISN AND S.MOD_LINK_FROM = 'RI' AND S.BUSINESS_UNIT = RI.BUSINESS_UNIT\n");
+        sb.append("     LEFT JOIN G_ITEM_MASTER I ON S.PART_NUMBER = I.PART_NUMBER AND S.BUSINESS_UNIT = I.BUSINESS_UNIT\n");
         sb.append("     LEFT JOIN AC_IDS A ON S.EMPLOYEE = A.LOGINID\n");
         sb.append("WHERE S.BUSINESS_UNIT IN (:businessUnits)\n");
         if(!isNull(request.getSessionSn())) {
