@@ -112,10 +112,11 @@ public class GtToolFamilyDAO extends BaseDAO {
     }
     
     
-    public GtToolFamily getGtToolFamily(String toolFamily, List<String> businessUnits) {
+    public GtToolFamily getGtToolFamily(String toolFamily,String status, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtToolFamily.class);
         cr.add(Restrictions.eq("toolFamily", toolFamily));
+        cr.add(Restrictions.eq("RStatus", status));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", "A"));
         GtToolFamily response = (GtToolFamily) cr.uniqueResult();
@@ -145,5 +146,19 @@ public class GtToolFamilyDAO extends BaseDAO {
             throw e;
         }
     }
+       public void deleteToolFamily(GtToolFamily gtToolFamily) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
+            session.delete(gtToolFamily);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
     
+    }
 }

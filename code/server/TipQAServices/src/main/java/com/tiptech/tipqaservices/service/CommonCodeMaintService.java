@@ -2149,9 +2149,9 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtIndustrialSecClass gtIndustrialSecClass = null;
         if("I".equals(req.getStatus()))
-        gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"A", businessUnits);
+        gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"A", businessUnits);
         else if("A".equals(req.getStatus()))
-        gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"I", businessUnits);
+        gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"I", businessUnits);
         
         if (gtIndustrialSecClass != null) {
             gtIndustrialSecClass.setRStatus(req.getStatus()); 
@@ -2452,18 +2452,20 @@ public class CommonCodeMaintService {
          GtToolFamilyResponseDTO response=new GtToolFamilyResponseDTO();         
          GtToolFamily gtToolFamily = null;         
          List<String> busineesUnits=businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-         gtToolFamily=gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), busineesUnits);
-         if(gtToolFamily !=null && req.isIsnew()){
+         gtToolFamily=gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(),req.getStatus(),busineesUnits);
+         if(gtToolFamily !=null && req.isIsNew()){
              
              response.setMessage("DUPLICATE_COMM_CRIT_CODE");
          }else{
-             if(req.isIsnew()){
-                 PropertyHelper.copyProperties(req,gtToolFamily);                
-                gtToolFamilyDAO.saveOrUpdateGtToolFamily(gtToolFamily, req.isIsnew());
+             if(req.isIsNew()){
+                 gtToolFamily=new GtToolFamily();
+                 PropertyHelper.copyProperties(req,gtToolFamily);   
+                 gtToolFamily.setRStatus("A");
+                gtToolFamilyDAO.saveOrUpdateGtToolFamily(gtToolFamily, req.isIsNew());
              }else{
                  //PropertyHelper.copyProperties(req,gtToolFamily);                
                  
-                gtToolFamilyDAO.saveOrUpdateGtToolFamily(gtToolFamily, req.isIsnew());
+                gtToolFamilyDAO.saveOrUpdateGtToolFamily(gtToolFamily, req.isIsNew());
              }
              
              PropertyHelper.copyProperties(req,response);                
@@ -2471,6 +2473,25 @@ public class CommonCodeMaintService {
          
          return response;
     }
-    
-    
+    public GtToolFamilyResponseDTO deleteGtToolFamily(GtToolFamilyRequestDTO req)throws Exception{
+        GtToolFamilyResponseDTO response = new GtToolFamilyResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtToolFamily gtToolFamily = null;
+        
+        if(req.getStatus().equals("I")){
+        gtToolFamily=gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(),"I", businessUnits);
+        gtToolFamily.setRStatus("A");
+        }
+        else if("A".equals(req.getStatus())){
+        gtToolFamily=gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(),"A", businessUnits);
+          gtToolFamily.setRStatus("I");
+        }
+        if (gtToolFamily != null) {
+            //gtToolFamily.setRStatus(req.getStatus()); 
+            gtToolFamilyDAO.saveOrUpdateGtToolFamily(gtToolFamily, req.isIsNew());
+
+        }
+        return response;
+    }
+
 }

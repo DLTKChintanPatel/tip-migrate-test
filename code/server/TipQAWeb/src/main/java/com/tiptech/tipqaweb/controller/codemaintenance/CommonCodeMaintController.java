@@ -86,6 +86,7 @@ import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
@@ -181,6 +182,8 @@ import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtToolFamilyResponseDTO;
+import com.tiptech.tipqaservices.dto.GtToolFamilyResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
@@ -1911,4 +1914,52 @@ public class CommonCodeMaintController {
         return response;
         
     }
+    @RequestMapping(value = "/cm/getToolFamilyList", method = RequestMethod.PUT)
+    public GtToolFamilyResponseListDTO getGtToolFamily(@RequestBody GtToolFamilyRequestDTO req) {
+        GtToolFamilyResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getGtToolFamily(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtToolFamilyResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveToolFamily", method = RequestMethod.PUT)
+    public GtToolFamilyResponseDTO saveOrUpdateGtToolFamily(@RequestBody GtToolFamilyRequestDTO request) {
+        GtToolFamilyResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.saveOrUpdateGtToolFamily(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtToolFamilyResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteGtToolFamily", method = RequestMethod.PUT)
+    public  GtToolFamilyResponseDTO deleteGtToolFamily(@RequestBody GtToolFamilyRequestDTO request) {
+         GtToolFamilyResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteGtToolFamily(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtToolFamilyResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
 }

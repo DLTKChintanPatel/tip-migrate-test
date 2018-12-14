@@ -30,7 +30,7 @@ public class GtToolFamilyResponseDTO extends BaseDTO {
      private String reqCalAdjustment;
      private Date gtCronRunDate;
      private String businessUnit;
-     private boolean isnew;
+     private boolean isNew;
 
     public String getToolFamily() {
         return toolFamily;
@@ -162,11 +162,11 @@ public class GtToolFamilyResponseDTO extends BaseDTO {
         this.businessUnit = businessUnit;
     }
 
-    public boolean isIsnew() {
-        return isnew;
+     public boolean isIsNew() {
+        return isNew;
     }
 
-    public void setIsnew(boolean isnew) {
-        this.isnew = isnew;
+    public void setIsNew(boolean isNew) {
+        this.isNew = isNew;
     }
 }
