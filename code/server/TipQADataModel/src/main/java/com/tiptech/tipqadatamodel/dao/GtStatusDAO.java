@@ -106,16 +106,16 @@ public class GtStatusDAO extends BaseDAO {
         return response;
     }
 
-    public void saveOrUpdateAssetStatus(AssetStatusRequestDTO req, Boolean isNewRecord) throws Exception {
+    public void saveOrUpdateAssetStatus(GtStatus gtStatus, Boolean isNewRecord) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (isNewRecord) {
-                session.save(req);
+                session.save(gtStatus);
             } else {
-                session.update(req);
+                session.update(gtStatus);
             }
 
             tx.commit();

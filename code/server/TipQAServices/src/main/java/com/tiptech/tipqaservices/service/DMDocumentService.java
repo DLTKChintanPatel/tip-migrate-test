@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
@@ -37,11 +38,14 @@ import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.lang.reflect.InvocationTargetException;
@@ -402,10 +406,72 @@ public class DMDocumentService {
             response.setMessage("DUPLICATE_DMTYPE_CODE");
         } else {
             if (req.getDmTypePk() == 0) {
-                PropertyHelper.copyProperties(req, dmType);
-                dmTypeDAO.saveOrUpdateDmType(dmType);
+                 DmType dmType1 = new DmType();
+                PropertyHelper.copyProperties(req, dmType1);
+                dmTypeDAO.saveOrUpdateDmType(dmType1);
             } else {
                 dmTypeDAO.saveOrUpdateDmType(dmType);
+            }
+        }
+        return response;
+    }
+
+    public GEscalationResponseDTO getDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
+        GEscalationResponseDTO response = new GEscalationResponseDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        List<DmDocument> result = dmTypeDAO.getDmVoidDocumentList(buList, req);
+        response.setDmDocumentList(result);
+
+        return response;
+    }
+
+    public GEscalationResponseDTO getDmNumberVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
+        GEscalationResponseDTO response = new GEscalationResponseDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        List<DmDocument> result = dmTypeDAO.getDmNumberVoidDocumentList(buList, req);
+        response.setDmDocumentList(result);
+
+        return response;
+    }
+
+    public DMTypeRespListResponseDTO getDmTypeDocumentList(DmTypeListRequestDTO req) {
+        DMTypeRespListResponseDTO response = new DMTypeRespListResponseDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        List<DmType> result = dmTypeDAO.getDmTypeDocumentList(buList, req.getDmTypeCode(), req.getTypeDesc());
+        response.setDmTypeList(result);
+
+        return response;
+    }
+
+    public ResultDTO updateVoidDocument(GEscalationDocumentQueryRequestDTO req) throws Exception, Throwable {
+        ResultDTO response = new ResultDTO();
+        DmDocument dmDocument = null;
+        boolean success = false;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        dmDocument = dmTypeDAO.getDmDocument(businessUnits, req);
+
+        if (dmDocument != null && req.getDmDocumentPk() == 0) {
+            response.setMessage("Record Not Found");
+        } else {
+            if (dmDocument != null && req.getDmDocumentPk() != 0) {
+                if (req.getDmStatus().equals("VD")) {
+                    dmDocument.setDmStatus("VD");
+                }
+                dmDocument.setNextEscDate(req.getNextEscDate());
+                dmDocument.setLastEscLoginid(req.getLastEscLoginid());
+                success = dmTypeDAO.updateVoidDocument(dmDocument);
+                if (success) {
+                    response.setMessage("RECORD_UPDATED");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    response.setSuccess(success);
+                }
+
             }
         }
         return response;
