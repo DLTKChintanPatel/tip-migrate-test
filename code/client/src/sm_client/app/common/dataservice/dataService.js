@@ -1,4 +1,4 @@
-// LINT_TAG F19C9C22E2B27C66FB30586890853BD00DAC1B8AFCE4A49EE20BECAD2671AB86
+// LINT_TAG 2A27A19685BFFE5CB271A0755404A5876E3AB8109F5B1497C1C1205394B417F5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5045,6 +5045,10 @@ class DataService {
 
     getCommonCriteriaListForRiProcess(params) {
         return this.doPut("ri/commonCriteriaList", params);
+    }
+
+    riAddBlankCriteria(params) {
+        return this.doPut("ri/addBlankCritToInspect", params);
     }
     
     riAddCritToInspection(params) {

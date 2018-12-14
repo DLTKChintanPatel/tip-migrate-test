@@ -12,6 +12,7 @@ class IpTypeParamsDomain {
         this.isDefaultListsLoaded = false;
         this.isAqlListDataLoaded = false
         this.screenEditable = false;
+        this.showIpTypeHistory = false;
 
         this.mapSource = [];  
         this.ipTypeParamsGridData = [];

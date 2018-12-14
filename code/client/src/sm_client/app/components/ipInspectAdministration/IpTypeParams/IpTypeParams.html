@@ -9,11 +9,12 @@
                 <div class="col-md-2 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.typeCode" class="form-control" ng-disabled="true">
                 </div>
-                <div class="col-md-2 col-sm-6">
+                <div class="col-md-3 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.typeDesc" class="form-control" ng-disabled="true" >
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <button class="btn btn-md btn-sm">{{ vm.vari[0].HISTORY}}</button>    
+                    <button ng-if="!vm.domain.showIpTypeHistory" class="btn btn-md btn-sm" ng-click="vm.getHistoryList()"  ng-disabled="!vm.domain.selectedListRow || !(vm.domain.selectedListRow.typeRev > 1))">{{ vm.vari[0].HISTORY}}</button>    
+                    <button ng-if="vm.domain.showIpTypeHistory" class="btn btn-md btn-sm" ng-click="vm.getIpTypeList()">{{ vm.vari[0].CURRENT}}</button>    
                 </div>
             </div>
         </div>
@@ -23,14 +24,13 @@
                 <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-click="vm.createNewRevision()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType != 'E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="vm.domain.deleteDisable || vm.domain.accessType != 'E' || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.typeRev > 0) || vm.domain.selectedListRow.businessUnit != vm.userData.businessUnit" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType != 'E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="vm.domain.deleteDisable || vm.domain.accessType != 'E' ||  vm.domain.selectedListRow.rstatus == 'I' || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.typeRev > 0) || vm.domain.selectedListRow.businessUnit != vm.userData.businessUnit" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-click="vm.saveDataToDb()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
             </div>
         </div>
     </div>
-    
 </div>
 
 <div class="Header-drawable-wrapper">
