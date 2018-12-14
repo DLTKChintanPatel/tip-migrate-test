@@ -185,6 +185,8 @@ import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
+import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
+import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
@@ -1996,6 +1998,20 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new  GtCommCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getOperationStatusList", method = RequestMethod.PUT)
+    public  OperationStatusListResponseDTO getOperationStatusList(@RequestBody OperationStatusListRequestDTO request) {
+         OperationStatusListResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getOperationStatusList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  OperationStatusListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -16,7 +16,6 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -90,7 +89,7 @@ public class IpTypeDAO {
                 builder.equal(root.get("typeCode"), typeCode)
         );
         
-        criteria.orderBy((List<javax.persistence.criteria.Order>) Order.desc("typeRev"));
+        criteria.orderBy(builder.desc(root.get("typeRev")));
         List<IpType> ipTypeList = session.createQuery(criteria).getResultList();
         
         return ipTypeList;

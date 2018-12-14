@@ -6614,3 +6614,5 @@ RANGE_UPPER_LIMIT = Range Upper Limit
 CHART_STYLE = Chart Style
 CANNOT_DELETE_THIS_IP_TYPE_AS_IT_IS_BEING_USED_AS_INTERFACE_IP_TYPE_FOR_BUSINESS_UNIT = Cannot delete this IP Type as it is being used as a Interface IP Type for the Business Unit
 PLEASE_ENTER_IP_TYPE = Please enter a IP Type
+TRANSFER_CRITERIA_INSPECTIONTION_TEXT_WHEN_GENERATING_A_NONCONFORMANCE = Transfer Criteria Instruction Text When Generating a Nonconformance
+INCLUDE_A_HEADER_WHEN_CRITERIA_REMARKS_FLOW_OVER = Include a Header When Criteria Remarks Flow Over
