@@ -56,7 +56,7 @@ public class GTaskPlanTemplateService {
                 gTaskPlanTemplateUpper = new GTaskPlanTemplateUpper();
                 PropertyHelper.copyProperties(req, gTaskPlanTemplateUpper);
                 gTaskPlanTemplateUpper.setRStatus("A");
-                if (gTaskPlanTemplateUpper.getGtaskPlanTemplateLower().size() > 0) {
+               if (gTaskPlanTemplateUpper.getGtaskPlanTemplateLower().size() > 0 || gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()!= null ) {
                     List<GTaskPlanTemplateLower> gtaskPlanTemplateLoweList = new ArrayList<GTaskPlanTemplateLower>();
                     for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
                         gTaskPlanTemplateLower.setTaskPlanMTSN(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMTSN(), new Long(0)));
