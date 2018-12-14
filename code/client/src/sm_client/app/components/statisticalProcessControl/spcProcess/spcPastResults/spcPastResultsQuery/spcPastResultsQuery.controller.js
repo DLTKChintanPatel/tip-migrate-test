@@ -1,4 +1,4 @@
-// LINT_TAG A35DC60A03499319A7038FD9B4F77B64FB1846FF1D0441FBC8421DF5E873A6DC
+// LINT_TAG C03EB266D66CFC2BDB387FFB89F568EE780BB0C60B1FA912478D69B8F7542C3
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller'
@@ -19,17 +19,15 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
     
     clearQuery(){
         $log.info( 'clearQuery' );
-        this.domain.queryData = {
+        this.domain.query = {
             active: true
         };
     }
 
-    queryData(){
-        $log.info( 'queryData' );
-        let params = {
-            RStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
-        };
+    query(){
+        $log.info( 'query' );
+        let params = angular.copy(this.domain.query);
+        params.businessUnit = this.userData.businessUnit;
         this.spcPastResultsQueryService.getPastResultsList( params )
             .then( data => {
                 $log.info( 'spcPastResultList: ', data );
@@ -54,7 +52,7 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
     selectWorkOrderFind(selectedRow) {
         angular.element('#WorkOrderFind').modal('hide');
         if(selectedRow) {
-            this.domain.queryData.spcSession = selectedRow.workOrder;
+            this.domain.query.workOrder = selectedRow.workOrder;
         }
     }
 
@@ -66,7 +64,7 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
     receiverFindFormGridClickOK(selectedRows) {
         angular.element('#receiverQuery').modal('hide');
         if(selectedRows && selectedRows[0] && selectedRows[0].receiverNum) {
-            this.domain.queryData.spcSession = selectedRows[0].receiverNum;
+            this.domain.query.receiverNum = selectedRows[0].receiverNum;
         }
     }
 
@@ -76,8 +74,8 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
 
     partNumberFindFormGridClickOK(selectedRowa) {
         angular.element('#partNumberQuery').modal('hide');
-        if(selectedRowa && selectedRowa[0].partNumber){
-            this.domain.queryData.spcSession = selectedRowa[0].partNumber;
+        if(selectedRows && selectedRows[0] && selectedRows[0].partNumber){
+            this.domain.query.partNumber = selectedRows[0].partNumber;
         }
     }
 
@@ -90,8 +88,8 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
 
     selectOperationFind(selectedRow) {
         angular.element('#OperationFind').modal('hide');
-        if (selectedRow) {
-            this.domain.queryData.spcSession = selectedRow[0].operationCode;
+        if (selectedRow && selectedRow[0] && selectedRow[0].operationCode) {
+            this.domain.query.operationCode = selectedRow[0].operationCode;
         }
     }
 }

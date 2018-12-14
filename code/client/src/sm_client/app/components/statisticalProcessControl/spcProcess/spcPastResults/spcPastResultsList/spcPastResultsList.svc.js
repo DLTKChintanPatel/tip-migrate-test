@@ -1,4 +1,4 @@
-// LINT_TAG 71C098690522DC896BE59E24F6E3D151ED4D9B4CD27FB1D6355FC202010973A3
+// LINT_TAG E7FFD7B96928CB5E3C8F63757BA3F692D44D804034F81E6107796EAEDE5EDC82
 'use strict';
 
 class SpcPastResultsListService {
@@ -10,129 +10,129 @@ class SpcPastResultsListService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'sessionSn',
                 caption: lang.SPC_SESSION
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'machine',
                 caption: lang.MACHINE_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'workOrder',
                 caption: lang.WORK_ORDER
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'receiverNum',
                 caption: lang.RECEIVER
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'partNumber',
                 caption: lang.PART_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'partDesc',
                 caption: lang.PART_DESCRIPTION
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'operationCode',
                 caption: lang.OPERATION_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'stepOrder',
                 caption: lang.STEP_ORDER
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'stepOrderSub',
                 caption: lang.SUB_STEP_ORDER
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'employee',
                 caption: lang.EMPLOYEE
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'employeeName',
                 caption: lang.EMPLOYEE_NAME
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'sessionDate',
                 caption: lang.DATE_OF_SESSION
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'critCode',
                 caption: lang.CRITERIA_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'critDesc',
                 caption: lang.CRITERIA_CODE_DESCRIPTION
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'critRev',
                 caption: lang.REVISION
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'aql',
                 caption: lang.AQL
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'specMin',
                 caption: lang.MINIMUM
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'target',
                 caption: lang.TARGET
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'speccMax',
                 caption: lang.MAXIMUM
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'units2',
                 caption: lang.UNIT_OF_MEASURE
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'xlcl',
                 caption: lang.X_BAR_LOWER_LIMIT
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'xucl',
                 caption: lang.X_BAR_UPPER_LIMIT
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'rlcl',
                 caption: lang.RANGE_LOWER_LIMIT
             },
             {
                 alignment: 'center',
-                dataField: 'spcPastResults',
+                dataField: 'rucl',
                 caption: lang.RANGE_UPPER_LIMIT
             },
-            {
-                alignment: 'center',
-                dataField: 'spcPastResults',
-                caption: lang.CHART_STYLE
-            }
+            // {
+            //     alignment: 'center',
+            //     dataField: 'chartType',
+            //     caption: lang.CHART_STYLE
+            // }
         ]
 
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG 35D6238F449579EC72C0D269D1DAB3ED126FF1D1C641960267938B1A78D20098
+// LINT_TAG D8EA69CAE7295A0D2DB6119A955AAB679EEB15C881C56E8E2DB5B049F2934935
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller'
@@ -106,7 +106,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
             commonSeriesSettings: {
                 argumentField: "x",
                 valueField: "y",
-                type: 'line',
+                type: 'bar',
                 hoverMode: "allArgumentPoints",
                 selectionMode: "allArgumentPoints",
                 color: "#00ced1"
