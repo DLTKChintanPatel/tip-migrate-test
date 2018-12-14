@@ -240,6 +240,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.AssetStatusResponseListDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -1365,24 +1366,68 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public AssetStatusResponseDTO getAssetStatusQueryScreen(AssetStatusRequestDTO req) {
-        AssetStatusResponseDTO response = new AssetStatusResponseDTO();
+    public AssetStatusResponseListDTO getAssetStatusQueryScreen(AssetStatusRequestDTO req) {
+        AssetStatusResponseListDTO response = new AssetStatusResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtStatus> assetStatusQueryScreen = gtStatusDAO.getAssetStatusQueryScreen(businessUnits, req);
-        response.setGtAssetStatusQueryScreen(assetStatusQueryScreen);
+       
+        List<AssetStatusResponseDTO> assetStatusQueryScreenList = new ArrayList<AssetStatusResponseDTO>();
+        for (GtStatus as : assetStatusQueryScreen) {
+            AssetStatusResponseDTO assetStatusResponseDTO = new AssetStatusResponseDTO();
+            assetStatusResponseDTO.setGtStatusCode(as.getGtStatusCode());
+            assetStatusResponseDTO.setStatusDesc(as.getStatusDesc());
+            assetStatusResponseDTO.setPreventModUsage(as.getPreventModUsage());
+            assetStatusResponseDTO.setPreventTransChkOut(as.getPreventTransChkOut());
+            assetStatusResponseDTO.setRecalcCalDueChkOutEmp(as.getRecalcCalDueChkOutEmp());
+            assetStatusResponseDTO.setRecalcCalDueChkOutSup(as.getRecalcCalDueChkOutSup());
+            assetStatusResponseDTO.setRecalcCalDueTransOut(as.getRecalcCalDueTransOut());
+            assetStatusResponseDTO.setStatus(as.getRStatus());
+            assetStatusResponseDTO.setBusinessUnit(as.getBusinessUnit());
+            
+            assetStatusQueryScreenList.add(assetStatusResponseDTO);
+        }  
+        
+        response.setGtAssetStatusQueryScreen(assetStatusQueryScreenList);
         return response;
     }
 
     public AssetStatusResponseDTO saveOrUpdateAssetStatusQueryScreen(AssetStatusRequestDTO req) throws Exception {
         AssetStatusResponseDTO response = new AssetStatusResponseDTO();
+        GtStatus gtStatus = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtStatus gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(),req.getStatus(), businessUnits);
+        gtStatus = gtStatusDAO.duplicateAssetStatus(req.getGtStatusCode(),businessUnits);
         if (gtStatus != null && req.isIsNew()) {
-            response.setMessage("DUPLICATE_STATUS_CODE");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                        response.setMessage("DUPLICATE_STATUS_CODE");
         } else {
-            gtStatusDAO.saveOrUpdateAssetStatus(req, req.isIsNew());
-            response.setAssetStatus(gtStatusDAO.getAssetStatus(req.getGtStatusCode(),req.getStatus(), businessUnits));
-        }
+            
+            if (req.isIsNew()) {
+                gtStatus = new GtStatus();
+                PropertyHelper.copyProperties(req, gtStatus);
+                gtStatus.setRStatus("A");
+                gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
+                
+            } else {
+               gtStatus.setGtStatusCode(req.getGtStatusCode());
+               gtStatus.setStatusDesc(req.getStatusDesc());
+               gtStatus.setPreventModUsage(req.getPreventModUsage());
+               gtStatus.setPreventTransChkOut(req.getPreventTransChkOut());
+               gtStatus.setRecalcCalDueChkOutEmp(req.getRecalcCalDueChkOutEmp());
+               gtStatus.setRecalcCalDueChkOutEmp(req.getRecalcCalDueChkOutEmp());
+               gtStatus.setRecalcCalDueTransOut(req.getRecalcCalDueTransOut());
+                gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
+            }
+            response.setGtStatusCode(gtStatus.getGtStatusCode());
+            response.setStatusDesc(gtStatus.getStatusDesc());
+            response.setPreventModUsage(gtStatus.getPreventModUsage());
+            response.setPreventTransChkOut(gtStatus.getPreventTransChkOut());
+            response.setRecalcCalDueChkOutEmp(gtStatus.getRecalcCalDueChkOutEmp());
+            response.setRecalcCalDueChkOutSup(gtStatus.getRecalcCalDueChkOutSup());
+            response.setRecalcCalDueTransOut(gtStatus.getRecalcCalDueTransOut());
+            response.setStatus(gtStatus.getRStatus());
+            response.setBusinessUnit(gtStatus.getBusinessUnit());
+                        
+            }
         return response;
     }
     public AssetStatusResponseDTO deleteAssetStatusQueryScreen(AssetStatusRequestDTO req)throws Exception{
@@ -1397,7 +1442,7 @@ public class CommonCodeMaintService {
         
         if (gtStatus != null) {
              gtStatus.setRStatus(req.getStatus());
-             gtStatusDAO.saveOrUpdateAssetStatus(req, req.isIsNew());
+             gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
         } else {
             // msg
         }
@@ -1698,10 +1743,9 @@ public class CommonCodeMaintService {
             response.setMessage("DUPLICATE_STOCK_ROOM_LOCATION_CODE");
         } else {
             if (req.isIsNew()) {
-                gtLocation = new GtLocation(0, req.getLocation(), req.getLocationDesc(),
-                        req.getStockRoom(), req.getGtype(), /*req.getPrimaryGtLocationContact(), 
-                        req.getSecondaryGtLocationContact(), req.getAlternateGtLocationContact(),*/
-                        req.getBusinessUnit(), req.getStatus());
+           gtLocation = new GtLocation(0, req.getLocation(), req.getLocationDesc(),
+                req.getStockRoom(), req.getGtype(),
+                req.getBusinessUnit(), req.getStatus());
                 gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
             } else {
                 gtLocation.setLocationDesc(req.getLocationDesc());
@@ -1884,14 +1928,18 @@ public class CommonCodeMaintService {
         } else {
             if (req.isIsNew()) {
                 gtCommCode = new GtCommCode(0, req.getCommRefNum(), req.getCommDesc(),
-                        req.getBusinessUnit(), req.getAppliesToCalibration(),req.getAppliesToPm(), req.getStatus());
+                        req.getBusinessUnit(), req.getAppliesToCalibration(),
+                        req.getAppliesToPm(), req.getStatus());
                 gtCommCodeDAO.saveOrUpdateProcedureCode(gtCommCode, req.isIsNew());
             } else {
                 gtCommCode.setCommDesc(req.getCommDesc());
+                gtCommCode.setAppliesToCalibration(req.getAppliesToCalibration());
+                gtCommCode.setAppliesToPm(req.getAppliesToPm());
                 gtCommCodeDAO.saveOrUpdateProcedureCode(gtCommCode, req.isIsNew());
             }
             response.setCommRefNum(gtCommCode.getCommRefNum());
-            response.setCommDesc(gtCommCode.getCommDesc());
+            response.setAppliesToCalibration(gtCommCode.getAppliesToCalibration());
+            response.setAppliesToPm(gtCommCode.getAppliesToPm());
         }
         return response;
     }
@@ -2368,7 +2416,7 @@ public class CommonCodeMaintService {
         return responseDTOList;
         
     }
-    public GProjectProgramRelResponseDTO saveOrUpdateGetprgrmRelation(GProjectProgramRelRequestDTO req) throws Exception{
+    public GProjectProgramRelResponseDTO saveOrUpdateProgramtoNotificationRelation(GProjectProgramRelRequestDTO req) throws Exception{
         GProjectProgramRelResponseDTO responseDTO = new GProjectProgramRelResponseDTO();
         GProjectProgramRel gProjectProgram = null;
         List<String> bussinessUnit = businessUnitService.getChildBusinessUnits(req.getBusinessUnit());
@@ -2395,22 +2443,22 @@ public class CommonCodeMaintService {
             responseDTO.setProject(gProjectProgram.getProject());
             
         }
-        
-        
         return responseDTO;
         
     }
-    public GtCommToCritResponseListDTO saveAndUpdateProceduretoCommonRelation(GtCommToCritRequestListDTO req) throws Exception{
+    //----------------------------------->//redundant code
+    
+    public GtCommToCritResponseListDTO saveOrUpdateProceduretoCommonRelation(GtCommToCritRequestListDTO req) throws Exception{
      GtCommToCritResponseDTO response = new GtCommToCritResponseDTO();
-       GtCommToCritResponseListDTO responseList = new GtCommToCritResponseListDTO();
+     GtCommToCritResponseListDTO responseList = new GtCommToCritResponseListDTO();
       GtCommToCrit gtCommmtoCrit = null;
       List<String> bussinessUnit = businessUnitService.getChildBusinessUnits(req.getBusinessUnit());
-      gtCommmtoCrit = gtCommToCritandComcodeDAO.getCommonRelation(req.getCommRefNum(), bussinessUnit);
+      gtCommmtoCrit = gtCommToCritDAO.getCommonRelation(req.getCommRefNum(), bussinessUnit);
     
       for(GtCommToCritRequestDTO list : req.getGtCommtoCritRequest()){
         list.setCommRefNum(req.getCommRefNum());
         PropertyHelper.copyProperties(list, gtCommmtoCrit);
-        gtCommToCritandComcodeDAO.saveOrUpdateCommonRelation(gtCommmtoCrit, true);
+        gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommmtoCrit, true);
     }
       
         return null;

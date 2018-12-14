@@ -133,6 +133,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.AssetStatusResponseListDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -1232,15 +1233,15 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/cm/assetStatusQueryScreen", method = RequestMethod.PUT)
-    public AssetStatusResponseDTO getAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO req) {
-        AssetStatusResponseDTO response = null;
+    public AssetStatusResponseListDTO getAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO req) {
+        AssetStatusResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getAssetStatusQueryScreen(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new AssetStatusResponseDTO();
+            response = new AssetStatusResponseListDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -1252,6 +1253,20 @@ public class CommonCodeMaintController {
         AssetStatusResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateAssetStatusQueryScreen(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AssetStatusResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteAssetStatusQueryScreen", method = RequestMethod.PUT)
+    public AssetStatusResponseDTO deleteAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO request) {
+        AssetStatusResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteAssetStatusQueryScreen(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AssetStatusResponseDTO();
@@ -1892,7 +1907,7 @@ public class CommonCodeMaintController {
     public GProjectProgramRelResponseDTO saveorUpdateProgramCodeRelation(@RequestBody GProjectProgramRelRequestDTO req){
         GProjectProgramRelResponseDTO responseDTO = null;
         try{
-            responseDTO =commonCodeMaintService.saveOrUpdateGetprgrmRelation(req);
+            responseDTO =commonCodeMaintService.saveOrUpdateProgramtoNotificationRelation(req);
         }catch(Exception e){
             logger.error(e.getMessage(), e);
             responseDTO = new GProjectProgramRelResponseDTO();
@@ -1906,7 +1921,7 @@ public class CommonCodeMaintController {
     public GtCommToCritResponseListDTO saveandUpdate(@RequestBody GtCommToCritRequestListDTO req){
         GtCommToCritResponseListDTO response = null;
         try{
-          response =   commonCodeMaintService.saveAndUpdateProceduretoCommonRelation(req);
+          response =   commonCodeMaintService.saveOrUpdateProceduretoCommonRelation(req);
         }catch(Exception e){
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

@@ -406,8 +406,9 @@ public class DMDocumentService {
             response.setMessage("DUPLICATE_DMTYPE_CODE");
         } else {
             if (req.getDmTypePk() == 0) {
-                PropertyHelper.copyProperties(req, dmType);
-                dmTypeDAO.saveOrUpdateDmType(dmType);
+                 DmType dmType1 = new DmType();
+                PropertyHelper.copyProperties(req, dmType1);
+                dmTypeDAO.saveOrUpdateDmType(dmType1);
             } else {
                 dmTypeDAO.saveOrUpdateDmType(dmType);
             }
