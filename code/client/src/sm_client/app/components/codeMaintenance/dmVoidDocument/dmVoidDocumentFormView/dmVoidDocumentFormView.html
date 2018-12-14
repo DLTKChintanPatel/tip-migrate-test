@@ -4,44 +4,44 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-3 col-md-3">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_NUMBER}}">{{vm.vari[0].DM_NUMBER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.ncnumber" ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                    <input type="text" class="form-control" ng-model="vm.resultObject.dmsn" ng-disabled="vm.domain.screenIsViewOnly" readonly>
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TITLE}}">{{vm.vari[0].TITLE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.ncnumber2" ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                    <input type="text" class="form-control" ng-model="vm.resultObject.docTitle" ng-disabled="vm.domain.screenIsViewOnly" readonly>
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DOCUMENT}}">{{vm.vari[0].DOCUMENT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.ncnumber3" ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                    <input type="text" class="form-control" ng-model="vm.resultObject.dmReferenceDoc" ng-disabled="vm.domain.screenIsViewOnly" readonly>
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.ncnumber4" ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                    <input type="text" class="form-control" ng-model="vm.resultObject.dmCategory" ng-disabled="vm.domain.screenIsViewOnly" readonly>
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.ncnumber5" ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                    <input type="text" class="form-control" ng-model="vm.resultObject.deptNumber" ng-disabled="vm.domain.screenIsViewOnly" readonly>
                 </div>
             </div>
             
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHOR}}">{{vm.vari[0].AUTHOR}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.ncnumber7" ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                    <input type="text" class="form-control" ng-model="vm.resultObject.whoResp" ng-disabled="vm.domain.screenIsViewOnly" readonly>
                 </div>
             </div>
             <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IDENTIFIER}}">{{vm.vari[0].IDENTIFIER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.resultObject.ncnumber6" ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                        <input type="text" class="form-control" ng-model="vm.resultObject.documentIdentifier" ng-disabled="vm.domain.screenIsViewOnly" readonly>
                         <span
                         ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                         class="form-control-feedback">
@@ -52,7 +52,7 @@
             <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OWNER}}">{{vm.vari[0].OWNER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.resultObject.ncnumber8" ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                        <input type="text" class="form-control" ng-model="vm.resultObject.owner" ng-disabled="vm.domain.screenIsViewOnly" readonly>
                         <span
                         ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                         class="form-control-feedback">
@@ -63,7 +63,7 @@
                 <div class="row">
                         <div class="col-xs-10 col-sm-9 col-lg-3 col-md-3">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                            <input type="text" class="form-control" ng-model="vm.resultObject.ncnumber9" ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                            <input type="text" class="form-control" ng-model="vm.resultObject.businessUnit" ng-disabled="vm.domain.screenIsViewOnly" readonly>
                         </div>
                     </div>
                     <div class="row">
@@ -95,6 +95,34 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal Yes/No-->
+<div class="modal2" id="warningVoidYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal2" id="voidCommentModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                <textarea style="width:100%;" rows="10" id="voidComment" ng-model="vm.queryData"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.voidCommentCancel()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.voidCommentOK()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

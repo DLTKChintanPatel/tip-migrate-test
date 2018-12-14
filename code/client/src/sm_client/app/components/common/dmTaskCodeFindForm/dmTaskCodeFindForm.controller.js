@@ -63,19 +63,19 @@ class DmTaskCodeFindFormController {
         angular.element('#fndTaskCoResult').trigger('click');
         this.taskCodeListGridData = [];
         let params = {
-            taskCode: this.findForm.taskCode,
+            dmTaskCode: this.findForm.dmTaskCode,
             taskDesc: this.findForm.taskDesc,
+            rStatus: "A",
             businessUnit: this.userData.businessUnit,
-            skillLevel: this.findForm.skillLevel
-        }
-        this.dataService.findTaskCodeList(params).then(data => {
+        };
+        this.dataService.getDMTaskCode(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#taskCodeQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
             }
             else {
-                this.taskCodeListGridData = data.data.taskCodeList;
+                this.taskCodeListGridData = data.data.dmTaskCodeList;
                 this.isOKDisabled = (!this.taskCodeListGridData || (this.taskCodeListGridData.length == 0));
             }
         });
@@ -116,32 +116,32 @@ class DmTaskCodeFindFormController {
 
     getTaskCodeListGridColumns(lang) {
         let columns = [
-            {
+            {            
                 alignment: 'center',
                 dataField: 'taskCode',
                 caption: lang.TASK_CODE
             },
-            {
+            {            
                 alignment: 'center',
                 dataField: 'taskDesc',
                 caption: lang.DESCRIPTION
             },
-            {
+            {            
                 alignment: 'center',
-                dataField: 'skillLevel',
-                caption: lang.TASK_COMPLETION
-            },
-            {
-                alignment: 'center',
-                dataField: 'skillLevel',
+                dataField: 'appliesToDM',
                 caption: lang.APPLIES_TO_DM
             },
-            {
+            {            
+                alignment: 'center',
+                dataField: 'taskPlanCompletion',
+                caption: lang.TASK_COMPLETION
+            },
+            {            
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             }
-        ];
+        ]
         return columns;
     }
 

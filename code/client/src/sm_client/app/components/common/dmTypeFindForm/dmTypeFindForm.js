@@ -11,6 +11,6 @@ import dmTypeFindFormComponent from './dmTypeFindForm.component';
 let dmTypeFindFormModule = angular.module('departmentfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
 ])
-.directive('tipdepartmentfindform', dmTypeFindFormComponent);
+.directive('tipdmtypefindform', dmTypeFindFormComponent);
 
 export default dmTypeFindFormModule;

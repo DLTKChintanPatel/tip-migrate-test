@@ -1,123 +1,124 @@
+<div id="reporting" class="white-bk">
+        <div class="row">
+            <div class="col-sm-7 col-md-7">
+                <div>
+                    <fieldset class="scheduler-border">
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-12 col-md-12" style="padding-left: 0;">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly"
+                                    ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.passwdDiffAlias3">
+                                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].ENABLE_SESSION_VARIABLES
+                                    }}</label>
+                            </div>
+                        </div>
+                    </fieldset><br>    
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WHEN_CRATING_A_DOCUMENT}}">{{vm.vari[0].WHEN_CRATING_A_DOCUMENT}}</legend>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-9 col-md-9 text-right">
+                                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_TYPE_SELECT }}">{{vm.vari[0].DM_TYPE_SELECT
+                                    }}</label>
+                            </div>
+                            <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                                <input type="text" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.domain.recordIsEdited()"
+                                    ng-model="vm.domain.currentSelectedRecord.frcPasswordChg">
+                                    <span
+                        ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                        class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                            </div>
+                        </div>
 
-<div class="white-bk" id="reporting">
-    <div class="row margin-btn-rows equal-margin">
-        <div class="col-sm-2 text-right">
-            <label>Session Variable</label>
-        </div>
-        <div class="col-sm-2">
-            <input type="text" class="form-control" ng-model="vm.currentSelectedRecord.configName" readonly>
-        </div>
-        <div class="col-sm-2 text-right">
-            <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-        </div>
-        <div class="col-sm-2">
-            <input type="text" class="form-control" ng-model="vm.currentSelectedRecord.businessUnit" readonly>
-        </div> -->
-         <div class="col-sm-4">
-            <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="vm.recordEdited" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="vm.recordEdited" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="vm.recordEdited" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="vm.recordEdited" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                
-                <button class="btn" title="Save" ng-disabled="!vm.recordEdited || vm.isScreenReadOnly" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.recordEdited || vm.isScreenReadOnly" ng-hide="vm.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-9 col-md-9 text-right">
+                                <label class="wrap-lablel" style="width:170px;" 
+                                ng-attr-title="{{vm.vari[0].ACQUIRE_A_DOCUMENT_USING_A_TWAIN_COMPLAINT_DEVICE}}">
+                                    {{vm.vari[0].ACQUIRE_A_DOCUMENT_USING_A_TWAIN_COMPLAINT_DEVICE}}</label>
+                            </div>
+                            <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                                <input type="text" class="form-control" ng-disabled="vm.domain.isScreenReadOnly"
+                                    ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.frcPasswordChg">
+                            </div>
+                        </div>
+                        
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-9 col-md-9 text-right">
+                                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO
+                                    }}</label>
+                            </div>
+                            
+                            <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                                <input type="text" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly"
+                                    ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.passwdDiffAlias">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-9 col-md-9 text-right">
+                                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE }}">{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE
+                                    }}</label>
+                                
+                            </div>
+                            <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                                {{vm.vari[0].LABEL_FOR_SESSION}}
+                            </div>
+    
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-9 col-md-9 text-right">
+                                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].USE_AUTO_FENERATED_TWAIN_DOCUMENT_NAME}}">{{vm.vari[0].USE_AUTO_FENERATED_TWAIN_DOCUMENT_NAME
+                                    }}</label>
+                            </div>
+                            <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly"
+                                    ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.passwdDiffAlias3">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-9 col-md-9 text-right">
+                                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].TWAIN_DEFAULT_FILE_EXTENSION }}">{{vm.vari[0].TWAIN_DEFAULT_FILE_EXTENSION
+                                    }}</label>*
+                            </div>
+                            <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                                <select class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.domain.recordIsEdited()"
+                                    ng-options="x for x in [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]"
+                                    ng-model="vm.domain.currentSelectedRecord.passwdMinLength" style="width:80px; display:inline"></select>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <button class="btn btn-sm btn-primary pull-right" type="button" name="button" ng-disabled="vm.domain.readOnly" ng-click="vm.confirmVoid()">{{vm.vari[0].UPDATE_SESSION_VARS}}</button>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-sm-12">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].ADDRESS}}</legend>
-                <div class="row equal-margin">
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].ADDRESS_LINE_1}}</label>
-                    </div>
-                    <div class="col-sm-6">
-                        <input type="text" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine1">
-                    </div>
+    
+    <!-- Warning Modal -->
+    <div class="modal fade" id="globalPasswordRequirementsWarningModal" tabindex="-1" role="dialog" data-backdrop="static"
+        aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body">
+                    {{vm.warningMessage}}
                 </div>
-                <div class="row equal-margin">
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].ADDRESS_LINE_2}}</label>
-                    </div>
-                    <div class="col-sm-6">
-                        <input type="text" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine2">
-                    </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                        <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                    </button>
                 </div>
-                <div class="row equal-margin">
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].ADDRESS_LINE_3}}</label>
-                    </div>
-                    <div class="col-sm-6">
-                        <input type="text" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine3">
-                    </div>
-                </div>
-            </fieldset>
+            </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-sm-12">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].INTRODUCTION}}</legend>
-                <div class="row equal-margin">
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].ATTENTION_LINE}}</label>
+    <tipdmtypefindform lang="vm.vari[0]" pagescope="vm"></tipdmtypefindform>
+    <div class="modal2" id="warningVoidYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-body" style="white-space:pre-line;">
+                        <div>{{vm.vari[0].WARNING_MESSAGE_DM_REVISION}}</div>
+                        <div>{{vm.vari[0].THE_DEFAULT_IS_1A}}</div>
                     </div>
-                    <div class="col-sm-2">
-                        <input type="text" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.attention">
-                    </div>
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SUBJECT_LINE}}</label>
-                    </div>
-                    <div class="col-sm-2">
-                        <input type="text" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.subjectLine">
-                    </div>
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SALUTATION}}</label>
-                    </div>
-                    <div class="col-sm-2">
-                        <input type="text" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.salutation">
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].OK}}</div></button>
                     </div>
                 </div>
-                <div class="row equal-margin">
-                    <div class="col-sm-12">
-                        <div id="introMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.unusedIntroModel"></div>
-                    </div>
-                </div>
-            </fieldset>
+            </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-12">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].CLOSING}}</legend>
-                <div class="row equal-margin">
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SHOW_COMPLIMENTARY_CLOSE}}</label>
-                    </div>
-                    <div class="col-sm-2">
-                        <select ng-model="vm.currentSelectedRecord.compClose" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.complimentaryCloseList"></select>
-                    </div>
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].AUTHOR}}</label>
-                    </div>
-                    <div class="col-sm-2">
-                        <input type="text" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.author">
-                    </div>
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SHOW_AUTHORS_TITLE}}</label>
-                    </div>
-                    <div class="col-sm-2">
-                        <input type="text" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.authTitle">
-                    </div>
-                </div>
-                <div class="row equal-margin">
-                    <div class="col-sm-12">
-                        <div id="closeMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.unusedCloseModel"></div>
-                    </div>
-                </div>
-            </fieldset>
-        </div>
-    </div>
-</div>

@@ -1,5 +1,5 @@
 <!-- DM Type Find Form -->
-<div class="modal" id="departmentQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="dmTypeFormQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -32,7 +32,7 @@
                             <label >{{vm.vari[0].DM_TYPE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.department" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.dmTypeCode" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -40,7 +40,7 @@
                             <label >{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.departmentName" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.typeDesc" />
                         </div>
                     </div>
                     

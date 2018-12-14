@@ -6,11 +6,11 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import caLetterComponent from './sessionVariables.component';
-import caLetterService from './sessionVariables.svc';
-
-let caLetter = angular.module('caLetter', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+import sessionVariablesComponent from './sessionVariables.component';
+import sessionVariablesService from './sessionVariables.svc';
+import dmTypeFindForm from '../../common/dmTypeFindForm/dmTypeFindForm';
+let sessionVariables = angular.module('app.sessionvariables', [
+        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',dmTypeFindForm.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
@@ -18,10 +18,10 @@ let caLetter = angular.module('caLetter', [
         $stateProvider
             .state('app.sessionvariables', {
                 url: '/sessionvariables',
-                template: '<caletter></caletter>'
+                template: '<sessionvariables></sessionvariables>'
             });
     })
-    .directive('caletter', caLetterComponent)
-    .factory('caLetterService', caLetterService.factory);
+    .directive('sessionvariables', sessionVariablesComponent)
+    .factory('sessionVariablesService', sessionVariablesService.factory);
 
-export default caLetter;
+export default sessionVariables;

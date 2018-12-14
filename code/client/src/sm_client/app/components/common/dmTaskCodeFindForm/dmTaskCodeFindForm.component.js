@@ -9,7 +9,7 @@ import 'angular-ui-sortable';
 import template from './dmTaskCodeFindForm.html!text';
 import controller from './dmTaskCodeFindForm.controller';
 
-let dmTaskCodeFindFormComponent = function(){
+let dmTaskCodeFindFormComponent = function() {
 	return {
 		template,
 		controller,

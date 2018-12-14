@@ -4946,6 +4946,24 @@ class DataService {
     deleteGTaskPlanTemplateLower(params) {
         return this.doPut("g/deleteGTaskPlanTemplateLower", params);
     }
+
+    getDmVoidDocumentList(params) {
+        return this.doPut("dm/getDmVoidDocumentList", params);
+    }
+
+    getDmNumberVoidDocumentList(params) {
+        return this.doPut("dm/getDmNumberVoidDocumentList", params);
+    }
+
+    updateDmVoidDocument(params) {
+        return this.doPut("dm/updateDmVoidDocument", params);
+    }
+
+    getDmTypeDocumentList(params) {
+        return this.doPut("dm/getDmTypeDocumentList", params);
+    }
+
+
    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

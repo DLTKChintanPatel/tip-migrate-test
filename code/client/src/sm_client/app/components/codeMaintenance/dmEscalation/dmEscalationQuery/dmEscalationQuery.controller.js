@@ -4,7 +4,8 @@ import $log from 'hlog';
 import dmEscalationController from '../dmEscalation.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
-
+import { openDmTypeFindForm } from '../../../common/dmTypeFindForm/dmTypeFindForm.controller.js';
+import { openDmNumberFindForm } from '../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
 class dmEscalationQueryController extends dmEscalationController {
     constructor(dmEscalationQueryService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout) {
         super('dmEscalationQuery', dataService, dmescalationdomain, dmEscalationQueryService, $state, $stateParams, $q, $scope, $timeout);
@@ -63,24 +64,25 @@ class dmEscalationQueryController extends dmEscalationController {
     }
 
     queryNonconform() {
-        if (this.queryData.selectedStatus) {
+        if (this.queryData.dmStatusList) {
             this.domain.queriedData = this.queryData;
             let params = {
-                ncType: this.queryData.ncType ? this.queryData.ncType : null,
-                ncnumber: this.queryData.ncnumber ? this.queryData.ncnumber : null,
+                dmTypeCode: this.queryData.dmTypeCode ? this.queryData.dmTypeCode : null,
+                dmsn: this.queryData.dmsn ? this.queryData.dmsn : 0,
                 nextEscDate: this.queryData.nextEscDate ? this.queryData.nextEscDate : null,
                 businessUnit: this.userData.businessUnit,
-                selectedNcStatus: this.queryData.selectedStatus
+                dmStatusList: this.queryData.dmStatusList,
+                dmTypeList: []
             }
-            this.dataService.getNcListForEsca(params)
+            this.dataService.getDmVoidDocumentList(params)
                 .then(data => {
-                    $log.info('NonconformList: ', data);
+                    $log.info('getDmVoidDocumentList: ', data);
                     if (data.data.message) {
                         this.warningMessage = data.data.message;
-                        angular.element('#dmEscalationQueryWarningModal').modal('show');
+                        angular.element('#dmVoidDocumentQueryWarningModal').modal('show');
                     }
                     else {
-                        this.domain.EscalationList = data.data.ncList;
+                        this.domain.EscalationList = data.data.dmDocumentList;
                         this.domain.selectedEscalation = null;
                         this.navigateToListTab();
                     }
@@ -107,12 +109,16 @@ class dmEscalationQueryController extends dmEscalationController {
         this.queryData.ncnumber = rowData.ncnumber;
     }
     openDepartmentFindForm() {
-        angular.element( '#departmentQuery' ).modal( 'show' );
-        openDepartmentFindForm( this );
+        angular.element( '#dmNumberQuery' ).modal( 'show' );
+        openDmNumberFindForm( this );
+    }
+
+    dmNumberFindFormGridClickOK(data) {
+        this.queryData.dmsn = data.dmsn;
     }
 
     departmentFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#departmentQuery' ).modal( 'hide' );
+        angular.element( '#dmNumberQuery' ).modal( 'hide' );
         if(selectedRow && selectedRow[0].deptNumber) {
             this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNumber;
             this.domain.currentBusinessUnitDetail.deptNumDescription = selectedRow[0].deptName;
@@ -123,11 +129,11 @@ class dmEscalationQueryController extends dmEscalationController {
     //Find Form End
 
     selectAllOpenStatus(){
-        if(!this.allOpenStatusSelected){
+        if(!this.allOpenStatusSelected) {
             this.queryData.selectedStatus = ["WE","WA","WR","REL"];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
-        }else{
+        } else {
             this.queryData.selectedStatus = "";
             this.toggleBtn = this.vari[0].ALL_OPEN;
             this.allOpenStatusSelected = false;
@@ -137,6 +143,15 @@ class dmEscalationQueryController extends dmEscalationController {
 
     clearQueryData() {
         this.queryData = [];
+    }
+
+    openDmTypeFindForm() {
+        angular.element( '#dmTypeFormQuery' ).modal( 'show' );
+        openDmTypeFindForm( this, true );
+    }
+
+    dmTypeFindFormGridClickOK(data) {
+        this.queryData.dmTypeCode = data.dmTypeCode;
     }
 }
 

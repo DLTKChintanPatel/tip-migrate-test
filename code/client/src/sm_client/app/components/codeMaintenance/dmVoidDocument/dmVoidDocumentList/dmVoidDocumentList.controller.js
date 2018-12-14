@@ -92,7 +92,7 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                this.$state.go('app.dmvoiddocument.dmvoiddocumentformview"');
+                this.$state.go('app.dmvoiddocument.dmvoiddocumentformview');
             } else {
                 self.domain.selectedVoidDocumentIndex = self.domain.VoidDocumentList.indexOf(e.data);
                 self.domain.selectedVoidDocument = e.data;
@@ -105,56 +105,49 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
         let columns = [
             {
                 "alignment":    'center',
-                "dataField":    'ncnumber',
+                "dataField":    'dmsn',
                 "caption":      lang.DM_NUMBER,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'ncStatus',
+                "dataField":    'docTitle',
                 "caption":      lang.TITLE,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'nextEscDate',
-                "dataType":     'date',
+                "dataField":    'dmReferenceDoc',
                 "caption":      lang.DOCUMENT,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'lastEscLoginid',
+                "dataField":    'documentIdentifier',
                 "caption":      lang.IDENTIFIER,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'ncProject',
+                "dataField":    'docAuthor',
                 "caption":      lang.AUTHOR,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'ncProject',
+                "dataField":    'owner',
                 "caption":      lang.OWNER,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'ncProject',
+                "dataField":    'dmTypeCode',
                 "caption":      lang.DM_TYPE_CODE,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'ncProject',
-                "caption":      lang.DEPARTMENT_NUMBER,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'ncProject',
+                "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
                 "cssClass":     'readonly'
             },

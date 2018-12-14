@@ -30,24 +30,23 @@ class DmTypeFindFormController{
         return false
     }
 
-    findDepartmentCodes(){
+    findDmTypeCodes (){
         angular.element('#fndDeptListTab').trigger('click');
         this.departmentListGridData = [];
         let params ={
-            deptNumber: this.findForm.departmentNumber ? this.findForm.departmentNumber : null,
+            dmTypeCode: this.findForm.departmentNumber ? this.findForm.departmentNumber : null,
             businessUnit: this.userData.businessUnit,
-            deptCode: this.findForm.department ? this.findForm.department : null,
-            deptName: this.findForm.departmentName ? this.findForm.departmentName : null
+            typeDesc: this.findForm.typeDesc ? this.findForm.typeDesc : null
         }
         
-        this.dataService.getDepartmentList(params).then(data =>{
+        this.dataService.getDmTypeDocumentList(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
                 angular.element('#departmentQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
             }
             else{
-                this.departmentListGridData = data.data.departmentList;
+                this.departmentListGridData = data.data.dmTypeList;
                 this.isOKDisabled = (!this.departmentListGridData || (this.departmentListGridData.length == 0));
             }
         });
@@ -80,22 +79,17 @@ class DmTypeFindFormController{
         return gridConfig;
     }
 
-    getDepartmentListGridColumns(lang){
+    getDepartmentListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'deptCode',
+                dataField: 'dmTypeCode',
                 caption: lang.DEPARTMENT_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'deptNumber',
-                caption: lang.DEPARTMENT_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'deptName',
-                caption: lang.DEPARTMENT_NAME
+                dataField: 'typeDesc',
+                caption: lang.DESCRIPTION
             },
             {
                 alignment: 'center',
@@ -110,7 +104,6 @@ class DmTypeFindFormController{
         let dataGrid = getGridInstance(this.departmentListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.dmTypeFindFormGridClickOK(selectedRows)
-
     }
 
     departmentGridClickCancel(){
@@ -124,10 +117,10 @@ class DmTypeFindFormController{
 
 }
 
-export function openDmTypeFindForm(pageScope, type){
-    angular.element('#fndDeptQuery').trigger('click');
+export function openDmTypeFindForm(pageScope){
+    angular.element('#dmTypeFormQuery').trigger('click');
     parentScope = pageScope;
-    openTab(event, 'findDepartmentQuery');
+    openTab(event, 'findDmTypeQuery');
 }
 
 export default DmTypeFindFormController;

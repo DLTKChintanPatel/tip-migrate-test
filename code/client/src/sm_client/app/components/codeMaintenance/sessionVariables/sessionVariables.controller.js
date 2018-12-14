@@ -2,14 +2,15 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { openDmTypeFindForm } from '../../common/dmTypeFindForm/dmTypeFindForm.controller.js';
 
-class CaLetterController extends ComponentController {
-    constructor(caLetterService, dataService, $state, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super('caLetter', dataService, $state, $q, $scope);
+class SessionVariablesController extends ComponentController {
+    constructor(sessionVariablesService, dataService, $state, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('sessionVariables', dataService, $state, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
-        this.caLetterService = caLetterService;
+        this.sessionVariablesService = sessionVariablesService;
         this.parentScope = $scope.$parent.$parent;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
@@ -21,9 +22,6 @@ class CaLetterController extends ComponentController {
         this.introLoading = false;
         this.complimentaryCloseList = ['Sincerely', 'Respectfully'];
         let introMemoEditable = document.getElementById('introMemo');
-        introMemoEditable.addEventListener('input', () => { this.updateCaLetterIndroductionText(); });
-        let closeMemoEditable = document.getElementById('closeMemo');
-        closeMemoEditable.addEventListener('input', () => { this.updateCaLetterCloseText(); });
         let self = this;
         this.currentSelectedRecord = {};
         this.recordEdited = false;
@@ -77,7 +75,7 @@ class CaLetterController extends ComponentController {
                 "businessUnit": this.currentSelectedRecord.businessUnit
             };
             if (caLetterintroTextRequestDto.mtsn != null && caLetterintroTextRequestDto.mtsn != 0) {
-                this.caLetterService.getMemoText( caLetterintroTextRequestDto ).then( data => {
+                this.sessionVariablesService.getMemoText( caLetterintroTextRequestDto ).then( data => {
                     if(data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -107,7 +105,7 @@ class CaLetterController extends ComponentController {
                 "businessUnit": this.currentSelectedRecord.businessUnit
             };
             if (caLetterCloseTextRequestDto.mtsn != null && caLetterCloseTextRequestDto.mtsn != 0) {
-                this.caLetterService.getMemoText( caLetterCloseTextRequestDto ).then( data => {
+                this.sessionVariablesService.getMemoText( caLetterCloseTextRequestDto ).then( data => {
                     if(data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -131,7 +129,7 @@ class CaLetterController extends ComponentController {
         let params = {
             businessUnit: this.userData.businessUnit
         }
-        this.caLetterService.getCaLetterList(params).then(data => {
+        this.sessionVariablesService.getCaLetterList(params).then(data => {
             if(data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -171,7 +169,7 @@ class CaLetterController extends ComponentController {
             isNew: true
         }
 
-        this.caLetterService.updateSaveCaLetterRecord(params).then(data => {
+        this.sessionVariablesService.updateSaveCaLetterRecord(params).then(data => {
             if(data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -240,7 +238,7 @@ class CaLetterController extends ComponentController {
             isNew: this.currentSelectedRecord.isNew
         }
 
-        this.caLetterService.updateSaveCaLetterRecord(params).then(data => {
+        this.sessionVariablesService.updateSaveCaLetterRecord(params).then(data => {
             if(data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -251,9 +249,44 @@ class CaLetterController extends ComponentController {
             }
         })
     }
+    confirmVoid() {
+        this.warningMessage = this.vari[0].CONFIRM_VOID_NC;
+        angular.element('#warningVoidYesNo').modal('show');
+    }
+    clickWarningYes() {
+        angular.element('#warningVoidYesNo').modal('hide');
+        //TODO 
+        angular.element('#voidCommentModal').modal('show');
+    }
 
+    clickWarningNo() {
+        angular.element('#warningVoidYesNo').modal('hide');
+    }
+
+    voidCommentCancel() {
+        angular.element('#voidCommentModal').modal('hide');
+        this.query.voidComment = "";
+        this.doVoid();
+    }
+
+    voidCommentOK() {
+        angular.element('#voidCommentModal').modal('hide');
+        this.doVoid()
+    }
     checkShouldPreventStateChange() {
         return this.recordEdited;
+    }
+
+
+    openDepartmentFindForm() {
+        // angular.element('#departmentQuery2').modal('show');
+        // openDepartmentFindForm2(this);
+    }
+    departmentFindFormGridClickOK(selectedRows) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.domain.loginIdQuery.departmentNumber = selectedRows[0].deptNumber;
+        }
+        angular.element('#departmentQuery').modal('hide');
     }
 
     cleanup ( eventType, event ) {
@@ -276,4 +309,4 @@ class CaLetterController extends ComponentController {
     }
 }
 
-export default CaLetterController;
+export default SessionVariablesController;

@@ -5,6 +5,7 @@ import dmEscalationController from '../dmEscalation.controller';
 import GridController from '../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { openDmTypeFindForm } from '../../../common/dmTypeFindForm/dmTypeFindForm.controller.js';
 
 class dmEscalationResultController extends dmEscalationController {
     constructor(dmEscalationResultService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $compile, $timeout) {
@@ -78,53 +79,38 @@ class dmEscalationResultController extends dmEscalationController {
     }
 
     saveEscalationResultData() {
-        let deffered = $.Deferred();
-        this.validateEscalationId(deffered)
-        deffered.then(() => {
-            this.domain.selectedEscalation.whoModified = this.userData.loginId;
-            this.domain.selectedEscalation.dateModified = this.getCurrentDate();
-            this.domain.selectedEscalation.lastEscLoginid = this.lastEscLoginid;
-            this.domain.selectedEscalation.nextEscDate =  this.dateToFrmtDate(this.nextEscDate);
-            let params = {
-                nonconform:  this.domain.selectedEscalation,
-                ncType: this.domain.queriedData.ncType ? this.domain.queriedData.ncType: null,
-                ncnumber: this.domain.queriedData.ncnumber ? this.domain.queriedData.ncnumber: null,
-                nextEscDate: this.nextEscDate ? this.dateToFrmtDate(this.nextEscDate) : null,
-                businessUnit: this.userData.businessUnit,
-                selectedNcStatus: this.domain.queriedData.selectedStatus
+        $log.info("saveEscalationResultData", this.queryData);
+        let params = angular.copy(this.resultObject);
+        var self = this;
+        this.dataService.updateDmVoidDocument(params).then( data=>{
+            $log.info("updateDmVoidDocument - doVoid", data);
+            if ( data.message ) {
+                self.warningMessage = self.getVariMessage(data.message);
+                angular.element('#warningMessNcVoidForm').modal('show');
+            } else {
+                if ( data.success ) {
+                    // self.removeCurrentRecord();
+                    // if (self.domain.currentVoidIndex > -1) {
+                    //     this.navigateToPage("ncvoidlist", null, true);
+                    // } else {
+                    //     this.navigateToPage("ncvoidquery", null, true);
+                    // }
+                    this.$state.go('app.dmescalation.dmescalationresult');
+                }
             }
-            this.dataService.saveEscalationData(params)
-                .then(data => {
-                    $log.info('saveDMescalationData: ', data);
-                    if (data.data.message) {
-                        if( data.data.message= "INVALID_LOGINID"){
-                            this.warningMessage = this.vari[0].INVALID_LOGINID;
-                            angular.element('#dmEscalationWarningModal').modal('show');
-                        }else{
-                            this.warningMessage = data.data.message;
-                            angular.element('#dmEscalationWarningModal').modal('show');
-                        } 
-                    }
-                    else {
-                        this.domain.EscalationList = data.data.ncList;
-                        this.domain.escalationDataEdited = false;
-                        this.domain.disabledNavigationBar = false;
-                    }
-                });
-        })
+        });
     }
 
     
     //Find Form Start
     openLoginIdFindForm() {
-
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this, false);
     }
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
-            this.lastEscLoginid = data[0].loginId;
+            this.resultObject.lastEscLoginid = data[0].loginId;
     }
     //Find Form End
 

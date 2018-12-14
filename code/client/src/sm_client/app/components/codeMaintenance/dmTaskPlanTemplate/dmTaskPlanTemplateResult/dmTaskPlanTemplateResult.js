@@ -10,7 +10,8 @@ import dmtaskplanfindform from '../../../common/dmTaskCodeFindForm/dmTaskCodeFin
 
 let dmtaskplantemplateresult = angular.module( 'dmtaskplantemplateresult', [
     'ui.router',
-    'ui.bootstrap',dmtaskplanfindform.name
+    'ui.bootstrap',
+    dmtaskplanfindform.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

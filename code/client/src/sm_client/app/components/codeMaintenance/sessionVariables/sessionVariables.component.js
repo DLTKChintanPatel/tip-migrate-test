@@ -3,7 +3,7 @@
 import template from './sessionVariables.html!text';
 import controller from './sessionVariables.controller';
 
-let caLetterComponent = function(){
+let sessionVariablesComponent = function(){
 	return {
 		template,
 		controller,
@@ -14,4 +14,4 @@ let caLetterComponent = function(){
 	};
 };
 
-export default caLetterComponent;
+export default sessionVariablesComponent;
