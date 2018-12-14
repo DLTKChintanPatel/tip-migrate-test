@@ -22,7 +22,7 @@
                         <label>{{ vm.vari[0].FORCE_USE_OF_DEFECT_CODE_ON_FAILED_CRITERIA}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.frcDefectCodeFailCrit" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.frcDefectCodeFailCrit" ng-disabled="vm.domain.selectedListRow.allowDefectCode =='F' || !vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                             <option ng-repeat="select in vm.messageTypeArray" value="{{select}}">{{select}}</option>
                         </select>  
                     </div>
@@ -43,7 +43,7 @@
                                 <label>{{ vm.vari[0].USE_PROCESS_CODE_TO_DEFECT_CODE_RELATION}}</label>
                             </div>
                             <div class="col-md-1 col-sm-6 col-xs-6 ">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useProcessToDefect"/>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.allowDefectCode =='F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useProcessToDefect"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -51,7 +51,7 @@
                                 <label>{{ vm.vari[0].USE_DEFECT_LOCATION_TO_DEFECT_CODE_RELATION}}</label>
                             </div>
                             <div class="col-md-1 col-sm-6 col-xs-6 ">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useDefectLocRel"/>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.allowDefectCode =='F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useDefectLocRel"/>
                             </div>
                         </div>
                     </fieldset>

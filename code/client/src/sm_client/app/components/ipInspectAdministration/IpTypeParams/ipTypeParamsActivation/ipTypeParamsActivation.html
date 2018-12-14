@@ -22,7 +22,7 @@
                         <label>{{vm.vari[0].DISPLAY_ORDER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6 ">
-                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeOrder"/>
+                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeOrder"/>
                     </div>
                     <div class="col-md-2 col-sm-3 col-xs-6 ">
                         <label>{{vm.vari[0].ADMINISTRATOR}}</label>
@@ -84,7 +84,7 @@
                                             <label style="float:right">{{vm.vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_FOR_ARTIST_ARTICLE_INSPECTION}}</label>
                                         </div>
                                         <div class="col-md-1 col-sm-2 col-xs-2">
-                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.forceFiIfFirst"/>
+                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.forceFiIfFirst"/>
                                         </div>
                                     </div>
                                     <div class="row  margin-btn-rows">
@@ -92,7 +92,7 @@
                                             <label style="float:right">{{vm.vari[0].ACTIVATE_RESULT_TRACEABILITY_NO_ENTRY_FIELD}}</label>
                                         </div>
                                         <div class="col-md-1 col-sm-2 col-xs-2">
-                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.activateFaiRslt"/>
+                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || (vm.domain.selectedListRow.firstReceipt == 'T' && vm.domain.selectedListRow.faiProcessType == 'S') || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.activateFaiRslt"/>
                                         </div>
                                     </div>
                                     <div class="row  margin-btn-rows">
@@ -100,7 +100,7 @@
                                             <label style="float:right">{{vm.vari[0].PREVENT_FAILED_CRITERIA_FROM_BEING_MARKED_FAI_COMPLETE}}</label>
                                         </div>
                                         <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.prevFailCritFaiComplete"/>
+                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || (vm.domain.selectedListRow.firstReceipt == 'T' && vm.domain.selectedListRow.faiProcessType == 'S') || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.prevFailCritFaiComplete"/>
                                         </div>
                                     </div>
                                     <div class="row  margin-btn-rows">
@@ -108,23 +108,23 @@
                                             <label style="float:right">{{vm.vari[0].ACTIVATE_FAI_DETAIL_BUTTON_ON_THE_IP_INSP_SCREEN}}</label>
                                         </div>
                                         <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.activateFaiButton"/>
+                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || (vm.domain.selectedListRow.firstReceipt == 'T' && vm.domain.selectedListRow.faiProcessType == 'S') || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.activateFaiButton"/>
                                         </div>
                                     </div>
-                                    <div class="row  margin-btn-rows">
+                                    <!-- <div class="row  margin-btn-rows">
                                         <div class="col-md-10 col-sm-10 col-xs-10">
                                             <label style="float:right">{{vm.vari[0].WARN_USER_IF_ARTICLE_INSPECTION_IS_NOT_COMPLETE_WHEN_AN_INSPECTION_IS_BEING_INITIATED}}</label>
                                         </div>
                                         <div class="col-md-1 col-sm-2 col-xs-2 ">
                                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.notifyFai"/>
                                         </div>
-                                    </div>
+                                    </div> -->
                                     <div class="row  margin-btn-rows">
                                         <div class="col-md-10 col-sm-10 col-xs-10 ">
                                             <label style="float:right">{{vm.vari[0].DEFAULT_PASSED_CRITERIA_TO_FAI_COMPLETE}}</label>
                                         </div>
                                         <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defPassCritFaiComplete"/>
+                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' ||   (vm.domain.selectedListRow.firstReceipt == 'T' && vm.domain.selectedListRow.faiProcessType == 'S') || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defPassCritFaiComplete"/>
                                         </div>
                                     </div>
                                     <div class="row  margin-btn-rows">
@@ -132,7 +132,7 @@
                                             <label style="float:right">{{vm.vari[0].DEFAULT_MANUFACTURING_PROCESS_REFERENCE_FIELD_TO_THE_WORK_ORDER_NUMBER}}</label>
                                         </div>
                                         <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultManProcRefToWo"/>
+                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' ||   (vm.domain.selectedListRow.firstReceipt == 'T' && vm.domain.selectedListRow.faiProcessType == 'S') || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultManProcRefToWo"/>
                                         </div>
                                     </div>
                                     <div class="row  margin-btn-rows">
@@ -140,7 +140,7 @@
                                             <label style="float:right">{{vm.vari[0].LOCK_MANUFACTURING_PROCESS_REFERENCE_FIELD}}</label>
                                         </div>
                                         <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.lockManProcRef"/>
+                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F'|| vm.domain.selectedListRow.defaultManProcRefToWo == 'F' ||   (vm.domain.selectedListRow.firstReceipt == 'T' && vm.domain.selectedListRow.faiProcessType == 'S') || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.lockManProcRef"/>
                                         </div>
                                     </div>
                                 </div>
@@ -150,10 +150,10 @@
                                             <fieldset class="scheduler-border">
                                                 <div class="row">
                                                     <div class="col-md-6 col-sm-6 col-xs-12 ">
-                                                        <input type="radio" value="S" ng-model="vm.domain.selectedListRow.faiProcessType" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"><label>{{vm.vari[0].STANDARD}}</label>
+                                                        <input type="radio" value="S" ng-model="vm.domain.selectedListRow.faiProcessType" ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || !vm.domain.setScreenAccess()"><label>{{vm.vari[0].STANDARD}}</label>
                                                     </div>
                                                     <div class="col-md-6 col-sm-6 col-xs-12 ">
-                                                        <input type="radio" value="A" ng-model="vm.domain.selectedListRow.faiProcessType" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"><label>{{vm.vari[0].AS9102}}</label>
+                                                        <input type="radio" value="A" ng-model="vm.domain.selectedListRow.faiProcessType" ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || !vm.domain.setScreenAccess()"><label>{{vm.vari[0].AS9102}}</label>
                                                     </div>
                                                 </div>
                                             </fieldset>
@@ -165,10 +165,10 @@
                                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].FIRST_ARTICLE_INSPECTION}}">{{vm.vari[0].FIRST_ARTICLE_INSPECTION}}</legend>
                                                 <div class="row">
                                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                                        <input type="radio" value="O" ng-model="vm.domain.selectedListRow.firstArticleKeyRel" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"><label>{{vm.vari[0].PART_NUMBER_TO_OPERATION}}</label>
+                                                        <input type="radio" value="O" ng-model="vm.domain.selectedListRow.firstArticleKeyRel" ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || !vm.domain.setScreenAccess()"><label>{{vm.vari[0].PART_NUMBER_TO_OPERATION}}</label>
                                                     </div>
                                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                                        <input type="radio" value="P" ng-model="vm.domain.selectedListRow.firstArticleKeyRel" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"><label>{{vm.vari[0].PART_NUMBER}}</label>
+                                                        <input type="radio" value="P" ng-model="vm.domain.selectedListRow.firstArticleKeyRel" ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || !vm.domain.setScreenAccess()"><label>{{vm.vari[0].PART_NUMBER}}</label>
                                                     </div>
                                                 </div>
                                             </fieldset>
@@ -189,16 +189,16 @@
                                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].LABELS}}">{{vm.vari[0].LABELS}}</legend>
                                     <div class="row">
                                         <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                            <input type="radio" value=""><label>{{vm.vari[0].NO_LABEL_PRINTING}}</label>
+                                            <input type="radio" value="0" ng-model="vm.domain.selectedListRow.labelSn" ng-change="vm.dataChanged()" ><label>{{vm.vari[0].NO_LABEL_PRINTING}}</label>
                                         </div>
                                         <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                            <input type="radio" value=""><label>{{vm.vari[0].ACTIVATE_LABEL_PRINTING}}</label>
+                                            <input type="radio" value="1" ng-model="vm.domain.selectedListRow.labelSn" ng-change="vm.dataChanged()" ><label>{{vm.vari[0].ACTIVATE_LABEL_PRINTING}}</label>
                                         </div>
                                     </div>
                                 </fieldset>
                             </div>
                             <div class="col-md-4 col-sm-6 col-xs-12">
-                                <label>{{vm.vari[0].PROMPT_BEFORE_EACH_LABEL_PRINT}}</label><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.labelPrompt">
+                                <label>{{vm.vari[0].PROMPT_BEFORE_EACH_LABEL_PRINT}}</label><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.selectedListRow.labelSn == 0" ng-model="vm.domain.selectedListRow.labelPrompt">
                             </div>
                         </div>
                         </fieldset>
@@ -218,14 +218,14 @@
                                     </select> 
                                 </div>
                             </div>
-                            <div class="row margin-btn-rows">
+                            <!-- <div class="row margin-btn-rows">
                                 <div class="col-md-9 col-sm-9 col-xs-9">
                                     <label>{{vm.vari[0].ACTIVE_TRANSACTION_TIME_TRACKING_FOR_BEGIN_CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEMS}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-3 col-xs-3">
                                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.activateTimeTrac"/>
                                 </div>
-                            </div>
+                            </div> -->
                         </fieldset>
                     </div>
                 </div>

@@ -283,94 +283,112 @@ class IpTypeParamsController extends ComponentController {
             this.domain.selectedListRow.activateFaiButton = "F";
             this.domain.selectedListRow.activateFaiRslt = "F";
             this.domain.selectedListRow.activateSupersededParts = "F";
-            this.domain.selectedListRow.activateTimeTrac =  "F";
+            this.domain.selectedListRow.activateTimeTrac =  "T";
             this.domain.selectedListRow.addPageFooter =  "F";
             this.domain.selectedListRow.addPageHeader = "F";
-            this.domain.selectedListRow.allowCauseCode = 'P';
-            this.domain.selectedListRow.allowDefectCode = "F";
-            this.domain.selectedListRow.allowModPartRev = "F";
+            this.domain.selectedListRow.allowCauseCode = 'T';
+            this.domain.selectedListRow.allowDefectCode = "T";
+            this.domain.selectedListRow.allowModPartRev = "T";
             this.domain.selectedListRow.allowNcWoMrb = "F";
             this.domain.selectedListRow.alwDtEntOnLot = "F";
+            this.domain.selectedListRow.alwPfEdAftMeas = "P";
             this.domain.selectedListRow.attachmentGrp = 0;
             this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
-            this.domain.selectedListRow.checkForOpenNc = "F";
+            this.domain.selectedListRow.checkForOpenNc = "M";
             this.domain.selectedListRow.checkPartRev = "F";
             this.domain.selectedListRow.commCodeValidate = "F";
             this.domain.selectedListRow.contractValidate = "F";
-            this.domain.selectedListRow.createSnTransRecord = 0;
-            this.domain.selectedListRow.createTraceableTransRecord = "F";
-            this.domain.selectedListRow.createWorkorderTransRecord = "F";
-            this.domain.selectedListRow.critInstHeaderToNc = "F";
-            this.domain.selectedListRow.critInstToNc = "F";
-            this.domain.selectedListRow.critRemrkHeaderToNc = "F";
-            this.domain.selectedListRow.critRmrkToNc = "F";
+            this.domain.selectedListRow.createSnTransRecord = "T";
+            this.domain.selectedListRow.createTraceableTransRecord = "T";
+            this.domain.selectedListRow.createWorkorderTransRecord = "T";
+            this.domain.selectedListRow.critInstHeaderToNc = "T";
+            this.domain.selectedListRow.critInstToNc = "T";
+            this.domain.selectedListRow.critRemrkHeaderToNc = "T";
+            this.domain.selectedListRow.critRmrkToNc = "T";
+            this.domain.selectedListRow.cricAutoSaveFreq = 1;
+            this.domain.selectedListRow.country = "USA";
             this.domain.selectedListRow.defaultManProcRefToWo = "F";
-            this.domain.selectedListRow.defaultReportLayout = "T";
+            this.domain.selectedListRow.defaultReportLayout = "S";
             this.domain.selectedListRow.defPassCritFaiComplete = "F";
-            this.domain.selectedListRow.dispLotNmbrLabl = null;
-            this.domain.selectedListRow.editContract = null;
-            this.domain.selectedListRow.editExpirDate = null;
-            this.domain.selectedListRow.editExpirDate = null;
-            this.domain.selectedListRow.editPn = null;
-            this.domain.selectedListRow.editProject = null;
-            this.domain.selectedListRow.enableConfigUpdate = null;
-            this.domain.selectedListRow.faiProcessType = null;
-            this.domain.selectedListRow.filterOpcodeFindForm = null;
-            this.domain.selectedListRow.firstArticleKeyRel = null;
-            this.domain.selectedListRow.firstReceipt = null;
-            this.domain.selectedListRow.forceFiIfFirst = null;
-            this.domain.selectedListRow.forceWoSn = null;
-            this.domain.selectedListRow.fracasIdValidate = null;
-            this.domain.selectedListRow.frcCmpltLotPop = null;
-            this.domain.selectedListRow.frcDefectCodeFailCrit = null;
-            this.domain.selectedListRow.holdOpenInMrb = null;
-            this.domain.selectedListRow.hostOrderNumValidate = null;
+            this.domain.selectedListRow.dfltCritStatusOnPass = "";
+            this.domain.selectedListRow.dfltCritStatusOnFail = "";
+            this.domain.selectedListRow.dfltNewInspType = "L";
+            this.domain.selectedListRow.dispLotNmbrLabl = "F";//
+            this.domain.selectedListRow.dispIpNcBthHst = "B";
+            this.domain.selectedListRow.editContract = "T";
+            this.domain.selectedListRow.editExpirDate = "F";//
+            this.domain.selectedListRow.editPn = "T";
+            this.domain.selectedListRow.editProject = "T";
+            this.domain.selectedListRow.enableConfigUpdate = "T";
+            this.domain.selectedListRow.faiProcessType = "S";
+            this.domain.selectedListRow.filterOpcodeFindForm = "F";
+            this.domain.selectedListRow.firstArticleKeyRel = "O";
+            this.domain.selectedListRow.firstReceipt = "F";
+            this.domain.selectedListRow.forceFiIfFirst = "F";
+            this.domain.selectedListRow.forceWoSn = "T";
+            this.domain.selectedListRow.fracasIdValidate = "O";
+            this.domain.selectedListRow.frcCmpltLotPop = "F";
+            this.domain.selectedListRow.frcDefectCodeFailCrit = "M";
+            this.domain.selectedListRow.holdOpenInMrb = "F"; //
+            this.domain.selectedListRow.hostOrderNumValidate = "O";
             this.domain.selectedListRow.ipTypePk = 0;
-            this.domain.selectedListRow.labelPrompt = null;
+            this.domain.selectedListRow.labelPrompt = "F";
             this.domain.selectedListRow.labelSn = 0;
-            this.domain.selectedListRow.locationValidate = null;
-            this.domain.selectedListRow.lockInspectedBy = null;
-            this.domain.selectedListRow.lockManProcRef = null;
-            this.domain.selectedListRow.lockProcessCode = null;
-            this.domain.selectedListRow.lockWorkSupervisorFld = null;
-            this.domain.selectedListRow.manPartNumValidate = null;            
-            this.domain.selectedListRow.manProcessRefValidate = null;
-            this.domain.selectedListRow.notifyFai = null;
-            this.domain.selectedListRow.partGroupValidate = null;
-            this.domain.selectedListRow.pcValidate = null;
-            this.domain.selectedListRow.plannerValidate = null;
-            this.domain.selectedListRow.preventCompleteWoNc = null;
-            this.domain.selectedListRow.prmptBfLblPrint = null;
-            this.domain.selectedListRow.productGroupValidate = null;
-            this.domain.selectedListRow.productSubGroupValidate = null;
-            this.domain.selectedListRow.programValidate = null;
-            this.domain.selectedListRow.projectValidate = null;
-            this.domain.selectedListRow.prvntCmpltOnNcr = null;
-            this.domain.selectedListRow.prvntInspCmplt = null;
-            this.domain.selectedListRow.requireSerialMeasurement = null;
-            this.domain.selectedListRow.requireStepOrder = null;
-            this.domain.selectedListRow.requireStepOrderSub = null;
-            this.domain.selectedListRow.reqInspectRemarkAttach = null;
-            this.domain.selectedListRow.rNmbrValidate = null;
-            this.domain.selectedListRow.rStatus = null;
-            this.domain.selectedListRow.salesOrdLineNumValidate = null;
-            this.domain.selectedListRow.salesOrdNumValidate = null;
-            this.domain.selectedListRow.saveNumInIpSpc = null;
-            this.domain.selectedListRow.statusRequried = null;
-            this.domain.selectedListRow.supplierPartNumValidate = null;
+            this.domain.selectedListRow.locationValidate = "O";
+            this.domain.selectedListRow.lockInspectedBy = "F";
+            this.domain.selectedListRow.lockManProcRef = "F";
+            this.domain.selectedListRow.lockProcessCode = "F";
+            this.domain.selectedListRow.lockWorkSupervisorFld = "F";
+            this.domain.selectedListRow.manPartNumValidate = "O";            
+            this.domain.selectedListRow.manProcessRefValidate = "O";
+            this.domain.selectedListRow.notifyFai = "T";
+            this.domain.selectedListRow.partgroupValidate = "O";
+            this.domain.selectedListRow.pcValidate = "O";
+            this.domain.selectedListRow.plannerValidate = "O";
+            this.domain.selectedListRow.preventCompleteWoNc = "T";
+            this.domain.selectedListRow.prmptBfLblPrint = "F";
+            this.domain.selectedListRow.productGroupValidate = "O";
+            this.domain.selectedListRow.productSubGroupValidate = "O";
+            this.domain.selectedListRow.programValidate = "O";
+            this.domain.selectedListRow.projectValidate = "O";
+            this.domain.selectedListRow.prvntCmpltOnNcr = "T";
+            this.domain.selectedListRow.prvntInspCmplt = "T";
+            this.domain.selectedListRow.requireSerialMeasurements = "T";
+            this.domain.selectedListRow.reqResultText = "N";
+            this.domain.selectedListRow.reqPassFail = "M";
+            this.domain.selectedListRow.requireStepOrder = "F";
+            this.domain.selectedListRow.requireStepOrderSub = "F";
+            this.domain.selectedListRow.reqInspectRemarkAttach = "T";
+            this.domain.selectedListRow.rnmbrValidate = "N";
+            this.domain.selectedListRow.rstatus = "A";
+            this.domain.selectedListRow.rStatus = "A";
+            this.domain.selectedListRow.salesOrdLineNumValidate = "O";
+            this.domain.selectedListRow.salesOrdNumValidate = "O";
+            this.domain.selectedListRow.saveNumInIpSpc = "F";
+            this.domain.selectedListRow.statusRequired = "T";
+            this.domain.selectedListRow.specGrpOrd = 1;
+            this.domain.selectedListRow.pgrpGrpOrd = 1;
+            this.domain.selectedListRow.commGrpOrd = 1;
+            this.domain.selectedListRow.processGrpOrd = 1;
+            this.domain.selectedListRow.operationGrpOrd = 1;
+            this.domain.selectedListRow.supplierPartNumValidate = "O";
             this.domain.selectedListRow.typeCode = null;
-            this.domain.selectedListRow.typeLotPopup = null;
-            this.domain.selectedListRow.typeRev = 0;
-            this.domain.selectedListRow.useDefectLocRel = null;
-            this.domain.selectedListRow.useDefIfnoCrit = null;
-            this.domain.selectedListRow.useProcessToDefect = null;
-            this.domain.selectedListRow.useProjectToProgram = null;
-            this.domain.selectedListRow.useSerialFromSn = null;
-            this.domain.selectedListRow.usingNcTrace = null;
-            this.domain.selectedListRow.warnIpCantComplete = null;
-            this.domain.selectedListRow.wdsBarCode = null;
-            this.domain.selectedListRow.workSupervisorValidate = null;
-
+            this.domain.selectedListRow.typeLotPopup = "N";
+            this.domain.selectedListRow.typeRev = 1;
+            this.domain.selectedListRow.useDefectLocRel = "F";
+            this.domain.selectedListRow.useDefIfnoCrit = "T";
+            this.domain.selectedListRow.useProcessToDefect = "F";
+            this.domain.selectedListRow.useProjectToProgram = "F";
+            this.domain.selectedListRow.useSerialFromSn = "T";
+            this.domain.selectedListRow.usingNcTrace = "T";
+            this.domain.selectedListRow.warnIpCantComplete = "T";
+            this.domain.selectedListRow.wdsBarCode = "F";
+            this.domain.selectedListRow.workSupervisorValidate = "O";
+            this.domain.selectedListRow.prevFailCritFaiComplete = "F";
+            this.domain.selectedListRow.noCritCmnt1 = "No Inspection Criteria Exists for this Inspection";
+            this.domain.selectedListRow.noCritCmnt2 = "Please contact your Supervisor";
+            this.domain.selectedListRow.statusRequried = "T";
+            this.domain.selectedListRow.critRmrkHeaderToNc = "T";
             $( "#ipTypeComments" ).html( "" );
             $( "#reportHeaderComments" ).html( "" );
             $( "#reportFooterComments" ).html( "" );
@@ -390,11 +408,39 @@ class IpTypeParamsController extends ComponentController {
                 angular.element( '#ipTypeParamsParentWarningModal' ).modal( 'show' );
             }
             else{
+                this.domain.showIpTypeHistory = true
                 this.domain.ipTypeParamsGridData = data.data.types? data.data.types : []
                 this.domain.selectedListRow = null;
                 this.$state.go( "app.iptypeparams.iptypeparamslist", {},  { "reload": 'app.iptypeparams.iptypeparamslist' } );
             }
         })
+    }
+
+    getHistoryList(){
+        let params = {
+            businessUnit: this.domain.selectedListRow.businessUnit,
+            typeCode: this.domain.selectedListRow.typeCode
+        }
+        this.dataService.getIpTypeHistoryList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message
+                angular.element( '#ipTypeParamsParentWarningModal' ).modal( 'show' );
+            }
+            else{
+                this.domain.showIpTypeHistory = true
+                this.domain.ipTypeParamsGridData = data.data.types? data.data.types : []
+                this.domain.selectedListRow = null;
+                this.$state.go( "app.iptypeparams.iptypeparamslist", {},  { "reload": 'app.iptypeparams.iptypeparamslist' } );
+            }
+        })
+    }
+
+    getIpTypeList(){
+        this.domain.showIpTypeHistory = false;
+        this.domain.selectedListRow = null;
+        this.domain.originalRecord = null;
+        this.domain.ipTypeParamsGridData = [];
+        this.$state.go( "app.iptypeparams.iptypeparamslist", {},  { "reload": 'app.iptypeparams.iptypeparamslist' } );
     }
 
     cleanupHandlerEvent ( eventType, event ) {
