@@ -1,4 +1,4 @@
-// LINT_TAG C03EB266D66CFC2BDB387FFB89F568EE780BB0C60B1FA912478D69B8F7542C3
+// LINT_TAG 8C28D0CE8C363E06F43820EB67029885182C9B11F486D6C9106B33265BD14904
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller'
@@ -28,6 +28,7 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
         $log.info( 'query' );
         let params = angular.copy(this.domain.query);
         params.businessUnit = this.userData.businessUnit;
+        params.sessionDate = params.sessionDate ? this.dateToFrmtDate(params.sessionDate) : null;
         this.spcPastResultsQueryService.getPastResultsList( params )
             .then( data => {
                 $log.info( 'spcPastResultList: ', data );
@@ -35,7 +36,8 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.gridData = data.pastResultList;
+                    this.domain.gridData = data.spcSubgroupList;
+                    this.domain.originalData = angular.copy(data.spcSubgroupList);
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();

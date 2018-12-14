@@ -1,4 +1,4 @@
-// LINT_TAG 2A27A19685BFFE5CB271A0755404A5876E3AB8109F5B1497C1C1205394B417F5
+// LINT_TAG 5BDFC1C2BAD1C90FDF73742BE2237D3F74D228168E6E20B34D8C379BD916AF64
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5077,6 +5077,10 @@ class DataService {
 
     modifyBlankCriteria(params) {
         return this.doPut("ri/modifyBlankCrit", params);
+    }
+
+    listSpcSubgroups(params) {
+        return this.doPut('spc/listSubgroups', params);
     }
 
     static factory($q, $http, restService) {
