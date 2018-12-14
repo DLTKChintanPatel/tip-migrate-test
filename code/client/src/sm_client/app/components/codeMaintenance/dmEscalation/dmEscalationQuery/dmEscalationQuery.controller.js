@@ -151,7 +151,8 @@ class dmEscalationQueryController extends dmEscalationController {
     }
 
     dmTypeFindFormGridClickOK(data) {
-        this.queryData.dmTypeCode = data.dmTypeCode;
+        this.queryData.dmTypeCode = data[0].dmTypeCode;
+        angular.element( '#dmTypeFormQuery' ).modal( 'hide' );
     }
 }
 

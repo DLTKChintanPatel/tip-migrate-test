@@ -100,7 +100,7 @@ class DmTypeFindFormController{
         return columns;
     }
 
-    clickDepartmentOkFunction(){
+    clickDmTypeOkFunction(){
         let dataGrid = getGridInstance(this.departmentListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.dmTypeFindFormGridClickOK(selectedRows)
