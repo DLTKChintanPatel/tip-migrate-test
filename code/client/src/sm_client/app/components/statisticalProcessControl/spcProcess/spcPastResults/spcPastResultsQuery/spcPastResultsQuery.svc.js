@@ -1,4 +1,4 @@
-// LINT_TAG AEE71B22939B597751570FB85A00C169CDA5CBAE06E733D4CE173337E24CDC50
+// LINT_TAG 2D4FC42C8631C9A0A821031E36E86BE7AE97264519485105F1ECC07E4DC68037
 'use strict';
 
 class SpcPastResultsQueryService {
@@ -7,13 +7,7 @@ class SpcPastResultsQueryService {
     }
 
     getPastResultsList(params) {
-        return new Promise((resolve, reject) => {
-            resolve({
-                pastResultList:[
-                {spcPastResults:"sdfsfd"},
-                {spcPastResults:"ABCD"},
-                {spcPastResults:"EFGH"},
-            ]})});
+        return this.dataService.listSpcSubgroups(params).then(result => result.data);
     }
 
     static factory(dataService) {

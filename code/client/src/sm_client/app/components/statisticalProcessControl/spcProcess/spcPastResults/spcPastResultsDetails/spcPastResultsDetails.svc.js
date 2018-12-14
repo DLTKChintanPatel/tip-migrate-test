@@ -1,9 +1,13 @@
-// LINT_TAG E98F072CCBF996547247C518C434F7AC0E0BD179A245FBC12A09E2BEF5E732DE
+// LINT_TAG 7B85E1E7B7F633D013B3ED3C473C5B1CC83C38646E9294C3D51BAF19A8572533
 'use strict';
 
 class SpcPastResultsDetailsService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    listSpcSetups(params) {
+        return this.dataService.listSpcSetups(params).then(result => result.data);
     }
 
     static factory(dataService) {
