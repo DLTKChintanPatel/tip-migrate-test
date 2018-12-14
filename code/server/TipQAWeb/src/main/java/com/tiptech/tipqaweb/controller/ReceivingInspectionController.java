@@ -1,4 +1,4 @@
-// LINT_TAG F902AAF4599AD10B0BD659EA3BA4E104E733F2B181AFC8C88E5CE01FD7C7A8BD
+// LINT_TAG 4AB9B9FF63D858D25AB47C87B4011F12F5286E097041AF33838ED7D5BB09C0EF
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.RIBlankCritInsertRequestDTO;
+import com.tiptech.tipqaservices.dto.RIBlankCritModRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaAuxRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaAuxResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaInsertRequestDTO;
@@ -396,6 +397,24 @@ public class ReceivingInspectionController {
                 response.setMessage("REQUEST_PARAMS_MISSING");
             }
         } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/modifyBlankCrit", method = RequestMethod.PUT)
+    public RICriteriaListResponseDTO modifyBlankCriteria(@RequestBody RIBlankCritModRequestDTO req) {
+        RICriteriaListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.modifyBlankCriteria(req);
+            } else if(req == null) {
+                response = new RICriteriaListResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RICriteriaListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

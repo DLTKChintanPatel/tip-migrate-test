@@ -1,4 +1,4 @@
-// LINT_TAG 47ACBEAEFC22D6F970BE5C2F3EDE6C03A6A36EDAFEE42BA49E77AFF13FC8D77E
+// LINT_TAG 6DB75730B6DE2F7A85973A19DCF52FEDB434702BA2B6DEA7F3D945D281B48DB8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -83,6 +83,7 @@ import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.RIBlankCritInsertRequestDTO;
+import com.tiptech.tipqaservices.dto.RIBlankCritModRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaAuxRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaAuxResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaInsertRequestDTO;
@@ -367,7 +368,7 @@ public class ReceivingInspectionService {
 
     }
 
-    private String getCurrentLevel(String planCode, String busUnit, RiMaster riMaster, RiSetup riSetup) throws Throwable {
+    private String getCurrentLevel(Session session, String planCode, String busUnit, RiMaster riMaster, RiSetup riSetup) throws Throwable {
         String currentLevel = null;
         switch(planCode) {
             case "%":
@@ -376,7 +377,12 @@ public class ReceivingInspectionService {
                 return null;
             case "AUTO":
                 if(riMaster != null) {
-                    RiSampLevel sl = receivingDAO.getRiSampLevel(riMaster.getRiMasterPk(), planCode, busUnit);
+                    RiSampLevel sl = null;
+                    if(session != null) {
+                        sl = receivingDAO.getRiSampLevel(session, riMaster.getRiMasterPk(), planCode, busUnit);
+                    } else {
+                        sl = receivingDAO.getRiSampLevel(riMaster.getRiMasterPk(), planCode, busUnit);
+                    }
                     currentLevel = (sl == null ? null : sl.getCurrLevel());
                 }
                 if(currentLevel == null) {
@@ -385,7 +391,12 @@ public class ReceivingInspectionService {
                 break;
             case "Z14":
                 if(riMaster != null) {
-                    RiSampLevel sl = receivingDAO.getRiSampLevel(riMaster.getRiMasterPk(), planCode, busUnit);
+                    RiSampLevel sl = null;
+                    if(session != null) {
+                        sl = receivingDAO.getRiSampLevel(session, riMaster.getRiMasterPk(), planCode, busUnit);
+                    } else {
+                        sl = receivingDAO.getRiSampLevel(riMaster.getRiMasterPk(), planCode, busUnit);
+                    }
                     currentLevel = (sl == null ? null : sl.getCurrLevel());
                 }
                 if(currentLevel == null) {
@@ -394,7 +405,12 @@ public class ReceivingInspectionService {
                 break;
             case "1916":
                 if(riMaster != null) {
-                    RiSampLevel sl = receivingDAO.getRiSampLevel(riMaster.getRiMasterPk(), planCode, busUnit);
+                    RiSampLevel sl = null;
+                    if(session != null) {
+                        sl = receivingDAO.getRiSampLevel(session, riMaster.getRiMasterPk(), planCode, busUnit);
+                    } else {
+                        sl = receivingDAO.getRiSampLevel(riMaster.getRiMasterPk(), planCode, busUnit);
+                    }
                     currentLevel = (sl == null ? null : sl.getCurrLevel());
                 }
                 if(currentLevel == null) {
@@ -408,7 +424,7 @@ public class ReceivingInspectionService {
         return currentLevel;
     }
 
-    private String getInspectionLevel(String planCode, String currentLevel, String businessUnit, InspectionPlanDTO dto) {
+    private String getInspectionLevel(Session session, String planCode, String currentLevel, String businessUnit, InspectionPlanDTO dto) {
         String inspectLevel = null;
         switch(planCode) {
             case "%":
@@ -419,7 +435,12 @@ public class ReceivingInspectionService {
             // this continues to Z14, as inspection level is set the same
             case "Z14":
                 if(StringUtils.isEmpty(dto.getInspectionLevel())) {
-                    GAutoLevel autoLevel = gAutoLevelDAO.getAutoLevel(currentLevel, businessUnit);
+                    GAutoLevel autoLevel = null;
+                    if (session != null) {
+                        autoLevel = gAutoLevelDAO.getAutoLevel(session, currentLevel, businessUnit);
+                    } else {
+                        autoLevel = gAutoLevelDAO.getAutoLevel(currentLevel, businessUnit);
+                    }
                     inspectLevel = (autoLevel == null ? null : autoLevel.getInspectionLevel());
                 } else {
                     inspectLevel = dto.getInspectionLevel();
@@ -429,7 +450,12 @@ public class ReceivingInspectionService {
                 if(StringUtils.equals(currentLevel, "1916N")) {
                     inspectLevel = dto.getInspectionLevel();
                 } else {
-                    List<GAutoLevel> milLevels = gAutoLevelDAO.get1916Levels(businessUnit);
+                    List<GAutoLevel> milLevels;
+                    if(session != null) {
+                        milLevels = gAutoLevelDAO.get1916Levels(session, businessUnit);
+                    } else {
+                        milLevels = gAutoLevelDAO.get1916Levels(businessUnit);
+                    }
                     // find index of currentLevel
                     int idx = 0;
                     for(idx = 0; idx < milLevels.size(); idx++) {
@@ -453,7 +479,7 @@ public class ReceivingInspectionService {
         return inspectLevel;
     }
 
-    private BigDecimal getAql(String planCode, String currentLevel, String businessUnit, InspectionPlanDTO dto) {
+    private BigDecimal getAql(Session session, String planCode, String currentLevel, String businessUnit, InspectionPlanDTO dto) {
         BigDecimal aql = null;
         switch(planCode) {
             case "%":
@@ -464,7 +490,12 @@ public class ReceivingInspectionService {
             // this continues to Z14, as inspection level is set the same
             case "Z14":
                 if(dto.getAql() == null) {
-                    GAutoLevel autoLevel = gAutoLevelDAO.getAutoLevel(currentLevel, businessUnit);
+                    GAutoLevel autoLevel;
+                    if(session != null) {
+                        autoLevel = gAutoLevelDAO.getAutoLevel(session, currentLevel, businessUnit);
+                    } else {
+                        autoLevel = gAutoLevelDAO.getAutoLevel(currentLevel, businessUnit);
+                    }
                     aql = (autoLevel == null ? null : autoLevel.getAql());
                 } else {
                     aql = dto.getAql();
@@ -479,8 +510,13 @@ public class ReceivingInspectionService {
         return aql;
     }
 
-    private String getSampleLetter(String businessUnit, String inspectLevel, BigDecimal lotQty) {
-        List<GSampleLetters> letList = gSampleLettersDAO.getGSampleLettersList(businessUnit, inspectLevel);
+    private String getSampleLetter(Session session, String businessUnit, String inspectLevel, BigDecimal lotQty) {
+        List<GSampleLetters> letList;
+        if(session != null) {
+            letList = gSampleLettersDAO.getGSampleLettersList(session, businessUnit, inspectLevel);
+        } else {
+            letList = gSampleLettersDAO.getGSampleLettersList(businessUnit, inspectLevel);
+        }
         String letter = null;
         GSampleLetters lastLetter = null;
         for(GSampleLetters item : letList) {
@@ -497,7 +533,7 @@ public class ReceivingInspectionService {
         return letter;
     }
 
-    private BigDecimal getRejectQty(String planCode, String currentLevel, String inspectLevel, BigDecimal aql, String businessUnit, InspectionPlanDTO dto, BigDecimal lotQty) {
+    private BigDecimal getRejectQty(Session session, String planCode, String currentLevel, String inspectLevel, BigDecimal aql, String businessUnit, InspectionPlanDTO dto, BigDecimal lotQty) {
         BigDecimal rejectQty = null;
         String letter = null;
         GAqlSample gas;
@@ -509,13 +545,21 @@ public class ReceivingInspectionService {
                 rejectQty = BigDecimal.ZERO;
                 break;
             case "Z14":
-                letter = getSampleLetter(businessUnit, inspectLevel, lotQty);
-                gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, currentLevel, letter, null);
+                letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
+                if(session != null) {
+                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, aql, currentLevel, letter, null);
+                } else {
+                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, currentLevel, letter, null);
+                }
                 rejectQty = (gas != null ? BigDecimal.valueOf(gas.getRejectQty()) : BigDecimal.ZERO);
                 break;
             case "1916":
-                letter = getSampleLetter(businessUnit, inspectLevel, lotQty);
-                gas = gAqlSampleDAO.getGAqlSample(businessUnit, null, currentLevel, letter, dto.getMeasurementType());
+                letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
+                if(session != null) {
+                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, null, currentLevel, letter, dto.getMeasurementType());
+                } else {
+                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, null, currentLevel, letter, dto.getMeasurementType());
+                }
                 rejectQty = (gas != null ? BigDecimal.valueOf(gas.getRejectQty()) : BigDecimal.ZERO);
                 break;
             default:
@@ -525,7 +569,7 @@ public class ReceivingInspectionService {
         return rejectQty;
     }
 
-    private BigDecimal getSampleSize(String planCode, String currentLevel, String inspectLevel, BigDecimal aql, String businessUnit, InspectionPlanDTO dto, BigDecimal lotQty) {
+    private BigDecimal getSampleSize(Session session, String planCode, String currentLevel, String inspectLevel, BigDecimal aql, String businessUnit, InspectionPlanDTO dto, BigDecimal lotQty) {
         BigDecimal sampleSize = null;
         BigDecimal pq;
         String letter = null;
@@ -539,7 +583,12 @@ public class ReceivingInspectionService {
                 sampleSize = new BigDecimal(dto.getPercentQty());
                 break;
             case "AUTO":
-                GAutoLevel autoLevel = gAutoLevelDAO.getAutoLevel(currentLevel, businessUnit);
+                GAutoLevel autoLevel;
+                if(session != null) {
+                    autoLevel = gAutoLevelDAO.getAutoLevel(session, currentLevel, businessUnit);
+                } else {
+                    autoLevel = gAutoLevelDAO.getAutoLevel(currentLevel, businessUnit);
+                }
                 switch(autoLevel.getPlanCode()) {
                     case "%":
                         pq = new BigDecimal(autoLevel.getPercentQty());
@@ -554,13 +603,21 @@ public class ReceivingInspectionService {
                 }
                 break;
             case "Z14":
-                letter = getSampleLetter(businessUnit, inspectLevel, lotQty);
-                gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, currentLevel, letter, null);
+                letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
+                if(session != null) {
+                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, aql, currentLevel, letter, null);
+                } else {
+                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, currentLevel, letter, null);
+                }
                 sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
             case "1916":
-                letter = getSampleLetter(businessUnit, inspectLevel, lotQty);
-                gas = gAqlSampleDAO.getGAqlSample(businessUnit, null, currentLevel, letter, dto.getMeasurementType());
+                letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
+                if(session != null) {
+                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, null, currentLevel, letter, dto.getMeasurementType());
+                } else {
+                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, null, currentLevel, letter, dto.getMeasurementType());
+                }
                 sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
             default:
@@ -1271,46 +1328,44 @@ public class ReceivingInspectionService {
 
         String businessUnit = riRecord.getBusinessUnit();
 
+        riResult.setCritCode(dto.getCritCode());
+        riResult.setCritRev(dto.getCritRev());
+        riResult.setCritSn(dto.getCritSn());
         riResult.setCritCodeOrder(ordCnt);
         riResult.setBusinessUnit(riRecord.getBusinessUnit());
         riResult.setRisn(riRecord.getRisn());
+        riResult.setOriginatingBusinessUnit(dto.getBusinessUnit());
+        if(StringUtils.isEmpty(riResult.getCritType())) {
+            riResult.setCritType(dto.getCritType());
+        }
+        if(StringUtils.isEmpty(riResult.getIntCritType())){
+            riResult.setIntCritType("N");
+        }
+        riResult.setSkillLevel(dto.getSkillLevel());
+        riResult.setDefectLocation(dto.getDefectLocation());
+        riResult.setPercentQty(dto.getPercentQty());
 
         String planCode = dto.getPlanCode();
+        riResult.setPlanCode(planCode);
 
-        String currentLevel = this.getCurrentLevel(planCode, businessUnit, riMaster, riSetup);
+        String currentLevel = this.getCurrentLevel(session, planCode, businessUnit, riMaster, riSetup);
 
-        String inspectLevel = this.getInspectionLevel(planCode, currentLevel, businessUnit, dto);
+        String inspectLevel = this.getInspectionLevel(session, planCode, currentLevel, businessUnit, dto);
         riResult.setInspectionLevel(inspectLevel);
 
-        BigDecimal aql = this.getAql(planCode, currentLevel, businessUnit, dto);
+        BigDecimal aql = this.getAql(session, planCode, currentLevel, businessUnit, dto);
         riResult.setAql(aql);
 
-        BigDecimal sampleSize = this.getSampleSize(planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
+        BigDecimal sampleSize = this.getSampleSize(session, planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
         riResult.setSampleSize(sampleSize);
 
-        BigDecimal rejectQty = this.getRejectQty(planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
+        BigDecimal rejectQty = this.getRejectQty(session, planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
         riResult.setRejectQty(rejectQty);
-
+        
         if(session != null) {
-            Transaction tx = null;
-            try {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
-
-                receivingDAO.saveRiResult(session, riResult);
-
-                getNumResults(session, numList, riResult, dto, transactList);
-
-                tx.commit();
-            } catch (Throwable e) {
-                if(tx != null) {
-                    tx.rollback();
-                }
-                throw (e);
-            }
-        } else {
-            getNumResults(null, numList, riResult, dto, transactList);
-        }
+            receivingDAO.saveRiResult(session, riResult);
+        } 
+        getNumResults(session, numList, riResult, dto, transactList);
     }
 
     public RICriteriaListResponseDTO getRiCriteriaList(RICriteriaRequestDTO req) throws Throwable {
@@ -1510,6 +1565,7 @@ public class ReceivingInspectionService {
                     critRec.setFindingCode(numRes.getFindingCode());
                     critRec.setRiNumResultPk(numRes.getRiNumResultPk());
                     critRec.setNumCritType(numRes.getCritType());
+                    critRec.setCritDesc(dto.getCritDesc());
 
                     recList.add(critRec);
                 }
@@ -3114,6 +3170,51 @@ public class ReceivingInspectionService {
 
         return response;
     }
+    
+    public RICriteriaListResponseDTO modifyBlankCriteria(RIBlankCritModRequestDTO req) throws Throwable {
+        RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
+        RiResult riResult = null;
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+        
+            riResult = receivingDAO.getRiResult(session, req.getRiResultPk());
+            if(!"X".equals(riResult.getCritType())) {
+                response.setMessage("NOT_BLANK_CRITERIA");
+                return response;
+            }
+            
+            if(StringUtils.isNotEmpty(req.getBlankCritDesc())) {
+                riResult.setBlankCritDesc(req.getBlankCritDesc());
+            }
+            
+            if(req.isBlankInstChanged()){
+                long existMtsn = (riResult.getBlankInstMtsn() != null ? riResult.getBlankInstMtsn() : 0);
+                long mtsn = memosDAO.updateMemo(session, "RI", req.getBlankInstText(), req.getBusinessUnit(), existMtsn);
+                riResult.setBlankInstMtsn(mtsn);
+            }
+            if(req.getInstAttachmentGrp() > 0){
+                riResult.setInstAttachmentGrp(req.getInstAttachmentGrp());
+            }
+            tx.commit();
+            
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw (e);
+        }
+        RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
+        PropertyHelper.copyProperties(riResult, dto);
+        dto.setInstMtsn(riResult.getBlankInstMtsn());
+        dto.setCritDesc(riResult.getBlankCritDesc());
+        List<RICriteriaRecordDTO> list = new ArrayList<>();
+        list.add(dto);
+        
+        response.setRiCriteriaRecords(list);
+        return response;
+    }
 
     public RICriteriaListResponseDTO addBlankCriteria(RIBlankCritInsertRequestDTO req) throws Throwable {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
@@ -3185,7 +3286,8 @@ public class ReceivingInspectionService {
         long ordCnt = receivingDAO.getMaxCritCodeOrder(req.getRisn(), req.getBusinessUnit()) + 10;
 
         InspectionPlanDTO dto = new InspectionPlanDTO();
-        PropertyHelper.copyProperties(req.getCommonCriteria(), dto);
+        RiCommCrit newCrit = req.getCommonCriteria();
+        PropertyHelper.copyProperties(newCrit, dto, PropertyHelper.getNullPropertyNames(newCrit));
         dto.setCritType("I");
 
         // get riSetup
@@ -3199,15 +3301,23 @@ public class ReceivingInspectionService {
         List<RICriteriaRecordDTO> recList = new ArrayList<>();
 
         RiResult riResult = new RiResult();
+        riResult.setFaiComplete("F");
+        riResult.setIntCritType("N");
+        riResult.setResultAttachmentGrp(0L);
+        riResult.setRevision(1L);
+        riResult.setCritType("I");
         List<RiNumResult> numList = new ArrayList<>();
 
         Transaction tx = null;
         try(Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            
             addCriteriaRows(session, riResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList);
+            
             tx.commit();
         } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
             if(tx != null) {
                 tx.rollback();
             }
@@ -3233,6 +3343,7 @@ public class ReceivingInspectionService {
             critRec.setFindingCode(numRes.getFindingCode());
             critRec.setRiNumResultPk(numRes.getRiNumResultPk());
             critRec.setNumCritType(numRes.getCritType());
+            critRec.setCritDesc(dto.getCritDesc());
 
             recList.add(critRec);
         }

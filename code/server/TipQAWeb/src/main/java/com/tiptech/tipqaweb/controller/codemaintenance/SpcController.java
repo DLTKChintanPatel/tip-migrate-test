@@ -1,4 +1,4 @@
-// LINT_TAG 940DC43BFB86A62F4171AAFC58F373B91FA1781A067A080CA991CBA44938B78A
+// LINT_TAG 1B2A4E1A011C01EDE0F30B7A88BDBA4DF00A18BED578BAB8CB335854DE8BBE4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,12 +11,26 @@ import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcMachineListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcCriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcCriteriaUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcCriteriaUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcMachineUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcMachineUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcNumResultListRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcNumResultListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcNumResultRegisterRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcNumResultRegisterResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionListRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
 import com.tiptech.tipqaservices.service.SpcService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -112,6 +126,118 @@ public class SpcController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/spc/listSubgroups", method = RequestMethod.PUT)
+    public SpcSubgroupListResponseDTO listSubgroups(@RequestBody SpcSubgroupListRequestDTO req) {
+        SpcSubgroupListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = spcService.listSubgroups(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SpcSubgroupListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/spc/listCriteria", method = RequestMethod.PUT)
+    public SpcCriteriaListResponseDTO listCriteria(@RequestBody SpcCriteriaListRequestDTO req) {
+        SpcCriteriaListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = spcService.listCriteria(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SpcCriteriaListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/spc/listSessions", method = RequestMethod.PUT)
+    public SpcSessionListResponseDTO listSessions(@RequestBody SpcSessionListRequestDTO req) {
+        SpcSessionListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = spcService.listSessions(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SpcSessionListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/spc/listNumResults", method = RequestMethod.PUT)
+    public SpcNumResultListResponseDTO listNumResults(@RequestBody SpcNumResultListRequestDTO req) {
+        SpcNumResultListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = spcService.listNumResults(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SpcNumResultListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/spc/updateSaveCriteria", method = RequestMethod.PUT)
+    public SpcCriteriaUpdateResponseDTO updateSaveCriteria(@RequestBody SpcCriteriaUpdateRequestDTO req) {
+        SpcCriteriaUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = spcService.updateSaveCriteria(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SpcCriteriaUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/spc/updateSaveSession", method = RequestMethod.PUT)
+    public SpcSessionUpdateResponseDTO updateSaveSession(@RequestBody SpcSessionUpdateRequestDTO req) {
+        SpcSessionUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = spcService.updateSaveSession(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SpcSessionUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/spc/registerNumResult", method = RequestMethod.PUT)
+    public SpcNumResultRegisterResponseDTO registerNumResult(@RequestBody SpcNumResultRegisterRequestDTO req) {
+        SpcNumResultRegisterResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = spcService.registerNumResult(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SpcNumResultRegisterResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

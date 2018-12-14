@@ -1,4 +1,4 @@
-// LINT_TAG 6C2C9F35E5D6768110D6F7264A3BC756CA3A7779864847622A79E98172E6E8A1
+// LINT_TAG DCA21B098A9380EA46C3039A165E26AABD86AFD80CBB75B10BE1185731572865
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
@@ -78,8 +78,16 @@ public class RiToolUsageDAO extends BaseDAO {
         }
         return critList.get(0);
     }
-
+    
+    @Transactional
     public RiResultToolUsage saveTool(RiResultToolUsage riResultToolUsage) throws Exception {
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        return saveTool(session, riResultToolUsage);
+    }
+
+    public RiResultToolUsage saveTool(Session session, RiResultToolUsage riResultToolUsage) throws Exception {
 
         RiResultToolUsageHist riResultToolUsageHist = new RiResultToolUsageHist();
         BeanUtils.copyProperties(riResultToolUsageHist, riResultToolUsage);
@@ -94,24 +102,9 @@ public class RiToolUsageDAO extends BaseDAO {
         nextId = getNext("RI_RESULT_TOOL_USAGE_HIST", riResultToolUsage.getBusinessUnit(), "USAGE_SN");
         riResultToolUsageHist.setUsageSn(nextId.getNextId());
 
-        Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+        session.saveOrUpdate(riResultToolUsage);
+        session.save(riResultToolUsageHist);
 
-            session.saveOrUpdate(riResultToolUsage);
-            session.save(riResultToolUsageHist);
-
-            tx.commit();
-
-            riResultToolUsage = getRiResultToolUsage(riResultToolUsage.getUsageSn(), riResultToolUsage.getBusinessUnit());  //return back record with PK.
-
-        } catch (Exception e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        }
         return riResultToolUsage;
     }
 

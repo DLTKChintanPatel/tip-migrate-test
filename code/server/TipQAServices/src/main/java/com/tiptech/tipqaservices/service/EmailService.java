@@ -1,4 +1,4 @@
-// LINT_TAG EA63358E28AE5E66B6C443023D4FAF49CFE59EAE6D2E7A85C3C28E5B6880D3BB
+// LINT_TAG 3EE6553F41642A9F7F27A2552A65C95EE3A5895C7FEA764CCD44C57C280513C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -434,59 +435,59 @@ public class EmailService {
         
         sb.append(" )  on ");
         sb.append(dateUtils.getCurrentDBDate().toString());
-        sb.append(": ");
+        sb.append(":\n");
         
-        String[] events = status.split(" ");
-        
-        for(int i = 0; i < events.length; i++) {
-            if("WECO_1_OUTSIDE_ZONE_A".equals(events[i])) {
-                sb.append("1 point outside Zone A");
-                break;
-            }
+        List<String> events = Arrays.asList(status.split(" "));
+
+        if (events.contains("XBAR_WECO_1_OUTSIDE_ZONE_A")) {
+            sb.append("1 X bar subgroup outside Zone A\n");
         }
-        for(int i = 0; i < events.length; i++) {
-            if("WECO_2_OF_3_SUCC_IN_ZONE_A".equals(events[i])) {
-                sb.append("2 out of 3 successive points in or beyond Zone A");
-                break;
-            }
+        if (events.contains("XBAR_WECO_2_OF_3_SUCC_IN_ZONE_A")) {
+            sb.append("2 out of 3 successive X bar subgroups in or beyond Zone A\n");
         }
-        for(int i = 0; i < events.length; i++) {
-            if("WECO_4_OF_5_SUCC_IN_ZONE_B".equals(events[i])) {
-                sb.append("4 out of 5 successive points in or beyond Zone B");
-                break;
-            }
+        if (events.contains("XBAR_WECO_4_OF_5_SUCC_IN_ZONE_B")) {
+            sb.append("4 out of 5 successive X bar subgroups in or beyond Zone B\n");
         }
-        for(int i = 0; i < events.length; i++) {
-            if("WECO_8_SUCC_IN_ZONE_C".equals(events[i])) {
-                sb.append("8 successive points on one side of Zone C");
-                break;
-            }
+        if (events.contains("XBAR_WECO_8_SUCC_IN_ZONE_C")) {
+            sb.append("8 successive X bar subgroups on one side of Zone C\n");
         }
-        for(int i = 0; i < events.length; i++) {
-            if("WECO_6_CONS_TREND".equals(events[i])) {
-                sb.append("6 consecutive points trending up or down");
-                break;
-            }
+        if (events.contains("XBAR_WECO_6_CONS_TREND")) {
+            sb.append("6 consecutive X bar subgroups trending up or down\n");
         }
-        for(int i = 0; i < events.length; i++) {
-            if("WECO_14_CONS_ALT".equals(events[i])) {
-                sb.append("14 consecutive points on alternating sides");
-                break;
-            }
+        if (events.contains("XBAR_WECO_14_CONS_ALT")) {
+            sb.append("14 consecutive X bar subgroups on alternating sides\n");
         }
-        for(int i = 0; i < events.length; i++) {
-            if("WECO_8_CONS_NOT_IN_ZONE_C".equals(events[i])) {
-                sb.append("8 consecutive points not in Zone C");
-                break;
-            }
+        if (events.contains("XBAR_WECO_8_CONS_NOT_IN_ZONE_C")) {
+            sb.append("8 consecutive X bar subgroups not in Zone C\n");
         }
-        for(int i = 0; i < events.length; i++) {
-            if("WECO_15_CONS_IN_ZONE_C".equals(events[i])) {
-                sb.append("15 consecutive points in Zone C");
-                break;
-            }
+        if (events.contains("XBAR_WECO_15_CONS_IN_ZONE_C")) {
+            sb.append("15 consecutive X bar subgroups in Zone C\n");
         }
-        
+        if (events.contains("RANGE_WECO_1_OUTSIDE_ZONE_A")) {
+            sb.append("1 range subgroup outside Zone A\n");
+        }
+        if (events.contains("RANGE_WECO_2_OF_3_SUCC_IN_ZONE_A")) {
+            sb.append("2 out of 3 successive range subgroups in or beyond Zone A\n");
+        }
+        if (events.contains("RANGE_WECO_4_OF_5_SUCC_IN_ZONE_B")) {
+            sb.append("4 out of 5 successive range subgroups in or beyond Zone B\n");
+        }
+        if (events.contains("RANGE_WECO_8_SUCC_IN_ZONE_C")) {
+            sb.append("8 successive range subgroups on one side of Zone C\n");
+        }
+        if (events.contains("RANGE_WECO_6_CONS_TREND")) {
+            sb.append("6 consecutive range subgroups trending up or down\n");
+        }
+        if (events.contains("RANGE_WECO_14_CONS_ALT")) {
+            sb.append("14 consecutive range subgroups on alternating sides\n");
+        }
+        if (events.contains("RANGE_WECO_8_CONS_NOT_IN_ZONE_C")) {
+            sb.append("8 consecutive range subgroups not in Zone C\n");
+        }
+        if (events.contains("RANGE_WECO_15_CONS_IN_ZONE_C")) {
+            sb.append("15 consecutive range subgroups in Zone C\n");
+        }
+
         return sb.toString();
     }
 }

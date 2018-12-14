@@ -1,4 +1,4 @@
-// LINT_TAG 240D7182163337FCB51F575002CB88BB4C9D18A37D73F94C8F5234A902D971E6
+// LINT_TAG 4B2899408D32820E480C2E9CECA4D98ADFE41B5E41836E96C75B22CCD98FB0C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -309,7 +309,7 @@ public class InspectionPlanDTO extends BaseDTO {
         return businessUnit;
     }
 
-    public void setBusinessUnit(String bBusinessUnit) {
+    public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
 

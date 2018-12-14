@@ -1,4 +1,4 @@
-// LINT_TAG 7DA6F706A1F5C166D42338DE5AEA0699C45B2D85BE96631D923DEDCBC77B1B17
+// LINT_TAG 91D5522D85CB153113D017972604CDEFB606A09D17E1E297FC07D388B406C2B0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -10,11 +10,11 @@ package com.tiptech.tipqadatamodel.domain;
 public class GSampleLetters  extends DomainBase {
 
 
-     private long GSampleLettersPk;
+     private long gSampleLettersPk;
      private String inspectionLevel;
      private String codeLetter;
      private Long lotSize;
-     private String RStatus;
+     private String rStatus;
      private String businessUnit;
      private String tipDefault;
 
@@ -22,29 +22,29 @@ public class GSampleLetters  extends DomainBase {
     }
 
 	
-    public GSampleLetters(long GSampleLettersPk, String inspectionLevel, String RStatus, String businessUnit, String tipDefault) {
-        this.GSampleLettersPk = GSampleLettersPk;
+    public GSampleLetters(long gSampleLettersPk, String inspectionLevel, String rStatus, String businessUnit, String tipDefault) {
+        this.gSampleLettersPk = gSampleLettersPk;
         this.inspectionLevel = inspectionLevel;
-        this.RStatus = RStatus;
+        this.rStatus = rStatus;
         this.businessUnit = businessUnit;
         this.tipDefault = tipDefault;
     }
-    public GSampleLetters(long GSampleLettersPk, String inspectionLevel, String codeLetter, Long lotSize, String RStatus, String businessUnit, String tipDefault) {
-       this.GSampleLettersPk = GSampleLettersPk;
+    public GSampleLetters(long gSampleLettersPk, String inspectionLevel, String codeLetter, Long lotSize, String rStatus, String businessUnit, String tipDefault) {
+       this.gSampleLettersPk = gSampleLettersPk;
        this.inspectionLevel = inspectionLevel;
        this.codeLetter = codeLetter;
        this.lotSize = lotSize;
-       this.RStatus = RStatus;
+       this.rStatus = rStatus;
        this.businessUnit = businessUnit;
        this.tipDefault = tipDefault;
     }
    
-    public long getGSampleLettersPk() {
-        return this.GSampleLettersPk;
+    public long getgSampleLettersPk() {
+        return this.gSampleLettersPk;
     }
     
-    public void setGSampleLettersPk(long GSampleLettersPk) {
-        this.GSampleLettersPk = GSampleLettersPk;
+    public void setgSampleLettersPk(long gSampleLettersPk) {
+        this.gSampleLettersPk = gSampleLettersPk;
     }
     public String getInspectionLevel() {
         return this.inspectionLevel;
@@ -67,13 +67,14 @@ public class GSampleLetters  extends DomainBase {
     public void setLotSize(Long lotSize) {
         this.lotSize = lotSize;
     }
-    public String getRStatus() {
-        return this.RStatus;
+    public String getrStatus() {
+        return this.rStatus;
     }
     
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
+    
     public String getBusinessUnit() {
         return this.businessUnit;
     }

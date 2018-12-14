@@ -1,4 +1,4 @@
-// LINT_TAG ED75B9EA88E2E247414B81B5331980F8838DE63DA50491C8CDD07C42A234EB57
+// LINT_TAG 6A257F0335BFF6569528ED1A3B49731685D8DB5082311AA2AD1876E9D5AE9226
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,7 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "SpcMachineDAO")
 @Transactional
-public class SpcMachineDAO {
+public class SpcMachineDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;    
     
