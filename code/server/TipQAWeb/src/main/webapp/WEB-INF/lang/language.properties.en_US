@@ -6378,7 +6378,7 @@ DATE_ROUTING_REVISED = Date Routing Revised
 WORK_ORDER_PRIORITY = Work Order Priority 
 WORK_ORDER_OFFSET = Work Order Offset
 ALW_CUR_INTR_CHK_SCR = Allow Current Interval to be Updated from the Check in Screen
-ALW_CUR_INTR_PM_SCR =_Allow Current Interval to be Updated from the PM Results Screen
+ALW_CUR_INTR_PM_SCR = Allow Current Interval to be Updated from the PM Results Screen
 ENTER_CATEGORY_CODE =  Please enter a Category Code before continuing.
 ENTER_CLASSIFICATION =  Please enter a Classification Code before continuing.DM_ESCALATION = DM Escalation
 ALLOW_DM_CATEGORY_DROPDOWN_SELECTION = Allow DM Categofy dropdown selection
@@ -6435,3 +6435,7 @@ RECORD_UPDATED_SUCCESSFULLY = Record has been updated successfully.
 APPROVAL_NOTIFICATION = Approval/Notification
 REVISED_DATE = Revised Date
 ORIGINATING_BUSINESS_UNIT = Orginating Business Unit
+CALIBRATION = Calibration 
+PREVENTIVE_MAINTENANCE = Preventive Maintenance
+PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION = Prevent Record Tool Use / Standard Tool on Inspections
+TRANS_OUT_TRANSACTION = Transfer Out Transactions

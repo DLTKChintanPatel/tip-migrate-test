@@ -1396,10 +1396,9 @@ public class CommonCodeMaintService {
         } else {
             
             if (req.isIsNew()) {
-                gtStatus = new GtStatus(0,req.getGtStatusCode(),req.getStatusDesc(),req.getPreventModUsage(),
-                        req.getBusinessUnit(), req.getPreventTransChkOut(),
-                        req.getRecalcCalDueChkOutEmp(),req.getRecalcCalDueChkOutSup(),
-                        req.getRecalcCalDueTransOut(),req.getStatus());
+                gtStatus = new GtStatus();
+                PropertyHelper.copyProperties(req, gtStatus);
+                gtStatus.setRStatus("A");
                 gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
                 
             } else {
