@@ -35,8 +35,8 @@
         <comment>Step order of SPC_CRITERIA_EXT_HIST row</comment>
       </column>
     </property>
-    <property name="subStepOrder" type="java.lang.Long">
-      <column name="SUB_STEP_ORDER" precision="10" scale="0">
+    <property name="stepOrderSub" type="java.lang.Long">
+      <column name="STEP_ORDER_SUB" precision="10" scale="0">
         <comment>Sub step order of SPC_CRITERIA_EXT_HIST row</comment>
       </column>
     </property>

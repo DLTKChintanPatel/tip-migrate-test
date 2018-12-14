@@ -1,4 +1,4 @@
-// LINT_TAG 1F4ACB7585CC3F2F16A1FE00F51180DCC73FC8945B0B5228DE565CBC07E6C96
+// LINT_TAG 39A630E33064604A7DD63708D01793CC046EB2E6BE4CF795420CF05963F97CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerParts;
 import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
@@ -16,6 +17,9 @@ import com.tiptech.tipqadatamodel.dto.FindFormCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -158,7 +162,34 @@ public class CustomerDAO {
         GCustomer customerRecord = (GCustomer) ca.uniqueResult();
         return customerRecord;
     }
+    
+    public ChCustomerType getCustomerType(String customerType, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChCustomerType> criteria = builder.createQuery(ChCustomerType.class);
+        Root<ChCustomerType> root = criteria.from(ChCustomerType.class);
+        criteria.select(root).where(
+            builder.equal(root.get("customerType"), customerType),
+            builder.in(root.get("businessUnit")).value(buList)
+        );
+        ChCustomerType chCustomerType = session.createQuery(criteria).uniqueResult();
+        return chCustomerType;
+    }
 
+    public List<ChCustomerType> getCustomerType(List<String> businessUnits, String RStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChCustomerType> criteria = builder.createQuery(ChCustomerType.class);
+        Root<ChCustomerType> root = criteria.from(ChCustomerType.class);
+        criteria.select(root).where(
+            builder.in(root.get("businessUnit")).value(businessUnits),
+            builder.equal(root.get("RStatus"), RStatus)
+        );
+        List<ChCustomerType> customerTypeList = session.createQuery(criteria).getResultList();
+        return customerTypeList;
+    } 
+    
+    
     public List<GCustomer> getCustomerInfo(CustomerMasterQueryRequestDTO req, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GCustomer.class);

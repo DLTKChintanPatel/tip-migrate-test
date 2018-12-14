@@ -6629,4 +6629,5 @@ VALIDATE_THAT_THE_OPERATION_CODE_STEP_ORDER_ENTERED_DURING_THE_INSPECTION_EXIST_
 REQUIRE_STEP_ORDER = Require Step Order
 REQUIRE_SUB_STEP_ORDER = Require Sub Step Order
 FILTER_THE_OPERATION_CODE_FIND_FORM_BASED_ON_ROUTING_WHEN_CREATING_AN_INSPECTION = Filter the Operation Code Find Form Based on Routing When Creating an Inspection
-OPERATIONS_ROUTINGS = Opeartions / Routings
+OPERATIONS_ROUTINGS = Opeartions / RoutingsNOT_BLANK_CRITERIA = Result provided is not a "Blank" criteria.
+NO_SPC_SETUP_AVAILABLE = No SPC Setup is available
