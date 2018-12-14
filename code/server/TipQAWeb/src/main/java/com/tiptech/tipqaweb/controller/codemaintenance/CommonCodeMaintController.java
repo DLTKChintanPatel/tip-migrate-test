@@ -1904,7 +1904,7 @@ public class CommonCodeMaintController {
     public GProjectProgramRelResponseDTO saveorUpdateProgramCodeRelation(@RequestBody GProjectProgramRelRequestDTO req){
         GProjectProgramRelResponseDTO responseDTO = null;
         try{
-            responseDTO =commonCodeMaintService.saveOrUpdateGetprgrmRelation(req);
+            responseDTO =commonCodeMaintService.saveOrUpdateProgramtoNotificationRelation(req);
         }catch(Exception e){
             logger.error(e.getMessage(), e);
             responseDTO = new GProjectProgramRelResponseDTO();
@@ -1918,7 +1918,7 @@ public class CommonCodeMaintController {
     public GtCommToCritResponseListDTO saveandUpdate(@RequestBody GtCommToCritRequestListDTO req){
         GtCommToCritResponseListDTO response = null;
         try{
-          response =   commonCodeMaintService.saveAndUpdateProceduretoCommonRelation(req);
+          response =   commonCodeMaintService.saveOrUpdateProceduretoCommonRelation(req);
         }catch(Exception e){
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

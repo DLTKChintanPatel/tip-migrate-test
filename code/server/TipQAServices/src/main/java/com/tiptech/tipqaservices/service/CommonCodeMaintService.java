@@ -2191,9 +2191,9 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtIndustrialSecClass gtIndustrialSecClass = null;
         if("I".equals(req.getStatus()))
-        gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"A", businessUnits);
+        gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"A", businessUnits);
         else if("A".equals(req.getStatus()))
-        gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"I", businessUnits);
+        gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(),"I", businessUnits);
         
         if (gtIndustrialSecClass != null) {
             gtIndustrialSecClass.setRStatus(req.getStatus()); 
@@ -2410,7 +2410,7 @@ public class CommonCodeMaintService {
         return responseDTOList;
         
     }
-    public GProjectProgramRelResponseDTO saveOrUpdateGetprgrmRelation(GProjectProgramRelRequestDTO req) throws Exception{
+    public GProjectProgramRelResponseDTO saveOrUpdateProgramtoNotificationRelation(GProjectProgramRelRequestDTO req) throws Exception{
         GProjectProgramRelResponseDTO responseDTO = new GProjectProgramRelResponseDTO();
         GProjectProgramRel gProjectProgram = null;
         List<String> bussinessUnit = businessUnitService.getChildBusinessUnits(req.getBusinessUnit());
@@ -2437,22 +2437,22 @@ public class CommonCodeMaintService {
             responseDTO.setProject(gProjectProgram.getProject());
             
         }
-        
-        
         return responseDTO;
         
     }
-    public GtCommToCritResponseListDTO saveAndUpdateProceduretoCommonRelation(GtCommToCritRequestListDTO req) throws Exception{
+    //----------------------------------->//redundant code
+    
+    public GtCommToCritResponseListDTO saveOrUpdateProceduretoCommonRelation(GtCommToCritRequestListDTO req) throws Exception{
      GtCommToCritResponseDTO response = new GtCommToCritResponseDTO();
-       GtCommToCritResponseListDTO responseList = new GtCommToCritResponseListDTO();
+     GtCommToCritResponseListDTO responseList = new GtCommToCritResponseListDTO();
       GtCommToCrit gtCommmtoCrit = null;
       List<String> bussinessUnit = businessUnitService.getChildBusinessUnits(req.getBusinessUnit());
-      gtCommmtoCrit = gtCommToCritandComcodeDAO.getCommonRelation(req.getCommRefNum(), bussinessUnit);
+      gtCommmtoCrit = gtCommToCritDAO.getCommonRelation(req.getCommRefNum(), bussinessUnit);
     
       for(GtCommToCritRequestDTO list : req.getGtCommtoCritRequest()){
         list.setCommRefNum(req.getCommRefNum());
         PropertyHelper.copyProperties(list, gtCommmtoCrit);
-        gtCommToCritandComcodeDAO.saveOrUpdateCommonRelation(gtCommmtoCrit, true);
+        gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommmtoCrit, true);
     }
       
         return null;
