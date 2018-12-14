@@ -185,6 +185,7 @@ import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
+import com.tiptech.tipqaservices.dto.IpTypeBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
@@ -195,6 +196,7 @@ import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
 import org.apache.logging.log4j.LogManager;
@@ -2018,5 +2020,18 @@ public class CommonCodeMaintController {
         return response;
     }
 
+    @RequestMapping(value = "/cm/validateIpTypeExist", method = RequestMethod.PUT)
+    public  ValudateIpTypeResponseDTO validateIpTypeRecordExist(@RequestBody IpTypeBaseRequestDTO request) {
+         ValudateIpTypeResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.validateIpTypeExist(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  ValudateIpTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
 }

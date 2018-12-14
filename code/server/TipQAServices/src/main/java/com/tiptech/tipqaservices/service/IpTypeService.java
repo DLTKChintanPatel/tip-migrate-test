@@ -70,31 +70,12 @@ public class IpTypeService {
             ipType = new IpType();
         }
         else if(request.isIsCreating()){
-//            if(!request.isIsReactivating()){
-                ipType = ipTypeDAO.getIpTypeRecord(requestData.getTypeCode(),requestData.getBusinessUnit());
-                if(!isNull(ipType)){
-                    request.setMessage("ACTIVE_IP_TYPE_EXIST");
-                    request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return request;
-                }
-//                else{
-//                    maxRevCritHist = riCommCritDAO.getRiCommonCriteriaHistRecord(requestData.getCritCode(), requestData.getBusinessUnit());
-//                    if(!isNull(maxRevCritHist)){
-//                        request.setMessage("DEACTIVE_RI_COMM_CRIT_EXIST"); 
-//                        request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-////                        org.springframework.beans.BeanUtils.copyProperties(maxRevCritHist, riCriteria, PropertyHelper.getNullPropertyNames(maxRevCritHist));
-////                        request.setCritRecord(riCriteria);
-//                        return request;
-//                    }
-//                }
-//            }
-//            else{
-//                maxRevCritHist = riCommCritDAO.getRiCommonCriteriaHistRecord(requestData.getCritCode(), requestData.getBusinessUnit());
-//                if(request.getUseHistory()){ 
-//                    org.springframework.beans.BeanUtils.copyProperties(maxRevCritHist, requestData, PropertyHelper.getNullPropertyNames(maxRevCritHist));
-//                }
-            
-
+            ipType = ipTypeDAO.getIpTypeRecord(requestData.getTypeCode(),requestData.getBusinessUnit());
+            if(!isNull(ipType)){
+                request.setMessage("ACTIVE_IP_TYPE_EXIST");
+                request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return request;
+            }
             ipType = new IpType();
         }
         
@@ -123,14 +104,14 @@ public class IpTypeService {
             
             ipType.setRevisionDate(dateUtil.getCurrentDBDate());
             ipType.setRevisedBy(userInfo.getLoginId());
-            if(request.isIsCreating() ){ //|| request.isIsReactivating()
-//                if(request.isIsReactivating()){
-//                    riCriteria.setCritRev(maxRevCritHist.getCritRev() + 1);
-//                }
-//                else{
+            if(request.isIsCreating() || request.isIsReactivating()){ //
+                if(request.isIsReactivating()){
+                    ipType.setTypeRev(ipType.getTypeRev() + 1);
+                }
+                else{
                     ipType.setTypeRev(new Long(1));
-                    ipType.setRStatus("A");
-//                }
+                }
+                ipType.setRStatus("A");
                 ipTypeDAO.saveUpdateDeleteIpType(ipType, null,true, false);
             }
             else if(request.isIsUpdating()){ // || request.isIsReactivating()
@@ -151,4 +132,6 @@ public class IpTypeService {
         response.setTypes(ipTypeDAO.getIpTypeRecordHistory(request.getTypeCode(), request.getBusinessUnit()));
         return response;
     }
+    
+   
 }
