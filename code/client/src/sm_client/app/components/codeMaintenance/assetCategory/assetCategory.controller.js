@@ -159,7 +159,7 @@ class AssetCategoryController extends CodeMaintenanceController {
         this.deleteAssetCategory(params)
             .then(data => {
                 $log.info('deleteAssetCategory: ', data);
-                if (1 === 0) {
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetCategory').modal('show');
                 } else {

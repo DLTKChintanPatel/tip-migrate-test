@@ -90,12 +90,12 @@ class ProcedureCodeListController extends ProcedureCodeController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'procedurecode',
+               dataField: 'commRefNum',
                caption: lang.PROCEDURE_CODE
            }, 
            {            
                 alignment: 'center',
-                dataField: 'procedurecodeDesc',
+                dataField: 'commDesc',
                 caption: lang.DESCRIPTION
 
            },

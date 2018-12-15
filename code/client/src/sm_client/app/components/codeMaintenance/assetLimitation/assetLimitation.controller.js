@@ -66,15 +66,15 @@ class AssetLimitationController extends CodeMaintenanceController {
                 } else {
                     if (this.domain.newRecord == true) {
                         //this.domain.originalGridData.push(data.assetRecord);
-                        this.domain.originalGridData.push(data.toolLimitationCode);
-                        this.domain.originalGridData.push(data.toolLimitationDesc);
+                        this.domain.originalGridData.push(params);
                         this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
+                        this.domain.currentSelectedRecord.toolLimitationCode = data.toolLimitationCode;
+                        this.domain.currentSelectedRecord.toolLimitationDesc = data.toolLimitationDesc;
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex].toolLimitationCode   = data.toolLimitationCode;
                         this.domain.originalGridData[this.domain.currentRecordIndex].toolLimitationDesc   = data.toolLimitationDesc;
                     }
-                    this.domain.currentSelectedRecord.toolLimitationCode = data.toolLimitationCode;
-                    this.domain.currentSelectedRecord.toolLimitationDesc = data.toolLimitationDesc;
+                    // this.domain.currentSelectedRecord.toolLimitationCode = data.toolLimitationCode;
+                    // this.domain.currentSelectedRecord.toolLimitationDesc = data.toolLimitationDesc;
                     // this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
@@ -159,7 +159,7 @@ class AssetLimitationController extends CodeMaintenanceController {
         this.deleteAssetLimitation(params)
             .then(data => {
                 $log.info('deleteAssetLimitation: ', data);
-                if (1 === 0) {
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetLimitation').modal('show');
                 } else {

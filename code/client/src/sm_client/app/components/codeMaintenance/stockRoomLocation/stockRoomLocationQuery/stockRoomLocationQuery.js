@@ -5,9 +5,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import stockRoomLocationQueryComponent from './stockRoomLocationQuery.component';
 import stockRoomLocationQueryService from './stockRoomLocationQuery.svc';
+import loginIdFindFormModule from '../../../common/loginIdFindForm/loginIdFindForm';
+
 
 let stockRoomLocationQuery = angular.module('stockRoomLocationQuery', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router','dx','ngSanitize','app.common', 'grid',
+    loginIdFindFormModule.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

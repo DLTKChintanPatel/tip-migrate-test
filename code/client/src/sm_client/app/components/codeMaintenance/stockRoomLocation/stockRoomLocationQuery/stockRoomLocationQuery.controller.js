@@ -1,7 +1,9 @@
 // LINT_TAG A6382F38AE83EF7173D14DA0C995052F85D15C4666DE06B46959B57C7C66C845
 'use strict';
 import $log from 'hlog';
-import StockRoomLocationController from '../stockRoomLocation.controller'
+import StockRoomLocationController from '../stockRoomLocation.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+
 
 class StockRoomLocationQueryController extends StockRoomLocationController {
     constructor(stockRoomLocationQueryService, dataService, $state, stockroomlocationdomain, $stateParams, $q, $scope, $location, $timeout, stockroomlocationservice) {
@@ -14,45 +16,109 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.stockRoomLocationService = stockroomlocationservice;
         this.domain = stockroomlocationdomain;
-        $scope.$on( 'RECORD_CHANGED', function ( ) {
-            $log.info( 'recordChanged' );
-        } );
-    } 
-    clearQuery(){
-        $log.info( 'clearQuery' );
-        this.domain.queryData = [];
+        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
+        $scope.$on('RECORD_CHANGED', function () {
+            $log.info('recordChanged');
+        });
+        this.flag=false;
+      
     }
 
-    queryData(){
-        $log.info( 'queryData' );
+  
+
+    clearQuery() {
+        $log.info('clearQuery');
+        this.domain.queryData = [];
+        this.queryData = [];
+    }
+
+    queryData() {
+        $log.info('queryData');
         let params = {
-            assetCode: this.domain.queryData.assetCode,
-            assetDesc: this.domain.queryData.assetDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
+            location: this.domain.queryData.location,
+            locationDesc: this.domain.queryData.locationDesc,
+            stockRoom: this.domain.queryData.stockRoom,
+            gtype: this.domain.queryData.gtype,
+            status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            appliesToAm: this.convertCheckbox(this.domain.queryData.appliesToAm),
-            appliesToIp: this.convertCheckbox(this.domain.queryData.appliesToIp),
-            appliesToRi: this.convertCheckbox(this.domain.queryData.appliesToRi),
-            appliesToNc: this.convertCheckbox(this.domain.queryData.appliesToNc),
-            appliesToCa: this.convertCheckbox(this.domain.queryData.appliesToCa),
-            appliesToDm: this.convertCheckbox(this.domain.queryData.appliesToDm)
-        };
-        this.listStockRoomLocation( params )
-            .then( data => {
-                $log.info( 'listStockRoomLocation: ', data );
-                if ( data.message ) {
+
+            
+            primaryGtLocationContact: this.queryData.primaryGtLocationContact ? this.queryData.primaryGtLocationContact : null,
+
+            secondaryGtLocationContact: this.queryData.secondaryGtLocationContact ? this.queryData.secondaryGtLocationContact : null,
+
+            alternateGtLocationContact: this.queryData.alternateGtLocationContact ? this.queryData.alternateGtLocationContact : null,
+                };
+        this.listStockRoomLocation(params)
+            .then(data => {
+                $log.info('listStockRoomLocation: ', data);
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistStockRoomLocationQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gStockRoomLocationList;
+                    this.domain.originalGridData = data.gtLocationList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
                 }
-            } );
+            });
     }
+    openLoginIdFindForm() {
+        this.flag=false;this.flag1=false;this.flag2=false;
+        angular.element('#loginIdQuery').modal('show');
+        
+        if(this.queryData.primaryGtLocationContact!=undefined)
+            this.flag=true;
+        else
+        this.flag=true;this.flag2=false;this.flag1=false;
+        openLoginIdFindForm(this);
+    }
+    openLoginIdFindForm1() {
+        this.flag=false;this.flag1=false;this.flag2=false;
+        angular.element('#loginIdQuery').modal('show');
+        if(this.queryData.secondaryGtLocationContact!=undefined)
+            this.flag1=true;
+        else
+            this.flag=false;this.flag2=false;this.flag1=true;
+        openLoginIdFindForm1(this);
+    }
+    openLoginIdFindForm2() {
+        this.flag=false;this.flag1=false;this.flag2=false;
+        angular.element('#loginIdQuery').modal('show');
+        if(this.queryData.alternateGtLocationContact!=undefined)
+            this.flag2=true;
+        else
+            this.flag=false;this.flag1=false;this.flag2=true;
+        openLoginIdFindForm2(this);
+    }
+    loginIdFindFormGridClickOK(rowData){
+        angular.element('#loginIdQuery').modal('hide');
+        if(this.queryData.primaryGtLocationContact=='' || (this.queryData.primaryGtLocationContact==undefined && this.flag==true))
+            this.queryData.primaryGtLocationContact = rowData[0].loginId;
+        else if(this.queryData.primaryGtLocationContact!=undefined && this.flag==true)
+            this.queryData.primaryGtLocationContact = rowData[0].loginId;
+        else if(this.queryData.secondaryGtLocationContact=='' || (this.queryData.secondaryGtLocationContact==undefined && this.flag1==true))
+            this.queryData.secondaryGtLocationContact = rowData[0].loginId;
+        else if(this.queryData.secondaryGtLocationContact!=undefined && this.flag1==true)
+            this.queryData.secondaryGtLocationContact = rowData[0].loginId;
+        else if(this.queryData.alternateGtLocationContact=='' || (this.queryData.alternateGtLocationContact==undefined && this.flag2==true))
+            this.queryData.alternateGtLocationContact = rowData[0].loginId;
+        else if(this.queryData.alternateGtLocationContact!=undefined && this.flag2==true)
+            this.queryData.alternateGtLocationContact = rowData[0].loginId;    
+        
+    }
+    // loginIdFindFormGridClickOK1(rowData1){
+    //     angular.element('#loginIdQuery').modal('hide'); 
+    //     this.queryData.secondaryGtLocationContact = rowData1[0].loginId;
+    // }
+    // loginIdFindFormGridClickOK2(rowData2){
+    //     angular.element('#loginIdQuery').modal('hide');
+    //     this.queryData.alternateGtLocationContact = rowData2[0].loginId;
+    // }
 
-    listStockRoomLocation( params ) {
+    
+
+    listStockRoomLocation(params) {
         return this.dataService.listStockRoomLocation(params).then(result => result.data);
     }
 }

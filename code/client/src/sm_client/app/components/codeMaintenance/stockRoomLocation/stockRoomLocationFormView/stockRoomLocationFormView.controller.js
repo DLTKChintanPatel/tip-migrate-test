@@ -22,7 +22,12 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
 
         if(this.domain.recordEdited){
             this.record = {
-                businessUnit: this.userData.businessUnit,
+                businessUnit: this.domain.queryData.businessUnit,
+                location : this.domain.queryData.location,
+                locationDesc : this.domain.queryData.locationDesc,
+                stockRoom : this.domain.queryData.stockRoom,
+                gtype : this.domain.queryData.gtype,
+                
             }
         }
 
@@ -49,12 +54,6 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -70,6 +69,31 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
+        this.activate();
+    }
+
+    activate() {
+        this.getStockRoomList();
+    }
+
+    getStockRoomList() {
+        let request = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.listStockRoom(request)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                } else {
+                    this.gtStockRoomList = data.gtStockRoomList;
+                }
+            });
+    }
+
+    StockRoomModified(ncType) {
+        this.selectedNcType = this.gtStockRoomList.find(t => t.stockRoom === stockRoom);
+        this.queryData.typeDesc = this.selectedNcType.typeDesc;
     }
 
     warningMessOkClick() {

@@ -90,62 +90,45 @@ class StockRoomLocationListController extends StockRoomLocationController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'stockroomlocation',
-               caption: lang.ASSET_ASTATUS
+               dataField: 'location',
+               caption: lang.STOCK_ROOM_LOCATION
            }, 
            {            
                 alignment: 'center',
-                dataField: 'stockroomlocationDesc',
+                dataField: 'locationDesc',
                 caption: lang.DESCRIPTION
 
            },
            {            
             alignment: 'center',
-            dataField: 'Use/StandardToolonInspections',
-            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
+            dataField: 'stockRoom',
+            caption: lang.STOCK_ROOM
 
             },
             {            
                 alignment: 'center',
-                dataField: 'PreventTransactionCheckout',
-                caption: lang.PREVENT_TRANSACTION_CHECKOUT
+                dataField: 'gtype',
+                caption: lang.TOOL_TYPE
 
            },
            {            
             alignment: 'center',
-            dataField: 'outbyEmployeeTransactions',
-            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
+            dataField: 'primaryGtLocationContact',
+            caption: lang.PRIMARY_CONTACT
 
             },
             {            
                 alignment: 'center',
-                dataField: 'outtoSupplierTransactions',
-                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
+                dataField: 'secondaryGtLocationContact',
+                caption: lang.SECONDARY_CONTACT
 
             },
             {            
                 alignment: 'center',
-                dataField: 'transferOutTransactions',
-                caption: lang.TRANSFER_OUT_TRANSACTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'filterAssetpopulatingonsystemReports',
-                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
+                dataField: 'alternateGtLocationContact',
+                caption: lang.ALTERNATE_CONTACT
 
             }
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'appliesToAm',
-            //     caption: lang.APPLIES_TO_AM,
-            //     calculateCellValue: function (data) {
-            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-            //         return cellvalue;
-            //     },
-            // },
-           
             
         ]
         return columns;

@@ -51,9 +51,12 @@ class StockRoomLocationController extends CodeMaintenanceController {
     saveData(record){
 
         let params = {
-            isNew: this.domain.newRecord,
-            location: this.userData.location,
-            locationDesc: this.userData.locationDesc,
+            isNew: record.newRecord,
+            location: record.location,
+            locationDesc: record.locationDesc,
+            stockRoom: record.stockRoom,
+            gtype: record.gtype,
+            status:"A",
             businessUnit: this.userData.businessUnit,
         }
         
@@ -110,9 +113,13 @@ class StockRoomLocationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit,
-            status : "I"
+            status : "I",
+            location:  this.domain.currentSelectedRecord.location,
+            locationDesc:  this.domain.currentSelectedRecord.locationDesc,
+            stockRoom:  this.domain.currentSelectedRecord.stockRoom,
+            gtype:  this.domain.currentSelectedRecord.gtype,
+
         }
        
 
@@ -146,11 +153,14 @@ class StockRoomLocationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
-        params.assetRecord.status = "A";
+            businessUnit: this.userData.businessUnit,
+            status : "A",
+            location:  this.domain.currentSelectedRecord.location,
+            locationDesc:  this.domain.currentSelectedRecord.locationDesc,
+            stockRoom:  this.domain.currentSelectedRecord.stockRoom,
+            gtype:  this.domain.currentSelectedRecord.gtype,
 
+        }
         this.saveUpdateStockRoomLocation( params )
             .then( data => {
                 $log.info( 'saveUpdateStockRoomLocation: ', data );
@@ -239,6 +249,7 @@ class StockRoomLocationController extends CodeMaintenanceController {
             return null;
         }
     }
+   
 
     saveUpdateStockRoomLocation(params) {
         return this.dataService.saveUpdateStockRoomLocation(params).then(result => result.data);

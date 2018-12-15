@@ -1,4 +1,4 @@
-// LINT_TAG 8FDC426B23A22CC0B26B1A0ECD95FC502413B5111DEB5EC09A20D051C31C1915
+// LINT_TAG EB49D71B9202E82406F1C3AC605414572D34950A732E9CDBBEA1030067DC16A2
 'use strict';
 import AssetStatusController from '../assetStatus.controller'
 
@@ -15,25 +15,33 @@ class AssetStatusFormViewController extends AssetStatusController {
         this.domain = assetstatusdomain;
         this.warningMessOkClickAction = null;
 
+
+        // if(this.domain.recordEdited){
+        //     this.record = {
+        //     isNew : this.domain.isNew,
+        //     gtStatusCode: this.domain.queryData.gtStatusCode,
+        //     statusDesc: this.domain.queryData.assetDesc,
+        //     businessUnit: this.userData.businessUnit,
+        //     status: this.domain.active == true ? "A" : "I",
+        //     preventModUsage : this.domain.queryData.preventModUsage,
+        //     preventTransChkOut : this.domain.queryData.preventTransChkOut,
+        //     recalcCalDueChkOutEmp : this.domain.queryData.recalcCalDueChkOutEmp,
+        //     recalcCalDueChkOutSup : this.domain.queryData.recalcCalDueChkOutSup,
+        //     recalcCalDueTransOut : this.domain.queryData.recalcCalDueTransOut,            
+        //     preventToolsFromReport : this.domain.queryData.preventToolsFromReport
+        //    }
+        // }
+
+
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
-        }
-
-        if(this.domain.recordEdited){
-            this.record = {
-            gtStatusCode: this.domain.queryData.gtStatusCode,
-            statusDesc: this.domain.queryData.assetDesc,
-            preventModUsage : this.convertCheckbox(this.domain.queryData.preventModUsage),
-            businessUnit: this.userData.businessUnit,
-            preventTransChkOut : this.convertCheckbox(this.domain.queryData.preventTransChkOut),
-            recalcCalDueChkOutEmp : this.convertCheckbox(this.domain.queryData.recalcCalDueChkOutEmp),
-            recalcCalDueChkOutSup : this.convertCheckbox(this.domain.queryData.recalcCalDueChkOutSup),
-            recalcCalDueTransOut : this.convertCheckbox(this.domain.queryData.recalcCalDueTransOut),
-            status: this.domain.active == true ? "A" : "I",
-            preventToolsFromReport : this.convertCheckbox(this.domain.queryData.preventToolsFromReport),
-            isNew : this.domain.isNew
-            }
+            this.record.preventModUsage = this.record.preventModUsage == 'T' ? true : false,
+            this.record.preventTransChkOut = this.record.preventTransChkOut == 'T' ? true : false,
+            this.record.recalcCalDueChkOutEmp = this.record.recalcCalDueChkOutEmp == 'T' ? true : false,
+            this.record.recalcCalDueChkOutSup = this.record.recalcCalDueChkOutSup == 'T' ? true : false,
+            this.record.recalcCalDueTransOut = this.record.recalcCalDueTransOut == 'T' ? true : false,
+            this.record.preventToolsFromReport = this.record.preventToolsFromReport == 'T' ? true : false
         }
 
         let self = this;
@@ -42,14 +50,14 @@ class AssetStatusFormViewController extends AssetStatusController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.assetStatus && self.record.assetStatus != ""){
+            if(self.record.gtStatusCode && self.record.gtStatusCode != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].ASSET_STATUS;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#assetStatus').focus(); }, 500);
+                    setTimeout(() => { $('#gtStatusCode').focus(); }, 500);
                 }
-                angular.element('#warningMessAssetStatusFormView').modal('show');
+                angular.element('#warningMessassetStatusFormView').modal('show');
             }
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
@@ -58,7 +66,13 @@ class AssetStatusFormViewController extends AssetStatusController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
+            businessUnit: self.userData.businessUnit,
+            preventModUsage : "F",
+            preventTransChkOut : "F",
+            recalcCalDueChkOutEmp : "F",
+            recalcCalDueChkOutSup : "F",
+            recalcCalDueTransOut : "F",
+            preventToolsFromReport :"F"
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {

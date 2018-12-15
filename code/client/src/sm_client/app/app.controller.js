@@ -2885,12 +2885,18 @@ class AppController extends ComponentController {
                                     "url": "app.codemaintenance.assetlimitation.assetlimitationquery",
                                     "accessType": this.userData.menuAccessMap["GTfrmGtToolLimitationCode262"] ? this.userData.menuAccessMap["GTfrmGtToolLimitationCode262"].accessType : "N"
                                 }  ,                                
+                                // {
+                                //     "isVisible":this.userCanViewPage('GTtsToolStatus262'),
+                                //     "name": lang.ASSET_STATUS,
+                                //     "url": "app.codemaintenance.assetstatus.assetstatusquery",
+                                //     "accessType": this.userData.menuAccessMap["GTtsToolStatus262"] ? this.userData.menuAccessMap["GTtsToolStatus262"].accessType : "N"
+                                // }  , 
                                 {
-                                    "isVisible":this.userCanViewPage('GTtsToolStatus262'),
+                                    "isVisible": this.userCanViewPage('GTfrmGtStatusCodes262'),
                                     "name": lang.ASSET_STATUS,
                                     "url": "app.codemaintenance.assetstatus.assetstatusquery",
-                                    "accessType": this.userData.menuAccessMap["GTtsToolStatus262"] ? this.userData.menuAccessMap["GTtsToolStatus262"].accessType : "N"
-                                }  ,                                
+                                    "accessType": this.userData.menuAccessMap["GTfrmGtStatusCodes262"] ? this.userData.menuAccessMap["GTfrmGtStatusCodes262"].accessType : "N"
+                                },                               
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtFedSupplyClass262'),
                                     "name": lang.FEDERAL_SUPPLY_CLASSIFICATION,
