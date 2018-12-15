@@ -19,6 +19,7 @@ public class IpTypeSaveDeleteRequestDTO extends BaseDTO{
     private boolean isCreating;
     private boolean isUpdating;
     private boolean isDeleting;
+    private boolean isReactivating;
 
     public IpType getIpTypeRecord() {
         return ipTypeRecord;
@@ -59,6 +60,15 @@ public class IpTypeSaveDeleteRequestDTO extends BaseDTO{
     public void setIsDeleting(boolean isDeleting) {
         this.isDeleting = isDeleting;
     }
+
+    public boolean isIsReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean isReactivating) {
+        this.isReactivating = isReactivating;
+    }
+    
     
     
 }

@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolLimitationsDAO;
+import com.tiptech.tipqadatamodel.dao.IpTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
@@ -107,6 +108,7 @@ import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolClass;
 import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.domain.GtToolLimitations;
+import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
@@ -290,6 +292,8 @@ import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
+import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.IpTypeBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
@@ -302,6 +306,7 @@ import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import java.util.ArrayList;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -461,6 +466,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GOperationStatusDAO gOperationStatusDAO;
+    
+    @Autowired
+    private IpTypeDAO ipTypeDAO;
             
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
@@ -2269,10 +2277,28 @@ public class CommonCodeMaintService {
     public OperationStatusListResponseDTO getOperationStatusList(OperationStatusListRequestDTO req) {
         OperationStatusListResponseDTO response = new OperationStatusListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response.setStatusCodeList(gOperationStatusDAO.getOperationStatusCodeListForIp(businessUnits, req.getModule()));
+        List<String> opStatusList = gOperationStatusDAO.getOperationStatusCodeListForIp(businessUnits, req.getModule());
+        if(!isNull(opStatusList)){
+            opStatusList.add("");
+        }
+        response.setStatusCodeList(opStatusList);
         return response;
     }
     
-    
+    public ValudateIpTypeResponseDTO validateIpTypeExist(IpTypeBaseRequestDTO request) throws Exception {
+        ValudateIpTypeResponseDTO response = new ValudateIpTypeResponseDTO();
+        IpType ipTypeRecord =  ipTypeDAO.getIpTypeRecord(request.getTypeCode(), request.getBusinessUnit());
+        if(!isNull(ipTypeRecord)){
+            response.setMessage("ACTIVE_IP_TYPE_EXISTS");
+        }
+        else{
+            List<IpType> ipTypeListInactive = ipTypeDAO.getIpTypeRecordHistory(request.getTypeCode(), request.getBusinessUnit());
+            if(!isNull(ipTypeListInactive) && !ipTypeListInactive.isEmpty()){
+                response.setIpTypeRecord(ipTypeListInactive.get(0));
+                response.setMessage("INACTIVE_IP_TYPE_EXISTS");
+            }
+        }
+        return response;
+    }
         
 }

@@ -1,4 +1,4 @@
-// LINT_TAG B08C19E210273D197FED01F6FDCB28DE95C5C9062C32739FC6C7B8380846AC13
+// LINT_TAG BCB83A97B8F863823C4EE5EBB649C08915D97575AE47B59AEED47D06B9D8957
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -433,7 +433,7 @@ public class SecurityGroupService {
             SecGrpToChTypeRelDTO obj = new SecGrpToChTypeRelDTO();
             GSecToChType currentRelation = iterator.next();
             BeanUtils.copyProperties(currentRelation, obj);
-            ChType chType = chTypeDAO.getCaType(currentRelation.getChType(), 0, businessUnits);
+            ChType chType = chTypeDAO.getChType(currentRelation.getChType(), 0, businessUnits);
             if( chType != null ) {
                 obj.setChTypeDesc(chType.getTypeDesc());
                 res.add(obj);
@@ -451,7 +451,7 @@ public class SecurityGroupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToChTypeRelList().size(); i++) {
             if(!request.isIsDeleting()) {
-                ChType chType = chTypeDAO.getCaType(request.getSecGrpToChTypeRelList().get(i).getChType(), 0, businessUnits);
+                ChType chType = chTypeDAO.getChType(request.getSecGrpToChTypeRelList().get(i).getChType(), 0, businessUnits);
                 if (!isNull(chType)) {
                     request.getSecGrpToChTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
                     securityDao.saveOrUpdate(request.getSecGrpToChTypeRelList().get(i));
