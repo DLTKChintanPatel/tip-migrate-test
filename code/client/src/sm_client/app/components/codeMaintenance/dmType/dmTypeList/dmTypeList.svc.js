@@ -12,7 +12,7 @@ class dmTypeListService {
         let request = {
             "businessUnit": userData.businessUnit
         };
-        return this.dataService.getDMTypeListForCodeMaintenance( request ).then( result => result.data );
+        return this.dataService.getDmTypeList( request ).then( result => result.data );
     }
 
     getDMTypeListGridColumns ( lang ) {
@@ -20,27 +20,17 @@ class dmTypeListService {
             {
                 "alignment": 'center',
                 "dataField": 'typeCode',
-                "caption":   lang.NC_TYPE
+                "caption":   lang.DM_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.DESCRIPTION
+                "caption":   lang.DM_TYPE_LIST
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeRev',
-                "caption":   lang.REVISION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeAdmin',
-                "caption":   lang.ADMINISTRATOR
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeSrClass',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.DM_TYPE_FILTER
             }
         ];
         return columns;

@@ -1,13 +1,13 @@
-// LINT_TAG EC88110018A2F45AA1D3B974943CF95226B0B7B5C5194AD9B302A5EF46F98057
+// LINT_TAG C46A49E25E5A20340DCB2182898C1A9309760D7317B6BF2CC9530C7C82423849
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import dmTypeCategoryRelationComponent from './dmTypeCategoryRelation.component';
-import dmTypeCategoryRelationService from './dmTypeCategoryRelation.svc';
+import ncTypeSetupTaskPlanTemplateComponent from './dmTypeCategoryRelation.component';
+import ncTypeSetupTaskPlanTemplateService from './dmTypeCategoryRelation.svc';
 
-let dmtypecategoryrelation = angular.module( 'dmtypecategoryrelation', [
+let nctypesetuptaskplantemplate = angular.module( 'dmtypecategoryrelation', [
     'ui.router',
     'ui.bootstrap'
 ] )
@@ -17,10 +17,10 @@ let dmtypecategoryrelation = angular.module( 'dmtypecategoryrelation', [
         $stateProvider
             .state( 'app.dmtype.dmtypecategoryrelation', {
                 //"abstract": true,
-                "url":      '/catyperelation',
+                "url":      '/taskplantemplate',
                 "template": '<dmtypecategoryrelation></dmtypecategoryrelation>'
             } );
     } )
-    .directive( 'dmtypecategoryrelation', dmTypeCategoryRelationComponent )
-    .factory( 'dmTypeCategoryRelationService', dmTypeCategoryRelationService.factory );
-export default dmtypecategoryrelation;
+    .directive( 'dmtypecategoryrelation', ncTypeSetupTaskPlanTemplateComponent )
+    .factory( 'dmtypecategoryrelationService', ncTypeSetupTaskPlanTemplateService.factory );
+export default nctypesetuptaskplantemplate;

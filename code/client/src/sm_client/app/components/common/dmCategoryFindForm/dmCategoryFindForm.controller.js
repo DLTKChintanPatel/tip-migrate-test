@@ -30,18 +30,18 @@ class DMCategoryFindFormController{
         return false
     }
 
-    findDmCategoryCodes(){
+    findDMCategoryCodes(){
         angular.element('#fndDeptListTab').trigger('click');
         this.dmCategoryListGridData = [];
         let params ={
-            deptNumber: this.findForm.dmCategoryNumber ? this.findForm.dmCategoryNumber : null,
+            dmCategory: this.findForm.dmCategory ? this.findForm.dmCategory : null,
             businessUnit: this.userData.businessUnit,
-            deptCode: this.findForm.dmCategory ? this.findForm.dmCategory : null,
-            deptName: this.findForm.dmCategoryName ? this.findForm.dmCategoryName : null
+            dmCategoryDesc: this.findForm.dmCategoryName ? this.findForm.dmCategoryName : null,
+            rstatus: "A"
         }
         
-        this.dataService.getDMCategoryList(params).then(data =>{
-            if(data.data.message){
+        this.dataService.getDmCategoryList(params).then(data =>{
+            if(data.message){
                 this.warningMessage = data.data.message;
                 angular.element('#dmCategoryQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
@@ -53,7 +53,7 @@ class DMCategoryFindFormController{
         });
     }
 
-    getDMCategoryListGridConfig(){
+    getdmCategoryListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getDMCategoryListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -82,22 +82,23 @@ class DMCategoryFindFormController{
 
     getDMCategoryListGridColumns(lang){
         let columns = [
-            {
+            {            
                 alignment: 'center',
-                dataField: 'deptCode',
+                dataField: 'dmCategory',
                 caption: lang.DM_CATEGORY_CODE
             },
-            {
+            {            
                 alignment: 'center',
-                dataField: 'deptNumber',
+                dataField: 'dmCategoryDesc',
                 caption: lang.DESCRIPTION
             },
-            {
+            {            
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
-            },
-        ];
+            }
+            
+        ]
         return columns;
     }
 
@@ -120,7 +121,7 @@ class DMCategoryFindFormController{
 }
 
 export function openDMCategoryFindForm(pageScope, type){
-    angular.element('#fndDeptQuery').trigger('click');
+    angular.element('#dmCategoryQuery').trigger('click');
     parentScope = pageScope;
     openTab(event, 'findDMCategoryQuery');
 }

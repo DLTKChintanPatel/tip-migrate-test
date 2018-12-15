@@ -7,10 +7,12 @@ import 'angular-sanitize';
 import dmEscalationQueryComponent from './dmEscalationQuery.component';
 import dmEscalationQueryService from './dmEscalationQuery.svc';
 import  openNcNumberFindForm  from '../../../common/nonconformanceFindForm/nonconformanceFindForm';
-
+import openDepartmentFindForm from '../../../common/departmentFindForm/departmentFindForm';
+import dmTypeFindForm from '../../../common/dmTypeFindForm/dmTypeFindForm';
+import  dmNumberFindForm  from '../../../common/dmNumberFindForm/dmNumberFindForm';
 let dmescalationquery = angular.module( 'dmescalationquery', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap', openDepartmentFindForm.name, dmTypeFindForm.name, dmNumberFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

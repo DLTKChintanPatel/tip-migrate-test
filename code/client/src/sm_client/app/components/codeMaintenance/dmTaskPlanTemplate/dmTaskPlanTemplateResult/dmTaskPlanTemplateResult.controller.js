@@ -4,7 +4,7 @@ import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
-import { openNcTaskCodeFindForm } from '../../../common/ncTaskCodeFindForm/ncTaskCodeFindForm.controller';
+import { openDmTaskCodeFindForm } from '../../../common/dmTaskCodeFindForm/dmTaskCodeFindForm.controller';
 
 class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     constructor(dmTaskPlanTemplateResultService, dataService, $state, dmtaskplantemplatedomain, $stateParams, $q, $scope, $compile, $timeout) {
@@ -22,6 +22,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         // this.gridDataCopyBeforeInserting = [];
         if (this.domain.selectedTemplateName) {
             this.dataObject = this.domain.selectedTemplateName;
+            // this.dataObject.appliesToDM = this.dataObject.appliesToDM === 
             this.dataObject.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
         }
         if (!this.domain.templateNameList) {
@@ -156,59 +157,61 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     saveTaskPlanUpperData() {
         let params = {
-            dmTaskPlanTemplateUppPk: 0,
-            templateUlsn: 0,
+            templateULSN: this.dataObject.templateULSN === undefined ? 0 : this.dataObject.templateULSN,
             templateName: this.dataObject.templateName,
             templateDesc: this.dataObject.templateDesc,
             businessUnit: this.userData.businessUnit,
             whoModified: this.userData.loginId,
-            dateModified: this.getCurrentDate(),
-            LastQueriedTemplateName: this.domain.lastQueried.templateName,
-            LastQueriedTemplateDesc: this.domain.lastQueried.templateDesc
+            dateModified: null,
+            gtaskPlanTemplateLower: this.dataObject.gtaskPlanTemplateLower === undefined ? [] : this.dataObject.gtaskPlanTemplateLower,
+            rstatus: "A",
+            isDeleted: false,
+            appliesToDM: 'T',
+            stringTaskPlanMTSN: 'test abc'
         }
-        this.dataService.saveTaskPlanUpperData(params)
+        this.dataService.SaveOrUpdateGTaskPlanTemplate(params)
             .then(data => {
                 $log.info('saveTaskPlanUpperData: ', data);
-                if (data.data.message) {
+                if (!data.data.success) {
                     this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     angular.element('#taskCodeDataWarningModal').modal('show');
-                } else if (data.data.templateNameList) {
+                } else if (data.data.success) {
                     this.disabledLowerDataField = false;
                     this.disabledUpperDataField = true;
                     this.domain.disabledNavigationBar = false;
                     this.domain.templateNameDataEdited = false;
                     let found = false;
-                    for(let i = 0; i < this.domain.templateNameList.length; i++) {
-                        let row = this.domain.templateNameList[i];
-                        if(row.templateName === this.dataObject.templateName && row.businessUnit === this.userData.businessUnit) {
-                            for(let j = 0; j < data.data.templateNameList.length; j++) {
-                                let savedRow = data.data.templateNameList[j];
-                                if(savedRow.templateName === this.dataObject.templateName && savedRow.businessUnit === this.userData.businessUnit) {
-                                    this.domain.templateNameList[i] = savedRow;
-                                    this.dataObject = savedRow;
-                                    this.domain.selectedTemplateName = savedRow;
-                                    this.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
-                                    this.domain.selectedTemplateNameIndex = i;
-                                    found = true;
-                                    break;
-                                }
-                            }
-                            break;
-                        }
-                    }
-                    if(!found) {
-                        for (let j = 0; j < data.data.templateNameList.length; j++) {
-                            let savedRow = data.data.templateNameList[j];
-                            if (savedRow.templateName === this.dataObject.templateName && savedRow.businessUnit === this.userData.businessUnit) {
-                                this.domain.templateNameList.push(savedRow);
-                                this.dataObject = savedRow;
-                                this.domain.selectedTemplateName = savedRow;
-                                this.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
-                                this.domain.selectedTemplateNameIndex = this.domain.templateNameList.length - 1;
-                                break;
-                            }
-                        }
-                    }
+                    // for(let i = 0; i < this.domain.templateNameList.length; i++) {
+                    //     let row = this.domain.templateNameList[i];
+                    //     if(row.templateName === this.dataObject.templateName && row.businessUnit === this.userData.businessUnit) {
+                    //         for(let j = 0; j < data.data.templateNameList.length; j++) {
+                    //             let savedRow = data.data.templateNameList[j];
+                    //             if(savedRow.templateName === this.dataObject.templateName && savedRow.businessUnit === this.userData.businessUnit) {
+                    //                 this.domain.templateNameList[i] = savedRow;
+                    //                 this.dataObject = savedRow;
+                    //                 this.domain.selectedTemplateName = savedRow;
+                    //                 this.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
+                    //                 this.domain.selectedTemplateNameIndex = i;
+                    //                 found = true;
+                    //                 break;
+                    //             }
+                    //         }
+                    //         break;
+                    //     }
+                    // }
+                    // if(!found) {
+                    //     for (let j = 0; j < data.data.templateNameList.length; j++) {
+                    //         let savedRow = data.data.templateNameList[j];
+                    //         if (savedRow.templateName === this.dataObject.templateName && savedRow.businessUnit === this.userData.businessUnit) {
+                    //             this.domain.templateNameList.push(savedRow);
+                    //             this.dataObject = savedRow;
+                    //             this.domain.selectedTemplateName = savedRow;
+                    //             this.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
+                    //             this.domain.selectedTemplateNameIndex = this.domain.templateNameList.length - 1;
+                    //             break;
+                    //         }
+                    //     }
+                    // }
                 }
             });
     }
@@ -256,19 +259,20 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     loadTaskCodeTemplateData() {
         if(this.domain.selectedTemplateName) {
             let params = {
-                businessUnit: this.userData.businessUnit,
-                templateUlsn: this.domain.selectedTemplateName.templateUlsn
+                businessUnit: this.domain.selectedTemplateName.businessUnit,
+                templateULSN: this.domain.selectedTemplateName.templateULSN
             }
-            this.dataService.getDMTaskPlanTemplateNameData(params)
+
+            this.dataService.getGTaskPlanTemplate(params)
                 .then(data => {
-                    $log.info('getDMTaskPlanTemplateNameData: ', data);
+                    $log.info('getGTaskPlanTemplate: ', data);
                     if (data.data.message) {
                         this.warningMessage = data.data.message;
                         angular.element('#taskCodeDataWarningModal').modal('show');
                     }
                     else {
-                        this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
-                        this.templateTaskCodeGridData = data.data.taskPlanTemplateNameData;
+                        this.domain.taskPlanTemplateNameData = data.data.gtaskPlanTemplateUpper[0].gtaskPlanTemplateLower;
+                        this.templateTaskCodeGridData = data.data.gtaskPlanTemplateUpper[0].gtaskPlanTemplateLower;
                         getGridInstance(this.gridListContainer).refresh();
                     }
                 });
@@ -283,10 +287,9 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         this.templateNameNewRecord = true;
         let params = {
             businessUnit: this.userData.businessUnit,
-            dmTaskPlanTemplateLowPk: 0,
+            templateLLSN: 0,
             taskSequence: 1,
-            preventPriorTaskEditSeq: "N",
-            taskPlanType: "B"
+            templateULSN: this.domain.selectedTemplateName.templateULSN
         }
         this.templateTaskCodeGridData.push(params);
         this.selectedTaskCodeIndex = this.templateTaskCodeGridData.length - 1;
@@ -311,11 +314,11 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     deleteTaskCode() {
         let params = {
-            "dmTaskPlanTemplateLowPk": this.selectedTaskCode.dmTaskPlanTemplateLowPk,
-            "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+            "templateLLSN": this.selectedTaskCode.templateLLSN,
+            "businessUnit": this.selectedTaskCode.businessUnit
         };
-        this.dataService.deleteTaskCodeTemplateData(params).then(data => {
-            if (data.data.message) {
+        this.dataService.deleteGTaskPlanTemplateLower(params).then(data => {
+            if (!data.data.success) {
                 this.warningMessage = data.data.message;
                 angular.element('#taskCodeDataWarningModal').modal('show');
             } else {
@@ -338,18 +341,18 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     saveTaskCodeData() {
-        let data = [];
-        let param = {
-            "dmTaskPlanTemplateLowPk": 0,
-            "taskCode": this.selectedTaskCode.taskCode ? this.selectedTaskCode.taskCode.toUpperCase() : null,
-            "businessUnit": this.selectedTaskCode.businessUnit,
-            "taskSequence": this.selectedTaskCode.taskSequence ? this.selectedTaskCode.taskSequence : null,
-            "taskDesc": this.selectedTaskCode.taskDesc ? this.selectedTaskCode.taskDesc : null,
-            "assignTo": this.selectedTaskCode.assignTo ? this.selectedTaskCode.assignTo : null
-        };
-        data.push(param);
+        // let data = [];
+        // // let param = {
+        // //     "dmTaskPlanTemplateLowPk": 0,
+        // //     "taskCode": this.selectedTaskCode.taskCode ? this.selectedTaskCode.taskCode.toUpperCase() : null,
+        // //     "businessUnit": this.selectedTaskCode.businessUnit,
+        // //     "taskSequence": this.selectedTaskCode.taskSequence ? this.selectedTaskCode.taskSequence : null,
+        // //     "taskDesc": this.selectedTaskCode.taskDesc ? this.selectedTaskCode.taskDesc : null,
+        // //     "assignTo": this.selectedTaskCode.assignTo ? this.selectedTaskCode.assignTo : null
+        // // };
+        // data.push(param);
         if (!this.multiSelectTaskCodeFindForm) {
-            this.saveNctaskCodeTemplateData(data);
+            this.saveNctaskCodeTemplateData(this.templateTaskCodeGridData[this.selectedTaskCodeIndex]);
         }
     }
 
@@ -503,9 +506,9 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     //Find Form Start
     openTaskCodeFindForm() {
-        angular.element('#taskCodeQuery').modal('show');
+        angular.element('#dmTaskCodeQuery').modal('show');
         this.multiSelectTaskCodeFindForm = true;
-        openNcTaskCodeFindForm(this, true);
+        openDmTaskCodeFindForm(this, true);
     }
 
     openGridTaskCodeFindForm(index) {
@@ -513,30 +516,26 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         this.LocationGridkey = datagrid.getKeyByRowIndex(index);
         //this.gridDataCopyBeforeInserting = angular.copy(this.templateTaskCodeGridData);
         this.oldRecord = this.LocationGridkey;
-
-        angular.element('#taskCodeQuery').modal('show');
-        this.multiSelectTaskCodeFindForm = true;
-        openNcTaskCodeFindForm(this, false);
+        angular.element('#dmTaskCodeQuery').modal('show');
+        this.multiSelectTaskCodeFindForm = false;
+        openDmTaskCodeFindForm(this, false);
     }
 
-    ncTaskCodeFindFormGridClickOK(data) {
-        angular.element('#taskCodeQuery').modal('hide');
+    dmTaskCodeFindFormGridClickOK(data) {
+        angular.element('#dmTaskCodeQuery').modal('hide');
         if (this.multiSelectTaskCodeFindForm) {
             this.saveNctaskCodeTemplateData(data);
         } else {
-            this.LocationGridkey.taskCode = data[0].taskCode;
-            this.LocationGridkey.taskDesc = data[0].taskDesc;
-            this.LocationGridkey.taskSequence = 1;
-            this.LocationGridkey.skillLevel = data[0].skillLevel;
-            this.LocationGridkey.preventPriorTaskEditSeq = data[0].preventPriorTaskEditSeq;
-            this.LocationGridkey.taskPlanType = data[0].taskPlanType;
-            this.LocationGridkey.whoModified = data[0].whoModified;
-            this.LocationGridkey.dateModified = this.getCurrentDate();
-            this.LocationGridkey.businessUnit = data[0].businessUnit;
+            this.templateTaskCodeGridData[this.selectedTaskCodeIndex].taskCode = data[i].taskCode;
+            this.templateTaskCodeGridData[this.selectedTaskCodeIndex].taskPlanMTSN = 0;
+            this.templateTaskCodeGridData[this.selectedTaskCodeIndex].attachGrpTaskPlan = 0;
+            this.templateTaskCodeGridData[this.selectedTaskCodeIndex].whoModified = "admin";
+            this.templateTaskCodeGridData[this.selectedTaskCodeIndex].taskDesc = data[i].taskDesc;
+            this.templateTaskCodeGridData[this.selectedTaskCodeIndex].dateModified = null;
+            this.templateTaskCodeGridData[this.selectedTaskCodeIndex].assignTo = "admin";
             this.taskCodeDataEdited = true;
             this.templateNameNewRecord = true;
         }
-
     }
     //Find Form End
 
@@ -544,74 +543,70 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         this.taskCodeDataEdited = false;
         this.templateNameNewRecord = false;
         this.newRec = this.selectedTaskCodeIndex;
-
-        let params = {
-            "taskPlanTemplateLowerData": [],
-            "templateName": null
-        };
+        let params = angular.copy(this.domain.selectedTemplateName);
         for (var i = 0; i < data.length; i++) {
-            // var exists = false;
-            // for (var j = 0; j < this.templateTaskCodeGridData.length; j++) {
-            //     exists = false;
+            var exists = false;
+            for (var j = 0; j < this.templateTaskCodeGridData.length; j++) {
+                exists = false;
 
-            //     if (!this.multiSelectTaskCodeFindForm && this.gridDataCopyBeforeInserting[j].taskCode && (this.gridDataCopyBeforeInserting[j].taskCode == data[i].taskCode)) {
-            //         exists = true;
-            //         break;
-            //     } else if (this.templateTaskCodeGridData[j].taskCode == data[i].taskCode) {
-            //         exists = true;
-            //         break;
-            //     }
+                if (!this.multiSelectTaskCodeFindForm && this.gridDataCopyBeforeInserting[j].taskCode && (this.gridDataCopyBeforeInserting[j].taskCode == data[i].taskCode)) {
+                    exists = true;
+                    break;
+                } else if (this.templateTaskCodeGridData[j].taskCode == data[i].taskCode) {
+                    exists = true;
+                    break;
+                }
 
-            // }
-            // if (!exists) {
+            }
+            if (!exists) {
             var taskPlanTaskCodeTemplateLower = {
-                "dmTaskPlanTemplateLowPk": 0,
-                "templateName": this.domain.selectedTemplateName.templateName,
-                "templateUlsn": this.domain.selectedTemplateName.templateUlsn,
+                "templateLLSN": 0,
+                "businessUnit": data[i].businessUnit,
+                "templateULSN": this.domain.selectedTemplateName.templateULSN,
                 "taskCode": data[i].taskCode,
                 "taskDesc": data[i].taskDesc,
-                "taskSequence": data[i].taskSequence ? data[i].taskSequence : 1,
-                "preventPriorTaskEditSeq": "N",
-                "taskPlanType": "B",
+                "taskPlanMTSN": 0,
+                "attachGrpTaskPlan": 0,
                 "whoModified": this.userData.loginId,
-                "dateModified": this.getCurrentDate(),
-                "businessUnit": data[i].businessUnit,
-                "assignTo": data[i].assignTo,
-                "attachGrpTaskPlan": this.selectedTaskCode.attachGrpTaskPlan,
-                "memoText": this.taskCodeNotes
+                "dateModified": null,
+                "taskSequence": 1,
+                "assignTo": "admin",
+                "stringTaskPlanMTSN": 'test abc'
             };
-            params.taskPlanTemplateLowerData.push(taskPlanTaskCodeTemplateLower);
-            if (this.oldRecord) {
-                params.oldRecordKey = this.oldRecord.dmTaskPlanTemplateLowPk ? this.oldRecord.dmTaskPlanTemplateLowPk : 0;
-            }
-            // } else {
-            //     if (data[i].dmTaskPlanTemplateLowPk == 0) {
-            //         this.warningMessage = this.vari[0].ENTER_VALID_TASK_CODE;
-            //         angular.element('#taskCodeDataWarningModal').modal('show');
-            //         this.taskCodeDataEdited = true;
-            //         this.templateNameNewRecord = true;
-
-            //     } else {
-            //         this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST
-            //         angular.element('#taskCodeDataWarningModal').modal('show');
-            //     }
-
+            params.isDeleted = false;
+            params.dateModified = null;
+            params.gtaskPlanTemplateLower.push(taskPlanTaskCodeTemplateLower);
+            // if (this.oldRecord) {
+            //     params.oldRecordKey = this.oldRecord.dmTaskPlanTemplateLowPk ? this.oldRecord.dmTaskPlanTemplateLowPk : 0;
             // }
-            params.templateUlsn = this.domain.selectedTemplateName.templateUlsn;
-        }
-        // if (!exists) {
-        this.dataService.saveNcTaskPlanTaskCodeTemplate(params).then(result => {
-            if (result.data.message) {
-                if (result.data.message == "ENTER_VALID_TASK_CODE") {
+            } else {
+                if (data[i].dmTaskPlanTemplateLowPk == 0) {
                     this.warningMessage = this.vari[0].ENTER_VALID_TASK_CODE;
                     angular.element('#taskCodeDataWarningModal').modal('show');
-                    if (this.oldRecord.dmTaskPlanTemplateLowPk != 0) {
-                        this.loadTaskCodeTemplateData();
-                    }
+                    this.taskCodeDataEdited = true;
+                    this.templateNameNewRecord = true;
+
                 } else {
-                    this.warningMessage = result.data.message;
+                    this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST
                     angular.element('#taskCodeDataWarningModal').modal('show');
                 }
+
+            }
+            // params.templateUlsn = this.domain.selectedTemplateName.templateUlsn;
+        }
+        if (!exists) {
+        this.dataService.SaveOrUpdateGTaskPlanTemplate(params).then(result => {
+            if (!result.data.success) {
+                // if (result.data.message == "ENTER_VALID_TASK_CODE") {
+                //     this.warningMessage = this.vari[0].ENTER_VALID_TASK_CODE;
+                //     angular.element('#taskCodeDataWarningModal').modal('show');
+                //     if (this.oldRecord.dmTaskPlanTemplateLowPk != 0) {
+                //         this.loadTaskCodeTemplateData();
+                //     }
+                // } else {
+                //     this.warningMessage = result.data.message;
+                //     angular.element('#taskCodeDataWarningModal').modal('show');
+                // }
 
             } else {
                 if (this.multiSelectTaskCodeFindForm) {
@@ -619,11 +614,11 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                     this.templateNameNewRecord = false;
                     this.multiSelectTaskCodeFindForm = false;
                 }
-                this.templateTaskCodeGridData = result.data.taskPlanTemplateNameData;
+                this.templateTaskCodeGridData = params.gtaskPlanTemplateLower;
                 getGridInstance(this.gridListContainer).refresh();
             }
         });
-        // }
+        }
     }
     getCurrentDate() {
         let currentDate = new Date();

@@ -3,7 +3,7 @@
 import template from './dmTypeHistory.html!text';
 import controller from './dmTypeHistory.controller';
 
-let dmTypeHistoryComponent = function(){
+let ncTypeSetupHistoryComponent = function(){
     return {
 		template,
 		controller,
@@ -14,4 +14,4 @@ let dmTypeHistoryComponent = function(){
 	};
 }
 
-export default dmTypeHistoryComponent;
+export default ncTypeSetupHistoryComponent;

@@ -1,4 +1,4 @@
-// LINT_TAG 2B20499A08C51FE3D6890EC79FD06BA2688C766857EBD0ADB513E44AC5AE3FF7
+// LINT_TAG FCB53DAB6A853E6E9302B7C2ECB55A4AC7DBD23067DAEB9F430C9899F002D381
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -77,9 +77,8 @@ class IntervalTypeController extends CodeMaintenanceController {
                     this.domain.currentSelectedRecord.intervalType = data.intervalType;
                     this.domain.currentSelectedRecord.intervalDesc = data.intervalDesc;
                     
-                    this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate = data.alwInterQtyCheckInUpdate == "T" ? true : false,
-                    this.domain.currentSelectedRecord.alwInterQtyPmUpdate = data.alwInterQtyPmUpdate == "T" ? true : false
-                    // this.domain.viewOnly = true;
+                    this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate = data.alwInterQtyCheckInUpdate == "T" ? true : false;
+                    this.domain.currentSelectedRecord.alwInterQtyPmUpdate = data.alwInterQtyPmUpdate == "T" ? true : false;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }

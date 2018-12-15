@@ -99,23 +99,18 @@ class dmDepartmentToApprovalRelationListController extends dmDepartmentToApprova
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'programCode',
+                dataField: 'deptNumber',
                 caption: lang.DEPARTMENT_NUMBER
             },
 			{
                 alignment: 'center',
-                dataField: 'programDesc',
+                dataField: 'deptCode',
                 caption: lang.DEPARTMENT_CODE
             },
 			{
                 alignment: 'center',
-				dataType: "boolean",
-                dataField: 'useProgramMrbAppr',
+                dataField: 'deptName',
                 caption: lang.DEPARTMENT_NAME,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.useProgramMrbAppr == 'T' || data.useProgramMrbAppr == true)? true: false;
-                    return cellvalue;
-                },
             }, 
             {
                 alignment: 'center',

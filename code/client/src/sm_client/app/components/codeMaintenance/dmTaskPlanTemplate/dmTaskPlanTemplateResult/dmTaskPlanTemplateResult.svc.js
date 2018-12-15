@@ -31,21 +31,21 @@ class dmTaskPlanTemplateResultService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'skillLevel' ? 'skillLevel' : null,
+                "dataField":    '',
                 "caption":      lang.TASK_COMPLETION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'preventPriorTaskEditSeq' ? 'preventPriorTaskEditSeq' : null,
+                "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang.DELETE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'taskPlanType' ? 'taskPlanType' : null,
+                "dataField":    'assignTo' ? 'assignTo' : null,
                 "caption":      lang.ASSIGNED_TO,
                 "allowEditing": false,
                 "cssClass":     'readonly'

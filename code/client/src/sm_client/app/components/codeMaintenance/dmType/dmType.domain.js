@@ -1,7 +1,7 @@
 // LINT_TAG 1B4D75B0DDB9B66C38604F19352304CC10E70292B5799E3FCF3E75A431C40B54
 'use strict';
 import $log from 'hlog';
-import Enums from '../../../common/enums';
+import Enums from '../../common/enums';
 
 class dmTypeDomain{
     constructor(){
@@ -26,7 +26,7 @@ class dmTypeDomain{
 
     }
 
-    /**Call on new NC Type creation */
+    /**Call on new DM Type creation */
     setDefaults(userData){
         this.dmType = {
             "dmTypePk": 0,

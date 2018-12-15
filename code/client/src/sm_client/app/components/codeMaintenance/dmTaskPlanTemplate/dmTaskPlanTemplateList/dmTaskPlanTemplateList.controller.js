@@ -8,13 +8,12 @@ import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller'
 class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
     constructor(dmTaskPlanTemplateListService, dataService, $state, dmtaskplantemplatedomain, $stateParams, $q, $scope, $timeout) {
         super('dmTaskPlanTemplateList', dataService, dmtaskplantemplatedomain, dmTaskPlanTemplateListService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = dmtaskplantemplatedomain;
         this.dmTaskPlanTemplateListService = dmTaskPlanTemplateListService;
         this.userData = this.dataService.getUser().getUserData();
-
+        this.activate();
         this.templateNameListGridData = [];
          this.gridListContainer = 'gridListContainer';
          this.gridListConfig = this.getListGridConfigs(this);
@@ -66,25 +65,28 @@ class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
     }
 
     deleteTaskPlanUpperData() {
-        let params = {
-            "dmTaskPlanTemplateUppPk": this.domain.selectedTemplateName.dmTaskPlanTemplateUppPk,
-            "templateUlsn": this.domain.selectedTemplateName.templateUlsn
-        };
-        this.dataService.deleteTaskPlanUpperData(params).then(data => {
-            for (let i = 0; i < this.domain.templateNameList.length; i++) {
-                if (this.domain.selectedTemplateName.templateName === this.domain.templateNameList[i].templateName) {
-                    this.domain.templateNameList.splice(i, 1);
-                    if (i === 0) {
-                        this.domain.selectedTemplateNameIndex = 0;
-                    } else {
-                        this.domain.selectedTemplateNameIndex = i - 1;
+        let params = angular.copy(this.domain.selectedTemplateName);
+        params.isDeleted = true;
+        params.rstatus = "A";
+        this.dataService.SaveOrUpdateGTaskPlanTemplate(params).then(data => {
+            if (!data.data.success) {
+                console.log('failed');
+            } else {
+                for (let i = 0; i < this.domain.templateNameList.length; i++) {
+                    if (this.domain.selectedTemplateName.templateName === this.domain.templateNameList[i].templateName) {
+                        this.domain.templateNameList.splice(i, 1);
+                        if (i === 0) {
+                            this.domain.selectedTemplateNameIndex = 0;
+                        } else {
+                            this.domain.selectedTemplateNameIndex = i - 1;
+                        }
+                        if (this.domain.templateNameList.length > 0) {
+                            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
+                        }
+                        this.domain.disabledNavigationBar = false;
+                        this.templateNameListGridData = this.domain.templateNameList;
+                        break;
                     }
-                    if (this.domain.templateNameList.length > 0) {
-                        this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
-                    }
-                    this.domain.disabledNavigationBar = false;
-                    this.templateNameListGridData = this.domain.templateNameList;
-                    break;
                 }
             }
         });
@@ -152,7 +154,7 @@ class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
             },
             {
                 alignment: 'center',
-                dataField: 'businessUnit',
+                dataField: 'appliesToDM',
                 caption: lang.APPLIES_DM
             },
             {

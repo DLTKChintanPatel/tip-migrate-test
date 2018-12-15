@@ -1,14 +1,8 @@
-<div class="white-bk">
+<div class="container-fluid white-bk">
     <div class="row margin-btn-rows">   
         <div class="col-md-12 col-sm-12 col-xs-12">
             <div class="row">
-                <div class="col-md-6 col-sm-6">
-                    <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}">{{vm.vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}</legend>
-                            <input type="checkbox" ng-disabled="vm.isScreenReadOnlyGrid" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.locationChange()" ng-model="vm.domain.dmType.enableApprovalRelation" ng-change="vm.dataModified();"/>
-                            <label>{{vm.vari[0].LOCATION_CODE}}</label>
-                    </fieldset>
-                </div>
+                
                 <div class="col-md-offset-2 col-md-4 col-sm-4">
                     <div class="pull-right">
                         <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.dmType || !(vm.domain.dmType.dmTypePk > 0)"
@@ -30,9 +24,7 @@
                     </div>
                 </div>
             </div>
-            <label>{{ vm.vari[0].EDIT_TO_THIS_TAB_DOES_NOT_IMPACT_HISTORY_TAB }}</label>
-            <br>
-            <span>{{ vm.vari[0].WHEN_DISP_CODE_USED_IN_NC_MATCHING_APPROVAL_GROUP_INSERT }}</span>
+            
             <tipgrid 
                 gridcontainer= "vm.approvalGroupDMTypeListGridContainer" 
                 gridconfig= "vm.approvalGroupDMTypeListGridConfig" 

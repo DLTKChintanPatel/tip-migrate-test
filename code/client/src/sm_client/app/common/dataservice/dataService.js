@@ -4899,7 +4899,7 @@ class DataService {
     //DM Task Code
     //query
     getDMTaskCode(params) {
-        return this.doPut(" dm/getDMTaskCode", params);
+        return this.doPut("dm/getDMTaskCode", params);
     }
     //Update
     updateDMTaskCode(params) {
@@ -4919,6 +4919,10 @@ class DataService {
         return this.doPut("gd/getGDepartmentsList", params);
     }
 
+    getGDepartmentsQueryList(params) {
+        return this.doPut("gd/getGDepartmentsQueryList", params);
+    }
+
     deleteGDepartmentsRecord(params) {
         return this.doPut("gd/deleteGDepartmentsRecord", params);
     }
@@ -4926,6 +4930,40 @@ class DataService {
     deleteDMCatToApprovalRecord(params) {
         return this.doPut("dm/deleteDMCatToApprovalRecord", params);
     }
+
+    deleteGDeptToApprovalRecord(params) {
+        return this.doPut("gd/deleteGDeptToApprovalRecord", params);
+    }
+
+    getGTaskPlanTemplate(params) {
+        return this.doPut("g/getGTaskPlanTemplate", params);
+    }
+
+    SaveOrUpdateGTaskPlanTemplate(params) {
+        return this.doPut("g/SaveOrUpdateGTaskPlanTemplate", params);
+    }
+
+    deleteGTaskPlanTemplateLower(params) {
+        return this.doPut("g/deleteGTaskPlanTemplateLower", params);
+    }
+
+    getDmVoidDocumentList(params) {
+        return this.doPut("dm/getDmVoidDocumentList", params);
+    }
+
+    getDmNumberVoidDocumentList(params) {
+        return this.doPut("dm/getDmNumberVoidDocumentList", params);
+    }
+
+    updateDmVoidDocument(params) {
+        return this.doPut("dm/updateDmVoidDocument", params);
+    }
+
+    getDmTypeDocumentList(params) {
+        return this.doPut("dm/getDmTypeDocumentList", params);
+    }
+
+
    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

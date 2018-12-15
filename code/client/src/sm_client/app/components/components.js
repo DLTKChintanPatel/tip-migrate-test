@@ -1,4 +1,4 @@
-// LINT_TAG E5043E92D892AF4EFE2C852108E841FE5E14745C552A92ECC45FD78A791D370A
+// LINT_TAG 7BFDA3D0018E5170BBAE457A7CBAA9E80A021C450B534C68C9C78067C4FE96DF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -75,10 +75,21 @@ import './codeMaintenance/dmVoidDocument/dmVoidDocument';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 //import './dmType/dmTypeList/dmTypeList';
+import './codeMaintenance/dmType/dmType';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
-//import './codeMaintenance/assetStatus/assetStatus';
+import './codeMaintenance/specificCalibration/specificCalibration';
+import './codeMaintenance/commonCalibration/commonCalibration';//import './codeMaintenance/assetStatus/assetStatus';
+import './codeMaintenance/commonCalibration/commonCalibration';
+import './codeMaintenance/sessionVariables/sessionVariables';
+import './codeMaintenance/procedureToCommonRelation/procedureToCommonRelation';
+import './codeMaintenance/programToNotificationRelation/programToNotificationRelation';
 
+//import './codeMaintenance/assetFamily/assetFamily';
+//import './codeMaintenance/sessionVariables/sessionVariables';
+
+//import './codeMaintenance/assetStatus/assetStatus';
+//import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -172,7 +183,14 @@ export default angular.module( 'app.components', [
     'app.dmvoiddocument',
     'app.approvalgroup',
     'app.dmdepartmenttoapprovalrelation',
-    //'app.dmtype'
+    'app.dmtype',
+    'app.specificcalibration',
+    'app.commoncalibration',
+    'app.proceduretocommonrelation',
+    'app.programtonotificationrelation',
+   // 'app.assetfamily',
+    //'app.dmtypeescalation'
+    'app.sessionvariables'
 ] )
     .controller( 'ComponentController', ComponentController );
 

@@ -9,6 +9,9 @@
                             <input type="text" class="form-control uppercase" ng-model="vm.queryData.templateName" ng-disabled="vm.domain.screenIsViewOnly">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                             <input type="text" class="form-control uppercase" ng-model="vm.queryData.templateDesc" ng-disabled="vm.domain.screenIsViewOnly">
+                            <div class="active-box">
+                                    <div dx-check-box='{value: true}' ng-model="vm.queryData.appliesToDM"></div><label> {{vm.vari[0].APPLIES_TO_DM}}</label>
+                                </div>
                         </div>
                     </div>
                 </div>
@@ -16,6 +19,12 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
+                    <label>
+                            <div dx-check-box='{value: true, text: vm.vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix" ng-show="vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' " ng-model="vm.domain.includeChild"></div>
+                        </label>
+                        <label>
+                            <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.active" class="dx-check-box-font-fix"></div>
+                        </label>
                 <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.clearTemplateName()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.queryTemplateName()">{{vm.vari[0].OK}}</button>
             </div>

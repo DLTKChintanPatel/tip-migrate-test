@@ -7,8 +7,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class DMCategoryFormViewController extends DMCategoryController {
-    constructor(dmCategoryFormViewService, dataService, $state, dmcategorydomain, $stateParams, $q, $scope, $location, $timeout, dmcategoryservice, messageDialogBoxService) {
-        super('dmCategoryFormView', dataService, dmcategorydomain, dmCategoryFormViewService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
+    constructor(dmCategoryFormViewService, dataService, $state, dmcategorydomain, $stateParams, $q, $scope, $location, $timeout, dmcategoryservice) {
+        super('dmCategoryFormView', dataService, dmcategorydomain, dmCategoryFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location = $location;
         this.redirectToState = $stateParams.redirectToState;
@@ -16,7 +16,6 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.dmCategoryFormViewService = dmCategoryFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.dmCategoryService = dmcategoryservice;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.domain = dmcategorydomain;
         super.activate();
         this.relationDataEdited = false;
@@ -27,28 +26,28 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
-
+        
         let self = this;
-        $scope.$on('LANGUAGE_READY', function (event, arg) {
+        $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
-        });
-        $scope.$on('RECORD_CHANGED', function (event, arg) {
+        } );
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.loadData();
             self.setUserAccess();
-        });
-        $scope.$on('SAVE_DATA', function (event, arg) {
+        } );
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.saveFormData();
             console.log('save: ' + 'dmCategoryFormView');
-        });
-        $scope.$on('CANCEL_DATA', function (event, arg) {
+        } );
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.cancelChanges();
-        });
-        $scope.$on('CREATE_RECORD', function (event, arg) {
+        } );
+        $scope.$on( 'CREATE_RECORD', function ( event, arg ) {
             self.initNew();
-        });
-        $scope.$on('DELETE_RECORD', function (event, arg) {
+        } );
+        $scope.$on( 'DELETE_RECORD', function ( event, arg ) {
             // self.deleteCustomElement();
-        });
+        } );
 
         if (this.redirectToState == 'new') {
             this.initNew();
@@ -60,78 +59,70 @@ class DMCategoryFormViewController extends DMCategoryController {
 
     setUserAccess() {
         this.screenIsViewOnly = false;
-        if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
+        if(this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
             this.domain.createNewDisable = false;
-            this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
+            this.domain.deleteDisable = this.screenIsViewOnly? true : false;
         } else {
             // empty record
             this.domain.deleteDisable = true;
             if (this.isNew) {
                 this.screenIsViewOnly = false;
                 this.domain.createNewDisable = true;
-
+                
             } else {
                 this.screenIsViewOnly = true;
                 this.domain.createNewDisable = false;
             }
         }
-
+        
         if (this.domain.viewOnly) {
             this.screenIsViewOnly = true;
         }
     }
     saveRecord(record) {
-        let idx = this.domain.saveDmCategoryDataGridData.findIndex(function (elem) {
+        let idx = this.domain.saveDmCategoryDataGridData.findIndex( function(elem) {
             return (elem.saveDmCategoryData == record.saveDmCategoryData && elem.businessUnit == record.businessUnit);
         });
         let done = false;
         let params = angular.copy(record);
         params.isDeleted = false;
-        params.dmCatToAprovalsList = [];
-        return this.dataService.saveDmCategoryData(params).then(data => {
+        return this.dataService.saveDmCategoryData(params).then( data => {
             $log.info("saveDmCategoryData:", data);
-            if (!data.data.success) {
+            if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element("#agWarningModal").modal("show");
             } else {
-                let warningMessage = this.getVariMessage(data.data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                    .then(response => {
-                        if (response === "Ok") {
-                            this.screenIsViewOnly = true;
-                            this.isNew = false;
-                            done = data.data.success;
-                            if (done) {
-                                if (idx < 0) {
-                                    let newrec = angular.copy(record);
-                                    this.domain.saveDmCategoryDataGridData.push(newrec);
-                                    this.domain.currentSelectedRecord = newrec;
-                                    this.domain.currentRecordIndex = this.domain.saveDmCategoryDataGridData.length - 1;
-                                } else {
-                                    this.domain.currentSelectedRecord = this.domain.saveDmCategoryDataGridData[idx];
-                                    this.domain.currentRecordIndex = idx;
-                                }
-                            } else {
-                                // should never get here
-                                this.warningMessage = this.vari[0].UPDATE_FAILED;
-                                angular.element("#agWarningModal").modal("show");
-                            }
-                        }
-                    });
+                done = data.data.success;
+                if (done) {
+                    if (idx < 0) {
+                        let newrec = angular.copy(record);
+                        this.domain.saveDmCategoryDataGridData.push(newrec);
+                        this.domain.currentSelectedRecord = newrec;
+                        this.domain.currentRecordIndex = this.domain.saveDmCategoryDataGridData.length - 1;
+                    } else {
+                        this.domain.currentSelectedRecord = this.domain.saveDmCategoryDataGridData[idx];
+                        angular.copy(record, this.domain.currentSelectedRecord);
+                        this.domain.currentRecordIndex = idx;
+                    }
+                } else {
+                    // should never get here
+                    this.warningMessage = this.vari[0].UPDATE_FAILED;
+                    angular.element("#agWarningModal").modal("show");
+                }
             }
         });
     }
 
     updateRecord(record, newStatus) {
-        let idx = this.domain.saveDmCategoryDataGridData.findIndex(function (elem) {
+        let idx = this.domain.saveDmCategoryDataGridData.findIndex( function(elem) {
             return (elem.saveDmCategoryData == record.saveDmCategoryData && elem.businessUnit == record.businessUnit);
         });
         let done = false;
         let params = angular.copy(record);
         params.rstatus = newStatus;
         params.isDeleted = true;
-        this.dataService.updateSaveDmCategoryData(params).then(data => {
+        this.dataService.updateSaveDmCategoryData(params).then( data => {
             $log.info("updateSaveDmCategoryData:", data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
@@ -143,7 +134,7 @@ class DMCategoryFormViewController extends DMCategoryController {
                     this.warningMessage = this.vari[0].UPDATE_FAILED;
                     angular.element("#agWarningModal").modal("show");
                 }
-                if (done && idx >= 0) {
+                if ( done && idx >= 0 ) {
                     this.domain.saveDmCategoryDataGridData.splice(idx, 1);
                     if (this.domain.saveDmCategoryDataGridData.length > 0) {
                         this.domain.currentRecordIndex = 0;
@@ -156,11 +147,10 @@ class DMCategoryFormViewController extends DMCategoryController {
             }
         });
     }
-    loadData() {
+    loadData () {
         $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedRecord);
-            this.programToDMApprovalRelationGridData = angular.copy(this.domain.currentSelectedRecord.dmCatToAprovalsList);
         } else {
             this.segmentRecord = {};
         }
@@ -168,7 +158,7 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.dataChanged = false;
     }
 
-    initNew() {
+    initNew () {
         $log.info("initNew");
         this.segmentRecord = {};
         this.segmentRecord.businessUnit = this.userData.businessUnit;
@@ -181,14 +171,12 @@ class DMCategoryFormViewController extends DMCategoryController {
 
     saveFormData() {
         if (!this.segmentRecord.dmCategory) {
-            let warningMessage = "Please Enter a DM Category Code before continuing.";
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.saveRecord(this.segmentRecord).then(() => {
+            this.saveRecord(this.segmentRecord).then( () => {
                 this.loadData();
                 this.setUserAccess();
             });
-
+    
         }
     }
 
@@ -197,7 +185,7 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.domain.saveDataDisable = false;
     }
 
-    cancelChanges() {
+    cancelChanges () {
         if (this.isNew) {
             this.isNew = false;
         }
@@ -207,17 +195,17 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.domain.saveDataDisable = true;
     }
 
-    cleanup(eventType, event) {
-        $log.info("cleanup eventType =" + eventType);
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
-        switch (eventType) {
+        switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                if (!this.domain.saveDataDisable) {
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( !this.domain.saveDataDisable ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#warningModal').modal('show');
+                    angular.element( '#warningModal' ).modal( 'show' );
                 }
                 doLogout = false;
                 break;
@@ -226,7 +214,7 @@ class DMCategoryFormViewController extends DMCategoryController {
                 break;
             case "unloadHandler":
             case "tip:logout":
-                $log.info("unloadHandler");
+                $log.info( "unloadHandler" );
                 super.cleanup();
                 doLogout = false;
                 break;
@@ -243,7 +231,7 @@ class DMCategoryFormViewController extends DMCategoryController {
             businessUnit: this.userData.businessUnit,
             asmntOrder: 0,
             approvals: "F",
-            notification: "F",
+		    notification: "F",
         }
         this.programToDMApprovalRelationGridData.push(params);
         this.selectedRelationIndex = this.programToDMApprovalRelationGridData.length - 1;
@@ -254,65 +242,32 @@ class DMCategoryFormViewController extends DMCategoryController {
     }
 
     deleteLoginIdRelation() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteSelectedApproval();
-                }
-            });
-    }
-
-    deleteSelectedApproval() {
-        let params = {
-            "dmCatToAprovalsPk": this.selectedRelation.dmCatToAprovalsPk,
-        };
-        this.dataService.deleteDMCatToApprovalRecord(params).then(data => {
-            if (data.message) {
-                let message = data.message;
-                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let warningMessage = this.getVariMessage(data.data.message);;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                    .then(response => {
-                        if (response === "Ok") {
-                            this.removeFromGrid();
-                        }
-                    });
-            }
-        });
+        
     }
 
     saveLoginIdRelation() {
-        let idx = this.domain.dmCategoryGridData.findIndex(function (elem) {
-            return (elem.saveDmCategoryData == record.saveDmCategoryData && elem.businessUnit == record.businessUnit);
-        });
         let params = angular.copy(this.segmentRecord);
         params.isDeleted = false;
-        if (this.programToDMApprovalRelationGridData.length > 0) {
-            params.dmCatToAprovalsList = this.programToDMApprovalRelationGridData;
-            return this.dataService.saveDmCategoryData(params).then(data => {
+        if ( this.programToDMApprovalRelationGridData.length > 0) {
+            params.dmCatToApprovals = [];
+            params.dmCatToApprovals.push(this.programToDMApprovalRelationGridData);
+            return this.dataService.saveDmCategoryData(params).then( data => {
                 $log.info("saveDmCategoryData:", data);
-                if (!data.data.success) {
+                if (data.data.message) {
                     this.warningMessage = this.getVariMessage(data.data.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    angular.element("#agWarningModal").modal("show");
                 } else {
-                   let done = data.data.success;
+                    done = data.data.success;
                     if (done) {
                         if (idx < 0) {
                             let newrec = angular.copy(record);
                             this.domain.saveDmCategoryDataGridData.push(newrec);
-                            this.domain.dmCategoryGridData.push(newrec);
                             this.domain.currentSelectedRecord = newrec;
                             this.domain.currentRecordIndex = this.domain.saveDmCategoryDataGridData.length - 1;
                         } else {
-                            this.domain.dmCategoryGridData[idx] = angular.copy(params);
-                            this.domain.currentSelectedRecord = this.domain.dmCategoryGridData[idx];
-                            this.domain.currentRecordIndex = idx;
-
+                            this.domain.currentSelectedRecord = this.domain.saveDmCategoryDataGridData[idx];
                             angular.copy(record, this.domain.currentSelectedRecord);
-                            
+                            this.domain.currentRecordIndex = idx;
                         }
                     } else {
                         // should never get here
@@ -477,8 +432,8 @@ class DMCategoryFormViewController extends DMCategoryController {
         angular.element('#loginIdQuery').modal('show');
         // openLoginIdFindForm(this, false);
     }
-
-
+    
+  
 }
 
 export default DMCategoryFormViewController;
