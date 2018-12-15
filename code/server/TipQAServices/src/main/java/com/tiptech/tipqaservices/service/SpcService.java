@@ -1,4 +1,4 @@
-// LINT_TAG 5EFD3B44CB716C086A249DCD4586BA3609F6921E2A7A9A9F279DD9DFB7C8D8AF
+// LINT_TAG A8B702F70F6D6E287DAA92158006805F28358005B8AB2F13854A2BC0037735FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,8 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SpcCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcPointDTO;
+import com.tiptech.tipqadatamodel.dto.SpcPointListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcMachineListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupDTO;
@@ -41,6 +43,7 @@ import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcPointListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
@@ -147,6 +150,16 @@ public class SpcService {
     
     public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request) {
         return spcMachineDAO.deleteOrReactivateSpcMachine(request);
+    }
+    
+    public SpcPointListResponseDTO listPoints(SpcPointListRequestDTO request) {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        SpcPointListResponseDTO response = new SpcPointListResponseDTO();
+        List<SpcPointDTO> pointList;
+        pointList = spcDAO.listPoints(businessUnits, request);
+        response.setSpcPointList(pointList);
+        return response;
     }
     
     public SpcSubgroupListResponseDTO listSubgroups(SpcSubgroupListRequestDTO request) {
