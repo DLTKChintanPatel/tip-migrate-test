@@ -1,4 +1,4 @@
-// LINT_TAG 3949E13FA5E57D1EB4BE87272BA24D48BBC1AD0DA9BA9881C57A53BF5F401ABB
+// LINT_TAG 346607D7BF630E64B94154D05E2B825C38F9F86B30699E2584E200B63A27EF1F
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller'
@@ -13,17 +13,24 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
         let self = this;
         this.xbarData = [];
         this.rangeData = [];
+        this.runData = [];
         this.xbarBar = 0;
         this.rBar = 0;
         this.xucl = 0;
         this.xlcl = 0;
         this.rucl = 0;
         this.rlcl = 0;
+        this.specMax = 0;
+        this.target = 0;
+        this.specMin = 0;
         this.xbarGraphMax = 0;
         this.xbarGraphMin = 0;
         this.rangeGraphMax = 0;
         this.rangeGraphMin = 0;
+        this.runGraphMax = 0;
+        this.runGraphMin = 0;
         this.subgroupRange = [0, 0];
+        this.runRange = [0, 0];
         this.setupCharts();
     }
 
@@ -35,6 +42,9 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                     let subgroup = this.domain.originalData[i];
                     this.xbarData.push({x: i, y: subgroup.xbar});
                     this.rangeData.push({x: i, y: subgroup.range});
+                }
+                for(let i = 0; i < this.domain.points.length; i++) {
+                    this.runData.push({x: i, y: this.domain.points[i].measure});
                 }
                 if(this.domain.originalData.length > 0) {
                     let lastSubgroup = this.domain.originalData[this.domain.originalData.length - 1];
@@ -58,6 +68,49 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                         this.subgroupRange = [this.domain.originalData.length - subgroupCount, this.domain.originalData.length - 1];
                     } else {
                         this.subgroupRange = [0, this.domain.originalData.length - 1];
+                    }
+                }
+                if(this.domain.points.length > 0) {
+                    let lastPoint = this.domain.points[this.domain.points.length - 1];
+                    this.specMax = lastPoint.specMax;
+                    this.target = lastPoint.target;
+                    this.specMin = lastPoint.specMin;
+                    let runMax = this.domain.points[0].measure;
+                    for(let point of this.domain.points) {
+                        if(point.measure > runMax) {
+                            runMax = point.measure;
+                        }
+                    }
+                    let runMin = this.domain.points[0].measure;
+                    for (let point of this.domain.points) {
+                        if (point.measure < runMin) {
+                            runMin = point.measure;
+                        }
+                    }
+                    let middle = lastPoint.target;
+                    if(middle === null || middle === undefined) {
+                        middle = (runMax + runMin) / 2;
+                    }
+                    if (lastPoint.specMax !== null && lastPoint.specMax !== undefined) {
+                        this.runGraphMax = ((lastPoint.specMax - middle) * 1.2) + middle;
+                    } else {
+                        this.runGraphMax = ((runMax - middle) * 1.2) + middle;
+                    }
+                    if (lastPoint.specMin !== null && lastPoint.specMin !== undefined) {
+                        this.runGraphMin = ((lastPoint.specMin - middle) * 1.2) + middle;
+                    } else {
+                        this.runGraphMax = ((runMin - middle) * 1.2) + middle;
+                    }
+                    let subgroupCount = lastPoint.numSubgroups;
+                    if(!lastPoint.numSubgroups && this.setup.defaultSubgroups) {
+                        subgroupCount = this.setup.defaultSubgroups;
+                    } else {
+                        subgroupCount = 25;
+                    }
+                    if (this.domain.points.length > subgroupCount) {
+                        this.runRange = [this.domain.points.length - subgroupCount, this.domain.points.length - 1];
+                    } else {
+                        this.runRange = [0, this.domain.points.length - 1];
                     }
                 }
                 this.getChartConfig();
@@ -91,6 +144,9 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
         let xlcl = this.xlcl;
         let rucl = this.rucl;
         let rlcl = this.rlcl;
+        let specMax = this.specMax;
+        let target = this.target;
+        let specMin = this.specMin;
         this.xbarChart = {
             dataSource: this.xbarData,
             commonSeriesSettings: {
@@ -319,18 +375,52 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
             }
         };
 
+        let runChartConstantLines = [];
+        if(this.specMax !== null && this.specMax !== undefined) {
+            let maxLine = {
+                value: this.specMax,
+                width: 2,
+                dashStyle: 'solid',
+                color: '#ff0000',
+                label: {
+                    position: 'outside',
+                    horizontalAlignment: 'right',
+                    text: `SPEC MAX ${this.specMax}`
+                }
+            };
+            runChartConstantLines.push(maxLine);
+        }
+        if(this.specMin !== null && this.specMin !== undefined) {
+            let minLine = {
+                value: this.specMin,
+                width: 2,
+                dashStyle: 'solid',
+                color: '#ff0000',
+                label: {
+                    position: 'outside',
+                    horizontalAlignment: 'right',
+                    text: `SPEC MIN ${this.specMin}`
+                }
+            };
+            runChartConstantLines.push(minLine);
+        }
+        if(this.target !== null && this.target !== undefined) {
+            let targetLine = {
+                value: this.target,
+                width: 2,
+                dashStyle: 'solid',
+                color: '#00FF00',
+                label: {
+                    position: 'outside',
+                    horizontalAlignment: 'right',
+                    text: `TARGET ${this.target}`
+                }
+            };
+            runChartConstantLines.push(targetLine);
+        }
+
         this.runChart = {
-            dataSource: [
-                {x:-10, y:4},
-                {x:-8, y:9},
-                {x:-6, y:-5},
-                {x:-4, y:7},
-                {x:-2, y:12},
-                {x:0, y:3},
-                {x:2, y:0},
-                {x:4, y:-5},
-                {x:6, y:-2}
-            ],
+            dataSource: this.xbarData,
             commonSeriesSettings: {
                 argumentField: "x",
                 valueField: "y",
@@ -339,12 +429,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                 selectionMode: "allArgumentPoints",
                 color: "#00ced1"
             },
-            commonAxisSettings: {
-                grid: {
-                    visible: true
-                }
-            },
-            title: 'X Bar Chart',
+            title: 'Run Chart',
             series: [
                 {
                     name: 'YAXIS',
@@ -352,50 +437,25 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                     type: 'line'
                 }
             ],
+            argumentAxis: {
+                visualRange: this.runRange
+            },
             valueAxis: {
-                min: -20,
-                max: 20,
-                constantLines: [
-                    {
-                        value: 17,
-                        width: 2,
-                        dashStyle: 'solid',
-                        color: '#ff0000',
-                        label: {
-                            position: 'outside',
-                            horizontalAlignment: 'right',
-                            text: 'UCL' + ' 17'
-                        }
-                    },
-                    {
-                        value: -12,
-                        width: 2,
-                        dashStyle: 'solid',
-                        color: '#ff0000',
-                        label: {
-                            position: 'outside',
-                            horizontalAlignment: 'right',
-                            text: 'LCL' + ' -12'
-                        }
-                    },
-                    {
-                        value: 2.5,
-                        width: 2,
-                        dashStyle: 'solid',
-                        color: '#00FF00',
-                        label: {
-                            position: 'outside',
-                            horizontalAlignment: 'right',
-                            text: 'X' + ' 2.5'
-                        }
-                    }
-                ]
+                visualRange: [this.runGraphMin, this.runGraphMax],
+                constantLines: runChartConstantLines
+            },
+            customizePoint: function () {
+                return { color: this.value < xlcl || this.value > xucl ? '#ff0000' : '#00ced1' };
             },
             legend: {
                 verticalAlignment: "bottom",
                 horizontalAlignment: "center",
                 visible: false
             },
+            zoomAndPan: {
+                argumentAxis: "both",
+                valueAxis: "none"
+            }
         };
 
         $('#xbarChart').dxChart(this.xbarChart);

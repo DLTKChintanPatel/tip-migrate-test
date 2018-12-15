@@ -1,4 +1,4 @@
-// LINT_TAG 5BDFC1C2BAD1C90FDF73742BE2237D3F74D228168E6E20B34D8C379BD916AF64
+// LINT_TAG 681CF87F1F21EB3D25F1522716171A63FBA69E71E2D76C88DD02841C842F8498
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5081,6 +5081,10 @@ class DataService {
 
     listSpcSubgroups(params) {
         return this.doPut('spc/listSubgroups', params);
+    }
+
+    listSpcPoints(params) {
+        return this.doPut('spc/listPoints', params);
     }
 
     static factory($q, $http, restService) {

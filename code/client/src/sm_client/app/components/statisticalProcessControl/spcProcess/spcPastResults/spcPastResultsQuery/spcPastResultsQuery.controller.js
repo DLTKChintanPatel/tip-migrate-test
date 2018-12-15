@@ -1,4 +1,4 @@
-// LINT_TAG 8C28D0CE8C363E06F43820EB67029885182C9B11F486D6C9106B33265BD14904
+// LINT_TAG C8AEC7BB85B76B69E4A4D8224D946ADD5E5E149BF57847C8EF7354E06ECB5CC6
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller'
@@ -29,21 +29,28 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
         let params = angular.copy(this.domain.query);
         params.businessUnit = this.userData.businessUnit;
         params.sessionDate = params.sessionDate ? this.dateToFrmtDate(params.sessionDate) : null;
-        this.spcPastResultsQueryService.getPastResultsList( params )
-            .then( data => {
-                $log.info( 'spcPastResultList: ', data );
-                if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.gridData = data.spcSubgroupList;
-                    this.domain.originalData = angular.copy(data.spcSubgroupList);
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
-                    this.domain.createMapSource();
-                    this.$state.go('app.statisticalprocesscontrol.spcpastresults.spcpastresultslist');
-                }
-            } );
+        this.spcPastResultsQueryService.listSpcSubgroups(params).then(data => {
+            $log.info('spcPastResultList: ', data);
+            if (data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.spcPastResultsQueryService.listSpcPoints(params).then(pointsData => {
+                    if (pointsData.message) {
+                        let warningMessage = this.vari[0][pointsData.message] ? this.vari[0][pointsData.message] : pointsData.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.gridData = data.spcSubgroupList;
+                        this.domain.originalData = angular.copy(data.spcSubgroupList);
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecord = {};
+                        this.domain.points = pointsData.spcPointList;
+                        this.domain.createMapSource();
+                        this.$state.go('app.statisticalprocesscontrol.spcpastresults.spcpastresultslist');
+                    }
+                });
+            }
+        });
     }
     
     openWorkOrderFindForm() {
