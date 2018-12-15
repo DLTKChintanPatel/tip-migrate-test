@@ -1,4 +1,4 @@
-// LINT_TAG CEF651D945A9DE3BF9142E6C395828AF8E4528892EEAD717467DD2219F9DD38A
+// LINT_TAG 791659C033467FEBF762BC642286FA1654746E333BE7FDE9D2B02B06E15D6B4C
 'use strict';
 import $log from 'hlog';
 
@@ -11,7 +11,6 @@ class IpTypeParamsDomain {
         this.dataChanged = false;
         this.isDefaultListsLoaded = false;
         this.isAqlListDataLoaded = false
-        this.screenEditable = false;
         this.showIpTypeHistory = false;
 
         this.mapSource = [];  
@@ -21,6 +20,7 @@ class IpTypeParamsDomain {
         this.currentIpTypeParamsRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
+        this.criteriaStatusList = [];
     }
 
     clear () {

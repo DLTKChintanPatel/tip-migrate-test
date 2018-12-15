@@ -1,4 +1,4 @@
-// LINT_TAG 2A27A19685BFFE5CB271A0755404A5876E3AB8109F5B1497C1C1205394B417F5
+// LINT_TAG D2F24DFB0CCB5EFF6F3BAB699CA8FA0581C9AB95D4DAE8B64E120E5DF9D7C9B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3933,6 +3933,14 @@ class DataService {
 
     deleteContractToLocationCode(params) {
         return this.doPut('ncGeneral/deleteContractToLocationCode', params);
+    }
+
+    getOperationStatusList(params) {
+        return this.doPut('cm/getOperationStatusList', params);
+    }
+
+    validateIpTypeExist(params) {
+        return this.doPut('cm/validateIpTypeExist', params);
     }
 
     getBinLocationList(params) {
