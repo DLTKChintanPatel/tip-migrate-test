@@ -80,7 +80,7 @@
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
                         <select class="form-control" ng-model="vm.domain.selectedListRow.dfltCritStatus" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                            <option ng-repeat="select in vm.critStatusArray" value="{{select}}">{{select}}</option>
+                            <option ng-repeat="select in vm.domain.criteriaStatusList" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
                 </div>
@@ -90,7 +90,7 @@
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
                         <select class="form-control" ng-model="vm.domain.selectedListRow.dfltCritStatusOnPass" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                            <option ng-repeat="select in vm.critStatusArray" value="{{select}}">{{select}}</option>
+                            <option ng-repeat="select in vm.domain.criteriaStatusList" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
                 </div>
@@ -100,7 +100,7 @@
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6">
                         <select class="form-control" ng-model="vm.domain.selectedListRow.dfltCritStatusOnFail" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                            <option ng-repeat="select in vm.critStatusArray" value="{{select}}">{{select}}</option>
+                            <option ng-repeat="select in vm.domain.criteriaStatusList" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
                 </div>

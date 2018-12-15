@@ -1,9 +1,13 @@
-// LINT_TAG D3950A4A8CA22F682B8BCCC3E69649412FFAAD2AA2651142B202B56A37D42E11
+// LINT_TAG 863052B4E859D1DFECEA753609E98D9C7B704EEE597BB62C2CA74021AF355DC5
 'use strict';
 
 class ipTypeParamsActivationService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    validateIpTypeExist(request){
+        return this.dataService.validateIpTypeExist(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

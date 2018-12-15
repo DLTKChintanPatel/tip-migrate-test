@@ -1,4 +1,4 @@
-// LINT_TAG A8E1B4AB20E39BE39FE113AC3087D8E0F81C3393042CD9340C6E6B8583E0CAF8
+// LINT_TAG FA2B70A367A21997397F4239AFEE24CA81399DFEB5C9A59B9D6A51614EAFF809
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -51,8 +51,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             this.loadData();
         });
 
+        if(!this.domain.RICriteriaListData){
+            this.domain.RICriteriaListData = [];
+        }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.RICriteriaListData.slice(),
+            store: this.domain.RICriteriaListData,
             paginate: false
         });
         this.fieldReadOnly = true;

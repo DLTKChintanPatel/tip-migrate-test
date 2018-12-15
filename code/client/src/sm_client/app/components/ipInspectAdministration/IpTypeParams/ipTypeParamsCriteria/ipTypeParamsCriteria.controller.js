@@ -1,4 +1,4 @@
-// LINT_TAG F8613AED6A21981D9A8CCBADD1B6672D55BA1F875A124DF2BABD6D69AA9691FE
+// LINT_TAG E41663BCB0D492A488C1735CE32FA5D9F73B54AB41642F131E6A4FC44CEDB6F5
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -38,7 +38,6 @@ class IpTypeParamsCriteriaController extends IpTypeParamsController {
         } );
         
         this.messageTypeArray = ["M","N","P"];
-        this.critStatusArray = ["","COMP","FAIL","HOLD","INCOMP"];
         this.displayOrderArray = ["","1","2","3","4","5"];
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
