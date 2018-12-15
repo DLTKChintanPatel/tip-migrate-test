@@ -1,4 +1,4 @@
-// LINT_TAG 33EF6C6ADBBAA318A4E82C451633C97F50F97F1ED0F9EDCF0B3F59D06D07868E
+// LINT_TAG EC9C800976C11862A50342FE72CF2FEBD490CE14D5978EB10D2ED4702DCA89E2
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -299,13 +299,18 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#riinspwarningmodal').modal('show');
             } else {
-                this.domain.previewCriteria = true;
-                this.domain.actualCriteriaGridData = data.riCriteriaRecords;
-                this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
-                if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria"){
-                    this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
+                if(data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
+                    this.domain.previewCriteria = true;
+                    this.domain.actualCriteriaGridData = data.riCriteriaRecords;
+                    this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
+                    if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria"){
+                        this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
+                    } else {
+                        this.$state.go('app.receivinginspection.receivinginspectioncriteria');
+                    }
                 } else {
-                    this.$state.go('app.receivinginspection.receivinginspectioncriteria');
+                    this.warningMessage = this.vari[0].NO_CRIT_FOUND;
+                    angular.element('#riinspwarningmodal').modal('show');
                 }
             }
         });

@@ -1,4 +1,4 @@
-// LINT_TAG CAD19D3530EC30A6284AB8CD0379C33B1F9200E3727AA49E002EE217EC7DA851
+// LINT_TAG 7CDF9BC00BCA4A17B342FA34D7BCB9DBD286098CA06FC021CCFC907B9C657425
 'use strict';
 import $log from 'hlog';
 
@@ -17,7 +17,7 @@ class SpcPastResultsCodeDomain {
         this.firstLoad = true;
         this.mapSource = {};
         this.readOnly = false;
-        this.queryData = {
+        this.query = {
             active: true
         }
     }

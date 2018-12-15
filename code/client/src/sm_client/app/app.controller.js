@@ -2076,7 +2076,19 @@ class AppController extends ComponentController {
                 "heading": lang.STATISTICAL_PROCESS_CONTROL,
                 "menuItem": [
                     {
-                        "menuName": lang.PROCESS
+                        "menuName": lang.PROCESS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('SPCfrmSpcPastResults302') && this.userData.businessUnitObj.buIsMasterBu === 'F',
+                                        "name": "SPC Past Result",
+                                        "url": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                                        "accessType": this.userData.menuAccessMap["SPCfrmSpcPastResults302"] ? (this.userData.businessUnitObj.buIsMasterBu === 'F' ? this.userData.menuAccessMap["SPCfrmSpcPastResults302"].accessType : "N") : "N"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.REPORTS
@@ -2101,12 +2113,6 @@ class AppController extends ComponentController {
                                         "name": lang.SPC_PARAMETERS,
                                         "url": "app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory",
                                         "accessType": this.userData.menuAccessMap["SPCfrmSpcSetup481"] ? this.userData.menuAccessMap["SPCfrmSpcSetup481"].accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": true, //this.userCanViewPage('SPCfrmSpcSetup481'),
-                                        "name": "SPC Past Result",
-                                        "url": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery"
-                                        //"accessType": this.userData.menuAccessMap["SPCfrmSpcSetup481"] ? this.userData.menuAccessMap["SPCfrmSpcSetup481"].accessType : "N"
                                     }
                                 ]
                             }
