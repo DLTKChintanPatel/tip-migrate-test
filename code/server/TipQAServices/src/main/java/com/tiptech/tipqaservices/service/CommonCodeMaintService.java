@@ -2531,9 +2531,10 @@ GtToolFamilyResponseDTO response=new GtToolFamilyResponseDTO();
         return response;
     }
 
-}
 
- GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();
+public  GtCommToCritResponseListDTO saveAndUpdateProceduretoCommonRelation(GtCommToCritRequestListDTO req) throws Exception{
+GtCommToCritResponseListDTO response=new GtCommToCritResponseListDTO();
+GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();
          GtCommToCrit gtCommToCrit = null;   
         String commRefNum= req.getCommRefNum();
           for(GtCommToCritRequestDTO gtCommToCritRequest : req.getGtCommtoCritRequest()){
