@@ -1,4 +1,4 @@
-// LINT_TAG AF4FFE7EAD22B2CC020A012A67196F51CCD603E48841ED22FAF9784EF7F862D5
+// LINT_TAG EE4AB80EDBABC044E9A9DC9103A881DE3CBE6C591AC8681AFD8CA91E047429BC
 'use strict';
 
 class TraceableResultService {
@@ -15,62 +15,66 @@ class TraceableResultService {
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'beginningSn',
                 caption: lang.SERIAL_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'lotCode',
                 caption: lang.LOT_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'dateCode',
                 caption: lang.DATE_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'heatCode',
                 caption: lang.HEAT_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'traceCode',
                 caption: lang.TRACE_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
-                caption: lang.SHELF_LIFE_EXPIRATION
+                dataField: 'shelfLifeExpire',
+                caption: lang.SHELF_LIFE_EXPIRATION,
+                calculateCellValue: (data) => {
+                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.shelfLifeExpire) : '';
+                    return cellValue;
+                },
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'manufacturer',
                 caption: lang.MANUFACTURER
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'manufacturerDesc',
                 caption: lang.MANUFACTURER_DESCRIPTION
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'systemLot',
                 caption: lang.SYSTEM_LOT
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'action',
                 caption: lang.DISPOSITION_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'supplierSn',
                 caption: lang.SUPPLIER_SERIAL_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'riNcsn',
                 caption: lang.NC_NUMBER
             },
             {
@@ -80,36 +84,67 @@ class TraceableResultService {
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'hostOrderNumber',
                 caption: lang.HOST_ORDER_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'whoResp',
                 caption: lang.REVISED_BY
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
-                caption: lang.DATE_TRANSACTED
+                dataField: 'dateTransact',
+                caption: lang.DATE_TRANSACTED,
+                calculateCellValue: (data) => {
+                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.dateTransact) : '';
+                    return cellValue;
+                },
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'storedUid',
                 caption: lang.STORED_UID
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'concatenatedUid',
                 caption: lang.CONCATENATED_UID
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'uidConfirmed',
                 caption: lang.UID_CONFIRMED
             },
         ];
         return columns;
+    }
+    
+    dateToFrmtDateDetailed(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
     }
 
     static factory(dataService) {

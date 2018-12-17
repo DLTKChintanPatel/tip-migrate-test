@@ -1,7 +1,7 @@
-// LINT_TAG 46808078404603975A9F1CAA2833AC61C7CC985C7D80F8DE88927C8B08FFEB6
+// LINT_TAG 9CCF5F867478AF7A5235797484DFBBD9EBCBE565C690BF1BB1CDD379872691E8
 'use strict';
 import $log from 'hlog';
-import ReceivingInspectionController from '../../receivingInspection.controller'
+import RIResultController from '../RIResult.controller';
 import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -11,9 +11,9 @@ import {
     updatePivotGridConfig
 } from '../../../grid/grid.controller';
 
-class TraceableResultController extends ReceivingInspectionController {
+class TraceableResultController extends RIResultController {
     constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
-        super("traceableResult",traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout, messageDialogBoxService)
+        super("traceableResultRI", traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -26,38 +26,19 @@ class TraceableResultController extends ReceivingInspectionController {
         this.RITraceableResultGenericName = this.enums.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME;
 
         let self = this;
-
+        this.getAttachmentSettings();
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', function (event, arg) {
         });
-
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.RITraceableResultData.slice(),
-            paginate: false
-        });
-
         this.RITraceableResultGridConfig = this.getListGridConfig(this);
     }
 
     loadGridData() {
-        this.domain.RITraceableResultData = [];
-    }
-
-    getAttachmentSettings() {
-        this.inspectorsRemarksSettings = {
-            "isViewOnly": false,
-            "moduleType": "RI",
-            "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false,
-        };
-    }
-
-    inspectorsRemarksSaveEvent(attachmentGrp) {
-
+        this.domain.RITraceableResultData = this.domain.modifiedRiIdentRec ? this.domain.modifiedRiIdentRec.transactList : [];
+        this.RITraceableResultGridConfig = this.getListGridConfig(this);
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.domain.RITraceableResultData.slice(),
+            paginate: false
+        });
     }
 
     changeSelectedRow() {
@@ -135,6 +116,123 @@ class TraceableResultController extends ReceivingInspectionController {
         };
 
         return gridConfig;
+    }
+
+    getUILayoutView() {
+        return [this.criticalView, this.quantityView];
+    }
+
+    defaultUiFields() {
+        this.quantityView = [
+            {
+                "id": "qtyOpen",
+                "elementType": "number",
+                "displayLabelID": "OPEN",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "qtyOpen",
+            },
+            {
+                "id": "qtyAccepted",
+                "elementType": "number",
+                "displayLabelID": "ACCEPTED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "qtyAccepted",
+            },
+            {
+                "id": "qtyRejected",
+                "elementType": "number",
+                "displayLabelID": "RTV",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "qtyRejected",
+            },
+            {
+                "id": "qtyMrb",
+                "elementType": "number",
+                "displayLabelID": "NCR",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "qtyMrb",
+            },
+            {
+                "id": "qtyScrap",
+                "elementType": "number",
+                "displayLabelID": "SCRAPPED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "qtyScrap",
+            },
+            {
+                "id": "qtyDestroyed",
+                "elementType": "number",
+                "displayLabelID": "DESTROYED_IN_TEST",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "qtyDestroyed",
+            },
+        ];
+        this.criticalView = [{
+                "id": "additionalChanges",
+                "elementType": "input",
+                "displayLabelID": "ADDITIONAL_CHANGES",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "additionalChanges"
+            }, {
+                "id": "country",
+                "elementType": "input",
+                "displayLabelID": "COUNTRY_OF_ORIGIN",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "country"
+            }, {
+                "id": "countryOfMelt",
+                "elementType": "input",
+                "displayLabelID": "COUNTRY_OF_MELT",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "countryOfMelt"
+            },
+            {
+                "id": "dateCompleted",
+                "elementType": "date",
+                "displayLabelID": "DATE_INSP_COMPLETE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "dateCompleted"
+            },
+            {
+                "id": "inspBy",
+                "elementType": "input",
+                "displayLabelID": "INSPECTED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "inspBy",
+                "isDrilldown": true,
+                "drilldownClickEventName": "drilldownInspectedBy"
+            }, {
+                "id": "dateInsp",
+                "elementType": "date",
+                "displayLabelID": "DATE_INSP_STARTED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "dateInsp"
+            },
+        ];
     }
 }
 
