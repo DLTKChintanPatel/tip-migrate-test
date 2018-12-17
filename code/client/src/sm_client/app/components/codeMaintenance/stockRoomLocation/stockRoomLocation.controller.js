@@ -48,7 +48,7 @@ class StockRoomLocationController extends CodeMaintenanceController {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
+    saveData(record) {
 
         let params = {
             isNew: record.newRecord,
@@ -58,8 +58,14 @@ class StockRoomLocationController extends CodeMaintenanceController {
             gtype: record.gtype,
             status:"A",
             businessUnit: this.userData.businessUnit,
+            primaryGtLocationContact: record.primaryGtLocationContact ? record.primaryGtLocationContact : null,
+            secondaryGtLocationContact: record.secondaryGtLocationContact ? record.secondaryGtLocationContact : null,
+            alternateGtLocationContact: record.alternateGtLocationContact ? record.alternateGtLocationContact : null,
         }
-        
+        params.isNew = true;
+        if (this.domain.currentSelectedRecord) {
+            params.isNew = false;
+        }
 
         this.saveUpdateStockRoomLocation( params )
             .then( data => {
@@ -68,9 +74,9 @@ class StockRoomLocationController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessStockRoomLocation').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
+                    // this.domain.currentSelectedRecord = data.assetRecord;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.assetRecord );
+                        this.domain.originalGridData.push(params);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
@@ -123,9 +129,9 @@ class StockRoomLocationController extends CodeMaintenanceController {
         }
        
 
-        this.saveUpdateStockRoomLocation( params )
+        this.deleteStockRoomLocation( params )
             .then( data => {
-                $log.info( 'saveUpdateStockRoomLocation: ', data );
+                $log.info( 'deleteStockRoomLocation: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessStockRoomLocation').modal('show');
@@ -161,10 +167,10 @@ class StockRoomLocationController extends CodeMaintenanceController {
             gtype:  this.domain.currentSelectedRecord.gtype,
 
         }
-        this.saveUpdateStockRoomLocation( params )
+        this.deleteStockRoomLocation( params )
             .then( data => {
-                $log.info( 'saveUpdateStockRoomLocation: ', data );
-                if ( data.data.message ) {
+                $log.info( 'deleteStockRoomLocation: ', data );
+                if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessStockRoomLocation').modal('show');
                 } else {

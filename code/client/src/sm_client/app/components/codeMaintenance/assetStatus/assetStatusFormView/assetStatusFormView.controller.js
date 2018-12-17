@@ -48,6 +48,14 @@ class AssetStatusFormViewController extends AssetStatusController {
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            // self.record = angular.copy(self.domain.currentSelectedRecord);
+            this.record = angular.copy(self.domain.currentSelectedRecord);
+            self.record.preventModUsage = self.record.preventModUsage == 'T' ? true : false,
+            self.record.preventTransChkOut = self.record.preventTransChkOut == 'T' ? true : false,
+            self.record.recalcCalDueChkOutEmp = self.record.recalcCalDueChkOutEmp == 'T' ? true : false,
+            self.record.recalcCalDueChkOutSup = self.record.recalcCalDueChkOutSup == 'T' ? true : false,
+            self.record.recalcCalDueTransOut = self.record.recalcCalDueTransOut == 'T' ? true : false,
+            self.record.preventToolsFromReport = self.record.preventToolsFromReport == 'T' ? true : false
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             if(self.record.gtStatusCode && self.record.gtStatusCode != ""){
