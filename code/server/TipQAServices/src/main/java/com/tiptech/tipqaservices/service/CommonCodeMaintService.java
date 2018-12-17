@@ -1408,8 +1408,9 @@ public class CommonCodeMaintService {
                gtStatus.setPreventModUsage(req.getPreventModUsage());
                gtStatus.setPreventTransChkOut(req.getPreventTransChkOut());
                gtStatus.setRecalcCalDueChkOutEmp(req.getRecalcCalDueChkOutEmp());
-               gtStatus.setRecalcCalDueChkOutEmp(req.getRecalcCalDueChkOutEmp());
+               gtStatus.setRecalcCalDueChkOutSup(req.getRecalcCalDueChkOutSup());
                gtStatus.setRecalcCalDueTransOut(req.getRecalcCalDueTransOut());
+               gtStatus.setPreventToolsFromReport(req.getPreventToolsFromReport());
                 gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
             }
             response.setGtStatusCode(gtStatus.getGtStatusCode());
@@ -1419,6 +1420,7 @@ public class CommonCodeMaintService {
             response.setRecalcCalDueChkOutEmp(gtStatus.getRecalcCalDueChkOutEmp());
             response.setRecalcCalDueChkOutSup(gtStatus.getRecalcCalDueChkOutSup());
             response.setRecalcCalDueTransOut(gtStatus.getRecalcCalDueTransOut());
+            response.setPreventToolsFromReport(gtStatus.getPreventToolsFromReport());
             response.setStatus(gtStatus.getRStatus());
             response.setBusinessUnit(gtStatus.getBusinessUnit());
                         
@@ -1762,9 +1764,9 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtLocation gtLocation = null;
         if("I".equals(req.getStatus()))
-        gtLocation = gtLocationDAO.getStockRoomLocation(req.getStockRoom(),"A", businessUnits);
+        gtLocation = gtLocationDAO.getStockRoomLocation(req.getLocation(),"A", businessUnits);
         else if("A".equals(req.getStatus()))
-        gtLocation = gtLocationDAO.getStockRoomLocation(req.getStockRoom(),"I", businessUnits);       
+        gtLocation = gtLocationDAO.getStockRoomLocation(req.getLocation(),"I", businessUnits);       
                 
         if (gtLocation != null) {
             gtLocation.setRStatus(req.getStatus());

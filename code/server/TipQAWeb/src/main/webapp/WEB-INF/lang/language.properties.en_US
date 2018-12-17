@@ -6439,3 +6439,17 @@ PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION = Prevent Record Tool Use / Stand
 TRANS_OUT_TRANSACTION = Transfer Out TransactionsAPPROVAL_NOTIFICATION = Approval/Notification
 REVISED_DATE = Revised Date
 ORIGINATING_BUSINESS_UNIT = Orginating Business Unit
+LABEL_FOR_SESSION = 4F,22C,110AB
+ORIGINATING_BUSINESS_UNIT = Orginating Business Unit
+REVISED_DATE = Revised Date
+WHEN_CRATING_A_DOCUMENT = When crating a Document, instead of prompting, use the following
+ACQUIRE_A_DOCUMENT_USING_A_TWAIN_COMPLAINT_DEVICE = Acquire a Document using a Twain Complaint Device?
+SET_THE_INITIAL_DM_REVISION_TO = Set the initial DM Revision to
+ACCEPTABLE_ENTRY_EXAMPLE = Acceptable entry example
+USE_AUTO_FENERATED_TWAIN_DOCUMENT_NAME = Use Auto Fenerated Twain Document Name? 
+TWAIN_DEFAULT_FILE_EXTENSION = Twain default file extension
+ENABLE_SESSION_VARIABLES = Enable Session Variables
+DM_TYPE_SELECT = DM Type Select
+UPDATE_SESSION_VARS = Update Session Vars
+WARNING_MESSAGE_DM_REVISION = Warning: The Revision entered is not formatted correctly. A DM Revision consists of Major and Minor indentifier that will be up to a three(3) position numeric and a two (2) position Alpha.
+THE_DEFAULT_IS_1A = The default is 1A. Please review the format of your entered value
