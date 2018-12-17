@@ -86,6 +86,7 @@ import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
@@ -132,6 +133,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.AssetStatusResponseListDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -181,6 +183,8 @@ import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtToolFamilyResponseDTO;
+import com.tiptech.tipqaservices.dto.GtToolFamilyResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
@@ -1229,15 +1233,15 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/cm/assetStatusQueryScreen", method = RequestMethod.PUT)
-    public AssetStatusResponseDTO getAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO req) {
-        AssetStatusResponseDTO response = null;
+    public AssetStatusResponseListDTO getAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO req) {
+        AssetStatusResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getAssetStatusQueryScreen(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new AssetStatusResponseDTO();
+            response = new AssetStatusResponseListDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -1249,6 +1253,20 @@ public class CommonCodeMaintController {
         AssetStatusResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateAssetStatusQueryScreen(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AssetStatusResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteAssetStatusQueryScreen", method = RequestMethod.PUT)
+    public AssetStatusResponseDTO deleteAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO request) {
+        AssetStatusResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteAssetStatusQueryScreen(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AssetStatusResponseDTO();
@@ -1889,7 +1907,7 @@ public class CommonCodeMaintController {
     public GProjectProgramRelResponseDTO saveorUpdateProgramCodeRelation(@RequestBody GProjectProgramRelRequestDTO req){
         GProjectProgramRelResponseDTO responseDTO = null;
         try{
-            responseDTO =commonCodeMaintService.saveOrUpdateGetprgrmRelation(req);
+            responseDTO =commonCodeMaintService.saveOrUpdateProgramtoNotificationRelation(req);
         }catch(Exception e){
             logger.error(e.getMessage(), e);
             responseDTO = new GProjectProgramRelResponseDTO();
@@ -1903,7 +1921,7 @@ public class CommonCodeMaintController {
     public GtCommToCritResponseListDTO saveandUpdate(@RequestBody GtCommToCritRequestListDTO req){
         GtCommToCritResponseListDTO response = null;
         try{
-          response =   commonCodeMaintService.saveAndUpdateProceduretoCommonRelation(req);
+          response =   commonCodeMaintService.saveOrUpdateProceduretoCommonRelation(req);
         }catch(Exception e){
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
@@ -1912,4 +1930,52 @@ public class CommonCodeMaintController {
         return response;
         
     }
+    @RequestMapping(value = "/cm/getToolFamilyList", method = RequestMethod.PUT)
+    public GtToolFamilyResponseListDTO getGtToolFamily(@RequestBody GtToolFamilyRequestDTO req) {
+        GtToolFamilyResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getGtToolFamily(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtToolFamilyResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveToolFamily", method = RequestMethod.PUT)
+    public GtToolFamilyResponseDTO saveOrUpdateGtToolFamily(@RequestBody GtToolFamilyRequestDTO request) {
+        GtToolFamilyResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.saveOrUpdateGtToolFamily(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtToolFamilyResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteGtToolFamily", method = RequestMethod.PUT)
+    public  GtToolFamilyResponseDTO deleteGtToolFamily(@RequestBody GtToolFamilyRequestDTO request) {
+         GtToolFamilyResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteGtToolFamily(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtToolFamilyResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
 }

@@ -106,6 +106,9 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
                 gTaskPlanTemplateUpper.setTemplateULSN(gTaskPlanTemplateUpperNext.getNextId());
             }
             session.saveOrUpdate(gTaskPlanTemplateUpper);
+            if(gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()== null){
+                gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(new ArrayList<GTaskPlanTemplateLower>());
+            }
             if (gTaskPlanTemplateUpper.getGtaskPlanTemplateLower().size() > 0) {
                 for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
                     ZNextId gTaskPlanTemplateLowerNext = null;
