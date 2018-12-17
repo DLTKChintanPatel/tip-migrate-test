@@ -1,6 +1,7 @@
 // LINT_TAG AEFAFB285967F8DB865337C6B7C3D20E5206F8A5337B3913F6832662C34031C5
 'use strict';
 import StockRoomLocationController from '../stockRoomLocation.controller'
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class StockRoomLocationFormViewController extends StockRoomLocationController {
     constructor(stockRoomLocationFormViewService, dataService, $state, stockroomlocationdomain, $stateParams, $q, $scope, $location, $timeout, stockroomlocationservice) {
@@ -14,13 +15,14 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
         this.stockRoomLocationService = stockroomlocationservice;
         this.domain = stockroomlocationdomain;
         this.warningMessOkClickAction = null;
-
+        this.flag = '';
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
         if(this.domain.recordEdited){
+            debugger;
             this.record = {
                 businessUnit: this.domain.queryData.businessUnit,
                 location : this.domain.queryData.location,
@@ -37,7 +39,7 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.stockRoomLocation && self.record.stockRoomLocation != ""){
+            if(self.record.location && self.record.location != ""){
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
@@ -80,27 +82,48 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
         let request = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.listStockRoom(request)
+       return this.dataService.listStockRoom(request)
             .then(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { "data": data.message });
                 } else {
-                    this.gtStockRoomList = data.gtStockRoomList;
+                    this.gtStockRoomList = data.data.gtStockRoomList;
                 }
             });
     }
 
-    StockRoomModified(ncType) {
-        this.selectedNcType = this.gtStockRoomList.find(t => t.stockRoom === stockRoom);
-        this.queryData.typeDesc = this.selectedNcType.typeDesc;
-    }
+    // stockTypeModified(room) {
+    //        let index  = this.gtStockRoomList.indexOf(room);
+    //        console.log(index);
+    // }
+
+    // StockRoomModified(ncType) {
+    //     this.selectedNcType = this.gtStockRoomList.find(t => t.stockRoom === stockRoom);
+    //     this.queryData.typeDesc = this.selectedNcType.typeDesc;
+    // }
 
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
         if(action) {
             action();
+        }
+    }
+
+    openLoginIdFindForm(from) {
+        this.flag = from;
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(rowData) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (this.flag === "primary") {
+            this.record.primaryGtLocationContact = rowData[0].loginId;
+        } else if (this.flag === "second") {
+            this.record.secondaryGtLocationContact = rowData[0].loginId;
+        } else if (this.flag === "alternate") {
+            this.record.alternateGtLocationContact = rowData[0].loginId;
         }
     }
 }

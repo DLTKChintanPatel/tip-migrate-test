@@ -4789,7 +4789,7 @@ class DataService {
         return this.doPut("cm/assetCriticality", params);
     }
     saveUpdateAssetCriticality(params) {
-        return this.doPut("cm/saveOrUpdateAssetCriticality", params);
+        return this.doPut("cm/saveOrUpdateAssetCriticalityCodes", params);
     }
 
     deleteAssetCriticality(params) {
