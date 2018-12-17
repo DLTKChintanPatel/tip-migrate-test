@@ -1923,6 +1923,7 @@ public class CommonCodeMaintController {
         try{
           response =   commonCodeMaintService.saveOrUpdateProceduretoCommonRelation(req);
         }catch(Exception e){
+            logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }

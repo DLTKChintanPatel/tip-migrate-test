@@ -72,14 +72,7 @@ public class GProjectProgramRelDAO extends BaseDAO{
             }
         }
           
-          if(!StringHelper.isNullorEmpty(req.getBusinessUnit())){
-            if(req.getBusinessUnit().contains("%") || req.getBusinessUnit().contains("_")){
-                cr.add(Restrictions.like("businessUnit", req.getBusinessUnit()));
-                 }
-            else{
-                cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
-            }
-        }
+         cr.add(Restrictions.in("businessUnit", businessUnits));
           
           if(!StringHelper.isNullorEmpty(req.getOrigBusinessUnit())){
             if(req.getOrigBusinessUnit().contains("%") || req.getOrigBusinessUnit().contains("_")){

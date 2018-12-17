@@ -6432,7 +6432,6 @@ DUPLICATE_STOCK_ROOM_CODE = A duplicate Active or Inactive Asset Limitation Code
 OPERATION_NOT_POSSIBLE = Delete/Reactivate Operation Failed.
 DUPLICATE_TOOL_CRITICALITY_CODE = A duplicate Active or Inactive Asset Limitation Code record exists. Please re-enter
 RECORD_UPDATED_SUCCESSFULLY = Record has been updated successfully.
-
 CALIBRATION = Calibration 
 PREVENTIVE_MAINTENANCE = Preventive Maintenance
 PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION = Prevent Record Tool Use / Standard Tool on Inspections
@@ -6443,6 +6442,6 @@ CALIBRATION = Calibration
 PREVENTIVE_MAINTENANCE = Preventive Maintenance
 PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION = Prevent Record Tool Use / Standard Tool on Inspections
 TRANS_OUT_TRANSACTION = Transfer Out Transactions
-DEFAULT_CALIBRATION_PM_CRITERIA = Default Calibration / PM Criteria
+ASSET_FAMILY = Asset FamilyDEFAULT_CALIBRATION_PM_CRITERIA = Default Calibration / PM Criteria
 PROGRAM_TO_NOTIFICATION_RELATION = Program to Notification Relation
 GT_SETUP_ASSET_FAMILY = Asset Family
