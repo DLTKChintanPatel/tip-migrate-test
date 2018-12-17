@@ -1,4 +1,4 @@
-// LINT_TAG 6DB75730B6DE2F7A85973A19DCF52FEDB434702BA2B6DEA7F3D945D281B48DB8
+// LINT_TAG 380B30B29ED3AF16CAE36A4D206F590A65E1D7CC93CE63FF85B9EF35B7F28215
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
@@ -18,7 +19,6 @@ import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
-import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
@@ -140,6 +141,7 @@ import org.hibernate.Transaction;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service(value = "ReceivingInspectionService")
 @Scope("singleton")
@@ -170,6 +172,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private DefectCodesDAO defectCodesDAO;
+    
+    @Autowired
+    private GOperationStatusDAO gOperationStatusDAO;
 
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
@@ -212,9 +217,6 @@ public class ReceivingInspectionService {
 
     @Autowired
     private RiCriteriaDAO riCriteriaDAO;
-
-    @Autowired
-    private RiRecordDAO riRecordDAO;
 
     @Autowired
     private RiSetupDAO riSetupDAO;
@@ -306,7 +308,7 @@ public class ReceivingInspectionService {
         return res;
     }
 
-    private void getNumResults(Session session, List<RiNumResult> numList, RiResult riResult, InspectionPlanDTO dto, List<RiTransact> transactList) throws Throwable {
+    private void getNumResults(Session session, boolean doSave, List<RiNumResult> numList, RiResult riResult, InspectionPlanDTO dto, List<RiTransact> transactList) throws Throwable {
         int iPiece = 0;
         RiNumResult nr;
         long sampSize = 0;
@@ -321,7 +323,7 @@ public class ReceivingInspectionService {
                 nr = buildNumResult(riResult.getRisn(), riResult.getBusinessUnit(), null,
                         riResult.getCritCode(), riResult.getCritSn(), riResult.getCritType(),
                         dto.getMeasurementType(), null);
-                if(session != null) {
+                if(doSave) {
                     receivingDAO.saveRiNumResult(session, nr);
                 }
                 numList.add(nr);
@@ -333,7 +335,7 @@ public class ReceivingInspectionService {
                     nr = buildNumResult(riResult.getRisn(), riResult.getBusinessUnit(), piece,
                             riResult.getCritCode(), riResult.getCritSn(), riResult.getCritType(),
                             dto.getMeasurementType(), getTransactSerial(transactList, i));
-                    if(session != null) {
+                    if(doSave) {
                         receivingDAO.saveRiNumResult(session, nr);
                     }
                     numList.add(nr);
@@ -355,7 +357,7 @@ public class ReceivingInspectionService {
                         nr = buildNumResult(riResult.getRisn(), riResult.getBusinessUnit(), piece,
                                 riResult.getCritCode(), riResult.getCritSn(), riResult.getCritType(),
                                 dto.getMeasurementType(), serial);
-                        if(session != null) {
+                        if(doSave) {
                             receivingDAO.saveRiNumResult(session, nr);
                         }
                         numList.add(nr);
@@ -892,7 +894,7 @@ public class ReceivingInspectionService {
         }
     }
 
-    private List<InspectionPlanDTO> getCriteriaList(List<String> buList, RiSetup riSetup, RiRecord riRecord) {
+    private List<InspectionPlanDTO> getCriteriaList(Session session, List<String> buList, RiSetup riSetup, RiRecord riRecord) {
         // sort out order of criteria from setup
         Map<String, Long> orderMap = new HashMap<>();
         orderMap.put("specOrd", riSetup.getSpecGrpOrd());
@@ -908,7 +910,7 @@ public class ReceivingInspectionService {
                         toMap(e -> e.getKey(), e -> e.getValue(), (e1, e2) -> e2,
                                 LinkedHashMap::new));
 
-        String[] certs = receivingDAO.getRiRecordCertInfo(buList, riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getPartNumber(), riRecord.getMfgPartNumber(), riRecord.getHostOrganization());
+        String[] certs = receivingDAO.getRiRecordCertInfo(session, buList, riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getPartNumber(), riRecord.getMfgPartNumber(), riRecord.getHostOrganization());
 
         List<InspectionPlanDTO> res = new ArrayList<>();
 
@@ -976,7 +978,7 @@ public class ReceivingInspectionService {
             switch(key) {
                 case "specOrd":
                     groupOrd = sorted.get(key);
-                    List<InspectionPlanDTO> t1 = purchasingDetailDAO.getInspectionPlanForSpecificCriteria(buList, riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), critReq);
+                    List<InspectionPlanDTO> t1 = purchasingDetailDAO.getInspectionPlanForSpecificCriteria(session, buList, riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), critReq);
                     for(InspectionPlanDTO item : t1) {
                         item.setCritGroupOrder(groupOrd);
                         res.add(item);
@@ -985,19 +987,22 @@ public class ReceivingInspectionService {
                 case "clauseOrd":
                     groupOrd = sorted.get(key);
                     Set<String> clauses = new HashSet<>();
-                    List<String> poClauses = purchasingDetailDAO.getClauseCodes(buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
+                    List<String> poClauses = null;
+                    if(StringUtils.isNotEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
+                        poClauses = purchasingDetailDAO.getClauseCodes(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
+                    }
                     if(poClauses != null) {
                         clauses.addAll(poClauses);
                     }
-                    if(riRecord.getPartGroup() != null) {
-                        List<String> pgrpClauses = purchasingDetailDAO.getPgrpClauseCodes(buList, riRecord.getPartGroup());
+                    if(StringUtils.isNotEmpty(riRecord.getPartGroup())) {
+                        List<String> pgrpClauses = purchasingDetailDAO.getPgrpClauseCodes(session, buList, riRecord.getPartGroup());
                         if(pgrpClauses != null) {
                             clauses.addAll(pgrpClauses);
                         }
                     }
                     List<InspectionPlanDTO> t2 = new LinkedList<>();
                     for(String clause : clauses) {
-                        List<InspectionPlanDTO> temp = purchasingDetailDAO.getInspectionPlanForClauseToCommonCriteria(buList, riSetup.getReqCritApproval(), critReq, clause);
+                        List<InspectionPlanDTO> temp = purchasingDetailDAO.getInspectionPlanForClauseToCommonCriteria(session, buList, riSetup.getReqCritApproval(), critReq, clause);
                         addInspectionPlanDTOList(t2, temp);
                     }
                     for(InspectionPlanDTO item : t2) {
@@ -1010,7 +1015,7 @@ public class ReceivingInspectionService {
                         break;
                     }
                     groupOrd = sorted.get(key);
-                    List<InspectionPlanDTO> t3 = purchasingDetailDAO.getInspectionPlanForPartGroupToCommonCriteria(buList, riSetup.getReqCritApproval(), critReq);
+                    List<InspectionPlanDTO> t3 = purchasingDetailDAO.getInspectionPlanForPartGroupToCommonCriteria(session, buList, riSetup.getReqCritApproval(), critReq);
                     for(InspectionPlanDTO item : t3) {
                         item.setCritGroupOrder(groupOrd);
                         res.add(item);
@@ -1021,7 +1026,7 @@ public class ReceivingInspectionService {
                         break;
                     }
                     groupOrd = sorted.get(key);
-                    List<InspectionPlanDTO> t4 = purchasingDetailDAO.getInspectionPlanForCommodityToCommonCriteria(buList, riSetup.getReqCritApproval(), critReq);
+                    List<InspectionPlanDTO> t4 = purchasingDetailDAO.getInspectionPlanForCommodityToCommonCriteria(session, buList, riSetup.getReqCritApproval(), critReq);
                     for(InspectionPlanDTO item : t4) {
                         item.setCritGroupOrder(groupOrd);
                         res.add(item);
@@ -1085,11 +1090,11 @@ public class ReceivingInspectionService {
         }
     }
 
-    private RiMaster getRiMaster(RiRecord riRecord, RiSetup riSetup, String activateBySiteCode) {
+    private RiMaster getRiMaster(Session session, RiRecord riRecord, RiSetup riSetup, String activateBySiteCode) {
         RiMaster riMaster;
         RIMasterRequestDTO rimastRequest = new RIMasterRequestDTO();
         setSampleKeyRequest(riRecord, riSetup, activateBySiteCode, rimastRequest);
-        List<RiMaster> riMasterLst = receivingDAO.getRiMaster(rimastRequest);
+        List<RiMaster> riMasterLst = receivingDAO.getRiMaster(session, rimastRequest);
         if(riMasterLst.isEmpty()) {
             // build without master
             riMaster = null;
@@ -1164,13 +1169,13 @@ public class ReceivingInspectionService {
         return fkey.toString();
     }
 
-    private String validateInitialization(RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req) throws Exception {
+    private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
         List<String> warningsAccepted = req.getUserAcceptedWarnings();
 
         String businessUnit = riRecord.getBusinessUnit();
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
 
         List<String> buList = new ArrayList<>();
         buList.add(businessUnit);
@@ -1182,31 +1187,31 @@ public class ReceivingInspectionService {
 
         if(!"S".equals(req.getIitype()) || "T".equals(riSetup.getAppliesToSiSup())) {
             validationType = ValidationType.fromString(riSetup.getSupplierValidate());
-            resultPair = validationService.validateSupplier(req.getSupplier(), businessUnit, validationType);
+            resultPair = validationService.validateSupplier(session, req.getSupplier(), businessUnit, validationType);
             addThisFailure(fails, resultPair, validationType, "supplier", warningsAccepted);
 
             if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
                 validationType = ValidationType.fromString(riSetup.getSupplierValidate());
-                resultPair = validationService.validateSupplierSite(req.getSiteCode(), businessUnit, validationType, req.getSupplier());
+                resultPair = validationService.validateSupplierSite(session, req.getSiteCode(), businessUnit, validationType, req.getSupplier());
                 addThisFailure(fails, resultPair, validationType, "siteCode", warningsAccepted);
             }
         }
 
         if(!"S".equals(req.getIitype()) || "T".equals(riSetup.getAppliesToSiSup())) {
             validationType = ValidationType.fromString(riSetup.getManufactrValidate());
-            resultPair = validationService.validateManufacturer(req.getManufacturer(), buList, validationType);
+            resultPair = validationService.validateManufacturer(session, req.getManufacturer(), buList, validationType);
             addThisFailure(fails, resultPair, validationType, "manufacturer", warningsAccepted);
         }
 
         if(!"S".equals(req.getIitype()) || "T".equals(riSetup.getAppliesToSiLoc())) {
             validationType = ValidationType.fromString(riSetup.getLocationValidate());
-            resultPair = validationService.validateLocation(req.getLocation(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI, "F", null);
+            resultPair = validationService.validateLocation(session, req.getLocation(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI, "F", null);
             addThisFailure(fails, resultPair, validationType, "location", warningsAccepted);
         }
 
         if(!"S".equals(req.getIitype()) || "T".equals(riSetup.getAppliesToSiFac())) {
             validationType = ValidationType.fromString(riSetup.getFactoryValidate());
-            resultPair = validationService.validateFactory(req.getFactoryCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI);
+            resultPair = validationService.validateFactory(session, req.getFactoryCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI);
             addThisFailure(fails, resultPair, validationType, "factoryCode", warningsAccepted);
         }
 
@@ -1218,11 +1223,11 @@ public class ReceivingInspectionService {
                 break;
             case "M":
                 validationType = ValidationType.Lookup;
-                resultPair = validationService.validatePartRev(riRecord.getPartNumber(), req.getPartRevision(), buList, validationType);
+                resultPair = validationService.validatePartRev(session, riRecord.getPartNumber(), req.getPartRevision(), buList, validationType);
                 break;
             case "P":
                 validationType = ValidationType.Validation;
-                resultPair = validationService.validatePartRev(riRecord.getPartNumber(), req.getPartRevision(), buList, validationType);
+                resultPair = validationService.validatePartRev(session, riRecord.getPartNumber(), req.getPartRevision(), buList, validationType);
                 break;
             default:
                 validationType = ValidationType.Off;
@@ -1255,7 +1260,7 @@ public class ReceivingInspectionService {
         }
 
         if(warnSet.size() > 0 || errSet.size() > 0) {
-            GVendor supplier = gVendorDAO.getGVendor(req.getSupplier(), buList);
+            GVendor supplier = gVendorDAO.getGVendor(session, riRecord.getSupplier(), buList);
             String vStatus = supplier.getVStatus();
 
             if(errSet.contains(vStatus)) {
@@ -1274,7 +1279,7 @@ public class ReceivingInspectionService {
         // validate trace by if needed
         if(!"N".equals(riSetup.getInvokeTraceControl())) {
 
-            GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList);
+            GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
             String fkey = validateByPartTrace(req.getSerialList(), part);
 
@@ -1323,11 +1328,11 @@ public class ReceivingInspectionService {
         return response;
     }
 
-    private void addCriteriaRows(Session session, RiResult riResult, List<RiNumResult> numList, RiRecord riRecord, RiSetup riSetup, RiMaster riMaster, long ordCnt, InspectionPlanDTO dto, List<RiTransact> transactList) throws Throwable {
+    private void addCriteriaRows(Session session, boolean doSave, RiResult riResult, List<RiNumResult> numList, RiRecord riRecord, RiSetup riSetup, RiMaster riMaster, long ordCnt, InspectionPlanDTO dto, List<RiTransact> transactList) throws Throwable {
         PropertyHelper.copyProperties(dto, riResult);
 
         String businessUnit = riRecord.getBusinessUnit();
-
+        
         riResult.setCritCode(dto.getCritCode());
         riResult.setCritRev(dto.getCritRev());
         riResult.setCritSn(dto.getCritSn());
@@ -1340,6 +1345,9 @@ public class ReceivingInspectionService {
         }
         if(StringUtils.isEmpty(riResult.getIntCritType())){
             riResult.setIntCritType("N");
+        }
+        if(StringUtils.isEmpty(riResult.getFaiComplete())) {
+            riResult.setFaiComplete("F");
         }
         riResult.setSkillLevel(dto.getSkillLevel());
         riResult.setDefectLocation(dto.getDefectLocation());
@@ -1362,17 +1370,20 @@ public class ReceivingInspectionService {
         BigDecimal rejectQty = this.getRejectQty(session, planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
         riResult.setRejectQty(rejectQty);
         
-        if(session != null) {
+        if(doSave) {
             receivingDAO.saveRiResult(session, riResult);
         } 
-        getNumResults(session, numList, riResult, dto, transactList);
+        getNumResults(session, doSave, numList, riResult, dto, transactList);
     }
 
+    @Transactional
     public RICriteriaListResponseDTO getRiCriteriaList(RICriteriaRequestDTO req) throws Throwable {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
 
         String businessUnit = req.getBusinessUnit();
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
 
         List<String> buList = new ArrayList<>();
         buList.add(businessUnit);
@@ -1381,13 +1392,15 @@ public class ReceivingInspectionService {
         }
 
         // get riSetup
-        RiSetup riSetup = riSetupDAO.getSiConfig(businessUnit);
+        RiSetup riSetup = riSetupDAO.getSiConfig(session, businessUnit);
 
-        RiRecord riRecord = receivingDAO.getRiRecord(businessUnit, req.getRisn(), null);
+        RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, req.getRisn(), null);
 
+        boolean doSave = false;
         if(req.isInitialize()) {
+            doSave = true;
             //validate the values passed in
-            String message = validateInitialization(riSetup, riRecord, req);
+            String message = validateInitialization(session, riSetup, riRecord, req);
             if(StringUtils.isNotEmpty(message)) {
                 response.setMessage(message);
                 return response;
@@ -1396,14 +1409,17 @@ public class ReceivingInspectionService {
             //validate the serial numbers passed in
             if(!"T".equals(req.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
                 List<String> serialNumbers = getSerialList(req.getSerialList());
-                List<RiTransact> curList = receivingDAO.getRiTransactForList(riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
-                if(!curList.isEmpty()) {
-                    if("M".equals(riSetup.getCheckDupPnSn())) {
-                        response.setMessage("DUP_SN_FOR_INSPECT_WARN");
-                    } else {
-                        response.setMessage("DUP_SN_FOR_INSPECT");
+                if(serialNumbers != null && !serialNumbers.isEmpty()) {
+                    List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+
+                    if(!curList.isEmpty()) {
+                        if("M".equals(riSetup.getCheckDupPnSn())) {
+                            response.setMessage("DUP_SN_FOR_INSPECT_WARN");
+                        } else {
+                            response.setMessage("DUP_SN_FOR_INSPECT");
+                        }
+                        return response;
                     }
-                    return response;
                 }
             }
 
@@ -1436,38 +1452,25 @@ public class ReceivingInspectionService {
             Date now = dateUtils.getCurrentDBDate();
             riRecord.setDateInsp(now);
             riRecord.setInspBy(userInfo.getLoginId());
-            riRecord.setDateModified(now);
             riRecord.setWhoModified(userInfo.getLoginId());
 
-            Transaction tx = null;
-            try(Session session = sessionFactory.openSession()) {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
+            receivingDAO.saveRiRecord(session, riRecord);
 
-                riRecordDAO.UpdateSIRecord(session, riRecord);
-
-                for(RiTransact rt : req.getSerialList()) {
+            for(RiTransact rt : req.getSerialList()) {
+                if(rt.getRiTransactPk() != 0) {
                     transactMinInfo(rt, riRecord);
-
-                    riTransactDAO.saveRiTransact(session, rt);
                 }
 
-                tx.commit();
-            } catch (Throwable e) {
-                if(tx != null) {
-                    tx.rollback();
-                }
-                throw (e);
+                riTransactDAO.saveRiTransact(session, rt);
             }
-
         }
 
         List<RICriteriaRecordDTO> recList = new ArrayList<>();
-        List<RiTransact> transactList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), businessUnit);
+        List<RiTransact> transactList = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), businessUnit);
         // convert to RICriteriaRecordDTO
         if(req.isInitialize() || req.isPreview()) {
 
-            List<InspectionPlanDTO> res = getCriteriaList(buList, riSetup, riRecord);
+            List<InspectionPlanDTO> res = getCriteriaList(session, buList, riSetup, riRecord);
             if(res == null || res.isEmpty()) {
                 // get default?
                 if("T".equals(riSetup.getUseDefIfnoCrit())) {
@@ -1482,7 +1485,7 @@ public class ReceivingInspectionService {
                     critReq.setCustomer(riRecord.getCustomerNumber());
                     critReq.setPartGroup(riRecord.getPartGroup());
                     critReq.setCommodity(riRecord.getCommRefNum());
-                    res = receivingDAO.getInspectionPlanForDefaultCriteria(buList, riSetup.getIgnorePartRev(), critReq);
+                    res = receivingDAO.getInspectionPlanForDefaultCriteria(session, buList, riSetup.getIgnorePartRev(), critReq);
                 } else {
                     StringBuilder sb = new StringBuilder(184);
                     if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt1())) {
@@ -1509,13 +1512,13 @@ public class ReceivingInspectionService {
             List<PartGroupClauseCodeRelationDTO> pgrpClauses = null;
 
             if(req.isInitialize()) {
-                poClauses = receivingDAO.getPoLineClauseCodes(buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
+                poClauses = receivingDAO.getPoLineClauseCodes(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
                 if(StringUtils.isNotEmpty(riRecord.getPartGroup())) {
-                    pgrpClauses = gPartGroupDAO.listPartGroupClauseCodeRelations(riRecord.getPartGroup(), buList);
+                    pgrpClauses = gPartGroupDAO.listPartGroupClauseCodeRelations(session, riRecord.getPartGroup(), buList);
                 }
             }
 
-            RiMaster riMaster = getRiMaster(riRecord, riSetup, gBusinessUnit.getActivateSupplierBySiteCode());
+            RiMaster riMaster = getRiMaster(session, riRecord, riSetup, gBusinessUnit.getActivateSupplierBySiteCode());
 
             //
             long ordCnt = 0;
@@ -1526,25 +1529,7 @@ public class ReceivingInspectionService {
 
                 ordCnt += 10;
 
-                if(req.isInitialize()) {
-                    Transaction tx = null;
-                    try(Session session = sessionFactory.openSession()) {
-
-                        tx = session.beginTransaction();
-                        tx.setTimeout(1000);
-
-                        addCriteriaRows(session, riResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList);
-
-                        tx.commit();
-                    } catch (Throwable e) {
-                        if(tx != null) {
-                            tx.rollback();
-                        }
-                        throw (e);
-                    }
-                } else {
-                    addCriteriaRows(null, riResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList);
-                }
+                addCriteriaRows(session, doSave, riResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList);
 
                 for(RiNumResult numRes : numList) {
                     RICriteriaRecordDTO critRec = new RICriteriaRecordDTO();
@@ -1573,41 +1558,27 @@ public class ReceivingInspectionService {
             }
             // Clauses
             if(req.isInitialize()) {
-                Transaction tx = null;
-                try(Session session = sessionFactory.openSession()) {
-
-                    tx = session.beginTransaction();
-                    tx.setTimeout(1000);
-
-                    for(PoLineClauseCodeRelationDTO poDto : poClauses) {
-                        if(clauses.contains(poDto.getClauseCode())) {
+                for(PoLineClauseCodeRelationDTO poDto : poClauses) {
+                    if(clauses.contains(poDto.getClauseCode())) {
+                        continue;
+                    }
+                    copyClause(session, riRecord.getRisn(), businessUnit, poDto.getClauseCode(), poDto.getClauseMtsn(), poDto.getOrigBusinessUnit(), poDto.getAttachmentGrp());
+                    clauses.add(poDto.getClauseCode());
+                }
+                if(pgrpClauses != null) {
+                    for(PartGroupClauseCodeRelationDTO pgDto : pgrpClauses) {
+                        if(clauses.contains(pgDto.getClauseCode())) {
                             continue;
                         }
-                        copyClause(session, riRecord.getRisn(), businessUnit, poDto.getClauseCode(), poDto.getClauseMtsn(), poDto.getOrigBusinessUnit(), poDto.getAttachmentGrp());
-                        clauses.add(poDto.getClauseCode());
+                        copyClause(session, riRecord.getRisn(), businessUnit, pgDto.getClauseCode(), pgDto.getClauseMtsn(), pgDto.getOrigBusinessUnit(), pgDto.getAttachmentGrp());
+                        clauses.add(pgDto.getClauseCode());
                     }
-                    if(pgrpClauses != null) {
-                        for(PartGroupClauseCodeRelationDTO pgDto : pgrpClauses) {
-                            if(clauses.contains(pgDto.getClauseCode())) {
-                                continue;
-                            }
-                            copyClause(session, riRecord.getRisn(), businessUnit, pgDto.getClauseCode(), pgDto.getClauseMtsn(), pgDto.getOrigBusinessUnit(), pgDto.getAttachmentGrp());
-                            clauses.add(pgDto.getClauseCode());
-                        }
-                    }
-
-                    tx.commit();
-                } catch (Throwable e) {
-                    if(tx != null) {
-                        tx.rollback();
-                    }
-                    throw (e);
-                }
+                }    
             }
 
         } else {
             // Pull from RI_RESULT
-            recList = receivingDAO.getRiCriteriaRecords(buList, req.getRisn());
+            recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn());
         }
 
         response.setRiCriteriaRecords(recList);
@@ -2287,14 +2258,8 @@ public class ReceivingInspectionService {
 
         String message = validateRiRecord(riRecord, riSetup, isNew, dto.getUserAcceptedWarnings());
         if(message.length() == 0) {
-            long rev = riRecord.getRevision();
-            rev++;
-            riRecord.setRevision(rev);
-
-            Date dateModified = dateUtils.getCurrentDBDate();
             riRecord.setWhoModified(userInfo.getLoginId());
-            riRecord.setDateModified(dateModified);
-
+            
             receivingDAO.saveRiRecord(riRecord);
 
             RIIdentificationRequestDTO req = new RIIdentificationRequestDTO();
@@ -2942,7 +2907,6 @@ public class ReceivingInspectionService {
         if(!isNull(record)) {
             record.setInspPriority(request.getInspPriority());
             record.setWhoModified(userInfo.getLoginId());
-            record.setRevision(record.getRevision() + 1);
             receivingDAO.saveRiRecord(record);
             RiPriorityByInspListRequestDTO listRequest = new RiPriorityByInspListRequestDTO();
             List<String> businessUnitList = new ArrayList<>();
@@ -2977,7 +2941,6 @@ public class ReceivingInspectionService {
             record.setLocation(request.getLocation());
             record.setWarehouse(request.getWarehouse());
             record.setWhoModified(userInfo.getLoginId());
-            record.setRevision(record.getRevision() + 1);
             receivingDAO.saveRiRecord(record);
             RiMaintainLocByInspListRequestDTO listRequest = new RiMaintainLocByInspListRequestDTO();
             List<String> businessUnitList = new ArrayList<>();
@@ -3142,6 +3105,9 @@ public class ReceivingInspectionService {
 
                 riTransactDAO.saveRiTransact(session, rt);
             }
+            
+            List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), buList);
+            response.setTransactList(tlist);
 
             tx.commit();
         } catch (Throwable e) {
@@ -3151,22 +3117,25 @@ public class ReceivingInspectionService {
             throw (e);
         }
 
-        List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), buList);
-        response.setTransactList(tlist);
-
         return response;
     }
 
+    @Transactional
     public RICriteriaAuxResponseDTO getRiInspectAuxData(RICriteriaAuxRequestDTO req) throws Throwable {
         RICriteriaAuxResponseDTO response = new RICriteriaAuxResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
 
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
 
-        List<GDefectCodes> dlist = defectCodesDAO.getDefectCodes("RI", buList);
+        List<GDefectCodes> dlist = defectCodesDAO.getDefectCodes(session, "RI", buList);
         response.setDefectCodes(dlist);
 
-        List<RiToolUsageDTO> tlist = riToolUsageDAO.getRiToolUsage(req.getBusinessUnit(), req.getRisn());
+        List<RiToolUsageDTO> tlist = riToolUsageDAO.getRiToolUsage(session, req.getBusinessUnit(), req.getRisn());
         response.setToolList(tlist);
+        
+        List<GOperationStatus> olist = gOperationStatusDAO.getOperationStatusList(session, buList, "RI");
+        response.setOperationStati(olist);
 
         return response;
     }
@@ -3271,11 +3240,13 @@ public class ReceivingInspectionService {
         return response;
     }
 
+    @Transactional
     public RICriteriaListResponseDTO addCritToInspection(RICriteriaInsertRequestDTO req) throws Throwable {
+        Session session = sessionFactory.getCurrentSession();
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
 
         String businessUnit = req.getBusinessUnit();
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
 
         List<String> buList = new ArrayList<>();
         buList.add(businessUnit);
@@ -3283,7 +3254,7 @@ public class ReceivingInspectionService {
             buList.add(gBusinessUnit.getParentBu());
         }
 
-        long ordCnt = receivingDAO.getMaxCritCodeOrder(req.getRisn(), req.getBusinessUnit()) + 10;
+        long ordCnt = receivingDAO.getMaxCritCodeOrder(session, req.getRisn(), req.getBusinessUnit()) + 10;
 
         InspectionPlanDTO dto = new InspectionPlanDTO();
         RiCommCrit newCrit = req.getCommonCriteria();
@@ -3291,12 +3262,12 @@ public class ReceivingInspectionService {
         dto.setCritType("I");
 
         // get riSetup
-        RiSetup riSetup = riSetupDAO.getSiConfig(businessUnit);
+        RiSetup riSetup = riSetupDAO.getSiConfig(session, businessUnit);
 
-        RiRecord riRecord = receivingDAO.getRiRecord(businessUnit, req.getRisn(), null);
-        List<RiTransact> transactList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), businessUnit);
+        RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, req.getRisn(), null);
+        List<RiTransact> transactList = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), businessUnit);
 
-        RiMaster riMaster = getRiMaster(riRecord, riSetup, gBusinessUnit.getActivateSupplierBySiteCode());
+        RiMaster riMaster = getRiMaster(session, riRecord, riSetup, gBusinessUnit.getActivateSupplierBySiteCode());
 
         List<RICriteriaRecordDTO> recList = new ArrayList<>();
 
@@ -3308,22 +3279,9 @@ public class ReceivingInspectionService {
         riResult.setCritType("I");
         List<RiNumResult> numList = new ArrayList<>();
 
-        Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            
-            addCriteriaRows(session, riResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList);
-            
-            tx.commit();
-        } catch (Throwable e) {
-            logger.error(e.getMessage(), e);
-            if(tx != null) {
-                tx.rollback();
-            }
-            throw (e);
-        }
-
+        boolean doSave = true;
+        addCriteriaRows(session, doSave, riResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList);
+        
         for(RiNumResult numRes : numList) {
             RICriteriaRecordDTO critRec = new RICriteriaRecordDTO();
             PropertyHelper.copyProperties(riResult, critRec);

@@ -1,3 +1,4 @@
+// LINT_TAG DA631989D6E87325556ECA5DBA20F041B82AC606D4DB615890BE4852EDF456FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
@@ -17,7 +17,6 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,7 +26,6 @@ import org.springframework.transaction.annotation.Transactional;
  */
 
 @Repository(value = "LocationDAO")
-@Transactional
 public class LocationDAO extends BaseDAO{
     
     /**
@@ -36,9 +34,7 @@ public class LocationDAO extends BaseDAO{
      * @param businessUnits
      * @return Location record
      */
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-    
+    @Transactional
     public GLocationCodes getLocation(String location, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
                
@@ -56,6 +52,7 @@ public class LocationDAO extends BaseDAO{
      * @param RStatus
      * @return List of Location Codes for Asset Management (GT) for now!
      */
+    @Transactional
     public List<GLocationCodes> getLocationCodes(List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -69,6 +66,7 @@ public class LocationDAO extends BaseDAO{
         return locationCodes;     
     }
     
+    @Transactional
     public GLocationCodes getLocationCodeByModule(List<String> businessUnits, String module, String locateCode) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -85,7 +83,8 @@ public class LocationDAO extends BaseDAO{
         return locationCodes;     
     }
     
-     public List<GLocationCodes> getLocationCodesBasedOnModule(List<String> businessUnits, String module) {
+    @Transactional
+    public List<GLocationCodes> getLocationCodesBasedOnModule(List<String> businessUnits, String module) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(GLocationCodes.class);
@@ -99,9 +98,14 @@ public class LocationDAO extends BaseDAO{
         List<GLocationCodes> locationCodes = cr.list();
         return locationCodes;     
     }
+    
+    @Transactional
     public List<GLocationCodes> getLocationCodesPerModule(List<String> businessUnits, FindFormLocationCodeRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
-
+        return getLocationCodesPerModule(session, businessUnits, req);
+    }
+    
+    public List<GLocationCodes> getLocationCodesPerModule(Session session, List<String> businessUnits, FindFormLocationCodeRequestDTO req) {
         Criteria cr = session.createCriteria(GLocationCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));

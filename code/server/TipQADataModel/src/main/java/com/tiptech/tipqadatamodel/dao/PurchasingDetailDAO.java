@@ -1,4 +1,4 @@
-// LINT_TAG F2883B12ABEEAAB6C8C797A3785AD08B896BF8A604738486AFC7D381C10185E7
+// LINT_TAG AF120E286F155288843D2D1801ADCF19A2FD4D759C6A8D35CC68C9A479AE67DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,7 +48,6 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "PurchasingDetailDAO")
-@Transactional
 public class PurchasingDetailDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(PurchasingDetailDAO.class);
@@ -56,6 +55,7 @@ public class PurchasingDetailDAO extends BaseDAO {
 //    @Autowired
 //    private GSetupDAO gSetupDAO;
     
+    @Transactional
     public List<PurchasingDetailListResponseDTO> getPuchasingDetailList(PurchasingDetailListRequestDTO request, Boolean allowProprietary, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select distinct RI.BUSINESS_UNIT, RI.PO_NUMBER, RI.PO_LINE, RI.PART_NUMBER, RI.PART_REVISION, ");
@@ -419,6 +419,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         return resultList;
     }
 
+    @Transactional
     public List<PurchasingDetailReceipt> getPuchasingDetailReceipts(String poNumber, long poLineNumber, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select RPD.RECEIVER_NUM, RPD.PROJECT, RPD.QUANTITY_ORDERED, RPD.QUANTITY_DELIVERED, ");
@@ -448,6 +449,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         return resultList;
     }
 
+    @Transactional
     public List<PurchasingDetailClause> getPuchasingDetailClause(String poNumber, long poLineNumber, List<String> businessUnits, Long releaseNum) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
@@ -478,6 +480,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         return resultList;
     }
 
+    @Transactional
     public List<PurchasingDetailShipment> getPuchasingDetailShipment(String poNumber, long poLineNumber,
             long releaseNumber, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
@@ -507,6 +510,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         return resultList;
     }
 
+    @Transactional
     public List<PurchasingDetailClauseListResponseDTO> getClauseCodes(List<String> businessUnits) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select CLAUSE_CODE, CLAUSE_DESC, CLAUSE_MTSN, ATTACHMENT_GRP, BUSINESS_UNIT, G_CLAUSE_CODE_PK ");
@@ -608,6 +612,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         return response;
     }
 
+    @Transactional
     public boolean deleteClause(long riPoLineItemClausePk) {
         StringBuilder sb = new StringBuilder(200);
         sb.append("DELETE FROM RI_PO_LINE_ITEM_CLAUSE WHERE RI_PO_LINE_ITEM_CLAUSE_PK = :PK");
@@ -619,6 +624,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         return true;
     }
 
+    @Transactional
     public boolean checkForExistingReceivers(String poNumber, long poLine, long releaseNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
@@ -678,6 +684,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public void processPurchasingOutbound(PurchasingDetailUpdatePo request, String newInspRequired) throws IllegalAccessException,
             InvocationTargetException {
         Session session = sessionFactory.openSession();
@@ -723,6 +730,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public long checkPurchasingOutbound(String poNumber, long poLine, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GHostPurchaseUpdates.class);
@@ -737,6 +745,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         }          
     }
     
+    @Transactional
     public void processRoutingOutbound(String poNumber, long poLine, String businessUnit) throws IllegalAccessException,
             InvocationTargetException {
         boolean routingExists = checkRoutingOutbound(poNumber, poLine, businessUnit);
@@ -770,6 +779,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public boolean checkRoutingOutbound(String poNumber, long poLine, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRoutingsTransTmp.class);
@@ -780,6 +790,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         return routingRecords.size() > 0;
     }
 
+    @Transactional
     public RiPoLineItem getRiPoLineItemRecord(String businessUnit, long poLine, String poNumber, long releaseNumber, long poRevision) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiPoLineItem.class);
@@ -816,6 +827,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         return isSuccess;
     }
 
+    @Transactional
     public List<PurchasingDetailAuditTrailDTO> getPoAuditTrail(PurchasingDetailRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiPoLineItemAudit.class);
@@ -835,7 +847,14 @@ public class PurchasingDetailDAO extends BaseDAO {
         return resultList;
     }
     
+    @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(List<String> businessUnits,  
+            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request) { 
+        Session session = sessionFactory.getCurrentSession();
+        return getInspectionPlanForSpecificCriteria(session,businessUnits, ignorePartRev, reqCritApproval, request);
+    }
+    
+    public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(Session session, List<String> businessUnits,  
             String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request) { 
 
         List<InspectionPlanDTO> response = new ArrayList<>();
@@ -945,7 +964,6 @@ public class PurchasingDetailDAO extends BaseDAO {
 
             sql.append("ORDER BY DISPLAY_ORDER");
 
-            Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameterList("businessUnits", businessUnits);
 
@@ -1020,7 +1038,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         return sql;
     }
     
-    private List<InspectionPlanDTO> getInspectionPlanCommonCriteriaFor(INSP_PLAN_CRIT_TYPE critType,   
+    private List<InspectionPlanDTO> getInspectionPlanCommonCriteriaFor(Session session, INSP_PLAN_CRIT_TYPE critType,   
             List<String> businessUnits, String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode) { 
 
         List<InspectionPlanDTO> response = new ArrayList<>();
@@ -1093,7 +1111,6 @@ public class PurchasingDetailDAO extends BaseDAO {
         
         logger.debug(sql.toString());
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("critObj", criteriaObjectValue);
@@ -1105,27 +1122,54 @@ public class PurchasingDetailDAO extends BaseDAO {
         });
 
         return response;
-    }
-    
+    } 
+        
+    @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForCommodityToCommonCriteria(List<String> businessUnits,  
             String reqCritApproval, InspectionPlanRequestDTO request) { 
-
-        return getInspectionPlanCommonCriteriaFor(INSP_PLAN_CRIT_TYPE.COMMODITY, businessUnits, reqCritApproval, request, "");
+        Session session = sessionFactory.getCurrentSession();
+        return getInspectionPlanForCommodityToCommonCriteria(session, businessUnits, reqCritApproval, request);
     }
     
+    public List<InspectionPlanDTO> getInspectionPlanForCommodityToCommonCriteria(Session session, List<String> businessUnits,  
+            String reqCritApproval, InspectionPlanRequestDTO request) { 
+
+        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.COMMODITY, businessUnits, reqCritApproval, request, "");
+    }
+    
+    @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForPartGroupToCommonCriteria(List<String> businessUnits,  
+            String reqCritApproval, InspectionPlanRequestDTO request) {
+        Session session = sessionFactory.getCurrentSession();
+        return getInspectionPlanForPartGroupToCommonCriteria(session, businessUnits, reqCritApproval, request);
+    }
+    
+    public List<InspectionPlanDTO> getInspectionPlanForPartGroupToCommonCriteria(Session session, List<String> businessUnits,  
             String reqCritApproval, InspectionPlanRequestDTO request) { 
     
-        return getInspectionPlanCommonCriteriaFor(INSP_PLAN_CRIT_TYPE.PART_GROUP, businessUnits, reqCritApproval, request, "");
+        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.PART_GROUP, businessUnits, reqCritApproval, request, "");
     }
     
+    @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForClauseToCommonCriteria(List<String> businessUnits,  
+            String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode) {
+        Session session = sessionFactory.getCurrentSession();
+        return getInspectionPlanForClauseToCommonCriteria(session, businessUnits, reqCritApproval, request, clauseCode);
+    }
+    
+    public List<InspectionPlanDTO> getInspectionPlanForClauseToCommonCriteria(Session session, List<String> businessUnits,  
             String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode) { 
         
-        return getInspectionPlanCommonCriteriaFor(INSP_PLAN_CRIT_TYPE.CLAUSE_CODE, businessUnits, reqCritApproval, request, clauseCode);
+        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.CLAUSE_CODE, businessUnits, reqCritApproval, request, clauseCode);
     }
     
+    @Transactional
     public List<String> getClauseCodes(List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
+        Session session = sessionFactory.getCurrentSession();
+        return getClauseCodes(session, businessUnits, poNumber, poLine, releaseNum);
+    }
+    
+    public List<String> getClauseCodes(Session session, List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT CLAUSE_CODE ");
@@ -1138,7 +1182,6 @@ public class PurchasingDetailDAO extends BaseDAO {
         }
         sql.append("ORDER BY CLAUSE_CODE ");
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("poNumber", poNumber);
@@ -1152,7 +1195,13 @@ public class PurchasingDetailDAO extends BaseDAO {
         return qryResponse;
     }
     
+    @Transactional
     public List<String> getPgrpClauseCodes(List<String> buList, String partGroup) {
+        Session session = sessionFactory.getCurrentSession();
+        return getPgrpClauseCodes(session, buList, partGroup);
+    }
+    
+    public List<String> getPgrpClauseCodes(Session session, List<String> buList, String partGroup) {
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT CLAUSE_CODE ");
@@ -1161,7 +1210,6 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append(" AND PART_GROUP = :partGroup ");
         sql.append("order by CLAUSE_CODE ");
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", buList);
         query.setParameter("partGroup", partGroup);

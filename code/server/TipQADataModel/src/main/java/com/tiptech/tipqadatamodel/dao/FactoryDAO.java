@@ -1,4 +1,4 @@
-// LINT_TAG 9DDBA4856F5FF98EAA5563235AE5D021DBD7DFE8D27F5E4CC7357C888A364ABB
+// LINT_TAG FE3E7C42DEF19D0CC4B053431383C67AFDBDB1EA6D2E50D531677C8886A1F5F4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,14 +27,17 @@ import org.springframework.transaction.annotation.Transactional;
  */
 
 @Repository(value = "FactoryDAO")
-@Transactional
 public class FactoryDAO {
     @Autowired
     private SessionFactory sessionFactory;    
     
+    @Transactional
     public GFactoryCode getFactory(String aFactory, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-               
+        return getFactory(session, aFactory, businessUnits);
+    }
+        
+    public GFactoryCode getFactory(Session session, String aFactory, List<String> businessUnits) {
         Criteria cr = session.createCriteria(GFactoryCode.class);
         cr.add(Restrictions.eq("factoryCode", aFactory));
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -44,6 +47,7 @@ public class FactoryDAO {
         return gFactoryCode;
     }
     
+    @Transactional
     public List<GFactoryCode> getFactoryCodesBasedOnModule(List<String> businessUnits, String module) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -60,6 +64,7 @@ public class FactoryDAO {
         return factoryCodes;     
     }
     
+    @Transactional
     public List<GFactoryCode> getFactoryCodesPerModule(List<String> businessUnits, FindFormFactoryCodeRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -90,6 +95,7 @@ public class FactoryDAO {
         return factoryCodes;     
     }
     
+    @Transactional
     public List<String> getFactoryCodeCaTypeRelation (List<String> businessUnits, String caType, String useCaTypeToFactory){
         
         StringBuilder sql = new StringBuilder(512);
@@ -118,6 +124,7 @@ public class FactoryDAO {
          return queryResponse;
     }
     
+    @Transactional
     public List<GFactoryCode> listFactoryCodes(List<String> businessUnits, ListFactoryCodeRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -178,6 +185,7 @@ public class FactoryDAO {
         return factoryCodes;    
     }
     
+    @Transactional
     public void updateSaveFactoryCode(GFactoryCode factoryCode, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();

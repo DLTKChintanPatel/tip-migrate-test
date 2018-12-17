@@ -1,4 +1,4 @@
-// LINT_TAG E278EC86210FFAC91CC6DBAC00AE39426FA8A679D0A461BD96029651B6B6475D
+// LINT_TAG 328C455FBC8534FF88D59E3A816C3140942CE76752BFF24D96D9216815B89EB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,7 +35,6 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Dhaivat
  */
 @Repository(value = "GPartGroupDAO")
-@Transactional
 public class GPartGroupDAO {
     
     final static Logger logger = LogManager.getLogger(GPartGroupDAO.class);
@@ -43,7 +42,8 @@ public class GPartGroupDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-      public List<GPartGroup> getPartGroupForPartGroupQuery(List<String> businessUnitList, String partGroup, String partGroupDesc){
+    @Transactional
+    public List<GPartGroup> getPartGroupForPartGroupQuery(List<String> businessUnitList, String partGroup, String partGroupDesc){
        Session session = sessionFactory.getCurrentSession();
        Criteria cr = session.createCriteria(GPartGroup.class);
        cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -58,6 +58,7 @@ public class GPartGroupDAO {
        return gPartGroupList;
     }
       
+    @Transactional
     public List<GPartGroup> getPartGroupList(List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GPartGroup.class);
@@ -66,6 +67,7 @@ public class GPartGroupDAO {
         return partGroup;
     }
     
+    @Transactional
     public GPartGroup getPartGroup(String partGroup, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GPartGroup.class);
@@ -76,7 +78,13 @@ public class GPartGroupDAO {
         return partGroups;
     }
     
+    @Transactional
     public List<PartGroupClauseCodeRelationDTO> listPartGroupClauseCodeRelations(String partGroup, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        return listPartGroupClauseCodeRelations(session, partGroup, businessUnitList);
+    }
+    
+    public List<PartGroupClauseCodeRelationDTO> listPartGroupClauseCodeRelations(Session session, String partGroup, List<String> businessUnitList){
         if (isNullorEmpty(partGroup) || businessUnitList == null || businessUnitList.isEmpty()) {
             throw new IllegalArgumentException("Commodity Code and Business Unit Input cannot be NULL or Empty");
         }
@@ -97,7 +105,7 @@ public class GPartGroupDAO {
             nativeQueryStr.append(" WHERE ");
             nativeQueryStr.append(" GPartGroupToClauseRel.PART_GROUP like (:PARTGROUP) ");
             nativeQueryStr.append(" AND GPartGroupToClauseRel.BUSINESS_UNIT IN (:BULIST) ");
-            Session session = sessionFactory.getCurrentSession();
+            
             NativeQuery partGroupToClauseRelQuery = session.createNativeQuery(nativeQueryStr.toString());
             partGroupToClauseRelQuery.setParameter("PARTGROUP", partGroup);
             partGroupToClauseRelQuery.setParameterList("BULIST", businessUnitList);
@@ -122,6 +130,7 @@ public class GPartGroupDAO {
         return partGroupClauseCodeRelationDTOs;
     }
     
+    @Transactional
     public PartGroupClauseCodeRelationDTO getPartGroupClauseCodeRelation(String partGroup, String clauseCode, List<String> businessUnitList){
         if (isNullorEmpty(partGroup) || isNullorEmpty(clauseCode) || businessUnitList == null || businessUnitList.isEmpty()) {
             throw new IllegalArgumentException("Commodity Code, Clause Code and Business Unit Input cannot be NULL or Empty");
@@ -167,7 +176,7 @@ public class GPartGroupDAO {
         return partGroupClauseCodeRelationDTO;
     }
     
-    
+    @Transactional
     public GPartGroupToClauseRel getGPartGroupToClauseRel(String partGroup, String clauseCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GPartGroupToClauseRel.class);
@@ -223,6 +232,7 @@ public class GPartGroupDAO {
         }
     }
     
+    @Transactional
     public PartGroupDTO getPartGroupAsDTO(String partGroup, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GPartGroup.class);
@@ -244,6 +254,7 @@ public class GPartGroupDAO {
         return partGroupDTO;
     }
 
+    @Transactional
     public List<PartGroupDTO> listPartGroups(PartGroupListRequestDTO req, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GPartGroup.class);
@@ -292,6 +303,7 @@ public class GPartGroupDAO {
         return partGroupDTOs;
     }
     
+    @Transactional
     public void updateSaveGPartGroup(GPartGroup gPartGroup, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();

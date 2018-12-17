@@ -1,3 +1,4 @@
+// LINT_TAG 8D49504F8689BDEF6A03ECEAC64B855CA85D8768194446CC6886AE8AEBE0F01D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,14 +25,17 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Anand
  */
 @Repository(value = "RiSetupDAO")
-@Transactional
 public class RiSetupDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
+    @Transactional
     public RiSetup getSiConfig(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        
+        return getSiConfig(session, businessUnit);
+    }
+    
+    public RiSetup getSiConfig(Session session, String businessUnit){
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(RiSetup.class);
         Projection proj = Projections.max("risetupSn");
         maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));    
@@ -45,7 +49,7 @@ public class RiSetupDAO extends BaseDAO{
         return siConfig;
     }
     
-        public Boolean updateRiSetup(RiSetup riSetup){
+    public Boolean updateRiSetup(RiSetup riSetup){
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;

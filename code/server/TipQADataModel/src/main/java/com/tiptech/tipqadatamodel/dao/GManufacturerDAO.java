@@ -1,3 +1,4 @@
+// LINT_TAG 236D6540FA04066F4BAAB6513D450670AF8E5635F1EEB049E6DE60E6477F2A2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,12 +23,13 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Anand
  */
 @Repository(value = "GManufacturerDAO")
-@Transactional
+
 public class GManufacturerDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
     
+    @Transactional
     public List<GManufacturer> getManufacturerList(List<String> businessUnits, FindFormManufacturerRequestDTO request){
         Session session = sessionFactory.getCurrentSession(); 
         Criteria cr = session.createCriteria(GManufacturer.class);
@@ -100,9 +102,13 @@ public class GManufacturerDAO {
         return manufacturerRecord;
     }
 
+    @Transactional
     public GManufacturer getManufacturer(String manufacturer, List<String> businessUnits){
        Session session = sessionFactory.getCurrentSession();
-               
+       return getManufacturer(session, manufacturer, businessUnits);
+    }
+    
+    public GManufacturer getManufacturer(Session session, String manufacturer, List<String> businessUnits){
        Criteria cr = session.createCriteria(GManufacturer.class);
        cr.add(Restrictions.eq("manufacturer", manufacturer));
        cr.add(Restrictions.in("businessUnit", businessUnits));

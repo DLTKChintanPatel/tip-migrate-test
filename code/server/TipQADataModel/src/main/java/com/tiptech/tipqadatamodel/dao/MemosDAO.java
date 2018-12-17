@@ -1,4 +1,4 @@
-// LINT_TAG 4461DDAF3F88367DE3843CE06DB5EFB0D6859B5D4AD12383AC170C4ED9F567EC
+// LINT_TAG 2935A9C854FB687839AAB61919A323B20AA74FF68FEAE6F4C0C8C4F5AC6E178A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -95,7 +95,7 @@ public class MemosDAO extends BaseDAO {
         sql.append(tableName.toString());
         sql.append(" WHERE (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
         sql.append("   and (mtsn = :MTSN)");
-        if(!useHistory && StringUtils.isNotBlank(rStatus)) {
+        if(!useHistory && StringUtils.isNotEmpty(rStatus)) {
             sql.append("   and (r_status = :RStatus)");
         }
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -270,9 +270,10 @@ public class MemosDAO extends BaseDAO {
 
     public long copyMemo(Session session, String srcModule, long srcMtsn, String srcBusinessUnit, String dstModule, String dstBusinessUnit) throws Exception {
         long dstMtsn = 0;
-        MemoTextIntfc res = getMemoText(session, srcModule, null, srcBusinessUnit, srcMtsn, false);
+        
+        MemoTextIntfc res = (srcMtsn > 0 ? getMemoText(session, srcBusinessUnit, srcModule, null, srcMtsn, false) : null);
 
-        if(res.getMemoText() != null && res.getMemoText().length() > 0) {
+        if(res != null && res.getMemoText() != null && res.getMemoText().length() > 0) {
             //Get a new memo sequence number
             dstMtsn = getMemoSN(dstModule, dstBusinessUnit);
             //Next insert the memo

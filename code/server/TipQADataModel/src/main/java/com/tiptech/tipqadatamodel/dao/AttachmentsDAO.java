@@ -1,4 +1,4 @@
-// LINT_TAG BDD08532CDD8791F3A6ACB9159D4F7FC7892148C4F86B0A2D5D09E8B56F1FD3
+// LINT_TAG D36C81610A9A0C52F015579DEBFDBFE9D48C44069F093B0BB62A67B15886E906
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -823,7 +823,7 @@ public class AttachmentsDAO extends BaseDAO {
             newGrp.setAtRev(1L);
             newGrp.setAtSn(newAtSn);
             newGrp.setBusinessUnit(dstBusinessUnit);
-            newGrp.setRStatus("A");
+            newGrp.setrStatus("A");
             session.save(newGrp);
         }
         return newAtGrp;

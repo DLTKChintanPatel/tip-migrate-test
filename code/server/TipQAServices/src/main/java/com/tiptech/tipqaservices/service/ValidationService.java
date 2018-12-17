@@ -1,4 +1,4 @@
-// LINT_TAG 456CD867E1AE81680C992AD0B6CA460FEC777FCFDD2F5B4D878C563F66936879
+// LINT_TAG 833518A6A1EA925D9ED3AEB28A4CE3C7257368C27E0A08FDD1A9F4E851CEE44B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,6 +109,8 @@ import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.BeanWrapper;
 import org.springframework.beans.BeanWrapperImpl;
@@ -211,6 +213,9 @@ public class ValidationService {
     private RiPoLineItemDAO riPoLineItemDAO;
     
     @Autowired
+    private SessionFactory sessionFactory;
+    
+    @Autowired
     private SnProcDAO snProcDAO;
 
     @Autowired
@@ -293,13 +298,20 @@ public class ValidationService {
     }
     
     public ResultAndMessage validatePartRev(String aPartNumber, String aPartRev, List<String> businessUnits, ValidationType aValidationType) {
+        return validatePartRev(null, aPartNumber, aPartRev, businessUnits, aValidationType);
+    }
+    public ResultAndMessage validatePartRev(Session session, String aPartNumber, String aPartRev, List<String> businessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         
         if (commonValidate(aPartNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-        
-            GItemMaster aRecord = itemDAO.getItemMaster(aPartNumber, businessUnits);
+            GItemMaster aRecord;
+            if(session == null) {
+                aRecord = itemDAO.getItemMaster(aPartNumber, businessUnits);
+            } else {
+                aRecord = itemDAO.getItemMaster(aPartNumber, businessUnits, session);
+            }
             if ( isNull(aRecord) ) {
                 resultPair.setIsSuccessful( false );
                 resultPair.setMessage( "YES_NO_VARIABLE" );
@@ -351,15 +363,20 @@ public class ValidationService {
 
         return resultPair;
     }
-
+    
     public ResultAndMessage validateFactory(String aFactory, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName) {
+        Session session = sessionFactory.getCurrentSession();
+        return validateFactory(session, aFactory, aBusinessUnit, aValidationType, moduleName);
+    }
+
+    public ResultAndMessage validateFactory(Session session, String aFactory, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if (commonValidate(aFactory, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
-            GFactoryCode aRecord = factoryDAO.getFactory(aFactory, businessUnits);
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(session, aBusinessUnit);
+            GFactoryCode aRecord = factoryDAO.getFactory(session, aFactory, businessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && aFactory.equals(aRecord.getFactoryCode()) && "A".equals(aRecord.getRStatus()));
 
             if (resultPair.isSuccessful) {
@@ -390,6 +407,11 @@ public class ValidationService {
 
     //mob 3/29/16 #32187
     public ResultAndMessage validateLocation(String aLocation, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, String useContractToLocation, String contract) {
+        Session session = sessionFactory.getCurrentSession();
+        return validateLocation(session, aLocation, aBusinessUnit, aValidationType, moduleName, useContractToLocation, contract);
+    }
+    
+    public ResultAndMessage validateLocation(Session session, String aLocation, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, String useContractToLocation, String contract) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if (commonValidate(aLocation, aValidationType)) {
@@ -397,7 +419,7 @@ public class ValidationService {
         } else if ( StringUtils.isEmpty( aLocation) ) {
             resultPair.isSuccessful = false;
         } else {
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(session, aBusinessUnit);
 
             FindFormLocationCodeRequestDTO req = new FindFormLocationCodeRequestDTO();
             req.setModuleType(moduleName.toString());
@@ -406,7 +428,7 @@ public class ValidationService {
             req.setUseContractToLocation(useContractToLocation);
             req.setContract(contract);
 
-            List<GLocationCodes> locationCodes = locationDAO.getLocationCodesPerModule(businessUnits, req);
+            List<GLocationCodes> locationCodes = locationDAO.getLocationCodesPerModule(session, businessUnits, req);
             resultPair.isSuccessful = (!locationCodes.isEmpty());
 //            GLocationCodes aRecord = locationDAO.getLocation(aLocation, businessUnits);
 //            resultPair.isSuccessful = (!isNull(aRecord) && aLocation.equals(aRecord.getLocateCode()) && "A".equals(aRecord.getRStatus()));
@@ -780,14 +802,23 @@ public class ValidationService {
         response.setMessage(s);
         return response;
     }
-
+    
     public ResultAndMessage validateSupplier(String value, String aBusinessUnit, ValidationType aValidationType) {
+        return validateSupplier(null, aBusinessUnit, aValidationType);
+    }
+
+    public ResultAndMessage validateSupplier(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if (commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GVendor aRecord = supplierDAO.getSupplier(value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            GVendor aRecord;
+            if (session == null) {
+                aRecord = supplierDAO.getSupplier(value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            } else {
+                aRecord = supplierDAO.getSupplier(session, value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            }
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getVNumber()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Supplier number", value);
@@ -796,14 +827,23 @@ public class ValidationService {
 
         return resultPair;
     }
-
+    
     public ResultAndMessage validateSupplierSite(String value, String aBusinessUnit, ValidationType aValidationType, String supplierNumber) {
+        return validateSupplierSite(null, value, aBusinessUnit, aValidationType, supplierNumber);
+    }
+
+    public ResultAndMessage validateSupplierSite(Session session, String value, String aBusinessUnit, ValidationType aValidationType, String supplierNumber) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if (commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            List<String> siteCodes = supplierDAO.getSupplierSiteCodes(supplierNumber, aBusinessUnit, userInfo.getMasterBusinessUnit());
+            List<String> siteCodes;
+            if(session == null) {
+                siteCodes = supplierDAO.getSupplierSiteCodes(supplierNumber, aBusinessUnit, userInfo.getMasterBusinessUnit());
+            } else {
+                siteCodes = supplierDAO.getSupplierSiteCodes(session, supplierNumber, aBusinessUnit, userInfo.getMasterBusinessUnit());
+            } 
             resultPair.isSuccessful = (!siteCodes.isEmpty() && siteCodes.contains(value));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "SiteCode", value);
@@ -866,14 +906,22 @@ public class ValidationService {
         return resultPair;
     }
 
-
     public ResultAndMessage validateManufacturer(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+        return validateManufacturer(null, value, aBusinessUnits, aValidationType);
+    }
+
+    public ResultAndMessage validateManufacturer(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if (commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GManufacturer aRecord = gManufacturerDAO.getManufacturer(value, aBusinessUnits);
+            GManufacturer aRecord;
+            if(session == null) {
+                aRecord = gManufacturerDAO.getManufacturer(value, aBusinessUnits);
+            } else {
+                aRecord = gManufacturerDAO.getManufacturer(session, value, aBusinessUnits);
+            }
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getManufacturer()) && "A".equals(aRecord.getRStatus()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Manufacturer", value);

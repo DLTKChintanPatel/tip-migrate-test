@@ -1,4 +1,4 @@
-// LINT_TAG 7A23F8B39E864FC781D595FE03303CD154024C029CFE186007AAF7BDEA8917C1
+// LINT_TAG 71217E13BE926F21145E84660D1B99F5B86469EF0A71931C324CB142D5A89563
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1701,7 +1701,7 @@ public class SourceInspectionService {
         if (saveInspectionRowRequestDTO.isIsCompleting() || saveInspectionRowRequestDTO.isIsSaving()) {
             logger.debug("saveInspectionRow Updating RI Record. RI Revision =>" + siRecord.getRevision());
             siRecord.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
-            siRecord.setRevision(siRecord.getRevision() + 1);
+            //siRecord.setRevision(siRecord.getRevision() + 1);
             siRecord.setInspStatus(saveInspectionRowRequestDTO.getInspStatus());
             siRecord.setQtyAccepted(saveInspectionRowRequestDTO.getQtyAccepted());
             siRecord.setQtyMrb(saveInspectionRowRequestDTO.getQtyMrb());

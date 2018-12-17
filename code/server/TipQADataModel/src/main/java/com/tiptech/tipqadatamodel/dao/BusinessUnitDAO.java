@@ -1,4 +1,4 @@
-// LINT_TAG 79239E82119226C6827465199CE4759EB45981DFA657E2B693E3BB975D5E8DE0
+// LINT_TAG 352A1153F80D84BC7952FD2B0657A2C7B0CE2333373955829B0FA48AD02871C2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -38,7 +38,6 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "BusinessUnitDAO")
-@Transactional
 public class BusinessUnitDAO extends BaseDAO {
 
     @Autowired
@@ -50,6 +49,7 @@ public class BusinessUnitDAO extends BaseDAO {
     @Autowired
     DateUtils dateUtils;    
 
+    @Transactional
     public AcIdsBum getAcIdsBum(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdsBum.class);
@@ -59,6 +59,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return acIdsBum;
     }
     
+    @Transactional
     public AcIdsBum getAcIdsBum(String loginId, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdsBum.class);
@@ -68,6 +69,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return acIdsBum;
     }
 
+    @Transactional
     public AcIds getAcIds(String loginId) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIds.class);
@@ -77,6 +79,7 @@ public class BusinessUnitDAO extends BaseDAO {
 
     }
     
+    @Transactional
     public AcIds getLoginAlias(String alias) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIds.class);
@@ -86,11 +89,13 @@ public class BusinessUnitDAO extends BaseDAO {
         return acIds;        
     }
     
+    @Transactional
     public GBusinessUnit getGBusinessUnit(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getGBusinessUnit( businessUnit, session );
     }
 
+    @Transactional
     public GBusinessUnit getGBusinessUnit(String businessUnit, Session session) {
         Criteria cr = session.createCriteria(GBusinessUnit.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -99,6 +104,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return gBusinessUnit;
     }
     
+    @Transactional
     public List<GBusinessUnit> getBusinessUnitHistory(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GBusinessUnit.class);
@@ -108,6 +114,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return gBusinessUnitList;
     }
     
+    @Transactional
     public GBusinessUnit getMaxRevBusinessUnit(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
@@ -122,6 +129,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return result;
     }
     
+    @Transactional
     public List<GBusinessUnit> getGBusinessUnitChildren(String parentUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GBusinessUnit.class);
@@ -131,6 +139,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return children;
     }
     
+    @Transactional
     public List<String> getAllowedBusinessUnits(String loginId, String parentBU, List<String> groupList, String pwadmin) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
@@ -155,6 +164,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return response;
     }
     
+    @Transactional
     public void setLoginSuccess(String loginid, Boolean success) throws SQLException {
 
         Session session = sessionFactory.getCurrentSession();
@@ -182,6 +192,7 @@ public class BusinessUnitDAO extends BaseDAO {
 //        query.executeUpdate();
     }
     
+    @Transactional
     public Set<String> getUserAllowedBU ( String loginId ) {
         Set<String> response = new HashSet<>();
         Session session = sessionFactory.getCurrentSession();
@@ -199,6 +210,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return response;
     }
     
+    @Transactional
     public List<MasterBUDTO> getBU(String loginId) {
         
         List<MasterBUDTO> response = new ArrayList();
@@ -285,6 +297,7 @@ public class BusinessUnitDAO extends BaseDAO {
     
     //If businessUnit is standalone or Local Business Unit, it returns back the same businessUnit
     //If businessUnit is MBU, it returns all the childrens of the MBU and not the MBU.
+    @Transactional
     public List<String> getChildBusinessUnits(String businessUnit) {
         
         Session session = sessionFactory.getCurrentSession();
@@ -307,6 +320,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return response;
     }
     
+    @Transactional
     public List<GBusinessUnit> getAllBusinessUnitList() {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT *\n" +
@@ -324,6 +338,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return result;
     }
     
+    @Transactional
     public boolean updateBusinessUnit(GBusinessUnit businessUnitObj, String lData, GBusinessUnit businessUnitObjOld) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -379,6 +394,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return success;
     }
     
+    @Transactional
     public void saveOrUpdateObject(Object object){
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -399,7 +415,8 @@ public class BusinessUnitDAO extends BaseDAO {
         }
     }
     
-     public AcIdsBum getAcIdsBumByBusinessUnitAndLoginId(String businessUnit, String loginid, String modifiedBy) throws SQLException {
+    @Transactional
+    public AcIdsBum getAcIdsBumByBusinessUnitAndLoginId(String businessUnit, String loginid, String modifiedBy) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdsBum.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -445,9 +462,10 @@ public class BusinessUnitDAO extends BaseDAO {
         this.setDefaultAcIdBum(acIdsBum, loginid, businessUnit, modifiedBy);
         
         return acIdsBum;
-     }
+    }
     
-     private void setDefaultAcIdBum(AcIdsBum acIdsBum, String loginid, String businessUnit, String modifiedBy) throws SQLException{
+    @Transactional
+    private void setDefaultAcIdBum(AcIdsBum acIdsBum, String loginid, String businessUnit, String modifiedBy) throws SQLException{
         acIdsBum.setLoginid(loginid);
         acIdsBum.setRevisedBy(modifiedBy);
         acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
@@ -472,8 +490,9 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setShowPartCost("F");
         acIdsBum.setPrintPartCost("F");
         acIdsBum.setProjectAccess("D");
-     }
+    }
      
+    @Transactional
     public List<GtType> getToolForBuCreate() {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtType.class);
