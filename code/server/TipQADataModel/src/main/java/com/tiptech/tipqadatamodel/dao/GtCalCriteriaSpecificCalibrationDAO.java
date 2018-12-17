@@ -1,0 +1,204 @@
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
+import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author CSD5596
+ */
+@Repository(value = "GtCalCriteriaSpecificCalibrationDAO")
+@Transactional
+public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    public List<GtCalCriteria> getSpecificCalibration(List<String> businessUnits, GtCalCriteriaSpecificCalibrationRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCalCriteria.class);
+        if (!StringHelper.isNullorEmpty(req.getToolNum())) {
+            if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
+                cr.add(Restrictions.like("toolNum", req.getToolNum()));
+            } else {
+                cr.add(Restrictions.eq("toolNum", req.getToolNum()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getCritCode())) {
+            if (req.getCritCode().contains("%") || req.getCritCode().contains("_")) {
+                cr.add(Restrictions.like("critCode", req.getCritCode()));
+            } else {
+                cr.add(Restrictions.eq("critCode", req.getCritCode()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getCritDesc())) {
+            if (req.getCritDesc().contains("%") || req.getCritDesc().contains("_")) {
+                cr.add(Restrictions.like("critDesc", req.getCritDesc()));
+            } else {
+                cr.add(Restrictions.eq("critDesc", req.getCritDesc()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getClassification())) {
+            if (req.getClassification().contains("%") || req.getClassification().contains("_")) {
+                cr.add(Restrictions.like("classification", req.getClassification()));
+            } else {
+                cr.add(Restrictions.eq("classification", req.getClassification()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getSkillLevel())) {
+            if (req.getSkillLevel().contains("%") || req.getSkillLevel().contains("_")) {
+                cr.add(Restrictions.like("skillLevel", req.getSkillLevel()));
+            } else {
+                cr.add(Restrictions.eq("skillLevel", req.getSkillLevel()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getNewArticle())) {
+            if (req.getNewArticle().contains("%") || req.getNewArticle().contains("_")) {
+                cr.add(Restrictions.like("newArticle", req.getNewArticle()));
+            } else {
+                cr.add(Restrictions.eq("newArticle", req.getNewArticle()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getCalArticle())) {
+            if (req.getCalArticle().contains("%") || req.getCalArticle().contains("_")) {
+                cr.add(Restrictions.like("calArticle", req.getCalArticle()));
+            } else {
+                cr.add(Restrictions.eq("calArticle", req.getCalArticle()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getAppliesToPmNewArticle())) {
+            if (req.getAppliesToPmNewArticle().contains("%") || req.getAppliesToPmNewArticle().contains("_")) {
+                cr.add(Restrictions.like("appliesToPmNewArticle", req.getAppliesToPmNewArticle()));
+            } else {
+                cr.add(Restrictions.eq("appliesToPmNewArticle", req.getAppliesToPmNewArticle()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getAppliesToPmWeekly())) {
+            if (req.getAppliesToPmWeekly().contains("%") || req.getAppliesToPmWeekly().contains("_")) {
+                cr.add(Restrictions.like("appliesToPmWeekly", req.getAppliesToPmWeekly()));
+            } else {
+                cr.add(Restrictions.eq("appliesToPmWeekly", req.getAppliesToPmWeekly()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getAppliesToPmMonthly())) {
+            if (req.getAppliesToPmMonthly().contains("%") || req.getAppliesToPmMonthly().contains("_")) {
+                cr.add(Restrictions.like("appliesToPmMonthly", req.getAppliesToPmMonthly()));
+            } else {
+                cr.add(Restrictions.eq("appliesToPmMonthly", req.getAppliesToPmMonthly()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getAppliesToPmQuarterly())) {
+            if (req.getAppliesToPmQuarterly().contains("%") || req.getAppliesToPmQuarterly().contains("_")) {
+                cr.add(Restrictions.like("appliesToPmQuarterly", req.getAppliesToPmQuarterly()));
+            } else {
+                cr.add(Restrictions.eq("appliesToPmQuarterly", req.getAppliesToPmQuarterly()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getAppliesToPmSemiAnnual())) {
+            if (req.getAppliesToPmSemiAnnual().contains("%") || req.getAppliesToPmSemiAnnual().contains("_")) {
+                cr.add(Restrictions.like("appliesToPmSemiAnnual", req.getAppliesToPmSemiAnnual()));
+            } else {
+                cr.add(Restrictions.eq("appliesToPmSemiAnnual", req.getAppliesToPmSemiAnnual()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getAppliesToPmAnnual())) {
+            if (req.getAppliesToPmAnnual().contains("%") || req.getAppliesToPmAnnual().contains("_")) {
+                cr.add(Restrictions.like("appliesToPmAnnual", req.getAppliesToPmAnnual()));
+            } else {
+                cr.add(Restrictions.eq("appliesToPmAnnual", req.getAppliesToPmAnnual()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getAppliesToPmUses())) {
+            if (req.getAppliesToPmUses().contains("%") || req.getAppliesToPmUses().contains("_")) {
+                cr.add(Restrictions.like("appliesToPmUses", req.getAppliesToPmUses()));
+            } else {
+                cr.add(Restrictions.eq("appliesToPmUses", req.getAppliesToPmUses()));
+            }
+        }
+        /*if (!StringHelper.isNullorEmpty(req.getBusinessUnit())) {
+            if (req.getBusinessUnit().contains("%") || req.getBusinessUnit().contains("_")) {
+                cr.add(Restrictions.like("businessUnit", req.getBusinessUnit()));
+            } else {
+                cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+            }
+        }*/
+               cr.add(Restrictions.in("businessUnit", businessUnits));
+
+        List<GtCalCriteria> list = cr.list();
+        return list;
+
+    }
+
+    public GtCalCriteria getSpecificCalibration(List<String> businessUnits, String critCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCalCriteria.class);
+        /*cr.add(Restrictions.like("toolNum", toolNum));
+       cr.add(Restrictions.like("critCode", critCode));
+       cr.add(Restrictions.like("classification", classification));
+       cr.add(Restrictions.like("skillLevel", skillLevel));
+       cr.add(Restrictions.like("newArticle", newArticle));
+       cr.add(Restrictions.like("calArticle", calArticle));*/
+
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.like("critCode", critCode));
+
+        /*  cr.add(Restrictions.eq("appliesToPmNewArticle", appliesToPmNewArticle));
+       cr.add(Restrictions.eq("appliesToPmWeekly",  appliesToPmWeekly));
+       cr.add(Restrictions.eq("appliesToPmMonthly", appliesToPmMonthly));
+       cr.add(Restrictions.eq("appliesToPmQuarterly",  appliesToPmQuarterly));
+       cr.add(Restrictions.eq("appliesToPmSemiAnnual",  appliesToPmSemiAnnual));
+       cr.add(Restrictions.eq("appliesToPmAnnual",  appliesToPmAnnual));
+       
+       cr.add(Restrictions.eq("appliesToPmUses",  appliesToPmUses));*/
+        GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
+        return gtCalCriteria;
+    }
+
+    public void saveOrUpdate(GtCalCriteria gtCalCriteria, boolean isNewRecord) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+
+            if (isNewRecord) {
+                session.save(gtCalCriteria);
+            } else {
+                session.update(gtCalCriteria);
+            }
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+}
