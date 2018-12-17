@@ -6631,3 +6631,12 @@ REQUIRE_SUB_STEP_ORDER = Require Sub Step Order
 FILTER_THE_OPERATION_CODE_FIND_FORM_BASED_ON_ROUTING_WHEN_CREATING_AN_INSPECTION = Filter the Operation Code Find Form Based on Routing When Creating an Inspection
 OPERATIONS_ROUTINGS = Opeartions / RoutingsNOT_BLANK_CRITERIA = Result provided is not a "Blank" criteria.
 NO_SPC_SETUP_AVAILABLE = No SPC Setup is available
+CHART_UCL_LCL = Chart UCL/LCL
+EXCLUDE_UCL_LCL = Exclude UCL/LCL
+CHART_SPECIFIED_LIMITS = Chart Specified Limits
+CHART_CALCULATED_LIMITS = Chart Calculated Limits
+CHART_CALCULATED_FIXED = Chart Calculated Fixed
+X_BAR_CHART_CONTROL_LIMITS = X Bar Chart Control Limits
+RANGE_CHART_CONTROL_LIMITS = Range Chart Control Limits
+LOWER_LIMIT = Lower Limit
+UPPER_LIMIT = Upper Limit
