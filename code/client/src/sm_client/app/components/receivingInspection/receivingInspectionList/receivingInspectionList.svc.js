@@ -1,4 +1,4 @@
-// LINT_TAG 7D8CBCA22262C0C6561583607F1FE6496E1F463E8FA3C6B671E7B0A437387598
+// LINT_TAG 96357E37CEEB3D3F20EF066C3DB0D9E82B81352F0CD10E87DAFAFCB9E99E0382
 'use strict';
 
 class ReceivingInspectionListService {
@@ -100,7 +100,11 @@ class ReceivingInspectionListService {
             {
                 alignment: 'center',
                 dataField: 'dueDate',
-                caption: lang.DATE_MRP_NEEDED
+                caption: lang.DATE_MRP_NEEDED,
+                calculateCellValue: (data) => {
+                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.dueDate) : '';
+                    return cellValue;
+                },
             },
             {
                 alignment: 'center',
@@ -145,7 +149,11 @@ class ReceivingInspectionListService {
             {
                 alignment: 'center',
                 dataField: 'dateInsp',
-                caption: lang.DATE_INSPECTION_STARTED
+                caption: lang.DATE_INSPECTION_STARTED,
+                calculateCellValue: (data) => {
+                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.dateInsp) : '';
+                    return cellValue;
+                },
             },
             {
                 alignment: 'center',
@@ -220,7 +228,11 @@ class ReceivingInspectionListService {
             {
                 alignment: 'center',
                 dataField: 'dateCompleted',
-                caption: lang.DATE_COMPLETED
+                caption: lang.DATE_COMPLETED,
+                calculateCellValue: (data) => {
+                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.dateCompleted) : '';
+                    return cellValue;
+                },
             },
             {
                 alignment: 'center',
@@ -250,7 +262,11 @@ class ReceivingInspectionListService {
             {
                 alignment: 'center',
                 dataField: 'dateRec',
-                caption: lang.DATE_RECEIVED
+                caption: lang.DATE_RECEIVED,
+                calculateCellValue: (data) => {
+                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.dateRec) : '';
+                    return cellValue;
+                },
             },
             {
                 alignment: 'center',
@@ -290,7 +306,11 @@ class ReceivingInspectionListService {
             {
                 alignment: 'center',
                 dataField: 'srcDateInserted',
-                caption: lang.DATE_SOURCE_INSERTED
+                caption: lang.DATE_SOURCE_INSERTED,
+                calculateCellValue: (data) => {
+                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.srcDateInserted) : '';
+                    return cellValue;
+                },
             },
             {
                 alignment: 'center',
@@ -335,7 +355,11 @@ class ReceivingInspectionListService {
             {
                 alignment: 'center',
                 dataField: 'dateCreated',
-                caption: lang.DATE_CREATED
+                caption: lang.DATE_CREATED,
+                calculateCellValue: (data) => {
+                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.dateCreated) : '';
+                    return cellValue;
+                },
             },
             {
                 alignment: 'center',
@@ -408,6 +432,33 @@ class ReceivingInspectionListService {
     
     queryRIList(params) {
         return this.dataService.queryRIList(params).then(result => result.data);
+    }
+
+    dateToFrmtDateDetailed(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
     }
 
     static factory(dataService) {

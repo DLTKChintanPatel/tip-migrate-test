@@ -178,13 +178,13 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemo" ng-change="vm.changedMemotext()" ng-readonly='false'
+                            <textarea id="instructionsMemo" ng-readonly='false'
                                 ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller" rows="5"></textarea>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <attachmentbar settings="vm.instructionEditAttachSettings"  save-parent="vm.saveInstructionsAttachments(attachmentGrp)"></attachmentbar>
+                            <attachmentbar settings="vm.instructionEditAttachSettings"  save-parent="vm.saveEditInstructionsAttachments(attachmentGrp)"></attachmentbar>
                         </div>
                     </div>
                 </div>
