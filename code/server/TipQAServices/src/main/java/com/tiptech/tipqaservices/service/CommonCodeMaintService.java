@@ -1932,6 +1932,7 @@ public class CommonCodeMaintService {
                 gtCommCodeDAO.saveOrUpdateProcedureCode(gtCommCode, req.isIsNew());
             }
             response.setCommRefNum(gtCommCode.getCommRefNum());
+            response.setCommDesc(gtCommCode.getCommDesc());
             response.setAppliesToCalibration(gtCommCode.getAppliesToCalibration());
             response.setAppliesToPm(gtCommCode.getAppliesToPm());
         }
