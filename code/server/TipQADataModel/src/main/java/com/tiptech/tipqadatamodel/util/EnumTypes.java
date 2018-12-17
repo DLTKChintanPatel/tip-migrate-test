@@ -1,4 +1,4 @@
-// LINT_TAG 2D48668540D2B2F1A6DFC53E546036BE288FD0AF0C88B1158E241FC6AE538CD3
+// LINT_TAG BA4FBB775D0F988CF235D211E91511782D05E0FBF0C494DFB94C960DAB835677
 package com.tiptech.tipqadatamodel.util;
 
 public final class EnumTypes {
@@ -200,7 +200,8 @@ public final class EnumTypes {
         PLANNER(3),
         SUPERVISOR(4),
         PARTNUMBER(5),
-        WORKORDER(6);
+        WORKORDER(6),
+        SPCCRITERIA(7);
         
         private final int value;
         private INFO_DRILLDOWN_TYPE(int value) {

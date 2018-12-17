@@ -1,4 +1,4 @@
-// LINT_TAG 25BFBF81C4B059EFA223CA50988EADB8C9B42244550517652CEEDD36B8862A15
+// LINT_TAG 88D61460A4481E97A0F0DC838CEA1FD0DF3453CD53009BFFE61BE4B3DFF6E6C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -581,7 +581,8 @@ public class SpcDAO extends BaseDAO {
         session.save(numResult);
     }
     
-    public void updateSaveCriteria(SpcCriteria criteria, boolean isNew) {
+    public long updateSaveCriteria(SpcCriteria criteria, boolean isNew) {
+        long response = 0;
         if(criteria.getSpcCriteriaPk() == 0 && isNew) {
             criteria.setCritSn(getNext("SPC_CRITERIA", criteria.getBusinessUnit(), "CRIT_SN").getNextId());
         }
@@ -595,6 +596,7 @@ public class SpcDAO extends BaseDAO {
             session.saveOrUpdate(criteria);
             session.save(hist);
             transaction.commit();
+            response = criteria.getCritSn();
         } catch (Exception e) {
             if (transaction != null) {
                 transaction.rollback();
@@ -602,6 +604,7 @@ public class SpcDAO extends BaseDAO {
             session.close();
             throw e;
         }
+        return response;
     }
     
     public void updateSaveCriteriaExt(SpcCriteriaDTO criteria, boolean isNew) {

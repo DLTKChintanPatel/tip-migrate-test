@@ -1,4 +1,4 @@
-// LINT_TAG 45577FDB82677E0EA017B9611C4FDEAF89E61FF3CB0D075BA56D13EBA7D61E16
+// LINT_TAG 8B5984D1842FD4382C08DD7B53977CD17E83783AC31EABE689BB4DA4CAE52B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.SpcMachineDAO;
 import com.tiptech.tipqadatamodel.dao.SpcSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.SpcMachines;
 import com.tiptech.tipqadatamodel.domain.SpcNumResult;
@@ -848,5 +849,54 @@ public class SpcService {
      */
     public static BigDecimal bigSqrt(BigDecimal c) {
         return sqrtNewtonRaphson(c, BigDecimal.ONE, BigDecimal.ONE.divide(SQRT_PRE));
+    }
+    
+    public Long createIpSpcCritieria(IpCriteria ipCrit){
+        SpcCriteria criteria = new SpcCriteria();
+        String[] excluded = {"spcCriteriaPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
+        copyProperties(ipCrit, criteria, excluded);
+        criteria.setModLinkFrom("IP");
+        criteria.setWhoModified(userInfo.getLoginId());
+        if(ipCrit.getCritRev() != null){
+           criteria.setCritRev(ipCrit.getCritRev()); 
+        } else {
+            criteria.setCritRev(1); 
+        }
+        if(isNullorEmpty(criteria.getPartNumber())){
+            criteria.setPartNumber("N/A");
+        }
+        if(isNullorEmpty(criteria.getOperationCode())){
+            criteria.setOperationCode("N/A");
+        }
+        if(isNullorEmpty(criteria.getMeasurementReq())){
+            criteria.setMeasurementReq("T");
+        }
+        if(isNullorEmpty(criteria.getChartType())){
+            criteria.setChartType("X");
+        }
+        if(isNullorEmpty(criteria.getPchartPlotLcl())){
+            criteria.setPchartPlotLcl("N");
+        }
+        if(isNullorEmpty(criteria.getChartSubtype())){
+            criteria.setChartSubtype("V");
+        }
+        if(criteria.getAql() == null){
+            criteria.setAql(BigDecimal.ZERO);
+        }
+        if(isNullorEmpty(criteria.getUnits2())){
+            criteria.setUnits2("in");
+        }
+        if(criteria.getDisplayOrder() == null){
+            criteria.setDisplayOrder(0L);
+        }
+        if(criteria.getInstMtsn() == null){
+            criteria.setInstMtsn(0L);
+        }
+        if(isNullorEmpty(criteria.getChartLimitStyle())){
+            criteria.setChartLimitStyle("N");
+        }
+        criteria.setCritDate(utilDAO.getDBCurrentDate());
+        long response = spcDAO.updateSaveCriteria(criteria, true);
+        return response;
     }
 }
