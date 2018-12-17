@@ -21,6 +21,8 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SpcCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcPointDTO;
+import com.tiptech.tipqadatamodel.dto.SpcPointListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcMachineListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupDTO;
@@ -41,7 +43,8 @@ import com.tiptech.tipqaservices.dto.SpcSessionListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcPointListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
@@ -150,17 +153,29 @@ public class SpcService {
         return spcMachineDAO.deleteOrReactivateSpcMachine(request);
     }
     
+    public SpcPointListResponseDTO listPoints(SpcPointListRequestDTO request) {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        SpcPointListResponseDTO response = new SpcPointListResponseDTO();
+        List<SpcPointDTO> pointList;
+        pointList = spcDAO.listPoints(businessUnits, request);
+        response.setSpcPointList(pointList);
+        return response;
+    }
+    
     public SpcSubgroupListResponseDTO listSubgroups(SpcSubgroupListRequestDTO request) {
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
         SpcSubgroupListResponseDTO response = new SpcSubgroupListResponseDTO();
         List<SpcSubgroupDTO> subgroupList;
-        subgroupList = spcDAO.listSubgroups(businessUnits, request.getCritSn());
+        subgroupList = spcDAO.listSubgroups(businessUnits, request);
         response.setSpcSubgroupList(subgroupList);
         return response;
     }
     
     public SpcCriteriaListResponseDTO listCriteria(SpcCriteriaListRequestDTO request) {
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
         SpcCriteriaListResponseDTO response = new SpcCriteriaListResponseDTO();
         List<SpcCriteriaDTO> criteriaList;
         criteriaList = spcDAO.listCriteriaExt(businessUnits, request.getCritSn(), request.getPartNumber(), request.getPartRevision(), request.getOperationCode(), request.getCritCode());
@@ -169,7 +184,8 @@ public class SpcService {
     }
     
     public SpcSessionListResponseDTO listSessions(SpcSessionListRequestDTO request) {
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
         SpcSessionListResponseDTO response = new SpcSessionListResponseDTO();
         List<SpcSession> sessionList;
         sessionList = spcDAO.listSessions(businessUnits, request.getSessionSn(), request.getPartNumber(), request.getPartRevision(), request.getOperationCode(), null);
@@ -467,10 +483,10 @@ public class SpcService {
             if("FROMIP".equals(session.getMachine()) && "T".equals(setup.getSendIpViolationEmail())) {
                 sendEmail(setup.getIpEmailRecipient(), events, session, criteria);
             }
-            //if("SFE".equals(moduleType) && "T".equals(setup.getSendShopViolationEmail())) {
-            //    sendEmail(setup.getShopEmailRecipient(), events, session, criteria);
-            //}
+            if("FROMSHOP".equals(session.getMachine()) && "T".equals(setup.getSendShopViolationEmail())) {
+                sendEmail(setup.getShopEmailRecipient(), events, session, criteria);
         }
+    }
     }
     
     private void executeWecoTests(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, SpcSetupDTO setup, List<SpcWecoResult> wecoResults, boolean forRange) {

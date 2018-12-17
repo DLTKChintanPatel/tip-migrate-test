@@ -440,5 +440,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/TmWorkShift.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ZGlobalId.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ZNextId.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GOperationStatusHist.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

@@ -1,4 +1,4 @@
-// LINT_TAG BC04FFE9AA0F53698BAFB90F55B09647B3342130990A773581EBB06D7DAAE49F
+// LINT_TAG 14AAC0205C7D141D31D280E0DACD62E27B1B15E9E69CD1506DAFAAA081EF88FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,7 @@ public class ChTypeDAO {
     private SessionFactory sessionFactory;
     
     
-    public ChType getCaType( String type, long typeRev, List<String> businessUnitList){
+    public ChType getChType( String type, long typeRev, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(ChType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));

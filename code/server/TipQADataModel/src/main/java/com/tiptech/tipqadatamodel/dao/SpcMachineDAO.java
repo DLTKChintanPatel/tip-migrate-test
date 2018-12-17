@@ -1,4 +1,4 @@
-// LINT_TAG 6A257F0335BFF6569528ED1A3B49731685D8DB5082311AA2AD1876E9D5AE9226
+// LINT_TAG 14BC20ACA9BEFE24F7E696D2B524900BF52451CBE4B8306E7881D69F68618B05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,13 +29,13 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author lgh
  */
-
 @Repository(value = "SpcMachineDAO")
 @Transactional
 public class SpcMachineDAO extends BaseDAO {
+
     @Autowired
-    private SessionFactory sessionFactory;    
-    
+    private SessionFactory sessionFactory;
+
     public List<SpcMachines> listSpcMachines(List<String> businessUnits, SpcMachineListRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -43,48 +43,48 @@ public class SpcMachineDAO extends BaseDAO {
         Root<SpcMachines> root = criteria.from(SpcMachines.class);
         final List<Predicate> predicates = new ArrayList<>(5);
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
-        
-        if(!StringHelper.isNullorEmpty(req.getRStatus())) {
+
+        if (!StringHelper.isNullorEmpty(req.getRStatus())) {
             predicates.add(builder.equal(root.get("RStatus"), req.getRStatus()));
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getMachine())){
-            if(req.getMachine().contains("%") || req.getMachine().contains("_")){
+
+        if (!StringHelper.isNullorEmpty(req.getMachine())) {
+            if (req.getMachine().contains("%") || req.getMachine().contains("_")) {
                 predicates.add(builder.like(root.get("machine"), req.getMachine()));
-            }else{
+            } else {
                 predicates.add(builder.equal(root.get("machine"), req.getMachine()));
             }
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getMachineDesc())){
-            if(req.getMachineDesc().contains("%") || req.getMachineDesc().contains("_")){
+
+        if (!StringHelper.isNullorEmpty(req.getMachineDesc())) {
+            if (req.getMachineDesc().contains("%") || req.getMachineDesc().contains("_")) {
                 predicates.add(builder.like(root.get("machineDesc"), req.getMachineDesc()));
-            }else{
+            } else {
                 predicates.add(builder.equal(root.get("machineDesc"), req.getMachineDesc()));
             }
         }
-        
+
         criteria.orderBy(builder.asc(root.get("machine")));
-        
+
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SpcMachines> machines = session.createQuery(criteria).getResultList();
-        if(isNull(machines)) {
+        if (isNull(machines)) {
             return new ArrayList<>();
         } else {
             return machines;
         }
     }
-    
+
     public void updateSaveSpcMachine(SpcMachines machine, boolean isNew) {
         Session session = sessionFactory.getCurrentSession();
-        if(isNew) {
+        if (isNew) {
             machine.setRStatus("A");
             session.save(machine);
         } else {
             session.update(machine);
         }
     }
-    
+
     public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request) {
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.getCurrentSession();
@@ -96,9 +96,9 @@ public class SpcMachineDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("machine"), request.getMachine()));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SpcMachines> recordList = session.createQuery(criteria).getResultList();
-        if(!isNull(recordList) && !recordList.isEmpty()) {
+        if (!isNull(recordList) && !recordList.isEmpty()) {
             SpcMachines record = recordList.get(0);
-            if("A".equals(record.getRStatus())) {
+            if ("A".equals(record.getRStatus())) {
                 record.setRStatus("I");
             } else {
                 record.setRStatus("A");

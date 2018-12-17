@@ -1,4 +1,4 @@
-// LINT_TAG 1B2A4E1A011C01EDE0F30B7A88BDBA4DF00A18BED578BAB8CB335854DE8BBE4E
+// LINT_TAG 4DE0E65690891A525A28F36F65AE5BDEA9F1EEBC7AB2E190AF08CF610BAA329C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaweb.controller.codemaintenance;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcPointListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcMachineListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
@@ -29,7 +30,8 @@ import com.tiptech.tipqaservices.dto.SpcSetupListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcPointListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
 import com.tiptech.tipqaservices.service.SpcService;
 import org.apache.logging.log4j.LogManager;
@@ -132,6 +134,22 @@ public class SpcController {
         return response;
     }
     
+    @RequestMapping(value = "/spc/listPoints", method = RequestMethod.PUT)
+    public SpcPointListResponseDTO listPoints(@RequestBody SpcPointListRequestDTO req) {
+        SpcPointListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = spcService.listPoints(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SpcPointListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/spc/listSubgroups", method = RequestMethod.PUT)
     public SpcSubgroupListResponseDTO listSubgroups(@RequestBody SpcSubgroupListRequestDTO req) {
         SpcSubgroupListResponseDTO response = null;
