@@ -6439,3 +6439,6 @@ PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION = Prevent Record Tool Use / Stand
 TRANS_OUT_TRANSACTION = Transfer Out TransactionsAPPROVAL_NOTIFICATION = Approval/Notification
 REVISED_DATE = Revised Date
 ORIGINATING_BUSINESS_UNIT = Orginating Business Unit
+DEFAULT_CALIBRATION_PM_CRITERIA = Default Calibration / PM Criteria
+PROGRAM_TO_NOTIFICATION_RELATION = Program to Notification Relation
+GT_SETUP_ASSET_FAMILY = Asset Family
