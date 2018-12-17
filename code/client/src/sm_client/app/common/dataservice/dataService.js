@@ -1,4 +1,4 @@
-// LINT_TAG F19C9C22E2B27C66FB30586890853BD00DAC1B8AFCE4A49EE20BECAD2671AB86
+// LINT_TAG D2F24DFB0CCB5EFF6F3BAB699CA8FA0581C9AB95D4DAE8B64E120E5DF9D7C9B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3935,6 +3935,14 @@ class DataService {
         return this.doPut('ncGeneral/deleteContractToLocationCode', params);
     }
 
+    getOperationStatusList(params) {
+        return this.doPut('cm/getOperationStatusList', params);
+    }
+
+    validateIpTypeExist(params) {
+        return this.doPut('cm/validateIpTypeExist', params);
+    }
+
     getBinLocationList(params) {
         return this.doPut('cm/getBinLocationList', params);
     }
@@ -5046,6 +5054,10 @@ class DataService {
     getCommonCriteriaListForRiProcess(params) {
         return this.doPut("ri/commonCriteriaList", params);
     }
+
+    riAddBlankCriteria(params) {
+        return this.doPut("ri/addBlankCritToInspect", params);
+    }
     
     riAddCritToInspection(params) {
         return this.doPut("ri/addCritToInspection", params);
@@ -5073,6 +5085,14 @@ class DataService {
 
     modifyBlankCriteria(params) {
         return this.doPut("ri/modifyBlankCrit", params);
+    }
+
+    listSpcSubgroups(params) {
+        return this.doPut('spc/listSubgroups', params);
+    }
+
+    listSpcPoints(params) {
+        return this.doPut('spc/listPoints', params);
     }
 
     static factory($q, $http, restService) {

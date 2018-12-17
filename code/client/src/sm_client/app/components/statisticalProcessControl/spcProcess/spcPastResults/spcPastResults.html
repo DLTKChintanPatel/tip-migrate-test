@@ -6,19 +6,19 @@
                     <label>{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.spcPastResults">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.workOrder" readonly>
                 </div>
                 <div class="col-sm-2 text-right">
                     <label>{{vm.vari[0].MACHINE_CODE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.spcPastResults">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.machine" readonly>
                 </div>
                 <div class="col-sm-2 text-right">
                     <label>{{vm.vari[0].CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.spcPastResults">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.critCode" readonly>
                 </div>
             </div>
             <div class="row" style="margin-top: 10px;">
@@ -26,19 +26,19 @@
                     <label>{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.spcPastResults">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber" readonly>
                 </div>
                 <div class="col-sm-2 text-right">
                     <label>{{vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.spcPastResults">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partRevision" readonly>
                 </div>
                 <div class="col-sm-2 text-right">
                     <label>{{vm.vari[0].EMPLOYEE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.spcPastResults">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.employee" readonly>
                 </div>
             </div>
             <div class="row" style="margin-top: 10px;">
@@ -46,19 +46,19 @@
                     <label>{{vm.vari[0].OPERATION_CODE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.spcPastResults">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.operationCode" readonly>
                 </div>
                 <div class="col-sm-2 text-right">
                     <label>{{vm.vari[0].STEP_ORDER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.spcPastResults">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.stepOrder" readonly>
                 </div>
                 <div class="col-sm-2 text-right">
                     <label>{{vm.vari[0].SUB_STEP_ORDER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.spcPastResults">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.stepOrderSub" readonly>
                 </div>
             </div>
             <div class="row" style="margin-top: 10px;">
@@ -66,7 +66,7 @@
                     <label>{{vm.vari[0].SPC_SESSION}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.spcPastResults">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.sessionSn" readonly>
                 </div>
             </div>
         </div>
@@ -84,9 +84,9 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" ui-sref-active="active">
-                <a id="tab_7_spc_past_results_detail" ng-attr-title="{{vm.vari[0].SPC_PAST_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails" aria-controls="tab_disposition"
+                <a id="tab_7_spc_past_results_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].SPC_PAST_RESULTS}}
+                    {{vm.vari[0].QUERY}}
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
@@ -96,9 +96,9 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
-                <a id="tab_7_spc_past_results_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery" aria-controls="tab_disposition"
+                <a id="tab_7_spc_past_results_detail" ng-attr-title="{{vm.vari[0].SPC_PAST_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].QUERY}}
+                    {{vm.vari[0].SPC_PAST_RESULTS}}
                 </a>
             </li>
         </ul>

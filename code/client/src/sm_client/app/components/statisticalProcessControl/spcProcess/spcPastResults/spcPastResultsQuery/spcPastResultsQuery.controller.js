@@ -1,4 +1,4 @@
-// LINT_TAG A35DC60A03499319A7038FD9B4F77B64FB1846FF1D0441FBC8421DF5E873A6DC
+// LINT_TAG C8AEC7BB85B76B69E4A4D8224D946ADD5E5E149BF57847C8EF7354E06ECB5CC6
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller'
@@ -19,31 +19,38 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
     
     clearQuery(){
         $log.info( 'clearQuery' );
-        this.domain.queryData = {
+        this.domain.query = {
             active: true
         };
     }
 
-    queryData(){
-        $log.info( 'queryData' );
-        let params = {
-            RStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
-        };
-        this.spcPastResultsQueryService.getPastResultsList( params )
-            .then( data => {
-                $log.info( 'spcPastResultList: ', data );
-                if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.gridData = data.pastResultList;
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
-                    this.domain.createMapSource();
-                    this.$state.go('app.statisticalprocesscontrol.spcpastresults.spcpastresultslist');
-                }
-            } );
+    query(){
+        $log.info( 'query' );
+        let params = angular.copy(this.domain.query);
+        params.businessUnit = this.userData.businessUnit;
+        params.sessionDate = params.sessionDate ? this.dateToFrmtDate(params.sessionDate) : null;
+        this.spcPastResultsQueryService.listSpcSubgroups(params).then(data => {
+            $log.info('spcPastResultList: ', data);
+            if (data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.spcPastResultsQueryService.listSpcPoints(params).then(pointsData => {
+                    if (pointsData.message) {
+                        let warningMessage = this.vari[0][pointsData.message] ? this.vari[0][pointsData.message] : pointsData.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.gridData = data.spcSubgroupList;
+                        this.domain.originalData = angular.copy(data.spcSubgroupList);
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecord = {};
+                        this.domain.points = pointsData.spcPointList;
+                        this.domain.createMapSource();
+                        this.$state.go('app.statisticalprocesscontrol.spcpastresults.spcpastresultslist');
+                    }
+                });
+            }
+        });
     }
     
     openWorkOrderFindForm() {
@@ -54,7 +61,7 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
     selectWorkOrderFind(selectedRow) {
         angular.element('#WorkOrderFind').modal('hide');
         if(selectedRow) {
-            this.domain.queryData.spcSession = selectedRow.workOrder;
+            this.domain.query.workOrder = selectedRow.workOrder;
         }
     }
 
@@ -66,7 +73,7 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
     receiverFindFormGridClickOK(selectedRows) {
         angular.element('#receiverQuery').modal('hide');
         if(selectedRows && selectedRows[0] && selectedRows[0].receiverNum) {
-            this.domain.queryData.spcSession = selectedRows[0].receiverNum;
+            this.domain.query.receiverNum = selectedRows[0].receiverNum;
         }
     }
 
@@ -76,8 +83,8 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
 
     partNumberFindFormGridClickOK(selectedRowa) {
         angular.element('#partNumberQuery').modal('hide');
-        if(selectedRowa && selectedRowa[0].partNumber){
-            this.domain.queryData.spcSession = selectedRowa[0].partNumber;
+        if(selectedRows && selectedRows[0] && selectedRows[0].partNumber){
+            this.domain.query.partNumber = selectedRows[0].partNumber;
         }
     }
 
@@ -90,8 +97,8 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
 
     selectOperationFind(selectedRow) {
         angular.element('#OperationFind').modal('hide');
-        if (selectedRow) {
-            this.domain.queryData.spcSession = selectedRow[0].operationCode;
+        if (selectedRow && selectedRow[0] && selectedRow[0].operationCode) {
+            this.domain.query.operationCode = selectedRow[0].operationCode;
         }
     }
 }

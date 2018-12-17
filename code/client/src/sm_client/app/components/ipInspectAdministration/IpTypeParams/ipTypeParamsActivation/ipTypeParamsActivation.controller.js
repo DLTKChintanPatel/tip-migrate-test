@@ -1,4 +1,4 @@
-// LINT_TAG 20E2D4EC18CADD3443067D6B58C162E102FE811554A271250FC69AEFA593C46B
+// LINT_TAG D18B0790DCFFD6F4164742A0B46AD485D04E62CFAAA1D607CB3282479616449B
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -51,6 +51,51 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
     displayRevisedDate(){
         this.revisionDate = this.dataService.dateToFrmtDateDetailed(this.domain.selectedListRow? this.domain.selectedListRow.revisionDate: null)
     }
+
+    validateIpTypeExist(){
+        if(this.domain.allowIpTypeValidation && this.domain.selectedListRow.ipTypePk == 0){
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                typeCode: this.domain.selectedListRow.typeCode
+            }
+            this.ipTypeParamsActivationService.validateIpTypeExist(params).then(data =>{
+                if(data.message){
+                    if(data.message == "ACTIVE_IP_TYPE_EXISTS"){
+                        this.warningMessage = this.vari[0].ACTIVE_IP_TYPE_EXISTS
+                        angular.element("#ipTypeParamsActivationWarningModal").modal("show")
+                        this.domain.allowIpTypeValidation = false;
+                    }
+                    if(data.message == "INACTIVE_IP_TYPE_EXISTS"){
+                        this.warningYesNoMessage =  this.vari[0].INACTIVE_IP_TYPE_EXISTS
+                        angular.element("#ipTypeParamsActivationYesNoWarningModal").modal("show")
+                        this.inactiveIpType = data.ipTypeRecord
+                        this.actiSoftWarningMessageClickYes = this.setInActiveRecord
+                        // this.domain.allowIpTypeValidation = false;
+                    }
+                    else if(data.message != "INACTIVE_IP_TYPE_EXISTS"){
+                        this.warningMessage = data.message
+                        angular.element("#ipTypeParamsActivationWarningModal").modal("show")
+                        this.domain.allowIpTypeValidation = false;
+                    }
+                }
+            });
+        }
+    }
+
+    setInActiveRecord(){
+        this.domain.selectedListRow = this.inactiveIpType;
+        this.domain.selectedListRow.rstatus = "A";
+        this.domain.selectedListRow.ipTypePk = 0;
+        this.domain.isReactivating = true;
+        this.domain.allowIpTypeValidation = false;
+    }
+
+    ipTypeChanged(){
+        this.domain.allowIpTypeValidation = true;
+        this.dataChanged()
+    }
+
+
 
     cleanup ( eventType, event ) {
        return this.cleanupHandlerEvent ( eventType, event ) ;

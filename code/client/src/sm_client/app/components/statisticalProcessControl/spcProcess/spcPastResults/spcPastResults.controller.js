@@ -1,4 +1,4 @@
-// LINT_TAG 3203BE0200EA45A8E6E43F34BD6CA01ECB515D5F2256304FE333AA5E217530FA
+// LINT_TAG 733E280D3E6FA881D21DA9D2045BF30BB5E54503BA291A23F272B37556D09A70
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -18,8 +18,8 @@ class SpcPastResultsController extends ComponentController {
         if(!this.$state.previousState.name.includes("app.statisticalprocesscontrol.spcpastresults")){
             this.domain.clear();
         }
-
-        this.domain.readOnly = this.userData.menuAccessMap.SPCfrmSpcSetup481 && this.userData.menuAccessMap.SPCfrmSpcSetup481 === 'E';
+        
+        this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcPastResults302 || this.userData.menuAccessMap.SPCfrmSpcPastResults302 !== 'E' || this.userData.businessUnitObj.buIsMasterBu !== 'F';
         $log.info("SpcPastResults:", this);
         if (!this.vari) {
             this.initLanguage(timeout);

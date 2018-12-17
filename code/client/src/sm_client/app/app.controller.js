@@ -1,4 +1,4 @@
-// LINT_TAG 99F1E2D158AE6393E8A223A437C0CE9C1532AD6B71401CA8332C8C47FF0B52AE
+// LINT_TAG 5DD32271D187CDF67C92AB55096A42BB45E7EDB41C5303F350CC965929569260
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1688,7 +1688,13 @@ class AppController extends ComponentController {
                                 "name": lang.IP_GLOBAL_SETUP_PARAMS,
                                 "url": "app.ipglobalparams.ipglobalparamshistory",
                                 "accessType": this.userData.menuAccessMap.IPfrmIpSetup478 ? this.userData.menuAccessMap.IPfrmIpSetup478.accessType : "N"
-                            }, ]
+                            }, 
+                            {
+                                "isVisible": this.userCanViewPage('IPfrmIpType478') && this.userData.businessUnitObj.buIsMasterBu =='F',
+                                "name": lang.IP_TYPE_PARAMS,
+                                "url": "app.iptypeparams.iptypeparamslist",
+                                "accessType": this.userData.menuAccessMap.IPfrmIpType478 ? this.userData.menuAccessMap.IPfrmIpType478.accessType : "N"
+                            },]
                         }]
                     }
                 ]
@@ -2070,7 +2076,19 @@ class AppController extends ComponentController {
                 "heading": lang.STATISTICAL_PROCESS_CONTROL,
                 "menuItem": [
                     {
-                        "menuName": lang.PROCESS
+                        "menuName": lang.PROCESS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('SPCfrmSpcPastResults302') && this.userData.businessUnitObj.buIsMasterBu === 'F',
+                                        "name": "SPC Past Result",
+                                        "url": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                                        "accessType": this.userData.menuAccessMap["SPCfrmSpcPastResults302"] ? (this.userData.businessUnitObj.buIsMasterBu === 'F' ? this.userData.menuAccessMap["SPCfrmSpcPastResults302"].accessType : "N") : "N"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.REPORTS
@@ -2095,12 +2113,6 @@ class AppController extends ComponentController {
                                         "name": lang.SPC_PARAMETERS,
                                         "url": "app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory",
                                         "accessType": this.userData.menuAccessMap["SPCfrmSpcSetup481"] ? this.userData.menuAccessMap["SPCfrmSpcSetup481"].accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": true, //this.userCanViewPage('SPCfrmSpcSetup481'),
-                                        "name": "SPC Past Result",
-                                        "url": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery"
-                                        //"accessType": this.userData.menuAccessMap["SPCfrmSpcSetup481"] ? this.userData.menuAccessMap["SPCfrmSpcSetup481"].accessType : "N"
                                     }
                                 ]
                             }

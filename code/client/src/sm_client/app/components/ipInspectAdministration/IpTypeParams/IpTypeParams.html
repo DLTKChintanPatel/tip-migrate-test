@@ -9,11 +9,12 @@
                 <div class="col-md-2 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.typeCode" class="form-control" ng-disabled="true">
                 </div>
-                <div class="col-md-2 col-sm-6">
+                <div class="col-md-3 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.typeDesc" class="form-control" ng-disabled="true" >
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <button class="btn btn-md btn-sm">{{ vm.vari[0].HISTORY}}</button>    
+                    <button ng-if="!vm.domain.showIpTypeHistory" class="btn btn-md btn-sm" ng-click="vm.getHistoryList()"  ng-disabled="!vm.domain.selectedListRow || !(vm.domain.selectedListRow.typeRev > 1)">{{ vm.vari[0].HISTORY}}</button>    
+                    <button ng-if="vm.domain.showIpTypeHistory" class="btn btn-md btn-sm" ng-click="vm.getIpTypeList()">{{ vm.vari[0].CURRENT}}</button>    
                 </div>
             </div>
         </div>
@@ -23,14 +24,13 @@
                 <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-click="vm.createNewRevision()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType != 'E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="vm.domain.deleteDisable || vm.domain.accessType != 'E' || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.typeRev > 0) || vm.domain.selectedListRow.businessUnit != vm.userData.businessUnit" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType != 'E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="vm.domain.deleteDisable || vm.domain.accessType != 'E' ||  vm.domain.selectedListRow.rstatus == 'I' || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.typeRev > 0) || vm.domain.selectedListRow.businessUnit != vm.userData.businessUnit" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-click="vm.saveDataToDb()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
             </div>
         </div>
     </div>
-    
 </div>
 
 <div class="Header-drawable-wrapper">
@@ -59,26 +59,32 @@
                 {{vm.vari[0].CODE_USAGE}}
             </a>
         </li>
+        <li id="ipTypeValidation" role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_5" ng-attr-title="{{vm.vari[0].VALIDATION}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsvalidation" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].VALIDATION}}
+            </a>
+        </li>
         <li id="ipTypeCodeCriteria" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_5" ng-attr-title="{{vm.vari[0].CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamscriteria" aria-controls="tab_disposition"
+            <a id="tab_6" ng-attr-title="{{vm.vari[0].CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamscriteria" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].CRITERIA}}
             </a>
         </li>
          <li id="ipTypeCodeDefault" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_6" ng-attr-title="{{vm.vari[0].DEFAULT}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsdefault" aria-controls="tab_disposition"
+            <a id="tab_7" ng-attr-title="{{vm.vari[0].DEFAULT}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsdefault" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].DEFAULT}}
             </a>
         </li>
        <li id="ipTypeCodeComments" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_7" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamscomments" aria-controls="tab_disposition"
+            <a id="tab_8" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamscomments" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].COMMENTS}}
             </a>
         </li>
         <li id="ipTypeCodeReportSetup" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_8" ng-attr-title="{{vm.vari[0].REPORT_SETUP}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsreportsetup" aria-controls="tab_disposition"
+            <a id="tab_9" ng-attr-title="{{vm.vari[0].REPORT_SETUP}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsreportsetup" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].REPORT_SETUP}}
             </a>
