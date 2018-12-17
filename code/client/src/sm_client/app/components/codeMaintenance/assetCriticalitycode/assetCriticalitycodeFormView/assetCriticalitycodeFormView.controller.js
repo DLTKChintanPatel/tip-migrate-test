@@ -2,7 +2,7 @@
 'use strict';
 import AssetCriticalitycodeController from '../assetCriticalitycode.controller'
 
-class assetCriticalitycodeFormViewController extends AssetCriticalitycodeController {
+class AssetCriticalitycodeFormViewController extends AssetCriticalitycodeController {
     constructor(assetCriticalitycodeFormViewService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, $location, $timeout, assetcriticalitycodeservice) {
         super(assetCriticalitycodeFormViewService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope)
         this.scope = $scope;
@@ -11,24 +11,23 @@ class assetCriticalitycodeFormViewController extends AssetCriticalitycodeControl
         this.fromState = $stateParams.fromState;
         this.assetCriticalitycodeFormViewService = assetCriticalitycodeFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.assetCriticalitycodeService = assetcriticalitycodeservice;
+        this.assetcriticalitycodeservice = assetcriticalitycodeservice;
         this.domain = assetcriticalitycodedomain;
         this.warningMessOkClickAction = null;
-
+        this.priorityArray = [ '0', '1', '2', '3','4', '5', '6','7', '8', '9', '10'];
+            
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
+            this.record.priority =(this.domain.currentSelectedRecord.priority).toString();
+            this.record.isDefault =  this.record.isDefault === 'T' ? true:false;
         }
 
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+                priority : "",
+                isDefault : "F",
             }
         }
 
@@ -36,32 +35,29 @@ class assetCriticalitycodeFormViewController extends AssetCriticalitycodeControl
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.record.priority =(self.domain.currentSelectedRecord.priority).toString();
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.assetCriticalitycode && self.record.assetCriticalitycode != ""){
+            if(self.record.toolCriticalityCode && self.record.toolCriticalityCode != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].ENTER_ASSET_CRITICALITY_CODE;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#assetCriticalitycode').focus(); }, 500);
                 }
-                angular.element('#warningMessassetCriticalitycodeFormView').modal('show');
+                angular.element('#warningMessAssetCriticalityFormView').modal('show');
             }
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-        } );
+        });
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
-            self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
-            }
+             self.record = {
+                 businessUnit: self.userData.businessUnit,
+                 priority: self.record.priority,
+                isDefault: "F",
+             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -71,7 +67,7 @@ class assetCriticalitycodeFormViewController extends AssetCriticalitycodeControl
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#warningMessAssetCriticalitycodeFormView').modal('show');
+                angular.element('#warningMessAssetCriticalityFormView').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
@@ -87,4 +83,4 @@ class assetCriticalitycodeFormViewController extends AssetCriticalitycodeControl
     }
 }
 
-export default assetCriticalitycodeFormViewController;
+export default AssetCriticalitycodeFormViewController;

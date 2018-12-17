@@ -4788,8 +4788,11 @@ class DataService {
     listAssetCriticality(params) {
         return this.doPut("cm/assetCriticality", params);
     }
+    // saveUpdateAssetCriticality(params) {
+    //     return this.doPut("cm/saveOrUpdateAssetCriticality", params);
+    // }
     saveUpdateAssetCriticality(params) {
-        return this.doPut("cm/saveOrUpdateAssetCriticality", params);
+        return this.doPut("cm/saveOrUpdateAssetCriticalityCodes", params);
     }
 
     deleteAssetCriticality(params) {
@@ -4962,6 +4965,16 @@ class DataService {
     getDmTypeDocumentList(params) {
         return this.doPut("dm/getDmTypeDocumentList", params);
     }
+
+    /** GT General */
+    getSpecificCalibrationList(params) {
+        return this.doPut("cm/getSpecificCalibration", params);
+    }
+    SaveOrUpdateSpecificCalibration(params) {
+        return this.doPut("g/cm/saveOrUpdateSpecificCalibration", params);
+    }
+
+    
 
 
    
