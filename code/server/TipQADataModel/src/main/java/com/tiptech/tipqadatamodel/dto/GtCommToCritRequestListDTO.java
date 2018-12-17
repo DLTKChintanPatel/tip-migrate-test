@@ -13,7 +13,7 @@ import java.util.List;
  */
 public class GtCommToCritRequestListDTO extends BaseRequestDTO{
     private List<GtCommToCritRequestDTO> gtCommtoCritRequest;
-    private String commRefNum;
+   private String commRefNum;
 
     /**
      * @return the gtCommtoCritRequest
