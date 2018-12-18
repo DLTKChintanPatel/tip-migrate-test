@@ -2,6 +2,9 @@
     <div class="row">
         <div class="col-sm-6">
             <div id="xbarChart"></div>
+            <div class="pull-right">
+                <button type="button" class="btn btn-default" id="xbarSigmaZones" ng-click="vm.toggleXbarSigmaZones()">{{vm.showingXbarSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
+            </div>
         </div>
         <div class="col-sm-6">
             <div id="histogramChart"></div>
@@ -10,6 +13,9 @@
     <div class="row">
         <div class="col-sm-6">
             <div id="rangeChart"></div>
+            <div class="pull-right">
+                <button type="button" class="btn btn-default" id="rangeSigmaZones" ng-click="vm.toggleRangeSigmaZones()">{{vm.showingRangeSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
+            </div>
         </div>
         <div class="col-sm-6">
             <div id="runChart"></div>
