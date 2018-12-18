@@ -120,6 +120,7 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
      private String useProjectToProgram;
      private String completedByValidate;
      private String excludeManufacturerSn;
+     private boolean isNew;
 
     public String getGtype() {
         return gtype;
@@ -975,6 +976,22 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
 
     public void setExcludeManufacturerSn(String excludeManufacturerSn) {
         this.excludeManufacturerSn = excludeManufacturerSn;
+    }
+
+    public boolean isIsNew() {
+        return isNew;
+    }
+
+    public void setIsNew(boolean isNew) {
+        this.isNew = isNew;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
     }
 
      
