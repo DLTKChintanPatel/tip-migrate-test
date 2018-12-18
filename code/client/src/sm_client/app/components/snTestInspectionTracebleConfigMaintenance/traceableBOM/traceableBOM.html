@@ -28,7 +28,7 @@
                 <div class="col-sm-2">
                     <button class="btn btn-primary" title="{{vm.vari[0].COPY_BOM}}" 
                         ng-click="vm.openCopyBOMModal()"
-                        ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.isScreenReadOnly || !vm.domain.isUpperListState || vm.domain.recordEdited || vm.domain.lowerRelDataEdited"
+                        ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.isScreenReadOnly || !vm.domain.isUpperListState || vm.domain.recordEdited || vm.domain.lowerRelDataEdited || vm.domain.snPwadmin.allowCopyBom == 'F'"
                     >
                         {{vm.vari[0].COPY_BOM}}
                     </button>
@@ -36,7 +36,7 @@
                 <div class="col-sm-3">
                     <button class="btn btn-primary btn-block" title="{{vm.vari[0].MODIFY_KEY_DATA}}" 
                         ng-click="vm.openModifyKeyDataModal()"
-                        ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.isScreenReadOnly || vm.domain.recordEdited"
+                        ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.isScreenReadOnly || vm.domain.recordEdited || vm.domain.snPwadmin.allowModifyKeyDataBom == 'F'"
                         ng-hide="vm.domain.isLowerRelState"
                     >
                         {{vm.vari[0].MODIFY_KEY_DATA}}
