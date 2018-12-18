@@ -1,4 +1,4 @@
-// LINT_TAG 2665DE38D3BFC3A0089A3346634D3D5176602C5CC072D71BBE2068E710EF0407
+// LINT_TAG AB8972261D8346F636CFD9B41EC51ECD4860761017B18B03A0B9CF78EEAEFE8C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -17,6 +17,10 @@ class RiParametersController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage($timeout);
+        }
+
+        if (!this.$state.previousState.name.includes("app.riparameters")) {
+            this.domain.clear();
         }
 
         let self = this;
@@ -267,7 +271,7 @@ class RiParametersController extends ComponentController {
             riDfltInspLevel: '',
             asPrcntQtyDflt: '',
             inspTypeDflt: 'L',
-            recOrPartPrior: 'R',
+            recOrPartPrior: '',
             dfltClearDay: '',
             defUnits: '',
             country: '',

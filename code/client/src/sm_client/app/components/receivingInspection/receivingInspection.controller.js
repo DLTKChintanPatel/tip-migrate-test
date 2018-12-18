@@ -1,4 +1,4 @@
-// LINT_TAG E40E66CB849C8AA48D0F685A5133F1E3444431EA60DF7C6967594BA5C28ACBF6
+// LINT_TAG EE1C262CE98D085C48B689E20B2B13AEAE128992AAE1511ECD5AEA9830CA3EB6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -74,7 +74,7 @@ class ReceivingInspectionController extends ComponentController {
             businessUnit: this.userData.businessUnit
         }
 
-        this.dataService.getSiPwAdmin(params)
+        return this.dataService.getSiPwAdmin(params)
             .then(data => {
                 $log.info('get pwadmin: ', data);
                 if (data.message) {

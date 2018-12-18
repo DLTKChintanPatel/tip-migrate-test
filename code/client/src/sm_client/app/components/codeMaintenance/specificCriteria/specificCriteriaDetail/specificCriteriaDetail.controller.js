@@ -1,9 +1,10 @@
-// LINT_TAG 313238DEC5D6814DEF2C899E905FEA336908ABC71BEE88930321E037B7BB88C
+// LINT_TAG 4F62E4E1B8201945743476618EBEB778BD474D56C676DC44732961C48DDA48BD
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
 import GridController from '../../../grid/grid.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -966,8 +967,29 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     instTextEdited(){
-        self.critRecord.isInstTextRevised = 'T';
-        self.dataChanged();
+        this.critRecord.isInstTextRevised = 'T';
+        this.dataChanged();
+    }
+
+    toggleSpcCriteria(){
+        angular.element("#specCriteriaSpcCritModal").modal("show");
+    }
+
+    createSpcCriteria(){
+        this.critRecord.spcCritSn = -1;
+        this.dataChanged();
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownSn": fieldData,
+                "drilldownValue": "SPEC",
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
+            };
+            showInfoDrilldown(this, caption, params)
+        }
     }
 
 }

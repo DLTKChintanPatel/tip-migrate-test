@@ -1,4 +1,4 @@
-// LINT_TAG 7CDF9BC00BCA4A17B342FA34D7BCB9DBD286098CA06FC021CCFC907B9C657425
+// LINT_TAG 340635629C7246CF3974C19075CF7469B4A73D71CBC29861B4855F852C4EE446
 'use strict';
 import $log from 'hlog';
 
@@ -13,7 +13,9 @@ class SpcPastResultsCodeDomain {
         this.currentSelectedRecord = {};
         this.currentRecordIndex = 0;
         this.gridData = [];
+        this.originalData = [];
         this.gridDataResults = [];
+        this.points = [];
         this.firstLoad = true;
         this.mapSource = {};
         this.readOnly = false;

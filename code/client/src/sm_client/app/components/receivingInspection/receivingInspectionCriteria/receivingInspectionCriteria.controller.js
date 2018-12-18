@@ -1,4 +1,4 @@
-// LINT_TAG 1A322D2476C382DDB05FAA0BA69E9695D55CE138E1375BFDF362791C5BC6F88F
+// LINT_TAG 6F211BBC0531A7B374075A305B7439DC51732D74006B2D4B403656D6A4884287
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -94,6 +94,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         $scope.$on('CANCEL_RECEIVING_INSPECTION_CHANGES', function () {
             self.domain.setFlagChange(false);
             self.domain.RICriteriaListData = angular.copy(self.domain.actualCriteriaGridData);
+            self.domain.currentSelectedRICriteria = self.domain.RICriteriaListData[0];
+            self.domain.currentRICriteriaIndex = 0;
+            self.changeSelectedRow();
             self.loadInspectionData();
         });
     }
@@ -164,6 +167,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         ...riIdent,
                         ...data
                     };
+                    this.inspectionData.operationStati = !this.inspectionData.operationStati ? [] : this.inspectionData.operationStati;
+                    this.inspectionData.operationStati.push({
+                        statusCode: ''
+                    });
                     this.riToolUsageData = this.inspectionData.toolList;
                     this.RICriteriaGridConfig = this.getListGridConfig(this);
                 }
@@ -327,33 +334,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 }
                 if (col.dataField === 'operationStatus') {
                     col.lookup = {
-                        "dataSource": [{
-                                "key": 'COMP',
-                                "value": 'COMP'
-                            },
-                            {
-                                "key": 'FAIL',
-                                "value": 'FAIL'
-                            },
-                            {
-                                "key": 'HOLD',
-                                "value": 'HOLD'
-                            },
-                            {
-                                "key": 'INCOMP',
-                                "value": 'INCOMP'
-                            },
-                            {
-                                "key": 'SOURCE',
-                                "value": 'SOURCE'
-                            },
-                            {
-                                "key": '',
-                                "value": ''
-                            }
-                        ],
-                        "valueExpr": 'key',
-                        "displayExpr": 'value'
+                        "dataSource": self.inspectionData.operationStati,
+                        "valueExpr": 'statusCode',
+                        "displayExpr": 'statusCode'
                     };
                 }
             });
@@ -563,6 +546,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     // Insert criteria
     openInsertCriteria() {
         this.insertCriteriaObj = [];
+        if (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType== 'X' && this.domain.currentSelectedRICriteria.instMtsn) {
+            this.getMemoText(this.domain.currentSelectedRICriteria.instMtsn).then(data => {
+                this.actualInstructionsEditMemo = data;
+                this.instructionsEditMemo = data;
+            }).catch(err => {
+                this.showWarningMessages(err);
+            });
+        }
         angular.element("#riInsertCriteria").modal("show");
     }
 
@@ -627,6 +618,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (angular.isArray(data.riCriteriaRecords)) {
                         for (let i = 0; i < data.riCriteriaRecords.length; i++) {
                             this.domain.RICriteriaListData.splice(this.domain.currentRICriteriaIndex++, 0, data.riCriteriaRecords[i]);
+                            this.domain.actualCriteriaGridData.splice(this.domain.currentRICriteriaIndex++, 0, angular.copy(data.riCriteriaRecords[i]));
                         }
                         this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
                         this.changeSelectedRow();
@@ -640,13 +632,18 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     modifyBlankCriteria() {
         let params = {
-            riResultPk: this.domain.currentSelectedRICriteria.riResultPk
+            riResultPk: this.domain.currentSelectedRICriteria.riResultPk,
+            businessUnit: this.userData.businessUnit
         };
         if (this.insertCriteriaObj.blankDescription) {
             params.blankCritDesc = this.insertCriteriaObj.blankDescription;
         }
-        if (this.insertCriteriaObj.editInstructions && this.instructionsEditMemo) {
+        if (this.insertCriteriaObj.editInstructions && this.instructionsEditMemo != this.actualInstructionsEditMemo) {
             params.blankInstText = this.instructionsEditMemo;
+            params.blankInstChanged = true;
+        }
+        if (this.insertCriteriaObj.editInstructions && this.insertCriteriaObj.attachmentGrp) {
+            params.instAttachmentGrp = this.insertCriteriaObj.attachmentGrp;
         }
         this.receivingInspectionCriteriaService.modifyBlankCriteria(params).then(data => {
             if (data.message) {
@@ -655,6 +652,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex] = { ...this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex],
                     ...data.riCriteriaRecords[0]
                 };
+                this.domain.actualCriteriaGridData[this.domain.currentRICriteriaIndex] = { ...this.domain.actualCriteriaGridData[this.domain.currentRICriteriaIndex],
+                    ...data.riCriteriaRecords[0]
+                };
+                this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
+                this.changeSelectedRow();
+                this.loadInspectionData();
             }
         })
     }
@@ -771,6 +774,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         angular.merge(rowData[i], result.riCriteriaRecords[i]);
                         angular.merge(rowData[i], saveChecks); //Reset criteria save state.
                     }
+                    this.domain.actualCriteriaGridData = angular.copy(this.domain.RICriteriaListData);
                 }
             }
             this.domain.setFlagChange(false);
@@ -1229,13 +1233,17 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     loadMemoTexts() {
         this.getMemoText(this.domain.currentSelectedRICriteria.resultMtsn).then(data => {
-            this.domain.currentSelectedRICriteria.resultText = data;
+            this.timeout(() => {
+                this.domain.currentSelectedRICriteria.resultText = data;
+            }, 0);
         }).catch(err => {
             this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
         });
 
         this.getMemoText(this.domain.currentSelectedRICriteria.instMtsn).then(data => {
-            this.domain.currentSelectedRICriteria.instructionsText = data;
+            this.timeout(() => {
+                this.domain.currentSelectedRICriteria.instructionsText = data;
+            }, 0);
         }).catch(err => {
             this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
         });
@@ -1248,15 +1256,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             });
         }
         return new Promise((res, rej) => {
-            if (this.domain.currentSelectedRevision) {
+            if (this.userData) {
                 let riMemoTextRequestDTO = {
                     "moduleType": "RI",
                     "rStatus": "A",
                     "mtsn": mtsn,
-                    "businessUnit": this.domain.currentSelectedRevision.businessUnit
+                    "businessUnit": this.userData.businessUnit
                 };
                 if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
-                    this.riParametersService.getMemoText(riMemoTextRequestDTO).then(data => {
+                    this.receivingInspectionService.getMemoText(riMemoTextRequestDTO).then(data => {
                         if (data.message) {
                             rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
                         } else {
@@ -1328,6 +1336,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     saveInstructionsAttachments(attachmentGrp) {
         this.domain.setFlagChange(true);
         this.domain.currentSelectedRICriteria.instAttachmentGrp = attachmentGrp;
+        this.insertCriteriaObj.attachmentGrp = attachmentGrp;
+    }
+
+    saveEditInstructionsAttachments(attachmentGrp) {
         this.insertCriteriaObj.attachmentGrp = attachmentGrp;
     }
 

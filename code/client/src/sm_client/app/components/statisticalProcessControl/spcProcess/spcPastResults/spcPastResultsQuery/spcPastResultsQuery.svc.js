@@ -1,4 +1,4 @@
-// LINT_TAG 2D4FC42C8631C9A0A821031E36E86BE7AE97264519485105F1ECC07E4DC68037
+// LINT_TAG 9F113B1506D504252D3EBAB52484CFD45C1D2E0AF590E2E7CA60D5EB9B4E9CB0
 'use strict';
 
 class SpcPastResultsQueryService {
@@ -6,8 +6,12 @@ class SpcPastResultsQueryService {
         this.dataService = dataService;
     }
 
-    getPastResultsList(params) {
+    listSpcSubgroups(params) {
         return this.dataService.listSpcSubgroups(params).then(result => result.data);
+    }
+
+    listSpcPoints(params) {
+        return this.dataService.listSpcPoints(params).then(result => result.data);
     }
 
     static factory(dataService) {

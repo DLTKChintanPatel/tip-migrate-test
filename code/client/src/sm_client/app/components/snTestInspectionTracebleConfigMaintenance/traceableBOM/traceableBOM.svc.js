@@ -291,6 +291,10 @@ class TraceableBOMService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
+    getSnPwAdmin(params) {
+        return this.dataService.getSnPwAdmin(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new TraceableBOMService(dataService);
     }

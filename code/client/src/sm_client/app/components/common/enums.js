@@ -1,4 +1,4 @@
-// LINT_TAG 85486A24EDD8D33ACE38CF3CEB0CF27030063A840F7172E8936B802E88A7DBDC
+// LINT_TAG D4029328108762D8766EB054FEA5F9970C57BEF098283F08ECCA1EFD586A8B3B
 'use strict';
 
 class Enums {
@@ -209,7 +209,8 @@ class Enums {
             "PLANNER":    3,
             "SUPERVISOR": 4,
             "PARTNUMBER": 5,
-            "WORKORDER":  6
+            "WORKORDER":  6,
+            "SPCCRITERIA": 7
         };
 
         //MasterData > Data Segment

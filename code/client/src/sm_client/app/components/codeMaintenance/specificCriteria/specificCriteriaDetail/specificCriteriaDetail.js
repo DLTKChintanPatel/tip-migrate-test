@@ -1,3 +1,4 @@
+// LINT_TAG A9FB6B7767AD7C70F5040164E7E7F1185FBF16297CAA8CE448CD4A5E559FDFE6
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,9 +9,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import specificCriteriaDetailComponent from './specificCriteriaDetail.component';
 import specificCriteriaDetailService from './specificCriteriaDetail.svc';
+import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 
 let specificCriteriaDetail = angular.module('specificCriteriaDetail', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', infoDrilldownForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
