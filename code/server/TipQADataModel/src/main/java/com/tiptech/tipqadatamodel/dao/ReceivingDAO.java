@@ -1,4 +1,4 @@
-// LINT_TAG EEC72D6E1235B2C8D417C513A57C7AF502C05AFE4E471DC2628EA6366F03AF9D
+// LINT_TAG 5CC1955B5B1E404DDD295856FAC39AFBDCC388622DBF239A349EAC5719F659D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -926,7 +926,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_RESULT.RESULT_ATTACHMENT_GRP \n");
 
         sql.append("FROM RI_RESULT \n");
-        sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' \n");
+        sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RI_RESULT.CRIT_SN OR RI_RESULT.CRIT_SN IS NULL) \n");
         sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RI_RESULT.CRIT_SN AND RI_CRITERIA.CRIT_REV = RI_RESULT.CRIT_REV AND RI_CRITERIA.BUSINESS_UNIT = RI_RESULT.ORIGINATING_BUSINESS_UNIT \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_CRITERIA.COMPONENT_PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN RI_COMM_CRIT_HIST ON RI_COMM_CRIT_HIST.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_COMM_CRIT_HIST.CRIT_REV = RI_RESULT.CRIT_REV AND RI_COMM_CRIT_HIST.BUSINESS_UNIT = RI_RESULT.ORIGINATING_BUSINESS_UNIT \n");
@@ -1859,10 +1859,14 @@ public class ReceivingDAO extends BaseDAO {
 
     @Transactional
     public RiSetupResponseDTO getRiSetup(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        return getRiSetup(session, businessUnit);
+    }
+    
+    public RiSetupResponseDTO getRiSetup(Session session, String businessUnit) {
 
         RiSetupResponseDTO response = new RiSetupResponseDTO();
-
-        Session session = sessionFactory.getCurrentSession();
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiSetup> criteria = builder.createQuery(RiSetup.class);
