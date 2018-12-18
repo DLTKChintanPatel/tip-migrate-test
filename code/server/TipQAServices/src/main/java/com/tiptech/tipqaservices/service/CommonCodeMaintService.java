@@ -1428,8 +1428,9 @@ public class CommonCodeMaintService {
                gtStatus.setPreventModUsage(req.getPreventModUsage());
                gtStatus.setPreventTransChkOut(req.getPreventTransChkOut());
                gtStatus.setRecalcCalDueChkOutEmp(req.getRecalcCalDueChkOutEmp());
-               gtStatus.setRecalcCalDueChkOutEmp(req.getRecalcCalDueChkOutEmp());
+               gtStatus.setRecalcCalDueChkOutSup(req.getRecalcCalDueChkOutSup());
                gtStatus.setRecalcCalDueTransOut(req.getRecalcCalDueTransOut());
+               gtStatus.setPreventToolsFromReport(req.getPreventToolsFromReport());
                 gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
             }
             response.setGtStatusCode(gtStatus.getGtStatusCode());
@@ -1439,6 +1440,7 @@ public class CommonCodeMaintService {
             response.setRecalcCalDueChkOutEmp(gtStatus.getRecalcCalDueChkOutEmp());
             response.setRecalcCalDueChkOutSup(gtStatus.getRecalcCalDueChkOutSup());
             response.setRecalcCalDueTransOut(gtStatus.getRecalcCalDueTransOut());
+            response.setPreventToolsFromReport(gtStatus.getPreventToolsFromReport());
             response.setStatus(gtStatus.getRStatus());
             response.setBusinessUnit(gtStatus.getBusinessUnit());
                         
@@ -1782,9 +1784,9 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtLocation gtLocation = null;
         if("I".equals(req.getStatus()))
-        gtLocation = gtLocationDAO.getStockRoomLocation(req.getStockRoom(),"A", businessUnits);
+        gtLocation = gtLocationDAO.getStockRoomLocation(req.getLocation(),"A", businessUnits);
         else if("A".equals(req.getStatus()))
-        gtLocation = gtLocationDAO.getStockRoomLocation(req.getStockRoom(),"I", businessUnits);       
+        gtLocation = gtLocationDAO.getStockRoomLocation(req.getLocation(),"I", businessUnits);       
                 
         if (gtLocation != null) {
             gtLocation.setRStatus(req.getStatus());
@@ -2409,8 +2411,11 @@ public class CommonCodeMaintService {
         for(GProjectProgramRel gProject :gProjectProgram){
             GProjectProgramRelResponseDTO responseDTO = new GProjectProgramRelResponseDTO();
             responseDTO.setBusinessUnit(gProject.getBusinessUnit());
-            responseDTO.setProject(gProject.getProgramCode());
+            responseDTO.setProgramCode(gProject.getProgramCode());
+            responseDTO.setOrigBusinessUnit(gProject.getOrigBusinessUnit());
             responseDTO.setProject(gProject.getProject());
+            responseDTO.setWhoModified(gProject.getWhoModified());
+            responseDTO.setDateModified(gProject.getDateModified());
             gProjectList.add(responseDTO);
         }
         responseDTOList.setGetGprojectprogramRellist(gProjectList);
@@ -2437,12 +2442,15 @@ public class CommonCodeMaintService {
                 gProjectProgram.setOrigBusinessUnit(req.getOrigBusinessUnit());
                 gProjectProgram.setProject(req.getProject());
                 gProjectProgram.setProgramCode(req.getProgramCode());
+                gProjectProgram.setWhoModified(req.getWhoModified());
+                gProjectProgram.setDateModified(req.getDateModified());
                 gProjectProgramRelDao.saveOrUpdate(gProjectProgram, req.isIsnew());
                
                 
             }
             responseDTO.setBusinessUnit(gProjectProgram.getBusinessUnit());
             responseDTO.setProgramCode(gProjectProgram.getProgramCode());
+            responseDTO.setOrigBusinessUnit(gProjectProgram.getOrigBusinessUnit());
             responseDTO.setProject(gProjectProgram.getProject());
             
         }
