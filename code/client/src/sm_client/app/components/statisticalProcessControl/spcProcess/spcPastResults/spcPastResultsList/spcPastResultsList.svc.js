@@ -1,4 +1,4 @@
-// LINT_TAG E7FFD7B96928CB5E3C8F63757BA3F692D44D804034F81E6107796EAEDE5EDC82
+// LINT_TAG 79AC0C965D43981E80E1DD228C130B2EE13E6D91F872BD0728A7B2D1A2111CD3
 'use strict';
 
 class SpcPastResultsListService {
@@ -100,7 +100,7 @@ class SpcPastResultsListService {
             },
             {
                 alignment: 'center',
-                dataField: 'speccMax',
+                dataField: 'specMax',
                 caption: lang.MAXIMUM
             },
             {
