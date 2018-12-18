@@ -1,4 +1,4 @@
-// LINT_TAG 9CCF5F867478AF7A5235797484DFBBD9EBCBE565C690BF1BB1CDD379872691E8
+// LINT_TAG B6D01313182869C9E0DB8A1031A4B7E2EE3EC15B013B4D01523150790CFF9243
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -29,16 +29,17 @@ class TraceableResultController extends RIResultController {
         this.getAttachmentSettings();
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', function (event, arg) {
         });
-        this.RITraceableResultGridConfig = this.getListGridConfig(this);
+        this.loadGridData();
     }
 
     loadGridData() {
         this.domain.RITraceableResultData = this.domain.modifiedRiIdentRec ? this.domain.modifiedRiIdentRec.transactList : [];
-        this.RITraceableResultGridConfig = this.getListGridConfig(this);
+        this.domain.RITraceableResultData = this.domain.RITraceableResultData ? this.domain.RITraceableResultData : [];
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.RITraceableResultData.slice(),
             paginate: false
         });
+        this.RITraceableResultGridConfig = this.getListGridConfig(this);
     }
 
     changeSelectedRow() {
@@ -206,7 +207,7 @@ class TraceableResultController extends RIResultController {
             },
             {
                 "id": "dateCompleted",
-                "elementType": "date",
+                "elementType": "input",
                 "displayLabelID": "DATE_INSP_COMPLETE",
                 "isVisible": true,
                 "isReadOnly": true,
@@ -228,11 +229,53 @@ class TraceableResultController extends RIResultController {
                 "elementType": "date",
                 "displayLabelID": "DATE_INSP_STARTED",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "bindValue": "dateInsp"
             },
         ];
+    }
+
+    openTraceable() {
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        let qty = selectedRows[0].qtySn;
+        this.decrementQtyBasedOnAction(selectedRows[0].action, qty);
+        selectedRows[0].action = 'O';
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen += qty;
+        this.domain.setFlagChange(true);
+    }
+
+    actionOnTraceable(action, varName) {
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        let qty = selectedRows[0].qtySn;
+        selectedRows[0].action = action;
+        this.domain.modifiedRiIdentRec.riRecord[varName] += qty;
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= qty;
+        this.domain.setFlagChange(true);
+    }
+
+    decrementQtyBasedOnAction(action, qty) {
+        switch(action) {
+            case 'A':
+                this.domain.modifiedRiIdentRec.riRecord.qtyAccepted -= qty;
+                break;
+            case 'R':
+                this.domain.modifiedRiIdentRec.riRecord.qtyRejected -= qty;
+                break;
+            case 'N':
+                this.domain.modifiedRiIdentRec.riRecord.qtyMrb -= qty;
+                break;
+            case 'S':
+                this.domain.modifiedRiIdentRec.riRecord.qtyScrap -= qty;
+                break;
+            case 'D':
+                this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed -= qty;
+                break;
+            default:
+                break;
+        }
     }
 }
 

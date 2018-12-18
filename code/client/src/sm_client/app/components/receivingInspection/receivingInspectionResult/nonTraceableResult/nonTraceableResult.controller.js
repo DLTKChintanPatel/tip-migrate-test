@@ -1,4 +1,4 @@
-// LINT_TAG 96BC12E1F8FE81E0A6997A4F29806D80B5AEBC7B82F687BA183ACDE8A2ACBDB0
+// LINT_TAG 6C6AE6EDEE1CE14EB794792DE786A4A0F1029C5D8156592DCCE171275C910D08
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
@@ -27,18 +27,19 @@ class NonTraceableResultController extends RIResultController {
         let self = this;
 
         this.getAttachmentSettings();
-        this.quantities = {};
+        this.clearQuantities();
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', function (event, arg) {
         });
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.RINonTraceableResultData.slice(),
             paginate: false
         });
-        this.RINonTraceableResultGridConfig = this.getListGridConfig(this);
+        this.loadGridData();
     }
 
     loadGridData() {
         this.domain.RINonTraceableResultData = [];
+        this.RINonTraceableResultGridConfig = this.getListGridConfig(this);
     }
 
     changeSelectedRow() {
@@ -122,6 +123,28 @@ class NonTraceableResultController extends RIResultController {
         return [this.inspectedQuantityView, this.quantityView, this.criticalView];
     }
 
+    clearQuantities() {
+        this.quantities = {
+            qtyAcceptedChanged: 0,
+            qtyRejectedChanged: 0,
+            qtyMrbChanged: 0,
+            qtyScrapChanged: 0,
+            qtyDestroyedChanged: 0,
+            qtyAcceptedNew: 0,
+            qtyRejectedNew: 0,
+            qtyMrbNew: 0,
+            qtyScrapNew: 0,
+            qtyDestroyedNew: 0,
+        };
+        this.previousQuantity = {
+            qtyAcceptedChanged: 0,
+            qtyRejectedChanged: 0,
+            qtyMrbChanged: 0,
+            qtyScrapChanged: 0,
+            qtyDestroyedChanged: 0,
+        }
+    }
+
     defaultUiFields() {
         this.inspectedQuantityView = [{
                 "id": "lotQty",
@@ -147,7 +170,7 @@ class NonTraceableResultController extends RIResultController {
                 "elementType": "number",
                 "displayLabelID": "OPEN_QUANTITY_CHANGED",
                 "isVisible": true,
-                "isReadOnly": this.fieldReadOnly,
+                "isReadOnly": true,
                 "dataSourceName": "quantities",
                 "bindValue": "qtyOpenChanged",
                 "ngBlurEventName": "updateNewOpenQuantity",
@@ -380,70 +403,71 @@ class NonTraceableResultController extends RIResultController {
 
     // change events for quantity view
 
-    updateNewOpenQuantity() {
-    // TODO: 
-    }
-
     updateNewAcceptedQuantity() {
-    // TODO: 
+        this.updateNewQuantity('qtyAccepted', 'qtyAcceptedChanged', 'qtyAcceptedNew');
     }
 
     updateNewRejectedQuantity() {
-    // TODO: 
+        this.updateNewQuantity('qtyRejected', 'qtyRejectedChanged', 'qtyRejectedNew');
     }
 
     updateNewMrbQuantity() {
-    // TODO: 
+        this.updateNewQuantity('qtyMrb', 'qtyMrbChanged', 'qtyMrbNew');
     }
 
     updateNewScrapQuantity() {
-    // TODO: 
+        this.updateNewQuantity('qtyScrap', 'qtyScrapChanged', 'qtyScrapNew');
     }
 
     updateNewDestroyedQuantity() {
-    // TODO: 
+        this.updateNewQuantity('qtyDestroyed', 'qtyDestroyedChanged', 'qtyDestroyedNew');
     }
 
     updateNewQuantity(current, change, newQty) {
-        // TODO: 
+        if (this.warningModalOpened) {
+            return;
+        }
         if (!Number.isInteger(this.quantities[change])) {
             this.quantities[change] = 0;
             this.quantities[newQty] = 0;
         } else if ((this.domain.modifiedRiIdentRec.riRecord[current] + this.quantities[change]) < 0) {
-            this.showWarningMessages(NEW_LESS_THEN_ZERO);
-            this.quantities[change] = 0;
-        } else if (this.currentSetQuantity() <= this.domain.modifiedRiIdentRec.riRecord.lotQty) {
-            this.quantities[newQty] = parseInt(this.quantities[change]) + parseInt(this.domain.modifiedRiIdentRec.riRecord[current]);
+            this.warningModalOpened = true;
+            this.showWarningMessages("NEW_LESS_THEN_ZERO").then(()=>{
+                this.warningModalOpened = false;
+            });
+            this.quantities[change] = this.previousQuantity[change];
+        } else if (this.currentSetQuantity() <= this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
+            this.quantities[newQty] = parseFloat(this.quantities[change]) + parseFloat(this.domain.modifiedRiIdentRec.riRecord[current]);
+            this.previousQuantity[change] = parseFloat(this.quantities[change]);
         } else {
-            this.showWarningMessages(NEW_GREATER_THAN_OPEN);
-            this.quantities[change] = 0;
+            this.warningModalOpened = true;
+            this.showWarningMessages("NEW_GREATER_THAN_OPEN").then(()=>{
+                this.warningModalOpened = false;
+            });
+            this.quantities[change] = this.previousQuantity[change];
         }
         this.calculateOpenQuantity();
         this.domain.setFlagChange(true);
-        this.setHasChanged();
     }
 
     currentSetQuantity() {
-        // TODO:
-        return (parseInt(this.domain.modifiedRiIdentRec.riRecord.qtyOpen)
-            + parseInt(this.quantities.qtyOpenChanged)
-            + parseInt(this.domain.modifiedRiIdentRec.riRecord.qtyAccepted)
-            + parseInt(this.quantities.qtyAcceptedChanged)
-            + parseInt(this.domain.modifiedRiIdentRec.riRecord.qtyRejected)
-            + parseInt(this.quantities.qtyRejectedChanged)
-            + parseInt(this.domain.modifiedRiIdentRec.riRecord.qtyMrb)
-            + parseInt(this.quantities.qtyMrbChanged)
-            + parseInt(this.domain.modifiedRiIdentRec.riRecord.qtyScrap)
-            + parseInt(this.quantities.qtyScrapChanged)
-            + parseInt(this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed)
-            + parseInt(this.quantities.qtyDestroyedChanged)
-            + parseInt(this.domain.modifiedRiIdentRec.riRecord.qtyStocked));
+        // TODO: check
+        return (parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyAccepted)
+            + parseFloat(this.quantities.qtyAcceptedChanged)
+            + parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyRejected)
+            + parseFloat(this.quantities.qtyRejectedChanged)
+            + parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyMrb)
+            + parseFloat(this.quantities.qtyMrbChanged)
+            + parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyScrap)
+            + parseFloat(this.quantities.qtyScrapChanged)
+            + parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed)
+            + parseFloat(this.quantities.qtyDestroyedChanged));
     }
 
     calculateOpenQuantity() {
-        // TODO:
         let totRem = this.currentSetQuantity();
-        this.quantities.openQuantity = this.getNum(this.domain.inspectDetails.ipRec.lotQty) - totRem;
+        this.quantities.qtyOpenNew = parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyOpen) - totRem;
+        this.quantities.qtyOpenChanged = this.quantities.qtyOpenNew - parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyOpen);
     }
 
 }

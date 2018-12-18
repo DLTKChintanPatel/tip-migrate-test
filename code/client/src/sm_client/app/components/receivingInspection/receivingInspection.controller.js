@@ -1,4 +1,4 @@
-// LINT_TAG EE1C262CE98D085C48B689E20B2B13AEAE128992AAE1511ECD5AEA9830CA3EB6
+// LINT_TAG B64A40C166765E2104CF4662C05D324015CEA492ADD760457D26B8A76CA16EAC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -89,7 +89,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     checkNavigationValidity() {
-        let tabs = ["receivingInspectionIdentification", "receivingInspectionCriteria", "nonTraceableResult", "traceableResult"];
+        let tabs = ["receivingInspectionIdentification", "receivingInspectionCriteria", "nonTraceableResultRI", "traceableResultRI"];
         if (tabs.indexOf(this.name) > -1) {
             return this.domain.recordIsEdited;
         }

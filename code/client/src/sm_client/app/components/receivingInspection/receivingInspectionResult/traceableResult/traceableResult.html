@@ -58,12 +58,12 @@
             <button type="button" class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button type="button" class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button type="button" class="btn" title="End" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button type="button" class="btn btn-primary" style="margin: 1px; width:4em" ng-click=""> {{vm.vari[0].SHORT_FORM_ACC}} </button>
-            <button type="button" class="btn btn-primary" style="margin: 1px; width:4em" ng-click=""> {{vm.vari[0].RTV}} </button>
-            <button type="button" class="btn btn-primary" style="margin: 1px; width:4em" ng-click=""> {{vm.vari[0].NCR}} </button>
-            <button type="button" class="btn btn-primary" style="margin: 1px; width:4em" ng-click=""> {{vm.vari[0].SHORT_FORM_SCR}} </button>
-            <button type="button" class="btn btn-primary" style="margin: 1px; width:4em" ng-click=""> {{vm.vari[0].SHORT_FORM_DIT}} </button>
-            <button type="button" class="btn btn-primary" style="margin: 1px; width:4.5em" ng-click=""> {{vm.vari[0].SHORT_FORM_OPEN}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.currentRITraceableResultRecord.action != 'O'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('A','qtyAccepted')"> {{vm.vari[0].SHORT_FORM_ACC}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.currentRITraceableResultRecord.action != 'O'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('R', 'qtyRejected')"> {{vm.vari[0].RTV}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.currentRITraceableResultRecord.action != 'O'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('N', 'qtyMrb')"> {{vm.vari[0].NCR}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.currentRITraceableResultRecord.action != 'O'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('S', 'qtyScrap')"> {{vm.vari[0].SHORT_FORM_SCR}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.currentRITraceableResultRecord.action != 'O'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('D', 'qtyDestroyed')"> {{vm.vari[0].SHORT_FORM_DIT}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.domain.currentRITraceableResultRecord.action || vm.domain.currentRITraceableResultRecord.action == 'O' " style="margin: 1px; width:4.5em" ng-click="vm.openTraceable()"> {{vm.vari[0].SHORT_FORM_OPEN}} </button>
         </div>
     </div>
     <div class="row">

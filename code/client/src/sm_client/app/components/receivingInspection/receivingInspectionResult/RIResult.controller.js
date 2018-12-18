@@ -1,4 +1,4 @@
-// LINT_TAG B30A51F9ACF0FC4E292B05B79C0D5473A21E97465F1099457BF68B3A8FCFBC90
+// LINT_TAG B4EB43E053BD50A54082207D068A23EE2C011D0B6A0AC4F753B07C7B7354A387
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -40,6 +40,9 @@ class RIResultController extends ReceivingInspectionController {
             } else {
                 this.loadData();
             }
+        } else if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
+            this.loadUILayout();
+            this.loadResultRemarks();
         }
     }
 
@@ -61,6 +64,9 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     loadUILayout() {
+        if(this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.riRecord.country){
+            this.domain.modifiedRiIdentRec.riRecord.country = this.domain.riSetup.country;
+        }
         this.defaultUiFields();
         let uiView = this.getUILayoutView();
         if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
@@ -135,7 +141,7 @@ class RIResultController extends ReceivingInspectionController {
 
     showWarningMessages(message) {
         message = this.vari[0][message] ? this.vari[0][message] : message;
-        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
 }
