@@ -1,4 +1,4 @@
-// LINT_TAG B93A651D65CC994C38C009E03061C83EDD6B0B7D783780F79CCF097BE2CA077C
+// LINT_TAG 610BAAA9D9C6444ACAFA5DC02CE12458DB98309C1FB04DA3F0F61441A525C970
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -12,6 +12,7 @@ import ipCommonCriteriaDetailComponent from './ipCommonCriteriaDetail.component'
 import ipCommonCriteriaDetailService from './ipCommonCriteriaDetail.svc';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
+import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 
 let IpCommonCriteriaDetail = angular.module( 'ipcommoncriteriadetail', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'

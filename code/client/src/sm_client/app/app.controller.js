@@ -1,4 +1,4 @@
-// LINT_TAG 5DD32271D187CDF67C92AB55096A42BB45E7EDB41C5303F350CC965929569260
+// LINT_TAG F20EB95429567E21ED7D26E5E983A5A5FDBF8425480916004EBD52B58EB5B808
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1722,10 +1722,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.SNfrmGSerialAssignments5 ? this.userData.menuAccessMap.SNfrmGSerialAssignments5.accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('SNtsWOTraceableBOM220'),
+                                        "isVisible": this.userCanViewPage('SNfrmSnBOM20'),
                                         "name": lang.TRACEABLE_BOM,
                                         "url": "app.traceablebom.traceablebomquery",
-                                        "accessType": this.userData.menuAccessMap.SNtsWOTraceableBOM220 ? this.userData.menuAccessMap.SNtsWOTraceableBOM220.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnBOM20 ? this.userData.menuAccessMap.SNfrmSnBOM20.accessType : "N"
                                     }
                                 ]
                             }
