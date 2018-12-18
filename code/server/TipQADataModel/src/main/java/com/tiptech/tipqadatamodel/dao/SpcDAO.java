@@ -1,4 +1,4 @@
-// LINT_TAG 88D61460A4481E97A0F0DC838CEA1FD0DF3453CD53009BFFE61BE4B3DFF6E6C
+// LINT_TAG 35C7CF290FE2A0AC9CB884E8063CE56A89F3014E9512D595DA92A3A27945DE83
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
+import com.tiptech.tipqadatamodel.domain.SpcCommCritHist;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.SpcCriteriaExt;
 import com.tiptech.tipqadatamodel.domain.SpcCriteriaExtHist;
@@ -957,6 +959,23 @@ public class SpcDAO extends BaseDAO {
         return numResultCount;
     }
     
+    public SpcCommCrit getComCriteria(String businessUnit, long critSn) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SpcCommCrit> criteria = builder.createQuery(SpcCommCrit.class);
+        Root<SpcCommCrit> root = criteria.from(SpcCommCrit.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("critSn"), critSn));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<SpcCommCrit> spcCriteria = session.createQuery(criteria).getResultList();
+        if(!spcCriteria.isEmpty()) {
+            return spcCriteria.get(0);
+        } else {
+            return null;
+        }
+    }
+    
     public SpcCriteria getCriteria(String businessUnit, long critSn) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -1002,6 +1021,32 @@ public class SpcDAO extends BaseDAO {
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
             SpcCriteriaHist hist = new SpcCriteriaHist();
+            copyProperties(criteria, hist);
+            session.saveOrUpdate(criteria);
+            session.save(hist);
+            transaction.commit();
+            response = criteria.getCritSn();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return response;
+    }
+    
+    public long updateSaveComCriteria(SpcCommCrit criteria, boolean isNew) {
+        long response = 0;
+        if(criteria.getSpcCommCritPk() == 0 && isNew) {
+            criteria.setCritSn(getNext("SPC_COMM_CRIT", criteria.getBusinessUnit(), "CRIT_SN").getNextId());
+        }
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            SpcCommCritHist hist = new SpcCommCritHist();
             copyProperties(criteria, hist);
             session.saveOrUpdate(criteria);
             session.save(hist);

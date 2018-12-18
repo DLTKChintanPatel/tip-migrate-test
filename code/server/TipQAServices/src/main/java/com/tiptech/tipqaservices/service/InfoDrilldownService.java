@@ -1,4 +1,4 @@
-// LINT_TAG 94AF53EA972A68293334B947908C80A3E7B2CC8091E55A7E848AE9FE054B2029
+// LINT_TAG 219C2A596E5FA657502A82EBB40EE56A217BE06FA4C420D6965CD11983F37E58
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqaservices.dto.InfoDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.InforDrilldownResponseDTO;
@@ -10,9 +10,11 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPROVAL_GROUP_LOGIN_REL;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -21,6 +23,7 @@ import java.util.Objects;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -277,7 +280,14 @@ public class InfoDrilldownService {
     
     private Map<String, String> getSpcCriteriaInfo(InfoDrilldownRequestDTO request) {
         Map<String,String> response = new LinkedHashMap();
-        SpcCriteria criteria = spcDAO.getCriteria(request.getBusinessUnit(), request.getDrilldownSn());
+        SpcCriteriaDTO criteria = new SpcCriteriaDTO();
+        if("COM".equals(request.getDrilldownValue())){
+            SpcCommCrit comCriteria = spcDAO.getComCriteria(request.getBusinessUnit(), request.getDrilldownSn());
+            BeanUtils.copyProperties(comCriteria, criteria);
+        } else {
+            SpcCriteria specCriteria = spcDAO.getCriteria(request.getBusinessUnit(), request.getDrilldownSn()); 
+            BeanUtils.copyProperties(specCriteria, criteria);
+        }
         if(criteria == null) {
             response.put("RECORD_NOT_FOUND", "");
         } else {

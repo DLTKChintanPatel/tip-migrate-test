@@ -1,4 +1,4 @@
-// LINT_TAG 53B2524B955A935376A066F455D24F8D6BD30AC64E6A85373213DEF726524085
+// LINT_TAG EC5DFDB418FE8C95FBA8B0AC1DCB939CDDE5549D056F5FAAFB959B5315936131
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,11 +16,13 @@ import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageResponse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
@@ -79,6 +81,9 @@ public class ReceivingInspectionCodeMaintenanceService {
         
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private SpcService spcService;
     
 //    @Autowired
 //    private ReceivingDAO receivingDAO;
@@ -179,6 +184,18 @@ public class ReceivingInspectionCodeMaintenanceService {
                 riCriteria.setInstMtsn(instMtsn);
             }
            
+            //spc criteria creation 
+            if( riCriteria.getSpcCritSn() == -1 ) {
+                SpcCommCrit spcCriteria = new SpcCommCrit();
+                String[] excluded = {"spcCommCritPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
+                copyProperties(riCriteria, spcCriteria, excluded);
+                if(riCriteria.getCritRev() != null){
+                    spcCriteria.setCritRev(riCriteria.getCritRev()); 
+                 } else {
+                     spcCriteria.setCritRev(1); 
+                 }
+                riCriteria.setSpcCritSn(spcService.createIpSpcComCritieria(spcCriteria));
+            }
             
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());
             riCriteria.setWhoModified(userInfo.getLoginId());
