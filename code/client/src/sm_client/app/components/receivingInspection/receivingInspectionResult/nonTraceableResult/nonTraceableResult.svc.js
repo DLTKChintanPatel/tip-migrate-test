@@ -1,4 +1,4 @@
-// LINT_TAG F9307FD50A521881A7451E6BE41180204B602AEDC5CB5B9683F943BFBDDA56BF
+// LINT_TAG 9DCFF0C678D500F191D998805DB79590F014BD630B9F21C8EAAC344156E5F106
 'use strict';
 
 class NonTraceableResultService {
@@ -10,7 +10,7 @@ class NonTraceableResultService {
         // TODO: update unknown fields with correct data fields
         let columns = [{
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'riNcsn',
                 caption: lang.NC_NUMBER
             },
             {
@@ -20,7 +20,7 @@ class NonTraceableResultService {
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'qtySn',
                 caption: lang.QUANTITY
             },
             {

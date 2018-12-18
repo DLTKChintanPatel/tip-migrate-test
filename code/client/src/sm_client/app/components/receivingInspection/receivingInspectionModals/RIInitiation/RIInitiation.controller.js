@@ -1,4 +1,4 @@
-// LINT_TAG 7527CF11300271CDC816265DE099C0902D5082B3518865B77406AEAF0FEEC972
+// LINT_TAG 67107BA34CE634652455991B1DB2660D8FF1E6D39E4181BC988334005FBD19F9
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -46,6 +46,11 @@ class RIInitiationController extends ReceivingInspectionController {
 
     clickOK() {
         this.domain.initiationData = angular.copy(this.inspectionParams);
+        if(this.domain.initiationData.reinspect === true) {
+            this.domain.initiationData.reinspect = "T";
+        } else {
+            this.domain.initiationData.reinspect = "F";
+        }
         this.parentscope[this.okfunction]();
     }
 
