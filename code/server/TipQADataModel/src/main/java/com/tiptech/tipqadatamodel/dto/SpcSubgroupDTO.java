@@ -1,6 +1,10 @@
-// LINT_TAG 63918102E9D2D2A84231ABE7A4145A5C53C0FF567B6B20589F92367BDB833D8E
+// LINT_TAG 90B2237802BB7C4FA606BD3E0A38E4D73BD76567773CFCE82777FF4B64CA28A2
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -25,6 +29,8 @@ public class SpcSubgroupDTO {
     private String clMethod;
     private String xclude;
     private Long resultMtsn;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date revisionDate;
     private BigDecimal minMeasure;
     private BigDecimal maxMeasure;
@@ -52,6 +58,8 @@ public class SpcSubgroupDTO {
     private String range14ConsAlt;
     private String range8ConsNotInZoneC;
     private String range15ConsInZoneC;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date sessionDate;
     private Long mtsn;
     private Long modLinkSn;
@@ -64,6 +72,8 @@ public class SpcSubgroupDTO {
     private String receiverNum;
     private String employeeName;
     private BigDecimal aql;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date critDate;
     private String whoModified;
     private Long sampleSize;

@@ -1,4 +1,4 @@
-// LINT_TAG DCA21B098A9380EA46C3039A165E26AABD86AFD80CBB75B10BE1185731572865
+// LINT_TAG 1F2B47F5BFAFAEA224D5CC971A14820132598BA96203826EB67005FEBFEC376C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
@@ -26,12 +26,16 @@ public class RiToolUsageDAO extends BaseDAO {
 
     @Transactional
     public List<RiToolUsageDTO> getRiToolUsage(String businessUnit, Long risn) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiToolUsage(session, businessUnit, risn);
+    }
+    
+    public List<RiToolUsageDTO> getRiToolUsage(Session session, String businessUnit, Long risn) throws Exception {
         if(businessUnit == null) {
             return null;//Malformed input.
         }
         StringBuilder sql = new StringBuilder(2048);
 
-        Session session = sessionFactory.getCurrentSession();
         //session.beginTransaction();
         NativeQuery query;
         List<RiToolUsageDTO> response = new ArrayList();

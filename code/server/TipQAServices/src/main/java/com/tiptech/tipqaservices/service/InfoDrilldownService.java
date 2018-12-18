@@ -1,16 +1,20 @@
-// LINT_TAG 72459CE853A531F1DB188CE683A531E6146DA9013756057FA40EA53C96D26156
+// LINT_TAG 219C2A596E5FA657502A82EBB40EE56A217BE06FA4C420D6965CD11983F37E58
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqaservices.dto.InfoDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.InforDrilldownResponseDTO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
+import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPROVAL_GROUP_LOGIN_REL;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -19,6 +23,7 @@ import java.util.Objects;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -46,6 +51,9 @@ public class InfoDrilldownService {
     @Autowired
     private WorkOrderDAO workOrderDAO;
     
+    @Autowired
+    private SpcDAO spcDAO;
+    
     final static Logger logger = LogManager.getLogger(InfoDrilldownService.class);
  
     public InforDrilldownResponseDTO getInfoDrilldown(InfoDrilldownRequestDTO request) throws Exception {
@@ -72,6 +80,9 @@ public class InfoDrilldownService {
                 break;
             case WORKORDER:
                 response.setItems(getWorkOrderInfo(request));
+                break;
+            case SPCCRITERIA:
+                response.setItems(getSpcCriteriaInfo(request));
                 break;
             default:  
                 String err = "Unsupported Drilldown Type was passed into getInfoDrilldown() : Type = " + request.getDrilldownType().toString();
@@ -263,6 +274,48 @@ public class InfoDrilldownService {
             response.put("WORK_ORDER_TYPE", workOrder.getWorkOrderType());
             response.put("WORK_ORDER_STATUS", workOrder.getWorkOrderStatus());
             response.put("BUSINESS_UNIT", workOrder.getBusinessUnit());
+        }
+        return response;
+    }
+    
+    private Map<String, String> getSpcCriteriaInfo(InfoDrilldownRequestDTO request) {
+        Map<String,String> response = new LinkedHashMap();
+        SpcCriteriaDTO criteria = new SpcCriteriaDTO();
+        if("COM".equals(request.getDrilldownValue())){
+            SpcCommCrit comCriteria = spcDAO.getComCriteria(request.getBusinessUnit(), request.getDrilldownSn());
+            BeanUtils.copyProperties(comCriteria, criteria);
+        } else {
+            SpcCriteria specCriteria = spcDAO.getCriteria(request.getBusinessUnit(), request.getDrilldownSn()); 
+            BeanUtils.copyProperties(specCriteria, criteria);
+        }
+        if(criteria == null) {
+            response.put("RECORD_NOT_FOUND", "");
+        } else {
+            response.put("CRITERIA_SN", String.valueOf(criteria.getCritSn()));
+            response.put("PART_NUMBER", criteria.getPartNumber());
+            response.put("PART_REVISION", criteria.getPartRevision());
+            response.put("OPERATION_CODE", criteria.getOperationCode());
+            response.put("CRITERIA", criteria.getCritCode());
+            response.put("CRITERIA_DESCRIPTION", criteria.getCritDesc());
+            response.put("CRITERIA_REVISION", String.valueOf(criteria.getCritRev()));
+            response.put("AQL", criteria.getAql() != null ? String.valueOf(criteria.getAql()) : "");
+            response.put("DATE_REVISED", String.valueOf(criteria.getCritDate()));
+            response.put("LOGIN_ID", criteria.getWhoModified());
+            response.put("SAMPLE_SIZE", criteria.getSampleSize() != null ? String.valueOf(criteria.getSampleSize()) : "");
+            response.put("MINIMUM", criteria.getSpecMin() != null ? String.valueOf(criteria.getSpecMin()) : "");
+            response.put("TARGET", criteria.getTarget()!= null ? String.valueOf(criteria.getTarget()) : "");
+            response.put("MAXIMUM", criteria.getSpecMax()!= null ? String.valueOf(criteria.getSpecMax()) : "");
+            response.put("UNIT_OF_MEASURE", criteria.getUnits2()!= null ? String.valueOf(criteria.getUnits2()) : "");
+            response.put("X_BAR_LOWER", criteria.getXucl()!= null ? String.valueOf(criteria.getXucl()) : "");
+            response.put("X_BAR_UPPER", criteria.getXlcl()!= null ? String.valueOf(criteria.getXlcl()) : "");
+            response.put("RANGE_LOWER", criteria.getRlcl()!= null ? String.valueOf(criteria.getRlcl()) : "");
+            response.put("RANGE_UPPER", criteria.getRucl()!= null ? String.valueOf(criteria.getRucl()) : "");
+            response.put("CHART_UCL_LCL", criteria.getChartLimitStyle());
+            response.put("CHART_TYPE", criteria.getChartType());
+            response.put("CHART_SUBTYPE", criteria.getChartSubtype());
+            response.put("ATTACHMENT", criteria.getAttachmentGrp() == 0 ? "" : String.valueOf(criteria.getAttachmentGrp()));
+            response.put("MODULE_LINK", criteria.getModLinkFrom());
+            response.put("BUSINESS_UNIT", criteria.getBusinessUnit());
         }
         return response;
     }

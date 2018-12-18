@@ -1,4 +1,4 @@
-// LINT_TAG 4262D464B628279AA06DBCE1C655ACFD3981E40FE396AC97805578B3CE43E8C2
+// LINT_TAG 6452D3E3981959AE2A0D962AE6547D768C830FB9C6F1DB0243B7F257D174224F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,6 +60,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service(value = "BusinessUnitService")
 @Scope("singleton")
@@ -87,7 +88,14 @@ public class BusinessUnitService {
     private SessionFactory sessionFactory;
     
      /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
+    @Transactional
     public List<String> getBusinessUnitList(String childBusinessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        return getBusinessUnitList(session, childBusinessUnit);
+    }
+    
+    public List<String> getBusinessUnitList(Session session, String childBusinessUnit){
+        
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit);
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(childBusinessUnit);

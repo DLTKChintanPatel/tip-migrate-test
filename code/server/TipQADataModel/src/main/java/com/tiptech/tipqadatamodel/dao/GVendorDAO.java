@@ -1,4 +1,4 @@
-// LINT_TAG F3D0A33FB60CDD7191E00BAA70294649DF6CFEF4A83634295C7A6EAD2795AAA2
+// LINT_TAG C6F70F309928F5CE83E550C62D1EE881F27A807DCD0B2CADB8C213821AC5017C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,12 +30,11 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Dhaivat
  */
 @Repository(value = "GVendorDAO")
-@Transactional
 public class GVendorDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    
+    @Transactional
     public boolean isSupplierTypeUsed(String supplierType, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GVendor.class);
@@ -46,6 +45,7 @@ public class GVendorDAO {
         return supplierTypes.size() > 0;
     }
     
+    @Transactional
     public boolean isSupplierStatusUsed(String supplierType, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GVendor.class);
@@ -56,6 +56,7 @@ public class GVendorDAO {
         return supplierTypes.size() > 0;
     }
     
+    @Transactional
     public boolean isSupplierCategoryUsed(String supplierCategory, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GVendor.class);
@@ -66,6 +67,7 @@ public class GVendorDAO {
         return supplierTypes.size() > 0;
     }
     
+    @Transactional
     public List<GVendor> getAllSupplierByCategory(String supplierCategory, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GVendor.class);
@@ -76,6 +78,7 @@ public class GVendorDAO {
         return suppliers;
     }
     
+    @Transactional
     public GVendor getGVendor(String supplier, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GVendor.class);
@@ -86,8 +89,13 @@ public class GVendorDAO {
         return vendor;
     }
     
+    @Transactional
     public GVendor getGVendor(String supplier, List<String> businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getGVendor(session, supplier, businessUnit);
+    }
+    
+    public GVendor getGVendor(Session session, String supplier, List<String> businessUnit) {
         Criteria cr = session.createCriteria(GVendor.class);
         cr.add(Restrictions.eq("VNumber", supplier));
         cr.add(Restrictions.in("businessUnit", businessUnit));
@@ -96,6 +104,7 @@ public class GVendorDAO {
         return vendor;
     }
     
+    @Transactional
     private List<SubtierSupplierListItemDTO> getSubtiers(String vid, String site, String bu, int level) {
         List<SubtierSupplierListItemDTO> tlist = new ArrayList();
         
@@ -155,6 +164,7 @@ public class GVendorDAO {
         return tlist;
     }
     
+    @Transactional
     public SubtierSupplierListResponseDTO getSubtierSuppliersList(String primarySupplier, String siteCode, String businessUnit){
         SubtierSupplierListResponseDTO subtierResponse = new SubtierSupplierListResponseDTO();
         List<SubtierSupplierListItemDTO> subtierSuppliers = getSubtiers(primarySupplier,siteCode,businessUnit,1);
@@ -162,6 +172,7 @@ public class GVendorDAO {
         return subtierResponse;
     }
     
+    @Transactional
     public List<String> getSubtierSuppliers(String primarySupplier, String siteCode, String businessUnit){
         List<String> subtierSuppliers = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2000);
@@ -184,6 +195,7 @@ public class GVendorDAO {
         return subtierSuppliers;
     }
     
+    @Transactional
     public int getSubtierParentCount(long vendor_pk) {
         String sql = "select count(1) as cnt from g_vendor_subtiers where g_vendor_pk = :pk";
         Session session = sessionFactory.getCurrentSession();
@@ -193,6 +205,7 @@ public class GVendorDAO {
         return cnt;
     }
     
+    @Transactional
     public int getSubtierChildCount(String v_num, String busunit) {
         String sql = "select count(1) as cnt from g_vendor_subtiers where g_vendor_sites_pk in (select G_VENDOR_SITES_PK from G_VENDOR_SITES where v_number = :vnum and business_unit = :busu)";
         Session session = sessionFactory.getCurrentSession();
@@ -203,6 +216,7 @@ public class GVendorDAO {
         return cnt;
     }
 
+    @Transactional
     public Boolean updateSmRecord(GVendor smRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -225,6 +239,7 @@ public class GVendorDAO {
         return isSuccess;
     }
     
+    @Transactional
     public List<Object[]> findSuppliers(FindSupplierRequestDTO req, List<String> businessUnitList){
         
         StringBuilder query = new StringBuilder(200);

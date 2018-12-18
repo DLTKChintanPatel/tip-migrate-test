@@ -1,4 +1,4 @@
-// LINT_TAG 5EFD3B44CB716C086A249DCD4586BA3609F6921E2A7A9A9F279DD9DFB7C8D8AF
+// LINT_TAG A2A30DCC8344F65C690106AF89FBC189806D4F7F8D8C20ECC725B57F00594F8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.SpcMachineDAO;
 import com.tiptech.tipqadatamodel.dao.SpcSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.SpcMachines;
 import com.tiptech.tipqadatamodel.domain.SpcNumResult;
@@ -20,6 +21,8 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SpcCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcPointDTO;
+import com.tiptech.tipqadatamodel.dto.SpcPointListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcMachineListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupDTO;
@@ -41,6 +44,7 @@ import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcPointListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
@@ -147,6 +151,16 @@ public class SpcService {
     
     public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request) {
         return spcMachineDAO.deleteOrReactivateSpcMachine(request);
+    }
+    
+    public SpcPointListResponseDTO listPoints(SpcPointListRequestDTO request) {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        SpcPointListResponseDTO response = new SpcPointListResponseDTO();
+        List<SpcPointDTO> pointList;
+        pointList = spcDAO.listPoints(businessUnits, request);
+        response.setSpcPointList(pointList);
+        return response;
     }
     
     public SpcSubgroupListResponseDTO listSubgroups(SpcSubgroupListRequestDTO request) {
@@ -471,8 +485,8 @@ public class SpcService {
             }
             if("FROMSHOP".equals(session.getMachine()) && "T".equals(setup.getSendShopViolationEmail())) {
                 sendEmail(setup.getShopEmailRecipient(), events, session, criteria);
-            }
         }
+    }
     }
     
     private void executeWecoTests(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, SpcSetupDTO setup, List<SpcWecoResult> wecoResults, boolean forRange) {
@@ -851,5 +865,81 @@ public class SpcService {
      */
     public static BigDecimal bigSqrt(BigDecimal c) {
         return sqrtNewtonRaphson(c, BigDecimal.ONE, BigDecimal.ONE.divide(SQRT_PRE));
+    }
+    
+    public Long createIpSpcCritieria(SpcCriteria criteria){
+        criteria.setModLinkFrom("IP");
+        criteria.setWhoModified(userInfo.getLoginId());
+        if(isNullorEmpty(criteria.getPartNumber())){
+            criteria.setPartNumber("N/A");
+        }
+        if(isNullorEmpty(criteria.getOperationCode())){
+            criteria.setOperationCode("N/A");
+        }
+        if(isNullorEmpty(criteria.getMeasurementReq())){
+            criteria.setMeasurementReq("T");
+        }
+        if(isNullorEmpty(criteria.getChartType())){
+            criteria.setChartType("X");
+        }
+        if(isNullorEmpty(criteria.getPchartPlotLcl())){
+            criteria.setPchartPlotLcl("N");
+        }
+        if(isNullorEmpty(criteria.getChartSubtype())){
+            criteria.setChartSubtype("V");
+        }
+        if(criteria.getAql() == null){
+            criteria.setAql(BigDecimal.ZERO);
+        }
+        if(isNullorEmpty(criteria.getUnits2())){
+            criteria.setUnits2("in");
+        }
+        if(criteria.getDisplayOrder() == null){
+            criteria.setDisplayOrder(0L);
+        }
+        if(criteria.getInstMtsn() == null){
+            criteria.setInstMtsn(0L);
+        }
+        if(isNullorEmpty(criteria.getChartLimitStyle())){
+            criteria.setChartLimitStyle("N");
+        }
+        criteria.setCritDate(utilDAO.getDBCurrentDate());
+        long response = spcDAO.updateSaveCriteria(criteria, true);
+        return response;
+    }
+    
+    public Long createIpSpcComCritieria(SpcCommCrit criteria){
+        criteria.setModLinkFrom("IP");
+        criteria.setWhoModified(userInfo.getLoginId());
+        if(isNullorEmpty(criteria.getMeasurementReq())){
+            criteria.setMeasurementReq("T");
+        }
+        if(isNullorEmpty(criteria.getChartType())){
+            criteria.setChartType("X");
+        }
+        if(isNullorEmpty(criteria.getPchartPlotLcl())){
+            criteria.setPchartPlotLcl("N");
+        }
+        if(isNullorEmpty(criteria.getChartSubtype())){
+            criteria.setChartSubtype("V");
+        }
+        if(criteria.getAql() == null){
+            criteria.setAql(BigDecimal.ZERO);
+        }
+        if(isNullorEmpty(criteria.getUnits2())){
+            criteria.setUnits2("in");
+        }
+        if(criteria.getDisplayOrder() == null){
+            criteria.setDisplayOrder(0L);
+        }
+        if(criteria.getInstMtsn() == null){
+            criteria.setInstMtsn(0L);
+        }
+        if(isNullorEmpty(criteria.getChartLimitStyle())){
+            criteria.setChartLimitStyle("N");
+        }
+        criteria.setCritDate(utilDAO.getDBCurrentDate());
+        long response = spcDAO.updateSaveComCriteria(criteria, true);
+        return response;
     }
 }
