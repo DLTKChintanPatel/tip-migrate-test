@@ -1,3 +1,4 @@
+// LINT_TAG 8029673F379807B78AE0DB042D9C5512772EEE35619CF267BCFEBFFE8C40A9FB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -12,16 +13,21 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository( value = "SupplierDAO" )
-@Transactional
 public class SupplierDAO extends BaseDAO {
 
+    @Transactional
     public List<String> getSupplierSiteCodes(String supplier, String businessUnit, String masterBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSupplierSiteCodes(session, supplier, businessUnit, masterBusinessUnit);
+    }
+    
+    public List<String> getSupplierSiteCodes(Session session, String supplier, String businessUnit, String masterBusinessUnit) {
         StringBuilder sql = new StringBuilder();
         sql.append("Select SITE_CODE ");
         sql.append("from G_VENDOR_SITES ");
         sql.append("where V_NUMBER = :supplier ");
         sql.append("and BUSINESS_UNIT in (:CBU, :MBU) ");
-        Session session = sessionFactory.getCurrentSession();
+        
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("supplier", supplier);
         query.setParameter("CBU", businessUnit);
@@ -40,7 +46,10 @@ public class SupplierDAO extends BaseDAO {
     
     public GVendor getSupplier(String supplier, String businessUnit, String masterBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
-
+        return getSupplier(session, supplier, businessUnit, masterBusinessUnit);
+    }
+    
+    public GVendor getSupplier(Session session, String supplier, String businessUnit, String masterBusinessUnit) {
         List<String> businessUnitList = new ArrayList();
         businessUnitList.add(businessUnit);
         businessUnitList.add(masterBusinessUnit);
