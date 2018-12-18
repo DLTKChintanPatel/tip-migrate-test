@@ -2396,8 +2396,11 @@ public class CommonCodeMaintService {
         for(GProjectProgramRel gProject :gProjectProgram){
             GProjectProgramRelResponseDTO responseDTO = new GProjectProgramRelResponseDTO();
             responseDTO.setBusinessUnit(gProject.getBusinessUnit());
-            responseDTO.setProject(gProject.getProgramCode());
+            responseDTO.setProgramCode(gProject.getProgramCode());
+            responseDTO.setOrigBusinessUnit(gProject.getOrigBusinessUnit());
             responseDTO.setProject(gProject.getProject());
+            responseDTO.setWhoModified(gProject.getWhoModified());
+            responseDTO.setDateModified(gProject.getDateModified());
             gProjectList.add(responseDTO);
         }
         responseDTOList.setGetGprojectprogramRellist(gProjectList);
@@ -2424,12 +2427,15 @@ public class CommonCodeMaintService {
                 gProjectProgram.setOrigBusinessUnit(req.getOrigBusinessUnit());
                 gProjectProgram.setProject(req.getProject());
                 gProjectProgram.setProgramCode(req.getProgramCode());
+                gProjectProgram.setWhoModified(req.getWhoModified());
+                gProjectProgram.setDateModified(req.getDateModified());
                 gProjectProgramRelDao.saveOrUpdate(gProjectProgram, req.isIsnew());
                
                 
             }
             responseDTO.setBusinessUnit(gProjectProgram.getBusinessUnit());
             responseDTO.setProgramCode(gProjectProgram.getProgramCode());
+            responseDTO.setOrigBusinessUnit(gProjectProgram.getOrigBusinessUnit());
             responseDTO.setProject(gProjectProgram.getProject());
             
         }
