@@ -1,4 +1,4 @@
-// LINT_TAG AA04F51D427D8AD5901044C5BBA8C3336E791E35120E3F6433525A6AC467D83
+// LINT_TAG E7B6F0BBA02A8F52828701853EA11B6870B42FE616CC201F79E3963F80ADB1F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,19 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
+import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
+import com.tiptech.tipqaservices.service.RecordLockingService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +38,9 @@ public class ComplaintHandlingController {
     
     @Autowired
     private ComplaintHandlingService complaintHnadlingService;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
     
     @RequestMapping(value = "/ch/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody
@@ -53,6 +67,99 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new ChPwadminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/get", method = RequestMethod.PUT)
+    public @ResponseBody ComplaintHandlingDTO getNcRecord(@RequestBody ChRecordGetRequestDTO aRequest) {
+        ComplaintHandlingDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = complaintHnadlingService.getChRecord(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ComplaintHandlingDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/Lock", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockingResponseDTO lockChRecord(@RequestBody ChRecordGetRequestDTO aRequest) {
+        RecordLockingResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = recordLockingService.lockRecord(aRequest.getChsn(), "CH", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/Unlock", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockingResponseDTO unlockChRecord(@RequestBody ChRecordGetRequestDTO aRequest) {
+        RecordLockingResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = recordLockingService.unLockRecord(aRequest.getChsn(), "CH", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/ApprovalsList", method = RequestMethod.PUT)
+    public @ResponseBody ChApprovalsListResponseDTO getNcApprovalsList(@RequestBody ChApprovalsListRequestDTO req) {
+        ChApprovalsListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHnadlingService.getChApprovals(req);
+            }
+        } catch (Exception e) {
+            response = new ChApprovalsListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ch/actionHistory", method = RequestMethod.PUT)
+    public @ResponseBody ChActionHistoryResponseDTO getChActionHistoryList(@RequestBody ChBaseDTO req) {
+        ChActionHistoryResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHnadlingService.getChActionHistoryList(req);
+            }
+        } catch (Exception e) {
+            response = new ChActionHistoryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/getChTypes", method = RequestMethod.PUT)
+    public @ResponseBody ChTypeListResponseDTO getChTypes(@RequestBody ChTypeRequestDTO req) {
+        ChTypeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHnadlingService.getChTypesToCreate(req);
+            }
+        } catch (Exception e) {
+            response = new ChTypeListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

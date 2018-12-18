@@ -1,4 +1,4 @@
-// LINT_TAG B70B2213E98A99CC015ED38F60722B952FC81AB77A0F0B5F1D0357E4DA6CE2BF
+// LINT_TAG 35C7CF290FE2A0AC9CB884E8063CE56A89F3014E9512D595DA92A3A27945DE83
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1047,7 +1047,24 @@ public class SpcDAO extends BaseDAO {
         }
         return numResultCount;
     }
-
+    
+    public SpcCommCrit getComCriteria(String businessUnit, long critSn) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SpcCommCrit> criteria = builder.createQuery(SpcCommCrit.class);
+        Root<SpcCommCrit> root = criteria.from(SpcCommCrit.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("critSn"), critSn));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<SpcCommCrit> spcCriteria = session.createQuery(criteria).getResultList();
+        if(!spcCriteria.isEmpty()) {
+            return spcCriteria.get(0);
+        } else {
+            return null;
+        }
+    }
+    
     public SpcCriteria getCriteria(String businessUnit, long critSn) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -1060,23 +1077,6 @@ public class SpcDAO extends BaseDAO {
         List<SpcCriteria> spcCriteria = session.createQuery(criteria).getResultList();
         if (!spcCriteria.isEmpty()) {
             return spcCriteria.get(0);
-        } else {
-            return null;
-        }
-    }
-
-    public SpcCommCrit getCommCrit(String businessUnit, long critSn) {
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<SpcCommCrit> criteria = builder.createQuery(SpcCommCrit.class);
-        Root<SpcCommCrit> root = criteria.from(SpcCommCrit.class);
-        final List<Predicate> predicates = new ArrayList<>(2);
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(root.get("critSn"), critSn));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<SpcCommCrit> spcCommCrits = session.createQuery(criteria).getResultList();
-        if (!spcCommCrits.isEmpty()) {
-            return spcCommCrits.get(0);
         } else {
             return null;
         }
@@ -1124,11 +1124,11 @@ public class SpcDAO extends BaseDAO {
         }
         return response;
     }
-
-    public long updateSaveCommCrit(SpcCommCrit criteria, boolean isNew) {
+    
+    public long updateSaveComCriteria(SpcCommCrit criteria, boolean isNew) {
         long response = 0;
-        if (criteria.getSpcCommCritPk() == 0 && isNew) {
-            criteria.setCritSn(getNext("SPC_CRITERIA", criteria.getBusinessUnit(), "CRIT_SN").getNextId());
+        if(criteria.getSpcCommCritPk() == 0 && isNew) {
+            criteria.setCritSn(getNext("SPC_COMM_CRIT", criteria.getBusinessUnit(), "CRIT_SN").getNextId());
         }
         Transaction transaction = null;
         Session session = sessionFactory.openSession();

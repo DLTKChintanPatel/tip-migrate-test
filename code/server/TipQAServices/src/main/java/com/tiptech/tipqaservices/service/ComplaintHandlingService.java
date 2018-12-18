@@ -1,4 +1,4 @@
-// LINT_TAG AECE606041C0443A5F46E2052A2665F2203FF9C7E16D424C73B6971BF32A29ED
+// LINT_TAG 524088275B06005FBDAEA99EB03DEA6A376C1FFD6B06B85D5997F75310052FDB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChCca;
 import com.tiptech.tipqadatamodel.domain.ChClosure;
@@ -47,8 +48,14 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
+import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -137,6 +144,8 @@ public class ComplaintHandlingService {
     @Autowired
     private RecordLockingService recordLockingService;
     
+    @Autowired
+    private UserService userService;
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         ChIdentification request = req.getChRecord();
@@ -422,6 +431,34 @@ public class ComplaintHandlingService {
         }
 
         return chResponse;
+    }
+    
+    public ChApprovalsListResponseDTO getChApprovals(ChApprovalsListRequestDTO request) throws Exception{
+        ChApprovalsListResponseDTO response = new ChApprovalsListResponseDTO();
+        List<ChAppr> approvalGroups = complaintHandlingDAO.getChApprovals(request.getChsn(), request.getBusinessUnit());
+        response.setApprovalsResponseDTO(approvalGroups);
+        return response;
+    }
+    
+    public ChActionHistoryResponseDTO getChActionHistoryList(ChBaseDTO request) throws Exception{
+        ChActionHistoryResponseDTO response = new ChActionHistoryResponseDTO();
+        List<ChAging> actionHistoryList = complaintHandlingDAO.getActionHistory(request.getChsn(), request.getBusinessUnit());
+        response.setChActionHistoryList(actionHistoryList);
+        return response;
+    }
+    
+    public ChTypeListResponseDTO getChTypesToCreate(ChTypeRequestDTO request)throws Exception {
+        ChTypeListResponseDTO response = new ChTypeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        //Update the allow deny map in userInfo
+        Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        userInfo.setAllowDenyMap(allowDenyMap);
+
+        List<String> chTypesToCreate = allowDenyMap.get("CHTypesCreate");
+
+        List<ChType> chTypeList = complaintHandlingDAO.getChTypesToCreate(chTypesToCreate, businessUnitList);
+        response.setChTypeList(chTypeList);
+        return response;
     }
 
 }
