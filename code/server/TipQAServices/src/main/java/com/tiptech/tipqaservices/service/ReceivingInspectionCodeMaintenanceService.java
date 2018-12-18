@@ -267,11 +267,12 @@ public class ReceivingInspectionCodeMaintenanceService {
     public RiSpecCritListResponseDTO getRiSpecificCriteriaQueryResult(RiSpecCritQueryRequestDTO request) {
         RiSpecCritListResponseDTO response = new RiSpecCritListResponseDTO();
         List<String> businessUnitList;
-        if(request.isIncludeChildBU()) {
-            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        } else {
-            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        }
+        businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+//        if(request.isIncludeChildBU()) {
+//            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+//        } else {
+//            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//        }
         response.setRiSpecCritList(riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), request.getDateRevisedFrom(), request.getDateRevisedTo(), request.getPartNumber(), request.getPartRevision(), request.getSupplier(), request.getSiteCode(), request.getManufacturer(), request.getPoNumber(), request.getPoLine(), request.getCustomer(), request.getrStatus(),
             request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList));
         return response;
