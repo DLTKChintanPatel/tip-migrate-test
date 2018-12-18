@@ -1,10 +1,10 @@
-// LINT_TAG 869F879C998410F45216F5C5D402E87292C5A08F65E13FEFCDB1B5D4FD0BB7BA
+// LINT_TAG 79BBAFF2B39D20A6A5BCE4F361507E9489C1153075F761594770B910AAD6964
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
 
 class IpTypeParamsIntegrationController extends IpTypeParamsController {
-    constructor(ipTypeParamsIntegrationService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(ipTypeParamsIntegrationService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout, ) {
         super('ipTypeParamsIntegration', dataService, iptypeparamsdomain, ipTypeParamsIntegrationService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;

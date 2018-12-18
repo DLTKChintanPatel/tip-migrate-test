@@ -1,4 +1,4 @@
-// LINT_TAG BCFAFFD50432C5FD71FFB23439698764A212784B80057F5FFFDC340B95F724F
+// LINT_TAG 4EC1839A7B8B05A328E8944EFEE00EB62D8463059DAD9CAA8775DFB46EBB6CD8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -145,9 +145,9 @@ class IpTypeParamsController extends ComponentController {
 
     saveDataToDb (isDeleting) {
         $log.info( "saveDataToDb" );
-        this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText );
-        this.domain.selectedListRow.reportHeaderCommentsText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportHeaderCommentsText );
-        this.domain.selectedListRow.reportFooterCommentsText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportFooterCommentsText );
+        this.domain.selectedListRow.commentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText );
+        this.domain.selectedListRow.reportHeaderCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportHeaderCommentsText );
+        this.domain.selectedListRow.reportFooterCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportFooterCommentsText );
         let params = {
             "ipTypeRecord":          this.domain.selectedListRow,
             "businessUnit":          this.domain.selectedListRow.businessUnit,
@@ -194,17 +194,6 @@ class IpTypeParamsController extends ComponentController {
                 this.setRecord( data.data.ipTypeRecord);
             }
         } );
-    }
-
-    removeHeadAndBodyTagsFromHTML ( memoText ) {
-        let htmlText = memoText;
-        $log.info( 'Original text :' + htmlText );
-        let wrapped = $( "<div>" + htmlText + "</div>" );
-        wrapped.find( "meta" ).remove();
-        wrapped.find( "title" ).remove();
-        memoText = wrapped.html();
-        $log.info( 'Modified text with Head and Body removed :' + memoText );
-        return memoText;
     }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG 95D1A4C3440DE07E1CF0843DD04F0499CFA4978353A1C438E650A75C3E406B81
+// LINT_TAG 8DF57D26E15089D560E7C21291F1C098FC96BBB98ED3AB9C7A82726492B0B40C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,6 +18,7 @@ import ipTypeParamsDefault from './ipTypeParamsDefault/ipTypeParamsDefault';
 import ipTypeParamsComments from './ipTypeParamsComments/ipTypeParamsComments';
 import ipTypeParamsReportSetup from './ipTypeParamsReportSetup/ipTypeParamsReportSetup';
 import ipTypeParamsValidation from './ipTypeParamsValidation/ipTypeParamsValidation';
+import ipTypeParamsUiConfig from './ipTypeParamsUiConfig/ipTypeParamsUiConfig';
 import ipTypeParamsDomain from './ipTypeParams.domain';
 
 import 'angular-ui-sortable';
@@ -33,7 +34,8 @@ let ipTypeParams = angular.module('app.iptypeparams', [
     ipTypeParamsDefault.name,
     ipTypeParamsComments.name,
     ipTypeParamsReportSetup.name,
-    ipTypeParamsValidation.name
+    ipTypeParamsValidation.name,
+    ipTypeParamsUiConfig.name
     
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
