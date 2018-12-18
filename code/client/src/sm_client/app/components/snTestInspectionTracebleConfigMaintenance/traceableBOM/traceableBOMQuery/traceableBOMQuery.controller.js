@@ -1,4 +1,4 @@
-// LINT_TAG ABB8DE3F05B88F4BEBFA87228BEF0353BBCFE4055BA5DBDC6192826C76D15511
+// LINT_TAG B0679F327ACBC0A02DB96AEAC28851AF548C18243B343601356919751B2776E9
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -21,6 +21,8 @@ class TraceableBOMQueryController extends TraceableBOMController {
         this.userData = this.dataService.getUser().getUserData();
         this.softwareTypes = {};
         this.itemTypes = {};
+        
+        $('#ulCommentsMemo').attr('contenteditable', this.domain.newRecord);
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "traceableBOMQuery tip:logout" );

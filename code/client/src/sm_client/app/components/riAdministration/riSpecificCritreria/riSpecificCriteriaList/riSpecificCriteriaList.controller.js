@@ -1,18 +1,18 @@
-// LINT_TAG E7215750B587CD297360A6E10847D60233664AA68431E5580F8656B5FD9C833C
+// LINT_TAG 2C15F6FD14311489E0C36F1B878DF665B895A01463FBB68863EA73FB25B49E15
 'use strict';
 import $log from 'hlog';
-import SpecificCriteriaController from '../specificCriteria.controller';
+import SpecificCriteriaController from '../riSpecificCriteria.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class SpecificCriteriaListController extends SpecificCriteriaController {
-    constructor(riSpecificCriteriaListService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain) {
-        super('riSpecificCriteriaList', dataService, specificcriteriadomain,riSpecificCriteriaListService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(riSpecificCriteriaListService, dataService, $state, rispecificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain) {
+        super('riSpecificCriteriaList', dataService, rispecificcriteriadomain,riSpecificCriteriaListService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
-        this.specificcriteriadomain = specificcriteriadomain;
+        this.rispecificcriteriadomain = rispecificcriteriadomain;
         this.workinstructiondomain = workinstructiondomain;
         this.riSpecificCriteriaListService = riSpecificCriteriaListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -63,18 +63,18 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
     }
 
     // loadListData(){
-    //     this.riSpecificCriteriaList = this.specificcriteriadomain.criteriaGridData? this.specificcriteriadomain.criteriaGridData: [];
+    //     this.riSpecificCriteriaList = this.rispecificcriteriadomain.criteriaGridData? this.rispecificcriteriadomain.criteriaGridData: [];
     //     this.pivotGridConfig = updatePivotGridConfig( this.riSpecificCriteriaList );
     //     let self_ = this
     //     this.mapSource = new DevExpress.data.DataSource( {
     //         "store":    self_.riSpecificCriteriaList,
     //         "paginate": false
     //     } );
-    //     if(this.specificcriteriadomain.newQueryExecuted){
+    //     if(this.rispecificcriteriadomain.newQueryExecuted){
     //         this.firstLoad = true;
     //         this.repaintGrid = true;
-    //         this.specificcriteriadomain.newQueryExecuted = false
-    //         this.specificcriteriadomain.currentRecordIndex = 0;
+    //         this.rispecificcriteriadomain.newQueryExecuted = false
+    //         this.rispecificcriteriadomain.currentRecordIndex = 0;
     //     }
         
     // }
@@ -106,20 +106,20 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
     //         $log.info( 'onContentReady', e );
     //         superOnContentReady(e); 
 
-    //         if ( this.specificcriteriadomain.criteriaGridData && this.specificcriteriadomain.criteriaGridData.length > 0 && this.firstLoad ) {
+    //         if ( this.rispecificcriteriadomain.criteriaGridData && this.rispecificcriteriadomain.criteriaGridData.length > 0 && this.firstLoad ) {
     //             this.firstLoad = false;
     //             var dataGrid = getGridInstance( self.riSpecificCriteriaListGridContainer );
     //             let filter = dataGrid.getCombinedFilter();
     //             $log.info( 'filter', filter );
     //             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-    //             var lastSelectedRow = self.specificcriteriadomain.getSelectedListRow();
+    //             var lastSelectedRow = self.rispecificcriteriadomain.getSelectedListRow();
     //             var keys = dataGrid.getSelectedRowKeys();
     //             if ( keys.length == 0 && lastSelectedRow == null ) {
     //                 e.component.selectRowsByIndexes( 0 );
     //                 self.critRowData = e.component.getSelectedRowsData( 0 )[0];
-    //                 self.specificcriteriadomain.setSelectedListRow( self.critRowData );
-    //                 this.specificcriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.currentGridResults.indexOf( self.critRowData );
+    //                 self.rispecificcriteriadomain.setSelectedListRow( self.critRowData );
+    //                 this.rispecificcriteriadomain.currentCritRecordIndex = this.rispecificcriteriadomain.currentGridResults.indexOf( self.critRowData );
     //                 self.updateHeaderInfo(self.critRowData);
     //             } else if ( lastSelectedRow ) {
     //                 this.changeSelectedRow();
@@ -128,19 +128,19 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
     //             self.mapSource.filter( filter ? filter : null );
     //             self.mapSource.sort( sortOptions ? sortOptions : null );
 
-    //             self.specificcriteriadomain.setCurrentGridResults( self.mapSource.store()._array );
+    //             self.rispecificcriteriadomain.setCurrentGridResults( self.mapSource.store()._array );
 
     //             let self_ = this;
     //             if ( filter || sortOptions ) {
     //                 self_.mapSource.load()
     //                     .done( function ( items ) {
     //                         $log.info( 'My filtered datasource', items );
-    //                         self_.specificcriteriadomain.setCurrentGridResults( items );
+    //                         self_.rispecificcriteriadomain.setCurrentGridResults( items );
     //                         if ( !self_.firstLoad ) {
-    //                             self_.specificcriteriadomain.currentRecordIndex = 0;
-    //                             self_.setRecord( ( self.specificcriteriadomain.getCurrentGridResults()[self_.specificcriteriadomain.currentRecordIndex] ), self.parentScope );
+    //                             self_.rispecificcriteriadomain.currentRecordIndex = 0;
+    //                             self_.setRecord( ( self.rispecificcriteriadomain.getCurrentGridResults()[self_.rispecificcriteriadomain.currentRecordIndex] ), self.parentScope );
     //                             self_.changeSelectedRow();
-    //                             self_.specificcriteriadomain.createNewDisable = true
+    //                             self_.rispecificcriteriadomain.createNewDisable = true
     //                         // } else {
     //                         //     self_.firstLoad = false;
     //                         }
@@ -167,8 +167,8 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
     //         if (gridDoubleClick(e)) {
     //             this.navigateToDetailPage();
     //         } else {
-    //             this.specificcriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.currentGridResults.indexOf( e.data );
-    //             this.specificcriteriadomain.selectedListRow = this.specificcriteriadomain.currentGridResults[this.specificcriteriadomain.currentCritRecordIndex];
+    //             this.rispecificcriteriadomain.currentCritRecordIndex = this.rispecificcriteriadomain.currentGridResults.indexOf( e.data );
+    //             this.rispecificcriteriadomain.selectedListRow = this.rispecificcriteriadomain.currentGridResults[this.rispecificcriteriadomain.currentCritRecordIndex];
     //             this.changeSelectedRow()
     //         }
 
@@ -190,9 +190,9 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
     // changeSelectedRow () {
     //     let dataGrid = getGridInstance( this.riSpecificCriteriaListGridContainer );
-    //     dataGrid.selectRows( this.specificcriteriadomain.selectedListRow, false );
-    //     this.scrollToSelectedListRow( dataGrid, this.specificcriteriadomain.currentCritRecordIndex );
-    //     this.updateHeaderInfo(this.specificcriteriadomain.selectedListRow);
+    //     dataGrid.selectRows( this.rispecificcriteriadomain.selectedListRow, false );
+    //     this.scrollToSelectedListRow( dataGrid, this.rispecificcriteriadomain.currentCritRecordIndex );
+    //     this.updateHeaderInfo(this.rispecificcriteriadomain.selectedListRow);
     // }
 
     // // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
@@ -229,13 +229,13 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
     //                 deferred.reject();
     //             }
     //             else{
-    //                 this.specificcriteriadomain.clear();
-    //                 this.specificcriteriadomain.criteriaGridData = data.data.ipCriteriaList;
-    //                 this.specificcriteriadomain.newQueryExecuted = true
-    //                 this.specificcriteriadomain.modifiedCritRecord = null;
+    //                 this.rispecificcriteriadomain.clear();
+    //                 this.rispecificcriteriadomain.criteriaGridData = data.data.ipCriteriaList;
+    //                 this.rispecificcriteriadomain.newQueryExecuted = true
+    //                 this.rispecificcriteriadomain.modifiedCritRecord = null;
     //                 deferred.resolve();
-    //                 // this.specificcriteriadomain.clear();
-    //                 // this.$state.go( 'app.specificcriteria.specificcriterialist' );
+    //                 // this.rispecificcriteriadomain.clear();
+    //                 // this.$state.go( 'app.rispecificcriteria.rispecificcriterialist' );
     //             }
     //         })
     //     }

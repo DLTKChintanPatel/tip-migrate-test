@@ -1,6 +1,6 @@
 'use strict';
-import template from './riSpecificCriteriaDetail.html!text';
-import controller from './riSpecificCriteriaDetail.controller';
+import template from './riSpecificCriteriaDetails.html!text';
+import controller from './riSpecificCriteriaDetails.controller';
 
 let riSpecificCriteriaDetailComponent = function(){
 	return {

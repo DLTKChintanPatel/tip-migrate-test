@@ -1,4 +1,4 @@
-// LINT_TAG F20EB95429567E21ED7D26E5E983A5A5FDBF8425480916004EBD52B58EB5B808
+// LINT_TAG 84286E58C885BDE831698881559AD66DB8C54D6F0803A71BA05457DC399AEC83
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1868,6 +1868,12 @@ class AppController extends ComponentController {
                                 "name": lang.COMMON_CRITERIA,
                                 "url": "app.ricommoncriteria.ricommoncriteriaquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRICommCrit70 ? this.userData.menuAccessMap.RIfrmRICommCrit70.accessType : "N"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRICriteria70'),
+                                "name": lang.SPECIFIC_CRITERIA,
+                                "url": "app.rispecificcriteria.rispecificcriteriaquery",
+                                "accessType": this.userData.menuAccessMap.RIfrmRICriteria70 ? this.userData.menuAccessMap.RIfrmRICriteria70.accessType : "N"
                             },
                             {
                                 "isVisible": this.userCanViewPage('RIfrmGClauseCode92'),
