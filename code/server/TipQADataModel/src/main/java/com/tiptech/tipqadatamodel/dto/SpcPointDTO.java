@@ -1,6 +1,10 @@
-// LINT_TAG 1ED00605D2645609E7DC39B637BD960AED820687DE42025A4D33B80239F612F6
+// LINT_TAG CDC7A68751FF202647314E696A7CB61554B56EDBB8E51B92ABC44C61F90292A8
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -17,6 +21,8 @@ public class SpcPointDTO {
     private String employee;
     private String machine;
     private String businessUnit;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date sessionDate;
     private Long mtsn;
     private Long modLinkSn;
@@ -29,6 +35,8 @@ public class SpcPointDTO {
     private String receiverNum;
     private String employeeName;
     private BigDecimal aql;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date critDate;
     private String whoModified;
     private Long sampleSize;
@@ -46,6 +54,8 @@ public class SpcPointDTO {
     private String chartSubtype;
     private Long attachmentGrp;
     private BigDecimal measure;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private Long resultCounter;
 

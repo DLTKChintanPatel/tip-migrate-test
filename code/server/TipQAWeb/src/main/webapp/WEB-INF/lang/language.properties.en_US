@@ -6631,3 +6631,5 @@ REQUIRE_SUB_STEP_ORDER = Require Sub Step Order
 FILTER_THE_OPERATION_CODE_FIND_FORM_BASED_ON_ROUTING_WHEN_CREATING_AN_INSPECTION = Filter the Operation Code Find Form Based on Routing When Creating an Inspection
 OPERATIONS_ROUTINGS = Opeartions / RoutingsNOT_BLANK_CRITERIA = Result provided is not a "Blank" criteria.
 NO_SPC_SETUP_AVAILABLE = No SPC Setup is available
+SHOW_SIGMA_ZONES = Show Sigma Zones
+HIDE_SIGMA_ZONES = Hide Sigma Zones
