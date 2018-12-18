@@ -1,4 +1,4 @@
-// LINT_TAG FA30785026E43BC54380954C502B33179DED00235DDF36302CE1213EFFE01C69
+// LINT_TAG 20D943FD0BCED6623D7E69871A063B8B7A596B198591FE4F2C4AC76C31BC7A03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,7 @@ public class IpTypeService {
     private MemoService memoService;
     
     
-    public IpTypeSaveDeleteRequestDTO saveDeleteRiCommonCriteria(IpTypeSaveDeleteRequestDTO request) throws Exception {
+    public IpTypeSaveDeleteRequestDTO saveDeleteIpTypeRecord(IpTypeSaveDeleteRequestDTO request) throws Exception {
         IpType requestData = request.getIpTypeRecord();
         IpType ipType = null;
         long ipTypePk = 0;
