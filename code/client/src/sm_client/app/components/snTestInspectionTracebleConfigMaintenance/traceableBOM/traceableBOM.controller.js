@@ -1,4 +1,4 @@
-// LINT_TAG E4592F4D592C2A0FD1DE7092D589948AD59ADD1097F494D39D1794FF859A3F31
+// LINT_TAG A004AB2E9FAA6251044FB9559A785C5212AF7614281D2676C5DACAC7E8393365
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -469,7 +469,10 @@ class TraceableBOMController extends ComponentController {
     }
 
     loadUlMemoText (element) {
-        $(element).attr('contenteditable', !this.isScreenReadOnly && this.domain.newRecord);
+        $(element).attr('contenteditable', !this.isScreenReadOnly && 
+            this.domain.newRecord && 
+            this.domain.currentSelectedRecord);
+
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {

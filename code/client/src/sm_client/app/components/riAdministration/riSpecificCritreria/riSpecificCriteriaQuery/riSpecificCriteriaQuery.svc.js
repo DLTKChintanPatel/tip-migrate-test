@@ -6,7 +6,7 @@ class riSpecificCriteriaQueryService {
     }
 
     getRiSpecificCriteriaList(request){
-        return this.dataService.getRiSpecificCriteriaList(request).then(result => result.data);
+        return this.dataService.getRiCriteriaList(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

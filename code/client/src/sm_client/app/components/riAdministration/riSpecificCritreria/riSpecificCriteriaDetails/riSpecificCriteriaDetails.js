@@ -6,8 +6,8 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
-import riSpecificCriteriaDetailComponent from './riSpecificCriteriaDetail.component';
-import riSpecificCriteriaDetailService from './riSpecificCriteriaDetail.svc';
+import riSpecificCriteriaDetailComponent from './riSpecificCriteriaDetails.component';
+import riSpecificCriteriaDetailService from './riSpecificCriteriaDetails.svc';
 
 let riSpecificCriteriaDetail = angular.module('riSpecificCriteriaDetail', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'

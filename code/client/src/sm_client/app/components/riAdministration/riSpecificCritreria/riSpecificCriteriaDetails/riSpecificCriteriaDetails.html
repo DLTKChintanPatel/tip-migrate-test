@@ -2,7 +2,7 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE }}</label>
-            <input type="text" id="critCode" ng-disabled="!vm.specificcriteriadomain.recordCreationInProcess" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+            <input type="text" id="critCode" ng-disabled="!vm.rispecificcriteriadomain.recordCreationInProcess" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}"/>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
@@ -376,6 +376,85 @@
                     </div>
                     <div class="col-sm-6" >
                         <button class="btn btn-md btn-primary" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T' || vm.critRecord.spcCritSn != null ">{{ vm.vari[0].CREATE_SPC_CRITERIA }}</button>              
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <fieldset class="scheduler-border" ng-disabled="vm.critRecord.measurementType !== 'V' || vm.isScreenReadOnly">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CHART_UCL_LCL}}">{{vm.vari[0].CHART_UCL_LCL}}</legend>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <input type="radio" ng-model="" value="" ng-change="vm.dataChanged()"/>
+                                        <label>{{vm.vari[0].EXCLUDE_UCL_LCL}}</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="radio" ng-model="" value="" ng-change="vm.dataChanged()"/>
+                                        <label>{{vm.vari[0].CHART_SPECIFIED_LIMITS}}</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="radio" ng-model="" value="" ng-change="vm.dataChanged()"/>
+                                        <label>{{vm.vari[0].CHART_CALCULATED_LIMITS}}</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="radio" ng-model="" value="" ng-change="vm.dataChanged()"/>
+                                        <label>{{vm.vari[0].CHART_CALCULATED_FIXED}}</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <fieldset class="scheduler-border" ng-disabled="vm.critRecord.measurementType !== 'V'">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].X_BAR_CHART_CONTROL_LIMITS}}">{{vm.vari[0].X_BAR_CHART_CONTROL_LIMITS}}</legend>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label>{{vm.vari[0].LOWER_LIMIT}}</label>
+                                        <input type="number" capitalize="true" class="form-control"
+                                            ng-class="{'required-field': vm.element.drawRedBorder}"
+                                            ng-disabled="vm.isScreenReadOnly" 
+                                            ng-model="" 
+                                            ng-change="vm.dataChanged()"
+                                        />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label>{{vm.vari[0].UPPER_LIMIT}}</label>
+                                        <input type="number" capitalize="true" class="form-control"
+                                            ng-class="{'required-field': vm.element.drawRedBorder}"
+                                            ng-disabled="vm.isScreenReadOnly" 
+                                            ng-model="" 
+                                            ng-change="vm.dataChanged()"
+                                        />
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <fieldset class="scheduler-border" ng-disabled="vm.critRecord.measurementType !== 'V'">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].X_BAR_CHART_CONTROL_LIMITS}}">{{vm.vari[0].RANGE_CHART_CONTROL_LIMITS}}</legend>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label>{{vm.vari[0].LOWER_LIMIT}}</label>
+                                        <input type="number" capitalize="true" class="form-control"
+                                            ng-class="{'required-field': vm.element.drawRedBorder}"
+                                            ng-disabled="vm.isScreenReadOnly" 
+                                            ng-model="" 
+                                            ng-change="vm.dataChanged()"
+                                        />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label>{{vm.vari[0].UPPER_LIMIT}}</label>
+                                        <input type="number" capitalize="true" class="form-control"
+                                            ng-class="{'required-field': vm.element.drawRedBorder}"
+                                            ng-disabled="vm.isScreenReadOnly" 
+                                            ng-model="" 
+                                            ng-change="vm.dataChanged()"
+                                        />
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
                     </div>
                 </div>
             </div>
