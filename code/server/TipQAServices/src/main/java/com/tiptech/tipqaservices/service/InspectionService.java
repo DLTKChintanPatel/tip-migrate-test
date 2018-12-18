@@ -1,4 +1,4 @@
-// LINT_TAG DE37B40D02D9A337A25A55E82954FD301F8B6871492F626AEED969D10701CDBA
+// LINT_TAG 979A9C7D43A1C8620DD74B683C3D84657D3ED250C47A00126D622B3A087529DF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -266,6 +266,9 @@ public class InspectionService {
     
     @Autowired
     private HtmlToRtfConverter htmlToRtfConverter;
+    
+    @Autowired
+    private SpcService spcService;
     
     @Autowired
     SnProcDAO snProcDAO;
@@ -3711,6 +3714,10 @@ public class InspectionService {
                 ipCriteria.setReviewCommentsMtsn(reviewMtsn);
             }
            
+            //add SPC criteria 
+            if(ipCriteria.getSpcCritSn() == -1){
+                ipCriteria.setSpcCritSn(spcService.createIpSpcCritieria(ipCriteria));
+            }
             
             ipCriteria.setCritDate(dateUtils.getCurrentDBDate());
             ipCriteria.setWhoModified(userInfo.getLoginId());

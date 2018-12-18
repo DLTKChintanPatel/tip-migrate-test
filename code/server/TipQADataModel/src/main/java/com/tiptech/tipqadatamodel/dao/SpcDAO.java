@@ -1,4 +1,4 @@
-// LINT_TAG 3BD66B5FEDB89E7C32604F1F474DEE98A76BED3C2971EC65F5A4DFC57E61022A
+// LINT_TAG 6FE8531A293F267C9CA7A0DE0FD7343A4F81CF82B8B3A50FB3DA0EAF6CA45749
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -746,7 +746,7 @@ public class SpcDAO extends BaseDAO {
             sb.append("      AND S.SESSION_SN = :sessionSn\n");
         }
         if(!isNull(request.getCritSn())) {
-            sb.append("      AND R.CRIT_SN = :critSn\n");
+        sb.append("      AND R.CRIT_SN = :critSn\n");
         }
         if(!isNullorEmpty(request.getWorkOrder())) {
             if(request.getWorkOrder().contains("%") || request.getWorkOrder().contains("_")) {
@@ -991,7 +991,8 @@ public class SpcDAO extends BaseDAO {
         session.save(numResult);
     }
     
-    public void updateSaveCriteria(SpcCriteria criteria, boolean isNew) {
+    public long updateSaveCriteria(SpcCriteria criteria, boolean isNew) {
+        long response = 0;
         if(criteria.getSpcCriteriaPk() == 0 && isNew) {
             criteria.setCritSn(getNext("SPC_CRITERIA", criteria.getBusinessUnit(), "CRIT_SN").getNextId());
         }
@@ -1005,6 +1006,7 @@ public class SpcDAO extends BaseDAO {
             session.saveOrUpdate(criteria);
             session.save(hist);
             transaction.commit();
+            response = criteria.getCritSn();
         } catch (Exception e) {
             if (transaction != null) {
                 transaction.rollback();
@@ -1012,6 +1014,7 @@ public class SpcDAO extends BaseDAO {
             session.close();
             throw e;
         }
+        return response;
     }
     
     public void updateSaveCriteriaExt(SpcCriteriaDTO criteria, boolean isNew) {

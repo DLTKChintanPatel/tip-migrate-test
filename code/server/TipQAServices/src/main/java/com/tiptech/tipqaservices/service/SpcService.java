@@ -1,4 +1,4 @@
-// LINT_TAG A8B702F70F6D6E287DAA92158006805F28358005B8AB2F13854A2BC0037735FB
+// LINT_TAG A2A30DCC8344F65C690106AF89FBC189806D4F7F8D8C20ECC725B57F00594F8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.SpcMachineDAO;
 import com.tiptech.tipqadatamodel.dao.SpcSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.SpcMachines;
 import com.tiptech.tipqadatamodel.domain.SpcNumResult;
@@ -484,8 +485,8 @@ public class SpcService {
             }
             if("FROMSHOP".equals(session.getMachine()) && "T".equals(setup.getSendShopViolationEmail())) {
                 sendEmail(setup.getShopEmailRecipient(), events, session, criteria);
-            }
         }
+    }
     }
     
     private void executeWecoTests(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, SpcSetupDTO setup, List<SpcWecoResult> wecoResults, boolean forRange) {
@@ -864,5 +865,54 @@ public class SpcService {
      */
     public static BigDecimal bigSqrt(BigDecimal c) {
         return sqrtNewtonRaphson(c, BigDecimal.ONE, BigDecimal.ONE.divide(SQRT_PRE));
+    }
+    
+    public Long createIpSpcCritieria(IpCriteria ipCrit){
+        SpcCriteria criteria = new SpcCriteria();
+        String[] excluded = {"spcCriteriaPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
+        copyProperties(ipCrit, criteria, excluded);
+        criteria.setModLinkFrom("IP");
+        criteria.setWhoModified(userInfo.getLoginId());
+        if(ipCrit.getCritRev() != null){
+           criteria.setCritRev(ipCrit.getCritRev()); 
+        } else {
+            criteria.setCritRev(1); 
+        }
+        if(isNullorEmpty(criteria.getPartNumber())){
+            criteria.setPartNumber("N/A");
+        }
+        if(isNullorEmpty(criteria.getOperationCode())){
+            criteria.setOperationCode("N/A");
+        }
+        if(isNullorEmpty(criteria.getMeasurementReq())){
+            criteria.setMeasurementReq("T");
+        }
+        if(isNullorEmpty(criteria.getChartType())){
+            criteria.setChartType("X");
+        }
+        if(isNullorEmpty(criteria.getPchartPlotLcl())){
+            criteria.setPchartPlotLcl("N");
+        }
+        if(isNullorEmpty(criteria.getChartSubtype())){
+            criteria.setChartSubtype("V");
+        }
+        if(criteria.getAql() == null){
+            criteria.setAql(BigDecimal.ZERO);
+        }
+        if(isNullorEmpty(criteria.getUnits2())){
+            criteria.setUnits2("in");
+        }
+        if(criteria.getDisplayOrder() == null){
+            criteria.setDisplayOrder(0L);
+        }
+        if(criteria.getInstMtsn() == null){
+            criteria.setInstMtsn(0L);
+        }
+        if(isNullorEmpty(criteria.getChartLimitStyle())){
+            criteria.setChartLimitStyle("N");
+        }
+        criteria.setCritDate(utilDAO.getDBCurrentDate());
+        long response = spcDAO.updateSaveCriteria(criteria, true);
+        return response;
     }
 }

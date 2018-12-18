@@ -1,4 +1,4 @@
-// LINT_TAG A6F6DCB88F32B120DF97409C6713C32EBE74088B705025CCB1887CE3D6CB04C1
+// LINT_TAG 491C42E92DE8A8E9863947112A38BEA87E8A1CFE154EE3A1A17F1A48F3405158
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -51,11 +51,11 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "ItemDAO")
-@Transactional
 public class ItemDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(ItemDAO.class);
 
+    @Transactional
     public List<SnUpperLevel> getSnUpperLevelList(ItemApprovalRequest itemApprovalRequest) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
@@ -70,6 +70,7 @@ public class ItemDAO extends BaseDAO {
         return approvalList;
     }
 
+    @Transactional
     public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder, Boolean aIsSerialized, String ulLotCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
@@ -115,6 +116,7 @@ public class ItemDAO extends BaseDAO {
     }
 
     //For part replacement - njp
+    @Transactional
     public SnUpperLevel getPnBySnUpperLevel(String businessUnit, String serialNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
@@ -127,6 +129,7 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevel;
     }
 
+    @Transactional
     public SnLowerLevel getPnBySnLowerLevel(String businessUnit, String serialNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnLowerLevel.class);
@@ -137,6 +140,7 @@ public class ItemDAO extends BaseDAO {
         return snlowerLevel;
     }
 
+    @Transactional
     public SnUpperLevel getSnUpperLevelDrillUp(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder, String ulLotCode) {
         StringBuilder sb = new StringBuilder(2048);
 //        sb.append("SELECT SN_UPPER_LEVEL.ULSN, SN_UPPER_LEVEL.UL_REV, SN_UPPER_LEVEL.UL_SERIAL_NUMBER, SN_UPPER_LEVEL.UL_PART_NUMBER, ");
@@ -201,6 +205,7 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevel;
     }
 
+    @Transactional
     public SnUpperLevel getSnUpperLevel(String businessUnit, Long ulsn, BigDecimal ulRev) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
@@ -211,6 +216,7 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevel;
     }
     
+    @Transactional
     public List<SnUpperLevel> getSnUpperLevel(String workOrder, String ulPartRev, String ulPartNumber, BigDecimal ulRev, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
@@ -223,6 +229,7 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevel;
     }
     
+    @Transactional
     public SnUpperLevel getSnUpperLevel(String businessUnit, Long ulsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
@@ -233,6 +240,7 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevel;
     }
     
+    @Transactional
     private StringBuilder getLowerLevelResponseSelect() {
         StringBuilder sb = new StringBuilder(512);
         sb.append(" SELECT SN_LOWER_LEVEL.LL_ULSN, SN_LOWER_LEVEL.LL_SERIAL_NUMBER, SN_LOWER_LEVEL.LL_PART_NUMBER, ");
@@ -269,6 +277,7 @@ public class ItemDAO extends BaseDAO {
         return sb;
     }
     
+    @Transactional
     public List<LowerLevelResponseDTO> getSnLowerAudit(String businessUnit, Long ulsn, String partNumber, List<String> businessUnitList ) {
         StringBuilder sb = getLowerLevelResponseSelect();
         
@@ -294,7 +303,8 @@ public class ItemDAO extends BaseDAO {
         return lowerLevelResponseDTO;
     }
 
-         public List<LowerLevelResponseDTO> getTraceableConfigurationLowerLevelAuditTrail(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList) {
+    @Transactional
+    public List<LowerLevelResponseDTO> getTraceableConfigurationLowerLevelAuditTrail(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList) {
         StringBuilder sb = getLowerLevelResponseSelect();
         
         sb.append(" WHERE SN_LOWER_LEVEL.LL_ULSN = :LL_ULSN  ");
@@ -319,6 +329,7 @@ public class ItemDAO extends BaseDAO {
         return lowerLevelResponseDTO;
     }
          
+    @Transactional
     public List<LowerLevelResponseDTO> getSnLowerLevel(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList, Long stepOrder) {
         StringBuilder sb = getLowerLevelResponseSelect();
         
@@ -349,6 +360,7 @@ public class ItemDAO extends BaseDAO {
         return lowerLevelResponseDTO;
     }
 
+    @Transactional
     public SnSetup getSnSetup(String businessUnit) {
         StringBuilder sb = new StringBuilder(200);
         sb.append("SELECT * ");
@@ -366,6 +378,7 @@ public class ItemDAO extends BaseDAO {
         return snSetup;
     }
 
+    @Transactional
     public GItemMaster getItemMasterWithMatchingWorkOrder(String workOrder, List<String> businessUnits) {
         StringBuilder sb = new StringBuilder(256);
         sb.append("select * ");
@@ -386,6 +399,7 @@ public class ItemDAO extends BaseDAO {
         return gItemMaster;
     }
     
+    @Transactional
     public void saveOrUpdateItemMaster(GItemMaster gItemMaster, boolean isRecordNew) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -406,7 +420,7 @@ public class ItemDAO extends BaseDAO {
         }
     }
     
-    
+    @Transactional
     public GItemMaster getItemMaster(String partNumber, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         return getItemMaster( partNumber, businessUnits, session);
@@ -422,6 +436,7 @@ public class ItemDAO extends BaseDAO {
         return gItemMaster;
     }
 
+    @Transactional
     public void updateItemMaster(GItemMaster itemMaster) throws Exception  {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -438,6 +453,7 @@ public class ItemDAO extends BaseDAO {
         }                
     }
     
+    @Transactional
     public List<GAltItem> getAtlItem(String partNumber, String mfgPartNumber, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -451,6 +467,7 @@ public class ItemDAO extends BaseDAO {
         return gAtlItem;
     }
     
+    @Transactional
     public List<GAltItem> getAltItemList(List<String> businessUnits, String partNumber, String preferredPart, String supplier, String supplierPartNumber, String supplierPartRev, String manufacturer, String mfgPartNumber, String mfgPartRev){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAltItem.class);
@@ -516,6 +533,7 @@ public class ItemDAO extends BaseDAO {
         return gAtlItem;
     }
 
+    @Transactional
     public BigDecimal getSnUpperLevelSumUlQuantity(String workOrder, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT SUM(UL_QUANTITY)  ");
@@ -536,6 +554,7 @@ public class ItemDAO extends BaseDAO {
         return configCount;
     }
 
+    @Transactional
     public BigDecimal getSnUpperLevelConfigCount(String workOrder, String businessUnit, String isConfigComplete, String deviceApproved) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT count(*)  ");
@@ -563,6 +582,7 @@ public class ItemDAO extends BaseDAO {
         return configCount;
     }
 
+    @Transactional
     public BigDecimal getSnUpperLevelConfigScrapCount(String workOrder, String businessUnit, String ulPartNumber, String scrapOperation, String isConfigComplete, String deviceApproved) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT count(*) ");
@@ -599,6 +619,7 @@ public class ItemDAO extends BaseDAO {
         return configCount;
     }
 
+    @Transactional
     public List<GWorkOrdersPickList> getPickListValues( String workOrder, String llPartNumber, String llComponentBomConfigID, List<String> businessUnits) {
         logger.debug("workOrder: " + workOrder);
         Session session = sessionFactory.getCurrentSession();
@@ -616,6 +637,7 @@ public class ItemDAO extends BaseDAO {
         return gWorkOrdersPickListList;
     }
 
+    @Transactional
     public List<SnUpperLevel> getLevels(String businessUnit, String serialNumber, Long ulsn, String partNumber) {
         StringBuilder sb = new StringBuilder(200);
         sb.append(" SELECT * ");
@@ -645,6 +667,7 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevelList;
     }
 
+    @Transactional
     public BigDecimal getUlLlDupCount(String serialNumber, String businessUnit, String partNumber, long ulsn) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT COUNT(*) AS QTY ");
@@ -670,6 +693,7 @@ public class ItemDAO extends BaseDAO {
         return dupCount;
     }
 
+    @Transactional
     public void saveSnUpperLevel(SnUpperLevel snUpperLevel) throws Exception {
 
         if (snUpperLevel.getUlsn() == 0) {
@@ -694,6 +718,7 @@ public class ItemDAO extends BaseDAO {
         }
     }
     
+    @Transactional
     public void saveSnLowerLevel(SnLowerLevel snLowerLevel) throws Exception {
 
         if (snLowerLevel.getLlsn() == 0) {
@@ -718,6 +743,7 @@ public class ItemDAO extends BaseDAO {
         }
     }
     
+    @Transactional
     public Boolean isPhantomPart(String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
@@ -730,6 +756,7 @@ public class ItemDAO extends BaseDAO {
         return ((o != null) && ("P".equals((String) o[1])));
     }
 
+    @Transactional
     public List<Object[]> getRecordsToChangePart(String businessUnit, String ulPartNumber, String ulSerialNumber, String llPartNumber, String llSerialNumber) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
@@ -805,6 +832,7 @@ public class ItemDAO extends BaseDAO {
         return queryResult;
     }
 
+    @Transactional
     public Boolean updateRecordsToChangePart(String businessUnit, String ulPartNumber, String ulSerialNumber, String llPartNumber, String llSerialNumber, String llPk, String newllPartNumber, String newllSerialNumber) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
@@ -822,6 +850,7 @@ public class ItemDAO extends BaseDAO {
         return (isSucess > 0);
     }
     
+    @Transactional
     public PartNumberResponseDTO getPartNumByPO(List<String> businessUnitList, String poNumber, long poLine, long releaseNum, String supplierNumber){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
@@ -866,8 +895,9 @@ public class ItemDAO extends BaseDAO {
             response.setSiteCode((String)queryResult[17]);
         }
         return response;
-      }
+    }
     
+    @Transactional
     public GItemMasterPartInfoResponseDTO getPartInfo(GItemMasterPartInfoRequestDTO request) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT PART_DESC, COMM_REF_NUM  ");
@@ -892,6 +922,7 @@ public class ItemDAO extends BaseDAO {
         return result;
     }
     
+    @Transactional
     public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request) {
         String partNumber = request.getPartNumber();
         if(request.isIsTypeAhead()){
@@ -979,6 +1010,7 @@ public class ItemDAO extends BaseDAO {
         return gItemMasters;
     }
     
+    @Transactional
     public List<RiMaster> getRiMaster(String partNumber, String supplier, List<String> businessUnits, String SiteCode, boolean manageSupplierBySiteCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiMaster.class);
@@ -1016,6 +1048,7 @@ public class ItemDAO extends BaseDAO {
         }
     }
     
+    @Transactional
     public List<Long> getIp(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT i.ipsn  \n");
@@ -1063,6 +1096,7 @@ public class ItemDAO extends BaseDAO {
         return result;
     }
     
+    @Transactional
     public List<Long> getNc(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT n.ncsn  \n");
@@ -1109,6 +1143,7 @@ public class ItemDAO extends BaseDAO {
         return result;
     }
     
+    @Transactional
     public List<Long> getRi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT r.risn  \n");
@@ -1156,6 +1191,7 @@ public class ItemDAO extends BaseDAO {
         return result;
     }
     
+    @Transactional
     public List<Long> getTi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT t.snsn  \n");
@@ -1201,7 +1237,7 @@ public class ItemDAO extends BaseDAO {
         return result;
     }
     
-        
+    @Transactional
     public List<SnBomUpper> getBomUpperLevelList(String partNumber,String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -1216,7 +1252,7 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
     
-    
+    @Transactional
     public SnBomUpper getsnBomUpperLevel(String partNumber,String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnBomUpper.class);
@@ -1240,6 +1276,7 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
     
+    @Transactional
     public SnBomUpper getsnBomUpperLevel(String partNumber,String workOrder, String ulPartRev, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnBomUpper.class);
@@ -1265,6 +1302,7 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
         
+    @Transactional
     public List<SnBomLower> getsnBomLowerList(String businessUnit, Long llUlsn, BigDecimal ulRev) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -1276,6 +1314,7 @@ public class ItemDAO extends BaseDAO {
         return (List<SnBomLower>)  cr.list();
     }
 
+    @Transactional
     public List<SnBomLower> getsnBomLower(String ulPartNumber, String llPartNumber, String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<SnBomLower> result = new ArrayList<>();
@@ -1307,6 +1346,7 @@ public class ItemDAO extends BaseDAO {
         }                
     }
     
+    @Transactional
     public void updateSnUpperLevel(SnUpperLevel snUpperLevel) throws Exception  {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -1323,6 +1363,7 @@ public class ItemDAO extends BaseDAO {
         }                
     }
     
+    @Transactional
     public void insertSnLowerLevel(SnLowerLevel snLowerLevel) throws Exception  {
         
         ZNextId zNext = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "LLSN");
@@ -1343,6 +1384,7 @@ public class ItemDAO extends BaseDAO {
         }                
     }
 
+    @Transactional
     public List<GFracasIdentifier> getGFracasIdentifierList(List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -1354,6 +1396,7 @@ public class ItemDAO extends BaseDAO {
         return (List<GFracasIdentifier>)  cr.list();
     }
     
+    @Transactional
     public List<GWarehouse> getGWarehouseList(List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -1365,6 +1408,7 @@ public class ItemDAO extends BaseDAO {
         return (List<GWarehouse>)  cr.list();
     }
     
+    @Transactional
     public GetItemMasterQueryResponseDTO getItemMasterQueryResult(GetItemMasterQueryRequestDTO request, List<String> businessUnitList){
         StringBuilder sql = new StringBuilder(200);
         
@@ -2196,6 +2240,7 @@ public class ItemDAO extends BaseDAO {
         return response;
     }
     
+    @Transactional
     public List<GItemMaster> getItemMasterListFromAllCBUByPn(List<String> businessUnitList, String partNumber) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -2206,6 +2251,7 @@ public class ItemDAO extends BaseDAO {
         return (List<GItemMaster>)  cr.list();
     }
     
+    @Transactional
     public List<GPnToOperation> getPnToOperationByPnList(String businessUnit, String partNumber) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -2216,6 +2262,7 @@ public class ItemDAO extends BaseDAO {
         return (List<GPnToOperation>)  cr.list();
     }
     
+    @Transactional
     public GPnToOperation getPnToOperation(String businessUnit, String partNumber, String operationCode, String processCode) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -2233,6 +2280,7 @@ public class ItemDAO extends BaseDAO {
         return (GPnToOperation)  cr.uniqueResult();
     }
     
+    @Transactional
     public void createOrUpdateGPnToOperationRecord(GPnToOperation gPnToOperation, boolean isNew) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -2270,25 +2318,25 @@ public class ItemDAO extends BaseDAO {
     }
     
     public void massUpdateItemMsater(List<GItemMaster> itemMasterList){
-    Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-
-        try {
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(10000);
             
             for(GItemMaster gItemMaster: itemMasterList){
                 session.update(gItemMaster);
             }
             
             tx.commit();
-            session.close();
         } catch (Exception e) {
-            tx.rollback();
-            session.close();
+            if(tx != null) {
+                tx.rollback();
+            }
             throw e;
         }
     }
     
+    @Transactional
     public GItemMaster getGItemMaster(String partNumber, String businessUnit) {
         Session session = sessionFactory.openSession();
         Criteria cr = session.createCriteria(GItemMaster.class);
@@ -2300,6 +2348,7 @@ public class ItemDAO extends BaseDAO {
         return gItemMaster;
     }
     
+    @Transactional
     public SnBomUpper getUpperBomRecord(String businessUnit, String partRev, String partNumber){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
@@ -2328,6 +2377,7 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
     
+    @Transactional
     public List<SnBomLower> getLowerBomRecords(String businessUnit, long llUlsn){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
@@ -2357,6 +2407,7 @@ public class ItemDAO extends BaseDAO {
         return snBomLowerList;
     }
     
+    @Transactional
     public List<String> getPartFamilies(List<String> buList) {
         List<String> result;
         
@@ -2379,6 +2430,7 @@ public class ItemDAO extends BaseDAO {
         return result;
     }
     
+    @Transactional
     public List<SnBomUpper> getBOMUpperLevelQueryList(TcBOMUpperQueryRequestDTO req, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
@@ -2442,6 +2494,7 @@ public class ItemDAO extends BaseDAO {
         return response;
     }
     
+    @Transactional
     public String getBOMUpperLevelQueryListUL(TcBOMUpperQueryRequestDTO req){
         StringBuilder sql = new StringBuilder(200);
         if(!isNullorEmpty(req.getUlPartNumber())) {
@@ -2519,6 +2572,7 @@ public class ItemDAO extends BaseDAO {
         return sql.toString();
     }
     
+    @Transactional
     public String getBOMUpperLevelQueryListLL(TcBOMUpperQueryRequestDTO req){
         StringBuilder sql = new StringBuilder(200);
         if(!isNullorEmpty(req.getLlPartNumber())) {
@@ -2629,6 +2683,7 @@ public class ItemDAO extends BaseDAO {
         return sql.toString();
     }
     
+    @Transactional
     public SnBomUpper getBomUpper(long ulsn, BigDecimal rev, List<String> businessUnits) {
         Session session = sessionFactory.openSession();
         Criteria cr = session.createCriteria(SnBomUpper.class);
@@ -2643,6 +2698,7 @@ public class ItemDAO extends BaseDAO {
         return upper;
     }
     
+    @Transactional
     public List<SnBomLower> getBomLower(long ulsn, BigDecimal rev, List<String> businessUnits) {
         Session session = sessionFactory.openSession();
         Criteria cr = session.createCriteria(SnBomLower.class);
@@ -2654,10 +2710,10 @@ public class ItemDAO extends BaseDAO {
     }
     
     public long updateTraceableBom(SnBomUpper snUpperLevel, List<SnBomLower> snLowerLevel, SnBomUpper snUpperLevelOld) throws Exception  {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
+        Transaction tx = null;
         long ulsnReturn = 0;
-        try {
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
             tx.setTimeout(10000);
             if(snUpperLevel != null && snUpperLevel.getUlsn() == 0){
                 ZNextId zNextIdSnUpperLevel = getNext("SN_BOM_UPPER", snUpperLevel.getBusinessUnit(), "ULSN");
@@ -2688,15 +2744,15 @@ public class ItemDAO extends BaseDAO {
             
             tx.commit();
         } catch (Exception e) {
-            tx.rollback();
-            session.close();
+            if(tx != null) {
+                tx.rollback();
+            }
             throw e;
-        } finally {
-            session.close();
-        }   
+        }  
         return ulsnReturn;
     }
     
+    @Transactional
     public List<SnBomUpper> getsnBomUpperLevelHist(Long ulsn, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnBomUpper.class);

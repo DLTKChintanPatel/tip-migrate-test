@@ -1,4 +1,4 @@
-// LINT_TAG 2299FECCCDFC8C031FA6452C3EB0174FCFBEC6E198FDA834B2F2F324FA02DE50
+// LINT_TAG 22112F7574A2898E49CA8E2957C2E9C315753FDF353FB5984AF044AD148354F2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -13,35 +13,35 @@ import com.tiptech.tipqadatamodel.interfaces.GrpToAttach;
 public class GGrpToAttach  extends DomainBase implements GrpToAttach {
 
 
-     private long GGrpToAttachPk;
+     private long gGrpToAttachPk;
      private long attachmentGrp;
      private long atSn;
      private long atRev;
-     private String RStatus;
+     private String rStatus;
      private String businessUnit;
 
     public GGrpToAttach() {
     }
 
-    public GGrpToAttach(long GGrpToAttachPk, long attachmentGrp, long atSn, long atRev, String RStatus, String businessUnit) {
-       this.GGrpToAttachPk = GGrpToAttachPk;
+    public GGrpToAttach(long gGrpToAttachPk, long attachmentGrp, long atSn, long atRev, String rStatus, String businessUnit) {
+       this.gGrpToAttachPk = gGrpToAttachPk;
        this.attachmentGrp = attachmentGrp;
        this.atSn = atSn;
        this.atRev = atRev;
-       this.RStatus = RStatus;
+       this.rStatus = rStatus;
        this.businessUnit = businessUnit;
     }
     
     public long getPk() {
-        return this.GGrpToAttachPk;
+        return this.gGrpToAttachPk;
     }
    
-    public long getGGrpToAttachPk() {
-        return this.GGrpToAttachPk;
+    public long getgGrpToAttachPk() {
+        return this.gGrpToAttachPk;
     }
     
-    public void setGGrpToAttachPk(long GGrpToAttachPk) {
-        this.GGrpToAttachPk = GGrpToAttachPk;
+    public void setgGrpToAttachPk(long gGrpToAttachPk) {
+        this.gGrpToAttachPk = gGrpToAttachPk;
     }
     public long getAttachmentGrp() {
         return this.attachmentGrp;
@@ -64,12 +64,12 @@ public class GGrpToAttach  extends DomainBase implements GrpToAttach {
     public void setAtRev(long atRev) {
         this.atRev = atRev;
     }
-    public String getRStatus() {
-        return this.RStatus;
+    public String getrStatus() {
+        return this.rStatus;
     }
     
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
     public String getBusinessUnit() {
         return this.businessUnit;

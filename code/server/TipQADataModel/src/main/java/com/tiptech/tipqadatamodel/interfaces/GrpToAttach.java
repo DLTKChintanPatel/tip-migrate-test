@@ -1,4 +1,4 @@
-// LINT_TAG A269302EAE58F09385A09A3898C4633DCFFA5DF14F2DC006B9E635232BC22FD0
+// LINT_TAG 24FB34B341ACD24F91FC67C7A3F601920BB70C5A20E9616F3B398DCFECC7FB36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,8 +30,8 @@ public interface GrpToAttach {
 
     public void setBusinessUnit(String businessUnit);
 
-    public String getRStatus();
+    public String getrStatus();
 
-    public void setRStatus(String rStatus);
+    public void setrStatus(String rStatus);
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 6BC43292E48DDB5C83A1E4B8C780D194CB73DAED324453A7392798ED19676DA4
+// LINT_TAG 750CC9CB1B852B81D658876EE5B795C28CD760A28A64B9F7FA68725EEEF54B15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,13 +38,17 @@ import org.springframework.transaction.annotation.Transactional;
  */
 
 @Repository(value = "DefectCodesDAO")
-@Transactional
 public class DefectCodesDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
+    @Transactional
     public List<GDefectCodes> getDefectCodes(String moduleType, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
+        return getDefectCodes(session, moduleType, businessUnits);
+    }
+    
+    public List<GDefectCodes> getDefectCodes(Session session, String moduleType, List<String> businessUnits) {
         
         Criteria cr = session.createCriteria(GDefectCodes.class);
         
@@ -58,6 +62,7 @@ public class DefectCodesDAO {
         return (List<GDefectCodes>) cr.list();
     }
    
+    @Transactional
     public GDefectCodes getDefectCode(String moduleType, String defectCode, List<String> businessUnits) { 
         Session session = sessionFactory.getCurrentSession();
 
@@ -72,6 +77,7 @@ public class DefectCodesDAO {
         return (GDefectCodes) cr.uniqueResult();
     }
     
+    @Transactional
     public List<GDefectCodes> getDefectCodesForNc(List<String> businessUnits, String ncType, String useNcToDef){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
@@ -90,6 +96,7 @@ public class DefectCodesDAO {
         return defectCodeForNc;
     }
     
+    @Transactional
     public List<GDefectCodes> getDefectCodesBasedOnProcCodeForNc(List<String> businessUnits, String processCode){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
@@ -106,6 +113,7 @@ public class DefectCodesDAO {
         return defectCodeForNcBasedonProcCode;
     }
     
+    @Transactional
     public List<GDefectCodes> getDefectCodesBasedOnDefLocForNc(List<String> businessUnits, String defectLocation){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
@@ -122,6 +130,7 @@ public class DefectCodesDAO {
         return defectCodeForNcBasedonDefLoc;
     }
     
+    @Transactional
     public List<GDefectCodes> getDefectCodesBasedOnFactoryForNc(List<String> buList, String factoryCode){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
@@ -138,6 +147,7 @@ public class DefectCodesDAO {
         return defectCodes;
     }
     
+    @Transactional
     public List<GDefectCodes> getDefectCodesSN(SnSetup snSetup, String operationCode, String masterBusinessUnit){
         StringBuilder sql = new StringBuilder(256);
         sql.append(" SELECT * FROM G_DEFECT_CODES \n");
@@ -192,6 +202,7 @@ public class DefectCodesDAO {
      * @param aParentBusinessUnit
      * @return
      */
+    @Transactional
     public List<GDefectCodes> getDefectCodesNC(
             String typeCode,
             String defectLocation,
@@ -252,6 +263,7 @@ public class DefectCodesDAO {
         return response;
     }
     
+    @Transactional
     public List<GDefectCodes> getDefectCodesList(DefectCodeFindFormRequestDTO request, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
@@ -338,6 +350,7 @@ public class DefectCodesDAO {
         return result;
     }
     
+    @Transactional
     public GDefectCodes getDefectCode(String defectCode, List<String> businessUnits) { 
         Session session = sessionFactory.getCurrentSession();
 
