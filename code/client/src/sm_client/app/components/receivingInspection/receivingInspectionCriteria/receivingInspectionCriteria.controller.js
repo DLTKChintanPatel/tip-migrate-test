@@ -1,4 +1,4 @@
-// LINT_TAG FA71726A26D62D300F24057AF2FECBB5CFF6122AA3DE2E6087347DA21EE19767
+// LINT_TAG 6F211BBC0531A7B374075A305B7439DC51732D74006B2D4B403656D6A4884287
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -167,6 +167,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         ...riIdent,
                         ...data
                     };
+                    this.inspectionData.operationStati = !this.inspectionData.operationStati ? [] : this.inspectionData.operationStati;
+                    this.inspectionData.operationStati.push({
+                        statusCode: ''
+                    });
                     this.riToolUsageData = this.inspectionData.toolList;
                     this.RICriteriaGridConfig = this.getListGridConfig(this);
                 }
@@ -330,33 +334,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 }
                 if (col.dataField === 'operationStatus') {
                     col.lookup = {
-                        "dataSource": [{
-                                "key": 'COMP',
-                                "value": 'COMP'
-                            },
-                            {
-                                "key": 'FAIL',
-                                "value": 'FAIL'
-                            },
-                            {
-                                "key": 'HOLD',
-                                "value": 'HOLD'
-                            },
-                            {
-                                "key": 'INCOMP',
-                                "value": 'INCOMP'
-                            },
-                            {
-                                "key": 'SOURCE',
-                                "value": 'SOURCE'
-                            },
-                            {
-                                "key": '',
-                                "value": ''
-                            }
-                        ],
-                        "valueExpr": 'key',
-                        "displayExpr": 'value'
+                        "dataSource": self.inspectionData.operationStati,
+                        "valueExpr": 'statusCode',
+                        "displayExpr": 'statusCode'
                     };
                 }
             });
