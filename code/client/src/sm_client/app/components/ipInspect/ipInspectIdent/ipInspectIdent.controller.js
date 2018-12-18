@@ -53,6 +53,10 @@ class IpInspectIdentController extends IpInspectController {
             }
         } );
 
+        $scope.$on( 'RECORD_CHANGED', function () {
+            self.getData();
+        } );
+
         $scope.$on( 'IP_RECORD_CHANGED', function () {
             self.unlockIP( false );
             self.getData();

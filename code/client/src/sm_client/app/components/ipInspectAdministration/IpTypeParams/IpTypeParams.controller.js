@@ -82,6 +82,7 @@ class IpTypeParamsController extends ComponentController {
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.resetFlags();
         this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        this.parentRecordChanged();
     }
 
     dataChanged(){
