@@ -1,4 +1,4 @@
-// LINT_TAG 5DD32271D187CDF67C92AB55096A42BB45E7EDB41C5303F350CC965929569260
+// LINT_TAG 84286E58C885BDE831698881559AD66DB8C54D6F0803A71BA05457DC399AEC83
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1722,10 +1722,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.SNfrmGSerialAssignments5 ? this.userData.menuAccessMap.SNfrmGSerialAssignments5.accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('SNtsWOTraceableBOM220'),
+                                        "isVisible": this.userCanViewPage('SNfrmSnBOM20'),
                                         "name": lang.TRACEABLE_BOM,
                                         "url": "app.traceablebom.traceablebomquery",
-                                        "accessType": this.userData.menuAccessMap.SNtsWOTraceableBOM220 ? this.userData.menuAccessMap.SNtsWOTraceableBOM220.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnBOM20 ? this.userData.menuAccessMap.SNfrmSnBOM20.accessType : "N"
                                     }
                                 ]
                             }
@@ -1868,6 +1868,12 @@ class AppController extends ComponentController {
                                 "name": lang.COMMON_CRITERIA,
                                 "url": "app.ricommoncriteria.ricommoncriteriaquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRICommCrit70 ? this.userData.menuAccessMap.RIfrmRICommCrit70.accessType : "N"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRICriteria70'),
+                                "name": lang.SPECIFIC_CRITERIA,
+                                "url": "app.rispecificcriteria.rispecificcriteriaquery",
+                                "accessType": this.userData.menuAccessMap.RIfrmRICriteria70 ? this.userData.menuAccessMap.RIfrmRICriteria70.accessType : "N"
                             },
                             {
                                 "isVisible": this.userCanViewPage('RIfrmGClauseCode92'),

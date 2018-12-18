@@ -1295,6 +1295,10 @@ class ComponentController {
             }
         })
     }
+
+    parentRecordChanged(){
+        MYSCOPE.get(this).$broadcast('RECORD_CHANGED');
+    }
 }
 //ComponentController.controller.$inject = [$timeout];
 export default ComponentController;

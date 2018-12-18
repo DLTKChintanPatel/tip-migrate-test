@@ -1,4 +1,4 @@
-// LINT_TAG EA7185274528A635A68FAA557B498FCD00BC877D65EF2F8B06204022E9CE4E6A
+// LINT_TAG D5796EB73C765AEAD4AB0D1D24466FC795BA979A47353FC22AE9BA155D8127F4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2542,6 +2542,28 @@ class IpInspectController extends ComponentController {
             $log.info( 'params: ' + params );
             this.dataService.unlockIP( params, cleanup );
         }
+    }
+
+
+    // Ip Type save
+
+    saveIpType(){
+        let params = this.iptypeparamsdomain.getSaveIpTypeReqDto();
+        return this.dataService.saveIpdateDeleteIpType(params).then(data =>{
+            if(data.data.message){
+                this.domain.ipInspectMessage = data.data.message;
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
+                return false
+            }
+            else{
+                if(data.data.ipTypeRecord){
+                    this.iptypeparamsdomain.saveIpTypeCallback( data.data.ipTypeRecord, params.isCreating );
+                    // this.domain.setNcType( data.data.ncType );
+                    // this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                }
+                return true;
+            }
+        })
     }
 }
 

@@ -374,14 +374,22 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].SPC_CRITERIA_SN }}</label>
-                            <input type="number" ng-model="vm.domain.selectedListRow.spcCritSn" class="form-control" ng-disabled="vm.isScreenReadOnly"  ng-change="vm.dataChanged()" />            
+                            <input type="number" ng-model="vm.domain.selectedListRow.spcCritSn" class="form-control" ng-disabled="true"  ng-change="vm.dataChanged()" />            
+                            <span 
+                                ng-click="vm.showInfoDrilldownFrom(vm.domain.selectedListRow.spcCritSn, vm.vari[0].SPC_CRITERIA, vm.enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
+                                ng-show="vm.domain.selectedListRow.spcCritSn != null && vm.domain.selectedListRow.spcCritSn > 0" 
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                                class="form-control-feedback"
+                                >
+                                <i class="glyphicon glyphicon-info-sign" />
+                            </span>
                         </div>
                         <div class="col-sm-6" >
-                            <button class="btn btn-md btn-primary" ng-disabled=" true ||vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T' || vm.domain.selectedListRow.spcCritSn != null ">{{ vm.vari[0].CREATE_SPC_CRITERIA }}</button>              
+                            <button class="btn btn-md btn-primary" ng-click="vm.toggleSpcCriteria()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T' || vm.domain.selectedListRow.spcCritSn != null ">{{ vm.vari[0].CREATE_SPC_CRITERIA }}</button>              
                         </div>
                     </div>
                     
-                    <div class="row margin-btn-rows">
+                    <!-- <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <fieldset class="scheduler-border" ng-disabled="vm.critRecord.measurementType !== 'V' || vm.isScreenReadOnly">
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CHART_UCL_LCL}}">{{vm.vari[0].CHART_UCL_LCL}}</legend>
@@ -405,8 +413,8 @@
                                 </div>
                             </fieldset>
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
+                    </div> -->
+                    <!-- <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <fieldset class="scheduler-border" ng-disabled="vm.critRecord.measurementType !== 'V'">
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].X_BAR_CHART_CONTROL_LIMITS}}">{{vm.vari[0].X_BAR_CHART_CONTROL_LIMITS}}</legend>
@@ -432,8 +440,8 @@
                                 </div>
                             </fieldset>
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
+                    </div> -->
+                    <!-- <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <fieldset class="scheduler-border" ng-disabled="vm.critRecord.measurementType !== 'V'">
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].X_BAR_CHART_CONTROL_LIMITS}}">{{vm.vari[0].RANGE_CHART_CONTROL_LIMITS}}</legend>
@@ -459,7 +467,7 @@
                                 </div>
                             </fieldset>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
         </div>
@@ -511,35 +519,140 @@
         </div>
     </div>
     
-    <!-- Audit Trail Modal -->
-    <div class="modal fade" id="riCommonCriteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-            <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title text-center">{{vm.vari[0].RI_COMMON_CRITERIA_HISTORY}}</h5>
+<!-- Audit Trail Modal -->
+<div class="modal fade" id="riCommonCriteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].RI_COMMON_CRITERIA_HISTORY}}</h5>
+            </div>
+            <div class="modal-body" >
+                    <div class="row">   
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <tipgrid 
+                                gridcontainer= "vm.riCommonCriteriaHistoryListGridContainer" 
+                                gridconfig= "vm.riCommonCriteriaHistoryListGridConfig" 
+                                results= "vm.riCommonCriteriaHistoryList" 
+                                gridcanedit= "false"
+                                stategenericname= "vm.riCommonCriteriaHistoryListGenericName"
+                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.riCommonCriteriaHistoryListGridContainer]" 
+                                lang= "vm.vari[0]"
+                                securitygroups= "vm.securityGroups"
+                                savestate= "vm.saveGridConfigOkClick"
+                                deletestate= "vm.onGridConfigDeleteClick"
+                                pagescope= "vm">
+                            </tipgrid>
+                        </div>
                     </div>
-                    <div class="modal-body" >
-                            <div class="row">   
-                                <div class="col-md-12 col-sm-12 col-xs-12">
-                                    <tipgrid 
-                                        gridcontainer= "vm.riCommonCriteriaHistoryListGridContainer" 
-                                        gridconfig= "vm.riCommonCriteriaHistoryListGridConfig" 
-                                        results= "vm.riCommonCriteriaHistoryList" 
-                                        gridcanedit= "false"
-                                        stategenericname= "vm.riCommonCriteriaHistoryListGenericName"
-                                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.riCommonCriteriaHistoryListGridContainer]" 
-                                        lang= "vm.vari[0]"
-                                        securitygroups= "vm.securityGroups"
-                                        savestate= "vm.saveGridConfigOkClick"
-                                        deletestate= "vm.onGridConfigDeleteClick"
-                                        pagescope= "vm">
-                                    </tipgrid>
-                                </div>
-                            </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SPC Criteria -->
+<div class="modal2 fade" id="specCriteriaSpcCritModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-md" role="document" style="margin-top: 50px;">
+        <div class="modal-content" ng-disabled="vm.getDisabled()">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].NEW_SPC_CRITERIA_CREATION}}</h5>
+            </div>
+            <div class="modal-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CRITERIA_SN}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.spcCritSn"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].PART_NUMBER}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.partNumber"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].PART_REVISION}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.partRevision"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].OPERATION_CODE}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.operationCode"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CRITERIA}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.critCode"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CRITERIA_DESCRIPTION}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.critDesc"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CRITERIA_REVISION}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.critRev"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].AQL}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.aql"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].MEASUREMENT_REQUIRED_FIELD}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.measurementReq"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].DATE_REVISED}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.critDate"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].LOGIN_ID}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.whoModified"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].SAMPLE_SIZE}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.quantity"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].MINIMUM}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.specMin"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].TARGET}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.target"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].MAXIMUM}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.specMax"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].UNIT_OF_MEASURE}}</th>
+                        <td ng-bind="vm.domain.selectedListRow.units2"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CHART_UCL_LCL}}</th>
+                        <td>N</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CHART_TYPE}}</th>
+                        <td>X</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CHART_SUBTYPE}}</th>
+                        <td>V</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].MODULE_LINK}}</th>
+                        <td>IP</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="col-sm-11">
+                        <button type="button" class="btn btn-primary btn-md" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}">{{vm.vari[0].CANCEL}}</button>
+                        <button type="button" class="btn btn-primary btn-md" ng-click="vm.createSpcCriteria()" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}">{{vm.vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
+</div>
+
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm"></tipinfodrilldownform>
