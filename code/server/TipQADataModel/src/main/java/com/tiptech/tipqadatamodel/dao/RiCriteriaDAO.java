@@ -1,7 +1,8 @@
-// LINT_TAG 6EE645876ED4A999FF47CAFB0D6811BFB814DF732F890660A297E4E5553C4A75
+// LINT_TAG 2CFB8C72C2329D62E4D723FACA2B2464AE7DBE65C3D67B200766588706A0060A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
@@ -421,6 +422,25 @@ public class RiCriteriaDAO extends BaseDAO{
         sql.append("  BUSINESS_UNIT = :businessUnit  \n");
         
         return sql;
+    }
+    
+    public RiSetup getRiSetup ( String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM RI_SETUP A" );
+        sb.append( " WHERE A.RISETUP_SN = " );
+        sb.append( " (SELECT MAX(B.RISETUP_SN) " );
+        sb.append( "  FROM RI_SETUP B" );
+        sb.append( "  WHERE (B.BUSINESS_UNIT =:BUSINESS_UNIT)) " );
+        sb.append( " and a.business_unit = :BUSINESS_UNIT " );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( RiSetup.class );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+
+        RiSetup ipSetup = (RiSetup) query.uniqueResult();
+        return ipSetup;
     }
     
 }
