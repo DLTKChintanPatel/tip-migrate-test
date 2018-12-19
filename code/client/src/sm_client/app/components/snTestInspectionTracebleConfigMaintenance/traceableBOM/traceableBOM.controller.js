@@ -40,6 +40,20 @@ class TraceableBOMController extends ComponentController {
         this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.domain.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
 
+        if(this.domain.snPwadmin == null){
+            let params = {
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit
+            }
+            this.traceableBOMService.getSnPwAdmin(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                   this.domain.snPwadmin = data.snPwadmin;
+                }
+            });
+        }
         
         if(!this.$state.previousState.name.includes("app.traceablebom")) {
             this.domain.clear();

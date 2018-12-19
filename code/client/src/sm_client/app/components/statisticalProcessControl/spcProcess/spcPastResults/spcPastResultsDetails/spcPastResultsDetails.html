@@ -1,24 +1,74 @@
-<div id="reporting" class="white-bk" style="padding:20px">
+  <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-sm-6">
+        <div class="col-sm-6" ng-show="!vm.xbarChartExpanded && !vm.histogramChartExpanded && !vm.rangeChartExpanded && !vm.runChartExpanded">
             <div id="xbarChart"></div>
             <div class="pull-right">
-                <button type="button" class="btn btn-default" id="xbarSigmaZones" ng-click="vm.toggleXbarSigmaZones()">{{vm.showingXbarSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="xbarSigmaZones" ng-click="vm.toggleXbarSigmaZones()">{{vm.showingXbarSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-default" id="xbarChartExpand" ng-click="vm.toggleXbarChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
             </div>
         </div>
-        <div class="col-sm-6">
+        <div class="col-sm-6" ng-show="!vm.xbarChartExpanded && !vm.histogramChartExpanded && !vm.rangeChartExpanded && !vm.runChartExpanded">
             <div id="histogramChart"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="histogramChartExpand" ng-click="vm.toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-show="vm.xbarChartExpanded">
+            <div style="width: 1200px; height: 600px;" id="xbarChartExpanded"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="xbarSigmaZonesExpanded" ng-click="vm.toggleXbarSigmaZones()">{{vm.showingXbarSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-primary" id="xbarChartShrink" ng-click="vm.toggleXbarChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-show="vm.histogramChartExpanded">
+            <div style="width: 1200px; height: 600px;" id="histogramChartExpanded"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-primary" id="histogramChartShrink" ng-click="vm.toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-show="vm.rangeChartExpanded">
+            <div style="width: 1200px; height: 600px;" id="rangeChartExpanded"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="rangeSigmaZonesExpanded" ng-click="vm.toggleRangeSigmaZones()">{{vm.showingRangeSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-primary" id="rangeChartShrink" ng-click="vm.toggleRangeChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-show="vm.runChartExpanded">
+            <div style="width: 1200px; height: 600px;" id="runChartExpanded"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-primary" id="runChartShrink" ng-click="vm.toggleRunChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="row">
+    <div class="row" ng-show="!vm.xbarChartExpanded && !vm.histogramChartExpanded && !vm.rangeChartExpanded && !vm.runChartExpanded">
         <div class="col-sm-6">
             <div id="rangeChart"></div>
             <div class="pull-right">
-                <button type="button" class="btn btn-default" id="rangeSigmaZones" ng-click="vm.toggleRangeSigmaZones()">{{vm.showingRangeSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="rangeSigmaZones" ng-click="vm.toggleRangeSigmaZones()">{{vm.showingRangeSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-default" id="rangeChartExpand" ng-click="vm.toggleRangeChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
             </div>
         </div>
         <div class="col-sm-6">
             <div id="runChart"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="runChartExpand" ng-click="vm.toggleRunChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
         </div>
     </div>
 </div>

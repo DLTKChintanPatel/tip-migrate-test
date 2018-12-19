@@ -1,4 +1,4 @@
-// LINT_TAG 3874FCB7BA1ECA4047D5BD0773378BB2DA1631621FBEAF6EF746E2955B6EDB59
+// LINT_TAG FEAA9040DFFC6C951983386F21550C55A351A83AF63E551765942F47B1C6D41D
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller'
@@ -40,6 +40,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
         this.pointData = [];
         this.showingXbarSigmaZones = false;
         this.showingRangeSigmaZones = false;
+        this.xbarChartExpanded = false;
+        this.histogramChartExpanded = false;
+        this.rangeChartExpanded = false;
+        this.runChartExpanded = false;
         for(let i = 0; i < this.domain.originalData.length; i++) {
             if(this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn) {
                 this.subgroupData.push(this.domain.originalData[i]);
@@ -65,12 +69,22 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
         this.rangeData = [];
         for (let i = 0; i < this.subgroupData.length; i++) {
             let subgroup = this.subgroupData[i];
-            this.xbarData.push({ x: i, y: subgroup.xbar });
-            this.rangeData.push({ x: i, y: subgroup.range });
+            let xbarViolation = false;
+            let rangeViolation = false;
+            if(this.setup.activateControlRules) {
+                xbarViolation = subgroup.xbar1OutsideZoneA || subgroup.xbar2Of3SuccInZoneA || subgroup.xbar4Of5SuccInZoneB || subgroup.xbar8SuccInZoneC || subgroup.xbar6ConsTrend || subgroup.xbar14ConsAlt || subgroup.xbar8ConsNotInZoneC || subgroup.xbar15ConsInZoneC;
+                rangeViolation = subgroup.range1OutsideZoneA || subgroup.range2Of3SuccInZoneA || subgroup.range4Of5SuccInZoneB || subgroup.range8SuccInZoneC || subgroup.range6ConsTrend || subgroup.range14ConsAlt || subgroup.range8ConsNotInZoneC || subgroup.range15ConsInZoneC;
+            }
+            this.xbarData.push({ x: i, y: subgroup.xbar, violation: xbarViolation });
+            this.rangeData.push({ x: i, y: subgroup.range, violation: rangeViolation });
         }
         this.runData = [];
         for (let i = 0; i < this.pointData.length; i++) {
             this.runData.push({ x: i, y: this.pointData[i].measure });
+        }
+        let subgroupCount = this.setup.defaultSubgroups;
+        if (!subgroupCount) {
+            subgroupCount = 25;
         }
         if (this.subgroupData.length > 0) {
             let lastSubgroup = this.subgroupData[this.subgroupData.length - 1];
@@ -84,12 +98,6 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
             this.xbarGraphMin = ((lastSubgroup.xlcl - lastSubgroup.xbarBar) * 1.2) + lastSubgroup.xbarBar;
             this.rangeGraphMax = ((lastSubgroup.rucl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
             this.rangeGraphMin = ((lastSubgroup.rlcl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
-            let subgroupCount = lastSubgroup.numSubgroups;
-            if (!lastSubgroup.numSubgroups && this.setup.defaultSubgroups) {
-                subgroupCount = this.setup.defaultSubgroups;
-            } else {
-                subgroupCount = 25;
-            }
             if (this.subgroupData.length > subgroupCount) {
                 this.subgroupRange = [this.subgroupData.length - subgroupCount, this.subgroupData.length - 1];
             } else {
@@ -176,12 +184,6 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
             for (let i = 0; i < centerBinCount + 2; i++) {
                 this.histogramBins[i].normalY = Math.pow(Math.E, -1 * (Math.pow((this.histogramBins[i].x - center) / ((centerMax - centerMin) / 2), 2) / (2 * sigma2))) / Math.sqrt(2 * Math.PI * sigma2) * (this.histogramYMax / maxNormal);
             }
-            let subgroupCount = lastPoint.numSubgroups;
-            if (!lastPoint.numSubgroups && this.setup.defaultSubgroups) {
-                subgroupCount = this.setup.defaultSubgroups;
-            } else {
-                subgroupCount = 25;
-            }
             if (this.pointData.length > subgroupCount) {
                 this.runRange = [this.pointData.length - subgroupCount, this.pointData.length - 1];
             } else {
@@ -253,7 +255,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                     value: this.xbarBar,
                     width: 2,
                     dashStyle: 'solid',
-                    color: '#000000',
+                    color: '#00ff00',
                     label: {
                         position: 'outside',
                         horizontalAlignment: 'right',
@@ -289,7 +291,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                     value: zoneBUpper,
                     width: 2,
                     dashStyle: 'solid',
-                    color: '#00ff00',
+                    color: '#0000ff',
                     label: {
                         position: 'outside',
                         horizontalAlignment: 'right',
@@ -300,7 +302,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                     value: zoneBLower,
                     width: 2,
                     dashStyle: 'solid',
-                    color: '#00ff00',
+                    color: '#0000ff',
                     label: {
                         position: 'outside',
                         horizontalAlignment: 'right',
@@ -333,7 +335,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                     value: this.xbarBar,
                     width: 2,
                     dashStyle: 'solid',
-                    color: '#000000',
+                    color: '#00ff00',
                     label: {
                         position: 'outside',
                         horizontalAlignment: 'right',
@@ -357,6 +359,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                 {
                     name: 'YAXIS',
                     valueField: 'y',
+                    tagField: 'xbarViolation',
                     type: 'line'
                 }
             ],
@@ -367,8 +370,8 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                 visualRange: [this.xbarGraphMin, this.xbarGraphMax],
                 constantLines: constantLines
             },
-            customizePoint: function () {
-                return { color: this.value < xlcl || this.value > xucl ? '#ff0000' : '#00ced1' };
+            customizePoint: (point) => {
+                return { color: point.tag ? '#ff0000' : '#00ced1' };
             },
             legend: {
                 verticalAlignment: "bottom",
@@ -381,6 +384,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
             }
         };
         $('#xbarChart').dxChart(this.xbarChart);
+        $('#xbarChartExpanded').dxChart(this.xbarChart);
     }
 
     configHistogram() {
@@ -474,6 +478,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
             },
         }
         $('#histogramChart').dxChart(this.histogramChart);
+        $('#histogramChartExpanded').dxChart(this.histogramChart);
     }
 
     configRangeChart() {
@@ -501,7 +506,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                     value: this.rbar,
                     width: 2,
                     dashStyle: 'solid',
-                    color: '#000000',
+                    color: '#00ff00',
                     label: {
                         position: 'outside',
                         horizontalAlignment: 'right',
@@ -539,7 +544,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                     value: zoneBUpper,
                     width: 2,
                     dashStyle: 'solid',
-                    color: '#00ff00',
+                    color: '#0000ff',
                     label: {
                         position: 'outside',
                         horizontalAlignment: 'right',
@@ -561,7 +566,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                     value: this.rbar,
                     width: 2,
                     dashStyle: 'solid',
-                    color: '#000000',
+                    color: '#00ff00',
                     label: {
                         position: 'outside',
                         horizontalAlignment: 'right',
@@ -587,7 +592,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                     value: zoneBLower,
                     width: 2,
                     dashStyle: 'solid',
-                    color: '#00ff00',
+                    color: '#0000ff',
                     label: {
                         position: 'outside',
                         horizontalAlignment: 'right',
@@ -624,6 +629,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                 {
                     name: 'YAXIS',
                     valueField: 'y',
+                    tagField: 'rangeViolation',
                     type: 'line'
                 }
             ],
@@ -634,8 +640,8 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                 visualRange: [this.rangeGraphMin, this.rangeGraphMax],
                 constantLines: constantLines
             },
-            customizePoint: function () {
-                return { color: this.value < rlcl || this.value > rucl ? '#ff0000' : '#00ced1' };
+            customizePoint: (point) => {
+                return { color: point.tag ? '#ff0000' : '#00ced1' };
             },
             legend: {
                 verticalAlignment: "bottom",
@@ -648,6 +654,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
             }
         };
         $('#rangeChart').dxChart(this.rangeChart);
+        $('#rangeChartExpanded').dxChart(this.rangeChart);
     }
 
     configRunChart() {
@@ -689,7 +696,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
                 value: this.target,
                 width: 2,
                 dashStyle: 'solid',
-                color: '#00FF00',
+                color: '#00ff00',
                 label: {
                     position: 'outside',
                     horizontalAlignment: 'right',
@@ -738,6 +745,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
             }
         };
         $('#runChart').dxChart(this.runChart);
+        $('#runChartExpanded').dxChart(this.runChart);
     }
 
     toggleXbarSigmaZones() {
@@ -748,6 +756,22 @@ class SpcPastResultsDetailsController extends SpcPastResultsController {
     toggleRangeSigmaZones() {
         this.showingRangeSigmaZones = !this.showingRangeSigmaZones;
         this.configRangeChart();
+    }
+
+    toggleXbarChartExpand() {
+        this.xbarChartExpanded = !this.xbarChartExpanded;
+    }
+
+    toggleHistogramChartExpand() {
+        this.histogramChartExpanded = !this.histogramChartExpanded;
+    }
+
+    toggleRangeChartExpand() {
+        this.rangeChartExpanded = !this.rangeChartExpanded;
+    }
+
+    toggleRunChartExpand() {
+        this.runChartExpanded = !this.runChartExpanded;
     }
 }
 

@@ -19,22 +19,22 @@
                 <input type="number" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.revision" />
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
-                <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" style="margin-top:25px">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" style="margin-top:25px">{{vm.vari[0].AUDIT_TRAIL}}</button>
             </div>
         </div>
         <div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.inspectDetails.ipRec.isSerialized == 'T'" ng-click="vm.inpspectionIdentSerialModal()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig || !vm.domain.inspectDetails.ipRec.isSerialized == 'T'" ng-click="vm.inpspectionIdentSerialModal()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
             </div>
             <div class="div-display-inline">
                 <button class="btn btn-md btn-primary" ng-disabled="true" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-click="vm.inpspectionIdentProcessCodeModal()">{{vm.vari[0].PROCESS_CODES}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig" ng-click="vm.inpspectionIdentProcessCodeModal()">{{vm.vari[0].PROCESS_CODES}}</button>
             </div>
         </div>
         <div id="ipInspectIdentParentId" class="white-bk">
-            <tipadminuidrawer ng-show="vm.domain.isStateFromIpUIConfig" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]"  is-visible="true"></tipadminuidrawer>
+            <tipadminuidrawer ng-show="vm.isFromIpUiConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]"  is-visible="true"></tipadminuidrawer>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                 <div ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.criticalView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
@@ -42,7 +42,7 @@
                 <div style="clear: both;"></div>
             </div>
         </div>
-        <div class="fixed-footer-button" ng-show="vm.domain.isStateFromIpUIConfig">
+        <div class="fixed-footer-button" ng-show="vm.isFromIpUiConfig && vm.userData.isWebAdmin">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
