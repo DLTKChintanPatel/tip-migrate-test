@@ -1,4 +1,4 @@
-// LINT_TAG D2F24DFB0CCB5EFF6F3BAB699CA8FA0581C9AB95D4DAE8B64E120E5DF9D7C9B9
+// LINT_TAG 9B8851476B9B0308199A76C3F11277AFAD5376D4650CDAA8134F42A0EA8790BC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5085,6 +5085,14 @@ class DataService {
 
     modifyBlankCriteria(params) {
         return this.doPut("ri/modifyBlankCrit", params);
+    }
+
+    riGetRiFirstArticle(params) {
+        return this.doPut("ri/getRiFirstArticle", params);
+    }
+
+    riSaveRiFirstArticle(params) {
+        return this.doPut("ri/saveRiFirstArticle", params);
     }
 
     listSpcSubgroups(params) {

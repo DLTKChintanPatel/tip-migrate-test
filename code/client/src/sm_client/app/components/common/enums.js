@@ -1,4 +1,4 @@
-// LINT_TAG D4029328108762D8766EB054FEA5F9970C57BEF098283F08ECCA1EFD586A8B3B
+// LINT_TAG 8FAB8A9648164BC297A79D4B75C3A2EDED44EEE8382557A5FF0ACEEBBC10BD18
 'use strict';
 
 class Enums {
@@ -463,6 +463,9 @@ class Enums {
         this.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME = "RINonTraceableResultListGridGenericName";
         this.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER = "RITraceableResultListGridContainer";
         this.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME = "RITraceableResultListGridGenericName";
+        this.RI_FAI_COMPLETE_SERIAL_GRID_CONTAINER = "RIFAICompleteSerialListGridContrainer";
+        this.RI_FAI_COMP_TRACE_GRID_CONTAINER = "RIFAICompTraceGridContainer"
+        this.RI_FAI_COMP_ASSIGNED__GRID_CONTAINER = "RIFAICompAssignedGridContainer"
         this.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER = "RIAddRemoveSerialNumberGridContainer";
         this.RI_COMMON_CRIT_LIST_GRID_CONTAINER = "riCommonCriteriaListGridContainer";
         this.RI_COMMON_CRIT_LIST_GENERIC_NAME = "riCommonCriteriaListGenericName";

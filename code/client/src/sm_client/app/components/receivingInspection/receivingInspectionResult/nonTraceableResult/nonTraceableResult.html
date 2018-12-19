@@ -6,7 +6,7 @@
 
                 <div class="row">
                     <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                        <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.inspectedQuantityView"> <!-- TODO: UI sorting need to be added -->
+                        <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.inspectedQuantityView">
                             <div class="form-group col-xs-4" ng-repeat="element in vm.inspectedQuantityView">
                                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                             </div>
@@ -16,7 +16,7 @@
 
                 <div class="row">
                     <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                        <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.quantityView"> <!-- TODO: UI sorting need to be added -->
+                        <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.quantityView">
                             <div class="form-group col-xs-4" ng-repeat="element in vm.quantityView">
                                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                             </div>
@@ -54,7 +54,7 @@
             </div>
            <div class="row" >
                 <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                    <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.criticalView"> <!-- TODO: UI sorting need to be added -->
+                    <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.criticalView">
                         <div class="form-group col-xs-6" ng-repeat="element in vm.criticalView">
                             <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                         </div>
@@ -74,8 +74,118 @@
             <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].GENERATE_NC}} </button>
         </div>
         <div class="col-md-4 text-center">
-            <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" ng-click="vm.openFaiCompletion()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
+        </div>
+    </div>
+</div>
+<!-- FAI Completion Information-->
+<div class="modal" id="faiCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].FAI_COMPLETE_INFO}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].FAI_COMPLETE}}</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <input type="checkbox" ng-model="vm.riFirstArticle.faiComplete" ng-true-value="'T'" ng-false-value="'F'" />
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].PART_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <select ng-model="vm.riFirstArticle.partType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiPartTypes"></select>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].FAI_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <select ng-model="vm.riFirstArticle.faiType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiFaiTypes"></select>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].FAI_SUPPLIER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control" ng-model="vm.riFirstArticle.vnumber" maxlength="30">
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].SITE_CODE}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <select ng-model="vm.riFirstArticle.siteCode" class="form-control" ng-options="temp for temp in vm.siteCodeList"></select>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].PO_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control" ng-model="vm.riFirstArticle.poNumber" maxlength="20">
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="number" class="form-control" ng-model="vm.riFirstArticle.poLine" maxlength="20">
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input id="faiPartialReason" type="text" class="form-control" ng-model="vm.riFirstArticle.reasonForReactivation"
+                                    maxlength="30">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div style="margin-top:5px; margin-bottom:5px;">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>{{ vm.vari[0].SCOPE_FAI }}</label>
+                                    <textarea id="" name="" ng-model="vm.scopeMemoText"
+                                        class="form-control" style="height:200px"></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12" style="height:24px;">
+                                    <attachmentbar class="dropdown" settings="vm.faiScopeSettings" save-parent="vm.faiScopeAttachSaveEvent(attachmentGrp)">
+                                    </attachmentbar>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.faiCompletionOK()">{{vm.vari[0].OK}}</button>
+            </div>
         </div>
     </div>
 </div>

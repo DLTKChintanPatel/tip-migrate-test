@@ -1,4 +1,4 @@
-// LINT_TAG B4EB43E053BD50A54082207D068A23EE2C011D0B6A0AC4F753B07C7B7354A387
+// LINT_TAG D8289882879FBFD2FAB07C6A537F1D3089A0772E437500537BF227F6EC708761
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -21,6 +21,20 @@ class RIResultController extends ReceivingInspectionController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.faiPartTypes = [{
+            "id": 'D',
+            "name": this.vari[0].DETAIL
+        }, {
+            "id": 'A',
+            "name": this.vari[0].ASSEMBLY
+        }];
+        this.faiFaiTypes = [{
+            "id": 'P',
+            "name": this.vari[0].PARTIAL
+        }, {
+            "id": 'F',
+            "name": this.vari[0].FULL
+        }];
 
         let self = this;
 
@@ -32,7 +46,7 @@ class RIResultController extends ReceivingInspectionController {
         this.getAttachmentSettings();
         this.loadUILayout();
 
-        if(!this.objectIsEmpty(this.domain.currentSelectedRI) && this.objectIsEmpty(this.domain.modifiedRiIdentRec)) {
+        if(!this.objectIsEmpty(this.domain.currentSelectedRI) && (this.objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
             if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
                 this.getPwAdmin().then(()=> {
                     this.loadData();
@@ -88,6 +102,18 @@ class RIResultController extends ReceivingInspectionController {
             "attachmentGrp": 0,
             "viewingDoc": false,
         };
+        this.faiScopeSettings = {
+            "isViewOnly": this.fieldReadOnly,
+            "moduleType": "RI",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+        };
+        
     }
 
     loadResultRemarks() {
@@ -137,6 +163,47 @@ class RIResultController extends ReceivingInspectionController {
 
     drilldownInspectedBy() {
         this.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    // Fai Completion
+    faiScopeAttachSaveEvent(attachmentGrp){
+        this.riFirstArticle.faiScopeAttachGrp = attachmentGrp;
+    }
+
+    openFaiCompletion() {
+        let params = {
+            risn: this.domain.currentSelectedRI.risn,
+            businessUnit: this.userData.businessUnit,
+        };
+        this.receivingInspectionService.riGetRiFirstArticle(params).then(data => {
+            if(data.message) {
+                this.showWarningMessages(data.message);
+            } else {
+                this.riFirstArticle = data.riFirstArticle;
+                this.riFaTrans = data.riFaTrans;
+                this.initializeFaiCompletion();
+            }
+        });
+    }
+
+    initializeFaiCompletion() {
+        angular.element('#faiCompletionModal').modal('show');
+        this.siteCodeList = this.riFirstArticle ? this.getSiteCode(this.riFirstArticle.vnumber) : [];
+        this.initializeFaiMemo();
+        if (this.name == 'traceableResultRI') {
+            this.initializeFaiCompleteGrid();
+        }
+    }
+
+    initializeFaiMemo() {
+        this.getMemoText(this.riFirstArticle.faiScopeMtsn).then(data => {
+            this.timeout(()=>{
+                this.scopeMemoText = data;
+            }, 0);
+            this.actualScopeMemoText = data;
+        }).catch(err => {
+            this.showWarningMessages(err);
+        });
     }
 
     showWarningMessages(message) {

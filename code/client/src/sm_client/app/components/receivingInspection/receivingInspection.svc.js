@@ -1,4 +1,4 @@
-// LINT_TAG B77A6CDE66BF83339D5D0E3B93A4EBBA8707C82F8D4A2FDDF0728AD9E57F91C0
+// LINT_TAG 9EA201BC241F7A026AF40A4D51920553B47321C930F509B363F41FEBC73CCFFC
 'use strict';
 
 class ReceivingInspectionService {
@@ -24,6 +24,14 @@ class ReceivingInspectionService {
 
     getRIIdent(params) {
         return this.dataService.getRIIdent(params).then(result => result.data);
+    }
+
+    riGetRiFirstArticle(params) {
+        return this.dataService.riGetRiFirstArticle(params).then(result => result.data);
+    }
+
+    riSaveRiFirstArticle(params) {
+        return this.dataService.riSaveRiFirstArticle(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

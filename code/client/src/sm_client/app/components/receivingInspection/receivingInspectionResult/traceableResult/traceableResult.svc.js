@@ -1,4 +1,4 @@
-// LINT_TAG EE4AB80EDBABC044E9A9DC9103A881DE3CBE6C591AC8681AFD8CA91E047429BC
+// LINT_TAG E632E7C43558E415BBBC93A1BDF524FB852A61DC55DB460D00652461D331090B
 'use strict';
 
 class TraceableResultService {
@@ -115,6 +115,87 @@ class TraceableResultService {
                 alignment: 'center',
                 dataField: 'uidConfirmed',
                 caption: lang.UID_CONFIRMED
+            },
+        ];
+        return columns;
+    }
+
+    getFaiCompleteGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'serialNum',
+                caption: lang.SERIAL_NUMBER
+            },{
+                alignment: 'center',
+                dataField: 'qtySn',
+                caption: lang.QUANTITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'traceCode',
+                caption: lang.TRACE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'storedUid',
+                caption: lang.STORED_UID
+            },
+            {
+                alignment: 'center',
+                dataField: 'concatenatedUid',
+                caption: lang.CONCATENATED_UID
+            },
+        ];
+        return columns;
+    }
+
+    getTraceAssignedGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'qtySn',
+                caption: lang.QUANTITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'serialNum',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'traceCode',
+                caption: lang.TRACE_CODE
             },
         ];
         return columns;

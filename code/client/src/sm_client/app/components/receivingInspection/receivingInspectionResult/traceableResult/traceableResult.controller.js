@@ -1,4 +1,4 @@
-// LINT_TAG B6D01313182869C9E0DB8A1031A4B7E2EE3EC15B013B4D01523150790CFF9243
+// LINT_TAG 2E09615F8E52F26CA85DD3E0400E06325E02AB4396068F24BA9FA4377D6A8E21
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -24,6 +24,9 @@ class TraceableResultController extends RIResultController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.RITraceableResultGridContainer = this.enums.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
         this.RITraceableResultGenericName = this.enums.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME;
+        this.riFaiCompleteGridContainer = this.enums.RI_FAI_COMPLETE_SERIAL_GRID_CONTAINER;
+        this.traceGridContainer = this.enums.RI_FAI_COMP_TRACE_GRID_CONTAINER;
+        this.assignGridContainer = this.enums.RI_FAI_COMP_ASSIGNED__GRID_CONTAINER;
 
         let self = this;
         this.getAttachmentSettings();
@@ -117,6 +120,27 @@ class TraceableResultController extends RIResultController {
         };
 
         return gridConfig;
+    }
+
+    firstTraceRecord() {
+        this.domain.currentRITraceableResultIndex = 0;
+        this.domain.currentRITraceableResultRecord = this.domain.currentRITraceableResultResults[this.domain.currentRITraceableResultIndex];
+        this.changeSelectedRow();
+    }
+    prevTraceRecord() {
+        this.domain.currentRITraceableResultIndex--;
+        this.domain.currentRITraceableResultRecord = this.domain.currentRITraceableResultResults[this.domain.currentRITraceableResultIndex];
+        this.changeSelectedRow();
+    }
+    nextTraceRecord() {
+        this.domain.currentRITraceableResultIndex++;
+        this.domain.currentRITraceableResultRecord = this.domain.currentRITraceableResultResults[this.domain.currentRITraceableResultIndex];
+        this.changeSelectedRow();
+    }
+    lastTraceRecord() {
+        this.domain.currentRITraceableResultIndex = this.domain.currentRITraceableResultResults.length;
+        this.domain.currentRITraceableResultRecord = this.domain.currentRITraceableResultResults[this.domain.currentRITraceableResultIndex];
+        this.changeSelectedRow();
     }
 
     getUILayoutView() {
@@ -277,6 +301,109 @@ class TraceableResultController extends RIResultController {
                 break;
         }
     }
+
+    // FAI
+
+    initializeFaiCompleteGrid() {
+        this.riFaiCompleteGridConfig = this.getFAICompleteGridConfig();
+    }
+
+    getFAICompleteGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.traceableResultService.getFaiCompleteGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            e.component.selectRowsByIndexes(0);
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    // Assign traceability
+
+    openAssignTraceability() {
+        angular.element("#assignTraceability").modal('show');
+        this.traceGridData = angular.copy(this.domain.modifiedRiIdentRec.transactList);
+        this.assignGridData = angular.copy(this.riFaTrans);
+        this.traceGridConfig = this.getTraceGridConfig();
+        this.assignGridConfig = this.getAssignedGridConfig();
+    }
+
+    getTraceGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.traceableResultService.getTraceAssignedGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            e.component.selectRowsByIndexes(0);
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    getAssignedGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.traceableResultService.getTraceAssignedGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            e.component.selectRowsByIndexes(0);
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    moveTraceToAssign() {
+        let traceDataGrid = getGridInstance(this.traceGridContainer);
+        let traceData = traceDataGrid.getSelectedRowsData()[0];
+        if(!traceData) return;
+        let index = this.traceGridData.indexOf(traceData);
+        if(index != -1) {
+            this.traceGridData.splice(index,1);
+            this.assignGridData.push(traceData);
+        }
+    }
+    
+    moveAssignToTrace() {
+        let assignedDataGrid = getGridInstance(this.assignGridContainer);
+        let assignedData = assignedDataGrid.getSelectedRowsData()[0];
+        if (!assignedData) return;
+        let index = this.assignGridData.indexOf(assignedData);
+        if(index != -1) {
+            this.assignGridData.splice(index, 1);
+            this.traceGridData.push(assignedData);
+        }
+    }
+
+    saveAssignedTraceability() {
+        this.riFaTrans = angular.copy(this.assignGridData);
+    }
+
 }
 
 export default TraceableResultController;
