@@ -1,4 +1,4 @@
-// LINT_TAG 6214D5B3DB9CC4ABF383037132096CEA626EBD7B85ADA89C1D21BC94C4091D28
+// LINT_TAG A95CB729F39D1E94908BFCEE91AF213001C09EB75657DDE7FC99D5C6A4041C49
 /**
  * Base controller class
  */
@@ -1294,6 +1294,10 @@ class ComponentController {
                 $("#" + parentId).css("width", "100%").css("width", "-=240px");
             }
         })
+    }
+
+    parentRecordChanged(){
+        MYSCOPE.get(this).$broadcast('RECORD_CHANGED');
     }
 }
 //ComponentController.controller.$inject = [$timeout];

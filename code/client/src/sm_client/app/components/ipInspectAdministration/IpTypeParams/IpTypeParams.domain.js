@@ -1,4 +1,4 @@
-// LINT_TAG 5B7DDF1BAE5B74BBD04DCBAB7AED2085C49F1CE4870ED128A1395D028161498A
+// LINT_TAG C88755C0BE96EF00EB6D8140849D764E6C1F738FDBD0DD0275A09088F884FC6A
 'use strict';
 import $log from 'hlog';
 
@@ -60,6 +60,48 @@ class IpTypeParamsDomain {
             isEditable = false;
         }
         return isEditable;
+    }
+
+    removeHeadAndBodyTagsFromHTML ( memoText ) {
+        let htmlText = memoText;
+        $log.info( 'Original text :' + htmlText );
+        let wrapped = $( "<div>" + htmlText + "</div>" );
+        wrapped.find( "meta" ).remove();
+        wrapped.find( "title" ).remove();
+        memoText = wrapped.html();
+        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        return memoText;
+    }
+
+    getSaveIpTypeReqDto() {
+        this.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML( this.selectedListRow.commentsText );
+        this.selectedListRow.reportHeaderCommentsText = this.removeHeadAndBodyTagsFromHTML( this.selectedListRow.reportHeaderCommentsText );
+        this.selectedListRow.reportFooterCommentsText = this.removeHeadAndBodyTagsFromHTML( this.selectedListRow.reportFooterCommentsText );
+        let params = {
+            "ipTypeRecord":          this.selectedListRow,
+            "businessUnit":          this.selectedListRow.businessUnit,
+            "isCreating":           ( this.selectedListRow.ipTypePk != 0 && this.selectedListRow.ipTypePk > 0 ) ? false : true,
+            "isUpdating":             this.selectedListRow.ipTypePk > 0 ? true : false,
+            "isDeleting":             false,
+            "isReactivating":         false
+        };
+        return params;
+    }
+    
+    saveIpTypeCallback( savedIpType, newIpType ) {
+        this.ipType = savedIpType;
+        if ( !newIpType ) {
+            this.currentGridResults[this.currentIpTypeParamsRecordIndex] = savedIpType;
+        } else {
+            this.ipTypeParamsGridData.push( savedIpType );
+            this.currentIpTypeParamsRecordIndex = this.ipTypeParamsGridData.length - 1;
+        }
+        this.selectedListRow = savedIpType;
+        this.originalRecord = angular.copy(this.selectedListRow);
+        this.dataChanged = false
+        this.saveDataDisable = true;
+        this.isReactivating  = false;
+        this.deleteDisable  = false;
     }
 
     static factory () {

@@ -1,8 +1,9 @@
-// LINT_TAG F7021CCC88C3603551A45078D285DF4D495002BE5CF90E19B4FEFC41694B30BA
+// LINT_TAG 45FD54F68F198F343CFF6F245C82C690E7BDF025B2620D98E316160E49833161
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
 import GridController from '../../../grid/grid.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -998,6 +999,27 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     instTextEdited(){
         self.critRecord.isInstTextRevised = 'T';
         self.dataChanged();
+    }
+
+    toggleSpcCriteria(){
+        angular.element("#specCriteriaSpcCritModal").modal("show");
+    }
+
+    createSpcCriteria(){
+        this.critRecord.spcCritSn = -1;
+        this.dataChanged();
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownSn": fieldData,
+                "drilldownValue": "COM",
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
+            };
+            showInfoDrilldown(this, caption, params)
+        }
     }
 }
 

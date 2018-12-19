@@ -1,4 +1,4 @@
-// LINT_TAG E4592F4D592C2A0FD1DE7092D589948AD59ADD1097F494D39D1794FF859A3F31
+// LINT_TAG FB002345F24F0EBFC113CA252DC9243756D5DBEFF93F6FF6BDFE48CBEA9EA6F0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,6 +40,20 @@ class TraceableBOMController extends ComponentController {
         this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.domain.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
 
+        if(this.domain.snPwadmin == null){
+            let params = {
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit
+            }
+            this.traceableBOMService.getSnPwAdmin(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                   this.domain.snPwadmin = data.snPwadmin;
+                }
+            });
+        }
         
         if(!this.$state.previousState.name.includes("app.traceablebom")) {
             this.domain.clear();
@@ -455,7 +469,10 @@ class TraceableBOMController extends ComponentController {
     }
 
     loadUlMemoText (element) {
-        $(element).attr('contenteditable', !this.isScreenReadOnly && this.domain.newRecord);
+        $(element).attr('contenteditable', !this.isScreenReadOnly && 
+            this.domain.newRecord && 
+            this.domain.currentSelectedRecord);
+
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {

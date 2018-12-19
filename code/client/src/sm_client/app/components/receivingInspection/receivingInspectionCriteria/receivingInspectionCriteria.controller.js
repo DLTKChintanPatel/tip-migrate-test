@@ -1,4 +1,4 @@
-// LINT_TAG FA71726A26D62D300F24057AF2FECBB5CFF6122AA3DE2E6087347DA21EE19767
+// LINT_TAG D1DC28C4B65B45F43F2516959F25BA047FB4538AE83F7182237E9F6CCA17B7B5
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -75,8 +75,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         $scope.$on('SAVE_RECEIVING_INSPECTION_CHANGES', function () {
             let rows = [];
-            for (var i = 0; i < self.domain.RICriteriaListData.length; i++) {
-                if (self.domain.RICriteriaListData[i].critCode == self.domain.currentSelectedRICriteria.critCode) {
+            for (let i = 0; i < self.domain.RICriteriaListData.length; i++) {
+                if (self.domain.RICriteriaListData[i].riResultPk == self.domain.currentSelectedRICriteria.riResultPk) {
                     rows.push(self.domain.RICriteriaListData[i]);
                 }
             }
@@ -167,6 +167,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         ...riIdent,
                         ...data
                     };
+                    this.inspectionData.operationStati = !this.inspectionData.operationStati ? [] : this.inspectionData.operationStati;
+                    this.inspectionData.operationStati.push({
+                        statusCode: ''
+                    });
                     this.riToolUsageData = this.inspectionData.toolList;
                     this.RICriteriaGridConfig = this.getListGridConfig(this);
                 }
@@ -330,33 +334,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 }
                 if (col.dataField === 'operationStatus') {
                     col.lookup = {
-                        "dataSource": [{
-                                "key": 'COMP',
-                                "value": 'COMP'
-                            },
-                            {
-                                "key": 'FAIL',
-                                "value": 'FAIL'
-                            },
-                            {
-                                "key": 'HOLD',
-                                "value": 'HOLD'
-                            },
-                            {
-                                "key": 'INCOMP',
-                                "value": 'INCOMP'
-                            },
-                            {
-                                "key": 'SOURCE',
-                                "value": 'SOURCE'
-                            },
-                            {
-                                "key": '',
-                                "value": ''
-                            }
-                        ],
-                        "valueExpr": 'key',
-                        "displayExpr": 'value'
+                        "dataSource": self.inspectionData.operationStati,
+                        "valueExpr": 'statusCode',
+                        "displayExpr": 'statusCode'
                     };
                 }
             });
@@ -510,10 +490,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                 let futureRowIndex = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
                 if (futureRowIndex != this.domain.currentRICriteriaIndex) {
-                    if (this.domain.currentSelectedRICriteria.critCode != this.domain.RICriteriaListData[futureRowIndex].critCode) {
+                    if (this.domain.currentSelectedRICriteria.riResultPk != this.domain.RICriteriaListData[futureRowIndex].riResultPk) {
                         let rows = [];
                         for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
-                            if (this.domain.RICriteriaListData[i].critCode == this.domain.currentSelectedRICriteria.critCode) {
+                            if (this.domain.RICriteriaListData[i].riResultPk == this.domain.currentSelectedRICriteria.riResultPk) {
                                 rows.push(this.domain.RICriteriaListData[i]);
                             }
                         }
@@ -557,7 +537,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     processRIResultFields(field, value, e) {
         let self = this;
         for (let i = 0; i < self.domain.RICriteriaListData.length; i++) {
-            if (self.domain.RICriteriaListData[i].critCode == e.row.data.critCode) {
+            if (self.domain.RICriteriaListData[i].riResultPk == e.row.data.riResultPk) {
                 self.domain.RICriteriaListData[i][field] = value;
             }
         }
@@ -996,7 +976,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         //get total number of rows
         var critList = this.domain.RICriteriaListData.filter(c => {
-            return (c.critCode === newRow.critCode) && (c.critSn === newRow.critSn) && (c.critType === newRow.critType);
+            return (c.riResultPk === newRow.riResultPk) && (c.critSn === newRow.critSn) && (c.critType === newRow.critType);
         });
 
         var rowList = [];
@@ -1042,7 +1022,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         let numRows = this.getMeasurementQtyRows(selectedRow).numRows;
         let measurementRows = 0;
         this.domain.RICriteriaListData.forEach(c => {
-            if ((c.critCode === selectedRow.critCode) && (c.critSn === selectedRow.critSn) && (c.critType === selectedRow.critType)) {
+            if ((c.riResultPk === selectedRow.riResultPk) && (c.critSn === selectedRow.critSn) && (c.critType === selectedRow.critType)) {
                 measurementRows++;
             }
         });
@@ -1234,7 +1214,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     processResultsRemarks(rowData) {
         rowData.isTextRevised = true;
         let critList = this.domain.RICriteriaListData.filter(c => {
-            return (c.critCode === rowData.critCode) && (c.critSn === rowData.critSn) && (c.critType === rowData.critType);
+            return (c.riResultPk === rowData.riResultPk);
         });
         critList.forEach(e => {
             e.resultText = rowData.resultText;
@@ -1244,7 +1224,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     processInstructionsRemarks(rowData) {
         rowData.isTextRevised = true;
         let critList = this.domain.RICriteriaListData.filter(c => {
-            return (c.critCode === rowData.critCode) && (c.critSn === rowData.critSn) && (c.critType === rowData.critType);
+            return (c.riResultPk === rowData.riResultPk);
         });
         critList.forEach(e => {
             e.instructionsText = rowData.instructionsText;
@@ -1346,7 +1326,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     processResultsAttachment(rowData) {
         let critList = this.domain.RICriteriaListData.filter(c => {
-            return (c.critCode === rowData.critCode) && (c.critSn === rowData.critSn) && (c.critType === rowData.critType);
+            return (c.riResultPk === rowData.riResultPk);
         });
         critList.forEach(e => {
             e.resultAttachmentGrp = rowData.resultAttachmentGrp;
@@ -1552,7 +1532,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 if (self.domain.RICriteriaListData.length > 2) {
                     for (var i = 0; i <= self.domain.RICriteriaListData.length - 1; i++) {
                         for (var a = 1; a < self.domain.RICriteriaListData.length - 1; a++) {
-                            if (self.domain.RICriteriaListData[i].critCode == self.domain.RICriteriaListData[a].critCode) {
+                            if (self.domain.RICriteriaListData[i].riResultPk == self.domain.RICriteriaListData[a].riResultPk) {
                                 if (self.domain.RICriteriaListData[i].serialNum == self.domain.RICriteriaListData[a].serialNum && self.domain.RICriteriaListData[i].piece != self.domain.RICriteriaListData[a].piece) {
                                     self.riInspectInspectWarningData.push(self.domain.RICriteriaListData[i].serialNum);
                                 }
@@ -1742,7 +1722,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         if (data.measurementType == "V") {
             let dupRows = [];
             for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
-                if (this.domain.RICriteriaListData[i].critCode == data.critCode) {
+                if (this.domain.RICriteriaListData[i].riResultPk == data.riResultPk) {
                     dupRows.push(this.domain.RICriteriaListData[i]);
                 }
             }
@@ -1800,7 +1780,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         if (data.measurementType == "A") {
             let dupRows = [];
             for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
-                if (this.domain.RICriteriaListData[i].critCode == data.critCode) {
+                if (this.domain.RICriteriaListData[i].riResultPk == data.riResultPk) {
                     dupRows.push(this.domain.RICriteriaListData[i]);
                 }
             }
@@ -1853,7 +1833,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         }
 
         for (let c = 0; c < this.domain.RICriteriaListData.length; c++) {
-            if (this.domain.RICriteriaListData[c].critCode == data.critCode) {
+            if (this.domain.RICriteriaListData[c].riResultPk == data.riResultPk) {
                 this.domain.RICriteriaListData[c].passQty = data.passQty;
                 this.domain.RICriteriaListData[c].failQty = data.failQty;
             }

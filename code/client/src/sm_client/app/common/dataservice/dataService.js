@@ -1,4 +1,4 @@
-// LINT_TAG 9B8851476B9B0308199A76C3F11277AFAD5376D4650CDAA8134F42A0EA8790BC
+// LINT_TAG 3527FD3EDE57CA55CFAA35AF640604DC3575C408E452188EF40EB54E662E9E98
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5101,6 +5101,10 @@ class DataService {
 
     listSpcPoints(params) {
         return this.doPut('spc/listPoints', params);
+    }
+
+    riSpecificCriteriaQuery(params) {
+        return this.doPut('ri/specificCriteriaQuery', params);
     }
 
     static factory($q, $http, restService) {

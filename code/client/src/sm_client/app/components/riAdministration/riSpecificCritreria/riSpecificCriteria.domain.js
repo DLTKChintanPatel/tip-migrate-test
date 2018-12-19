@@ -1,3 +1,4 @@
+// LINT_TAG 3F598D9668276D7BFFB02650F2904EA9A96F8C2B251685585FDE06668840F52
 'use strict';
 import $log from 'hlog';
 
@@ -5,55 +6,55 @@ const SC = new WeakMap();
 class RiSpecificCriteriaDomain {
     constructor () {
         SC.set( this, {} );
-        // this.newQueryExecuted = false;
+        this.newQueryExecuted = false;
 
-        // this.createNewDisable = false;
-        // this.deleteDisable = false;
-        // this.saveDataDisable = false;
-        // this.recordCreationInProcess = false;
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        this.saveDataDisable = false;
+        this.recordCreationInProcess = false;
 
-        // this.mapSource = [];  
-        // this.criteriaGridData = []
-        // this.selectedListRow = null
-        // this.currentCritRecordIndex = 0
-        // this.currentRecordIndex = 0
-        // this.currentGridResults = []
-        // this.headerDisable = false
+        this.mapSource = [];  
+        this.criteriaGridData = []
+        this.selectedListRow = null
+        this.currentCritRecordIndex = 0
+        this.currentRecordIndex = 0
+        this.currentGridResults = []
+        this.headerDisable = false
 
-        // this.modifiedCritRecord = null
+        this.modifiedCritRecord = null
 
-        // this.ipSetup = null
+        this.ipSetup = null
 
-        // this.headerData = {}
-        // this.isFromSfeWorkIns = false
+        this.headerData = {}
+        this.isFromSfeWorkIns = false
 
-        // this.queryObject = {}
+        this.queryObject = {}
     }
 
-    // clear () {
-    //     this.mapSource = [];  
-    //     this.criteriaGridData = []
-    //     this.selectedListRow = null
-    //     this.currentCritRecordIndex = 0
-    //     this.currentRecordIndex = 0
-    //     this.currentGridResults = []
-    // }
+    clear () {
+        this.mapSource = [];  
+        this.criteriaGridData = []
+        this.selectedListRow = null
+        this.currentCritRecordIndex = 0
+        this.currentRecordIndex = 0
+        this.currentGridResults = []
+    }
 
-    // getSelectedListRow(){
-    //     return this.selectedListRow;
-    // }
+    getSelectedListRow(){
+        return this.selectedListRow;
+    }
 
-    // setSelectedListRow(selectedListRow){
-    //     this.selectedListRow = selectedListRow
-    // }
+    setSelectedListRow(selectedListRow){
+        this.selectedListRow = selectedListRow
+    }
 
-    // getCurrentGridResults(){
-    //     return this.currentGridResults;
-    // }
+    getCurrentGridResults(){
+        return this.currentGridResults;
+    }
 
-    // setCurrentGridResults(data){
-    //     this.currentGridResults = data
-    // }
+    setCurrentGridResults(data){
+        this.currentGridResults = data
+    }
 
     dumpToLog () {
         $log.info( 'riSpecificCriteriaDomain ', SC.get( this ) );

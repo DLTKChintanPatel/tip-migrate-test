@@ -1,4 +1,4 @@
-// LINT_TAG A0BCB055B98975AD28AE1EE9BA08AA96E733825E171B6AC31691252829230D48
+// LINT_TAG 705E658ED3245230524E411EB563380C31E7D043CA775AF7693736896ED4999E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -82,6 +82,7 @@ class IpTypeParamsController extends ComponentController {
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.resetFlags();
         this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        this.parentRecordChanged();
     }
 
     dataChanged(){
@@ -145,9 +146,9 @@ class IpTypeParamsController extends ComponentController {
 
     saveDataToDb (isDeleting) {
         $log.info( "saveDataToDb" );
-        this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText );
-        this.domain.selectedListRow.reportHeaderCommentsText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportHeaderCommentsText );
-        this.domain.selectedListRow.reportFooterCommentsText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportFooterCommentsText );
+        this.domain.selectedListRow.commentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText );
+        this.domain.selectedListRow.reportHeaderCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportHeaderCommentsText );
+        this.domain.selectedListRow.reportFooterCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportFooterCommentsText );
         let params = {
             "ipTypeRecord":          this.domain.selectedListRow,
             "businessUnit":          this.domain.selectedListRow.businessUnit,
@@ -194,17 +195,6 @@ class IpTypeParamsController extends ComponentController {
                 this.setRecord( data.data.ipTypeRecord);
             }
         } );
-    }
-
-    removeHeadAndBodyTagsFromHTML ( memoText ) {
-        let htmlText = memoText;
-        $log.info( 'Original text :' + htmlText );
-        let wrapped = $( "<div>" + htmlText + "</div>" );
-        wrapped.find( "meta" ).remove();
-        wrapped.find( "title" ).remove();
-        memoText = wrapped.html();
-        $log.info( 'Modified text with Head and Body removed :' + memoText );
-        return memoText;
     }
 
 

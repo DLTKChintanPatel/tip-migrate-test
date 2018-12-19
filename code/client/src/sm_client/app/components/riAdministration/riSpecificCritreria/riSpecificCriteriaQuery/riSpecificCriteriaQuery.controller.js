@@ -1,7 +1,7 @@
-// LINT_TAG 6D8667EF038D32664D08B6E1457252C5598EE0E501924A00362202C7F8DDBF5E
+// LINT_TAG C2E78C4B13D95632ADED79587A158BA01434F28E406EA9B4073762E47FC435FF
 'use strict';
 import $log from 'hlog';
-import SpecificCriteriaController from '../specificCriteria.controller';
+import SpecificCriteriaController from '../riSpecificCriteria.controller';
 import GridController from '../../../grid/grid.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
@@ -10,12 +10,12 @@ import { openCustomerFindForm } from '../../../common/customerFindForm/customerF
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
-    constructor(riSpecificCriteriaQueryService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('riSpecificCriteriaQuery', dataService, specificcriteriadomain,riSpecificCriteriaQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(riSpecificCriteriaQueryService, dataService, $state, rispecificcriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('riSpecificCriteriaQuery', dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
-        this.domain = specificcriteriadomain;
+        this.domain = rispecificcriteriadomain;
         this.riSpecificCriteriaQueryService = riSpecificCriteriaQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         if($stateParams && $stateParams.accessType){
@@ -107,18 +107,18 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
             dateApproved: this.domain.queryObject.dateApproved? this.dateToFrmtDate(this.domain.queryObject.dateApproved) : this.domain.queryObject.dateApproved,
             dateCompleted: this.domain.queryObject.dateCompleted? this.dateToFrmtDate(this.domain.queryObject.dateCompleted) : this.domain.queryObject.dateCompleted
         }
-        this.riSpecificCriteriaQueryService.getSpecificCriteriaList(params).then(data =>{
+        this.riSpecificCriteriaQueryService.getRiSpecificCriteriaList(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message;
                 angular.element("#specCriteriaQueryWarningModal").modal("show")
             }
             else{
                 this.domain.clear();
-                this.domain.criteriaGridData = data.ipCriteriaList;
+                this.domain.criteriaGridData = data.riSpecCritList;
                 this.domain.newQueryExecuted = true
                 this.domain.modifiedCritRecord = null;
                 // this.domain.clear();
-                this.$state.go( 'app.specificcriteria.specificcriterialist' );
+                this.$state.go( 'app.rispecificcriteria.rispecificcriterialist' );
             }
         })
     }

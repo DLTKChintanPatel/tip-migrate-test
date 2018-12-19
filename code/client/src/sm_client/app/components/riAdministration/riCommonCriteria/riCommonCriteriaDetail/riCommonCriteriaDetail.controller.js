@@ -1,9 +1,10 @@
-// LINT_TAG 9D8BE76E2EFC8AAA329027585D312D7C23278CF4932134D46DC1A3FB76F2C0D6
+// LINT_TAG 2D43CCCF23E7FFCC7503206EA6B460113D87CF0BD798C3B30B758AB3D1392A9E
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
 import GridController from '../../../grid/grid.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -904,6 +905,27 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.classificationCodeDesc =""
         this.skillLevelDesc=""
         this.inspectionLevelDesc = ""
+    }
+
+    toggleSpcCriteria(){
+        angular.element("#specCriteriaSpcCritModal").modal("show");
+    }
+
+    createSpcCriteria(){
+        this.domain.selectedListRow.spcCritSn = -1;
+        this.dataChanged();
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownSn": fieldData,
+                "drilldownValue": "COM",
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
+            };
+            showInfoDrilldown(this, caption, params)
+        }
     }
 
 }

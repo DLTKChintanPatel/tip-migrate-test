@@ -1,4 +1,4 @@
-// LINT_TAG C80EF5E282E59C7D7A863760326D7B82F2D6967D5556629E01589CC6B445E5B5
+// LINT_TAG E5ACB6C2ACB78EB81C01CAAB28B171A214FB3A6118A005340D63FF42E6FC8593
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -30,6 +30,8 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         this.traceableBOMLowerRelGenericName = this.enums.TRACEABLE_BOM_LOWER_REL_GRID_GENERIC_NAME;
         this.userData = this.dataService.getUser().getUserData();
         this.saveDeleteEnabled = true;
+
+        $('#ulCommentsMemo').attr('contenteditable', false);
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "traceableBOMLowerRel tip:logout" );
@@ -63,6 +65,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
     setRecord(record){
         this.domain.currentSelectedLowerRecord = record;
+        this.changeSelectedRow();
     }
 
     firstRecord() {

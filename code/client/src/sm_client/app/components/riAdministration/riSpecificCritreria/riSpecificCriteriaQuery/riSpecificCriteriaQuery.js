@@ -21,7 +21,7 @@ let riSpecificCriteriaQuery = angular.module('riSpecificCriteriaQuery', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.specificcriteria.rispecificcriteriaquery', {
+            .state('app.rispecificcriteria.rispecificcriteriaquery', {
                 url: '/rispecificcriteriaquery',
                 template: '<rispecificcriteriaquery></rispecificcriteriaquery>',
                 params: {

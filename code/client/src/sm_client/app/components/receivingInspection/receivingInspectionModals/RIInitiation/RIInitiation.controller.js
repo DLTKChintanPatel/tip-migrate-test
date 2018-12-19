@@ -1,4 +1,4 @@
-// LINT_TAG 67107BA34CE634652455991B1DB2660D8FF1E6D39E4181BC988334005FBD19F9
+// LINT_TAG CFE3203187607F1CAD8680BF48697F1D64C3F3783AF4ED464C843DB14D89BD9C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -32,7 +32,13 @@ class RIInitiationController extends ReceivingInspectionController {
         this.RIInitiationService = RIInitiationService;
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.modalHeader = 'Set Inspection Parameter';
+        this.modalHeader = '';
+        this.headerList = {
+            'F': 'FIRST_ARTICLE_INSPECTION_REQUIRED',
+            'L': 'STANDARD_LOT_INSPECTION',
+            'P': 'PERIODIC_INSPECTION',
+            'E': 'ENGINEERING_INSPECTION',
+        };
         let self = this;
         this.inspectionTypeList = ['F','L','P','E'];
         this.setInspectParams();
@@ -46,11 +52,6 @@ class RIInitiationController extends ReceivingInspectionController {
 
     clickOK() {
         this.domain.initiationData = angular.copy(this.inspectionParams);
-        if(this.domain.initiationData.reinspect === true) {
-            this.domain.initiationData.reinspect = "T";
-        } else {
-            this.domain.initiationData.reinspect = "F";
-        }
         this.parentscope[this.okfunction]();
     }
 
@@ -120,9 +121,10 @@ class RIInitiationController extends ReceivingInspectionController {
             location: this.domain.currentSelectedRI.location,
             supplier: this.domain.currentSelectedRI.supplier,
             siteCode: this.domain.currentSelectedRI.siteCode,
-            iitype: this.domain.currentSelectedRI.iitype,
+            iitype: this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : this.domain.riSetup.inspTypeDflt,
             reinspect: this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
         };
+        this.inspectionTypeChanged();
     }
 
     cancelChanges(){
@@ -250,13 +252,13 @@ class RIInitiationController extends ReceivingInspectionController {
                 "elementType": "dropdown",
                 "displayLabelID": "INSPECTION_TYPE",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": false,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "inspectionParams",
                 "maxlength": 255,
                 "bindValue": "iitype",
-                "ngChangeEventName": "",
+                "ngChangeEventName": "inspectionTypeChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
@@ -283,6 +285,10 @@ class RIInitiationController extends ReceivingInspectionController {
                 "isValidationIconVisible": false
             },
         ];
+    }
+
+    inspectionTypeChanged() {
+        this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
     }
 
     // find forms

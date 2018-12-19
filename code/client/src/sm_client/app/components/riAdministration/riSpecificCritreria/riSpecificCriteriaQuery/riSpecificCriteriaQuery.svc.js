@@ -1,3 +1,4 @@
+// LINT_TAG D804454C23A860D3757633A420607A918746A46E2B520F0A7C8B900F0FCE2FD
 'use strict';
 
 class riSpecificCriteriaQueryService {
@@ -6,7 +7,7 @@ class riSpecificCriteriaQueryService {
     }
 
     getRiSpecificCriteriaList(request){
-        return this.dataService.getRiSpecificCriteriaList(request).then(result => result.data);
+        return this.dataService.riSpecificCriteriaQuery(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

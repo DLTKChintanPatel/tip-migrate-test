@@ -1,4 +1,4 @@
-// LINT_TAG 6EAC93C504E1F422BF893A71727B09A6CB997B33098E29E189DB09E84588F25E
+// LINT_TAG C99FB4CFE612BF8CEF511CD40DFA366CF7CCAA334783E0B787371E89B1957D81
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -24,8 +24,7 @@ class DefaultController extends RiParametersController {
 
     loadOptions() {
         this.inspTypeDfltOptions = ['F', 'L', 'P', 'E'];
-        this.recOrPartPriorOptions = ['R', 'P']; // WR-VI-35484-0077.05
-        // Legacy has R,P,N for recOrPartPriorOptions. if the database has N value, then what should I show?
+        this.recOrPartPriorOptions = ['R', 'P', 'N'];
         this.sampMthdDfltOptions = angular.copy(this.domain.methodList.map(method => method.planCode));
         this.inspLevelDfltOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.sampMthdDflt)

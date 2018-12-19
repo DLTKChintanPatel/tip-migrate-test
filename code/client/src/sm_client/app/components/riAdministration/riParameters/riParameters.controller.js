@@ -1,4 +1,4 @@
-// LINT_TAG 2665DE38D3BFC3A0089A3346634D3D5176602C5CC072D71BBE2068E710EF0407
+// LINT_TAG 3832C013404C77B3B41626BFB2CE68C37DF72C153CBF52762C9F9ECFED2C2CCE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -17,6 +17,10 @@ class RiParametersController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage($timeout);
+        }
+
+        if (!this.$state.previousState.name.includes("app.riparameters")) {
+            this.domain.clear();
         }
 
         let self = this;
@@ -87,6 +91,8 @@ class RiParametersController extends ComponentController {
                     this.domain.revisionHistoryData = angular.copy(data.historyList);
                     this.domain.inspectionLevelList = data.inspectionLevelList;
                     this.domain.methodList = data.methodList;
+                    this.domain.operationStati = data.operationStati;
+                    this.dfltCritStatusOptions = this.domain.operationStati.map(row => row.statusCode);
                 }
             });
     }
@@ -267,7 +273,7 @@ class RiParametersController extends ComponentController {
             riDfltInspLevel: '',
             asPrcntQtyDflt: '',
             inspTypeDflt: 'L',
-            recOrPartPrior: 'R',
+            recOrPartPrior: '',
             dfltClearDay: '',
             defUnits: '',
             country: '',
@@ -295,7 +301,8 @@ class RiParametersController extends ComponentController {
             poInspRequiredValidate: 'N',
             lockInspectionRequired: 'F',
             gageValidate: 'O',
-            toolNumbersEntered: 'N'
+            toolNumbersEntered: 'N',
+            alwDtEntOnLot: 'F'
         }
         return defaultValue;
     }

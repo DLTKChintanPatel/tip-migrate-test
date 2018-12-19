@@ -1,4 +1,4 @@
-// LINT_TAG 654FF4A775C29F84A5520F76D716416A83AE1B05FCB9B38EE65914856ED3A06C
+// LINT_TAG 3DAFE6261EF7E5FCA0852035FDE0F0EB9FE54CB9D9FD706904A9338BFBD4FC4
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -32,6 +32,8 @@ class TraceableBOMUpperListController extends TraceableBOMController {
             store: this.domain.traceableBOMUpperListGridData.slice(),
             paginate: false
         })
+
+        $('#ulCommentsMemo').attr('contenteditable', this.domain.newRecord);
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "traceableBOMUpperList tip:logout" );

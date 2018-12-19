@@ -1,4 +1,4 @@
-// LINT_TAG 6FE343EE34B4AE5AE2827CD877015FE6ABFF0D4FE20F996ADE78914E75BEB2BB
+// LINT_TAG A63277D0B8F90C9B1BE211F8D6E6D1DCBEC52457918B5D716707121A6E09B01C
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -984,6 +984,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownSn": fieldData,
+                "drilldownValue": "SPEC",
                 "businessUnit": this.userData.businessUnit,
                 "drilldownType": type
             };

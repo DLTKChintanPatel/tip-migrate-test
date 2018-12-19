@@ -1,4 +1,4 @@
-// LINT_TAG 8F29F87FF11DC9B19BC2B876C3F88F099D943D61957A4F4FEDEBE75841F8EF87
+// LINT_TAG A6854C822DBF6DA420430042B3DF08EA82BFA648243EDA018069F27AAFD6D189
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -66,6 +66,7 @@ import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
+import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskCode/dmTaskCode';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
@@ -167,6 +168,7 @@ export default angular.module( 'app.components', [
     'app.amspecificcriteria',
     'app.riparameters',
     'app.ricommoncriteria',
+    'app.rispecificcriteria',
     'app.rimaintainlocbyinspection',
     'app.riprioritybyinspection',
      riPriorityByPartNumber.name,
