@@ -1,3 +1,4 @@
+// LINT_TAG 20E374191A1BCAE9BBC4CC2ADDF836FD616EC8F030851273DBB89F105210E6C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,14 +22,18 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Dhaivat
  */
 @Repository(value = "GSampleLevelsDAO")
-@Transactional
 public class GSampleLevelsDAO {
+    
     @Autowired
     private SessionFactory sessionFactory;
     
+    @Transactional
     public List<GSampleLevels> getInspectionLevelList(String businessUnit, String inspectionLevel, String inspLevelName) {
         Session session = sessionFactory.getCurrentSession();
-        
+        return getInspectionLevelList(session, businessUnit, inspectionLevel, inspLevelName);
+    }
+    
+    public List<GSampleLevels> getInspectionLevelList(Session session, String businessUnit, String inspectionLevel, String inspLevelName) {
         Criteria cr = session.createCriteria(GSampleLevels.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         if(!isNullorEmpty(inspectionLevel)){

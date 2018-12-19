@@ -1,4 +1,4 @@
-// LINT_TAG 6009DA22D7973336DF41C5127D100AAC1FEE156014F21485AA517A4579908C54
+// LINT_TAG AF4B923F6E37DA9E66801110E3B49902E7203602F160C54A963D726B2ED7C549
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChCca;
 import com.tiptech.tipqadatamodel.domain.ChClosure;
@@ -16,14 +17,18 @@ import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
+import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -128,8 +133,9 @@ public class ComplaintHandlingDAO extends BaseDAO {
                 builder.equal(root.get("chsn"), chsn),
                 builder.equal(root.get("businessUnit"), businessUnit)
         );
-        List<ChAppr> chComplaints = session.createQuery(criteria).getResultList();
-        return chComplaints;
+//        criteria.addOrder(Order.asc("asmntOrder"));
+        List<ChAppr> chApprovals = session.createQuery(criteria).getResultList();
+        return chApprovals;
     }
     
     public List<ChClosure> getChClosures(long chsn, String businessUnit) {
@@ -250,4 +256,31 @@ public class ComplaintHandlingDAO extends BaseDAO {
             throw e;
         }
     }
+    
+    public List<ChAging> getActionHistory(long chsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChAging> criteria = builder.createQuery(ChAging.class);
+        Root<ChAging> root = criteria.from(ChAging.class);
+        criteria.select(root).where(
+                builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit)
+        );
+//        criteria.orderBy(Order.asc("actionDate"));
+        List<ChAging> actionHistory = session.createQuery(criteria).getResultList();
+        return actionHistory;
+    }
+    
+    public List<ChType> getChTypesToCreate(List<String> chTypesToCreate, List<String> businessUnitList) throws Exception {
+        List<ChType> chTypes = null;
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChType.class);
+        cr.add(Restrictions.in("typeCode", chTypesToCreate));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.addOrder(Order.asc("typeCode"));
+        cr.addOrder(Order.asc("typeOrder"));
+        chTypes = cr.list();
+        return chTypes;
+    }
+    
 }
