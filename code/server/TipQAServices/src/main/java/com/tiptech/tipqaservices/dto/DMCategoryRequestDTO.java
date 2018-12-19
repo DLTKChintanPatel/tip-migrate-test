@@ -23,7 +23,7 @@ public class DMCategoryRequestDTO extends RequestDTO {
     private String appliesToDmViewer;
     private String rstatus;
     private boolean isDeleted;
-    private List<DmCatToAprovals> dmCatToApprovals;
+    private List<DmCatToAprovals> dmCatToAprovalsList;
 
     public long getDmCategoryPk() {
         return dmCategoryPk;
@@ -89,13 +89,15 @@ public class DMCategoryRequestDTO extends RequestDTO {
         this.isDeleted = isDeleted;
     }
 
-    public List<DmCatToAprovals> getDmCatToApprovals() {
-        return dmCatToApprovals;
+    public List<DmCatToAprovals> getDmCatToAprovalsList() {
+        return dmCatToAprovalsList;
     }
 
-    public void setDmCatToApprovals(List<DmCatToAprovals> dmCatToApprovals) {
-        this.dmCatToApprovals = dmCatToApprovals;
+    public void setDmCatToAprovalsList(List<DmCatToAprovals> dmCatToAprovalsList) {
+        this.dmCatToAprovalsList = dmCatToAprovalsList;
     }
+
+ 
     
     
     @Override
