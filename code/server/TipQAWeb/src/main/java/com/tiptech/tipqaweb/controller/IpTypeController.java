@@ -1,4 +1,4 @@
-// LINT_TAG 338F3799B9ECCF81C8FED0B282458B110F624652114BFE86EA04396879BFCE5
+// LINT_TAG 3AA334795A95AEB3CDE43F3E52DDB18FDCB9A8D751AB16CD8AD6B5A855D481C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,11 +35,11 @@ public class IpTypeController {
     
     @RequestMapping(value = "/ip/saveIpdateDeleteIpType", method = RequestMethod.PUT)
     public @ResponseBody
-    IpTypeSaveDeleteRequestDTO saveIpdateDeleteIpTypeRecord(@RequestBody IpTypeSaveDeleteRequestDTO aRequest) {
+    IpTypeSaveDeleteRequestDTO saveDeleteIpTypeRecord(@RequestBody IpTypeSaveDeleteRequestDTO aRequest) {
         IpTypeSaveDeleteRequestDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = ipTypeService.saveDeleteRiCommonCriteria(aRequest);
+                response = ipTypeService.saveDeleteIpTypeRecord(aRequest);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

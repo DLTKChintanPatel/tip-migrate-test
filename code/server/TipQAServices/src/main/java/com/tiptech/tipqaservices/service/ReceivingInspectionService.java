@@ -1,4 +1,4 @@
-// LINT_TAG 7C5A83C2B922A605895BBD01F9BB05AA6B3F1AD0FA89E32CC07BD1605A9060C5
+// LINT_TAG 643192613861CB51239AD0ECC6F47F41FC7656EEFFA4CB22EE8AFAB573767023
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
@@ -34,6 +35,8 @@ import com.tiptech.tipqadatamodel.domain.GSampleLetters;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
+import com.tiptech.tipqadatamodel.domain.RiFirstArticleTransact;
 import com.tiptech.tipqadatamodel.domain.RiMaintainLocByInspDTO;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
@@ -91,6 +94,8 @@ import com.tiptech.tipqaservices.dto.RICriteriaInsertRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.RIDeleteCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.RIFirstArticleRequestDTO;
+import com.tiptech.tipqaservices.dto.RIFirstArticleResponseDTO;
 import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.RIInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
@@ -217,6 +222,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private RiCriteriaDAO riCriteriaDAO;
+    
+    @Autowired
+    private RiFirstArticleDAO riFirstArticleDAO;
 
     @Autowired
     private RiSetupDAO riSetupDAO;
@@ -2714,8 +2722,13 @@ public class ReceivingInspectionService {
 
     }
 
+    @Transactional
     public RiSetupResponseDTO getRiSetup(BusinessUnitOnlyRequestDTO req) throws Exception {
-        RiSetupResponseDTO response = receivingDAO.getRiSetup(req.getBusinessUnit());
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        
+        RiSetupResponseDTO response = receivingDAO.getRiSetup(session, req.getBusinessUnit());
         if(response.getRiSetup() == null) {
             RiSetup riSetup = new RiSetup();
             response.setRiSetup(riSetup);
@@ -2723,8 +2736,9 @@ public class ReceivingInspectionService {
             setRiSetupDefaults(riSetup);
             setRiSetupRequired(riSetup);
         }
-        response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(req.getBusinessUnit(), "", ""));
-        response.setMethodList(gSamplePlanDAO.getSamplePlanList(req.getBusinessUnit(), "RI"));
+        response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(session, req.getBusinessUnit(), "", ""));
+        response.setMethodList(gSamplePlanDAO.getSamplePlanList(session, req.getBusinessUnit(), "RI"));
+        response.setOperationStati(gOperationStatusDAO.getOperationStatusList(session, buList, "RI"));
 
         return response;
     }
@@ -3358,6 +3372,54 @@ public class ReceivingInspectionService {
             
             response.setSuccess(true);
         }
+        return response;
+    }
+    
+    @Transactional
+    public RIFirstArticleResponseDTO getRiFirstArticle(RICriteriaAuxRequestDTO req) {
+        RIFirstArticleResponseDTO response = new RIFirstArticleResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        
+        RiFirstArticle fa = riFirstArticleDAO.getRiFirstArticle(session, req.getRisn(), buList);
+        if(fa != null) {
+            response.setRiFirstArticle(fa);
+            
+            List<RiFirstArticleTransact> tlist = riFirstArticleDAO.getRiFirstArticleTransacts(session, fa.getRiFirstArticleId(), fa.getBusinessUnit());
+            response.setRiFaTrans(tlist);
+        }
+        
+        return response;
+    }
+    
+    @Transactional
+    public RIFirstArticleResponseDTO saveRiFirstArticle(RIFirstArticleRequestDTO req) throws Throwable {
+        RIFirstArticleResponseDTO response = new RIFirstArticleResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        RiFirstArticle fa = req.getRiFirstArticle();
+        fa.setBusinessUnit(req.getBusinessUnit());
+        fa.setRisn(req.getRisn());
+        if(req.isScopeMemoChanged()) {
+            long mtsn = memosDAO.updateMemo(session, "RI", req.getScopeMemoText(), req.getBusinessUnit(), fa.getFaiScopeMtsn());
+            fa.setFaiScopeMtsn(mtsn);
+        }
+        fa = riFirstArticleDAO.saveRiFirstArticle(session, fa);
+        response.setRiFirstArticle(fa);
+        
+        List<RiFirstArticleTransact> tlist = req.getRiFaTrans();
+        if(tlist != null) {
+            for(RiFirstArticleTransact t : tlist) {
+                t.setRiFirstArticleId(fa.getRiFirstArticleId());
+                t.setBusinessUnit(fa.getBusinessUnit());
+            }
+            riFirstArticleDAO.saveRiFirstArticleTransacts(session, tlist);
+            response.setRiFaTrans(tlist);
+        }
+        
         return response;
     }
 

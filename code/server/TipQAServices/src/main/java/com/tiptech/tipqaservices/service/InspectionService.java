@@ -1,4 +1,4 @@
-// LINT_TAG 979A9C7D43A1C8620DD74B683C3D84657D3ED250C47A00126D622B3A087529DF
+// LINT_TAG 138203E5F596178A4C6BA200DEA2B6A3EDB008DB1E911A1F190FCDDA3FD05EBA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -783,7 +783,7 @@ public class InspectionService {
         String[] ignoreArray = new String[ignore.size()];
         ignoreArray = ignore.toArray( ignoreArray );
         
-        PropertyHelper.copyProperties( reqRec, ipRec, ignoreArray );
+        copyProperties( reqRec, ipRec, ignoreArray );
         
         
         List<String> procList = req.getProcessCodeList();
@@ -837,7 +837,7 @@ public class InspectionService {
         String[] ignoreArray = new String[ignore.size()];
         ignoreArray = ignore.toArray( ignoreArray );
         
-        PropertyHelper.copyProperties( req.getIpRec(), ipRecord, ignoreArray );
+        copyProperties( req.getIpRec(), ipRecord, ignoreArray );
         
         IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( ipRecord.getBusinessUnit() );
@@ -1321,7 +1321,7 @@ public class InspectionService {
         
         List<InspectionSaveCritDTO> critList = new ArrayList();
         InspectionCriteriaDTO dto = new InspectionCriteriaDTO();
-        PropertyHelper.copyProperties( inputInspectionCriteriaDTO, dto, PropertyHelper.getNullPropertyNames( inputInspectionCriteriaDTO ) );
+        copyProperties( inputInspectionCriteriaDTO, dto, PropertyHelper.getNullPropertyNames( inputInspectionCriteriaDTO ) );
         IpNumResult ipNumResult = null;
         // Blank Criteria
         if ( inputInspectionCriteriaDTO.getPreloadQtyType() != null ) {
@@ -1405,8 +1405,8 @@ public class InspectionService {
             throw new IllegalArgumentException( DebugUtility.objToString( ipNumResult, IpNumResult.class ) );
         }
         InspectionSaveCritDTO c = new InspectionSaveCritDTO();
-        PropertyHelper.copyProperties( dto, c, PropertyHelper.getNullPropertyNames( dto ) );
-        PropertyHelper.copyProperties( ipNumResult, c, PropertyHelper.getNullPropertyNames( ipNumResult ) );
+        copyProperties( dto, c, PropertyHelper.getNullPropertyNames( dto ) );
+        copyProperties( ipNumResult, c, PropertyHelper.getNullPropertyNames( ipNumResult ) );
         c.setRowOrder( ipNumResult.getDisplayNumber() );
         c.setSerialNumber( ipNumResult.getSerialNum() );
         return c;
@@ -1709,8 +1709,8 @@ public class InspectionService {
                         && inspectionCriteriaDTO.getCritType().equals( ipNumResult.getCritType() ) ) {
                     measurementWasFound = true;
                     InspectionCriteriaDTO inspectionCriteriaWithMeasurementDTO = new InspectionCriteriaDTO();
-                    PropertyHelper.copyProperties( inspectionCriteriaDTO, inspectionCriteriaWithMeasurementDTO, PropertyHelper.getNullPropertyNames( inspectionCriteriaDTO ) );
-                    PropertyHelper.copyProperties( ipNumResult, inspectionCriteriaWithMeasurementDTO, PropertyHelper.getNullPropertyNames( ipNumResult ) );
+                    copyProperties( inspectionCriteriaDTO, inspectionCriteriaWithMeasurementDTO, PropertyHelper.getNullPropertyNames( inspectionCriteriaDTO ) );
+                    copyProperties( ipNumResult, inspectionCriteriaWithMeasurementDTO, PropertyHelper.getNullPropertyNames( ipNumResult ) );
                     inspectionCriteriaWithMeasurementDTO.setSerialNumber( ipNumResult.getSerialNum() );
 
 //                    inspectionCriteriaWithMeasurementDTO.setRowOrder(ipNumResult.getDisplayNumber() == null ? rowOrder :ipNumResult.getDisplayNumber());
@@ -2130,7 +2130,7 @@ public class InspectionService {
             specificCriteriaDTOList = new ArrayList<>();
         }
         InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
-        PropertyHelper.copyProperties( ipCriteria, inspectionCriteriaDTO, PropertyHelper.getNullPropertyNames( ipCriteria ) );
+        copyProperties( ipCriteria, inspectionCriteriaDTO, PropertyHelper.getNullPropertyNames( ipCriteria ) );
         
         inspectionCriteriaDTO.setCritSN( ipCriteria.getCritSn() );
         
@@ -2217,7 +2217,7 @@ public class InspectionService {
         for ( IpCriteriaIntfc ipCriteriaIntfc : ipDefaultCriteriaList ) {
             InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
             
-            PropertyHelper.copyProperties( ipCriteriaIntfc, inspectionCriteriaDTO, PropertyHelper.getNullPropertyNames( ipCriteriaIntfc ) );
+            copyProperties( ipCriteriaIntfc, inspectionCriteriaDTO, PropertyHelper.getNullPropertyNames( ipCriteriaIntfc ) );
             
             inspectionCriteriaDTO.setCritSN( ipCriteriaIntfc.getCritSn() );
             inspectionCriteriaDTO.setOriginatingBusinessUnit( ipCriteriaIntfc.getBusinessUnit() );
@@ -2426,7 +2426,7 @@ public class InspectionService {
                 if ( ipRecord.getIpFirstRecptId() != null ) {
                     logger.debug( " ipRecord.getIpFirstRecptId: " + ipRecord.getIpFirstRecptId() );
                     IpFirstReceipt ifr = inspectionDAO.getIpFirstReceipt( ipRecord.getIpFirstRecptId(), null, ipRecord.getBusinessUnit() );
-                    PropertyHelper.copyProperties( ifr, fai );
+                    copyProperties( ifr, fai );
                 }
                 
                 logger.debug( "ipRecord.getIpsn: " + ipRecord.getIpsn() );
@@ -2926,7 +2926,7 @@ public class InspectionService {
         try {
             AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
             AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
-            PropertyHelper.copyProperties( attachmentTo, updateRequest, PropertyHelper.getNullPropertyNames( attachmentTo ) );
+            copyProperties( attachmentTo, updateRequest, PropertyHelper.getNullPropertyNames( attachmentTo ) );
             //updateRequest.setUpdateKind(UpdateKind.MoveGroup);
             /**
              * Moving the existing DM template attachments to a new attachment
@@ -2941,14 +2941,14 @@ public class InspectionService {
             for ( AttachmentResponseDTO attachmentFrom : attachmentsFrom ) {
                 
                 dto = new DMAttachmentRequestDTO();
-                PropertyHelper.copyProperties( attachmentFrom, dto, PropertyHelper.getNullPropertyNames( attachmentFrom ) );
+                copyProperties( attachmentFrom, dto, PropertyHelper.getNullPropertyNames( attachmentFrom ) );
                 dto.setModuleType( fromCopy.getModuleType() );
                 dto.setrStatus( fromCopy.getrStatus() );
                 dto.setMasterBusinessUnit( masterBusinessUnit );
                 dto.setLoginId( loginID );
                 //dto.setDm(attachmentFrom.getDmsn());
                 AttachmentResponseDTO attachment = attachmentsDAO.getDMAttachment( dto );
-                PropertyHelper.copyProperties( dto, updateRequest, PropertyHelper.getNullPropertyNames( dto ) );
+                copyProperties( dto, updateRequest, PropertyHelper.getNullPropertyNames( dto ) );
                 updateRequest.setAttachment( attachment.getAttachment() );
                 updateRequest.setUpdateKind( UpdateKind.Insert );
                 updateRequest.setModuleType( attachmentTo.getModuleType() );
@@ -3470,7 +3470,7 @@ public class InspectionService {
         }
 
         IpFirstReceipt rec = new IpFirstReceipt();
-        PropertyHelper.copyProperties( req, rec );
+        copyProperties( req, rec );
         
         // check for duplicate / required
         String errors = validateFirstReceipt( rec, warningsAccepted );
@@ -3489,7 +3489,7 @@ public class InspectionService {
         
         IpFirstReceipt newrec = inspectionDAO.getIpFirstReceipt( id, rec.getRevision(), rec.getBusinessUnit() );
         if ( newrec != null ) {
-            PropertyHelper.copyProperties( newrec, response );
+            copyProperties( newrec, response );
         }
         
         return response;
@@ -3506,7 +3506,7 @@ public class InspectionService {
             req.setDateCompleted(utilDAO.getDBCurrentDate());
         }
 
-        PropertyHelper.copyProperties( req, rec );
+        copyProperties( req, rec );
         
         // check for duplicate / required
         String errors = validateFirstReceipt( rec, warningsAccepted );
@@ -3540,7 +3540,7 @@ public class InspectionService {
         
         inspectionDAO.saveIpFirstReceipt ( rec );
         
-        PropertyHelper.copyProperties( rec, response );
+        copyProperties( rec, response );
         
         response.setWorkOrder( req.getWorkOrder() );
         response.setFactoryCode( req.getFactoryCode() );

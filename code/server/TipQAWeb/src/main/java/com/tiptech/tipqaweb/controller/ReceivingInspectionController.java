@@ -1,4 +1,4 @@
-// LINT_TAG 4AB9B9FF63D858D25AB47C87B4011F12F5286E097041AF33838ED7D5BB09C0EF
+// LINT_TAG EF2E1FAAF6F82CB899CC29B93529F22E0EC08D8C389B6CDA0C59883194ACF094
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -18,6 +18,8 @@ import com.tiptech.tipqaservices.dto.RICriteriaInsertRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.RIDeleteCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.RIFirstArticleRequestDTO;
+import com.tiptech.tipqaservices.dto.RIFirstArticleResponseDTO;
 import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.RIInspectSaveRequestDTO;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -468,6 +470,42 @@ public class ReceivingInspectionController {
                 response.setMessage("REQUEST_PARAMS_MISSING");
             }
         } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getRiFirstArticle", method = RequestMethod.PUT)
+    public RIFirstArticleResponseDTO getRiFirstArticle(@RequestBody RICriteriaAuxRequestDTO req) {
+        RIFirstArticleResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getRiFirstArticle(req);
+            } else if(req == null) {
+                response = new RIFirstArticleResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RIFirstArticleResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/saveRiFirstArticle", method = RequestMethod.PUT)
+    public RIFirstArticleResponseDTO saveRiFirstArticle(@RequestBody RIFirstArticleRequestDTO req) throws Throwable {
+        RIFirstArticleResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.saveRiFirstArticle(req);
+            } else if(req == null) {
+                response = new RIFirstArticleResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RIFirstArticleResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

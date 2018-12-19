@@ -1,6 +1,7 @@
-// LINT_TAG B27A4DF9E9F567574F3286E3DAC492D9AF71707FB8E2C0CAF04635C71FF4D0C0
+// LINT_TAG 8A89CA502FE371DB5A28D9F4BDBBC83F8CD4343343DF6D3D5F1C3A807F513924
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSampleLevels;
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -18,6 +19,7 @@ public class RiSetupResponseDTO extends BaseDTO {
 
     private List<GSampleLevels> inspectionLevelList;
     private List<GSamplePlans> methodList;
+    private List<GOperationStatus> operationStati;
 
     public RiSetupResponseDTO() {
     }
@@ -61,6 +63,14 @@ public class RiSetupResponseDTO extends BaseDTO {
 
     public void setMethodList(List<GSamplePlans> methodList) {
         this.methodList = methodList;
+    }
+
+    public List<GOperationStatus> getOperationStati() {
+        return operationStati;
+    }
+
+    public void setOperationStati(List<GOperationStatus> operationStati) {
+        this.operationStati = operationStati;
     }
 
 }

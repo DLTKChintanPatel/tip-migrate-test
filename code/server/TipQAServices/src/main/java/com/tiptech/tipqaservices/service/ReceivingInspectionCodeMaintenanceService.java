@@ -1,4 +1,4 @@
-// LINT_TAG EC5DFDB418FE8C95FBA8B0AC1DCB939CDDE5549D056F5FAAFB959B5315936131
+// LINT_TAG E98F39191D19CD7F2A9AF73CE0C87DA4ECF456C59EC977909E28274ED294D137
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
@@ -16,7 +17,9 @@ import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
+import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageResponse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -35,11 +38,16 @@ import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -91,6 +99,9 @@ public class ReceivingInspectionCodeMaintenanceService {
 //    @Autowired
 //    private UserInfo userInfo;
 //    
+    
+    @Autowired
+    private ValidationService validationService;
     
     @Autowired
     private RiCommCritDAO riCommCritDAO;
@@ -280,7 +291,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     public SaveDeleteRiSpecCritRequestDTO saveUpdateDeleteRiSpecCriteria(SaveDeleteRiSpecCritRequestDTO request) throws Exception {
 //        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        RiSetup riSetup = receivingDAO.getRiSetup( request.getBusinessUnit() ).getRiSetup();
+        RiSetup riSetup = riCriteriaDAO.getRiSetup( request.getBusinessUnit() );
         RiCriteria requestData = request.getCritRecord();
         RiCriteria riCriteria = null;
         long riCriteriaPk = 0;
@@ -328,15 +339,15 @@ public class ReceivingInspectionCodeMaintenanceService {
             // TODO: Validate the data based on requirements
             org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria, PropertyHelper.getNullPropertyNames(requestData));
             
-//            if ( request.isIsCreating() ) {
-//                // perform validations
-//                String message = validateIpCriteria( ipCriteria, ipSetup, true, request.getUserAcceptedWarnings() );
-//                if ( StringUtils.isNotEmpty( message ) ) {
-//                    request.setMessage( message );
-//                    return request;
-//                }
-//            }
-//            this.initializeOrUpdateIpCrit(request, ipCriteria, ipSetup);
+            if ( request.isIsCreating() ) {
+                // perform validations
+                String message = validateRiCriteria( riCriteria, true, request.getUserAcceptedWarnings() );
+                if ( StringUtils.isNotEmpty( message ) ) {
+                    request.setMessage( message );
+                    return request;
+                }
+            }
+           this.initializeOrUpdateRiCrit(request, riCriteria, riSetup);
             if(riCriteriaPk != 0){
                 riCriteria.setRiCriteriaPk(riCriteriaPk);
             }
@@ -346,6 +357,18 @@ public class ReceivingInspectionCodeMaintenanceService {
                 riCriteria.setInstMtsn(instMtsn);
             }
            
+            //add spc critieria 
+            if(riCriteria.getSpcCritSn() == -1) {
+                SpcCriteria spcCriteria = new SpcCriteria();
+                String[] excluded = {"spcCriteriaPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
+                copyProperties(riCriteria, spcCriteria, excluded);
+                if(riCriteria.getCritRev() != null){
+                    spcCriteria.setCritRev(riCriteria.getCritRev()); 
+                 } else {
+                     spcCriteria.setCritRev(1); 
+                 }
+                riCriteria.setSpcCritSn(spcService.createIpSpcCritieria(spcCriteria));
+            }
             
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());
             riCriteria.setWhoModified(userInfo.getLoginId());
@@ -367,6 +390,52 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
         
         return request;   
+    }
+    
+    private String validateRiCriteria( RiCriteria rec, boolean isCreate, List<String> warningsAccepted ) throws Exception {
+        ResultAndMessage resultPair;
+        Map<String, String[]> fails = new HashMap();
+        String businessUnit = rec.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList( businessUnit );
+        if ( warningsAccepted == null ) {
+            warningsAccepted = new ArrayList<>();
+        }
+        
+        if ( isCreate ) {
+        
+            ValidationType validationType = ValidationType.fromString( "T" );
+            resultPair = validationService.validateSupplier( rec.getSupplier(), businessUnit, validationType);
+            addThisFailure( fails, resultPair, validationType, "supplier", warningsAccepted );
+        
+        }
+        
+        if ( isCreate ) {
+        
+            ValidationType validationType = ValidationType.fromString( "T" );
+            resultPair = validationService.validateManufacturer( rec.getManufacturer(), buList, validationType);
+            addThisFailure( fails, resultPair, validationType, "supplier", warningsAccepted );
+        
+        }
+
+        String tempMessage = "";
+        if ( fails.size() > 0 ) {
+            tempMessage = new ObjectMapper().writeValueAsString( fails );
+        }
+
+        return tempMessage.trim();
+        
+    }
+    
+    private void initializeOrUpdateRiCrit(SaveDeleteRiSpecCritRequestDTO request, RiCriteria riCriteria, RiSetup ipSetup) {
+        if (request.isIsCreating() && !isNullorEmpty(ipSetup.getSubstPartRev())) {
+            String dfltKeyValue = ipSetup.getSubstPartRev();
+            if (isNullorEmpty(riCriteria.getPartRevision())) {
+                riCriteria.setPartRevision(dfltKeyValue);
+            }
+        }
+        else if (request.isIsCreating() && isNullorEmpty(ipSetup.getSubstPartRev()) && isNullorEmpty(riCriteria.getPartRevision())) {
+            riCriteria.setPartRevision("N/A");
+        }
     }
     
     public RiSpecCritUsageResponseListDTO getRiSpecCriteriaUsageList(CriteriaBaseRequestDTO request){
@@ -423,6 +492,21 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
         return response;
         
+    }
+    
+    private void addThisFailure ( Map<String, String[]> fails, ResultAndMessage resultPair, ValidationType validationType, String name, List<String> warningsAccepted ) {
+        
+        boolean fail = !resultPair.isSuccessful;
+        
+        if ( validationType == ValidationType.Lookup ) {
+            fail = fail && !warningsAccepted.contains( name );
+        }
+        
+        String[] pair = { validationType.getText(), resultPair.getMessage() };
+        
+        if ( fail ) {
+            fails.put( name, pair );
+        }
     }
     
 }
