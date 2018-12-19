@@ -1,9 +1,10 @@
-// LINT_TAG 9F2BA5A6D885D0BB0EADEEC14B9C215A6E9A94AF0C6E655156D4023F5E4DB1FF
+// LINT_TAG 9061CA4F3758A99DB4CCB48E00EC20E0B89E7EF26B4321E341CD82DD188BAC13
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
 import GridController from '../../../grid/grid.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -62,23 +63,23 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
 
-        // this.initAttachmentBars();
-        // this.loadDescriptionListsData().then( ()=>{
-        //     this.isDataModified = false
-        //     this.loadDataOnScreen();
-        // } );
+        this.initAttachmentBars();
+        this.loadDescriptionListsData().then( ()=>{
+            this.isDataModified = false
+            this.loadDataOnScreen();
+        } );
 
         this.rispecificcriteriadomain.createNewDisable = false
         this.rispecificcriteriadomain.deleteDisable = false
 
-        $('#instructionsMemo').on("DOMSubtreeModified",function(){
-            console.log("DOMSubtreeModified: instructionsMemo")
-            if(!self.dataLoading){
-                self.critRecord.isInstTextRevised = 'T';
-                self.critRecord.instText = $( "#instructionsMemo" ).html();
-                self.dataChanged();
-            }
-        } );
+        // $('#instructionsMemo').on("DOMSubtreeModified",function(){
+        //     console.log("DOMSubtreeModified: instructionsMemo")
+        //     if(!self.dataLoading){
+        //         self.critRecord.isInstTextRevised = 'T';
+        //         self.critRecord.instText = $( "#instructionsMemo" ).html();
+        //         self.dataChanged();
+        //     }
+        // } );
 
         $('#frequency').on('input', function () {
             var value = $(this).val();
@@ -116,7 +117,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     initAttachmentBars () {
         this.dmTemplateAttachmentSettings = {
             "isViewOnly":          false,
-            "moduleType":          "IP",
+            "moduleType":          "RI",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -129,7 +130,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
         this.visibleAttachmentSettings ={
             "isViewOnly":          false,
-            "moduleType":          "IP",
+            "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -143,7 +144,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
         this.instructionAttachSettings = {
             "isViewOnly":          false,
-            "moduleType":          "IP",
+            "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -192,7 +193,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.loadInstructionMemoText();
             }
             else{
-                $("#instructionsMemo").html(this.critRecord.instText);
+               // $("#instructionsMemo").html(this.critRecord.instText);
             }
             this.updateHeaderInfo(this.critRecord)
         }
@@ -508,7 +509,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
-            "moduleType":   "IP",
+            "moduleType":   "RI",
             "rStatus":      "A",
             "mtsn":         this.critRecord.instMtsn,
             "businessUnit": this.critRecord.businessUnit
@@ -520,18 +521,20 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.instructionMemoText = data.memoHtml;
                             this.dataLoading = true;
-                            $("#instructionsMemo").html(this.instructionMemoText);
+                            //$("#instructionsMemo").html(this.instructionMemoText);
                             this.critRecord.instText = this.instructionMemoText
                         }
                         else{
-                            $("#instructionsMemo").html("");
+                            //$("#instructionsMemo").html("");
+                            this.critRecord.instText = "";
                         }
                         this.dataLoading = false;
                         deferred.resolve();
                     });
             }
             else{
-                $("#instructionsMemo").html("");
+                //$("#instructionsMemo").html("");
+                this.critRecord.instText = "";
                 deferred.resolve();
             }
 
@@ -699,7 +702,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if(isFromCopyHeader){
             this.copyHeaderFromCurrentRecord();
         }
-        $( "#instructionsMemo" ).html( "" );
+        //$( "#instructionsMemo" ).html( "" );
+        this.critRecord.instText = "";
         this.emptyDescriptionFields();
         this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
@@ -942,6 +946,32 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             partNumber = (this.workinstructiondomain.workInstructions.header && this.workinstructiondomain.workInstructions.header.partNumber)?  this.workinstructiondomain.workInstructions.header.partNumber : partNumber;
         }
         return partNumber;
+    }
+
+    toggleSpcCriteria(){
+        angular.element("#specCriteriaSpcCritModal").modal("show");
+    }
+
+    createSpcCriteria(){
+        this.critRecord.spcCritSn = -1;
+        this.dataChanged();
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownSn": fieldData,
+                "drilldownValue": "SPEC",
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
+            };
+            showInfoDrilldown(this, caption, params)
+        }
+    }
+
+    instTextEdited(){
+        this.critRecord.isInstTextRevised = 'T';
+        this.dataChanged();
     }
 
 }
