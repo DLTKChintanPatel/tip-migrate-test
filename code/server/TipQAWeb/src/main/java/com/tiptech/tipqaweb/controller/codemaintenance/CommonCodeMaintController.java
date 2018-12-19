@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalCriteriahstRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCritHistRequestDTO;
@@ -158,6 +159,8 @@ import com.tiptech.tipqaservices.dto.GProjectProgramRelResponseListDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtCalCriteriahstResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCalCriteriahstResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
@@ -1850,7 +1853,7 @@ public class CommonCodeMaintController {
         return response;
     }
    
-    @RequestMapping(value = "/cm/saveOrUpdateCommonRelation", method = RequestMethod.PUT)
+    /*@RequestMapping(value = "/cm/saveOrUpdateCommonRelation", method = RequestMethod.PUT)
     public GtCommToCritResponseDTO  saveOrUpdateCommonRelation(@RequestBody GtCommToCritRequestDTO request) {
         GtCommToCritResponseDTO response = null;
         try {
@@ -1863,7 +1866,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+    */
     @RequestMapping(value = "/cm/getSpecificCalibration", method = RequestMethod.PUT)
     public GtCalCriteriaSpecificCalibrationResponseListDTO getSpecificCalibration(@RequestBody GtCalCriteriaSpecificCalibrationRequestDTO req) {
          GtCalCriteriaSpecificCalibrationResponseListDTO response = null;
@@ -1924,10 +1927,10 @@ public class CommonCodeMaintController {
         return responseDTO ;
     }
      @RequestMapping(value = "/cm/saveOrUpdateProceduretoCommonRelation", method = RequestMethod.PUT)
-    public GtCommToCritResponseListDTO saveandUpdate(@RequestBody GtCommToCritRequestListDTO req){
+    public GtCommToCritResponseListDTO saveOrUpdateProceduretoCommonRelation(@RequestBody GtCommToCritRequestListDTO req){
         GtCommToCritResponseListDTO response = null;
         try{
-          response =   commonCodeMaintService.saveOrUpdateProceduretoCommonRelation(req);
+          response =   commonCodeMaintService.saveAndUpdateProceduretoCommonRelation(req);
         }catch(Exception e){
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
@@ -1983,8 +1986,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
-    @RequestMapping(value = "/cm/getGtType", method = RequestMethod.PUT)
+@RequestMapping(value = "/cm/getGtType", method = RequestMethod.PUT)
     public GtTypeResponseListDTO getGtType(@RequestBody GtTypeRequestDTO req) {
         GtTypeResponseListDTO response = null;
         try {
@@ -2000,7 +2002,34 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+ @RequestMapping(value = "/cm/getSpecificCalibrationHist", method = RequestMethod.PUT) public GtCalCriteriahstResponseListDTO getGtCalCriteriahst(@RequestBody GtCalCriteriahstRequestDTO req) {
+        GtCalCriteriahstResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getGtCalCriteriahst(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtCalCriteriahstResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+        @RequestMapping(value = "/cm/saveOrUpdateGtCalCriteriahst", method = RequestMethod.PUT)
+    public GtCalCriteriahstResponseDTO saveorUpdateGtCalCriteriahst(@RequestBody GtCalCriteriahstRequestDTO req) {
+            GtCalCriteriahstResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveorUpdateGtCalCriteriahst(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCalCriteriahstResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     @RequestMapping(value = "/cm/updateSaveGtType", method = RequestMethod.PUT)
     public GtTypeResponseDTO saveOrUpdateGtType(@RequestBody GtTypeRequestDTO request) {
         GtTypeResponseDTO response = null;
