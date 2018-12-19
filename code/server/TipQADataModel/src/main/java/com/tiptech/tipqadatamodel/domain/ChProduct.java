@@ -1,4 +1,4 @@
-// LINT_TAG 25E250563275718018207D4650DB08995AB417F50625EE1151C10BBDA7D04323
+// LINT_TAG 72820AFC0053286D4018FF2B6C3B20A69665BA650A60C8658CD5C6A0CE3E3445
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -42,6 +42,7 @@ public class ChProduct  extends DomainBase {
      private String workSupervisor;
      private String workOrder;
      private String locateCode;
+     private String commentsText;
 
     public ChProduct() {
     }
@@ -303,7 +304,13 @@ public class ChProduct  extends DomainBase {
         this.locateCode = locateCode;
     }
 
+    public String getCommentsText() {
+        return commentsText;
+    }
 
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
+    }
 
 
 }
