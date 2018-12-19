@@ -13,21 +13,18 @@ import java.util.List;
  * @author CSD5596
  */
 public class GtCalCriteriaSpecificCalibrationResponseListDTO extends BaseDTO{
-    private List <GtCalCriteriaSpecificCalibrationResponseDTO> getSpecificCalibration;
+    private List <GtCalCriteriaSpecificCalibrationResponseDTO> gtSpecificCalibration;
 
-    /**
-     * @return the getSpecificCalibration
-     */
-    public List <GtCalCriteriaSpecificCalibrationResponseDTO> getGetSpecificCalibration() {
-        return getSpecificCalibration;
+    public List<GtCalCriteriaSpecificCalibrationResponseDTO> getGtSpecificCalibration() {
+        return gtSpecificCalibration;
     }
 
-    /**
-     * @param getSpecificCalibration the getSpecificCalibration to set
-     */
-    public void setGetSpecificCalibration(List <GtCalCriteriaSpecificCalibrationResponseDTO> getSpecificCalibration) {
-        this.getSpecificCalibration = getSpecificCalibration;
+    public void setGtSpecificCalibration(List<GtCalCriteriaSpecificCalibrationResponseDTO> gtSpecificCalibration) {
+        this.gtSpecificCalibration = gtSpecificCalibration;
     }
+
+   
+    
     
     
     
