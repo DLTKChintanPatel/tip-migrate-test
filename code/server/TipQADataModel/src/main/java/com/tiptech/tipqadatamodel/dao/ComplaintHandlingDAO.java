@@ -1,4 +1,4 @@
-// LINT_TAG 96F15B171278E456781ADC8299C5C5AFF0635764DFF7F774774BFA65652075B8
+// LINT_TAG ECB5BE82F6FEADF2ED029C3009BC6A650EFECD129FB55E1D528707C00F7443E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,25 +11,24 @@ import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChCca;
 import com.tiptech.tipqadatamodel.domain.ChClosure;
-import com.tiptech.tipqadatamodel.domain.ChComplaint;
 import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
+import com.tiptech.tipqadatamodel.domain.ChComplaint;
+import com.tiptech.tipqadatamodel.domain.ChComplaintAudit;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
+import com.tiptech.tipqadatamodel.domain.ChProductAudit;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
-import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,6 +36,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class ComplaintHandlingDAO extends BaseDAO {
     
+    @Autowired
+    private MemosDAO memosDAO;
     
     public ChIdentification getChRecord(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -271,16 +272,94 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return actionHistory;
     }
     
-    public List<ChType> getChTypesToCreate(List<String> chTypesToCreate, List<String> businessUnitList) throws Exception {
-        List<ChType> chTypes = null;
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChType.class);
-        cr.add(Restrictions.in("typeCode", chTypesToCreate));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.addOrder(Order.asc("typeCode"));
-        cr.addOrder(Order.asc("typeOrder"));
-        chTypes = cr.list();
-        return chTypes;
+    public void saveChProduct(ChProduct chProduct, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChProduct(chProduct, memoText, true);
+    }
+
+    public void updateChProduct(ChProduct chProduct, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChProduct(chProduct, memoText, false);
+    }
+
+    private void writeChProduct(ChProduct chProduct, String memoText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        ChProductAudit chProductHist = new ChProductAudit();
+
+        try {
+            long tempMtsn;
+            long mtsn;
+
+            tempMtsn = (chProduct.getProductMtsn()== null) ? 0 : chProduct.getProductMtsn();
+            if("T".equals(chProduct.getIsTextRevised())) {
+                mtsn = memosDAO.updateMemo("CH", memoText, chProduct.getBusinessUnit(), tempMtsn);
+            } else {
+                mtsn = tempMtsn;
+            }
+            chProduct.setProductMtsn(mtsn);
+
+            if(isNewRecord) {
+                session.save(chProduct);
+            } else {
+                session.update(chProduct);
+            }
+
+            BeanUtils.copyProperties(chProduct, chProductHist);
+            session.save(chProductHist);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
     }
     
+    public void saveChComplaint(ChComplaint chComplaint, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChComplaint(chComplaint, memoText, true);
+    }
+
+    public void updateChComplaint(ChComplaint chComplaint, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChComplaint(chComplaint, memoText, false);
+    }
+
+    private void writeChComplaint(ChComplaint chComplaint, String memoText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        ChComplaintAudit chComplaintHist = new ChComplaintAudit();
+
+        try {
+            long tempMtsn;
+            long mtsn;
+
+            tempMtsn = (chComplaint.getEventProbMtsn()== null) ? 0 : chComplaint.getEventProbMtsn();
+            if("T".equals(chComplaint.getIsTextRevised())) {
+                mtsn = memosDAO.updateMemo("CH", memoText, chComplaint.getBusinessUnit(), tempMtsn);
+            } else {
+                mtsn = tempMtsn;
+            }
+            chComplaint.setEventProbMtsn(mtsn);
+
+            if(isNewRecord) {
+                session.save(chComplaint);
+            } else {
+                session.update(chComplaint);
+            }
+
+            BeanUtils.copyProperties(chComplaint, chComplaintHist);
+            session.save(chComplaintHist);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+
 }
