@@ -1,4 +1,4 @@
-// LINT_TAG AB8972261D8346F636CFD9B41EC51ECD4860761017B18B03A0B9CF78EEAEFE8C
+// LINT_TAG 7E735CB2CD2C6ABF68B4EDBA18A6FF3CD2EED8D0E2631E22DDD1D95EA58F86F2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -91,6 +91,8 @@ class RiParametersController extends ComponentController {
                     this.domain.revisionHistoryData = angular.copy(data.historyList);
                     this.domain.inspectionLevelList = data.inspectionLevelList;
                     this.domain.methodList = data.methodList;
+                    this.domain.operationStati = data.operationStati;
+                    this.dfltCritStatusOptions = this.domain.operationStati.map(row => row.statusCode);
                 }
             });
     }
@@ -299,7 +301,8 @@ class RiParametersController extends ComponentController {
             poInspRequiredValidate: 'N',
             lockInspectionRequired: 'F',
             gageValidate: 'O',
-            toolNumbersEntered: 'N'
+            toolNumbersEntered: 'N',
+            alwDtEntOnLot: 'F'
         }
         return defaultValue;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 32FA91282047EDF1C9000D099EA627EFAC6ACD938C2DA2CAA3435CD6533B3F64
+// LINT_TAG 4E0ED324A43D4C5ED4137811A157BF52B272F681EC0D054E89BCD97BD38E3001
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -30,7 +30,9 @@ class CriteriaController extends RiParametersController {
         this.reqPassFailOptions = ['N', 'M', 'P'];
         this.alwPfEdAftMeasOptions = ['N', 'M', 'P'];
         this.useSupOrPnCertOptions = ['S', 'P', 'B'];
-        this.dfltCritStatusOptions = ['COMP', 'FAIL', 'HOLD', 'INCOMP', 'SOURCE'];
+        if (!this.objectIsEmpty(this.domain.operationStati)) {
+            this.dfltCritStatusOptions = this.domain.operationStati.map(row => row.statusCode);
+        }
         this.specGrpOrdOptions = [1, 2, 3, 4];
         this.commGrpOrdOptions = [1, 2, 3, 4];
         this.pgrpGrpOrdOptions = [1, 2, 3, 4];

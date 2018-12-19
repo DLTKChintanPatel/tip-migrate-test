@@ -1,4 +1,4 @@
-// LINT_TAG F9632EDE0A97874D2D6694C33F1D241CD50C21A4BC1642D798C7BD064A1B6C63
+// LINT_TAG 483F70465FCCBDCAC864D1D851BB138D5BF97EE03088EC7DA56BD0FCE0D31D04
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -115,7 +115,7 @@ class RIInitiationController extends ReceivingInspectionController {
             location: this.domain.currentSelectedRI.location,
             supplier: this.domain.currentSelectedRI.supplier,
             siteCode: this.domain.currentSelectedRI.siteCode,
-            iitype: this.domain.currentSelectedRI.iitype,
+            iitype: this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : this.domain.riSetup.inspTypeDflt,
             reinspect: this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
         };
     }
