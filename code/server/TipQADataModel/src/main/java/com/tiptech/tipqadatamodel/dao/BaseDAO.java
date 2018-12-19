@@ -1,4 +1,4 @@
-// LINT_TAG 84DDF17C4BE9827E85CD28429C87BD1EA5934826F8E4A1041BB6C6C4DF062C30
+// LINT_TAG 87DF1B01D478CB7E5C1864252455426B914E8CF1444F61D9326791F5AB0F1B32
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
@@ -59,7 +59,7 @@ public class BaseDAO {
         return isSuccess;
     }
     
-    public boolean deleteObject(Object object) throws Exception {
+    public boolean deleteObject(Object object) {
         Transaction tx = null;
         boolean success = true;
         Session session = sessionFactory.openSession();
@@ -70,12 +70,11 @@ public class BaseDAO {
             tx.commit();
             session.close();
             success = true;
-        } catch (IllegalArgumentException e) {
+        } catch (Exception e) {
             tx.rollback();
             success = false;
             session.close();
-            Exception exception = new Exception(e);
-            throw exception;
+            throw e;
         } finally {
             session.close();
         }

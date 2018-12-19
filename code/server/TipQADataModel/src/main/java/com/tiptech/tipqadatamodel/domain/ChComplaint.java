@@ -1,4 +1,4 @@
-// LINT_TAG 6C6A7C328E355973058005C9C20DFCDB19FF109FFA3E8C1EF483782FB13762AE
+// LINT_TAG 96A7510F6B5B12A1B09A6F9D45D88117A3CF0EBEF162FD9705E05C4E4331EDAF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -32,6 +32,7 @@ public class ChComplaint  extends DomainBase {
      private BigDecimal lineQty;
      private Long chLetterOrd;
      private String isLetterDeleted;
+     private String eventProblemDescription;
 
     public ChComplaint() {
     }
@@ -214,8 +215,13 @@ public class ChComplaint  extends DomainBase {
         this.isLetterDeleted = isLetterDeleted;
     }
 
+    public String getEventProblemDescription() {
+        return eventProblemDescription;
+    }
 
-
+    public void setEventProblemDescription(String eventProblemDescription) {
+        this.eventProblemDescription = eventProblemDescription;
+    }
 
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG E7B6F0BBA02A8F52828701853EA11B6870B42FE616CC201F79E3963F80ADB1F2
+// LINT_TAG ECCCA794FB47269435C94EEF3FB05BEE4B8A9C326464728718C1CBDA875A4B5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
@@ -37,7 +38,7 @@ public class ComplaintHandlingController {
     final static Logger logger = LogManager.getLogger(NonconformanceController.class);
     
     @Autowired
-    private ComplaintHandlingService complaintHnadlingService;
+    private ComplaintHandlingService complaintHandlingService;
     
     @Autowired
     private RecordLockingService recordLockingService;
@@ -48,7 +49,7 @@ public class ComplaintHandlingController {
         ChCreateAndUpdateRequestDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = complaintHnadlingService.createOrUpdateCh(req);
+                response = complaintHandlingService.createOrUpdateCh(req);
             }
         } catch (Exception e) {
             response = new ChCreateAndUpdateRequestDTO();
@@ -63,7 +64,7 @@ public class ComplaintHandlingController {
         ChPwadminResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = complaintHnadlingService.getPwadmin(req);
+                response = complaintHandlingService.getPwadmin(req);
             }
         } catch (Exception e) {
             response = new ChPwadminResponseDTO();
@@ -78,7 +79,7 @@ public class ComplaintHandlingController {
         ComplaintHandlingDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = complaintHnadlingService.getChRecord(aRequest);
+                response = complaintHandlingService.getChRecord(aRequest);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -126,7 +127,7 @@ public class ComplaintHandlingController {
         ChApprovalsListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = complaintHnadlingService.getChApprovals(req);
+                response = complaintHandlingService.getChApprovals(req);
             }
         } catch (Exception e) {
             response = new ChApprovalsListResponseDTO();
@@ -141,7 +142,7 @@ public class ComplaintHandlingController {
         ChActionHistoryResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = complaintHnadlingService.getChActionHistoryList(req);
+                response = complaintHandlingService.getChActionHistoryList(req);
             }
         } catch (Exception e) {
             response = new ChActionHistoryResponseDTO();
@@ -156,10 +157,26 @@ public class ComplaintHandlingController {
         ChTypeListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = complaintHnadlingService.getChTypesToCreate(req);
+                response = complaintHandlingService.getChTypesToCreate(req);
             }
         } catch (Exception e) {
             response = new ChTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/saveProductComplaint", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChProductComplaintListDTO saveDescripancyForNc(@RequestBody ChProductComplaintListDTO req) {
+        ChProductComplaintListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.saveChProductComplaint(req);
+            }
+        } catch (Exception e) {
+            response = new ChProductComplaintListDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
