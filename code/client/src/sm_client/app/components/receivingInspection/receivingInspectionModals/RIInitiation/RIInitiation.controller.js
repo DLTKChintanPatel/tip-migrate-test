@@ -1,4 +1,4 @@
-// LINT_TAG 483F70465FCCBDCAC864D1D851BB138D5BF97EE03088EC7DA56BD0FCE0D31D04
+// LINT_TAG DB43AE62D623F925A1BF610552FF2DE275AF9A0EA91DF4EAF314F56F9C546AB0
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -32,7 +32,13 @@ class RIInitiationController extends ReceivingInspectionController {
         this.RIInitiationService = RIInitiationService;
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.modalHeader = 'Set Inspection Parameter';
+        this.modalHeader = '';
+        this.headerList = {
+            'F': 'FIRST_ARTICLE_INSPECTION_REQUIRED',
+            'L': 'STANDARD_LOT_INSPECTION',
+            'P': 'PERIODIC_INSPECTION',
+            'E': 'ENGINEERING_INSPECTION',
+        };
         let self = this;
         this.inspectionTypeList = ['F','L','P','E'];
         this.setInspectParams();
@@ -118,6 +124,7 @@ class RIInitiationController extends ReceivingInspectionController {
             iitype: this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : this.domain.riSetup.inspTypeDflt,
             reinspect: this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
         };
+        this.inspectionTypeChanged();
     }
 
     cancelChanges(){
@@ -245,13 +252,13 @@ class RIInitiationController extends ReceivingInspectionController {
                 "elementType": "dropdown",
                 "displayLabelID": "INSPECTION_TYPE",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": false,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "inspectionParams",
                 "maxlength": 255,
                 "bindValue": "iitype",
-                "ngChangeEventName": "",
+                "ngChangeEventName": "inspectionTypeChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
@@ -278,6 +285,10 @@ class RIInitiationController extends ReceivingInspectionController {
                 "isValidationIconVisible": false
             },
         ];
+    }
+
+    inspectionTypeChanged() {
+        this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
     }
 
     // find forms
