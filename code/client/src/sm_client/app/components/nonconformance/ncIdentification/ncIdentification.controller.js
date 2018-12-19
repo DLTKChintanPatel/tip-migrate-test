@@ -1,4 +1,4 @@
-// LINT_TAG 1A1CDD574DCD1B73652F67E745AB755370247FFB8A6EDD87B12CFE7887186829
+// LINT_TAG 287B5CD003DC4EA3740E75E99999237AC1D805EB781AFCDF8207BA34976C627A
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1598,6 +1598,12 @@ class NcIdentificationController extends NonconformanceController {
             if (!this.ncRecord.ncLotQty) {
                 // default to WO orderQty if not already filled
                 this.ncRecord.ncLotQty = this.workOrder.orderQty;
+            }
+            if (this.ncRecord.ncLotQty == 1) {
+                this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+            }
+            if (this.ncRecord.ncRecNum == 1) {
+                this.ncRecord.ncQtyNc = this.ncRecord.ncRecNum;
             }
             // keep from being bigger than WO OrderQty
             if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty > this.workOrder.orderQty) {
