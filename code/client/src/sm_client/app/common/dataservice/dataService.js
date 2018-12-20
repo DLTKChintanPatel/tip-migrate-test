@@ -1,4 +1,4 @@
-// LINT_TAG CCF84814967FA86D01885E9076D6EF4EF12C6537D160DF5A72265B37E88BE6F2
+// LINT_TAG 21CCFEB06BB0E181AC8486B75377E8CC5D253E24BED529464ACD64A5AE5D3A38
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5109,6 +5109,10 @@ class DataService {
 
     riGetRiNcHistory(params) {
         return this.doPut('ri/getRiNcHistory', params);
+    }
+
+    saveRiResult(params) {
+        return this.doPut('ri/saveRiResult', params);
     }
 
     static factory($q, $http, restService) {
