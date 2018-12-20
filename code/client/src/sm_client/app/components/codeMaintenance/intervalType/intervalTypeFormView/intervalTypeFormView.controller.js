@@ -18,13 +18,15 @@ class IntervalTypeFormViewController extends IntervalTypeController {
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
+            
+            this.record.alwInterQtyCheckInUpdate = this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate;
+            this.record.alwInterQtyPmUpdate = this.domain.currentSelectedRecord.alwInterQtyPmUpdate;
         }
 
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                alwInterQtyCheckInUpdate : this.domain.queryData.alwInterQtyCheckInUpdate,
-                alwInterQtyPmUpdate : this.domain.queryData.alwInterQtyPmUpdate
+               
             }
         }
 

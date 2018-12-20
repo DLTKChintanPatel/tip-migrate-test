@@ -47,9 +47,7 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
     triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
-
     saveData(record) {
-
         let params = {
             isNew: this.domain.newRecord,
             businessUnit: this.userData.businessUnit,
@@ -57,9 +55,8 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
             toolCriticalityDesc: record.toolCriticalityDesc,
             priority: record.priority,
             status: "A",
-            isDefault: record.isDefault == true ? "T" : "F",
+            isDefault: record.isDefault
         }
-        // this.dataService.saveUpdateAssetCriticality( params )
         this.saveUpdateAssetCriticality(params)
             .then(data => {
                 $log.info('saveUpdateAssetCriticality: ', data);
@@ -76,14 +73,14 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
                     this.domain.currentSelectedRecord.toolCriticalityCode = data.toolCriticalityCode;
                     this.domain.currentSelectedRecord.toolCriticalityDesc = data.toolCriticalityDesc;
 
-                    this.domain.currentSelectedRecord.isDefault = data.isDefault == "T" ? true : false;
+                    this.domain.currentSelectedRecord.isDefault = data.isDefault == "T" ? "T" : "F";
+                    //this.domain.currentSelectedRecord.isDefault = data.isDefault;
                     this.domain.currentSelectedRecord.priority = data.priority;
 
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             });
-
     }
 
     cancelData() {

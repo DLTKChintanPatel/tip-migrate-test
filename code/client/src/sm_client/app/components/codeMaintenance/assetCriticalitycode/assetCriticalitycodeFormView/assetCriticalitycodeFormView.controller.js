@@ -14,70 +14,72 @@ class AssetCriticalitycodeFormViewController extends AssetCriticalitycodeControl
         this.assetcriticalitycodeservice = assetcriticalitycodeservice;
         this.domain = assetcriticalitycodedomain;
         this.warningMessOkClickAction = null;
-        this.priorityArray = [ '0', '1', '2', '3','4', '5', '6','7', '8', '9', '10'];
-            
-        this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
-            this.record = angular.copy(this.domain.currentSelectedRecord);
-            this.record.priority =(this.domain.currentSelectedRecord.priority).toString();
-            this.record.isDefault =  this.record.isDefault === 'T' ? true:false;
-        }
+        this.priorityArray = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
 
-        if(this.domain.recordEdited){
+        this.record = {};
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.record = angular.copy(this.domain.currentSelectedRecord);
+            this.record.priority = (this.domain.currentSelectedRecord.priority).toString();
+            this.record.isDefault = this.domain.currentSelectedRecord.isDefault;
+            
+            // if (this.domain.currentSelectedRecord.isDefault == "T")
+            //     this.record.isDefault = this.domain.currentSelectedRecord.isDefault == "T" ? true : false;
+            // else
+            //     this.record.isDefault = this.domain.currentSelectedRecord.isDefault == true ? true : false;
+        }
+        if (this.domain.recordEdited) {
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                priority : "",
-                isDefault : "F",
+                priority: "",
+                isDefault: "F",
             }
         }
-
         let self = this;
-
-        $scope.$on( 'RECORD_CHANGED', function ( ) {
+        $scope.$on('RECORD_CHANGED', function () {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-            self.record.priority =(self.domain.currentSelectedRecord.priority).toString();
-        } );
-        $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.toolCriticalityCode && self.record.toolCriticalityCode != ""){
+            self.record.priority = (self.domain.currentSelectedRecord.priority).toString();
+        });
+        $scope.$on('SAVE_DATA', function () {
+            if (self.record.toolCriticalityCode && self.record.toolCriticalityCode != "") {
                 self.saveData(self.record);
-            }else{
+            } else {
                 self.warningMessage = self.vari[0].ENTER_ASSET_CRITICALITY_CODE;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#assetCriticalitycode').focus(); }, 500);
                 }
                 angular.element('#warningMessAssetCriticalityFormView').modal('show');
             }
-        } );
-        $scope.$on( 'CANCEL_DATA', function ( ) {
+        });
+        $scope.$on('CANCEL_DATA', function () {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         });
-        $scope.$on( 'CREATE_DATA', function ( ) {
+        $scope.$on('CREATE_DATA', function () {
             self.record = [];
-             self.record = {
-                 businessUnit: self.userData.businessUnit,
-                 priority: self.record.priority,
+            self.record = {
+                businessUnit: self.userData.businessUnit,
+                priority: self.record.priority,
                 isDefault: "F",
-             }
-        } );
-        $scope.$on( 'DELETE_DATA', function ( ) {
+            }
+        });
+        $scope.$on('DELETE_DATA', function () {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-        } );
-        
-        $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self.domain.recordEdited ) {
+        });
+
+        $scope.$on('$stateChangeStart', function (event) {
+            if (self.domain.recordEdited) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessAssetCriticalityFormView').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
-        } );
+        });
     }
 
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }

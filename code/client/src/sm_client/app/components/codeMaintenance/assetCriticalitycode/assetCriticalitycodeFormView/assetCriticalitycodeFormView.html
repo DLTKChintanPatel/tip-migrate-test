@@ -20,10 +20,11 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-sm-6 form-group">
-                <label>{{vm.vari[0].DEFAULT}}</label>
-                <div id="isDefault" ng-change="vm.domain.recordIsEdited()" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                    ng-model="vm.record.isDefault"></div>
+            <div class="col-sm-6">
+                <label><input type="checkbox" ng-model="vm.record.isDefault" id="isDefault" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].DEFAULT}}</label>
+                <!-- <div dx-check-box='{value: true}' ng-model="vm.record.isDefault" id="isDefault" ng-change="vm.domain.recordIsEdited()"></div>
+                <label> {{vm.vari[0].DEFAULT}}</label> -->
+                
             </div>
         </div>
         <div class="row">

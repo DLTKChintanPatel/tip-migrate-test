@@ -56,8 +56,8 @@ class ProcedureCodeController extends CodeMaintenanceController {
             commRefNum: record.commRefNum,
             commDesc: record.commDesc,
             status: "A",
-            appliesToCalibration : record.appliesToCalibration == true ? "T" : "F",
-            appliesToPm : record.appliesToPm == true ? "T" : "F",
+            appliesToCalibration : record.appliesToCalibration,
+            appliesToPm : record.appliesToPm,
             
         }
 
@@ -74,11 +74,11 @@ class ProcedureCodeController extends CodeMaintenanceController {
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].commDesc = data.commDesc;
                     }
-                    this.domain.currentSelectedRecord.appliesToCalibration = data.appliesToCalibration;
-                    this.domain.currentSelectedRecord.appliesToPm = data.appliesToPm;
+                    // this.domain.currentSelectedRecord.appliesToCalibration = data.appliesToCalibration;
+                    // this.domain.currentSelectedRecord.appliesToPm = data.appliesToPm;
 
-                    this.domain.currentSelectedRecord.appliesToCalibration = data.appliesToCalibration == "T" ? true : false;
-                    this.domain.currentSelectedRecord.appliesToPm = data.appliesToPm == "T" ? true : false;
+                    this.domain.currentSelectedRecord.appliesToCalibration = data.appliesToCalibration ==  "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord.appliesToPm = data.appliesToPm ==  "T" ? "T" : "F";
 
 
                     this.domain.saveCancel();
