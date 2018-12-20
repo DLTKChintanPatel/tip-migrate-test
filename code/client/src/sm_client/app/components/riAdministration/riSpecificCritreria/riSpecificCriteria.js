@@ -1,4 +1,4 @@
-// LINT_TAG 64EB09DA4C5AC3856263ED43EB682AF8B8A32FE7F871CBB96EDDD3033088D435
+// LINT_TAG D01F5C1DC6C3A6226698A88E62048A41FB262721075F776B96506034B37ED7D8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,8 +12,7 @@ import * as dx from 'DevExpress';
 import riSpecificCriteriaQuery from './riSpecificCriteriaQuery/riSpecificCriteriaQuery';
 import riSpecificCriteriaDetails from './riSpecificCriteriaDetails/riSpecificCriteriaDetails';
 import riSpecificCriteriaList from './riSpecificCriteriaList/riSpecificCriteriaList';
-// import riSpecificCriteriaReview from './riSpecificCriteriaReview/riSpecificCriteriaReview';
-// import riSpecificCriteriaUsage from './riSpecificCriteriaUsage/riSpecificCriteriaUsage';
+import riSpecificCriteriaUsage from './riSpecificCriteriaUsage/riSpecificCriteriaUsage';
 import riSpecificCriteriaDomain from './riSpecificCriteria.domain';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
 import processCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
@@ -30,8 +29,7 @@ let riSpecificCriteria = angular.module('app.rispecificcriteria', [
     riSpecificCriteriaQuery.name,
     riSpecificCriteriaDetails.name,
     riSpecificCriteriaList.name,
-    // riSpecificCriteriaReview.name,
-    // riSpecificCriteriaUsage.name
+    riSpecificCriteriaUsage.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

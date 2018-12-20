@@ -1,4 +1,4 @@
-// LINT_TAG FFAC4BB4419629BBC577F53FB577AFDEBFCD1578E18A7355B7F895DA82B31FDB
+// LINT_TAG BFE0E730979DCE17E951FCDDCA68134BFC14C7370A72220CB5F261A276DAECBF
 'use strict';
 
 class Enums {
@@ -266,7 +266,8 @@ class Enums {
         this.RI_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "riSpecificCriteriaList";
         this.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riSpecificCriteriaHistoryListGridContainer";
         this.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riSpecificCriteriaHistoryList";
-
+        this.RI_SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "riSpecificCriteriaUsageListContainer";
+        this.RI_SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "riSpecificCriteriaUsageList";
 
         //Specific Instruction
         this.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";

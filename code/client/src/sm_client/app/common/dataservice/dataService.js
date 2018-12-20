@@ -1,4 +1,4 @@
-// LINT_TAG 3527FD3EDE57CA55CFAA35AF640604DC3575C408E452188EF40EB54E662E9E98
+// LINT_TAG 97547CBAD37D7675E2F29EEC75E79E56A44406BF166E034BB5DADCEBC90D1F12
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1286,6 +1286,10 @@ class DataService {
 
     getIpCriteriaUsageList(params) {
         return this.doPut('ipMaintenance/getIpCriteriaUsageList', params);
+    }
+
+    getRiCriteriaUsageList(params) {
+        return this.doPut('ri/getRiSpecUsage', params);
     }
 
     getNCListForPartNumber(partNumber) {
