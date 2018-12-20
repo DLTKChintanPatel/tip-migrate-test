@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
@@ -353,20 +354,20 @@ public class DMDocumentController {
         }
         return response;
     }
-    
-    @RequestMapping(value = "/dm/getDmTypeToAprovalsList", method = RequestMethod.PUT)
-    public DmTypeToAprovalsResponseDTO getDmTypeToCatRelList(@RequestBody DmTypeToAprovalsRequestDTO req) throws Exception {
-        DmTypeToAprovalsResponseDTO response = new DmTypeToAprovalsResponseDTO();
-        List<DmTypeToAprovals> getDmTypeAprovals = new ArrayList<>();
+
+    @RequestMapping(value = "/dm/getDmTypeToCatRelList", method = RequestMethod.PUT)
+    public DmTypeToCatRelResponseDTO getDmTypeToCatRelList(@RequestBody DmTypeToCatRelRequestDTO req) throws Exception {
+        DmTypeToCatRelResponseDTO response = new DmTypeToCatRelResponseDTO();
+        List<DmTypeToCatRel> dmTypeToCatRel = new ArrayList<>();
 
         try {
             if (req != null) {
-                getDmTypeAprovals = dmTypeDAO.getDmTypeToCatRelList(req.getBusinessUnit(), req.getDmTypeCode());
+                dmTypeToCatRel = dmTypeDAO.getDmTypeToCatRelList(req.getBusinessUnit(), req.getDmTypeCode());
             }
-            response.setDmTypeToAprovalsList(getDmTypeAprovals);
-        } catch (Exception e) {
+            response.setDmTypeToCatRelList(dmTypeToCatRel);
+        } catch (Exception e) { 
             logger.error(e.getMessage(), e);
-            response = new DmTypeToAprovalsResponseDTO();
+            response = new DmTypeToCatRelResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

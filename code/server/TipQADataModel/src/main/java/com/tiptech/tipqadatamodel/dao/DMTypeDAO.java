@@ -309,7 +309,7 @@ public class DMTypeDAO {
      
      public DmTypeToCatRel getDmTypeToCatRel(String dmTypeCode,String dmCategory) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmTypeToAprovals.class);
+        Criteria ca = session.createCriteria(DmTypeToCatRel.class);
         ca.add(Restrictions.in("dmTypeCode", dmTypeCode));
         if (!StringHelper.isNullorEmpty(dmCategory)) {
            ca.add(Restrictions.eq("dmCategory", dmCategory));
@@ -332,7 +332,7 @@ public class DMTypeDAO {
      
      public List<DmTypeToCatRel> getDmTypeToCatRelList ( String businessUnit, String typeCode ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmTypeToAprovals.class );
+        Criteria ca = session.createCriteria( DmTypeToCatRel.class );
         ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
         ca.add( Restrictions.eq( "dmTypeCode", typeCode ) );
         List<DmTypeToCatRel> resList = (List<DmTypeToCatRel>) ca.list();
