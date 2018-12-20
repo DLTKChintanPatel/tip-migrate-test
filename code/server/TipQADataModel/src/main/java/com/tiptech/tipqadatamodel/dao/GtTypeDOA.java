@@ -12,6 +12,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -28,8 +29,8 @@ public class GtTypeDOA extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
-/*    
-    public List<GtType> getGtType(List<String>businessUnit,GtTypeRequestDTO req){
+    
+    public List<GtType> getGtType(List<String>businessUnits,GtTypeRequestDTO req){
        
        Session session=sessionFactory.getCurrentSession();
        Criteria cr=session.createCriteria(GtType.class);
@@ -338,11 +339,604 @@ public class GtTypeDOA extends BaseDAO {
             }
         }  
         
-        if (req.getEscOverdueTran()!=null) {
-                cr.add(Restrictions.like("escOverdueTran", req.getEscOverdueTran()));
+        if (!StringHelper.isNullorEmpty(req.getStatusValidate())) {
+            if (req.getStatusValidate().contains("%") || req.getStatusValidate().contains("_")) {
+                cr.add(Restrictions.like("statusValidate", req.getStatusValidate()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("statusValidate", req.getStatusValidate()));
             }
+        }
         
+        if (!StringHelper.isNullorEmpty(req.getProcedureValidate())) {
+            if (req.getProcedureValidate().contains("%") || req.getProcedureValidate().contains("_")) {
+                cr.add(Restrictions.like("procedureValidate", req.getProcedureValidate()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("procedureValidate", req.getProcedureValidate()));
+            }
+        }
+        
+        if (!StringHelper.isNullorEmpty(req.getReqPassFail())) {
+            if (req.getReqPassFail().contains("%") || req.getReqPassFail().contains("_")) {
+                cr.add(Restrictions.like("reqPassFail", req.getReqPassFail()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("statusValidate", req.getReqPassFail()));
+            }
+        }
+        
+        if (!StringHelper.isNullorEmpty(req.getEditCompleteDate())) {
+            if (req.getEditCompleteDate().contains("%") || req.getEditCompleteDate().contains("_")) {
+                cr.add(Restrictions.like("editCompleteDate", req.getEditCompleteDate()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("editCompleteDate", req.getEditCompleteDate()));
+            }
+        }
+        
+        if (!StringHelper.isNullorEmpty(req.getTransOutCaldue())) {
+            if (req.getTransOutCaldue().contains("%") || req.getTransOutCaldue().contains("_")) {
+                cr.add(Restrictions.like("transOutCaldue", req.getTransOutCaldue()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("transOutCaldue", req.getTransOutCaldue()));
+            }
+        }
+        
+        if (!StringHelper.isNullorEmpty(req.getChkOutVCaldue())) {
+            if (req.getChkOutVCaldue().contains("%") || req.getChkOutVCaldue().contains("_")) {
+                cr.add(Restrictions.like("chkOutVCaldue", req.getChkOutVCaldue()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("chkOutVCaldue", req.getChkOutVCaldue()));
+            }
+        }
+        
+        if (!StringHelper.isNullorEmpty(req.getCalDueReq())) {
+            if (req.getCalDueReq().contains("%") || req.getCalDueReq().contains("_")) {
+                cr.add(Restrictions.like("calDueReq", req.getCalDueReq()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("calDueReq", req.getCalDueReq()));
+            }
+        }
+        
+        if (!StringHelper.isNullorEmpty(req.getCertificateReq())) {
+            if (req.getCertificateReq().contains("%") || req.getCertificateReq().contains("_")) {
+                cr.add(Restrictions.like("certificateReq", req.getCertificateReq()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("certificateReq", req.getCertificateReq()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getToolClassValidate())) {
+            if (req.getToolClassValidate().contains("%") || req.getToolClassValidate().contains("_")) {
+                cr.add(Restrictions.like("toolClassValidate", req.getToolClassValidate()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("toolClassValidate", req.getToolClassValidate()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getFedSupplyCodeValidate())) {
+            if (req.getFedSupplyCodeValidate().contains("%") || req.getFedSupplyCodeValidate().contains("_")) {
+                cr.add(Restrictions.like("fedSupplyCodeValidate", req.getFedSupplyCodeValidate()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("fedSupplyCodeValidate", req.getFedSupplyCodeValidate()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getFedSupplyClassValidate())) {
+            if (req.getFedSupplyClassValidate().contains("%") || req.getFedSupplyClassValidate().contains("_")) {
+                cr.add(Restrictions.like("fedSupplyClassValidate", req.getFedSupplyClassValidate()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("fedSupplyClassValidate", req.getFedSupplyClassValidate()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getAllowNullDateOfReturn())) {
+            if (req.getAllowNullDateOfReturn().contains("%") || req.getAllowNullDateOfReturn().contains("_")) {
+                cr.add(Restrictions.like("allowNullDateOfReturn", req.getAllowNullDateOfReturn()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("allowNullDateOfReturn", req.getAllowNullDateOfReturn()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getWarnIfToolKitEmployee())) {
+            if (req.getWarnIfToolKitEmployee().contains("%") || req.getWarnIfToolKitEmployee().contains("_")) {
+                cr.add(Restrictions.like("warnIfToolKitEmployee", req.getWarnIfToolKitEmployee()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("warnIfToolKitEmployee", req.getWarnIfToolKitEmployee()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getWarnIfToolKitSupplier())) {
+            if (req.getWarnIfToolKitSupplier().contains("%") || req.getWarnIfToolKitSupplier().contains("_")) {
+                cr.add(Restrictions.like("warnIfToolKitSupplier", req.getWarnIfToolKitSupplier()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("warnIfToolKitSupplier", req.getWarnIfToolKitSupplier()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getWarnIfToolKitTransfer())) {
+            if (req.getWarnIfToolKitTransfer().contains("%") || req.getWarnIfToolKitTransfer().contains("_")) {
+                cr.add(Restrictions.like("warnIfToolKitTransfer", req.getWarnIfToolKitTransfer()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("warnIfToolKitTransfer", req.getWarnIfToolKitTransfer()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getWarnDeletingCheckedOut())) {
+            if (req.getWarnDeletingCheckedOut().contains("%") || req.getWarnDeletingCheckedOut().contains("_")) {
+                cr.add(Restrictions.like("warnDeletingCheckedOut", req.getWarnDeletingCheckedOut()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("warnDeletingCheckedOut", req.getWarnDeletingCheckedOut()));
+            }
+        }
+        if (req.getCommentsMtsn()!=null) {
+                cr.add(Restrictions.like("commentsMtsn", req.getCommentsMtsn()));
+            }
+        if (req.getAttachmentGrp()!=0) {
+                cr.add(Restrictions.like("attachmentGrp", req.getAttachmentGrp()));
+            }
+
+        if (!StringHelper.isNullorEmpty(req.getManufacturerValidate())) {
+            if (req.getManufacturerValidate().contains("%") || req.getManufacturerValidate().contains("_")) {
+                cr.add(Restrictions.like("manufacturerValidate", req.getManufacturerValidate()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("manufacturerValidate", req.getManufacturerValidate()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getEmployeeValidateTrans())) {
+            if (req.getEmployeeValidateTrans().contains("%") || req.getEmployeeValidateTrans().contains("_")) {
+                cr.add(Restrictions.like("employeeValidateTrans", req.getEmployeeValidateTrans()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("employeeValidateTrans", req.getEmployeeValidateTrans()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getPromptPasswd())) {
+            if (req.getPromptPasswd().contains("%") || req.getPromptPasswd().contains("_")) {
+                cr.add(Restrictions.like("promptPasswd", req.getPromptPasswd()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("promptPasswd", req.getPromptPasswd()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getReqNcCalComplete())) {
+            if (req.getReqNcCalComplete().contains("%") || req.getReqNcCalComplete().contains("_")) {
+                cr.add(Restrictions.like("reqNcCalComplete", req.getReqNcCalComplete()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("reqNcCalComplete", req.getReqNcCalComplete()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getReqNcClsCalComplete())) {
+            if (req.getReqNcClsCalComplete().contains("%") || req.getReqNcClsCalComplete().contains("_")) {
+                cr.add(Restrictions.like("reqNcClsCalComplete", req.getReqNcClsCalComplete()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("reqNcClsCalComplete", req.getReqNcClsCalComplete()));
+            }
+        }
+        if (req.getEscNotifyPm()!=null) {
+                cr.add(Restrictions.like("escNotifyPm", req.getEscNotifyPm()));
+            }
+        if (req.getEscOverduePm()!=null) {
+                cr.add(Restrictions.like("escOverduePm", req.getEscOverduePm()));
+            }
+        if (!StringHelper.isNullorEmpty(req.getClearCalEscDue())) {
+            if (req.getClearCalEscDue().contains("%") || req.getClearCalEscDue().contains("_")) {
+                cr.add(Restrictions.like("clearCalEscDue", req.getClearCalEscDue()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("clearCalEscDue", req.getClearCalEscDue()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getClearTransEscDue())) {
+            if (req.getClearTransEscDue().contains("%") || req.getClearTransEscDue().contains("_")) {
+                cr.add(Restrictions.like("clearTransEscDue", req.getClearTransEscDue()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("clearTransEscDue", req.getClearTransEscDue()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getPmDueBfCkOut())) {
+            if (req.getPmDueBfCkOut().contains("%") || req.getPmDueBfCkOut().contains("_")) {
+                cr.add(Restrictions.like("pmDueBfCkOut", req.getPmDueBfCkOut()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("pmDueBfCkOut", req.getPmDueBfCkOut()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getChkOutVPmdue())) {
+            if (req.getChkOutVPmdue().contains("%") || req.getChkOutVPmdue().contains("_")) {
+                cr.add(Restrictions.like("chkOutVPmdue", req.getChkOutVPmdue()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("chkOutVPmdue", req.getChkOutVPmdue()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getTransOutPmdue())) {
+            if (req.getTransOutPmdue().contains("%") || req.getTransOutPmdue().contains("_")) {
+                cr.add(Restrictions.like("transOutPmdue", req.getTransOutPmdue()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("transOutPmdue", req.getTransOutPmdue()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getPmDueOnCkIn())) {
+            if (req.getPmDueOnCkIn().contains("%") || req.getPmDueOnCkIn().contains("_")) {
+                cr.add(Restrictions.like("pmDueOnCkIn", req.getPmDueOnCkIn()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("pmDueOnCkIn", req.getPmDueOnCkIn()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getToolMfgOnly())) {
+            if (req.getToolMfgOnly().contains("%") || req.getToolMfgOnly().contains("_")) {
+                cr.add(Restrictions.like("toolMfgOnly", req.getToolMfgOnly()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("toolMfgOnly", req.getToolMfgOnly()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getToolFamily())) {
+            if (req.getToolFamily().contains("%") || req.getToolFamily().contains("_")) {
+                cr.add(Restrictions.like("toolFamily", req.getToolFamily()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("toolFamily", req.getToolFamily()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getToolFamilyValidate())) {
+            if (req.getToolFamilyValidate().contains("%") || req.getToolFamilyValidate().contains("_")) {
+                cr.add(Restrictions.like("toolFamilyValidate", req.getToolFamilyValidate()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("toolFamilyValidate", req.getToolFamilyValidate()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getToolNumbersEntered())) {
+            if (req.getToolNumbersEntered().contains("%") || req.getToolNumbersEntered().contains("_")) {
+                cr.add(Restrictions.like("toolNumbersEntered", req.getToolNumbersEntered()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("toolNumbersEntered", req.getToolNumbersEntered()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getAlwPartialTstStationTrans())) {
+            if (req.getAlwPartialTstStationTrans().contains("%") || req.getAlwPartialTstStationTrans().contains("_")) {
+                cr.add(Restrictions.like("alwPartialTstStationTrans", req.getAlwPartialTstStationTrans()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("alwPartialTstStationTrans", req.getAlwPartialTstStationTrans()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getSendWarnDirectToEscid())) {
+            if (req.getSendWarnDirectToEscid().contains("%") || req.getSendWarnDirectToEscid().contains("_")) {
+                cr.add(Restrictions.like("sendWarnDirectToEscid", req.getSendWarnDirectToEscid()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("sendWarnDirectToEscid", req.getSendWarnDirectToEscid()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getCalculateToolUsage())) {
+            if (req.getCalculateToolUsage().contains("%") || req.getCalculateToolUsage().contains("_")) {
+                cr.add(Restrictions.like("calculateToolUsage", req.getCalculateToolUsage()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("calculateToolUsage", req.getCalculateToolUsage()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getLockInDateCompleted())) {
+            if (req.getLockInDateCompleted().contains("%") || req.getLockInDateCompleted().contains("_")) {
+                cr.add(Restrictions.like("lockInDateCompleted", req.getLockInDateCompleted()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("lockInDateCompleted", req.getLockInDateCompleted()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getLockCalDueInSup())) {
+            if (req.getLockCalDueInSup().contains("%") || req.getLockCalDueInSup().contains("_")) {
+                cr.add(Restrictions.like("lockCalDueInSup", req.getLockCalDueInSup()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("lockCalDueInSup", req.getLockCalDueInSup()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getCalDueOnRecalcStatus())) {
+            if (req.getCalDueOnRecalcStatus().contains("%") || req.getCalDueOnRecalcStatus().contains("_")) {
+                cr.add(Restrictions.like("calDueOnRecalcStatus", req.getCalDueOnRecalcStatus()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("calDueOnRecalcStatus", req.getCalDueOnRecalcStatus()));
+            }
+        }
+        if (req.getCertReportMtsn()!=null) {
+                cr.add(Restrictions.like("certReportMtsn", req.getCertReportMtsn()));
+            }
+        if (!StringHelper.isNullorEmpty(req.getGageValidate())) {
+            if (req.getGageValidate().contains("%") || req.getGageValidate().contains("_")) {
+                cr.add(Restrictions.like("gageValidate", req.getGageValidate()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("gageValidate", req.getGageValidate()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getAlwRecToolIfCalFail())) {
+            if (req.getAlwRecToolIfCalFail().contains("%") || req.getAlwRecToolIfCalFail().contains("_")) {
+                cr.add(Restrictions.like("alwRecToolIfCalFail", req.getAlwRecToolIfCalFail()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("alwRecToolIfCalFail", req.getAlwRecToolIfCalFail()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getChkOutIfCalFail())) {
+            if (req.getChkOutIfCalFail().contains("%") || req.getChkOutIfCalFail().contains("_")) {
+                cr.add(Restrictions.like("chkOutIfCalFail", req.getChkOutIfCalFail()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("chkOutIfCalFail", req.getChkOutIfCalFail()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getChkOutVIfCalFail())) {
+            if (req.getChkOutVIfCalFail().contains("%") || req.getChkOutVIfCalFail().contains("_")) {
+                cr.add(Restrictions.like("chkOutVIfCalFail", req.getChkOutVIfCalFail()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("chkOutVIfCalFail", req.getChkOutVIfCalFail()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getTransOutIfCalFail())) {
+            if (req.getTransOutIfCalFail().contains("%") || req.getTransOutIfCalFail().contains("_")) {
+                cr.add(Restrictions.like("transOutIfCalFail", req.getTransOutIfCalFail()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("transOutIfCalFail", req.getTransOutIfCalFail()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getHidePropertyRecordTab())) {
+            if (req.getHidePropertyRecordTab().contains("%") || req.getHidePropertyRecordTab().contains("_")) {
+                cr.add(Restrictions.like("hidePropertyRecordTab", req.getHidePropertyRecordTab()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("hidePropertyRecordTab", req.getHidePropertyRecordTab()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getAutoSequenceToolnumbers())) {
+            if (req.getAutoSequenceToolnumbers().contains("%") || req.getAutoSequenceToolnumbers().contains("_")) {
+                cr.add(Restrictions.like("autoSequenceToolnumbers", req.getAutoSequenceToolnumbers()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("autoSequenceToolnumbers", req.getAutoSequenceToolnumbers()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getForceAutoSequenceUse())) {
+            if (req.getForceAutoSequenceUse().contains("%") || req.getForceAutoSequenceUse().contains("_")) {
+                cr.add(Restrictions.like("forceAutoSequenceUse", req.getForceAutoSequenceUse()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("forceAutoSequenceUse", req.getForceAutoSequenceUse()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getSendProgramNotification())) {
+            if (req.getSendProgramNotification().contains("%") || req.getSendProgramNotification().contains("_")) {
+                cr.add(Restrictions.like("sendProgramNotification", req.getSendProgramNotification()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("sendProgramNotification", req.getSendProgramNotification()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getToolNumPrefix())) {
+            if (req.getToolNumPrefix().contains("%") || req.getToolNumPrefix().contains("_")) {
+                cr.add(Restrictions.like("toolNumPrefix", req.getToolNumPrefix()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("toolNumPrefix", req.getToolNumPrefix()));
+            }
+        }
+        if (req.getToolNumIndex()!=0) {
+                cr.add(Restrictions.like("toolNumIndex", req.getToolNumIndex()));
+            }
+        if (!StringHelper.isNullorEmpty(req.getChkOutCustomerCalDue())) {
+            if (req.getChkOutCustomerCalDue().contains("%") || req.getChkOutCustomerCalDue().contains("_")) {
+                cr.add(Restrictions.like("chkOutCustomerCalDue", req.getChkOutCustomerCalDue()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("chkOutCustomerCalDue", req.getChkOutCustomerCalDue()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getChkOutCustIfCalFail())) {
+            if (req.getChkOutCustIfCalFail().contains("%") || req.getChkOutCustIfCalFail().contains("_")) {
+                cr.add(Restrictions.like("chkOutCustIfCalFail", req.getChkOutCustIfCalFail()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("chkOutCustIfCalFail", req.getChkOutCustIfCalFail()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getChkOutCustomerPmDue())) {
+            if (req.getChkOutCustomerPmDue().contains("%") || req.getChkOutCustomerPmDue().contains("_")) {
+                cr.add(Restrictions.like("chkOutCustomerPmDue", req.getChkOutCustomerPmDue()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("chkOutCustomerPmDue", req.getChkOutCustomerPmDue()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getWarnIfToolKitCustomer())) {
+            if (req.getWarnIfToolKitCustomer().contains("%") || req.getWarnIfToolKitCustomer().contains("_")) {
+                cr.add(Restrictions.like("warnIfToolKitCustomer", req.getWarnIfToolKitCustomer()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("warnIfToolKitCustomer", req.getWarnIfToolKitCustomer()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getCalcCalibFreqEndOfMonth())) {
+            if (req.getCalcCalibFreqEndOfMonth().contains("%") || req.getCalcCalibFreqEndOfMonth().contains("_")) {
+                cr.add(Restrictions.like("calcCalibFreqEndOfMonth", req.getCalcCalibFreqEndOfMonth()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("calcCalibFreqEndOfMonth", req.getCalcCalibFreqEndOfMonth()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getContractValidate())) {
+            if (req.getContractValidate().contains("%") || req.getContractValidate().contains("_")) {
+                cr.add(Restrictions.like("contractValidate", req.getContractValidate()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("contractValidate", req.getContractValidate()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getProjectValidate())) {
+            if (req.getProjectValidate().contains("%") || req.getProjectValidate().contains("_")) {
+                cr.add(Restrictions.like("projectValidate", req.getProjectValidate()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("projectValidate", req.getProjectValidate()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getEditProject())) {
+            if (req.getEditProject().contains("%") || req.getEditProject().contains("_")) {
+                cr.add(Restrictions.like("editProject", req.getEditProject()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("editProject", req.getEditProject()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getEditContract())) {
+            if (req.getEditContract().contains("%") || req.getEditContract().contains("_")) {
+                cr.add(Restrictions.like("editContract", req.getEditContract()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("editContract", req.getEditContract()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getUseProjectToProgram())) {
+            if (req.getUseProjectToProgram().contains("%") || req.getUseProjectToProgram().contains("_")) {
+                cr.add(Restrictions.like("useProjectToProgram", req.getUseProjectToProgram()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("useProjectToProgram", req.getUseProjectToProgram()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getCompletedByValidate())) {
+            if (req.getCompletedByValidate().contains("%") || req.getCompletedByValidate().contains("_")) {
+                cr.add(Restrictions.like("completedByValidate", req.getCompletedByValidate()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("completedByValidate", req.getCompletedByValidate()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getExcludeManufacturerSn())) {
+            if (req.getExcludeManufacturerSn().contains("%") || req.getExcludeManufacturerSn().contains("_")) {
+                cr.add(Restrictions.like("excludeManufacturerSn", req.getExcludeManufacturerSn()));
+                
+                
+            } else {
+                cr.add(Restrictions.eq("excludeManufacturerSn", req.getExcludeManufacturerSn()));
+            }
+        }
+        
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        
+        List<GtType> list=cr.list();
+        
+        return list;
         
     }
-    */
+    
+    public GtType getGtType(String gtype, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtType.class);
+        cr.add(Restrictions.eq("gtype", gtype));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        //cr.add(Restrictions.eq("RStatus", "A"));
+        GtType response = (GtType) cr.uniqueResult();
+        return response;
+    }
+   
+      public void saveOrUpdateGtType(GtType gtType, boolean isNewRecord) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (isNewRecord) {
+                // set RStatus?
+                session.save(gtType);
+            } else {
+                session.update(gtType);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
 }

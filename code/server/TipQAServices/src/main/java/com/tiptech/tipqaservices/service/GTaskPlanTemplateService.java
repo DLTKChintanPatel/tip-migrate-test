@@ -56,7 +56,7 @@ public class GTaskPlanTemplateService {
                 gTaskPlanTemplateUpper = new GTaskPlanTemplateUpper();
                 PropertyHelper.copyProperties(req, gTaskPlanTemplateUpper);
                 gTaskPlanTemplateUpper.setRStatus("A");
-                if (gTaskPlanTemplateUpper.getGtaskPlanTemplateLower().size() > 0) {
+               if (gTaskPlanTemplateUpper.getGtaskPlanTemplateLower().size() > 0 || gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()!= null ) {
                     List<GTaskPlanTemplateLower> gtaskPlanTemplateLoweList = new ArrayList<GTaskPlanTemplateLower>();
                     for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
                         gTaskPlanTemplateLower.setTaskPlanMTSN(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMTSN(), new Long(0)));
@@ -79,17 +79,7 @@ public class GTaskPlanTemplateService {
                         gTaskPlanTemplateUpper.setRStatus("A");
                     }
                 }
-                if (req.getGtaskPlanTemplateLower().size() > 0) {
-                    List<GTaskPlanTemplateLower> gtaskPlanTemplateLoweList = new ArrayList<GTaskPlanTemplateLower>();
-                    for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
-                        GTaskPlanTemplateLower gTaskPlanTemplateLowerExisted = null;
-                        gTaskPlanTemplateLowerExisted = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerData(gTaskPlanTemplateLower.getTemplateLLSN(), gTaskPlanTemplateLower.getBusinessUnit());
-                        gTaskPlanTemplateLower.setTaskPlanMTSN(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMTSN(), gTaskPlanTemplateLowerExisted.getTaskPlanMTSN()));
-                        gtaskPlanTemplateLoweList.add(gTaskPlanTemplateLower);
-                    }
-                    gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(gtaskPlanTemplateLoweList);
-
-                }
+                 
                 boolean trueOFalse = gTaskPlanTemplateDAO.saveOrUpdateGTaskPlanTemplate(gTaskPlanTemplateUpper);
                 if (trueOFalse) {
                     response = forAllmessages(req);

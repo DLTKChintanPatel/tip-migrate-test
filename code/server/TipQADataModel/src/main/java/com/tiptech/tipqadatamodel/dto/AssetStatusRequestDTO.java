@@ -11,7 +11,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class AssetStatusRequestDTO extends BaseRequestDTO {
 
-    private long gtStatusPk;
+    //private long gtStatusPk;
     private String gtStatusCode;
     private String statusDesc;
     private String preventModUsage;
@@ -32,13 +32,13 @@ public class AssetStatusRequestDTO extends BaseRequestDTO {
         this.isNew = isNew;
     }
 
-    public long getGtStatusPk() {
+    /*public long getGtStatusPk() {
         return this.gtStatusPk;
     }
 
     public void setGtStatusPk(long gtStatusPk) {
         this.gtStatusPk = gtStatusPk;
-    }
+    }*/
 
     public String getGtStatusCode() {
         return this.gtStatusCode;

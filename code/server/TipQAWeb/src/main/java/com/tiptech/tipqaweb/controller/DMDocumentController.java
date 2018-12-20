@@ -6,7 +6,9 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
+import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
@@ -17,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
@@ -47,6 +50,9 @@ public class DMDocumentController {
     
     @Autowired
     private DMDocumentService dmDocumentService;
+    
+    @Autowired
+    private DMTypeDAO dmTypeDAO;
     
     @RequestMapping(value = "/dv/dmDocumentList", method = RequestMethod.PUT)
     public @ResponseBody
@@ -225,6 +231,68 @@ public class DMDocumentController {
             logger.error(e.getMessage(), e);
             response = new ResultDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "dm/deleteDmType", method = RequestMethod.PUT)
+    public ResultDTO deleteDmType(@RequestBody DmTypePageHeaderRequestDTO req) {
+        ResultDTO response = new ResultDTO();
+        boolean isDeleted = false;
+        try {
+
+            if (req != null) {
+                isDeleted = dmTypeDAO.deleteDmType(req);
+                if (isDeleted) {
+                    response.setSuccess(isDeleted);
+                    response.setMessage("RECORD_DELETED");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
+            }
+
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/dm/saveOrUpdateDmTypeToApprovals", method = RequestMethod.PUT)
+    public ResultDTO saveOrUpdateDmTypeToApprovals(@RequestBody DmTypeToAprovalsRequestDTO request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        try {
+            response = dmDocumentService.saveOrUpdateDmTypeToApprovals(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dm/deleteDmTypeToApprovals", method = RequestMethod.PUT)
+    public ResultDTO deleteDmTypeToApprovals(@RequestBody DmTypeToAprovals req) {
+        ResultDTO response = new ResultDTO();
+        boolean isDeleted = false;
+        try {
+
+            if (req != null) {
+                isDeleted = dmTypeDAO.deleteDmTypeToApprovals(req.getDmTypeToAprovalsPk());
+                if (isDeleted) {
+                    response.setSuccess(isDeleted);
+                    response.setMessage("RECORD_DELETED");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
+            }
+
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

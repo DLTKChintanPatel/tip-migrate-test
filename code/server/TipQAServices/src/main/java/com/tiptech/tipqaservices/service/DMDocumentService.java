@@ -18,7 +18,9 @@ import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
+import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
@@ -34,6 +36,7 @@ import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
@@ -398,19 +401,33 @@ public class DMDocumentService {
     
     public ResultDTO saveOrUpdateDmType(DmTypePageHeaderRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
+        String success = "";
         DmType dmType = null;
+        
+        DmTypeHist dmTypeHist = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         dmType = dmTypeDAO.getDmType(businessUnits, req.getDmTypeCode());
-
+        dmTypeHist = dmTypeDAO.getDmTypeHist(businessUnits, req.getDmTypeCode());
+        
         if (dmType != null && req.getDmTypePk() == 0) {
             response.setMessage("DUPLICATE_DMTYPE_CODE");
         } else {
+            if(dmTypeHist != null){
+                response.setMessage("DUPLICATE_DMTYPE_CODE_IN_HIST");
+            }
+            else{
             if (req.getDmTypePk() == 0) {
-                PropertyHelper.copyProperties(req, dmType);
-                dmTypeDAO.saveOrUpdateDmType(dmType);
+                DmType dmType1 = new DmType();
+                PropertyHelper.copyProperties(req, dmType1);
+                dmTypeDAO.saveOrUpdateDmType(dmType1);
             } else {
                 dmTypeDAO.saveOrUpdateDmType(dmType);
             }
+            }
+            success = req.getDmTypePk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
+            response.setMessage(success);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+             
         }
         return response;
     }
@@ -473,6 +490,28 @@ public class DMDocumentService {
 
             }
         }
+        return response;
+    }
+    
+    public ResultDTO saveOrUpdateDmTypeToApprovals(DmTypeToAprovalsRequestDTO req) throws Exception, Throwable {
+        ResultDTO response = new ResultDTO();
+        String success = "";
+        DmTypeToAprovals dmTypeToAprovals =null;
+       
+        for(DmTypeToAprovals dmTypeToAproval:req.getDmTypeToAprovalsList()){
+             dmTypeToAprovals = dmTypeDAO.getDmTypeToAprovals(req.getDmTypeCode(), dmTypeToAproval.getApprovalGroup());
+            if (dmTypeToAprovals != null && dmTypeToAproval.getDmTypeToAprovalsPk() == 0) {
+            response.setMessage("DUPLICATE_APPROVALS_CODE");
+        } else {
+            dmTypeToAproval.setDmTypeCode(req.getDmTypeCode());
+            dmTypeDAO.saveOrUpdateDmTypeToApprovals(dmTypeToAproval);
+            success = dmTypeToAproval.getDmTypeToAprovalsPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
+            response.setMessage(success);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+             
+        }
+        }
+        
         return response;
     }
 

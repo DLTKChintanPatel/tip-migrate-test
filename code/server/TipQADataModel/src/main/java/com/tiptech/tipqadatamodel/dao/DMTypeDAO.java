@@ -9,11 +9,14 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.SQLQuery;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -79,8 +82,11 @@ public class DMTypeDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(dmType);
+            DmTypeHist dmTypeHist=new DmTypeHist();
+            org.apache.commons.beanutils.BeanUtils.copyProperties(dmTypeHist, dmType);
+            session.save(dmTypeHist);
             tx.commit();
-        } catch (Throwable e) {
+        } catch (Throwable e) { 
             if (tx != null) {
                 tx.rollback();
             }
@@ -210,5 +216,70 @@ public class DMTypeDAO {
         ca.add(Restrictions.eq("dmsn", req.getDmsn()));
         DmDocument dmDocument = (DmDocument) ca.uniqueResult();
         return dmDocument;
+    }
+    
+    public Boolean deleteDmType(DmTypePageHeaderRequestDTO req) throws Throwable {
+        Session session = sessionFactory.getCurrentSession();
+        Transaction tx = null;
+        tx = session.beginTransaction();
+        tx.setTimeout(1000);
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_TYPE \n"
+                + "WHERE DM_TYPE_PK = :DM_TYPE_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("DM_TYPE_PK", req.getDmTypePk());
+        query.executeUpdate();
+        DmDocumentHist docHist = new DmDocumentHist();
+        org.apache.commons.beanutils.BeanUtils.copyProperties(docHist, req);
+        session.save(docHist);
+        tx.commit();
+        return true;
+    }
+    
+     public boolean saveOrUpdateDmTypeToApprovals(DmTypeToAprovals dmTypeToAprovals) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmTypeToAprovals);
+            tx.commit();
+        } catch (Throwable e) { 
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+     
+     public DmTypeToAprovals getDmTypeToAprovals(String dmTypeCode,String approvalGroup) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmTypeToAprovals.class);
+        ca.add(Restrictions.in("dmTypeCode", dmTypeCode));
+        ca.add(Restrictions.eq("approvalGroup", approvalGroup));
+        DmTypeToAprovals dmDocument = (DmTypeToAprovals) ca.uniqueResult();
+        return dmDocument;
+    }
+     
+     public Boolean deleteDmTypeToApprovals(Long dmTypeToApprovalsPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_TYPE_TO_APROVALS \n"
+                + "WHERE DM_TYPE_TO_APROVALS_PK = :DM_TYPE_TO_APROVALS_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("DM_TYPE_TO_APROVALS_PK", dmTypeToApprovalsPk);
+        query.executeUpdate();
+        return true;
+    }
+     
+     public DmTypeHist getDmTypeHist ( List<String> businessUnitList, String type ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmTypeHist.class );
+        ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        ca.add( Restrictions.eq( "dmTypeCode", type ) );
+        DmTypeHist dmTypesHist = (DmTypeHist) ca.uniqueResult();
+        return dmTypesHist;
     }
 }

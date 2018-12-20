@@ -330,6 +330,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmType.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmTypeHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/DmTypeToAprovals.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmDocumentHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GSecToDmType.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GProjectIdRel.hbm.xml"/>
@@ -415,6 +416,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmTypeCaTypeRel.hbm.xml"/>        
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtCategory.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtToolClass.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtToolFamily.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtToolLimitations.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtRepairCd.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtFedSupplyClass.hbm.xml"/>
@@ -433,8 +435,9 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GTaskPlanTemplateUpper.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GTaskPlanTemplateLower.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalCriteria.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalCriteria.hbm.xml"/>
-  
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtLocation.hbm.xml"/>
+	<mapping resource="com/tiptech/tipqadatamodel/domain/GtInterval.hbm.xml"/>
+  <mapping resource="com/tiptech/tipqadatamodel/domain/GtCommCritHist.hbm.xml"/>
 
     
   </session-factory>
