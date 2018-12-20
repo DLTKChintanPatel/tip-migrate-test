@@ -15,6 +15,8 @@ import java.util.List;
 public class DmTypeToAprovalsRequestDTO {
 
     private String dmTypeCode;
+    
+    private String businessUnit;
 
     private List<DmTypeToAprovals> dmTypeToAprovalsList;
 
@@ -34,4 +36,13 @@ public class DmTypeToAprovalsRequestDTO {
         this.dmTypeToAprovalsList = dmTypeToAprovalsList;
     }
 
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    
 }

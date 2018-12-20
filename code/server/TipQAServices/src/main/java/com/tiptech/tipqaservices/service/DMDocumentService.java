@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
+import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
@@ -37,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
@@ -412,7 +414,7 @@ public class DMDocumentService {
         if (dmType != null && req.getDmTypePk() == 0) {
             response.setMessage("DUPLICATE_DMTYPE_CODE");
         } else {
-            if(dmTypeHist != null){
+            if(dmTypeHist != null && req.getDmTypePk() == 0){
                 response.setMessage("DUPLICATE_DMTYPE_CODE_IN_HIST");
             }
             else{
@@ -421,6 +423,7 @@ public class DMDocumentService {
                 PropertyHelper.copyProperties(req, dmType1);
                 dmTypeDAO.saveOrUpdateDmType(dmType1);
             } else {
+                dmType.setRevision(dmType.getRevision()+1);
                 dmTypeDAO.saveOrUpdateDmType(dmType);
             }
             }
@@ -512,6 +515,26 @@ public class DMDocumentService {
         }
         }
         
+        return response;
+    }
+    
+     public ResultDTO saveOrUpdateDmTypeToCatRel(DmTypeToCatRelRequestDTO req) throws Exception, Throwable {
+        ResultDTO response = new ResultDTO();
+        String success = "";
+        DmTypeToCatRel dmTypeToCatRels =null;
+       
+        for(DmTypeToCatRel dmTypeToCatRel:req.getDmTypeToCatRelList()){
+             dmTypeToCatRels = dmTypeDAO.getDmTypeToCatRel(req.getDmTypeCode(), dmTypeToCatRel.getDmCategory());
+            if (dmTypeToCatRels != null && dmTypeToCatRel.getDmTypeToCatRelPk() == 0) {
+            response.setMessage("DUPLICATE_APPROVALS_CODE");
+        } else {
+            dmTypeToCatRel.setDmTypeCode(req.getDmTypeCode());
+            dmTypeDAO.saveOrUpdateDmTypeToCatRel(dmTypeToCatRel);
+            success = dmTypeToCatRel.getDmTypeToCatRelPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
+            response.setMessage(success);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        }
         return response;
     }
 

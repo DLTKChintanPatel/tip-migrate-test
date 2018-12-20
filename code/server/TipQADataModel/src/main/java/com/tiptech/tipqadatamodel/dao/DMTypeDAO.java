@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
+import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -212,14 +213,18 @@ public class DMTypeDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(DmDocument.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("dmDocumentPk", req.getDmDocumentPk()));
-        ca.add(Restrictions.eq("dmsn", req.getDmsn()));
+        if (req.getDmsn() > 0) {
+            ca.add(Restrictions.eq("dmsn", req.getDmsn()));
+        }
+        if (req.getDmDocumentPk() > 0) {
+           ca.add(Restrictions.eq("dmDocumentPk", req.getDmDocumentPk()));
+        }
         DmDocument dmDocument = (DmDocument) ca.uniqueResult();
         return dmDocument;
     }
     
     public Boolean deleteDmType(DmTypePageHeaderRequestDTO req) throws Throwable {
-        Session session = sessionFactory.getCurrentSession();
+         Session session = sessionFactory.openSession();
         Transaction tx = null;
         tx = session.beginTransaction();
         tx.setTimeout(1000);
@@ -229,9 +234,9 @@ public class DMTypeDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("DM_TYPE_PK", req.getDmTypePk());
         query.executeUpdate();
-        DmDocumentHist docHist = new DmDocumentHist();
-        org.apache.commons.beanutils.BeanUtils.copyProperties(docHist, req);
-        session.save(docHist);
+        DmTypeHist dmTypeHist=new DmTypeHist();
+        org.apache.commons.beanutils.BeanUtils.copyProperties(dmTypeHist, req);
+        session.save(dmTypeHist);
         tx.commit();
         return true;
     }
@@ -257,7 +262,9 @@ public class DMTypeDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(DmTypeToAprovals.class);
         ca.add(Restrictions.in("dmTypeCode", dmTypeCode));
-        ca.add(Restrictions.eq("approvalGroup", approvalGroup));
+        if (!StringHelper.isNullorEmpty(approvalGroup)) {
+           ca.add(Restrictions.eq("approvalGroup", approvalGroup));
+        }
         DmTypeToAprovals dmDocument = (DmTypeToAprovals) ca.uniqueResult();
         return dmDocument;
     }
@@ -281,5 +288,57 @@ public class DMTypeDAO {
         ca.add( Restrictions.eq( "dmTypeCode", type ) );
         DmTypeHist dmTypesHist = (DmTypeHist) ca.uniqueResult();
         return dmTypesHist;
+    }
+     
+      public boolean saveOrUpdateDmTypeToCatRel(DmTypeToCatRel dmTypeToCatRel) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmTypeToCatRel);
+            tx.commit();
+        } catch (Throwable e) { 
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+     
+     public DmTypeToCatRel getDmTypeToCatRel(String dmTypeCode,String dmCategory) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmTypeToCatRel.class);
+        ca.add(Restrictions.in("dmTypeCode", dmTypeCode));
+        if (!StringHelper.isNullorEmpty(dmCategory)) {
+           ca.add(Restrictions.eq("dmCategory", dmCategory));
+        }
+        DmTypeToCatRel dmTypeToCatRel = (DmTypeToCatRel) ca.uniqueResult();
+        return dmTypeToCatRel;
+    }
+     
+     public Boolean deleteDmTypeToCatRel(Long dmTypeToCatRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_TYPE_TO_CAT_REL \n"
+                + "WHERE DM_TYPE_TO_CAT_REL_PK = :DM_TYPE_TO_CAT_REL_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("DM_TYPE_TO_CAT_REL_PK", dmTypeToCatRelPk);
+        query.executeUpdate();
+        return true;
+    }
+     
+     public List<DmTypeToCatRel> getDmTypeToCatRelList ( String businessUnit, String typeCode ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmTypeToCatRel.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmTypeCode", typeCode ) );
+        List<DmTypeToCatRel> resList = (List<DmTypeToCatRel>) ca.list();
+        if ( resList == null ) {
+            resList = new ArrayList<>();
+        }
+        return resList;
     }
 }
