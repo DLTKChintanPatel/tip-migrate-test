@@ -73,11 +73,11 @@ public class GtCommToCritDAO extends BaseDAO{
            return list;
     }
     
-    public GtCommToCrit getCommonRelation(String CritCode,List<String> businessUnits){
+    public GtCommToCrit getCommonRelation(String CritCode,String commRefNum, List<String> businessUnits){
         
         Session session=sessionFactory.getCurrentSession();
         Criteria cr=session.createCriteria(GtCommToCrit.class);
-        
+        cr.add(Restrictions.eq("commRefNum", commRefNum));
         cr.add(Restrictions.eq("critCode", CritCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
