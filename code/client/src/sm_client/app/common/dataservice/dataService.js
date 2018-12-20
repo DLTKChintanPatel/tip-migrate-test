@@ -1,4 +1,4 @@
-// LINT_TAG 3527FD3EDE57CA55CFAA35AF640604DC3575C408E452188EF40EB54E662E9E98
+// LINT_TAG CCF84814967FA86D01885E9076D6EF4EF12C6537D160DF5A72265B37E88BE6F2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5105,6 +5105,10 @@ class DataService {
 
     riSpecificCriteriaQuery(params) {
         return this.doPut('ri/specificCriteriaQuery', params);
+    }
+
+    riGetRiNcHistory(params) {
+        return this.doPut('ri/getRiNcHistory', params);
     }
 
     static factory($q, $http, restService) {

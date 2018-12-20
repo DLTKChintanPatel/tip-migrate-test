@@ -66,7 +66,7 @@
 <div class="row" style="margin-top:5px; margin-bottom:5px;">
         <div class="col-md-4">
             <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].STANDARD_REMARK}} </button>
-            <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].RI_NC_HISTORY}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled=" !vm.domain.riSetup.dispRiNcBthHst || vm.domain.riSetup.dispRiNcBthHst == 'N'" ng-click="vm.openRiNcHistoryModal()"> {{vm.vari[0].RI_NC_HISTORY}} </button>
         </div>
         <div class="col-md-4 text-center">
             <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].AUDIT_TRAIL}} </button>
@@ -191,3 +191,4 @@
 </div>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<rinchistorymodal pagescope='vm'></rinchistorymodal>

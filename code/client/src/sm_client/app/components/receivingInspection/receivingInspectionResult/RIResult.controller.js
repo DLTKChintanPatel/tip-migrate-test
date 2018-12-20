@@ -1,4 +1,4 @@
-// LINT_TAG D8289882879FBFD2FAB07C6A537F1D3089A0772E437500537BF227F6EC708761
+// LINT_TAG 2E228DBAF3191AEA11FF037AECF93B8490D16D4CEC9C4DDBA5F53C6E97809303
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -10,6 +10,7 @@ import {
     activatePivotGrid,
     updatePivotGridConfig
 } from '../../grid/grid.controller';
+import { openRiNcHistoryModal } from "../receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
 // For handling the common functionality
 class RIResultController extends ReceivingInspectionController {
     constructor(name, resultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService) {
@@ -204,6 +205,10 @@ class RIResultController extends ReceivingInspectionController {
         }).catch(err => {
             this.showWarningMessages(err);
         });
+    }
+
+    openRiNcHistoryModal(){
+        openRiNcHistoryModal();
     }
 
     showWarningMessages(message) {

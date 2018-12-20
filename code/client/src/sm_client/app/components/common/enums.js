@@ -1,4 +1,4 @@
-// LINT_TAG FFAC4BB4419629BBC577F53FB577AFDEBFCD1578E18A7355B7F895DA82B31FDB
+// LINT_TAG 6EC1D86773693ADBB9D7991FB866C87FF6391E8F9221188028D1C305096280D6
 'use strict';
 
 class Enums {
@@ -486,6 +486,8 @@ class Enums {
         this.RI_ADD_REMOVE_TRACEABILITY_GRID_CONTAINER = 'RIAddRemoveTraceabilityGridContainer';
         this.RECEIVING_INSPECTION_CRITERIA_RECORD_TOOL_GRID_CONTAINER = "receivingInspectionCriteriaRecordToolGridContainer";
         this.RECEIVING_INSPECTION_CRITERIA_FAI_GRID_CONTAINER = "receivingInspectionCriteriaFaiDetailsGridContainer";
+        this.RI_HISTORY_LIST_GRID_CONTAINER = "RIHistoryListGridContainer";
+        this.RI_NC_HISTORY_LIST_GRID_CONTAINER = "RiNcHistoryListGridContainer";
 
         // RI Paramaters
         this.RI_PARAMS_REVISION_HISTORY_GRID_CONTAINER = "RIParamasRevisionHistoryGridContainer";
