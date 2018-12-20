@@ -5111,6 +5111,14 @@ class DataService {
         return this.doPut('ri/specificCriteriaQuery', params);
     }
 
+    riGetRiNcHistory(params) {
+        return this.doPut('ri/getRiNcHistory', params);
+    }
+
+    saveRiResult(params) {
+        return this.doPut('ri/saveRiResult', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

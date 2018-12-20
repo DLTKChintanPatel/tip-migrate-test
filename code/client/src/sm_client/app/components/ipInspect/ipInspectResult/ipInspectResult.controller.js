@@ -1,4 +1,4 @@
-// LINT_TAG D0B7B174F9E1D6F5BA2B59F5C36ECBA0E0C7AA9360C370C5371D7F93AFBD2325
+// LINT_TAG D062F5C4F8A4687E71B031ECEF08D71D819EE0F1E3926C4D21BA7E08FA22A34B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -7,6 +7,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetSelect
 import lodash from 'lodash';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.controller';
 import { runClockOff } from '../../common/sfeClock/sfeClock.controller';
 
 class IpInspectResultController extends IpInspectController {
@@ -2709,6 +2710,29 @@ class IpInspectResultController extends IpInspectController {
 
         this.domain.setFlagChange( true );
         this.setHasChanged();
+    }
+
+    viewSpcPastResults() {
+        if (this.domain.inspectDetails.ipRec.inspStatus == 'C') {
+            this.actuallyViewSpcPastResults();
+        } else {
+            this.warningMessage = this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA;
+            this.modalContinue = () => {
+                this.modalContinue = () => null;
+                this.modalNo = () => null;
+                this.actuallyViewSpcPastResults();
+            };
+            angular.element('#warningMessageYesNo').modal('show');
+        }
+    }
+
+    actuallyViewSpcPastResults() {
+        let params = {
+            partNumber:   this.inspectionData.ipRec.partNumber,
+            machine:      'FROMIP',
+            businessUnit: this.userData.businessUnit
+        };
+        openStandaloneSpcPastResultsDetails(params);
     }
 }
 

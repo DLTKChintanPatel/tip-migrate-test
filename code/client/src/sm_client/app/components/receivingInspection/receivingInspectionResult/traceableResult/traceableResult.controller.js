@@ -1,4 +1,4 @@
-// LINT_TAG 2E09615F8E52F26CA85DD3E0400E06325E02AB4396068F24BA9FA4377D6A8E21
+// LINT_TAG 86A80558E2F7AA633A7645536FA3BCCEAD69145AE4A94D9328EA04811DB5D2DC
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -209,25 +209,28 @@ class TraceableResultController extends RIResultController {
                 "elementType": "input",
                 "displayLabelID": "ADDITIONAL_CHANGES",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.fieldReadOnly,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "additionalChanges"
+                "bindValue": "additionalChanges",
+                "ngChangeEventName": "valueChanged",
             }, {
                 "id": "country",
                 "elementType": "input",
                 "displayLabelID": "COUNTRY_OF_ORIGIN",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.fieldReadOnly,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "country"
+                "bindValue": "country",
+                "ngChangeEventName": "valueChanged",
             }, {
                 "id": "countryOfMelt",
                 "elementType": "input",
                 "displayLabelID": "COUNTRY_OF_MELT",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.fieldReadOnly,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "countryOfMelt"
+                "bindValue": "countryOfMelt",
+                "ngChangeEventName": "valueChanged",
             },
             {
                 "id": "dateCompleted",
@@ -236,7 +239,8 @@ class TraceableResultController extends RIResultController {
                 "isVisible": true,
                 "isReadOnly": true,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "dateCompleted"
+                "bindValue": "dateCompleted",
+                "ngChangeEventName": "valueChanged",
             },
             {
                 "id": "inspBy",
@@ -247,7 +251,8 @@ class TraceableResultController extends RIResultController {
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "bindValue": "inspBy",
                 "isDrilldown": true,
-                "drilldownClickEventName": "drilldownInspectedBy"
+                "drilldownClickEventName": "drilldownInspectedBy",
+                "ngChangeEventName": "valueChanged",
             }, {
                 "id": "dateInsp",
                 "elementType": "date",
@@ -255,7 +260,8 @@ class TraceableResultController extends RIResultController {
                 "isVisible": true,
                 "isReadOnly": this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "dateInsp"
+                "bindValue": "dateInsp",
+                "ngChangeEventName": "valueChanged",
             },
         ];
     }
@@ -332,8 +338,20 @@ class TraceableResultController extends RIResultController {
 
     openAssignTraceability() {
         angular.element("#assignTraceability").modal('show');
-        this.traceGridData = angular.copy(this.domain.modifiedRiIdentRec.transactList);
+        this.traceGridData = [];
         this.assignGridData = angular.copy(this.riFaTrans);
+        this.domain.modifiedRiIdentRec.transactList.forEach((trace, i) => {
+            trace.serialNum = trace.beginningSn;
+            let flag = true;
+            this.assignGridData.forEach(assign => {
+                if(trace.serialNum == assign.serialNum) {
+                    flag = false;
+                }
+            });
+            if(flag) {
+                this.traceGridData.push(angular.copy(trace));
+            }
+        });
         this.traceGridConfig = this.getTraceGridConfig();
         this.assignGridConfig = this.getAssignedGridConfig();
     }
@@ -402,6 +420,17 @@ class TraceableResultController extends RIResultController {
 
     saveAssignedTraceability() {
         this.riFaTrans = angular.copy(this.assignGridData);
+    }
+
+    acceptAllOpenComplete() {
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted += this.domain.modifiedRiIdentRec.riRecord.qtyOpen;
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = 0;
+        this.domain.modifiedRiIdentRec.transactList.forEach(row => {
+            if(row.action == 'O') {
+                row.action = 'A';
+            }
+        });
+        this.inspectionComplete();
     }
 
 }

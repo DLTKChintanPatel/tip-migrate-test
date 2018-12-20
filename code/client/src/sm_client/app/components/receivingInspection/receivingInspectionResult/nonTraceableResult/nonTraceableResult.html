@@ -63,19 +63,15 @@
            </div>
         </div>
     </div>
-<div class="row" style="margin-top:5px; margin-bottom:5px;">
-        <div class="col-md-4">
+    <div class="row" style="margin-top:5px; margin-bottom:5px;">
+        <div class="col-md-12">
             <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].STANDARD_REMARK}} </button>
-            <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].RI_NC_HISTORY}} </button>
-        </div>
-        <div class="col-md-4 text-center">
+            <button type="button" class="btn btn-primary" ng-disabled=" !vm.domain.riSetup.dispRiNcBthHst || vm.objectIsEmpty(vm.domain.modifiedRiIdentRec) || vm.domain.riSetup.dispRiNcBthHst == 'N'" ng-click="vm.openRiNcHistoryModal()"> {{vm.vari[0].RI_NC_HISTORY}} </button>
             <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].AUDIT_TRAIL}} </button>
             <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].PRINT_LABELS}} </button>
             <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].GENERATE_NC}} </button>
-        </div>
-        <div class="col-md-4 text-center">
-            <button type="button" class="btn btn-primary" ng-click="vm.openFaiCompletion()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
-            <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.inspStatus != 'S' " ng-click="vm.inspectionComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.inspStatus != 'S' " ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
         </div>
     </div>
 </div>
@@ -184,10 +180,11 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.faiCompletionOK()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.vm.saveRiResult(true)">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<rinchistorymodal pagescope='vm'></rinchistorymodal>

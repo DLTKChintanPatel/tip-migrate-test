@@ -1,4 +1,4 @@
-// LINT_TAG D8289882879FBFD2FAB07C6A537F1D3089A0772E437500537BF227F6EC708761
+// LINT_TAG 8F2606ACB5C8FF1C19BCA6806F3AF8BD9934938B3209E238309595CBFEC5CB2
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -10,6 +10,7 @@ import {
     activatePivotGrid,
     updatePivotGridConfig
 } from '../../grid/grid.controller';
+import { openRiNcHistoryModal } from "../receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
 // For handling the common functionality
 class RIResultController extends ReceivingInspectionController {
     constructor(name, resultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService) {
@@ -42,6 +43,25 @@ class RIResultController extends ReceivingInspectionController {
             this.loadData();
         });
 
+        $scope.$on('RELOAD_RI_RESULT', () => {
+            this.loadData();
+        });
+
+        $scope.$on('SAVE_RECEIVING_INSPECTION_CHANGES', () => {
+            this.saveRiResult();
+        });
+
+        $scope.$on('CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
+            this.domain.setFlagChange(false);
+            this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+            this.loadUILayout();
+            this.loadGridData();
+            this.loadResultRemarks();
+            if(this.quantities) {
+                this.clearQuantities();
+            }
+        });
+
         this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI);
         this.getAttachmentSettings();
         this.loadUILayout();
@@ -57,6 +77,9 @@ class RIResultController extends ReceivingInspectionController {
         } else if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
             this.loadUILayout();
             this.loadResultRemarks();
+            if (this.quantities) {
+                this.clearQuantities();
+            }
         }
     }
 
@@ -68,11 +91,15 @@ class RIResultController extends ReceivingInspectionController {
             if(data.message) {
                 this.showWarningMessages(data.message);
             } else {
+                data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(data);
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
+                if (this.quantities) {
+                    this.clearQuantities();
+                }
             }
         });
     }
@@ -179,11 +206,25 @@ class RIResultController extends ReceivingInspectionController {
             if(data.message) {
                 this.showWarningMessages(data.message);
             } else {
-                this.riFirstArticle = data.riFirstArticle;
-                this.riFaTrans = data.riFaTrans;
-                this.initializeFaiCompletion();
+                this.riFirstArticle = data.riFirstArticle ? data.riFirstArticle : {};
+                this.riFaTrans = data.riFaTrans ? data.riFaTrans : [];
+                if(this.riFirstArticle.faiComplete == 'T') {
+                    this.saveRiResult();
+                } else {
+                    this.initializeFaiCompletion();
+                }
             }
         });
+    }
+
+    inspectionComplete() {
+        if (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F' &&
+            "T" == this.domain.riSetup.activateFirstArticle) {
+                // TODO:
+            this.openFaiCompletion();
+        } else {
+            this.saveRiResult();
+        }
     }
 
     initializeFaiCompletion() {
@@ -204,6 +245,49 @@ class RIResultController extends ReceivingInspectionController {
         }).catch(err => {
             this.showWarningMessages(err);
         });
+    }
+
+    saveRiResult(fai) {
+        let params = {
+            risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+            businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            riRecord: this.domain.modifiedRiIdentRec.riRecord,
+            inspectorMemoChanged: false,
+        };
+        if (this.name == "nonTraceableResultRI") {
+            params.riRecord.qtyAccepted = this.quantities.qtyAcceptedNew;
+            params.riRecord.qtyRejected = this.quantities.qtyRejectedNew;
+            params.riRecord.qtyMrb = this.quantities.qtyMrbNew;
+            params.riRecord.qtyScrap = this.quantities.qtyScrapNew;
+            params.riRecord.qtyDestroyed = this.quantities.qtyDestroyedNew;
+            params.riRecord.qtyOpen = this.quantities.qtyOpenNew;
+        }
+        params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
+        if (this.domain.modifiedRiIdentRec.riRecord.resultText != this.domain.riIdentRec.riRecord.resultText) {
+            params.inspectorMemoText = this.domain.modifiedRiIdentRec.riRecord.resultText;
+            params.inspectorMemoChanged = true;
+        }
+        if(fai){
+            params.riFirstArticle = this.riFirstArticle;
+            params.faiScopeMemoChanged = false;
+            if (this.actualScopeMemoText != this.scopeMemoText){
+                params.faiScopeMemoText = this.scopeMemoText;
+                params.faiScopeMemoChanged = true;
+            }
+            params.riFirstArticleTransact = this.riFaTrans;
+        }
+        this.receivingInspectionService.saveRiResult(params).then(data=> {
+            if(data.message) {
+                this.showWarningMessages(data.message);
+            } else {
+                this.domain.setFlagChange(false);
+                this.scope.$broadcast('RELOAD_RI_RESULT');
+            }
+        });
+    }
+
+    openRiNcHistoryModal(){
+        openRiNcHistoryModal();
     }
 
     showWarningMessages(message) {

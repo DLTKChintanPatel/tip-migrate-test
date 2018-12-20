@@ -72,3 +72,181 @@
         </div>
     </div>
 </div>
+
+<div class="modal3" id="pointInfo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedPointData.workOrder ? vm.selectedPointData.workOrder : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedPointData.operationCode ? vm.selectedPointData.operationCode : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedPointData.partNumber ? vm.selectedPointData.partNumber : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].MACHINE}}</label>: {{vm.selectedPointData.machine ? vm.selectedPointData.machine : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].SESSION_NUMBER}}</label>: {{vm.selectedPointData.sessionSn ? vm.selectedPointData.sessionSn : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].REVISION}}</label>: {{vm.selectedPointData.sessionDate ? vm.selectedPointData.sessionDate : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].EMPLOYEE}}</label>: {{vm.selectedPointData.employee ? vm.selectedPointData.employee : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].MEASURE}}</label>: {{vm.selectedPointData.measure ? vm.selectedPointData.measure : ''}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal3" id="xbarSubgroupInfo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedSubgroupData.workOrder ? vm.selectedSubgroupData.workOrder : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedSubgroupData.operationCode ? vm.selectedSubgroupData.operationCode : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedSubgroupData.partNumber ? vm.selectedSubgroupData.partNumber : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].MACHINE}}</label>: {{vm.selectedSubgroupData.machine ? vm.selectedSubgroupData.machine : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].SESSION_NUMBER}}</label>: {{vm.selectedSubgroupData.sessionSn ? vm.selectedSubgroupData.sessionSn : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].REVISION}}</label>: {{vm.selectedSubgroupData.sessionDate ? vm.selectedSubgroupData.sessionDate : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].EMPLOYEE}}</label>: {{vm.selectedSubgroupData.employee ? vm.selectedSubgroupData.employee : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].XBAR}}</label>: {{vm.selectedSubgroupData.xbar ? vm.selectedSubgroupData.xbar : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].XBARBAR}}</label>: {{vm.selectedSubgroupData.xbarBar ? vm.selectedSubgroupData.xbarBar : ''}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal3" id="rangeSubgroupInfo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedSubgroupData.workOrder ? vm.selectedSubgroupData.workOrder : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedSubgroupData.operationCode ? vm.selectedSubgroupData.operationCode : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedSubgroupData.partNumber ? vm.selectedSubgroupData.partNumber : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].MACHINE}}</label>: {{vm.selectedSubgroupData.machine ? vm.selectedSubgroupData.machine : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].SESSION_NUMBER}}</label>: {{vm.selectedSubgroupData.sessionSn ? vm.selectedSubgroupData.sessionSn : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].REVISION}}</label>: {{vm.selectedSubgroupData.sessionDate ? vm.selectedSubgroupData.sessionDate : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].EMPLOYEE}}</label>: {{vm.selectedSubgroupData.employee ? vm.selectedSubgroupData.employee : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].RANGE}}</label>: {{vm.selectedSubgroupData.range ? vm.selectedSubgroupData.range : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].RBAR}}</label>: {{vm.selectedSubgroupData.rbar ? vm.selectedSubgroupData.rbar : ''}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,4 +1,4 @@
-// LINT_TAG 6C6AE6EDEE1CE14EB794792DE786A4A0F1029C5D8156592DCCE171275C910D08
+// LINT_TAG 620C2A14D8240BA753A21451F99009B6D1106C4833286386E8DF8E9A2F2215D5
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
@@ -27,7 +27,8 @@ class NonTraceableResultController extends RIResultController {
         let self = this;
 
         this.getAttachmentSettings();
-        this.clearQuantities();
+        this.quantities = {};
+        this.previousQuantity = {};
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', function (event, arg) {
         });
         this.mapSource = new DevExpress.data.DataSource({
@@ -124,25 +125,24 @@ class NonTraceableResultController extends RIResultController {
     }
 
     clearQuantities() {
-        this.quantities = {
-            qtyAcceptedChanged: 0,
-            qtyRejectedChanged: 0,
-            qtyMrbChanged: 0,
-            qtyScrapChanged: 0,
-            qtyDestroyedChanged: 0,
-            qtyAcceptedNew: 0,
-            qtyRejectedNew: 0,
-            qtyMrbNew: 0,
-            qtyScrapNew: 0,
-            qtyDestroyedNew: 0,
-        };
-        this.previousQuantity = {
-            qtyAcceptedChanged: 0,
-            qtyRejectedChanged: 0,
-            qtyMrbChanged: 0,
-            qtyScrapChanged: 0,
-            qtyDestroyedChanged: 0,
-        }
+        this.quantities.qtyAcceptedChanged = 0;
+        this.quantities.qtyRejectedChanged = 0;
+        this.quantities.qtyMrbChanged = 0;
+        this.quantities.qtyScrapChanged = 0;
+        this.quantities.qtyDestroyedChanged = 0;
+        this.quantities.qtyOpenChanged = 0;
+        this.quantities.qtyAcceptedNew = this.domain.modifiedRiIdentRec.riRecord.qtyAccepted;
+        this.quantities.qtyRejectedNew = this.domain.modifiedRiIdentRec.riRecord.qtyRejected;
+        this.quantities.qtyMrbNew = this.domain.modifiedRiIdentRec.riRecord.qtyMrb;
+        this.quantities.qtyScrapNew = this.domain.modifiedRiIdentRec.riRecord.qtyScrap;
+        this.quantities.qtyDestroyedNew = this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed;
+        this.quantities.qtyOpenNew = this.domain.modifiedRiIdentRec.riRecord.qtyOpen;
+
+        this.previousQuantity.qtyAcceptedChanged = 0;
+        this.previousQuantity.qtyRejectedChanged = 0;
+        this.previousQuantity.qtyMrbChanged = 0;
+        this.previousQuantity.qtyScrapChanged = 0;
+        this.previousQuantity.qtyDestroyedChanged = 0;
     }
 
     defaultUiFields() {
@@ -352,17 +352,19 @@ class NonTraceableResultController extends RIResultController {
                 "elementType": "date",
                 "displayLabelID": "DATE_INSP_STARTED",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "dateInsp"
+                "bindValue": "dateInsp",
+                "ngChangeEventName": "valueChanged",
             }, {
                 "id": "dateCompleted",
-                "elementType": "date",
+                "elementType": "input",
                 "displayLabelID": "DATE_INSP_COMPLETE",
                 "isVisible": true,
                 "isReadOnly": true,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "dateCompleted"
+                "bindValue": "dateCompleted",
+                "ngChangeEventName": "valueChanged",
             }, {
                 "id": "inspBy",
                 "elementType": "input",
@@ -372,31 +374,35 @@ class NonTraceableResultController extends RIResultController {
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "bindValue": "inspBy",
                 "isDrilldown": true,
-                "drilldownClickEventName": "drilldownInspectedBy"
+                "drilldownClickEventName": "drilldownInspectedBy",
+                "ngChangeEventName": "valueChanged",
             }, {
                 "id": "country",
                 "elementType": "input",
                 "displayLabelID": "COUNTRY_OF_ORIGIN",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.fieldReadOnly,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "country"
+                "bindValue": "country",
+                "ngChangeEventName": "valueChanged",
             }, {
                 "id": "countryOfMelt",
                 "elementType": "input",
                 "displayLabelID": "COUNTRY_OF_MELT",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.fieldReadOnly,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "countryOfMelt"
+                "bindValue": "countryOfMelt",
+                "ngChangeEventName": "valueChanged",
             }, {
                 "id": "additionalChanges",
                 "elementType": "input",
                 "displayLabelID": "ADDITIONAL_CHANGES",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.fieldReadOnly,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "additionalChanges"
+                "bindValue": "additionalChanges",
+                "ngChangeEventName": "valueChanged",
             },
         ];
     }
@@ -451,16 +457,10 @@ class NonTraceableResultController extends RIResultController {
     }
 
     currentSetQuantity() {
-        // TODO: check
-        return (parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyAccepted)
-            + parseFloat(this.quantities.qtyAcceptedChanged)
-            + parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyRejected)
+        return (parseFloat(this.quantities.qtyAcceptedChanged)
             + parseFloat(this.quantities.qtyRejectedChanged)
-            + parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyMrb)
             + parseFloat(this.quantities.qtyMrbChanged)
-            + parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyScrap)
             + parseFloat(this.quantities.qtyScrapChanged)
-            + parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed)
             + parseFloat(this.quantities.qtyDestroyedChanged));
     }
 
@@ -468,6 +468,12 @@ class NonTraceableResultController extends RIResultController {
         let totRem = this.currentSetQuantity();
         this.quantities.qtyOpenNew = parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyOpen) - totRem;
         this.quantities.qtyOpenChanged = this.quantities.qtyOpenNew - parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyOpen);
+    }
+
+    acceptAllOpenComplete() {
+        this.domain.modifiedRiIdentRec.riRecord.qtyAcceptedNew += this.domain.modifiedRiIdentRec.riRecord.qtyOpenNew;
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpenNew = 0;
+        this.inspectionComplete();
     }
 
 }

@@ -64,6 +64,9 @@
                     <div class="row col-md-6" style="padding-top:10px">
                         <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="!vm.canCreateConfig" ng-click="vm.clickConfiguration()"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].CONFIGURATION}}</div></button>
                     </div>
+                    <div class="row col-md-6" style="padding-top:10px">
+                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</div></button></button>
+                    </div>
                 </div>
                 <!-- <div class="col-md-6" style="padding-top:10px">
                     <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].REVERSE}}"><div class="fixed-length" style="width: 60px;" style="font-size:12px">{{vm.vari[0].REVERSE}}</div></button>
@@ -714,6 +717,8 @@
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 <!-- MemoText Find Form -->
 <tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
+
+<tipspcpastresultsdetails lang='vm.vari[0]' pagescope='vm'></tipspcpastresultsdetails>
 
 <!-- Audit trail grid model -->
 <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
