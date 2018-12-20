@@ -1,4 +1,4 @@
-// LINT_TAG 5CC1955B5B1E404DDD295856FAC39AFBDCC388622DBF239A349EAC5719F659D0
+// LINT_TAG 16D4850BECA5C9005548C22A55121BF60E3DF50E430E8AA094303CBA24576B66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2502,5 +2502,24 @@ public class ReceivingDAO extends BaseDAO {
         session.save(audit);
 
         session.delete(riResult);
+    }
+    
+    public List<RiRecord> getRiRecordsByPart( Session session, List<String> buList, String partNumber ) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiRecord> criteria = builder.createQuery(RiRecord.class);
+        Root<RiRecord> root = criteria.from(RiRecord.class);
+        
+        final List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.notEqual(root.get("partNumber"), partNumber));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        criteria.orderBy(builder.asc(root.get("risn")));
+        
+        List<RiRecord> response = session.createQuery(criteria).getResultList();
+        
+        return response;
     }
 }

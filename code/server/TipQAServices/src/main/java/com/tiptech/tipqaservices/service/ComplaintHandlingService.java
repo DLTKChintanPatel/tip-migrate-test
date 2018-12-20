@@ -1,4 +1,4 @@
-// LINT_TAG 524088275B06005FBDAEA99EB03DEA6A376C1FFD6B06B85D5997F75310052FDB
+// LINT_TAG 308DFC4A01C582DB1484057DC37F46B590A3EF0239B3687A3965E47D227DA03F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,7 @@ import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
@@ -65,6 +66,7 @@ import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -456,9 +458,171 @@ public class ComplaintHandlingService {
 
         List<String> chTypesToCreate = allowDenyMap.get("CHTypesCreate");
 
-        List<ChType> chTypeList = complaintHandlingDAO.getChTypesToCreate(chTypesToCreate, businessUnitList);
+        List<ChType> chTypeList = chTypeDAO.getChTypesToCreate(chTypesToCreate, businessUnitList);
         response.setChTypeList(chTypeList);
         return response;
     }
+    
+    public ChProductComplaintListDTO saveChProductComplaint(ChProductComplaintListDTO req) throws Exception {
+        Date now = dateUtils.getCurrentDBDate();
+        ChProductComplaintListDTO response = new ChProductComplaintListDTO();
+        List<ChProduct> chProductResponse = new ArrayList<>();
+        List<ChComplaint> chComplaintResponse = new ArrayList<>();
+        List<ChProduct> chProductList = req.getProducts();
+        List<ChComplaint> chComplaintList = req.getComplaints();
+        List<ChProduct> chProductListFromDb = complaintHandlingDAO.getChProducts(req.getChsn(), req.getBusinessUnit());
+        List<ChComplaint> chComplaintListFromDb = complaintHandlingDAO.getChComplaints(req.getChsn(), req.getBusinessUnit());
+        if(!isNull(chProductListFromDb)){
+            chProductListFromDb.forEach((chProductsFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < chProductList.size() && !found; i++) {
+                    found = chProductList.get(i).getChLetter().equals(chProductsFromDb.getChLetter());
+                }
+                if (!found) {
+                    complaintHandlingDAO.deleteObject(chProductsFromDb);
+                }
+            });
+            chProductListFromDb.forEach((chComplaintsFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < chComplaintList.size() && !found; i++) {
+                    found = chComplaintList.get(i).getChLetter().equals(chComplaintsFromDb.getChLetter());
+                }
+                if (!found) {
+                    complaintHandlingDAO.deleteObject(chComplaintsFromDb);
+                }
+            });
+        }
+        this.saveUpdateChProducts(chProductList, chProductListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit(), chProductResponse);
+        this.saveUpdateChComplaints(chComplaintList, chComplaintListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit(), chComplaintResponse);
+        response.setProducts(chProductResponse);
+        response.setComplaints(chComplaintList);
+        return response;
+    }
+    
+   private void saveUpdateChProducts(List<ChProduct> chProductList, List<ChProduct> chProductListFromDb, long chsn, Date now, String loginId, String businessUnit, List<ChProduct> chProductResponse) throws IllegalAccessException, InvocationTargetException {
+       if(chProductList != null){
+            for(ChProduct chProduct: chProductList){
+                ChProduct chProductUpdate = null;
+                ChProduct fetchedNcline = null;
+                chProduct.setChsn(chsn);
+                //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+                boolean found = false;
+                for(int i = 0; i < chProductListFromDb.size() && !found; i++) {
+                    if (chProductListFromDb.get(i).getChLetter().equals(chProduct.getChLetter())) {
+                        fetchedNcline = chProductListFromDb.get(i);
+                        found = true;
+                    }
+                }
+
+                boolean isNew = isNull(fetchedNcline);
+                boolean canSave = false;
+
+                ChProduct updatesNcline = new ChProduct();
+                BeanUtils.copyProperties(chProduct, updatesNcline,PropertyHelper.getNullPropertyNames(chProduct));
+
+                if (isNew) {
+                    canSave = true;
+                    chProductUpdate = updatesNcline;
+                    //SET DEFAULT PEOPERTIES
+                    setDeafultChProductFields(chProductUpdate);
+                } else {
+                    updatesNcline.setRevision(fetchedNcline.getRevision());
+                    String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chProductPk"};
+                    canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
+                            ("T".equalsIgnoreCase(chProduct.getIsTextRevised()))  ||
+                            ("T".equalsIgnoreCase(chProduct.getIsAttachmentRevised())));
+                    chProductUpdate = fetchedNcline;
+                }
+                if (!canSave) {
+                    chProductResponse.add(chProductUpdate);
+                }
+                if (!canSave) {
+                    continue;
+                }
+
+                chProductUpdate.setDateModified(now);
+                chProductUpdate.setWhoModified(loginId);
+                if (isNew) {
+                    chProductUpdate.setRevision(1);
+                    chProductUpdate.setBusinessUnit(businessUnit);
+                    complaintHandlingDAO.saveChProduct(chProductUpdate, chProductUpdate.getCommentsText());
+                } else {
+                    String[] excludedProperties = {"chProductPk"};
+                    BeanUtils.copyProperties(updatesNcline, chProductUpdate, excludedProperties);
+                    chProductUpdate.setRevision(chProductUpdate.getRevision() + 1);
+                    complaintHandlingDAO.updateChProduct(chProductUpdate, chProductUpdate.getCommentsText());
+                }
+                chProductResponse.add(chProductUpdate);
+            }
+        }
+   }
+    
+    private void saveUpdateChComplaints(List<ChComplaint> chComplaintList, List<ChComplaint> chComplaintListFromDb, long chsn, Date now, String loginId, String businessUnit, List<ChComplaint> chComplaintResponse) throws IllegalAccessException, InvocationTargetException {
+        if(chComplaintList != null){
+            for(ChComplaint chComplaint: chComplaintList){
+                ChComplaint chComplaintUpdate = null;
+                ChComplaint fetchedNcline = null;
+                chComplaint.setChsn(chsn);
+                //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+                boolean found = false;
+                for(int i = 0; i < chComplaintListFromDb.size() && !found; i++) {
+                    if (chComplaintListFromDb.get(i).getChLetter().equals(chComplaint.getChLetter())) {
+                        fetchedNcline = chComplaintListFromDb.get(i);
+                        found = true;
+                    }
+                }
+
+                boolean isNew = isNull(fetchedNcline);
+                boolean canSave = false;
+
+                ChComplaint updatesNcline = new ChComplaint();
+                BeanUtils.copyProperties(chComplaint, updatesNcline,PropertyHelper.getNullPropertyNames(chComplaint));
+
+                if (isNew) {
+                    canSave = true;
+                    chComplaintUpdate = updatesNcline;
+                    //SET DEFAULT PEOPERTIES    
+                // TODO:  setDeafultChComplaintFields(chComplaintUpdate);
+                } else {
+                    updatesNcline.setRevision(fetchedNcline.getRevision());
+                    String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chComplaintPk"};
+                    canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
+                            ("T".equalsIgnoreCase(chComplaint.getIsTextRevised()))  ||
+                            ("T".equalsIgnoreCase(chComplaint.getIsAttachmentRevised())));
+                    chComplaintUpdate = fetchedNcline;
+                }
+                if (!canSave) {
+                    chComplaintResponse.add(chComplaintUpdate);
+                }
+                if (!canSave) {
+                    continue;
+                }
+
+                chComplaintUpdate.setDateModified(now);
+                chComplaintUpdate.setWhoModified(loginId);
+                if (isNew) {
+                    chComplaintUpdate.setRevision(1);
+                    chComplaintUpdate.setBusinessUnit(businessUnit);
+                    complaintHandlingDAO.saveChComplaint(chComplaintUpdate, chComplaintUpdate.getEventProblemDescription());
+                } else {
+                    String[] excludedProperties = {"chComplaintPk"};
+                    BeanUtils.copyProperties(updatesNcline, chComplaintUpdate, excludedProperties);
+                    chComplaintUpdate.setRevision(chComplaintUpdate.getRevision() + 1);
+                    complaintHandlingDAO.updateChComplaint(chComplaintUpdate, chComplaintUpdate.getEventProblemDescription());
+                }
+                chComplaintResponse.add(chComplaintUpdate);
+            }
+        }
+    }
+    
+    private void setDeafultChProductFields(ChProduct chProduct){
+        if(isNull(chProduct.getAttachmentGrp())){
+            chProduct.setAttachmentGrp(0);
+        }
+        chProduct.setToBeReturned("T");
+        chProduct.setIsTextRevised("F");
+        chProduct.setIsAttachmentRevised("F");
+        chProduct.setIsLetterDeleted("F");
+     }
 
 }

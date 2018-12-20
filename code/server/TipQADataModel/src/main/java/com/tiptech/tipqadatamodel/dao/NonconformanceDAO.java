@@ -1,4 +1,4 @@
-// LINT_TAG 9870533FECA272327FE6D74AC7A412CE27FF22A3FA3C955077EE11B700F54D31
+// LINT_TAG 1879F58B5D705BD5AEFFB6BF6DB2BADE73CDC307327B5D1EDB938D33A3D8C8FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,7 +93,6 @@ import org.springframework.transaction.annotation.Transactional;
  * @author lgh
  */
 @Repository(value = "NonconformanceDAO")
-@Transactional
 public class NonconformanceDAO extends BaseDAO {
 
     @Autowired
@@ -109,6 +108,7 @@ public class NonconformanceDAO extends BaseDAO {
     private UtilDAO utilDAO;
 
     //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
+    @Transactional
     public List<Nonconform> getPortalNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) throws Exception {
         //Base query:
         StringBuilder sql = new StringBuilder(2048);
@@ -248,6 +248,7 @@ public class NonconformanceDAO extends BaseDAO {
 //        return nonconformances;
     }
 
+    @Transactional
     public Nonconform getNonconformance(String ncnumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Nonconform.class);
@@ -257,6 +258,7 @@ public class NonconformanceDAO extends BaseDAO {
         return ncRecord;
     }
 
+    @Transactional
     public Nonconform getNonconformance(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Nonconform.class);
@@ -310,6 +312,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
     
+    @Transactional
     public List<Ncline> getNclines(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Ncline.class);
@@ -320,6 +323,7 @@ public class NonconformanceDAO extends BaseDAO {
         return nclineRecords;
     }
 
+    @Transactional
     public Ncline getNcline(long ncsn, String aLetter, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Ncline.class);
@@ -415,6 +419,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public NclineC getNclineCaCo(long ncsn, String businessUnit, String ncLetter) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineC.class);
@@ -425,6 +430,7 @@ public class NonconformanceDAO extends BaseDAO {
         return nclineCaCoRecord;
     }
 
+    @Transactional
     public List<NclineC> getNclinesCaCo(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineC.class);
@@ -434,6 +440,7 @@ public class NonconformanceDAO extends BaseDAO {
         return nclineCaCoRecords;
     }
 
+    @Transactional
     public long getMaxNclineCaCoRevision(long ncsn, String businessUnit, String ncLetter) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineCHist.class);
@@ -490,6 +497,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public NclineD getNclineD(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineD.class);
@@ -501,6 +509,7 @@ public class NonconformanceDAO extends BaseDAO {
         return nclineDRecord;
     }
 
+    @Transactional
     public List<NclineD> getNclinesD(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineD.class);
@@ -512,6 +521,7 @@ public class NonconformanceDAO extends BaseDAO {
         return nclineDRecords;
     }
 
+    @Transactional
     public long getMaxNclineDRevision(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineDHist.class);
@@ -601,6 +611,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public NclineCls getNclineCls(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineCls.class);
@@ -612,6 +623,7 @@ public class NonconformanceDAO extends BaseDAO {
         return nclineClsRecord;
     }
 
+    @Transactional
     public List<NclineCls> getNclinesCls(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineCls.class);
@@ -623,6 +635,7 @@ public class NonconformanceDAO extends BaseDAO {
         return nclineClsRecords;
     }
 
+    @Transactional
     public long getMaxNclineClsRevision(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineClsHist.class);
@@ -680,6 +693,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public List<NcSerialMaster> getNcSerialMasters(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
@@ -689,6 +703,7 @@ public class NonconformanceDAO extends BaseDAO {
         return result;
     }
 
+    @Transactional
     public long getNcSerialMasterCount(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
@@ -698,6 +713,7 @@ public class NonconformanceDAO extends BaseDAO {
         return record.size();
     }
 
+    @Transactional
     public NcSerialMaster getNcSerialMaster(long anNcTransactSn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
@@ -707,6 +723,7 @@ public class NonconformanceDAO extends BaseDAO {
         return record;
     }
 
+    @Transactional
     public NcSerialMaster getNcSerialMaster(long anNcTransactSn, String aBusinessUnit, long ncsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
@@ -717,6 +734,7 @@ public class NonconformanceDAO extends BaseDAO {
         return record;
     }
 
+    @Transactional
     public NcSerialMaster getNcSerialMasterByModLinkTransactSn(long modLinkTransactSn, String aBusinessUnit, long ncsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
@@ -727,6 +745,7 @@ public class NonconformanceDAO extends BaseDAO {
         return record;
     }
 
+    @Transactional
     public List<NcSerialMaster> getNcSerialMasterByWorkOrder(String workOrder, String aBusinessUnit, long ncsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
@@ -744,6 +763,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     //mwi 6/7/2016 #31965
+    @Transactional
     public NcSerialMaster getNcSerialMaster(long ncsn, String serialNumber, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
@@ -785,6 +805,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public void deleteNcSerialMaster(long ncsn, String businessUnit) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -805,6 +826,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public void deleteNcSerialMaster(NcSerialMaster ncSerialMaster) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -822,6 +844,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public List<NcSerialCreate> getNcSerialCreates(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialCreate.class);
@@ -834,6 +857,7 @@ public class NonconformanceDAO extends BaseDAO {
         return records;
     }
 
+    @Transactional
     public List<NcSerialMaster> getNcSerialMasterFromNcSerialCreate(long ncsn, String aLetter, String businessUnit, boolean forAssigned) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
@@ -857,6 +881,7 @@ public class NonconformanceDAO extends BaseDAO {
 
     }
 
+    @Transactional
     public List<NcSerialMaster> getNcSerialCreateFromNcSerialDisp(long ncsn, String aLetter, String businessUnit, boolean forAssigned, long lineNumber) {
         List<NcSerialMaster> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
@@ -893,6 +918,7 @@ public class NonconformanceDAO extends BaseDAO {
 
     }
 
+    @Transactional
     public List<NcSerialMaster> getNcSerialCreateFromNcSerialCls(long ncsn, String aLetter, String businessUnit, boolean forAssigned, long lineNumber) {
         List<NcSerialMaster> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
@@ -930,6 +956,7 @@ public class NonconformanceDAO extends BaseDAO {
 
     }
 
+    @Transactional
     public NcSerialCreate getNcSerialCreate(long ncsn, String aLetter, long anNcTransactSn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialCreate.class);
@@ -941,6 +968,7 @@ public class NonconformanceDAO extends BaseDAO {
         return record;
     }
 
+    @Transactional
     public NcSerialDisp getNcSerialDisp(long ncsn, String aLetter, long anNcTransactSn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialDisp.class);
@@ -952,6 +980,7 @@ public class NonconformanceDAO extends BaseDAO {
         return record;
     }
 
+    @Transactional
     public NcSerialCls getNcSerialCls(long ncsn, String aLetter, long anNcTransactSn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialCls.class);
@@ -963,6 +992,7 @@ public class NonconformanceDAO extends BaseDAO {
         return record;
     }
     
+    @Transactional
     public NcSerialCls getNcSerialCls(long ncsn, String aLetter, long anNcTransactSn, String aBusinessUnit, long lineNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialCls.class);
@@ -975,6 +1005,7 @@ public class NonconformanceDAO extends BaseDAO {
         return record;
     }
 
+    @Transactional
     public List<NcSerialDisp> getNcSerialDispList(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialDisp.class);
@@ -985,6 +1016,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     //JPC 12/27/15
+    @Transactional
     public long getNcSerialCreateCount(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialCreate.class);
@@ -1089,6 +1121,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     private long getNcSerialDispCount(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialDisp.class);
@@ -1098,6 +1131,7 @@ public class NonconformanceDAO extends BaseDAO {
         return records.size();
     }
 
+    @Transactional
     public void deleteNcSerialCls(NcSerialCls traceableElement) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -1144,6 +1178,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public List<NcPwadmin> getNcPwadmins(String aLoginId, String aBusinessUnit) {
         StringBuilder sql = new StringBuilder(2048);
 
@@ -1171,6 +1206,7 @@ public class NonconformanceDAO extends BaseDAO {
         updateGHostTransDisp(aNonconformance, transId, masterBusinessUnit);
     }
 
+    @Transactional
     public NcApprovalResultListDTO getNcApprovals(Long ncsn, String businessUnit, String ncTypeCode, Boolean enableApprovalRelation) {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = null;
@@ -1249,6 +1285,7 @@ public class NonconformanceDAO extends BaseDAO {
         return new NcApprovalResultListDTO();
     }
 
+    @Transactional
     private long updateGHostTrans(Nonconform aNonconformance, String holdStatus) throws SQLException {
         String QtySubSelect = "(SELECT COALESCE(SUM(LINE_QTY), 0) as %s FROM NCLINE_D WHERE NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT "
                 + " and exists (select 1 from G_DISP_CODES where NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE and G_DISP_CODES.MRP_DIS_CODE = '%s')), ";
@@ -1387,6 +1424,7 @@ public class NonconformanceDAO extends BaseDAO {
         return aTransId;  //JPC 12/27/15  used to find the PK in updateGHostTransDisp
     }
 
+    @Transactional
     private void updateGHostTransDisp(Nonconform aNonconformance, long transId, String masterBusinessUnit) throws SQLException {
 
         Session session = sessionFactory.getCurrentSession();
@@ -1469,6 +1507,7 @@ public class NonconformanceDAO extends BaseDAO {
         query.executeUpdate();
     }
 
+    @Transactional
     private GWorkOrderOperationSteps getUploadSteps(Nonconform aNonconformance) {
         StringBuilder sql = new StringBuilder(2048);
 
@@ -1505,6 +1544,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     //mwi 6/6/2016 #31965 - returns the highest Line Letter for a nonconformance
+    @Transactional
     public String getCurrentLineLetter(Long ncsn, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
 
@@ -1521,6 +1561,7 @@ public class NonconformanceDAO extends BaseDAO {
         return (String)query.uniqueResult();
     }
 
+    @Transactional
     public List<NcApprovals> getNcApprovalGroups(List<String> businessUnitList, String ncType, List<String> dispositionList, String locateCode, Boolean isEnableApprovalByLocateCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcApprovals.class);
@@ -1572,6 +1613,7 @@ public class NonconformanceDAO extends BaseDAO {
         return isSuccess;
     }
 
+    @Transactional
     public List<NcAppr> getNcApprovals(long ncsn, String businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcAppr.class);
@@ -1582,6 +1624,7 @@ public class NonconformanceDAO extends BaseDAO {
         return ncApprovals;
     }
 
+    @Transactional
     public List<NcAging> getNcActionHistory(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcAging.class);
@@ -1592,8 +1635,14 @@ public class NonconformanceDAO extends BaseDAO {
         return actionHistory;
     }
 
+    @Transactional
     public List<Nonconform> getNonconformanceList(FindFormNCRequestDTO req, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
+        
+        return getNonconformanceList(session, req, businessUnits);
+    }
+    
+    public List<Nonconform> getNonconformanceList(Session session, FindFormNCRequestDTO req, List<String> businessUnits) {
         Criteria cr = session.createCriteria(Nonconform.class);
         if(!StringHelper.isNullorEmpty(req.getNcNumber())) {
             if(req.getNcNumber().contains("%") || req.getNcNumber().contains("_")) {
@@ -1722,6 +1771,7 @@ public class NonconformanceDAO extends BaseDAO {
         return ncList;
     }
 
+    @Transactional
     public List<NcMultipleReceivers> getNcMultipleReceivers(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcMultipleReceivers.class);
@@ -1731,6 +1781,7 @@ public class NonconformanceDAO extends BaseDAO {
         return ncReceiversRecords;
     }
 
+    @Transactional
     public void deleteNcMutipleReceiversRecord(NcMultipleReceivers ncReceiverRecord) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -1747,6 +1798,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public void writeNcMutipleReceiverRecord(NcMultipleReceivers ncReceiverRecord, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -1768,6 +1820,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public List<NcMutipleReceiversResponseDTO> getNcMultipleAssociatedReceivers(long ncsn, String businessUnit) throws Exception {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("  SELECT NC_MULTIPLE_RECEIVERS.*,\n"
@@ -1804,6 +1857,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
 //    public List<GWorkOrders> getAssociatedWorkOrders(long ncsn, String businessUnit){
+    @Transactional
     public List<NcAssocWorkOrder> getAssociatedWorkOrders(Long ncsn, String businessUnit, String parentBu) {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = null;
@@ -2082,6 +2136,7 @@ public class NonconformanceDAO extends BaseDAO {
 
     }
 
+    @Transactional
     public List<NcSerialMaster> getNcPerSerials(String serialNum, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
@@ -2091,6 +2146,7 @@ public class NonconformanceDAO extends BaseDAO {
         return result;
     }
 
+    @Transactional
     public List<Nonconform> getNonconformList(List<Long> ncsn, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Nonconform.class);
@@ -2101,6 +2157,7 @@ public class NonconformanceDAO extends BaseDAO {
         return ncList;
     }
 
+    @Transactional
     public List<NcTaskCode> getTaskCodeList(List<String> businessUnitList, FindFormTaskCodeListRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -2137,6 +2194,7 @@ public class NonconformanceDAO extends BaseDAO {
         return taskCodes;
     }
 
+    @Transactional
     public List<NcProgramToLogin> getProgramToNCRRelation(List<String> businessUnitList, String programCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcProgramToLogin.class);
@@ -2145,6 +2203,7 @@ public class NonconformanceDAO extends BaseDAO {
         return (List<NcProgramToLogin>)cr.list();
     }
 
+    @Transactional
     public List<NcProLog> getProjectToNCRRelation(List<String> businessUnitList, String project) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcProLog.class);
@@ -2376,6 +2435,7 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
 
+    @Transactional
     public List<NcProcessReport> getNcProcessReportTypeList(List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcProcessReport.class);
@@ -2384,6 +2444,7 @@ public class NonconformanceDAO extends BaseDAO {
         return result;
     }
 
+    @Transactional
     public NcProcessReport getNcProcessReportType(String value, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcProcessReport.class);
@@ -2446,6 +2507,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public List<Nonconform> getOpenNcOverToDate(NCDailyActivityLogRequestDTO request, Date fromDate) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -2511,6 +2573,7 @@ public class NonconformanceDAO extends BaseDAO {
         return nonconform;
     }
 
+    @Transactional
     public List<NcParetoDTO> ncParetoGroupList(NcParetoRequestDTO req, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
         List<NcParetoDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
@@ -2561,6 +2624,7 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
     
+    @Transactional
     public List<NcParetoListDTO> ncParetoNonconformList(NcParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
         List<NcParetoListDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
@@ -2613,6 +2677,7 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
     
+    @Transactional
     public List<NclineD> ncParetoLineDList(Long ncsn, List<String> businessUnitList){
         List<NclineD> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
@@ -2643,6 +2708,7 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
     
+    @Transactional
     public List<NcParetoCountDTO> ncParetoCountList(NcParetoRequestDTO req, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
         List<NcParetoCountDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();

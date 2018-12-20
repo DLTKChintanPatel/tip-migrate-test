@@ -1,4 +1,4 @@
-// LINT_TAG 643192613861CB51239AD0ECC6F47F41FC7656EEFFA4CB22EE8AFAB573767023
+// LINT_TAG 5E60ED9BEB918D4401D4E551F9DB8A4A83DD5BBCECD86620F8A76125CB9D314E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiCommCritDAO;
@@ -51,6 +52,7 @@ import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
+import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationDTO;
@@ -106,6 +108,8 @@ import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMaintainLocByInspListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiNcHistoryRequestDTO;
+import com.tiptech.tipqaservices.dto.RiNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityListResponseDTO;
@@ -204,6 +208,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
 
     @Autowired
     private PurchasingDetailDAO purchasingDetailDAO;
@@ -1269,18 +1276,20 @@ public class ReceivingInspectionService {
 
         if(warnSet.size() > 0 || errSet.size() > 0) {
             GVendor supplier = gVendorDAO.getGVendor(session, riRecord.getSupplier(), buList);
-            String vStatus = supplier.getVStatus();
+            if(supplier != null) {
+                String vStatus = supplier.getVStatus();
 
-            if(errSet.contains(vStatus)) {
-                resultPair = new ResultAndMessage();
-                resultPair.setIsSuccessful(false);
-                resultPair.setMessage(getVendorMrpErrorMessage(riSetup));
-                addThisFailure(fails, resultPair, ValidationType.Validation, "supplier", warningsAccepted);
-            } else if(warnSet.contains(vStatus)) {
-                resultPair = new ResultAndMessage();
-                resultPair.setIsSuccessful(false);
-                resultPair.setMessage("SUPPLIER_STATUS_WARN");
-                addThisFailure(fails, resultPair, ValidationType.Lookup, vStatus, warningsAccepted);
+                if(errSet.contains(vStatus)) {
+                    resultPair = new ResultAndMessage();
+                    resultPair.setIsSuccessful(false);
+                    resultPair.setMessage(getVendorMrpErrorMessage(riSetup));
+                    addThisFailure(fails, resultPair, ValidationType.Validation, "supplier", warningsAccepted);
+                } else if(warnSet.contains(vStatus)) {
+                    resultPair = new ResultAndMessage();
+                    resultPair.setIsSuccessful(false);
+                    resultPair.setMessage("SUPPLIER_STATUS_WARN");
+                    addThisFailure(fails, resultPair, ValidationType.Lookup, vStatus, warningsAccepted);
+                }
             }
         }
 
@@ -1453,8 +1462,19 @@ public class ReceivingInspectionService {
             if(StringUtils.isNotEmpty(req.getIitype()) && !StringUtils.equals(riRecord.getIitype(), req.getIitype())) {
                 riRecord.setIitype(req.getIitype());
             }
-            if(StringUtils.isNotEmpty(req.getReinspect()) && !StringUtils.equals(riRecord.getReinspect(), req.getReinspect())) {
-                riRecord.setReinspect(req.getReinspect());
+            if(StringUtils.isNotEmpty(req.getReinspect())) {
+                String reinspect = req.getReinspect().toUpperCase();
+                if(reinspect.length() > 1){
+                    reinspect = reinspect.substring(0, 1);
+                }
+                if("T".equals(reinspect)){
+                    reinspect = "T";
+                } else {
+                    reinspect = "F";
+                }
+                if(!StringUtils.equals(riRecord.getReinspect(), reinspect)) {
+                    riRecord.setReinspect(req.getReinspect());
+                }
             }
             riRecord.setInspStatus("S"); //Started
             Date now = dateUtils.getCurrentDBDate();
@@ -1520,7 +1540,9 @@ public class ReceivingInspectionService {
             List<PartGroupClauseCodeRelationDTO> pgrpClauses = null;
 
             if(req.isInitialize()) {
-                poClauses = receivingDAO.getPoLineClauseCodes(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
+                if(StringUtils.isNotEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
+                    poClauses = receivingDAO.getPoLineClauseCodes(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
+                }
                 if(StringUtils.isNotEmpty(riRecord.getPartGroup())) {
                     pgrpClauses = gPartGroupDAO.listPartGroupClauseCodeRelations(session, riRecord.getPartGroup(), buList);
                 }
@@ -1566,12 +1588,14 @@ public class ReceivingInspectionService {
             }
             // Clauses
             if(req.isInitialize()) {
-                for(PoLineClauseCodeRelationDTO poDto : poClauses) {
-                    if(clauses.contains(poDto.getClauseCode())) {
-                        continue;
+                if(poClauses != null) {
+                    for(PoLineClauseCodeRelationDTO poDto : poClauses) {
+                        if(clauses.contains(poDto.getClauseCode())) {
+                            continue;
+                        }
+                        copyClause(session, riRecord.getRisn(), businessUnit, poDto.getClauseCode(), poDto.getClauseMtsn(), poDto.getOrigBusinessUnit(), poDto.getAttachmentGrp());
+                        clauses.add(poDto.getClauseCode());
                     }
-                    copyClause(session, riRecord.getRisn(), businessUnit, poDto.getClauseCode(), poDto.getClauseMtsn(), poDto.getOrigBusinessUnit(), poDto.getAttachmentGrp());
-                    clauses.add(poDto.getClauseCode());
                 }
                 if(pgrpClauses != null) {
                     for(PartGroupClauseCodeRelationDTO pgDto : pgrpClauses) {
@@ -3419,6 +3443,22 @@ public class ReceivingInspectionService {
             riFirstArticleDAO.saveRiFirstArticleTransacts(session, tlist);
             response.setRiFaTrans(tlist);
         }
+        
+        return response;
+    }
+    
+    @Transactional
+    public RiNcHistoryResponseDTO getRiNcHistory(RiNcHistoryRequestDTO req) {
+        RiNcHistoryResponseDTO response = new RiNcHistoryResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<String> buList = businessUnitService.getBusinessUnitList( session, req.getBusinessUnit() );
+        List<RiRecord> rirecs = receivingDAO.getRiRecordsByPart( session, buList, req.getPartNumber() );
+        response.setRiRecords( rirecs );
+        FindFormNCRequestDTO ncFind = new FindFormNCRequestDTO();
+        ncFind.setPartNumber( req.getPartNumber() );
+        response.setNonconform( nonconformanceDAO.getNonconformanceList( session, ncFind, buList ) );
         
         return response;
     }
