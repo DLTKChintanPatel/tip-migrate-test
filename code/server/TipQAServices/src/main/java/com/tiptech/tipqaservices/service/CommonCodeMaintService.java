@@ -2270,33 +2270,32 @@ public class CommonCodeMaintService {
         GtCommCritHist gtCommCritHist = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
-        gtCommCritHist = gtCommCritHistDAO.getCommonCalibrationHist(req.getCritCode(),businessUnits);
+        gtCommCritHist = gtCommCritHistDAO.getCommonCalibrationHist(req.getCritCode(), businessUnits);
         if (gtCommCrit != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_COMM_CRIT_CODE");
         } else {
-            if(gtCommCritHist != null && req.isIsNew()){
+            if (gtCommCritHist != null && req.isIsNew()) {
                 response.setMessage("DUPLICATE_DMTYPE_CODE_IN_HIST");
-            }
-            else{
-                if (req.isIsNew()) {
-                gtCommCrit = new GtCommCrit(0, req.getCritSn(), req.getCritCode(), req.getCritRev(), req.getCritDesc(), req.getMeasurementReq(),
-                        req.getAlwNumValues(), req.getCritDate(), req.getWhoModified(), req.getSpecMin(), req.getSpecMax(), req.getTarget(), req.getNewArticle(),
-                        req.getCalArticle(), req.getInstMtsn(), req.getSkillLevel(), req.getClassification(), req.getAttachmentGrp(), req.getBusinessUnit(), req.getPassFailRequired(),
-                        req.getUnits2(), req.getAppliesToPmNewArticle(), req.getAppliesToPmMonthly(), req.getAppliesToPmQuarterly(), req.getAppliesToPmSemiAnnual(), req.getAppliesToPmAnnual(),
-                        req.getAttachmentGrpTemplate(), req.getAppliesToPmWeekly(), req.getNegativeTolerance(), req.getBilateralTolerance(), req.getPositiveTolerance(), req.getMeasurementType(),
-                        req.getToleranceType(), req.getPreloadQtyType(), req.getNumberRowsPerPiece(), req.getAttachmentGrpViewable(), req.getGdtPrimary(), req.getGdtDescription(),
-                        req.getToolNumbersRequired(), req.getMinimumNumberToolsRequired(), req.getAllowAttributeSpecs(), req.getAppliesToPmUses(), req.getAppliesToPmIntervals());
-                gtCommCritDAO.saveOrUpdateCommonCalibration(gtCommCrit, req.isIsNew());
             } else {
-                gtCommCrit.setCritDesc(req.getCritDesc());
-                gtCommCrit.setClassification(req.getClassification());
-                gtCommCrit.setCritCode(req.getCritCode());
-                gtCommCrit.setCritRev(req.getCritRev());
-                gtCommCrit.setCritRev(gtCommCritHist.getCritRev()+1);
+                if (req.isIsNew()) {
+                    gtCommCrit = new GtCommCrit(0, req.getCritSn(), req.getCritCode(), req.getCritRev(), req.getCritDesc(), req.getMeasurementReq(),
+                            req.getAlwNumValues(), req.getCritDate(), req.getWhoModified(), req.getSpecMin(), req.getSpecMax(), req.getTarget(), req.getNewArticle(),
+                            req.getCalArticle(), req.getInstMtsn(), req.getSkillLevel(), req.getClassification(), req.getAttachmentGrp(), req.getBusinessUnit(), req.getPassFailRequired(),
+                            req.getUnits2(), req.getAppliesToPmNewArticle(), req.getAppliesToPmMonthly(), req.getAppliesToPmQuarterly(), req.getAppliesToPmSemiAnnual(), req.getAppliesToPmAnnual(),
+                            req.getAttachmentGrpTemplate(), req.getAppliesToPmWeekly(), req.getNegativeTolerance(), req.getBilateralTolerance(), req.getPositiveTolerance(), req.getMeasurementType(),
+                            req.getToleranceType(), req.getPreloadQtyType(), req.getNumberRowsPerPiece(), req.getAttachmentGrpViewable(), req.getGdtPrimary(), req.getGdtDescription(),
+                            req.getToolNumbersRequired(), req.getMinimumNumberToolsRequired(), req.getAllowAttributeSpecs(), req.getAppliesToPmUses(), req.getAppliesToPmIntervals());
+                    gtCommCritDAO.saveOrUpdateCommonCalibration(gtCommCrit, req.isIsNew());
+                } else {
+                    gtCommCrit.setCritDesc(req.getCritDesc());
+                    gtCommCrit.setClassification(req.getClassification());
+                    gtCommCrit.setCritCode(req.getCritCode());
+                    gtCommCrit.setCritRev(req.getCritRev());
+                    gtCommCrit.setCritRev(gtCommCritHist.getCritRev() + 1);
 
-                gtCommCritDAO.saveOrUpdateCommonCalibration(gtCommCrit, req.isIsNew());
+                    gtCommCritDAO.saveOrUpdateCommonCalibration(gtCommCrit, req.isIsNew());
+                }
             }
-                    }
             response.setCritCode(gtCommCrit.getCritCode());
             response.setCritDesc(gtCommCrit.getCritDesc());
             /*response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
@@ -2307,7 +2306,7 @@ public class CommonCodeMaintService {
     }
 
     // GtCommToCrit Services
-    public GtCommToCritResponseListDTO getCommonRelation(GtCommToCritRequestDTO req) {
+    /*public GtCommToCritResponseListDTO getCommonRelation(GtCommToCritRequestDTO req) {
 
         GtCommToCritResponseListDTO response = new GtCommToCritResponseListDTO();
 
@@ -2329,8 +2328,7 @@ public class CommonCodeMaintService {
 
         response.setGtCommToCritList(commToCritList);
         return response;
-    }
-
+    }*/
     // GtCommToCrit Services
     /*public GtCommToCritResponseDTO saveOrUpdateCommonRelation(GtCommToCritRequestDTO req)throws Exception{
         
@@ -2479,29 +2477,12 @@ public class CommonCodeMaintService {
             responseDTO.setProgramCode(gProjectProgram.getProgramCode());
             responseDTO.setOrigBusinessUnit(gProjectProgram.getOrigBusinessUnit());
             responseDTO.setProject(gProjectProgram.getProject());
-            
 
         }
         return responseDTO;
 
     }
-    //----------------------------------->//redundant code
 
-    /*public GtCommToCritResponseListDTO saveOrUpdateProceduretoCommonRelation(GtCommToCritRequestListDTO req) throws Exception{
-     GtCommToCritResponseDTO response = new GtCommToCritResponseDTO();
-     GtCommToCritResponseListDTO responseList = new GtCommToCritResponseListDTO();
-      GtCommToCrit gtCommmtoCrit = null;
-      List<String> bussinessUnit = businessUnitService.getChildBusinessUnits(req.getBusinessUnit());
-      gtCommmtoCrit = gtCommToCritDAO.getCommonRelation(req.getCommRefNum(),req.get bussinessUnit);
-    
-      for(GtCommToCritRequestDTO list : req.getGtCommtoCritRequest()){
-        list.setCommRefNum(req.getCommRefNum());
-        PropertyHelper.copyProperties(list, gtCommmtoCrit);
-        gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommmtoCrit, true);
-    }
-      
-        return null;
-    }*/
     public GtToolFamilyResponseListDTO getGtToolFamily(GtToolFamilyRequestDTO req) {
         GtToolFamilyResponseListDTO response = new GtToolFamilyResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -2615,31 +2596,33 @@ GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();
          }
       }
 }*/
- /* GtCommToCrit Services
-  public GtCommToCritResponseListDTO getCommonRelation(GtCommToCritRequestDTO req) {
- GtCommToCritResponseListDTO response = new GtCommToCritResponseListDTO();
-
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GtCommToCrit> gtCommToCrit = gtCommToCritDAO.getCommonRelation(businessUnits, req);
-        List<GtCommToCritResponseDTO> commToCritList = new ArrayList<GtCommToCritResponseDTO>();
-
-        for (GtCommToCrit toCrit : gtCommToCrit) {
-
-            GtCommToCritResponseDTO gtCommToCritResponseDTO = new GtCommToCritResponseDTO();
-
-            gtCommToCritResponseDTO.setCritCode(toCrit.getCritCode());
-            gtCommToCritResponseDTO.setCritCodeOrder(toCrit.getCritCodeOrder());
-            gtCommToCritResponseDTO.setCommRefNum(toCrit.getCommRefNum());
-            gtCommToCritResponseDTO.setBusinessUnit(toCrit.getBusinessUnit());
-
-            commToCritList.add(gtCommToCritResponseDTO);
-        }
-
-        response.setGtCommToCritList(commToCritList);
-        return response;
-       }
     
-    }*/
+    public GtCommToCritResponseListDTO getCommonRelation(GtCommToCritRequestDTO req){
+        
+        GtCommToCritResponseListDTO response = new GtCommToCritResponseListDTO();
+        
+        List<String> businessUnits=businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtCommToCrit> gtCommToCrit=gtCommToCritDAO.getCommonRelation(businessUnits, req);
+        List<GtCommToCritResponseDTO> commToCritList= new ArrayList<GtCommToCritResponseDTO>();
+        
+         for(GtCommToCrit toCrit:gtCommToCrit){
+           
+             GtCommToCritResponseDTO gtCommToCritResponseDTO=new GtCommToCritResponseDTO();
+          
+             gtCommToCritResponseDTO.setCritCode(toCrit.getCritCode());
+             gtCommToCritResponseDTO.setCritCodeOrder(toCrit.getCritCodeOrder());
+             gtCommToCritResponseDTO.setCommRefNum(toCrit.getCommRefNum());
+             gtCommToCritResponseDTO.setBusinessUnit(toCrit.getBusinessUnit());
+             
+             commToCritList.add(gtCommToCritResponseDTO);
+        }  
+         
+             response.setGtCommToCritList(commToCritList);
+             return response;
+    }   
+    
+    
+    
     public GtCommToCritResponseListDTO saveAndUpdateProceduretoCommonRelation(GtCommToCritRequestListDTO req) throws Exception {
         GtCommToCritResponseListDTO response = new GtCommToCritResponseListDTO();
         GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();

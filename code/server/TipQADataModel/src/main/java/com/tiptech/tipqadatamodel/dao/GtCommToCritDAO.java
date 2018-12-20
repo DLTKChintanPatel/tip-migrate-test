@@ -53,7 +53,7 @@ public class GtCommToCritDAO extends BaseDAO{
             }
         }
         
-        if (req.getCritCodeOrder() != 0) {
+        if (req.getCritCodeOrder() != null) {
                 cr.add(Restrictions.like("critCodeOrder", req.getCritCodeOrder()));
             }
         
