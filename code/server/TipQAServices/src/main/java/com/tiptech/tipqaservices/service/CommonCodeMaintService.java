@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GProjectProgramRelDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
@@ -95,6 +96,7 @@ import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
+import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.GtCategory;
 import com.tiptech.tipqadatamodel.domain.GtCommCode;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
@@ -177,6 +179,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalCriteriahstRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCritHistRequestDTO;
@@ -268,6 +271,8 @@ import com.tiptech.tipqaservices.dto.GProjectProgramRelResponseListDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtCalCriteriahstResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCalCriteriahstResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
@@ -468,14 +473,20 @@ public class CommonCodeMaintService {
    
     @Autowired
     private GtCommToCritandComcodeDAO gtCommToCritandComcodeDAO;
+    
     @Autowired
     private GtToolFamilyDAO gtToolFamilyDAO;	
+    
     @Autowired
     private GtTypeDOA gtTypeDAO;
+    
     @Autowired
     private GtCommCritHistDAO gtCommCritHistDAO;
-	@Autowired
+    
+    @Autowired
     private GtCalCriteriahstDAO gtCalCriteriahstDAO;
+    
+    
         
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
@@ -1425,8 +1436,7 @@ public class CommonCodeMaintService {
                 gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
                 
             } else {
-               @Autowired
-    private GtCalCriteriahstDAO gtCalCriteriahstDAO;
+              
                gtStatus.setGtStatusCode(req.getGtStatusCode());
                gtStatus.setStatusDesc(req.getStatusDesc());
                gtStatus.setPreventModUsage(req.getPreventModUsage());
@@ -2348,7 +2358,7 @@ public class CommonCodeMaintService {
             gtCalCriteriaList.add(response);
             
         }
-        responseList.setGetSpecificCalibration(gtCalCriteriaList);
+        responseList.setGtSpecificCalibration(gtCalCriteriaList);
         return responseList;
         
     }
@@ -2509,7 +2519,7 @@ public class CommonCodeMaintService {
         return response;
     } 
     
-    public GtToolFamilyResponseDTO saveOrUpdateGtToolFamily(GtToolFamilyRequestDTO req)throws Exception{
+    public GtToolFamilyResponseDTO saveOrUpdateGtToolFamily(GtToolFamilyRequestDTO req) throws Exception{
         
 GtToolFamilyResponseDTO response=new GtToolFamilyResponseDTO();         
          GtToolFamily gtToolFamily = null;         
@@ -2558,7 +2568,7 @@ GtToolFamilyResponseDTO response=new GtToolFamilyResponseDTO();
 
 
 
-public  GtCommToCritResponseListDTO saveAndUpdateProceduretoCommonRelation(GtCommToCritRequestListDTO req) throws Exception{
+/*public  GtCommToCritResponseListDTO saveAndUpdateProceduretoCommonRelation(GtCommToCritRequestListDTO req) throws Exception{
 GtCommToCritResponseListDTO response=new GtCommToCritResponseListDTO();
 GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();
          GtCommToCrit gtCommToCrit = null;   
@@ -2591,10 +2601,12 @@ GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();
              gProjectList.add(responseDTO);
             response.setGtCommToCritList(gProjectList);
          }
-          }
+      }
+}*/
+
           
-// GtCommToCrit Services
-  //  public GtCommToCritResponseListDTO getCommonRelation(GtCommToCritRequestDTO req) {
+/* GtCommToCrit Services
+  public GtCommToCritResponseListDTO getCommonRelation(GtCommToCritRequestDTO req) {
  GtCommToCritResponseListDTO response = new GtCommToCritResponseListDTO();
 
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -2617,7 +2629,7 @@ GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();
         return response;
        }
     
-    }
+    }*/
       
     
   public GtCommToCritResponseListDTO saveAndUpdateProceduretoCommonRelation(GtCommToCritRequestListDTO req) throws Exception {
