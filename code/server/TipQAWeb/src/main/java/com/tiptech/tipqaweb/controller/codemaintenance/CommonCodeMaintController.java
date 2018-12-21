@@ -66,6 +66,7 @@ import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GProjectProgramRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GProjectProgramRelRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
@@ -1913,18 +1914,18 @@ public class CommonCodeMaintController {
         
     }
     @RequestMapping(value = "/cm/saveOrUpdateProgramtoNotificationRelation", method = RequestMethod.PUT)
-    public GProjectProgramRelResponseDTO saveorUpdateProgramCodeRelation(@RequestBody GProjectProgramRelRequestDTO req){
-        GProjectProgramRelResponseDTO responseDTO = null;
+    public GProjectProgramRelResponseListDTO saveorUpdateProgramCodeRelation(@RequestBody GProjectProgramRelRequestListDTO req){
+        GProjectProgramRelResponseListDTO response = null;
         try{
-            responseDTO =commonCodeMaintService.saveOrUpdateProgramtoNotificationRelation(req);
+            response =commonCodeMaintService.saveOrUpdateProgramtoNotificationRelation(req);
         }catch(Exception e){
             logger.error(e.getMessage(), e);
-            responseDTO = new GProjectProgramRelResponseDTO();
-            responseDTO.setMessage(e.getMessage());
-            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            //response = new GProjectProgramRelResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
              }
                 
-        return responseDTO ;
+        return response ;
     }
      @RequestMapping(value = "/cm/saveOrUpdateProceduretoCommonRelation", method = RequestMethod.PUT)
     public GtCommToCritResponseListDTO saveOrUpdateProceduretoCommonRelation(@RequestBody GtCommToCritRequestListDTO req){

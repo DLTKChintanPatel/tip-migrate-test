@@ -174,6 +174,7 @@ import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GProjectProgramRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GProjectProgramRelRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
@@ -2452,34 +2453,42 @@ public class CommonCodeMaintService {
 
     }
 
-    public GProjectProgramRelResponseDTO saveOrUpdateProgramtoNotificationRelation(GProjectProgramRelRequestDTO req) throws Exception {
+    public GProjectProgramRelResponseListDTO saveOrUpdateProgramtoNotificationRelation(GProjectProgramRelRequestListDTO req) throws Exception {
+        GProjectProgramRelResponseListDTO response = new GProjectProgramRelResponseListDTO();
         GProjectProgramRelResponseDTO responseDTO = new GProjectProgramRelResponseDTO();
+        List<GtCommToCritResponseDTO> commToCritList = new ArrayList<GtCommToCritResponseDTO>();
         GProjectProgramRel gProjectProgram = null;
-        List<String> bussinessUnit = businessUnitService.getChildBusinessUnits(req.getBusinessUnit());
-        gProjectProgram = gProjectProgramRelDao.getProgramToNotificationRelation(req.getOrigBusinessUnit(), bussinessUnit);
-        if (gProjectProgram != null && req.isIsnew()) {
-            responseDTO.setMessage("DUPLICATE_PROGRAMT_TO_NOTIFICATION");
-        } else {
-            if (req.isIsnew()) {
-                gProjectProgram = new GProjectProgramRel(0, req.getProject(), req.getProgramCode(), req.getDateModified(), req.getWhoModified(), req.getBusinessUnit(), req.getOrigBusinessUnit());
-                gProjectProgramRelDao.saveOrUpdate(gProjectProgram, req.isIsnew());
+        // String commRefNum = req.getCommRefNum();
+        for (GProjectProgramRelRequestDTO gPPRelRequest : req.getgProjectProgramRelRequest()) {
+            List<GtCommToCritResponseDTO> gProjectList = new ArrayList<GtCommToCritResponseDTO>();
+
+            List<String> bussinessUnit = businessUnitService.getChildBusinessUnits(gPPRelRequest.getBusinessUnit());
+            gProjectProgram = gProjectProgramRelDao.getProgramToNotificationRelation(gPPRelRequest.getOrigBusinessUnit(), bussinessUnit);
+            if (gProjectProgram != null && gPPRelRequest.isIsnew()) {
+                responseDTO.setMessage("DUPLICATE_PROGRAMT_TO_NOTIFICATION");
             } else {
-                gProjectProgram.setBusinessUnit(req.getBusinessUnit());
-                gProjectProgram.setOrigBusinessUnit(req.getOrigBusinessUnit());
-                gProjectProgram.setProject(req.getProject());
-                gProjectProgram.setProgramCode(req.getProgramCode());
-                gProjectProgram.setWhoModified(req.getWhoModified());
-                gProjectProgram.setDateModified(req.getDateModified());
-                gProjectProgramRelDao.saveOrUpdate(gProjectProgram, req.isIsnew());
+                if (gPPRelRequest.isIsnew()) {
+                    gProjectProgram = new GProjectProgramRel(0, gPPRelRequest.getProject(), gPPRelRequest.getProgramCode(), gPPRelRequest.getDateModified(), gPPRelRequest.getWhoModified(), gPPRelRequest.getBusinessUnit(), gPPRelRequest.getOrigBusinessUnit());
+                    gProjectProgramRelDao.saveOrUpdate(gProjectProgram, gPPRelRequest.isIsnew());
+                } else {
+                    gProjectProgram.setBusinessUnit(gPPRelRequest.getBusinessUnit());
+                    gProjectProgram.setOrigBusinessUnit(gPPRelRequest.getOrigBusinessUnit());
+                    gProjectProgram.setProject(gPPRelRequest.getProject());
+                    gProjectProgram.setProgramCode(gPPRelRequest.getProgramCode());
+                    gProjectProgram.setWhoModified(gPPRelRequest.getWhoModified());
+                    gProjectProgram.setDateModified(gPPRelRequest.getDateModified());
+                    gProjectProgramRelDao.saveOrUpdate(gProjectProgram, gPPRelRequest.isIsnew());
 
+                }
+                responseDTO.setBusinessUnit(gProjectProgram.getBusinessUnit());
+                responseDTO.setProgramCode(gProjectProgram.getProgramCode());
+                responseDTO.setOrigBusinessUnit(gProjectProgram.getOrigBusinessUnit());
+                responseDTO.setProject(gProjectProgram.getProject());
             }
-            responseDTO.setBusinessUnit(gProjectProgram.getBusinessUnit());
-            responseDTO.setProgramCode(gProjectProgram.getProgramCode());
-            responseDTO.setOrigBusinessUnit(gProjectProgram.getOrigBusinessUnit());
-            responseDTO.setProject(gProjectProgram.getProject());
-
         }
-        return responseDTO;
+        /*gProjectList.add(responseDTO);
+                response.setGtCommToCritList(gProjectList);*/
+        return response;
 
     }
 
