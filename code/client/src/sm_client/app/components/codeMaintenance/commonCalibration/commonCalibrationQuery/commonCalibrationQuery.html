@@ -5,80 +5,111 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.commoncalibrationdomain.query.critCode" capitalize="true"/>
+                        <input type="text" class="form-control input" ng-model="vm.commoncalibrationdomain.query.critCode"
+                            capitalize="true" />
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].SKILL_LEVEL}}</label>
-                        <input type="text" class="form-control input" list="skillLevelMRUList" ng-model="vm.commoncalibrationdomain.query.skillLevel" capitalize="true" />
+                        <input type="text" class="form-control input" list="skillLevelMRUList" ng-model="vm.commoncalibrationdomain.query.skillLevel"
+                            capitalize="true" />
                         <datalist id="skillLevelMRUList">
                             <option ng-repeat="mruData in vm.skillLevelMRUValues" value="{{mruData}}"></option>
                         </datalist>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
-                        <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.commoncalibrationdomain.query.defectLocation" capitalize="true" />
-                        <datalist id="defectLocationMRUList">
-                            <option ng-repeat="mruData in vm.defectLocationMRUValues" value="{{mruData}}"></option>
-                        </datalist>
+                        <label>{{vm.vari[0].DESCRIPTION}}</label>
+                        <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.commoncalibrationdomain.query.defectLocation"
+                            capitalize="true" />
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].REFERENCE_LOCATION}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.commoncalibrationdomain.query.referenceLocation" capitalize="true" />
+                        <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.commoncalibrationdomain.query.referenceLocation"
+                            capitalize="true" />
                     </div>
-                    <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="date" class="form-control input" ng-model="vm.commoncalibrationdomain.query.critDate" />
+
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].CRITERIA_APPLIES_TO}}"
+                                title="{{vm.vari[0].CRITERIA_APPLIES_TO}}">{{vm.vari[0].CRITERIA_APPLIES_TO}}</legend>
+                            <label>{{vm.vari[0].INSPECTION_TYPE}}</label>
+                            <div class="row">
+                                <div class="col-sm-6 form-group has-feedback" >
+                                    <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                        ng-model="vm.commoncalibrationdomain.query.revisionRequired"></div><label>
+                                        {{vm.vari[0].NEW_ARTICLE}}</label>
+                                </div>
+                                <div class="col-sm-6 form-group has-feedback" >
+                                    <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                        ng-model="vm.commoncalibrationdomain.query.revisionRequired2"></div><label>
+                                        {{vm.vari[0].INSPECTION_CALIBRATION}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
-                    <!-- <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
-                    </div> -->
-                    <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.commoncalibrationdomain.query.whoModified" />
-                    </div>
-                    <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
-                        <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.commoncalibrationdomain.query.revisionRequired" ></div><label> {{vm.vari[0].REVISION_REQUIRED}}</label>
-                        <!-- <input type="checkbox" class="input" ng-model="vm.query.revisionRequired" /><label>{{vm.vari[0].REVISION_REQUIRED}}</label> -->
-                    </div>
-                    <div class="col-sm-12 tipitem margin-betn-divs" style="margin-left: 5px; margin-right: 5px;">
-                        <div class="row">
-                            <div class="col-sm-6 form-group has-feedback" style="height: 57px;">
-                                <label>{{vm.vari[0].CRITERIA_APPROVAL}}</label>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].CRITERIA_APPLIES_TO}}"
+                                title="{{vm.vari[0].CRITERIA_APPLIES_TO}}">{{vm.vari[0].CRITERIA_APPLIES_TO}}</legend>
+                            <label>{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
+                            <div class="row">
+                                <div class="col-sm-6 form-group has-feedback" >
+                                    <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                        ng-model="vm.commoncalibrationdomain.query.revisionRequired"></div><label>
+                                        {{vm.vari[0].NEW_ARTICLE}}</label>
+                                </div>
+                                <div class="col-sm-6 form-group has-feedback" >
+                                    <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                        ng-model="vm.commoncalibrationdomain.query.revisionRequired2"></div><label>
+                                        {{vm.vari[0].QUATERLY}}</label>
+                                </div>
+                                <div class="col-sm-6 form-group has-feedback" >
+                                        <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                            ng-model="vm.commoncalibrationdomain.query.revisionRequired"></div><label>
+                                            {{vm.vari[0].USES}}</label>
+                                    </div>
+                                    <div class="col-sm-6 form-group has-feedback" >
+                                        <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                            ng-model="vm.commoncalibrationdomain.query.revisionRequired2"></div><label>
+                                            {{vm.vari[0].WEEKLY}}</label>
+                                    </div>
+                                    <div class="col-sm-6 form-group has-feedback" >
+                                            <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                                ng-model="vm.commoncalibrationdomain.query.revisionRequired"></div><label>
+                                                {{vm.vari[0].SEMI_ANNUAL}}</label>
+                                        </div>
+                                        <div class="col-sm-6 form-group has-feedback" >
+                                            <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                                ng-model="vm.commoncalibrationdomain.query.revisionRequired2"></div><label>
+                                                {{vm.vari[0].INTERVALS}}</label>
+                                        </div>
+                                        <div class="col-sm-6 form-group has-feedback" >
+                                                <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                                    ng-model="vm.commoncalibrationdomain.query.revisionRequired"></div><label>
+                                                    {{vm.vari[0].MONTHLY}}</label>
+                                            </div>
+                                            <div class="col-sm-6 form-group has-feedback" >
+                                                <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                                    ng-model="vm.commoncalibrationdomain.query.revisionRequired2"></div><label>
+                                                    {{vm.vari[0].ANNUAL}}</label>
+                                            </div>
                             </div>
-                            <div class="col-sm-6 form-group has-feedback">
-                                <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
-                                <select class="form-control" ng-model="vm.commoncalibrationdomain.query.critStatus">
-                                    <option ng-repeat="select in vm.critStatusArray" value="{{select}}">{{select}}</option>
-                                </select>  
-                            </div>
-                            <div class="col-sm-6 form-group has-feedback">
-                                <label>{{vm.vari[0].DATE_APPROVED}}</label>
-                                <input type="date" class="form-control input" ng-model="vm.commoncalibrationdomain.query.dateApproved"/>
-                            </div>
-                            <div class="col-sm-6 form-group has-feedback">
-                                <label>{{vm.vari[0].APPROVED_BY}}</label>
-                                <input type="text" class="form-control input" ng-model="vm.commoncalibrationdomain.query.approvedBy"/>
-                            </div>
-                            <div class="col-sm-6 form-group has-feedback">
-                                <label>{{vm.vari[0].DATE_COMPLETED}}</label>
-                                <input type="date" class="form-control input" ng-model="vm.commoncalibrationdomain.query.dateCompleted"/>
-                            </div>
-                            <div class="col-sm-6 form-group has-feedback">
-                                <label>{{vm.vari[0].COMPLETED_BY}}</label>
-                                <input type="text" class="form-control input" ng-model="vm.commoncalibrationdomain.query.completedBy"/>
-                            </div>
-                        </div>
+                        </fieldset>
                     </div>
                 </div>
             </div>
             <div class="col-sm-5">
                 <div class="row">
-                        <div class="col-sm-9 col-xs-6"></div>
-                        <div class="col-sm-3 col-xs-6">
-                            <div class="row">
-                                <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
-                                <button class="btn btn-primary" type="button" ng-click="vm.queryOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
-                            </div>
+                    <div class="col-sm-9 col-xs-6"></div>
+                    <div class="col-sm-3 col-xs-6">
+                        <div class="row">
+                            <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
+                            <button class="btn btn-primary" type="button" ng-click="vm.queryOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
                         </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -86,14 +117,17 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal" id="commonCalibrationQueryWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="commonCalibrationQueryWarningMess" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.commonCalibrationQueryWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;" ng-click="vm.clickWarningOk()">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                    <div class="fixed-length" style="width: 30px;" ng-click="vm.clickWarningOk()">{{vm.vari[0].OK }}</div>
+                </button>
             </div>
         </div>
     </div>

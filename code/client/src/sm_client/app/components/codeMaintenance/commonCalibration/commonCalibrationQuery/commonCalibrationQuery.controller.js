@@ -25,20 +25,7 @@ class CommonCalibrationQueryController extends CommonCalibrationController {
         }
         this.commoncalibrationdomain.saveDataDisable = true;
         this.updateButtons();
-        // this.query = {
-        //     "critCode":          "",
-        //     "skillLevel":        "",
-        //     "defectLocation":    "",
-        //     "referenceLocation": "",
-        //     "critDate":          null,
-        //     "whoModified":       "",
-        //     "critStatus":        "",
-        //     "revisionRequired":  undefined,
-        //     "dateApproved":      null,
-        //     "approvedBy":        "",
-        //     "dateCompleted":     null,
-        //     "completedBy":       ""
-        // };
+        
         this.critStatusArray = [ "", "N", "W", "A" ];
 
         let self = this;

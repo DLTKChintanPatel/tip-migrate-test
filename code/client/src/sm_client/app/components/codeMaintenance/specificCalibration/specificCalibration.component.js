@@ -1,5 +1,4 @@
 'use strict';
-
 import template from './specificCalibration.html!text';
 import controller from './specificCalibrationState.controller';
 

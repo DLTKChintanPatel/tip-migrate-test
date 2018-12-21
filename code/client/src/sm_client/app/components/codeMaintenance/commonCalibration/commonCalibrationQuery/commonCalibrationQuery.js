@@ -18,13 +18,13 @@ let CommonCalibrationQuery = angular.module( 'commoncalibrationquery', [
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state( 'app.commoncalibration.commoncalibrationquery', {
-                "url":      '/commoncalibrationquery',
-                "template": '<commoncalibrationquery></commoncalibrationquery>',
-                params: {
-                    accessType : null, 
-                },
-            } );
+        .state('app.commoncalibration.commoncalibrationquery', {
+            url: '/commoncalibrationquery',
+            template: '<commoncalibrationquery></commoncalibrationquery>',
+            params: {
+                accessType : null, 
+            },
+        });
     } )
     .directive('commoncalibrationquery', commonCalibrationQueryComponent)
 

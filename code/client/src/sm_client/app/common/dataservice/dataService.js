@@ -3335,11 +3335,18 @@ class DataService {
             return this.doPut('Inspection/Unlock', params);
         }
     }
-
+    getCommonRelationList(params){
+        return this.doPut('cm/getCommonRelation',params);
+    }
+    saveOrUpdateProceduretoCommonRel(params){
+        return this.doPut('cm/saveOrUpdateProceduretoCommonRelation',params);
+    }
     findCommonCriteriaIpList(params) {
         return this.doPut('find/getIpCommonCriteriaList', params);
     }
-
+    findCommonCriteriaList(params) {
+        return this.doPut('cm/getCommonCalibration', params);
+    }
     findCommonCriteriaAmList(params) {
         return this.doPut('find/getAmCommonCriteriaList', params);
     }
@@ -4963,7 +4970,9 @@ class DataService {
         return this.doPut("dm/getDmTypeDocumentList", params);
     }
 
-
+    getData(params){
+        return this.doPut("cm/getCommonRelation",params)
+    }
    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

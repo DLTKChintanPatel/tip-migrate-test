@@ -323,9 +323,9 @@ class CommonCalibrationListController extends CommonCalibrationController {
                 "caption":   lang.POSITIVE_TOLERANCE
             },
             {
-               alignment: 'center',
-               dataField: 'measurementType',
-               caption: lang.ATTRIBUTE_VARIABLE
+               "alignment": 'center',
+               "dataField": 'measurementType',
+               "caption": lang.ATTRIBUTE_VARIABLE
             },
             {
                 "alignment": 'center',
@@ -400,9 +400,9 @@ class CommonCalibrationListController extends CommonCalibrationController {
                 "caption":   lang.DATE_COMPLETED
             },
             {
-               alignment: 'center',
-               dataField: 'preloadQtyType',
-               caption: lang.PRELOAD_DATA_CAPTURE_GRID
+               "alignment": 'center',
+               "dataField": 'preloadQtyType',
+               "caption": lang.PRELOAD_DATA_CAPTURE_GRID
             },
             {
                 "alignment": 'center',
@@ -420,9 +420,9 @@ class CommonCalibrationListController extends CommonCalibrationController {
                 "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
             },
             {
-               alignment: 'center',
-               dataField: 'showMeasurementLimits',
-               caption: lang.SHOW_MEASUREMENT_LIMITS
+               "alignment": 'center',
+               "dataField": 'showMeasurementLimits',
+               "caption": lang.SHOW_MEASUREMENT_LIMITS
             },
             {
                 "alignment": 'center',

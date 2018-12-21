@@ -155,16 +155,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.critRecord = this.commoncalibrationdomain.modifiedCritRecord ? angular.copy( this.commoncalibrationdomain.modifiedCritRecord ) : angular.copy( this.commoncalibrationdomain.selectedListRow );
         if ( this.critRecord ) {
             this.critDate = this.frmtDateToDate( this.critRecord.critDate );
-            // this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
-            // this.prvntIfPriorCritIncmp = this.convertStringToBoolean(this.critRecord.prvntIfPriorCritIncmp);
-            // this.requireRevision = this.convertStringToBoolean(this.critRecord.requireRevision);
-            // this.firstarticle = this.convertStringToBoolean(this.critRecord.firstarticle);
-            // this.rework = this.convertStringToBoolean(this.critRecord.rework);
-            // this.engineering = this.convertStringToBoolean(this.critRecord.engineering);
-            // this.lotByLot =  this.convertStringToBoolean(this.critRecord.lotByLot);
-            // this.measurementReq = this.convertStringToBoolean(this.critRecord.measurementReq);
-            // this.allowAttributeSpecs = this.convertStringToBoolean(this.critRecord.allowAttributeSpecs);
-            // this.toolNumbersRequired = this.convertStringToBoolean(this.critRecord.toolNumbersRequired);
             this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
             this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
             this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
@@ -223,63 +213,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
     convertStringToBoolean ( property ) {
         return property == "T" ? true : false;
     }
-
-    // enableDisableFrequencyFields () {
-    //     if ( this.critRecord.periodType == "N" ) {
-    //         this.dateExpiresDisable = true;
-    //         this.quantityDisable = true;
-    //         this.quantityTypeDisable = true;
-    //         this.frequencyDisable = true;
-    //         this.frequencyTypeDisable = true;
-    //         if ( !this.dataLoading ) {
-    //             this.critRecord.dateExpires = null;
-    //             this.critRecord.quantity = null;
-    //             this.critRecord.quantityType = "";
-    //             this.critRecord.frequency = null;
-    //             this.critRecord.frequencyType = "";
-    //         }
-    //     } else if ( this.critRecord.periodType == "S" ) {
-    //         this.dateExpiresDisable = true;
-    //         this.quantityDisable = true;
-    //         this.quantityTypeDisable = true;
-    //         this.frequencyDisable = false;
-    //         this.frequencyTypeDisable = false;
-    //         if ( !this.dataLoading ) {
-    //             this.critRecord.dateExpires = null;
-    //             this.critRecord.quantity = 0;
-    //             this.critRecord.quantityType = "";
-    //             this.critRecord.frequency = null;
-    //             this.critRecord.frequencyType = "";
-    //         }
-    //     } else if ( this.critRecord.periodType == "Q" ) {
-    //         this.dateExpiresDisable = true;
-    //         this.quantityDisable = false;
-    //         this.quantityTypeDisable = false;
-    //         this.frequencyDisable = true;
-    //         this.frequencyTypeDisable = true;
-    //         if ( !this.dataLoading ) {
-    //             this.critRecord.dateExpires = null;
-    //             this.critRecord.quantity = 0;
-    //             this.critRecord.quantityType = "";
-    //             this.critRecord.frequency = null;
-    //             this.critRecord.frequencyType = "";
-    //         }
-    //     } else if ( this.critRecord.periodType == "E" ) {
-    //         this.dateExpiresDisable = false;
-    //         this.quantityDisable = false;
-    //         this.quantityTypeDisable = false;
-    //         this.frequencyDisable = true;
-    //         this.frequencyTypeDisable = true;
-    //         if ( !this.dataLoading ) {
-    //             this.critRecord.dateExpires = null;
-    //             this.critRecord.quantity = 0;
-    //             this.critRecord.quantityType = "";
-    //             this.critRecord.frequency = null;
-    //             this.critRecord.frequencyType = "";
-    //         }
-    //     }
-    //     this.dataChanged();
-    // }
 
     enableDisableMeasurmentReq () {
         if ( this.critRecord.measurementType == "A" ) {
@@ -830,7 +763,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
                 "critCode":     this.critRecord.critCode,
                 "businessUnit": this.critRecord.businessUnit
             };
-            this.commonCalibrationDetailService.getCommonCalibrationHistory( params ).then( data =>{
+            this.commonCalibrationDetailService.getIpCommonCriteriaHistory( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     angular.element( "#commonCalibrationDetailWarningModal" ).modal( "show" );
@@ -873,56 +806,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
 
-            // if ( this.commoncalibrationdomain.criteriaGridData && this.commoncalibrationdomain.criteriaGridData.length > 0 && this.firstLoad ) {
-            //     this.firstLoad = false;
-            //     var dataGrid = getGridInstance( self.commonCalibrationListGridContainer );
-            //     let filter = dataGrid.getCombinedFilter();
-            //     $log.info( 'filter', filter );
-            //     let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-            //     var lastSelectedRow = self.commoncalibrationdomain.getSelectedListRow();
-            //     var keys = dataGrid.getSelectedRowKeys();
-            //     if ( keys.length == 0 && lastSelectedRow == null ) {
-            //         e.component.selectRowsByIndexes( 0 );
-            //         self.critRowData = e.component.getSelectedRowsData( 0 )[0];
-            //         self.commoncalibrationdomain.setSelectedListRow( self.critRowData );
-            //         self.updateHeaderInfo(self.critRowData);
-            //     } else if ( lastSelectedRow ) {
-            //         this.changeSelectedRow();
-            //     }
-
-            //     self.mapSource.filter( filter ? filter : null );
-            //     self.mapSource.sort( sortOptions ? sortOptions : null );
-
-            //     self.commoncalibrationdomain.setCurrentGridResults( self.mapSource.store()._array );
-
-            //     let self_ = this;
-            //     if ( filter || sortOptions ) {
-            //         self_.mapSource.load()
-            //             .done( function ( items ) {
-            //                 $log.info( 'My filtered datasource', items );
-            //                 self_.commoncalibrationdomain.setCurrentGridResults( items );
-            //                 if ( !self_.firstLoad ) {
-            //                     self_.commoncalibrationdomain.currentRecordIndex = 0;
-            //                     self_.setRecord( ( self.commoncalibrationdomain.getCurrentGridResults()[self_.commoncalibrationdomain.currentRecordIndex] ), self.parentScope );
-            //                     self_.changeSelectedRow();
-            //                 // } else {
-            //                 //     self_.firstLoad = false;
-            //                 }
-            //             } );
-            //     // } else {
-            //     //     self_.firstLoad = false;
-            //     }
-
-            //     // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
-            //     //     self.loadSelectedListRow( self.domain.selectedListRow );
-            //     // }
-
-            //     if ( self.repaintGrid ) { // grid isn't always loading showing all data
-            //         self.repaintGrid = false;
-            //         dataGrid.repaint();
-            //     }
-            // }
+            
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
