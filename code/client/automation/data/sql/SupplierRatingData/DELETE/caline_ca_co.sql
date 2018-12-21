@@ -1,1 +1,0 @@
-delete from AUTOTESTING.caline_ca_co;
