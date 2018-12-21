@@ -4795,6 +4795,9 @@ class DataService {
     listAssetCriticality(params) {
         return this.doPut("cm/assetCriticality", params);
     }
+    // saveUpdateAssetCriticality(params) {
+    //     return this.doPut("cm/saveOrUpdateAssetCriticality", params);
+    // }
     saveUpdateAssetCriticality(params) {
         return this.doPut("cm/saveOrUpdateAssetCriticality", params);
     }
@@ -4970,9 +4973,20 @@ class DataService {
         return this.doPut("dm/getDmTypeDocumentList", params);
     }
 
+    /** GT General */
+    getSpecificCalibrationList(params) {
+        return this.doPut("cm/getSpecificCalibration", params);
+    }
+    SaveOrUpdateSpecificCalibration(params) {
+        return this.doPut("g/cm/saveOrUpdateSpecificCalibration", params);
+    }
+
     getData(params){
         return this.doPut("cm/getCommonRelation",params)
     }
+    
+
+
    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

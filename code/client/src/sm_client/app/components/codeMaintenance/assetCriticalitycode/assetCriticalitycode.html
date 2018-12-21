@@ -15,6 +15,7 @@
                     <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                     <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.status != 'I'" ng-click="vm.reactivateSegment()"> {{ vm.vari[0].REACTIVATE }} </i></button>               
                 </div>
+
             </div>
     </div>
 </div>
@@ -36,7 +37,7 @@
             <li role="presentation" ui-sref-active="active">
                 <a id="tab_7" ng-attr-title="{{vm.vari[0].WORK_ORDER_TYPE}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.assetcriticalitycode.assetcriticalitycodeformview"
                     aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].FORM_VIEW}}
+                    {{vm.vari[0].ASSET_CRITICALITY_CODE}}
                 </a>
             </li>
         </ul>
@@ -60,7 +61,7 @@
     </div>
 </div>
 
-<div class="modal" id="warningMessageAssetClassificationFormView" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="warningMessAssetCriticalityFormView" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">

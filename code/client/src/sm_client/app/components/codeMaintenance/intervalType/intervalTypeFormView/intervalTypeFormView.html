@@ -32,14 +32,16 @@
                     <div class="equal-margin has-feedback form-group">
                         <div class="col-xs-12 col-sm-12 col-md-12">
                                 <div class="row equal-margin form-group-checkbox">
-                                        <div id="alwInterQtyCheckInUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                        <!-- <div id="alwInterQtyCheckInUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                             ng-model="vm.record.alwInterQtyCheckInUpdate" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}">{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}">{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}</label> -->
+                                        <label><input type="checkbox" id="alwInterQtyCheckInUpdate" ng-model="vm.record.alwInterQtyCheckInUpdate" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}</label>
                                     </div>
                                     <div class="row equal-margin form-group-checkbox">
-                                            <div id="alwInterQtyPmUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                            <!-- <div id="alwInterQtyPmUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                                 ng-model="vm.record.alwInterQtyPmUpdate" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}">{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}</label>
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}">{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}</label> -->
+                                            <label><input type="checkbox" id="alwInterQtyPmUpdate" ng-model="vm.record.alwInterQtyPmUpdate" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].ALW_CUR_INTR_PM_SCR}}</label>
                                         </div>
                         </div>
     

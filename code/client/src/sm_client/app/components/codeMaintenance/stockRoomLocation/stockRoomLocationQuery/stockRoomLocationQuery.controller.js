@@ -88,7 +88,9 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
         if(this.queryData.alternateGtLocationContact!=undefined)
             this.flag2=true;
         else
-            this.flag=false;this.flag1=false;this.flag2=true;
+            this.flag=false;
+            this.flag1=false;
+            this.flag2=true;
         openLoginIdFindForm2(this);
     }
     loginIdFindFormGridClickOK(rowData){

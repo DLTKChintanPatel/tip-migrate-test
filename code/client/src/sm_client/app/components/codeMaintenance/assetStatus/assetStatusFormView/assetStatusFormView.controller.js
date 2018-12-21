@@ -14,40 +14,23 @@ class AssetStatusFormViewController extends AssetStatusController {
         this.assetStatusService = assetstatusservice;
         this.domain = assetstatusdomain;
         this.warningMessOkClickAction = null;
-
-
-        // if(this.domain.recordEdited){
-        //     this.record = {
-        //     isNew : this.domain.isNew,
-        //     gtStatusCode: this.domain.queryData.gtStatusCode,
-        //     statusDesc: this.domain.queryData.assetDesc,
-        //     businessUnit: this.userData.businessUnit,
-        //     status: this.domain.active == true ? "A" : "I",
-        //     preventModUsage : this.domain.queryData.preventModUsage,
-        //     preventTransChkOut : this.domain.queryData.preventTransChkOut,
-        //     recalcCalDueChkOutEmp : this.domain.queryData.recalcCalDueChkOutEmp,
-        //     recalcCalDueChkOutSup : this.domain.queryData.recalcCalDueChkOutSup,
-        //     recalcCalDueTransOut : this.domain.queryData.recalcCalDueTransOut,            
-        //     preventToolsFromReport : this.domain.queryData.preventToolsFromReport
-        //    }
-        // }
-
-
+        
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
-            this.record.preventModUsage = this.record.preventModUsage == 'T' ? true : false,
-            this.record.preventTransChkOut = this.record.preventTransChkOut == 'T' ? true : false,
-            this.record.recalcCalDueChkOutEmp = this.record.recalcCalDueChkOutEmp == 'T' ? true : false,
-            this.record.recalcCalDueChkOutSup = this.record.recalcCalDueChkOutSup == 'T' ? true : false,
-            this.record.recalcCalDueTransOut = this.record.recalcCalDueTransOut == 'T' ? true : false,
-            this.record.preventToolsFromReport = this.record.preventToolsFromReport == 'T' ? true : false
+            this.record.preventModUsage = this.record.preventModUsage,
+            this.record.preventTransChkOut = this.record.preventTransChkOut,
+            this.record.recalcCalDueChkOutEmp = this.record.recalcCalDueChkOutEmp,
+            this.record.recalcCalDueChkOutSup = this.record.recalcCalDueChkOutSup,
+            this.record.recalcCalDueTransOut = this.record.recalcCalDueTransOut,
+            this.record.preventToolsFromReport = this.record.preventToolsFromReport
         }
 
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            this.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             if(self.record.gtStatusCode && self.record.gtStatusCode != ""){
@@ -72,7 +55,7 @@ class AssetStatusFormViewController extends AssetStatusController {
             recalcCalDueChkOutEmp : "F",
             recalcCalDueChkOutSup : "F",
             recalcCalDueTransOut : "F",
-            preventToolsFromReport :"F"
+            preventToolsFromReport : "F"
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {

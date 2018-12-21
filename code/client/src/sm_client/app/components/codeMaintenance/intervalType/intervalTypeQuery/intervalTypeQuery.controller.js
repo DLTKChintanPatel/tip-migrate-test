@@ -30,8 +30,8 @@ class IntervalTypeQueryController extends IntervalTypeController {
             intervalDesc: this.domain.queryData.intervalDesc,
             status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            alwInterQtyCheckInUpdate : this.domain.queryData.alwInterQtyCheckInUpdate == true ? "T" : "F",
-            alwInterQtyPmUpdate : this.domain.queryData.alwInterQtyPmUpdate  == true ? "T" : "F",
+            alwInterQtyCheckInUpdate : this.domain.queryData.alwInterQtyCheckInUpdate,
+            alwInterQtyPmUpdate : this.domain.queryData.alwInterQtyPmUpdate,
         };
         this.listIntervalType( params )
             .then( data => {
@@ -47,10 +47,8 @@ class IntervalTypeQueryController extends IntervalTypeController {
                 }
             } );
     }
-
     listIntervalType( params ) {
         return this.dataService.listIntervalType(params).then(result => result.data);
     }
 }
-
 export default IntervalTypeQueryController;

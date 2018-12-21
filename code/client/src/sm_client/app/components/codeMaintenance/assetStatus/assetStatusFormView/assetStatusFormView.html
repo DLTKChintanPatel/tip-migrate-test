@@ -29,15 +29,18 @@
                 <div class="equal-margin has-feedback form-group">
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="row equal-margin form-group-checkbox">
-                            <div id="preventModUsage" ng-change="vm.domain.recordIsEdited()" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventModUsage"></div>&nbsp;
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}">{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}</label>                           
+                                <label><input type="checkbox" ng-model="vm.record.preventModUsage" id="preventModUsage" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}</label>
+
+                            <!-- <div id="preventModUsage" ng-change="vm.domain.recordIsEdited()" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventModUsage"></div>&nbsp;
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}">{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}</label> -->
                         </div>
                         <div class="row equal-margin form-group-checkbox">
-                            <div id="preventTransChkOut" ng-change="vm.domain.recordIsEdited()" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventTransChkOut"></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}">{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label>
+                            <!-- <div id="preventTransChkOut" ng-change="vm.domain.recordIsEdited()" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventTransChkOut"></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}">{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label> -->
+
+                                <label><input type="checkbox" ng-model="vm.record.preventTransChkOut" id="preventTransChkOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
@@ -48,15 +51,18 @@
                     <div class="row">
                         <div class="col-xs-12 col-sm-12  col-md-12">
                             <div class="equal-margin form-group-checkbox pl10">
-                                <div id="recalcCalDueChkOutEmp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueChkOutEmp"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}">{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
+                                <!-- <div id="recalcCalDueChkOutEmp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueChkOutEmp"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}">{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label> -->
+                                <label><input type="checkbox" ng-model="vm.record.recalcCalDueChkOutEmp" id="recalcCalDueChkOutEmp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
                             </div>
                             <div class="equal-margin form-group-checkbox pl10">
-                                <div id="recalcCalDueChkOutSup" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueChkOutSup"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}">{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>                              
+                                <!-- <div id="recalcCalDueChkOutSup" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueChkOutSup"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}">{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>                               -->
+                                <label><input type="checkbox" ng-model="vm.record.recalcCalDueChkOutSup" id="recalcCalDueChkOutSup" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>
                             </div>
                             <div class="equal-margin form-group-checkbox pl10">
-                                    <div id="recalcCalDueTransOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueTransOut"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANS_OUT_TRANSACTION}}">{{vm.vari[0].TRANS_OUT_TRANSACTION}}</label>
+                                    <!-- <div id="recalcCalDueTransOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueTransOut"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANS_OUT_TRANSACTION}}">{{vm.vari[0].TRANS_OUT_TRANSACTION}}</label> -->
+                                     <label><input type="checkbox" ng-model="vm.record.recalcCalDueTransOut" id="recalcCalDueTransOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].TRANS_OUT_TRANSACTION}}</label>
                                 
                             </div>
                         </div>
@@ -67,8 +73,9 @@
         <div class="row">
             <div class="col-xs-12 col-sm-6 col-md-6">
                 <div class="equal-margin form-group-checkbox pl10">
-                        <div id="preventToolsFromReport" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventToolsFromReport"  ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}">{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}</label>
+                        <!-- <div id="preventToolsFromReport" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventToolsFromReport"  ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}">{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}</label> -->
+                        <label><input type="checkbox" ng-model="vm.record.preventToolsFromReport" id="preventToolsFromReport" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}</label>
                   
                 </div>
             </div>

@@ -100,7 +100,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         let isAttachmentViewOnly = this.domain.screenIsViewOnly || this.disabledLowerDataField;
         this.taskCodeAttachSettings = {
             "isViewOnly": isAttachmentViewOnly,
-            "moduleType": "G",
+            "moduleType": "DM",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
             "allowProprietary": false,

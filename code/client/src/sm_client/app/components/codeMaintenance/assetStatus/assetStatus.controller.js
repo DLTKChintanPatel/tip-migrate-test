@@ -18,9 +18,9 @@ class AssetStatusController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
         
@@ -56,12 +56,12 @@ class AssetStatusController extends CodeMaintenanceController {
             gtStatusCode: record.gtStatusCode,
             statusDesc: record.statusDesc,
             status: "A",
-            preventModUsage : record.preventModUsage == true ? "T" : "F",
-            preventTransChkOut : record.preventTransChkOut == true ? "T" : "F",
-            recalcCalDueChkOutEmp : record.recalcCalDueChkOutEmp == true ? "T" : "F",
-            recalcCalDueChkOutSup : record.recalcCalDueChkOutSup == true ? "T" : "F",
-            recalcCalDueTransOut : record.recalcCalDueTransOut == true ? "T" : "F",
-            preventToolsFromReport : record.preventToolsFromReport == true ? "T" : "F"
+            preventModUsage : record.preventModUsage,
+            preventTransChkOut : record.preventTransChkOut,
+            recalcCalDueChkOutEmp : record.recalcCalDueChkOutEmp,
+            recalcCalDueChkOutSup : record.recalcCalDueChkOutSup,
+            recalcCalDueTransOut : record.recalcCalDueTransOut,
+            preventToolsFromReport : record.preventToolsFromReport
         }
 
         this.saveUpdateAssetStatus( params )
@@ -80,12 +80,12 @@ class AssetStatusController extends CodeMaintenanceController {
                     this.domain.currentSelectedRecord.gtStatusCode = data.gtStatusCode;
                     this.domain.currentSelectedRecord.statusDesc = data.statusDesc;
                     
-                    this.domain.currentSelectedRecord.preventModUsage = data.preventModUsage == "T" ? true : false;
-                    this.domain.currentSelectedRecord.preventTransChkOut = data.preventTransChkOut == "T" ? true : false;
-                    this.domain.currentSelectedRecord.recalcCalDueChkOutEmp = data.recalcCalDueChkOutEmp == "T" ? true : false;
-                    this.domain.currentSelectedRecord.recalcCalDueChkOutSup = data.recalcCalDueChkOutSup == "T" ? true : false;
-                    this.domain.currentSelectedRecord.recalcCalDueTransOut = data.recalcCalDueTransOut == "T" ? true : false;
-                    this.domain.currentSelectedRecord.preventToolsFromReport = data.preventToolsFromReport == "T" ? true : false;
+                    this.domain.currentSelectedRecord.preventModUsage = data.preventModUsage == "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord.preventTransChkOut = data.preventTransChkOut == "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord.recalcCalDueChkOutEmp = data.recalcCalDueChkOutEmp  == "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord.recalcCalDueChkOutSup = data.recalcCalDueChkOutSup  == "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord.recalcCalDueTransOut = data.recalcCalDueTransOut == "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord.preventToolsFromReport = data.preventToolsFromReport == "T" ? "T" : "F";
 
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
