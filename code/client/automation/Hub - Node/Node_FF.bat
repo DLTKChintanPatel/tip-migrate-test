@@ -1,0 +1,2 @@
+cd C:\Jars
+java -Dwebdriver.gecko.driver=C:\Windows\geckodriver.exe -jar selenium-server-standalone-3.14.0.jar -role node -port 5678 -hub http://10.0.0.222:4444/grid/register -browser browserName=firefox,maxInstances=12
