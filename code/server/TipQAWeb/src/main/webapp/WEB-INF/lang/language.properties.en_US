@@ -6460,3 +6460,13 @@ TRANS_OUT_TRANSACTION = Transfer Out Transactions
 ASSET_FAMILY = Asset FamilyDEFAULT_CALIBRATION_PM_CRITERIA = Default Calibration / PM Criteria
 PROGRAM_TO_NOTIFICATION_RELATION = Program to Notification Relation
 GT_SETUP_ASSET_FAMILY = Asset Family
+TOOL_FAMILY = Tool Family
+ACTIVATE_FREQUENCEY_ADJUSTMENT = Activate frequencey adjustment
+DATE_LAST_CRON_RUN = Date last cron run
+NUMBER_OF_IN_TOLERANCE = Number of in tolerance calibarations required
+NUMBER_OF_OUT_TOLERANCE = Number of out-tolerance calibarations required
+PERCENTAGE_TO_REDUCE = Percentage to reduce current frequency
+PERCENTAGE_TO_TIGHTEN = Percentage to tighten current frequency
+MAX_FREQUENCY_TOOL_ALLOWED = Maximum frequency that a tool is allowed
+MIN_FREQUENCY_TOOL_ALLOWED = Minimum frequency that a tool is allowed
+REQRD_CALIBARATED_WITH_ADJ_FLAG = Require Calibarated with adjustments flag to be filled in on calibration Revision
