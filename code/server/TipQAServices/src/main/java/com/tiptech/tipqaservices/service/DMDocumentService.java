@@ -526,7 +526,7 @@ public class DMDocumentService {
         for(DmTypeToCatRel dmTypeToCatRel:req.getDmTypeToCatRelList()){
              dmTypeToCatRels = dmTypeDAO.getDmTypeToCatRel(req.getDmTypeCode(), dmTypeToCatRel.getDmCategory());
             if (dmTypeToCatRels != null && dmTypeToCatRel.getDmTypeToCatRelPk() == 0) {
-            response.setMessage("DUPLICATE_APPROVALS_CODE");
+            response.setMessage("DUPLICATE_DMCATEGORY_CODE");
         } else {
             dmTypeToCatRel.setDmTypeCode(req.getDmTypeCode());
             dmTypeDAO.saveOrUpdateDmTypeToCatRel(dmTypeToCatRel);

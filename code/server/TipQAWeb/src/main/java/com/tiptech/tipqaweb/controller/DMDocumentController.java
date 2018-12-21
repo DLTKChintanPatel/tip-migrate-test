@@ -7,6 +7,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
@@ -18,6 +20,8 @@ import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
@@ -30,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
@@ -301,13 +306,13 @@ public class DMDocumentController {
     }
     
     @RequestMapping(value = "/dm/getDmTypeToAprovalsList", method = RequestMethod.PUT)
-    public DmTypeToAprovalsResponseDTO getDmTypeToAprovalsList(@RequestBody DmTypeToAprovalsRequestDTO req) throws Exception {
+    public DmTypeToAprovalsResponseDTO getDmTypeToAprovalsList(@RequestBody DmTypeRequestDTO req) throws Exception {
         DmTypeToAprovalsResponseDTO response = new DmTypeToAprovalsResponseDTO();
         List<DmTypeToAprovals> getDmTypeAprovals = new ArrayList<>();
 
         try {
             if (req != null) {
-                getDmTypeAprovals = dmTypeDAO.getDmTypeAprovals(req.getBusinessUnit(), req.getDmTypeCode());
+                getDmTypeAprovals = dmTypeDAO.getDmTypeAprovals(req.getBusinessUnit(), req.getDmType());
             }
             response.setDmTypeToAprovalsList(getDmTypeAprovals);
         } catch (Exception e) {
@@ -356,18 +361,46 @@ public class DMDocumentController {
     }
 
     @RequestMapping(value = "/dm/getDmTypeToCatRelList", method = RequestMethod.PUT)
-    public DmTypeToCatRelResponseDTO getDmTypeToCatRelList(@RequestBody DmTypeToCatRelRequestDTO req) throws Exception {
+    public DmTypeToCatRelResponseDTO getDmTypeToCatRelList(@RequestBody DmTypeRequestDTO req) throws Exception {
         DmTypeToCatRelResponseDTO response = new DmTypeToCatRelResponseDTO();
         List<DmTypeToCatRel> dmTypeToCatRel = new ArrayList<>();
-
         try {
             if (req != null) {
-                dmTypeToCatRel = dmTypeDAO.getDmTypeToCatRelList(req.getBusinessUnit(), req.getDmTypeCode());
+                dmTypeToCatRel = dmTypeDAO.getDmTypeToCatRelList(req.getBusinessUnit(), req.getDmType());
             }
             response.setDmTypeToCatRelList(dmTypeToCatRel);
         } catch (Exception e) { 
             logger.error(e.getMessage(), e);
             response = new DmTypeToCatRelResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/getDmTypeHistoryList", method = RequestMethod.PUT)
+    public DmTypeHistoryResponseDTO getDmTypeHistoryList(@RequestBody DmTypeHistoryRequestDTO req) throws Exception, Throwable {
+        DmTypeHistoryResponseDTO response = new DmTypeHistoryResponseDTO();
+        List<DmTypeHist> dmTypeHistList = new ArrayList<>();
+        try {
+            if (req != null) {
+                dmTypeHistList = dmTypeDAO.getDmTypeHistoryList(req.getBusinessUnit(), req.getDmType());
+            }
+            if(!req.isGetDmTypeFromHist()){
+                response.setDmTypeHistList(dmTypeHistList);
+            }else{
+                DmType dmType = new DmType();
+                PropertyHelper.copyProperties(dmTypeHistList.get(0), dmType);
+                dmType.setRevision(dmType.getRevision()+1);
+                dmType.setDmTypePk(0);
+                dmTypeDAO.saveOrUpdateDmType(dmType);
+                List<DmTypeHist> dmTypeHistList1 = new ArrayList<>();
+                dmTypeHistList1.add(dmTypeHistList.get(0));
+                response.setDmTypeHistList(dmTypeHistList1);// here we need to add revision puls 1 in front end
+            }
+            
+        } catch (Exception e) { 
+            logger.error(e.getMessage(), e);
+            response = new DmTypeHistoryResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
