@@ -44,7 +44,8 @@ class CommonCriteriaFindFormController {
         angular.element( '#commonCriteriaListTab' ).trigger( 'click' );
         this.updateColumns();
         this.commonCriteriaListGridData = [];
-        if ( moduleType == "IP" ) {
+        //if ( moduleType == "IP" ) {
+        if ( moduleType ) {
             if ( this.findForm.critCode ) {
                 this.dataService.addMRUEntry( "commonCriteriaMRU", this.findForm.critCode );
             }
@@ -55,12 +56,13 @@ class CommonCriteriaFindFormController {
                 "businessUnit":   this.userData.businessUnit
             };
 
-            this.dataService.findCommonCriteriaIpList( params ).then( data =>{
+            //this.dataService.findCommonCriteriaIpList( params ).then( data =>{
+            this.dataService.findCommonCriteriaList( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
-                    this.commonCriteriaListGridData = data.data.commonCriteriaList;
+                    this.commonCriteriaListGridData = data.data.gtCommCritList;
                 }
             } );
         }
@@ -137,12 +139,27 @@ class CommonCriteriaFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang.COMMON_CRITERIA,
+                "caption":   lang.COMMON_CRITERIA_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'critDesc',
                 "caption":   lang.DESCRIPTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'critRev',
+                "caption": lang.CRITERIA_REVISION        
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'classification',
+                "caption": lang.CLASSIFICATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption": lang.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
