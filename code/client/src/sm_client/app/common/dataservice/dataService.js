@@ -1,4 +1,4 @@
-// LINT_TAG 97547CBAD37D7675E2F29EEC75E79E56A44406BF166E034BB5DADCEBC90D1F12
+// LINT_TAG D43F51A19DCA7BD0865A5F34C8AB070B6953D02D6AC4FDC49D90402B17179D70
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5051,6 +5051,14 @@ class DataService {
         return this.doPut('spc/deleteOrReactivateSpcMachine', params);
     }
     
+    saveOrUpdateSpcSession(params) {
+        return this.doPut('spc/updateSaveSession',  params);
+    }
+
+    registerSpcNumResult(params) {
+        return this.doPut('spc/registerNumResult', params);
+    }
+
     getRiInspectAuxData(params) {
         return this.doPut("ri/getRiInspectAuxData", params);
     }

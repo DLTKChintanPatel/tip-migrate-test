@@ -1,4 +1,4 @@
-// LINT_TAG EECF5CF3AFC681F3A423E343DC40479DDC39604620D2CC7F6840EEB6F84ACF7B
+// LINT_TAG 764817F2A45E62F8D45ED54C1FAAFF0C04B3469E0572A0D064BF1E62E3C5C5C9
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -191,7 +191,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             { "id": 'sectionHeader', "name": this.vari[0].SECTION_HEADER },
             { "id": 'radiogroup', "name": this.vari[0].RADIO_SELECT },
             { "id": 'date', "name": this.vari[0].DATE },
-            { "id": 'timeControlled', "name": this.vari[0].TIME_CONTROLLED }
+            { "id": 'timeControlled', "name": this.vari[0].TIME_CONTROLLED },
+            { "id": 'spcDataEntry', "name": this.vari[0].SPC_DATA_ENTRY }
         ],
         this.selectedElementType = { "id": 'input', "name": 'Text Field' }; //This sets the default value of the select in the ui
     }

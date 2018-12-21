@@ -1,4 +1,4 @@
-// LINT_TAG 96F6601D2A92FF29CF2E3523993A6540DCBCD07ACD78D9320B65D5A0C9EB000C
+// LINT_TAG A93FD5F83E2C31C924C68C76DA8E3593219E65BC6C8CBD7B53896B457B3D6FD0
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsNonStandaloneController from '../spcPastResults.controller'
@@ -93,8 +93,8 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
             let rangeViolation = false;
             let extraData = angular.copy(subgroup);
             if(this.setup.activateControlRules) {
-                xbarViolation = subgroup.xbar1OutsideZoneA || subgroup.xbar2Of3SuccInZoneA || subgroup.xbar4Of5SuccInZoneB || subgroup.xbar8SuccInZoneC || subgroup.xbar6ConsTrend || subgroup.xbar14ConsAlt || subgroup.xbar8ConsNotInZoneC || subgroup.xbar15ConsInZoneC;
-                rangeViolation = subgroup.range1OutsideZoneA || subgroup.range2Of3SuccInZoneA || subgroup.range4Of5SuccInZoneB || subgroup.range8SuccInZoneC || subgroup.range6ConsTrend || subgroup.range14ConsAlt || subgroup.range8ConsNotInZoneC || subgroup.range15ConsInZoneC;
+                xbarViolation = subgroup.xbar1OutsideZoneA === 'T' || subgroup.xbar2Of3SuccInZoneA === 'T' || subgroup.xbar4Of5SuccInZoneB === 'T' || subgroup.xbar8SuccInZoneC === 'T' || subgroup.xbar6ConsTrend === 'T' || subgroup.xbar14ConsAlt === 'T' || subgroup.xbar8ConsNotInZoneC === 'T' || subgroup.xbar15ConsInZoneC === 'T';
+                rangeViolation = subgroup.range1OutsideZoneA === 'T' || subgroup.range2Of3SuccInZoneA === 'T' || subgroup.range4Of5SuccInZoneB === 'T' || subgroup.range8SuccInZoneC === 'T' || subgroup.range6ConsTrend === 'T' || subgroup.range14ConsAlt === 'T' || subgroup.range8ConsNotInZoneC === 'T' || subgroup.range15ConsInZoneC === 'T';
             }
             extraData.xbarViolation = xbarViolation;
             extraData.rangeViolation = rangeViolation;

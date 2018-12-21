@@ -1,4 +1,4 @@
-// LINT_TAG 9F75D4332AE89689ABAA49B6CB9B5B980418792F57FF6DFD39B7CD1FC5DC56BD
+// LINT_TAG 2BA8751848B5A030695A9556AE445FF85E48EF6FBF25011062BEFF885572F161
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2858,6 +2858,9 @@ class ShopFloorExecutionController extends ComponentController {
                             this.customDataCaptureView[i].canDelete = false;
                             this.customDataCaptureView[i].startStampClickEventName = 'startStampClickEvent';
                             this.customDataCaptureView[i].stopStampClickEventName = 'stopStampClickEvent';
+                            this.customDataCaptureView[i].startSessionEventName = 'startSessionEvent';
+                            this.customDataCaptureVIew[i].submitDataEventName = 'submitDataEvent';
+                            this.customDataCaptureView[i].currentSession = null;
                             this.customDataCaptureView[i].dataSourceName = 'customElementData';
                             if (this.customDataCaptureView[i].elementType === 'timeControlled') {
                                 this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
@@ -3196,6 +3199,142 @@ class ShopFloorExecutionController extends ComponentController {
             this.updateTimeDurationFields( element );
         }
     }
+
+    startSessionEvent ( element ) {
+        let params = {
+            spcSession: {
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
+                operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                partNumber: this.domain.selectedWorkOrderData.partNumber,
+                partRevision: this.domain.selectedWorkOrderData.partRevision,
+                machine: 'FROMSHOP',
+                businessUnit: this.userData.businessUnit
+                // modLinkSn: modLinkSn,
+                // modLinkFrom: 'SFE'
+            },
+            businessUnit: businessUnit,
+            isNew: true
+        };
+        this.shopFloorExecutionService.saveOrUpdateSpcSession(params).then(data => {
+            if(data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.openWarningModel();
+            } else {
+                element.currentSessionSn = data.spcSession.sessionSn;
+            }
+        });
+    }
+
+    submitDataEvent ( element ) {
+        this.getSpcSetup().then(success => {
+            let params = {
+                sessionSn: element.currentSessionSn,
+                measure: element.measure,
+                businessUnit: this.userData.businessUnit
+            }
+            this.shopFloorExecutionService.registerSpcNumResult(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.openWarningModel();
+                } else {
+                    let rulesViolated = [];
+                    if(data.wecoResult.xbar1OutsideZoneA  === 'T' || data.wecoResult.range1OutsideZoneA === 'T') {
+                        rulesViolated.push(this.vari[0].A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT);
+                    }
+                    if(data.wecoResult.xbar2Of3SuccInZoneA === 'T' || data.wecoResult.range2Of3SuccInZoneA === 'T') {
+                        rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
+                    }
+                    if(data.wecoResult.xbar4Of5SuccInZoneB === 'T' || data.wecoResult.range4Of5SuccInZoneB === 'T') {
+                        rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
+                    }
+                    if(data.wecoResult.xbar8SuccInZoneC === 'T' || data.wecoResult.range8SuccInZoneC === 'T') {
+                        rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
+                    }
+                    if(data.wecoResult.xbar6ConsTrend === 'T' || data.wecoResult.range6ConsTrend === 'T') {
+                        rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
+                    }
+                    if(data.wecoResult.xbar6ConsTrend === 'T' || data.wecoResult.range6ConsTrend === 'T') {
+                        rulesViolated.push(this.vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
+                    }
+                    if(data.wecoResult.xbar8ConsNotInZoneC === 'T' || data.wecoResult.range8ConsNotInZoneC === 'T') {
+                        rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C);
+                    }
+                    if(data.wecoResult.xbar15ConsInZoneC === 'T' || data.wecoResult.range15ConsInZoneC === 'T') {
+                        rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C);
+                    }
+                    let rulesViolatedMessage;
+                    if(rulesViolated.length > 0) {
+                        let rulesViolatedText = rulesViolated[0].join(', ');
+                        if(spcSetup.sendShopViolationEmail === 'T' && spcSetup.shopEmailRecipient) {
+                            let params_ = {
+                                loginid: spcSetup.shopEmailRecipient,
+                                businessUnit: this.userData.businessUnit
+                            }
+                            this.loginIdQueryService.getLoginIdQueryResult(params).then(data_ => {
+                                if (data.message) {
+                                    this.warningMessage = data.message;
+                                    this.openWarningModel();
+                                    return;
+                                } else {
+                                    if (data_.loginIdList && data_.loginIdList.length > 0) {
+                                        self.domain.loginIdGridData = data.loginIdList;
+                                        let name = '';
+                                        if(data_.firstname) {
+                                            if(data_.lastname) {
+                                                name = `${data_.firstname} ${data_.lastname}`;
+                                            } else {
+                                                name = data.firstname;
+                                            }
+                                        } else if(data.lastname) {
+                                            name = data.lastname;
+                                        }
+                                        if(name) {
+                                            rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER
+                                                .replace('%1%', rulesViolatedText)
+                                                .replace('%2%', spcSetup.shopEmailRecipient)
+                                                .replace('%3%', name);
+                                        } else {
+                                            rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', spcSetup.shopEmailRecipient);
+                                        }
+                                    } else {
+                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', spcSetup.shopEmailRecipient);
+                                    }
+                                }
+                            });
+                        } else {
+                            rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
+                        }
+                        this.warningMessage = rulesViolatedMessage;
+                        this.openWarningModel();
+                    }
+                }
+            });
+        });
+    }
+
+    getSpcSetup() {
+        return new Promise((resolve, reject) => {
+            if(this.spcSetup) {
+                resolve(true);
+            } else {
+                let params = { businessUnit: this.userData.businessUnit };
+                this.spcPastResultsDetailsService.listSpcSetups(params).then(data => {
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.openWarningModel();
+                        resolve(false);
+                    } else if (data.spcSetupList.length > 0) {
+                        this.spcSetup = data.spcSetupList[0];
+                        resolve(true);
+                    } else {
+                        this.warningMemssage = this.vari[0].NO_SPC_SETUP_AVAILABLE;
+                        resolve(false);
+                    }
+                }).catch(err => reject(err));
+            }
+        });
+    }
+
 
     updateTimeDurationFields( element ) {
         if( element.dataSource[element.bindValue2] && element.dataSource[element.bindValue3] ) {
