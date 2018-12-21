@@ -339,6 +339,19 @@ public class DMTypeDAO {
         if ( resList == null ) {
             resList = new ArrayList<>();
         }
+        return resList;  
+    }
+     
+     public List<DmTypeHist> getDmTypeHistoryList ( String businessUnit, String typeCode ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmTypeHist.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmTypeCode", typeCode ) );
+        ca.addOrder(Order.desc("dmTypeHistPk"));
+        List<DmTypeHist> resList = (List<DmTypeHist>) ca.list();
+        if ( resList == null ) {
+            resList = new ArrayList<>();
+        }
         return resList;
     }
 }
