@@ -1,4 +1,4 @@
-// LINT_TAG 49311D54A8B993738A7A60563A50179179FCDA2432BA32E5FC6754DEA4EF30F6
+// LINT_TAG BFE0E730979DCE17E951FCDDCA68134BFC14C7370A72220CB5F261A276DAECBF
 'use strict';
 
 class Enums {
@@ -77,6 +77,10 @@ class Enums {
         this.IP_RESULT_TRACEABLE_GENERIC_NAME = 'ipResultTraceList';
         this.FAI_LIST_GRID_CONTAINER = 'faiGridContainer';
         this.FAI_LIST_GRID_GENERIC_NAME = 'failist';
+        this.IP_SETUP_HISTORY_LIST_GRID_CONTAINER = "ipSetupHistoryListGridContainer";
+        this.IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME = "ipSetupHistoryListGridGenericName";
+        this.IP_SETUP_TYPE_LIST_GRID_CONTAINER = "ipTypeSetupListGridContainer";
+        this.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME = "ipTypeSetupListGridGenericName";
 
         //TC grids
         this.TC_LIST_GRID_CONTAINER = 'tcGridContainer';
@@ -202,7 +206,11 @@ class Enums {
             "ASSIGNTO":   0,
             "ITEMMASTER": 1,
             "BUYER":      2,
-            "PLANNER":    3
+            "PLANNER":    3,
+            "SUPERVISOR": 4,
+            "PARTNUMBER": 5,
+            "WORKORDER":  6,
+            "SPCCRITERIA": 7
         };
 
         //MasterData > Data Segment
@@ -253,6 +261,13 @@ class Enums {
         this.SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "specificCriteriaUsageListGridContainer";
         this.SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "specificCriteriaUsageList";
 
+        // RI Specific Criteria
+        this.RI_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "riSpecificCriteriaListGridContainer";
+        this.RI_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "riSpecificCriteriaList";
+        this.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riSpecificCriteriaHistoryListGridContainer";
+        this.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riSpecificCriteriaHistoryList";
+        this.RI_SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "riSpecificCriteriaUsageListContainer";
+        this.RI_SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "riSpecificCriteriaUsageList";
 
         //Specific Instruction
         this.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";
@@ -393,6 +408,8 @@ class Enums {
         this.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "partGroupClauseCodeRelationListGenericName";
         this.LOCATION_CODE_BIN_LOCATION_GRID_CONTAINER = "locationCodeBinLocationGridContainer";
         this.LOCATION_CODE_BIN_LOCATION_GENERIC_NAME = "locationCodeBinLocationGenericName";
+        this.KEYWORD_LIST_GRID_CONTAINER = "CodeMaintenanceKeywordListGridContainer";
+        this.KEYWORD_LIST_GENERIC_NAME = "CodeMaintenanceKeywordList";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
@@ -430,6 +447,20 @@ class Enums {
         this.CA_TYPE_LIST_GRID_CONTAINER = "caTypeListGridContainer";
         this.CA_TYPE_LIST_GRID_GENERIC_NAME = "caTypeListGridGenericName";
 
+        //CA Process Report Type
+        this.CA_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "caProcessReportTypeListGridContainer";
+        this.CA_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "caProcessReportTypeListGridGenericName";
+
+        //Am Type List
+        this.AM_TYPE_LIST_GRID_CONTAINER = "amTypeListGridContainer";
+        this.AM_TYPE_LIST_GRID_GENERIC_NAME = "amTypeListGridGenericName";
+        this.AM_TYPE_HISTORY_GRID_CONTAINER = "amTypeHistoryGridContainer";
+        this.AM_TYPE_HISTORY_GRID_GENERIC_NAME = "amTypeHistoryGridGenericName";
+
+        //Am Type CA Type Rel
+        this.AM_TYPE_CA_TYPE_REL_GRID_CONTAINER = "amTypeCATypeRelGridContainer";
+        this.AM_TYPE_CA_TYPE_REL_GRID_GENERIC_NAME = "amTypeCATypeRelGridGenericName";
+
         // Receiving Inspection
         this.RECEIVING_INSPECTION_LIST_GRID_CONTAINER = "receivingInspectionGridContainer";
         this.RECEIVING_INSPECTION_LIST_GENERIC_NAME = "receivingInspectionGridGenericName";
@@ -439,15 +470,95 @@ class Enums {
         this.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME = "RINonTraceableResultListGridGenericName";
         this.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER = "RITraceableResultListGridContainer";
         this.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME = "RITraceableResultListGridGenericName";
+        this.RI_FAI_COMPLETE_SERIAL_GRID_CONTAINER = "RIFAICompleteSerialListGridContrainer";
+        this.RI_FAI_COMP_TRACE_GRID_CONTAINER = "RIFAICompTraceGridContainer"
+        this.RI_FAI_COMP_ASSIGNED__GRID_CONTAINER = "RIFAICompAssignedGridContainer"
         this.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER = "RIAddRemoveSerialNumberGridContainer";
+        this.RI_COMMON_CRIT_LIST_GRID_CONTAINER = "riCommonCriteriaListGridContainer";
+        this.RI_COMMON_CRIT_LIST_GENERIC_NAME = "riCommonCriteriaListGenericName";
+        this.RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riCommonCriteriaHistListGridContainer";
+        this.RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riCommonCriteriaHistListGenericName";
+        this.RI_COMMON_COMMODITY_REL_LIST_GRID_CONTAINER = "riCommonCommodityRelListGridContainer";
+        this.RI_COMMON_COMMODITY_REL_LIST_GENERIC_NAME = "riCommonCommodityRelListGenericName";
+        this.RI_COMMON_PART_GROUP_REL_LIST_GRID_CONTAINER = "riCommonPartGroupRelListGridContainer";
+        this.RI_COMMON_PART_GROUP_REL_LIST_GENERIC_NAME = "riCommonPartGroupRelListGenericName";
+        this.RI_COMMON_CLAUSE_REL_LIST_GRID_CONTAINER = "riCommonClauseRelListGridContainer";
+        this.RI_COMMON_CLAUSE_REL_LIST_GENERIC_NAME = "riCommonClauseRelListGenericName";
+        this.RI_ADD_REMOVE_TRACEABILITY_GRID_CONTAINER = 'RIAddRemoveTraceabilityGridContainer';
+        this.RECEIVING_INSPECTION_CRITERIA_RECORD_TOOL_GRID_CONTAINER = "receivingInspectionCriteriaRecordToolGridContainer";
+        this.RECEIVING_INSPECTION_CRITERIA_FAI_GRID_CONTAINER = "receivingInspectionCriteriaFaiDetailsGridContainer";
+        this.RI_HISTORY_LIST_GRID_CONTAINER = "RIHistoryListGridContainer";
+        this.RI_NC_HISTORY_LIST_GRID_CONTAINER = "RiNcHistoryListGridContainer";
 
         // RI Paramaters
         this.RI_PARAMS_REVISION_HISTORY_GRID_CONTAINER = "RIParamasRevisionHistoryGridContainer";
         this.RI_PARAMS_REVISION_HISTORY_GENERIC_NAME = "RIParamasRevisionHistoryGridGenericName";
 
+        //RI Priority
+        this.RI_PRIORITY_BY_PART_NUMBER_GRID_CONTAINER = "riPriorityByPartNumberGridContainer";
+        this.RI_PRIORITY_BY_PART_NUMBER_GRID_GENERIC_NAME = "riPriorityByPartNumberGridGenericName";
+        this.RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_CONTAINER = "riPriorityByPoLineNumberGridContainer";
+        this.RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_GENERIC_NAME = "riPriorityByPoLineNumberGridGenericName";
+        this.RI_PRIORITY_BY_PROJECT_GRID_CONTAINER = "riPriorityByProjectGridContainer";
+        this.RI_PRIORITY_BY_PROJECT_GRID_GENERIC_NAME = "riPriorityByProjectGridGenericName";
+
         // Corrective Action
         this.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER = "caActionHistoryGridContainer";
+        this.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME = "caActionHistoryGenericName";
         this.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME = "this.caActionHistoryGenericName";
+
+        // RI Priority by Inspection
+        this.RI_PRIORITY_BY_INSPECTION_LIST_GRID_CONTAINER = "riPriorityByInspectionGridContainer";
+        this.RI_PRIORITY_BY_INSPECTION_LIST_GENERIC_NAME = "riPriorityByInspectionGenericName";
+
+        // asset action
+        this.ASSET_STATUS_LIST_GENERIC_NAME = "assetStatusListGenericName";
+        this.ASSET_STATUS_LIST_GRID_CONTAINER = "assetStatusGridContainer";
+
+        // asset category action
+        this.ASSET_CATEGORY_LIST_GENERIC_NAME = "assetCategoryListGenericName";
+        this.ASSET_CATEGORY_LIST_GRID_CONTAINER = "assetCategoryGridContainer";
+
+        // asset classification action
+        this.ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName";
+        this.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer";
+
+        
+        // asset limitation action
+        this.ASSET_LIMITATION_LIST_GENERIC_NAME = "assetLimitationListGenericName";
+        this.ASSET_LIMITATION_LIST_GRID_CONTAINER = "assetLimitationGridContainer";
+
+        //Traceable BOM
+        this.TRACEABLE_BOM_UPPER_LIST_GRID_CONTAINER = "traceableBOMUpperListGridContainer";
+        this.TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME = "traceableBOMUpperListGridGenericName";
+        this.TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER = "traceableBOMUpperHistoryGridContainer";
+        this.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName";
+        this.TRACEABLE_BOM_LOWER_REL_GRID_CONTAINER = "traceableBOMLowerRelGridContainer";
+        this.TRACEABLE_BOM_LOWER_REL_GRID_GENERIC_NAME = "traceableBOMLowerRelGridGenericName";
+
+        //RI Code Maint RI Clause
+        this.RI_CLAUSE_LIST_GRID_CONTAINER = "riClauseGridContainer";
+        this.RI_CLAUSE_LIST_GRID_GENERIC_NAME = "riClauseListGridGenericName";
+
+        // MD Code Maintenance Action Code
+        this.ACTION_LIST_GRID_CONTAINER = "actionGridContainer";
+        this.ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName";
+
+        //Finding Code
+        this.FINDING_CODE_GRID_CONTAINER = "findingCodeGridContainer";
+        this.FINDING_CODE_GRID_GENERIC_NAME = "findingCodeGridGenericName";
+
+        //Part Criticality Code
+        this.PART_CRITICALITY_CODE_GRID_CONTAINER = "partCriticalityCodeGridContainer";
+        this.PART_CRITICALITY_CODE_GRID_GENERIC_NAME = "partCriticalityCodeGridGenericName";
+
+        //Spc Parameters Revision History
+        this.SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer";
+        this.SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName";
+
+        //Machine Code
+        this.MACHINE_CODE_GRID_CONTAINER = "machineCodeGridContainer";
+        this.MACHINE_CODE_GRID_GENERIC_NAME = "machineCodeGridGenericName";
     }
 }
 

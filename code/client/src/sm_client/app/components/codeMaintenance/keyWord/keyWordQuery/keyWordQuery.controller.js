@@ -1,73 +1,62 @@
-// LINT_TAG 8C4AE9817C8F58316E068CCBCE2B6BFC3F5A27019D9C0194D253C8BB8C464A2
+// LINT_TAG F29177A3DBBE25A05758E0928AD299C50918DFE3A7C0D570318D92751C136E3C
 'use strict';
 import $log from 'hlog';
-import KeyWordController from './../keyWord.controller';
-import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import KeywordController from '../keyword.controller'
 
-class KeyWordQueryController extends KeyWordController {
-    constructor(keyWordQueryService, dataService, $state, keyworddomain, $stateParams, $q, $scope, $location, $timeout, keywordservice) {
-        super('keyWordQuery', dataService, keyworddomain, keyWordQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+class KeywordQueryController extends KeywordController {
+    constructor(keywordQueryService, dataService, $state, keywordDomain, $stateParams, $q, $scope, $location, $timeout, keywordService, messageDialogBoxService) {
+        super("keywordquery", keywordQueryService, dataService, $state, keywordDomain, $stateParams, $q, $scope, messageDialogBoxService)
         this.scope = $scope;
-        this.location =  $location;
+        this.location = $location;
+        this.$state = $state;
         this.fromState = $stateParams.fromState;
-        this.keyWordQueryService = keyWordQueryService;
-        this.keyWordService = keywordservice;
+        this.keywordQueryService = keywordQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        super.activate();
-        this.domain = keyworddomain;
-        this.domain.clear();
-        this.warningMessage = ""
-        this.initializeVariables();
-        let self1= this;
-        $scope.$on('LANGUAGE_READY', function (event, arg) {
-            self1.vari = self.dataService.returnLanguage();
-        });
+        this.keywordService = keywordService;
+        this.domain = keywordDomain;
+
+        let self = this;
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            $log.info( 'recordChanged' );
+        } );
+
     }
 
-    initializeVariables(){
-        this.segmentName = "";
-        this.appliesToOperation = undefined;
-        this.appliesToNc = undefined;
-        this.appliesToRi = undefined;
-        this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
-        this.domain.saveDataDisable = true;
+    clearQuery(){
+        $log.info( 'clearQuery' );
+        this.domain.queryData = {};
     }
 
-    performQuery(){
-        let params ={
-            "keyWord": this.domain.queryData.keyWord,
-            "groupName": this.domain.queryData.groupName ? this.domain.queryData.groupName : "",
-            "businessUnit": this.userData.businessUnit,
-            "forceLoginidUse": this.domain.queryData.forceLoginidUse == true ? "T" : (this.domain.queryData.forceLoginidUse == false ? 'F' : this.domain.queryData.forceLoginidUse),
-            "sendReminderEmail": this.domain.queryData.sendReminderEmail == true ? "T" : (this.domain.queryData.sendReminderEmail == false ? 'F' : this.domain.queryData.sendReminderEmail),
-            "rstatus": this.domain.active == true ? "A" : "I"
+    queryData(){
+        $log.info( 'queryData' );
+        let params = {
+            keyCode: this.domain.queryData.keyCode,
+            deptNumber: this.domain.queryData.deptNumber,
+            deptName: this.domain.queryData.deptName,
+            rStatus: this.domain.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit,
+            includeChild: this.domain.includeChild
         };
-        this.keyWordQueryService.findKeyWord(params).then(data =>{
-            $log.info("findKeyWord: ", data);
-            if(data.message){
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element("#warningModal").modal("show");
-            }
-            else{
-                if(data.groupList){
-                    this.domain.keyWordGridData = data.groupList
-                } else{
-                    this.domain.keyWordGridData = []
+        this.dataService.getKeywordList( params )
+            .then( data => {
+                $log.info( 'keywordList: ', data );
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    // let modifiedData = data.keywordList.map(row => {
+                    //     row.appliesToDmViewer = row.appliesToDmViewer == 'T' ? true: false;
+                    //     return row;
+                    // });
+                    this.domain.originalGridData = data.data.gKeywordList;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
+                    this.$state.go('app.keyword.keywordlist');
                 }
-                this.domain.firstLoad = true;
-                this.domain.currentSelectedRecord = {};
-                this.$state.go("app.keyword.keywordlist");
-            }
-        });
+            } );
     }
 
-    clear(){
-        this.domain.active = true;
-        this.domain.clearQueryData();
-    }
-  
 }
 
-export default KeyWordQueryController;
+export default KeywordQueryController;

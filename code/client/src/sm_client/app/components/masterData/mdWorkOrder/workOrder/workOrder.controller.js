@@ -1,4 +1,4 @@
-// LINT_TAG 8278F3892FA93223ED2CDA5CE5762FFFA95F7E0D3FB946398CD8CA2D34369B53
+// LINT_TAG 41FAE1854C28647CD70CB5F4704D412CDC668441D799E0B661937F1E741F7FAA
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -429,7 +429,6 @@ class WorkOrderController extends MasterDataController {
     }
 
     insertPartNumber() {
-        angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this, true);
     }
 
@@ -515,6 +514,14 @@ class WorkOrderController extends MasterDataController {
 
     convertDate(){
         this.dateModifiedRouting = this.dateToFrmtDate(this.workOrderData.dateModifiedRouting);
+    }
+
+    drilldownSupervisor() {
+        this.viewInfoDrilldown(this.workOrderData.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
+    }
+
+    drilldownPlanner() {
+        this.viewInfoDrilldown(this.workOrderData.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     getWoStepRelationData() {

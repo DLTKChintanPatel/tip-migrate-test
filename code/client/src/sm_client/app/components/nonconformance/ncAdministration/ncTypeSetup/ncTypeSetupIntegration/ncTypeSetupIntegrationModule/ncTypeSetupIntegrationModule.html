@@ -23,7 +23,7 @@
                 <div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_CHILD_DOC_TYPE}}">{{vm.vari[0].NCTYPE_CHILD_DOC_TYPE}}</label>
-                        <select class="form-control" ng-model="vm.domain.ncType.childDocType" style="max-width:70px" ng-options="x for x in vm.domain.ncTypeNameList" ng-disabled="vm.screenIsViewOnly"
+                        <select class="form-control" ng-model="vm.domain.ncType.childDocType" style="max-width:80px" ng-options="x for x in vm.domain.ncTypeNameList" ng-disabled="vm.screenIsViewOnly"
                         ng-change="vm.domain.setEditedNcType('childDocType', vm.domain.ncType.childDocType);" />
                     </div>
                     <!-- dropdropdown of all current ncTypes (names only) vm.domain.ncTypeNameList -->
@@ -162,7 +162,7 @@
                             </div>
                             <div>
                                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}">{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}</label>
-                                <select class="form-control" ng-model="vm.domain.ncType.invokeTraceControl" ng-disabled="vm.screenIsViewOnly" style="max-width:60px" ng-options="x for x in vm.nmpOptions"/>
+                                <select class="form-control" ng-model="vm.domain.ncType.invokeTraceControl" ng-disabled="vm.screenIsViewOnly" style="max-width:80px" ng-options="x for x in vm.nmpOptions"/>
                             </div>
                             <div>
                                 <input type="checkbox" id="allowMultiIpPopulate" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
@@ -214,8 +214,8 @@
                             ng-model="vm.domain.ncType.enablePartCostEvaluation" ng-change="vm.enablePartCostEvaluationEdit(vm.domain.ncType.enablePartCostEvaluation)"/>
                             <label>{{vm.vari[0].NCTYPE_ENABLE_PART_COST_EVALUATION}}</label>
                         <div>
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}">{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}</label>
-                            <select class="form-control" ng-model="vm.domain.ncType.invokeTraceControl" style="max-width:60px" ng-options="x for x in vm.statusOptions"
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}">{{vm.vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}</label>
+                            <select class="form-control" ng-model="vm.domain.ncType.invokeTraceControl" style="max-width:80px" ng-options="x for x in vm.statusOptions"
                             ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.enablePartCostEvaluation != 'T'"
                             ng-change="vm.domain.setEditedNcType('invokeTraceControl', vm.domain.ncType.invokeTraceControl)"/>
                         </div>

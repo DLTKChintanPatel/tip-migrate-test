@@ -1,4 +1,4 @@
-// LINT_TAG CE4113445CB0F2DF36730F9F6719CFE3DAE82AF7D599F383E707D803C80D5CB0
+// LINT_TAG E163B11434456875AFBAD0A296DF80AC6BD6998C6F4F4A2302D9206C75096A10
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -314,7 +314,12 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
             $.each( columns, function ( index, col ) {
                 if(col.dataField === 'chType'){
                     col.lookup = {
-                        "dataSource": self.chTypeList,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.chTypeList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr": 'chType',
                         "displayExpr": 'chType'
                     };

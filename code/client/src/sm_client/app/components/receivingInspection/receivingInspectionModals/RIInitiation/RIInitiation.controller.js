@@ -1,4 +1,4 @@
-// LINT_TAG 992857035A2B2215D31FA0D18C4C803E11801EA22FF95CCC05CCE14DFE673F52
+// LINT_TAG CFE3203187607F1CAD8680BF48697F1D64C3F3783AF4ED464C843DB14D89BD9C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -18,7 +18,10 @@ from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import {
     showInfoDrilldown
 } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import {openRISerialNumberModal} from '../RISerialNumber/RISerialNumber.controller';
+import {openRITraceabilityModal} from '../RITraceability/RITraceability.controller';
 
+let childScope;
 class RIInitiationController extends ReceivingInspectionController {
     constructor(RIInitiationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
         super("RIInitiation",RIInitiationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout)
@@ -29,23 +32,263 @@ class RIInitiationController extends ReceivingInspectionController {
         this.RIInitiationService = RIInitiationService;
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.modalHeader = 'Set Inspection Parameter';
+        this.modalHeader = '';
+        this.headerList = {
+            'F': 'FIRST_ARTICLE_INSPECTION_REQUIRED',
+            'L': 'STANDARD_LOT_INSPECTION',
+            'P': 'PERIODIC_INSPECTION',
+            'E': 'ENGINEERING_INSPECTION',
+        };
         let self = this;
         this.inspectionTypeList = ['F','L','P','E'];
-        this.inspectionParams = {};
-    }
-
-    warningClickOk() {
-        // nothing at the moment
+        this.setInspectParams();
+        this.initializeUILayout();
+        this.scope.$on('RECEIVING_INSPECTION_INITIALIZE_LAYOUT', () => {
+            this.getDefaultUIConfig();
+            this.assignUILayoutDataSources(this.criticalView);
+        });
+        childScope = this;
     }
 
     clickOK() {
-        this.parentscope[this.okfunction](this.inspectionParams);
-        angular.element('#riinitiationmodal').modal('hide');
+        this.domain.initiationData = angular.copy(this.inspectionParams);
+        this.parentscope[this.okfunction]();
     }
 
     clickCancel() {
+    }
 
+    initUISortingOptions() {
+        let self = this;
+        this.sortableOptionsCriticalView = {
+            "connectWith": '#RIInitiationParentId .tipitem',
+            'ui-floating': true,
+            "helper": 'clone',
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.criticalView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateRIIdentification(self);
+                        }
+                        return i.id;
+                    })
+                    this.receiving = false;
+                }
+            }
+        };
+        if (this.userData.isWebAdmin == false) {
+            this.sortableOptionsCriticalView = {
+                "disabled": true,
+            };
+        }
+    }
+
+    initializeUILayout() {
+        if (this.objectIsEmpty(this.domain.modifiedRiIdentRec) && !this.objectIsEmpty(this.domain.currentSelectedRI)) {
+            let params = {};
+            params.risn = this.domain.currentSelectedRI.risn;
+            params.businessUnit = this.userData.businessUnit;
+            this.dataService.getRIIdent(params).then(result => {
+                let data = result.data;
+                $log.info("getRIIdent results: ", data);
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMessRiIdent').modal('show');
+                } else {
+                    data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
+                    this.domain.riIdentRec = data;
+                    this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                    this.initializeUILayout();
+                }
+            });
+        }
+        this.setInspectParams();
+        this.siteCodeList = this.getSiteCode(this.inspectionParams.supplier);
+        this.getDefaultUIConfig();
+        this.initUISortingOptions();
+        this.assignUILayoutDataSources(this.criticalView);
+    }
+
+    setInspectParams() {
+        this.inspectionParams = {
+            partRevision: this.domain.currentSelectedRI.partRevision,
+            manufacturer: this.domain.currentSelectedRI.manufacturer,
+            factoryCode: this.domain.currentSelectedRI.factoryCode,
+            location: this.domain.currentSelectedRI.location,
+            supplier: this.domain.currentSelectedRI.supplier,
+            siteCode: this.domain.currentSelectedRI.siteCode,
+            iitype: this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : this.domain.riSetup.inspTypeDflt,
+            reinspect: this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
+        };
+        this.inspectionTypeChanged();
+    }
+
+    cancelChanges(){
+        this.domain.cancelChanges();
+    }
+
+    getDefaultUIConfig() {
+        this.criticalView = [
+            {
+                "id": "partRevisionInitiation",
+                "elementType": "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible": true,
+                "isReadOnly": this.isFieldsReadOnly || this.domain.riSetup.allowModPartRev == 'F',
+                "isRequired": false,
+                "drawRedBorder": this.domain.drawRedBorderRiIdent['partRevision'],
+                "dataSourceName": "inspectionParams",
+                "maxlength": 255,
+                "bindValue": "partRevision",
+                "ngChangeEventName": "",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "manufacturerInitiation",
+                "elementType": "searchableinput",
+                "displayLabelID": "MANUFACTURER",
+                "isVisible": true,
+                "isReadOnly": this.isFieldsReadOnly,
+                "isRequired": this.domain.riSetup.manufactrValidate == 'V',
+                "drawRedBorder": this.domain.drawRedBorderRiIdent['manufacturer'],
+                "dataSourceName": "inspectionParams",
+                "maxlength": 255,
+                "bindValue": "manufacturer",
+                "ngChangeEventName": "",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "ngClickEventName": "openManufacturerFindForm"
+            },
+            {
+                "id": "factoryCodeInitiation",
+                "elementType": "searchableinput",
+                "displayLabelID": "FACTORY_CODE",
+                "isVisible": true,
+                "isReadOnly": this.isFieldsReadOnly,
+                "isRequired": this.domain.riSetup.factoryValidate == 'V',
+                "drawRedBorder": this.domain.drawRedBorderRiIdent['factoryCode'],
+                "dataSourceName": "inspectionParams",
+                "maxlength": 255,
+                "bindValue": "factoryCode",
+                "ngChangeEventName": "",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "ngClickEventName": "openFactoryFindForm"
+            },
+            {
+                "id": "locationInitiation",
+                "elementType": "searchableinput",
+                "displayLabelID": "LOCATION_CODE",
+                "isVisible": true,
+                "isReadOnly": this.isFieldsReadOnly,
+                "isRequired": this.domain.riSetup.locationValidate == 'V',
+                "drawRedBorder": this.domain.drawRedBorderRiIdent['location'],
+                "dataSourceName": "inspectionParams",
+                "maxlength": 255,
+                "bindValue": "location",
+                "ngChangeEventName": "",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "ngClickEventName": "openLocationFindForm"
+            },
+            {
+                "id": "supplierInitiation",
+                "elementType": "input",
+                "displayLabelID": "SUPPLIER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": this.domain.riSetup.supplierValidate == 'V',
+                "drawRedBorder": this.domain.drawRedBorderRiIdent['supplier'],
+                "dataSourceName": "inspectionParams",
+                "maxlength": 255,
+                "bindValue": "supplier",
+                "ngChangeEventName": "",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "isDrilldown": true,
+                "drilldownClickEventName": "supplierDrillDownOpen"
+            },
+            {
+                "id": "siteCodeInitiation",
+                "elementType": "dropdown",
+                "displayLabelID": "SITE_CODE",
+                "isVisible": true,
+                "isReadOnly": this.isFieldsReadOnly || this.domain.riSetup.lockSiteCode == 'T',
+                "isRequired": this.domain.riSetup.supplierValidate == 'V' && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
+                "drawRedBorder": this.domain.drawRedBorderRiIdent['siteCode'],
+                "dataSourceName": "inspectionParams",
+                "maxlength": 255,
+                "bindValue": "siteCode",
+                "ngChangeEventName": "",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "dropdownselection" : this.siteCodeList
+            },
+            {
+                "id": "iitypeInitiation",
+                "elementType": "dropdown",
+                "displayLabelID": "INSPECTION_TYPE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "inspectionParams",
+                "maxlength": 255,
+                "bindValue": "iitype",
+                "ngChangeEventName": "inspectionTypeChanged",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "dropdownselection": this.inspectionTypeList,
+            },
+            {
+                "id": "reinspectInitiation",
+                "elementType": "uicheckbox",
+                "displayLabelID": "REINSPECTION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "inspectionParams",
+                "maxlength": 255,
+                "bindValue": "reinspect",
+                "ngChangeEventName": "",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+        ];
+    }
+
+    inspectionTypeChanged() {
+        this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
     }
 
     // find forms
@@ -75,6 +318,12 @@ class RIInitiationController extends ReceivingInspectionController {
         this.inspectionParams.manufacturer = rowData[0].manufacturer;
         angular.element('#manufacturerQuery').modal('hide');
     }
+
+    supplierDrillDownOpen() {
+        // TODO: replace UNKNOWN with the correct value
+        this.showInfoDrilldownFrom(this.inspectionParams.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+    }
+
     showInfoDrilldownFrom(fieldData, caption, type) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
@@ -85,10 +334,70 @@ class RIInitiationController extends ReceivingInspectionController {
             showInfoDrilldown(this, caption, params)
         }
     }
+    
+    // Other modals
+
+    openAddOrRemoveSerialModal() {
+        openRISerialNumberModal();
+    }
+
+    updateSerialList(data) {
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(true).then(res => {
+            if (res.yes) {
+                this.reinspectRecord();
+            }
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
+            angular.element('#riserialnumber').modal('hide');
+            this.valueChanged();
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                angular.element('#riserialnumber').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                this.reinspectRecord();
+            }
+        });
+    }
+
+    reinspectRecord() {
+        this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
+        this.criticalView.forEach(obj => {
+            if (obj.bindValue == 'reinspect') obj.isReadOnly = true;
+        });
+        this.assignUILayoutDataSources(this.criticalView);
+    }
+
+    openRITraceabilityModal() {
+        openRITraceabilityModal();
+    }
+
+    updateTransactList(data) {
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(false).then(res => {
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
+            angular.element('#riTraceabilityModal').modal('hide');
+            this.valueChanged();
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            }
+        });
+    }
+
+    canAddOrRemoveTraceability() {
+        return this.isSerialized() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length;
+    }
+
 }
 
 export function openRIInitiationModal() {
     angular.element('#riinitiationmodal').modal('show');
+    childScope.initializeUILayout();
 }
 
 export default RIInitiationController;

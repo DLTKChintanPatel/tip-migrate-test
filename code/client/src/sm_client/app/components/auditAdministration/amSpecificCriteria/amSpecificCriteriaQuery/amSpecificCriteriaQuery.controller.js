@@ -1,4 +1,4 @@
-// LINT_TAG 8D6AC48CC67C586ECA1A9BF3C508D76CC932DED2FC48FA9FDA0D709C4B08CAB5
+// LINT_TAG 97CE9CB23A26CB92C6CD45150178C8D7D1EE1B9774E7E6724B6C808F1A3A7E9B
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -33,7 +33,6 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
         }
         this.amspecificcriteriadomain.saveDataDisable = true;
         this.updateButtons();
-        this.critStatusArray = [ "", "N", "W", "A" ];
 
         let self = this;
         $scope.$on( 'tip:logout', () => {
@@ -68,7 +67,7 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
             "location": this.amspecificcriteriadomain.query.locationCode,
             "auditType": this.amspecificcriteriadomain.query.auditType,
             "orderBy": this.amspecificcriteriadomain.query.orderBy,
-            "rStatus": "A"
+            "rStatus": this.amspecificcriteriadomain.query.active ? 'A' : 'I'
         };
         this.amSpecificCriteriaService.queryAmSpecificCriteria( params ).then( data => {
             if ( data.message ) {
@@ -96,14 +95,14 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
             "siteCode": '',
             "locationCode": '',
             "auditType": '',
-            "orderBy": ''
+            "orderBy": '',
+            "active" : true,
         };
         // this.amspecificcriteriadomain.clear();
     }
 
     openPartNumberFind() {
         openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show')
     }
 
     partNumberFindFormGridClickOK ( row ) {

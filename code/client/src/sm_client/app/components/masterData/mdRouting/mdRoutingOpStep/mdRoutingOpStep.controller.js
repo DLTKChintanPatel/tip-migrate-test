@@ -1,4 +1,4 @@
-// LINT_TAG 2E8D2C8F6CB6FD8FAD3C2259C7F0A950FE9CD345137772D753F7D1E8F68DE47E
+// LINT_TAG 129BA40FAF475BEBAAFEF1F7B43849BE2FE34A626159BEB5BDEACB5E88600B41
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -81,7 +81,7 @@ class mdRoutingOpStepController extends mdRoutingController {
 
     addStepRelation(){
         var self = this;
-        this.domain.recordEdited = true;
+        //this.domain.recordEdited = true;
         this.opRecordedEdited = true;
         this.opNewRecord = true;
         //gridAddRow(this.gridListContainer);
@@ -114,7 +114,8 @@ class mdRoutingOpStepController extends mdRoutingController {
             if(data.operationCode){
                 var duplicate = 0;
                 for(var i=0; i < this.opStepListGridData.length;i++){
-                    if(this.opStepListGridData[i].stepOrder == data.stepOrder){
+                    if((this.opStepListGridData[i].stepOrder == data.stepOrder) &&
+                    ((this.opStepListGridData[i].stepOrderSub == data.stepOrderSub))){
                         duplicate++;
                     }
                 }
@@ -175,8 +176,10 @@ class mdRoutingOpStepController extends mdRoutingController {
                 dataGrid.selectRows(this.selectedStep, false );
             }
         }else{
+            if (selectedStepCopy) {
             this.selectedStep = this.selectedStepCopy;
             this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
+        }
         }
 
         this.opRecordedEdited = false; 
@@ -184,7 +187,8 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     deleteStepRelation(){
-        this.domain.recordEdited = true;
+        //this.domain.recordEdited = true;
+        this.opRecordedEdited = true;
         this.opStepListGridData.splice(this.selectedStepIndex,1);
         if(this.opStepListGridData.length > 0){
             if(this.selectedStepIndex == 0){
@@ -385,7 +389,12 @@ class mdRoutingOpStepController extends mdRoutingController {
                 }
                 if ( col.dataField === 'operationCode' ) {
                     col.lookup = {
-                        "dataSource": self.operationCodes,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.operationCodes
+                            };
+                            return dataSourceConfiguration;
+                        },
                         "valueExpr":   'operationCode',
                         "displayExpr": 'operationCode'
                     };
@@ -415,7 +424,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                         }
                     }
 
-                    self.domain.recordEdited = true;
+                    //self.domain.recordEdited = true;
                     self.opRecordedEdited = true;
                 };
             }
@@ -428,7 +437,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                     $log.info( 'onValueChanged', args );
                     e.setValue(args.value);
                     self.opRecordedEdited = true;
-                    self.domain.recordEdited = true;
+                    //self.domain.recordEdited = true;
                 }
             }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 8FA2BC2687E4732E833EC4EF3D8C368C3091B10EDCDDD2CA53F71C5939716780
+// LINT_TAG 62DF3C318B55979720B6651BF5093210C7DD74DE3FADEBD2A2464515BC7B5E7
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -149,12 +149,14 @@ class ExportLicenseGridViewController extends ExportLicenseController {
             {            
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                // dataType: 'date',
+                // calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {            
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
             },
             {            
                 alignment: 'center',

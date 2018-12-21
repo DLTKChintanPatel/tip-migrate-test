@@ -1,9 +1,10 @@
-// LINT_TAG 49B470CE79B15EF24A56611644F5DB0BEEB41FE2E3B93F0B281A3E014E620887
+// LINT_TAG BB05144C160F7BC87B71C2DFB0B2F9B231ADF6B3A9BE8D9CA4EC902EE2705E4
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller'
 
 class ExportLicenseFormViewController extends ExportLicenseController {
     constructor(exportLicenseFormViewService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice) {
@@ -26,33 +27,26 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
-        if (this.domain.currentSelectedRecord) {
-            this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
-            this.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-        } else {
-            this.attachmentGrp = 0;
-        }
+        // if (this.domain.currentSelectedRecord) {
+        //     this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+        //     this.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        // } else {
+        //     this.attachmentGrp = 0;
+        // }
 
         $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
             self.domain.recordEdited = false;
-            self.isDataModified = false;
-            self.initAttachmentBars();
-            self.setMenuAccess();
-            self.getMemoText();
+            self.initializeData()
         });
 
         $scope.$on('RELOAD_DATA', function (event, arg) {
             self.domain.recordEdited = false;
-            self.isDataModified = false;
-            self.initAttachmentBars();
-            self.setMenuAccess();
-            self.getMemoText();
+            self.initializeData();
         });
 
         $scope.$on('CANCEL_DATA', function (event, arg) {
             self.domain.currentSelectedRecord = angular.copy(self.domain.copycurrentSelectedRecord);
-            self.setMenuAccess();
-            self.getMemoText();
+            self.initializeData();
         });
 
         $scope.$on('UPDATE_DATE_FIELDS_IN_REQUEST', function (event, arg) {
@@ -68,13 +62,6 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         //     // self.getMemoText();
         // });
 
-        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if (self.domain.recordEdited) {
-                event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
-                angular.element('#warningMess').modal('show');
-            }
-        });
 
         $scope.$on('tip:logout', (event) => {
             $log.info("exportLicenseFormView tip:logout");
@@ -90,9 +77,17 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             }
         });
 
+        this.initializeData()
+        
+    }
+
+    initializeData(){
+        this.isDataLoading = true
+        this.isDataModified = false;
         this.initAttachmentBars();
         this.getMemoText();
         this.setMenuAccess();
+        setTimeout(() => { this.isDataLoading = false; }, 600);
     }
 
     initAttachmentBars () {
@@ -155,7 +150,10 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                     }
                 });
             }
+            else{
+                this.domain.currentSelectedRecord.memoText = "";
         }
+    }
     }
 
     getAuditMemoText() {
@@ -186,9 +184,11 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     }
 
     dataModified() {
+        if(!this.isDataLoading){
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
         this.isDataModified = true;
+    }
     }
 
     auditTrail() {
@@ -314,7 +314,8 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
@@ -400,7 +401,8 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 dataField: 'dateModified',
                 dateType: 'date',
                 caption: lang.DATE_REVISED,
-                allowEditing: false
+                allowEditing: false,
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
@@ -457,9 +459,10 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 "allowEditing": false,
-                caption: lang.DATE_REVISION,
+                caption: lang.DATE_REVISED,
                 dataType: 'date',
                 cssClass: 'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
@@ -509,9 +512,10 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 "allowEditing": false,
-                caption: lang.DATE_REVISION,
+                caption: lang.DATE_REVISED,
                 dataType: 'date',
                 cssClass: 'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
@@ -561,15 +565,16 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 "allowEditing": false,
-                caption: lang.DATE_REVISION,
+                caption: lang.DATE_REVISED,
                 dataType: 'date',
                 cssClass: 'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
                 "allowEditing": false,
-                caption: lang.WHO_MODIFIED,
+                caption: lang.REVISED_BY,
                 cssClass: 'readonly',
             }
         ];
@@ -631,6 +636,17 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.domain.currentSelectedRecord.exportDateValid =  this.dateToFrmtDate(this.exportDateValid);
     }
 
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                "drilldownType": type
+            };
+            showInfoDrilldown(this, caption, params)
+        }
+    }
+
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
@@ -638,7 +654,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.isDataModified) {
+                if (!super.getGoingToState().includes("exportlicenseformview") && this.isDataModified) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#warningModalFromView' ).modal( 'show' );

@@ -1,4 +1,4 @@
-// LINT_TAG 2CBE6DE34527CBCB0569316E6808CF87A8D2B0846F3B809F8063F547115E0CB2
+// LINT_TAG EDD4886F9A256C4FB05F506CDE55A0EC1B618281039A85238C950F6B1BC1EC9D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -364,7 +364,7 @@ class NonconformanceController extends ComponentController {
         if ( row.ncStatus === 'NEW' || row.ncStatus === 'VD' ) {
             return false;
         }
-        if ( this.domain.getPwadmin().alwRvrsRvsCls !== 'T' && row.ncStatus === 'CLS' ) {
+        if ( (this.domain.getPwadmin().alwRvrsRvsCls !== 'T' || (this.domain.ncData && this.domain.ncData.ncTypeObject && this.domain.ncData.ncTypeObject.alwRvrsFromCls !== 'T')) && row.ncStatus === 'CLS' ) {
             return false;
         }
         if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WCL' &&
@@ -1075,7 +1075,12 @@ class NonconformanceController extends ComponentController {
                     }
                 } else if (col.dataField === 'subscriptionIdent') {
                     col.lookup = {
-                        dataSource: this.subscriptionIdentifiers,
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: this.subscriptionIdentifiers
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'subscriptionIdent',
                         displayExpr: 'subscriptionIdent'
                     };

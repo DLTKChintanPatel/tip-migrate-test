@@ -1,4 +1,4 @@
-// LINT_TAG 5C36E394F9B336F805F01C274D3D896D373ADA458798F83C31CC50EFED23A0DB
+// LINT_TAG FD8B4A6D027525BB0B071BF406560BF4EB0C73FD46F731B606F2557DA5DFDD53
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -60,7 +60,7 @@ class DMCategoryController extends ComponentController {
         })
         return relationForModule;
     }
-/*
+
     saveRecord(record) {
         let idx = this.domain.approvalGroupGridData.findIndex( function(elem) {
             return (elem.approvalGroup == record.approvalGroup && elem.businessUnit == record.businessUnit);
@@ -127,7 +127,7 @@ class DMCategoryController extends ComponentController {
         });
         
     }
-*/
+
     // save data
     saveData(){
         this.scope.$broadcast('SAVE_DATA');

@@ -1,48 +1,32 @@
-// LINT_TAG C070DFE3D00836165BE7E14ECEC881B14D61B6437E47FBA995E8EB12B9D0CB8B
+// LINT_TAG D911407DD0DA5B8C5C774A95640A03146D7AEE9FEF6832A63FD9E8D09BF7BEB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
-import GridController from './../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from './../../grid/grid.controller';
 
-class KeyWordController extends ComponentController {
-    constructor ( name, dataService, keyworddomain, keywordservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
-        this.domain = keyworddomain;
+class KeywordController extends ComponentController {
+    constructor(name, keywordService, dataService, $state, keywordDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $q, $scope);
+        this.domain = keywordDomain;
         this.Scope = $scope.vm;
-        this.scope = $scope;
-        this.$state = $state;
-        // this.$stateParams = $stateParams;
+        this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
-        this.keywordService = keywordservice;
+        this.keywordService = keywordService;
         this.vari = this.dataService.returnLanguage();
-
-        this.domain.viewOnly = true;
-        this.domain.createNewDisable = true;
-        this.domain.deleteDisable = true;
-        this.domain.saveDataDisable = true;
-        this.domain.saveDataDisable = true;
-        if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
-            if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
-                this.domain.viewOnly = false;
-                this.domain.createNewDisable = false;
-            }
-        }
-
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
-        }
-        
+        console.log("Keyword:", this);
+        // if (!this.vari) {
+        //     this.initLanguage($timeout);
+        // }
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
+
         $scope.$on('tip:logout', (event) => {
-            $log.info("KeyWordController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -51,153 +35,169 @@ class KeyWordController extends ComponentController {
                 this.springlogout();
             }
         });
-
-    }
-
-    getLoginIdRelationByModule( allRelations, module ) {
-        let relationForModule = allRelations.filter( relation => {
-            return relation.appliesToModule == module;
-        })
-        return relationForModule;
-    }
-
-    saveRecord(record) {
-        let idx = this.domain.keyWordGridData.findIndex( function(elem) {
-            return (elem.keyWord == record.keyWord && elem.businessUnit == record.businessUnit);
-        });
-        let done = false;
-        let params = angular.copy(record);
-        return this.dataService.updateKeyWord(params).then( data => {
-            $log.info("updateKeyWord:", data);
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#agWarningModal").modal("show");
-            } else {
-                done = data.data.success;
-                if (done) {
-                    if (idx < 0) {
-                        let newrec = angular.copy(record);
-                        this.domain.keyWordGridData.push(newrec);
-                        this.domain.currentSelectedRecord = newrec;
-                        this.domain.currentRecordIndex = this.domain.keyWordGridData.length - 1;
-                    } else {
-                        this.domain.currentSelectedRecord = this.domain.keyWordGridData[idx];
-                        angular.copy(record, this.domain.currentSelectedRecord);
-                        this.domain.currentRecordIndex = idx;
-                    }
-                } else {
-                    // should never get here
-                    this.warningMessage = this.vari[0].UPDATE_FAILED;
-                    angular.element("#agWarningModal").modal("show");
-                }
+        // let accessType = this.userData.menuAccessMap.ACfrmGKeywords330.accessType;
+        // if(accessType == 'E') {
+        //     this.readOnly = false;
+        // } else {
+        //     this.readOnly = true;
+        // }
+        if (this.userData.menuAccessMap.ACfrmGKeywords330) {
+            if (this.userData.menuAccessMap.ACfrmGKeywords330.accessType == "E") {
+                this.domain.viewOnly = false;
+                this.domain.createNewDisable = false;
             }
-        });
-    }
-
-    updateRecord(record, newStatus) {
-        let idx = this.domain.keyWordGridData.findIndex( function(elem) {
-            return (elem.keyWord == record.keyWord && elem.businessUnit == record.businessUnit);
-        });
-        let done = false;
-        let params = angular.copy(record);
-        params.rstatus = newStatus;
-        this.dataService.updateKeyWord(params).then( data => {
-            $log.info("updateKeyWord:", data);
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#agWarningModal").modal("show");
-            } else {
-                done = data.data.success;
-                if (!done) {
-                    // should never get here
-                    this.warningMessage = this.vari[0].UPDATE_FAILED;
-                    angular.element("#agWarningModal").modal("show");
-                }
-                if ( done && idx >= 0 ) {
-                    this.domain.keyWordGridData.splice(idx, 1);
-                    if (this.domain.keyWordGridData.length > 0) {
-                        this.domain.currentRecordIndex = 0;
-                        this.domain.currentSelectedRecord = this.domain.keyWordGridData[0];
-                    } else {
-                        this.domain.currentRecordIndex = -1;
-                        this.domain.currentSelectedRecord = {};
-                    }
-                }
-            }
-        });
-        
-    }
-
-    // save data
-    saveData(){
-        this.scope.$broadcast('SAVE_DATA');
-    }
-
-    cancelData(){
-        this.scope.$broadcast('CANCEL_DATA');
-    }
-
-    createRecord(){
-        $log.info("createRecord");
-        if (this.$state.current.name != 'app.keyword.keywordformview') {
-            this.$state.go('app.keyword.keywordformview', {redirectToState: 'new'});
-        } else {
-            this.scope.$broadcast('CREATE_RECORD');
+        }
+        if ( !this.vari ) {
+            this.initLanguage( $timeout );
         }
     }
 
-    deleteRecord(){
-        this.updateRecord(this.domain.currentSelectedRecord, "I");
-        this.scope.$broadcast('DELETE_RECORD');
-    }
-
-    reactivate(){
-        this.updateRecord(this.domain.currentSelectedRecord, "A");
-        this.scope.$broadcast('REACTIVATE_RECORD');
-    }
-
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.checkNavigationValidity()) return;
+        
+        if (this.domain.currentKeywordGridResults && this.domain.currentKeywordGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentKeywordGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.checkNavigationValidity()) return;
+        
+        if (this.domain.currentKeywordGridResults && this.domain.currentKeywordGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentKeywordGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentKeywordGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.checkNavigationValidity()) return;
+        
+        if (this.domain.currentKeywordGridResults && this.domain.currentKeywordGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentKeywordGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.checkNavigationValidity()) return;
+        
+        if (this.domain.currentKeywordGridResults && this.domain.currentKeywordGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentKeywordGridResults.length - 1;
+            this.setRecord(this.domain.currentKeywordGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.scope.$broadcast('RECORD_CHANGED');
+        this.segmentScope.$broadcast('DEPARTMENT_RECORD_CHANGED');
     }
 
-    allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    openDeleteConfirmModal() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord();
+                }
+            });
     }
 
-    allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+    reactivateSelectedRecord() {
+        let params = {
+            keywordRecord: {
+                ...this.domain.currentSelectedRecord,
+                appliesToDmViewer: this.domain.currentSelectedRecord.appliesToDmViewer ? 'T' : 'F',
+                rstatus: 'A'
+            },
+            isNew: false
+        };
+
+        this.keywordService.deleteOrReactivateKeywordRecord(params).then(data => {
+            if (data.message) {
+                let message = data.message;
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromGrid();
+            }
+        });
     }
 
+    deleteSelectedRecord() {
+        let params = {
+            keywordRecord: {
+                ...this.domain.currentSelectedRecord,
+                appliesToDmViewer: this.domain.currentSelectedRecord.appliesToDmViewer ? 'T' : 'F',
+                rstatus: 'I'
+            },
+            isNew: false
+        };
 
+        this.keywordService.deleteOrReactivateKeywordRecord(params).then(data => {
+            if (data.message) {
+                let message = data.message;
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromGrid();
+            }
+        });
+    }
+
+    removeFromGrid() {
+        this.domain.currentKeywordGridResults.splice(this.domain.currentRecordIndex, 1);
+        this.domain.originalGridData = this.domain.originalGridData.filter(keywordRecord => !angular.equals(keywordRecord,this.domain.currentSelectedRecord));
+        if (this.domain.currentKeywordGridResults.length == 0) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedRecord = null;
+        } else if (this.domain.currentRecordIndex == this.domain.currentKeywordGridResults.length) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentKeywordGridResults[this.domain.currentRecordIndex]);
+        } else {
+            this.setRecord(this.domain.currentKeywordGridResults[this.domain.currentRecordIndex]);
+        }
+        this.segmentScope.$broadcast('DELETE_DEPARTMENT_RECORD');
+    }
+
+    createNewKeyword() {
+        this.domain.newRecord = true;
+        this.$state.go('app.keyword.keywordformview');
+        this.segmentScope.$broadcast('CREATE_RECORD');
+    }
+
+    cancelChanges() {
+        this.clearDomainFlags();
+        this.segmentScope.$broadcast('CANCEL_CHANGES');
+    }
+
+    clearDomainFlags() {
+        this.domain.recordEdited = false;
+        this.domain.newRecord = false;
+        this.domain.saveDataDisable = true;
+    }
+
+    saveChanges() {
+        this.segmentScope.$broadcast('SAVE_CHANGES');
+    }
+
+    recordIsEdited() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
+    }
+
+    checkNavigationValidity() {
+        if( this.domain.recordEdited ) {
+            this.openSaveCancelWarningModal();
+            return true;
+        }
+        return false;
+    }
+
+    openSaveCancelWarningModal() {
+        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
 }
 
-export default KeyWordController;
+export default KeywordController;

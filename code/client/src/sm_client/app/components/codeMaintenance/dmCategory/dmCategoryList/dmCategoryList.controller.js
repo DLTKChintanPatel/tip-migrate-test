@@ -1,4 +1,4 @@
-// LINT_TAG 845DB9B5CB4304B5BBEF4D75A6DC5072101F623A9F9AF809E28AD2B7FC62565F
+// LINT_TAG 40D480B3C259AD02A7C1B3BF605419C44FB6B9363DE2ACDCFA30E0B71E226F96
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -107,7 +107,7 @@ class DMCategoryListController extends DMCategoryController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                this.$state.go("app.dmcategory.dmcategoryformview.ncloginidrelation");
+                this.$state.go("app.dmcategory.dmcategoryformview");
             } else {
                 this.domain.currentSelectedRecord = e.data
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

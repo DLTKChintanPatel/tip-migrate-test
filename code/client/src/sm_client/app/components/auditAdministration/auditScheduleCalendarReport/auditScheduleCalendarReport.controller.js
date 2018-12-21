@@ -1,4 +1,4 @@
-// LINT_TAG 120B403A3FA7BCF3D36BFBD6DF9FB9532D7328D874F291C8939C657DEC1A3EEA
+// LINT_TAG 33DEC66C33440B007E998BBA195EC517FF3BE9D87D9CB9A38F0322CEF408E2AF
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -26,7 +26,7 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         this.record.showInactive = false;
         this.record.dateCreatedTo = new Date();
         let fromDate = new Date();
-        fromDate.setDate(fromDate.getDate() - 180)
+        fromDate.setDate(fromDate.getDate() - 365)
         this.record.dateCreatedFrom = fromDate;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -128,7 +128,7 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
 
         let params = {
             auditType: type,
-            amsn: this.record.amsn,
+            amSn: this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
             supplier: this.record.supplier ? this.record.supplier : "",
             siteCode: this.record.siteCode ? this.record.siteCode : "",
             location: this.record.location ? this.record.location : "",
@@ -217,7 +217,6 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
     }
 
     openPartNumberFindForm () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

@@ -1,17 +1,17 @@
-// LINT_TAG C0C7DFEC47643951277CE0AFB808F34E99AA70CB9E71647F16F86100B66D1855
+// LINT_TAG 84709C933A12007A4BD65163A0C34860C7EC0CB9C0143E59090AB53315EA966B
 'use strict';
-import $log from 'hlog';
-import KeyWordController from './KeyWord.controller';
+import KeywordController from './Keyword.controller'
 
-class KeyWordStateController extends KeyWordController{
-      constructor(dataService, keyworddomain, keywordservice, $state, $stateParams, $q, $scope, $timeout){
-        super('keyword', dataService, keyworddomain, keywordservice, $state, $stateParams, $q, $scope, $timeout);
+class KeywordStateController extends KeywordController {
+    constructor(dataService, keywordDomain, keywordService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('keyword', keywordService, dataService, $state, keywordDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
-    }   
-    activate() {      
-        super.activate();        
-    }    
+    }
+
+    activate(){
+        super.activate();
+    }
 }
 
-export default KeyWordStateController;
+export default KeywordStateController;

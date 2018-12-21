@@ -1,4 +1,4 @@
-// LINT_TAG 80A213DDDB8772C30F1F897DBAD4B95125A5B114DC20E068AF8F3C37E4F04201
+// LINT_TAG 12D89D0A5EDB5D18560B4DD4A5266DAB680C46AB1CF6D409C502FAEDC3663174
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -52,6 +52,13 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
             self.domain.exportLicenseRelations = angular.copy(self.domain.orignialExportLicenseRelations);
             self.loadGridData();
         } );
+
+        $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
+            self.initData();
+            getGridInstance(self.partNumberRelationListGridContainer).cancelEditData()
+            self.domain.exportLicenseRelations = angular.copy(self.domain.orignialExportLicenseRelations);
+            self.loadGridData();
+        });
 
         $scope.$on('tip:logout', (event) => {
             $log.info("exportLicensePartNumberRel tip:logout");
@@ -331,7 +338,6 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
 
     openGridMultiplePartNumberFieldModal(){
         this.selectMultiple = true;
-        angular.element("#partNumberQuery").modal("show");
         openPartNumberFindForm(this, false);
     }
 
@@ -341,7 +347,6 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
             let datagrid = getGridInstance(this.partNumberRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             if(this.gridDataKey.acExportLicenseDetailPk == 0){
-                angular.element("#partNumberQuery").modal("show");
                 openPartNumberFindForm(this, false);
             }
         }
@@ -812,7 +817,6 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
             let datagrid = getGridInstance(this.lowerPartNumberRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             if(this.gridDataKey.acExportLicenseDetailPk == 0){
-                angular.element("#partNumberQuery").modal("show");
                 openPartNumberFindForm(this, true);
                 this.selectMultiple = false;
                 this.isFromLower = true

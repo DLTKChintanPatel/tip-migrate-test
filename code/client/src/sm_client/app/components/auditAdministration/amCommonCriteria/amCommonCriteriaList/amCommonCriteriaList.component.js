@@ -1,4 +1,4 @@
-// LINT_TAG 3B1074FB78BA1A76A211439A1E7AE9F9F3FC909696C077683C6B4E64A5C8159E
+// LINT_TAG CA10046952D52EED6D61A655C9C54D0214D6F3AD47A52A38CA225C364FF60421
 'use strict';
 import template from './amCommonCriteriaList.html!text';
 import controller from './amCommonCriteriaList.controller';

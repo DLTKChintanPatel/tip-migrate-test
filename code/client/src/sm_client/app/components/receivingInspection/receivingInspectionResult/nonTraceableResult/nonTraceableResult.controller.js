@@ -1,7 +1,7 @@
-// LINT_TAG 1ADCFC10C3B1965C36F18F68C4E78005AAF71F303AFBC9E384F285B169922DD5
+// LINT_TAG 620C2A14D8240BA753A21451F99009B6D1106C4833286386E8DF8E9A2F2215D5
 'use strict';
 import $log from 'hlog';
-import ReceivingInspectionController from '../../receivingInspection.controller'
+import RIResultController from '../RIResult.controller'
 import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -11,9 +11,9 @@ import {
     updatePivotGridConfig
 } from '../../../grid/grid.controller';
 
-class NonTraceableResultController extends ReceivingInspectionController {
-    constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService) {
-        super("nonTraceableResult",nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout)
+class NonTraceableResultController extends RIResultController {
+    constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
+        super("nonTraceableResultRI",nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout, messageDialogBoxService, receivingInspectionService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -21,41 +21,26 @@ class NonTraceableResultController extends ReceivingInspectionController {
         this.nonTraceableResultService = nonTraceableResultService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
-
+        this.messageDialogBoxService = messageDialogBoxService;
         this.RINonTraceableResultGridContainer = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
         this.RINonTraceableResultGenericName = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME;
-
         let self = this;
 
+        this.getAttachmentSettings();
+        this.quantities = {};
+        this.previousQuantity = {};
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', function (event, arg) {
         });
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.RINonTraceableResultData.slice(),
             paginate: false
         });
-        this.RINonTraceableResultGridConfig = this.getListGridConfig(this);
+        this.loadGridData();
     }
 
     loadGridData() {
         this.domain.RINonTraceableResultData = [];
-    }
-
-    getAttachmentSettings() {
-        this.inspectorsRemarksSettings = {
-            "isViewOnly": false,
-            "moduleType": "RI",
-            "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false,
-        };
-    }
-
-    inspectorsRemarksSaveEvent(attachmentGrp) {
-
+        this.RINonTraceableResultGridConfig = this.getListGridConfig(this);
     }
 
     changeSelectedRow() {
@@ -134,6 +119,363 @@ class NonTraceableResultController extends ReceivingInspectionController {
 
         return gridConfig;
     }
+
+    getUILayoutView() {
+        return [this.inspectedQuantityView, this.quantityView, this.criticalView];
+    }
+
+    clearQuantities() {
+        this.quantities.qtyAcceptedChanged = 0;
+        this.quantities.qtyRejectedChanged = 0;
+        this.quantities.qtyMrbChanged = 0;
+        this.quantities.qtyScrapChanged = 0;
+        this.quantities.qtyDestroyedChanged = 0;
+        this.quantities.qtyOpenChanged = 0;
+        this.quantities.qtyAcceptedNew = this.domain.modifiedRiIdentRec.riRecord.qtyAccepted;
+        this.quantities.qtyRejectedNew = this.domain.modifiedRiIdentRec.riRecord.qtyRejected;
+        this.quantities.qtyMrbNew = this.domain.modifiedRiIdentRec.riRecord.qtyMrb;
+        this.quantities.qtyScrapNew = this.domain.modifiedRiIdentRec.riRecord.qtyScrap;
+        this.quantities.qtyDestroyedNew = this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed;
+        this.quantities.qtyOpenNew = this.domain.modifiedRiIdentRec.riRecord.qtyOpen;
+
+        this.previousQuantity.qtyAcceptedChanged = 0;
+        this.previousQuantity.qtyRejectedChanged = 0;
+        this.previousQuantity.qtyMrbChanged = 0;
+        this.previousQuantity.qtyScrapChanged = 0;
+        this.previousQuantity.qtyDestroyedChanged = 0;
+    }
+
+    defaultUiFields() {
+        this.inspectedQuantityView = [{
+                "id": "lotQty",
+                "elementType": "number",
+                "displayLabelID": "INSPECTED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "lotQty",
+            },
+        ];
+        this.quantityView = [{
+                "id": "qtyOpen",
+                "elementType": "number",
+                "displayLabelID": "OPEN",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "qtyOpen",
+            },
+            {
+                "id": "qtyOpenChanged",
+                "elementType": "number",
+                "displayLabelID": "OPEN_QUANTITY_CHANGED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "quantities",
+                "bindValue": "qtyOpenChanged",
+                "ngBlurEventName": "updateNewOpenQuantity",
+                "defaultValue": 0
+            },
+            {
+                "id": "qtyOpenNew",
+                "elementType": "number",
+                "displayLabelID": "OPEN_QUANTITY_NEW",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "quantities",
+                "bindValue": "qtyOpenNew",
+                "defaultValue": 0
+            },
+            {
+                "id": "qtyAccepted",
+                "elementType": "number",
+                "displayLabelID": "ACCEPTED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "qtyAccepted",
+            },
+            {
+                "id": "qtyAcceptedChanged",
+                "elementType": "number",
+                "displayLabelID": "ACCEPTED_QUANTITY_CHANGED",
+                "isVisible": true,
+                "isReadOnly": this.fieldReadOnly,
+                "dataSourceName": "quantities",
+                "bindValue": "qtyAcceptedChanged",
+                "ngBlurEventName": "updateNewAcceptedQuantity",
+                "defaultValue": 0
+            },
+            {
+                "id": "qtyAcceptedNew",
+                "elementType": "number",
+                "displayLabelID": "ACCEPTED_QUANTITY_NEW",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "quantities",
+                "bindValue": "qtyAcceptedNew",
+                "defaultValue": 0
+            },
+            {
+                "id": "qtyRejected",
+                "elementType": "number",
+                "displayLabelID": "RTV",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "qtyRejected",
+            },
+            {
+                "id": "qtyRejectedChanged",
+                "elementType": "number",
+                "displayLabelID": "RTV_QUANTITY_CHANGED",
+                "isVisible": true,
+                "isReadOnly": this.fieldReadOnly || this.domain.riPwAdmin.allowRtv != 'T',
+                "dataSourceName": "quantities",
+                "bindValue": "qtyRejectedChanged",
+                "ngBlurEventName": "updateNewRejectedQuantity",
+                "defaultValue": 0
+            },
+            {
+                "id": "qtyRejectedNew",
+                "elementType": "number",
+                "displayLabelID": "RTV_QUANTITY_NEW",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "quantities",
+                "bindValue": "qtyRejectedNew",
+                "defaultValue": 0
+            },
+            {
+                "id": "qtyMrb",
+                "elementType": "number",
+                "displayLabelID": "NCR",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "qtyMrb",
+            },
+            {
+                "id": "qtyMrbChanged",
+                "elementType": "number",
+                "displayLabelID": "NCR_QUANTITY_CHANGED",
+                "isVisible": true,
+                "isReadOnly": this.fieldReadOnly || this.domain.riPwAdmin.allowNcr != 'T',
+                "dataSourceName": "quantities",
+                "bindValue": "qtyMrbChanged",
+                "ngBlurEventName": "updateNewMrbQuantity",
+                "defaultValue": 0
+            },
+            {
+                "id": "qtyMrbNew",
+                "elementType": "number",
+                "displayLabelID": "NCR_QUANTITY_NEW",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "quantities",
+                "bindValue": "qtyMrbNew",
+                "defaultValue": 0
+            },
+            {
+                "id": "qtyScrap",
+                "elementType": "number",
+                "displayLabelID": "SCRAPPED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "qtyScrap",
+            },
+            {
+                "id": "qtyScrapChanged",
+                "elementType": "number",
+                "displayLabelID": "SCRAPPED_QUANTITY_CHANGED",
+                "isVisible": true,
+                "isReadOnly": this.fieldReadOnly || this.domain.riPwAdmin.allowScrap != 'T',
+                "dataSourceName": "quantities",
+                "bindValue": "qtyScrapChanged",
+                "ngBlurEventName": "updateNewScrapQuantity",
+                "defaultValue": 0
+            },
+            {
+                "id": "qtyScrapNew",
+                "elementType": "number",
+                "displayLabelID": "SCRAPPED_QUANTITY_NEW",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "quantities",
+                "bindValue": "qtyScrapNew",
+                "defaultValue": 0
+            },
+            {
+                "id": "qtyDestroyed",
+                "elementType": "number",
+                "displayLabelID": "DESTROYED_IN_TEST",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "qtyDestroyed",
+            },
+            {
+                "id": "qtyDestroyedChanged",
+                "elementType": "number",
+                "displayLabelID": "DESTROYED_IN_TEST_QUANTITY_CHANGED",
+                "isVisible": true,
+                "isReadOnly": this.fieldReadOnly || this.domain.riPwAdmin.allowDestroy != 'T',
+                "dataSourceName": "quantities",
+                "bindValue": "qtyDestroyedChanged",
+                "ngBlurEventName": "updateNewDestroyedQuantity",
+                "defaultValue": 0
+            },
+            {
+                "id": "qtyDestroyedNew",
+                "elementType": "number",
+                "displayLabelID": "DESTROYED_IN_TEST_QUANTITY_NEW",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "quantities",
+                "bindValue": "qtyDestroyedNew",
+                "defaultValue": 0
+            },
+            {
+                "id": "qtyStocked",
+                "elementType": "number",
+                "displayLabelID": "STOCKED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "qtyStocked",
+                "defaultValue": 0
+            },
+        ];
+        this.criticalView = [{
+                "id": "dateInsp",
+                "elementType": "date",
+                "displayLabelID": "DATE_INSP_STARTED",
+                "isVisible": true,
+                "isReadOnly": this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "dateInsp",
+                "ngChangeEventName": "valueChanged",
+            }, {
+                "id": "dateCompleted",
+                "elementType": "input",
+                "displayLabelID": "DATE_INSP_COMPLETE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "dateCompleted",
+                "ngChangeEventName": "valueChanged",
+            }, {
+                "id": "inspBy",
+                "elementType": "input",
+                "displayLabelID": "INSPECTED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "inspBy",
+                "isDrilldown": true,
+                "drilldownClickEventName": "drilldownInspectedBy",
+                "ngChangeEventName": "valueChanged",
+            }, {
+                "id": "country",
+                "elementType": "input",
+                "displayLabelID": "COUNTRY_OF_ORIGIN",
+                "isVisible": true,
+                "isReadOnly": this.fieldReadOnly,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "country",
+                "ngChangeEventName": "valueChanged",
+            }, {
+                "id": "countryOfMelt",
+                "elementType": "input",
+                "displayLabelID": "COUNTRY_OF_MELT",
+                "isVisible": true,
+                "isReadOnly": this.fieldReadOnly,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "countryOfMelt",
+                "ngChangeEventName": "valueChanged",
+            }, {
+                "id": "additionalChanges",
+                "elementType": "input",
+                "displayLabelID": "ADDITIONAL_CHANGES",
+                "isVisible": true,
+                "isReadOnly": this.fieldReadOnly,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "bindValue": "additionalChanges",
+                "ngChangeEventName": "valueChanged",
+            },
+        ];
+    }
+
+    // change events for quantity view
+
+    updateNewAcceptedQuantity() {
+        this.updateNewQuantity('qtyAccepted', 'qtyAcceptedChanged', 'qtyAcceptedNew');
+    }
+
+    updateNewRejectedQuantity() {
+        this.updateNewQuantity('qtyRejected', 'qtyRejectedChanged', 'qtyRejectedNew');
+    }
+
+    updateNewMrbQuantity() {
+        this.updateNewQuantity('qtyMrb', 'qtyMrbChanged', 'qtyMrbNew');
+    }
+
+    updateNewScrapQuantity() {
+        this.updateNewQuantity('qtyScrap', 'qtyScrapChanged', 'qtyScrapNew');
+    }
+
+    updateNewDestroyedQuantity() {
+        this.updateNewQuantity('qtyDestroyed', 'qtyDestroyedChanged', 'qtyDestroyedNew');
+    }
+
+    updateNewQuantity(current, change, newQty) {
+        if (this.warningModalOpened) {
+            return;
+        }
+        if (!Number.isInteger(this.quantities[change])) {
+            this.quantities[change] = 0;
+            this.quantities[newQty] = 0;
+        } else if ((this.domain.modifiedRiIdentRec.riRecord[current] + this.quantities[change]) < 0) {
+            this.warningModalOpened = true;
+            this.showWarningMessages("NEW_LESS_THEN_ZERO").then(()=>{
+                this.warningModalOpened = false;
+            });
+            this.quantities[change] = this.previousQuantity[change];
+        } else if (this.currentSetQuantity() <= this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
+            this.quantities[newQty] = parseFloat(this.quantities[change]) + parseFloat(this.domain.modifiedRiIdentRec.riRecord[current]);
+            this.previousQuantity[change] = parseFloat(this.quantities[change]);
+        } else {
+            this.warningModalOpened = true;
+            this.showWarningMessages("NEW_GREATER_THAN_OPEN").then(()=>{
+                this.warningModalOpened = false;
+            });
+            this.quantities[change] = this.previousQuantity[change];
+        }
+        this.calculateOpenQuantity();
+        this.domain.setFlagChange(true);
+    }
+
+    currentSetQuantity() {
+        return (parseFloat(this.quantities.qtyAcceptedChanged)
+            + parseFloat(this.quantities.qtyRejectedChanged)
+            + parseFloat(this.quantities.qtyMrbChanged)
+            + parseFloat(this.quantities.qtyScrapChanged)
+            + parseFloat(this.quantities.qtyDestroyedChanged));
+    }
+
+    calculateOpenQuantity() {
+        let totRem = this.currentSetQuantity();
+        this.quantities.qtyOpenNew = parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyOpen) - totRem;
+        this.quantities.qtyOpenChanged = this.quantities.qtyOpenNew - parseFloat(this.domain.modifiedRiIdentRec.riRecord.qtyOpen);
+    }
+
+    acceptAllOpenComplete() {
+        this.domain.modifiedRiIdentRec.riRecord.qtyAcceptedNew += this.domain.modifiedRiIdentRec.riRecord.qtyOpenNew;
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpenNew = 0;
+        this.inspectionComplete();
+    }
+
 }
 
 export default NonTraceableResultController;

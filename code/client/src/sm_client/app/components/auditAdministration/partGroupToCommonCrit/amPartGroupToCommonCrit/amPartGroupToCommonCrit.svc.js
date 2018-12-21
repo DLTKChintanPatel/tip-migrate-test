@@ -1,4 +1,4 @@
-// LINT_TAG 63DE8EA75318FBF436A6D322ACC18EC9E0FA0E29A673849DA7180F0BD8632DBB
+// LINT_TAG C1BE69314BCA15B88DE450BDB41F45D675635B91913B9FC29CEC344EC1FB2F8
 'use strict';
 import $log from 'hlog';
 
@@ -36,6 +36,18 @@ class AmPartGroupToCommonCritService
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+                dataType: 'date',
+                format: 'M/d/yyyy'
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
             }
         ];
         return columns

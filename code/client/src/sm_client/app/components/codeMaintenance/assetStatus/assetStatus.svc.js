@@ -1,19 +1,20 @@
-// LINT_TAG 67C241FE3BC53B5EAE36A761102E3FEDD319715217A777DEAA0F0B2526905AFD
+// LINT_TAG 82D77504B842842108D272CE56603A5182E0F9CD58D81E685580A07829D56717
 'use strict';
 
 class AssetStatusService {
-    constructor ( dataService ) {
+    constructor(dataService) {
         this.dataService = dataService;
     }
 
-    static factory ( dataService ) {
+    static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new AssetStatusService( dataService );
-    
-    
+        return new AssetStatusService(dataService);
     }
-    
+
+    getAssetStatus(params) {
+        return this.dataService.getAssetStatus(params).then(result => result.data);
+    }
 }
 
-AssetStatusService.factory.$inject = [ 'dataService' ];
+AssetStatusService.factory.$inject = ['dataService'];
 export default AssetStatusService;

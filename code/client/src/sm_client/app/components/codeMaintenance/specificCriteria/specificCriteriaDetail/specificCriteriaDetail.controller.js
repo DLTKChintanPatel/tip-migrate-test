@@ -1,9 +1,10 @@
-// LINT_TAG 6BB0111F749355DA1C831F144158291B7830507D8CEAE1236576E3963BEA6FF9
+// LINT_TAG A63277D0B8F90C9B1BE211F8D6E6D1DCBEC52457918B5D716707121A6E09B01C
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
 import GridController from '../../../grid/grid.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -20,7 +21,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
         this.$state = $state
-
+        this.gdtPrimaryList = ["~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";" ,"[", "]", "\\"];
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -89,14 +90,14 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.specificcriteriadomain.createNewDisable = false
         this.specificcriteriadomain.deleteDisable = false
 
-        $('#instructionsMemo').on("DOMSubtreeModified",function(){
-            console.log("DOMSubtreeModified: instructionsMemo")
-            if(!self.dataLoading){
-                self.critRecord.isInstTextRevised = 'T';
-                self.critRecord.instText = $( "#instructionsMemo" ).html();
-                self.dataChanged();
-            }
-        } );
+        // $('#instructionsMemo').on("DOMSubtreeModified",function(){
+        //     console.log("DOMSubtreeModified: instructionsMemo")
+        //     if(!self.dataLoading){
+        //         self.critRecord.isInstTextRevised = 'T';
+        //         self.critRecord.instText = $( "#instructionsMemo" ).html();
+        //         self.dataChanged();
+        //     }
+        // } );
 
         $('#frequency').on('input', function () {
             var value = $(this).val();
@@ -210,7 +211,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.loadInstructionMemoText();
             }
             else{
-                $("#instructionsMemo").html(this.critRecord.instText);
+               // $("#instructionsMemo").html(this.critRecord.instText);
             }
             this.updateHeaderInfo(this.critRecord)
         }
@@ -538,18 +539,20 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.instructionMemoText = data.memoHtml;
                             this.dataLoading = true;
-                            $("#instructionsMemo").html(this.instructionMemoText);
-                            this.critRecord.instText = this.instructionMemoText
+                            this.critRecord.instText = this.instructionMemoText;
+                            //$("#instructionsMemo").html(this.instructionMemoText);
                         }
                         else{
-                            $("#instructionsMemo").html("");
+                            this.critRecord.instText = "";
+                            //$("#instructionsMemo").html("");
                         }
                         this.dataLoading = false;
                         deferred.resolve();
                     });
             }
             else{
-                $("#instructionsMemo").html("");
+                this.critRecord.instText = "";
+                //$("#instructionsMemo").html("");
                 deferred.resolve();
             }
 
@@ -717,7 +720,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if(isFromCopyHeader){
             this.copyHeaderFromCurrentRecord();
         }
-        $( "#instructionsMemo" ).html( "" );
+        //$( "#instructionsMemo" ).html( "" );
+        this.critRecord.instText = "";
         this.emptyDescriptionFields();
         this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
@@ -960,6 +964,32 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             partNumber = (this.workinstructiondomain.workInstructions.header && this.workinstructiondomain.workInstructions.header.partNumber)?  this.workinstructiondomain.workInstructions.header.partNumber : partNumber;
         }
         return partNumber;
+    }
+
+    instTextEdited(){
+        this.critRecord.isInstTextRevised = 'T';
+        this.dataChanged();
+    }
+
+    toggleSpcCriteria(){
+        angular.element("#specCriteriaSpcCritModal").modal("show");
+    }
+
+    createSpcCriteria(){
+        this.critRecord.spcCritSn = -1;
+        this.dataChanged();
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownSn": fieldData,
+                "drilldownValue": "SPEC",
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
+            };
+            showInfoDrilldown(this, caption, params)
+        }
     }
 
 }

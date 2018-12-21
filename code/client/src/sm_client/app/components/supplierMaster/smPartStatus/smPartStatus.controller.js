@@ -1,3 +1,4 @@
+// LINT_TAG 928ED7FFE92A742DFA4CC89D57FABB565A6AF4F6E02105B2C3B53AD5121F413F
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -154,14 +155,24 @@ class SmPartStatusController extends SupplierMasterController {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'supplierStatus') {
                     col.lookup = {
-                        dataSource: self1.supplierStatusList,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self1.supplierStatusList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'supplierStatus',
                         displayExpr: 'supplierStatus'
                     }
                 }
                 if (col.dataField === 'hostOrganization') {
                     col.lookup = {
-                        dataSource: self1.hostOrganizationList,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self1.hostOrganizationList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'name',
                         displayExpr: 'name'
                     }
@@ -472,7 +483,7 @@ class SmPartStatusController extends SupplierMasterController {
                     // this.domain.setCAList(this.caListGridData);
                 }
             });
-    };
+    }
 
     setDomainData(result) {
         this.smRecords = result;
@@ -703,7 +714,6 @@ class SmPartStatusController extends SupplierMasterController {
 
     insertRow(){
         if(this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T'){
-            angular.element('#partNumberQuery').modal('show');
             openPartNumberFindForm(this);         
         }else{
             this.clickAdd();

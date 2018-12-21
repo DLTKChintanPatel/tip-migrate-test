@@ -1,4 +1,4 @@
-// LINT_TAG 4B2C7DC58ADE517BD86CEA453E3AFCA4619A31683AEEFD10B0C409E9B432C7A8
+// LINT_TAG 59D2669BCF6CED0C63D13E82457900C17B28A663A3B69021A916720CFA4CDA1F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -902,6 +902,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.lookUpUIElementById.canumber.showSearch = !this.lookUpUIElementById.canumber.isReadOnly;
                     this.lookUpUIElementById.canumber.showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked;
                 }
+                if(this.ncType.activateTaskPlanningDis == 'F'){
+                    this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
+                }
         
                 switch (this.ncRecord.ncStatus) {
                     case "NEW":
@@ -910,6 +913,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.setElementState("disposition", "F", "O", this.ncType.fillDisNew, this.ncType.editDispOnCreateTab);
                         this.setElementState("processCode", "F", "O", this.ncType.fillPcNew, this.ncType.editProcessOnCreateTab);
                         this.setElementState("defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocNew, this.ncType.editDefectLocOnCreateTab);
+                        this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
                         break;
                     case "SPR":
                         this.setElementState("causeCode", "F", "O", this.ncType.fillCcSpr, this.ncType.editCauseOnCreateTab);
@@ -1684,7 +1688,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "processCode":                '',
                 "isPopupRevised":             'F',
                 "isAttachmentRevised":        'F',
-                "detailTaskPlanReq":          this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
+                "detailTaskPlanReq":          ((this.ncType.activatePre == 'T')) ? this.ncType.activateTaskPlanningDis : 'F',
                 "isLetterDeleted":            'F',
                 "referenceDesignator":        null,
                 "investigationMtsn":          0,
@@ -1893,7 +1897,7 @@ class ncDiscrepancyController extends NonconformanceController {
             if (this.ncData.nclines[lineIndex].isTextRevised !== 'T') {
                 let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
 
-                if ( memoText != null ) {
+                if ( this.ncData.nclines[lineIndex].nclineMtsn !== 0 && memoText != null ) {
                     this.ncData.nclines[lineIndex].ncDesc = memoText;
                     deferred.resolve( [] );
                 } else {
@@ -1915,10 +1919,15 @@ class ncDiscrepancyController extends NonconformanceController {
                     // } else {
                     //     this.ncData.nclines[lineIndex].ncDesc = '';
                     // }
+                }else{
+                    this.ncData.nclines[lineIndex].ncDesc = '';
                 }
                 deferred.resolve( [] );
             }
         } else {
+            if ( this.ncData.nclines[lineIndex].nclineMtsn == 0 ) {
+                this.ncData.nclines[lineIndex].ncDesc = '';
+            }
             deferred.resolve( [] );
         }
 
@@ -2616,7 +2625,6 @@ class ncDiscrepancyController extends NonconformanceController {
     // Part Number tab
 
     insertPartNumber () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

@@ -1,33 +1,28 @@
-// LINT_TAG EB7BF6D3B2FDDAAE0BB49DA0D7801EB24E4D8A1D3B1331870139976CFDAA9BDD
+// LINT_TAG 9231AD1078A1E4773B3D3AD426A35076491CD31498A89F4CE945F702FD5F45D4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import keyWordComponent from './keyWord.component';
+import keywordComponent from './keyword.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import keyWordService from './keyWord.svc';
-import keyWordQuery from './keyWordQuery/keyWordQuery';
-import keyWordList from './keyWordList/keyWordList';
-import keyWordDomain from './keyWord.domain';
-
+import keywordQuery from './keywordQuery/keywordQuery';
+import keywordList from './keywordList/keywordList';
+import keywordFormView from './keywordFormView/keywordFormView';
+import keywordService from './keyword.svc';
+import keywordDomain from './keyword.domain';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 import 'angular-ui-sortable';
 
-let keyWord = angular.module('app.keyword', [
+let keyword = angular.module('app.keyword', [
     'ui.router',
     'ui.bootstrap',
-    keyWordQuery.name,
-    keyWordList.name,
-    // keyWordFormView.name,
-    // ncLoginIdRelation.name,
-    // amLoginIdRelation.name,
-    // caLoginIdRelation.name,
-    // chLoginIdRelation.name,
-    // dmLoginIdRelation.name,
-    // tmLoginIdRelation.name,
-    // apprGrpRelationOverview.name
+    keywordQuery.name,
+    keywordList.name,
+    keywordFormView.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -39,7 +34,7 @@ let keyWord = angular.module('app.keyword', [
                 template: '<keyword></keyword>'
             });
     })
-.directive('keyword', keyWordComponent)
-.factory('keyworddomain', keyWordDomain.factory)
-.factory('keywordservice', keyWordService.factory);
-export default keyWord;
+.directive('keyword', keywordComponent)
+.factory('keywordDomain', keywordDomain.factory)
+.factory('keywordService', keywordService.factory)
+export default keyword;

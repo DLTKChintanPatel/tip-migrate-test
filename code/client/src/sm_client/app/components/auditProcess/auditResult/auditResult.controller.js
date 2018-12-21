@@ -1,4 +1,4 @@
-// LINT_TAG CBE9DE821577DF65103D6F6ABDE39461DFC0E6443A353698ADA7072FF256AB0D
+// LINT_TAG D88811E61972689C4C2ECFF8B2B850F860ADCE6E72AC447C4AA672291452F3CB
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -9,7 +9,7 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class AuditResultController extends AuditProcessController {
-    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout) {
+    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain) {
         super('auditResult', dataService, auditprocessdomain, auditResultService, $state, $stateParams, $q, $scope, $timeout);
 
         this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
@@ -34,6 +34,17 @@ class AuditResultController extends AuditProcessController {
         this.dataChanged = false
         this.$scope = $scope;
         this.$compile = $compile;
+        this.uiDataSource = {};
+
+        if (this.$state.current.name.includes('amtypeuiconfig')) {
+            //this.domain.clear();
+            this.domain.isFromUIConfiguration = true;
+            this.amTypeDomain = amTypeDomain;
+            this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
+            this.uiDataSource = this.amTypeDomain.currentSelectedRecord;
+            this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().auditTypeRev);
+        }
+
         this.loadDataBasedOnPreviousState()
         if (this.vari) {
             this.activate(self);
@@ -57,7 +68,7 @@ class AuditResultController extends AuditProcessController {
 
         this.instructionText = "Describe Instruction";
         this.placeholderText = "Placeholder Text";
-        this.uiDataSource = {};
+        
 
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
 
@@ -213,14 +224,24 @@ class AuditResultController extends AuditProcessController {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'amResult.pfCode') {
                     col.lookup = {
-                        dataSource: self1.auditCriteriaAndDetails.passFailCodesListDTO,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self1.auditCriteriaAndDetails.passFailCodesListDTO
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'pfCode',
                         displayExpr: 'pfCode'
                     }
                 }
                 if (col.dataField === 'amResult.operationStatus') {
                     col.lookup = {
-                        dataSource: self1.auditCriteriaAndDetails.gOperationStatusList,
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self1.auditCriteriaAndDetails.gOperationStatusList
+                            };
+                            return dataSourceConfiguration;
+                        },
                         valueExpr: 'statusCode',
                         displayExpr: 'statusCode'
                     }

@@ -1,4 +1,4 @@
-// LINT_TAG ED72DAE00CAFC54DD540B215BC156E53737C16B9C3784D183E81ADEA61853B13
+// LINT_TAG D91095BE4C6F8A1F99B8ACCC3EED1F177606B9DEFB8898CC489620315B3457FC
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -51,7 +51,8 @@ class AmCommonCriteriaQueryController extends AmCommonCriteriaController {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "commonCritCode": this.amcommoncriteriadomain.query.critCode || "",
-            "description": this.amcommoncriteriadomain.query.critDesc || ""
+            "description": this.amcommoncriteriadomain.query.critDesc || "",
+            "rStatus": this.amcommoncriteriadomain.query.active ? 'A' : 'I'
         };
         this.amCommonCriteriaService.getAmCommonCriteriaList( params ).then( data => {
             if ( data.message ) {
@@ -74,7 +75,8 @@ class AmCommonCriteriaQueryController extends AmCommonCriteriaController {
         this.amcommoncriteriadomain.query = {
             "critCode":          "",
             "description":        "",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "active" : true,
         };
         // this.amcommoncriteriadomain.clear();
     }

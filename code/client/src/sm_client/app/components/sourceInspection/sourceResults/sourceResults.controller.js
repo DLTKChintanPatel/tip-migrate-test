@@ -1,4 +1,4 @@
-// LINT_TAG DAEE218D788C0BE731BB8E79F9705E5DE950D678EAFEA1B6FAD52E879A4B98D5
+// LINT_TAG 3ED692F70E140453A955ADCB8B653329BD964E0CA832B2D5BEEB8FAF1522EEA0
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1867,7 +1867,12 @@ class SourceResultsController extends SourceInspectionController {
               $.each(columns, function (index, col) {
                     if (col.dataField === 'defectCode') {
                         col.lookup = {
-                            dataSource: self.defectCodes,
+                            dataSource: function (options) {
+                                var dataSourceConfiguration = {
+                                    store: self.defectCodes
+                                };
+                                return dataSourceConfiguration;
+                            },
                             valueExpr: 'defectCode',
                             displayExpr: 'defectCode'
                         }
@@ -1892,7 +1897,12 @@ class SourceResultsController extends SourceInspectionController {
                     }
                     if (col.dataField === 'operationStatus') {
                         col.lookup = {
-                            dataSource: self.operationStatus,
+                            dataSource: function (options) {
+                                var dataSourceConfiguration = {
+                                    store: self.operationStatus
+                                };
+                                return dataSourceConfiguration;
+                            },
                             valueExpr: 'statusCode',
                             displayExpr: 'statusCode'
                         }
@@ -2369,10 +2379,10 @@ class SourceResultsController extends SourceInspectionController {
 
     notifyUser(){
         this.errorMessage = this.vari[0].CONTACT_ADMINISTRATION;
-        if(this.siConfigData.dfltContact1 != ""){
+        if(this.siConfigData.dfltContact1){
             this.errorMessage = this.siConfigData.dfltContact1;
         }
-        if(this.siConfigData.dfltContact2 != ""){
+        if(this.siConfigData.dfltContact2){
             this.errorMessage = this.errorMessage + this.siConfigData.dfltContact2;
                     
         }

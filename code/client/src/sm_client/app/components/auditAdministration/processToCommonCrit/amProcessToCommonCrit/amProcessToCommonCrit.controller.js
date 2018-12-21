@@ -1,4 +1,4 @@
-// LINT_TAG 5D64A7406C22B0D180951910ED1F4247943663DC70D07BE3DBCE341D0D5C5CB2
+// LINT_TAG 54965B2E7A4E4338B64C18BC6D1C1260D55696F856DEA8503C68C5CD675A8707
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditD
 import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class AmProcessToCommonCritController extends ProcessToCommonRelation {
-    constructor(amProcessToCommonCritService, dataService, $state, amprocesstocommonrelationdomain, $stateParams, $q, $scope, $compile) {
+    constructor(amProcessToCommonCritService, dataService, $state, amprocesstocommonrelationdomain, $stateParams, $q, $scope, $compile, messageDialogBoxService) {
         super('amProcessToCommonCrit', dataService, amprocesstocommonrelationdomain, amProcessToCommonCritService, $state, $stateParams, $q, $scope);
         // super.activate();
         this.$compile = $compile;
@@ -19,21 +19,37 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
         this.isScreenReadOnly = false;
         this.amProcessToCommonCritService = amProcessToCommonCritService;
         this.domain = amprocesstocommonrelationdomain;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         if(this.userData.menuAccessMap.AMfrmAmProcToCrit389.accessType == "V"){
             this.isScreenReadOnly = true
         }
-        this.amProcessToCommonCritListGridConfig = this.getProcessToCommonCritGridConfig();
         this.amProcessToCommonCritListGridData = [];
         this.commonCritListGridData = [];
         this.relatedCriteriaCodeList = [];
+        
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.amProcessToCommonCritListGridData.slice(),
+            paginate: false
+        });  
+
+        this.amProcessToCommonCritListGridConfig = this.getProcessToCommonCritGridConfig();
+        this.relationDataEdited = false;
         this.gridcanupdate = !this.isScreenReadOnly;
+
         this.loadCommonCritList();
         var self = this;
         $scope.$on('PROCESS_CHANGED',function(event,arg){
             self.loadCommonCritList();
          });
 
+    }
+
+    refreshMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.amProcessToCommonCritListGridData.slice(),
+            paginate: false
+        }); 
     }
 
     getActiveInactiveCriterias(){
@@ -59,6 +75,12 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
                 else{
                     this.amProcessToCommonCritListGridData = data.processCodesToCommonCritList
                     this.originalGridData = angular.copy(this.amProcessToCommonCritListGridData);
+                    this.refreshMapSource();
+                    this.relationDataEdited = false;
+                    if (this.amProcessToCommonCritListGridData.length) {
+                        this.currentSelectedRecord = this.amProcessToCommonCritListGridData[0];
+                        this.changeSelectedRow();
+                    }
                 }
             })
         }
@@ -83,16 +105,41 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
             $log.info('onContentReady', e);
             superOnContentReady(e); 
             let dataGrid = getGridInstance(this.amProcessToCommonCritListGridContainer);
+            
+            let lastSelectedRow = self.currentSelectedRecord;
             let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
+            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes(0);
+            } else if (lastSelectedRow) {
+                this.changeSelectedRow();
             }
+
             if(!this.isScreenReadOnly){
                 this.initDragging(e.element, this);
+            }
+            let filter =  dataGrid.getCombinedFilter();
+            let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+            this.mapSource.filter(filter ? filter: null);
+            this.mapSource.sort(sortOptions ? sortOptions:null);
+            this.domain.processCritList = this.mapSource.store()._array;
+            // dataGrid.filter(filter);
+            let self_ = this
+            if (filter || sortOptions){
+                this.mapSource.load()
+                .done(function (items) {
+                    $log.info('My filtered datasource', items);
+                    
+                    self_.domain.processCritList= items;
+                });
             }
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
+            if (!this.currentSelectedRecord) {
+                this.currentSelectedRecord = e.selectedRowsData[0];
+            } else if (this.relationDataEdited) {
+                this.changeSelectedRow();
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -125,6 +172,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
                 }
             });
         };
+
         return gridConfig;   
     }
 
@@ -158,18 +206,27 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
                 targetSequence = targetRowKey.critCodeOrder;
                 var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
                 var moveTo = angular.copy(self.amCommonCritListGridData[targetIndex]);
+                const changedCriterias = [];
                 for (var dataIndex = 0; dataIndex < self.amCommonCritListGridData.length; dataIndex++) {
                     if ((self.amCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (self.amCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
                         self.amCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
+                        changedCriterias.push(self.amCommonCritListGridData[dataIndex]);
                     }
                 }
                 self.amCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
                 self.amCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
+                changedCriterias.push(self.amCommonCritListGridData[targetIndex]);
+                changedCriterias.push(self.amCommonCritListGridData[draggingIndex]);
                 $gridElement.dxDataGrid("instance").refresh();
                 $gridElement.dxDataGrid("instance").repaint();
-                self.saveProcessToCommonCritData()
+                self.saveProcessToCommonCritList(changedCriterias)
             }
         });
+    }
+    
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.amProcessToCommonCritListGridContainer);
+        dataGrid.selectRows(this.currentSelectedRecord, false);
     }
 
     openCommonCritQueryModal(){
@@ -208,7 +265,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
             const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
 
             if (hasDuplicate) {
-                this.warningMessage = DUPLICATE_CRITERIA_EXISTS;
+                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                 angular.element('#processCodeCritWarningModal').modal('show');
             } else if(!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
@@ -218,9 +275,8 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
                 this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
                 this.locationGridKey.rStatus = 'A';
                 this.locationGridKey.processCode = this.domain.getCurrentProcessCodeData().processCode;
-                this.relationDataEdited = true;
-                this.relationNewRecord = true;
             } else {
+                const newCriterias = [];
                 for(let i=0;i<selectedCriterias.length ; i++){
                     let criteriaObj ={
                         critCode: selectedCriterias[i].critCode,
@@ -231,18 +287,22 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
                         processCode: this.domain.getCurrentProcessCodeData().processCode,
                         rStatus: "A"
                     }
-                    this.amProcessToCommonCritListGridData.push(criteriaObj)
+                    newCriterias.push(criteriaObj)
                 }
 
-                this.saveProcessToCommonCritData();
+                this.saveProcessToCommonCritList(newCriterias);
             }
         }
     }
 
     saveProcessToCommonCritData(){
+        this.saveProcessToCommonCritList([this.currentSelectedRecord]);
+    }
+
+    saveProcessToCommonCritList(criteriaList){
         if(this.amProcessToCommonCritListGridData && this.amProcessToCommonCritListGridData.length >0){
             let params = {
-                auditProcessCodeToCommonCritList: this.amProcessToCommonCritListGridData,
+                auditProcessCodeToCommonCritList: criteriaList,
                 processCode: this.domain.getCurrentProcessCodeData().processCode,
                 businessUnit: this.userData.businessUnit,
                 parentBusinessUnit: this.userData.masterBusinessUnit,
@@ -301,6 +361,16 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
         }
     }
 
+    openDeleteConfirmationModal() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deactivateProcessToCommonCritData();
+                }
+            });
+    }
+
     deactivateProcessToCommonCritData(){
         let dataGrid = getGridInstance(this.amProcessToCommonCritListGridContainer);
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
@@ -341,13 +411,22 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
         }
 
         this.amProcessToCommonCritListGridData.push(newProcessToCommonCrit);
-        const newRowIndex = this.amProcessToCommonCritListGridData.length - 1;
-        const dataGrid = getGridInstance(this.amProcessToCommonCritListGridContainer);
-        dataGrid.selectRowsByIndexes(newRowIndex);
+        this.refreshMapSource();
+        this.currentSelectedRecord = newProcessToCommonCrit;
+        this.changeSelectedRow();
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
     }
 
     rowCancelChanges() {
-        this.amProcessToCommonCritListGridData = this.originalGridData;
+        this.amProcessToCommonCritListGridData = angular.copy(this.originalGridData);
+        this.relationDataEdited = false;
+        this.refreshMapSource();
+
+        if (this.amProcessToCommonCritListGridData.length) {
+            this.currentSelectedRecord = this.amProcessToCommonCritListGridData[0];
+            this.changeSelectedRow();
+        }
     }
 
 }

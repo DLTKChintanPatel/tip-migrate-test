@@ -1,4 +1,4 @@
-// LINT_TAG 3C43BBA15F6706A68C42D1E5094643B115C44B9E448B0AB979BFB264623790E0
+// LINT_TAG 33DCE1C3BECE0E6F11BC43ABD5307EF71B499263907B2B099626427EADE516C9
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -16,7 +16,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.initAttachmentBars();
         this.initializeVariables();
         this.getSnSetUp ();
-        this.getEditorConfig();
         let self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -61,24 +60,24 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     getEditorConfig() {
-        // this.updateSpecificInstructionText = (e) => {
-        //     if(this.memoTextLoading) {
-        //         this.memoTextLoading = false;
-        //     } else {
-        //         this.domain.dataModified();
-        //         this.isSpecificInstructionCommentUpdated = true;
-        //     }
-        // }
-
-        this.editorConfig = this.getDefaultHtmlEditorConfig();
-        this.editorConfig.height = 350;
+        let self = this; 
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
         // editorConfig.readOnly = 'vm.screenIsViewOnly';
-        // this.editorConfig.value = this.specificInstructionRecord.specificInstruction;
-        this.editorConfig.bindingOptions = {
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateSpecificInstructionText();
+                }
+            });
+        }
+        editorConfig.bindingOptions = {
             value: 'vm.specificInstructionRecord.specificInstruction'
         }
-        this.editorConfig.onValueChanged = this.updateSpecificInstructionText;
-        this.editorConfig;
+        return editorConfig;
     }
 
     reactivateSpecificInstruction () {
@@ -383,12 +382,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         self.isSpecificInstructionCommentUpdated = false;
                         //$( "#specificInstructionsText" ).html( data.memoHtml );
                         self.specificInstructionRecord.specificInstruction = data.memoHtml;
-                        self.memoTextLoading = true;
                     } );
             } else {
                 //$( "#specificInstructionsText" ).html("");
                 self.specificInstructionRecord.specificInstruction = '';
-                self.memoTextLoading = true;
             }
         }
     }
@@ -396,7 +393,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     updateSpecificInstructionText () {
         this.domain.dataModified();
         this.isSpecificInstructionCommentUpdated = true;
-        //console.log( this.specificInstructionRecord.specificInstruction );
+        console.log( this.specificInstructionRecord.specificInstruction );
     }
 
     saveData () {

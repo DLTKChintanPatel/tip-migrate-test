@@ -1,4 +1,4 @@
-// LINT_TAG 66839559539131670F74A4429315C4AE769E7E01864375A869614D461752FD76
+// LINT_TAG 1F89E19A6B90ADACAEE7CB4AEE567B0E63D23FC3AB66F3F5D7FB27CD1F6C4FCE
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -43,6 +43,27 @@ import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
 import assetStatus from './assetStatus/assetStatus';
+import keyword from './keyword/keyword';
+//import dmTaskCode from './dmTaskCode/dmTaskCode';
+
+// import assetStatus from './assetStatus/assetStatus';
+// import assetstatusQuery from './assetStatus/assetStatusQuery';
+import assetCategory from './assetCategory/assetCategory';
+import assetClassification from './assetClassification/assetClassification';
+import assetCriticalitycode from './assetCriticalitycode/assetCriticalitycode';
+import assetLimitation from './assetLimitation/assetLimitation';
+import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
+import federalSupplyCode from './federalSupplyCode/federalSupplyCode';
+import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
+import intervalType from './intervalType/intervalType';
+import procedureCode from './procedureCode/procedureCode';
+import stockRoom from './stockRoom/stockRoom';
+import stockRoomLocation from  './stockRoomLocation/stockRoomLocation';
+import repair from './repair/repair';
+import action from './action/action';
+import findingCode from './findingCode/findingCode';
+import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
+import machineCode from './machineCode/machineCode';
 import 'angular-ui-sortable';
 
 
@@ -82,8 +103,25 @@ let codemaintenance = angular.module('app.codemaintenance', [
         locationCode.name,
         partGroup.name,
         exportLicense.name,
-        assetStatus.name
-        
+        assetStatus.name,
+        keyword.name,
+        assetCategory.name,
+        assetClassification.name,
+        assetCriticalitycode.name,
+        assetLimitation.name,
+        federalSupplyClassification.name,
+        federalSupplyCode.name,
+        industrialSecurityClassification.name,
+        intervalType.name,
+        procedureCode.name,
+        stockRoom.name,
+        stockRoomLocation.name,
+        repair.name,
+        action.name,
+        findingCode.name,
+        partCriticalityCode.name,
+        machineCode.name
+        //dmTaskCode.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

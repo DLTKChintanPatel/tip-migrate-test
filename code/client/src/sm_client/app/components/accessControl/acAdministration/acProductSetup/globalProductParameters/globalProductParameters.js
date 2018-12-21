@@ -1,4 +1,4 @@
-// LINT_TAG 3C8C359FC0E2641FFB1AC972EC34599E3BDB695B5D581466C17AD764F5F5E373
+// LINT_TAG D036762F6ACFB51151826845A00A9B8A0A8A0BDE3F4D339851EDB483050D03FF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -26,9 +26,6 @@ let globalProductParameters = angular.module( 'app.globalproductparameters', [
             .state( 'app.accesscontrol.globalproductparameters', {
                 "abstract": true,
                 "url":      '/globalproductparameters',
-                params: {
-                    accessType: null,
-                },
                 "template": '<globalproductparameters></globalproductparameters>'
             } );
     } )

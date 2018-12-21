@@ -1,4 +1,4 @@
-// LINT_TAG FE9EADD04F8CFC7BF040616A999061CD0906C2213B3E4A8A10CEB9A76B40BF22
+// LINT_TAG 6CD9E8036C626503E5720E8C0C6C7270F2FBF74FD8DCEA2BA64B49E26AAA0BFB
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -29,6 +29,7 @@ class DataSegmentQueryController extends DataSegmentController {
     initializeVariables(){
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.segmentName = "";
+        this.segmentType = "";
         this.appliesToOperation = undefined;
         this.appliesToNc = undefined;
         this.appliesToRi = undefined;

@@ -1,4 +1,4 @@
-// LINT_TAG 768C4797F9C225FAAE8AF95EA14970EBE4C42C98C74D4AE595408F24864A19A4
+// LINT_TAG 8F3F707F36A3ADC60AA8055A98EF89843BFC4B190509DF59BB43E16E49EDCABC
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -27,8 +27,8 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
         });
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.record.securityGroup && self.record.securityGroup != ""){
-                self.saveSecurityGroup(self.record);
+            if(self.domain.currentSelectedRecord.securityGroup && self.domain.currentSelectedRecord.securityGroup != ""){
+                self.saveSecurityGroup(self.domain.currentSelectedRecord);
             }else{
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -51,8 +51,8 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
         this.domain.currentSelectedRecord = {
             securityGroup: "",
             securityDesc: "",
-            itarAllowFindPartForm: "F",
-            itarAllowFindProcessForm: "F",
+            itarAllowFindPartForm: "T",
+            itarAllowFindProcessForm: "T",
             allowDashboardConfig: "F",
             allowProprietaryAttachments: "F",
             allowEnterpriseIdChange: "F",
@@ -60,21 +60,21 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             enablePartControl: "F",
             allowPartHoldRelease: "F",
             allowCombAccessToTooltypes: "F",
-            allowWoCloseVerification: "F",
+            allowWoCloseVerification: "T",
             allowAmUseCriteriaStatus: "F",
             allowGtUseCriteriaStatus: "F",
             allowIpUseCriteriaStatus: "F",
             allowRiUseCriteriaStatus: "F",
             allowViewArchive: "F",
             allowQueryLbuCodeMaint: "F",
-            allowModifyAltOperation: "F",
-            limitUserToCurrOp: "F",
-            allowDenyCaType: "F",
-            allowDenyChType: "F",
-            allowDenyDmType: "F",
-            allowDenyNcType: "F",
-            allowDenyAmType: "F",
-            allowDenySprType: "F",
+            allowModifyAltOperation: "T",
+            limitUserToCurrOp: "T",
+            allowDenyCaType: "D",
+            allowDenyChType: "D",
+            allowDenyDmType: "D",
+            allowDenyNcType: "D",
+            allowDenyAmType: "D",
+            allowDenySprType: "D",
             RStatus: "A",
             businessUnit: this.userData.businessUnit
         }

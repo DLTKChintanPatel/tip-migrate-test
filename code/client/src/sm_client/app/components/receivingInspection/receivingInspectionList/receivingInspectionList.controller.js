@@ -1,4 +1,4 @@
-// LINT_TAG 1CB29DF4676BD2F65EE62984698BF412DC0AB2B6D9C5E6A12DB61CAE965AE7DD
+// LINT_TAG 38B9DEE718F9304A9CB6C8134ACCB97E1DFA764CADC4BEF4054A5AF4FA37E62F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -14,7 +14,7 @@ import {
 
 class ReceivingInspectionListController extends ReceivingInspectionController {
     constructor(receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
-        super("receivingInspectionList",receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout)
+        super("receivingInspectionList", receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -159,6 +159,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             } else {
                 this.domain.currentSelectedRI = e.data
                 this.domain.currentRIIndex = this.domain.receivingInspectionListData.indexOf(e.data);
+                this.domain.modifiedRiIdentRec = {};
                 this.changeSelectedRow();
             }
         };

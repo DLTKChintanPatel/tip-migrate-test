@@ -1,4 +1,4 @@
-// LINT_TAG 221643D22055730B8ECE6583B4421D7414CB39A1563F758B16F9E96B9202C4E5
+// LINT_TAG 21574D7DE845EB84E7B81B9753562EEA75308403EA803746AE68DEF779747B2D
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -17,6 +17,12 @@ import amSpecificCriteriaQuery from './amSpecificCriteriaQuery/amSpecificCriteri
 import amSpecificCriteriaList from './amSpecificCriteriaList/amSpecificCriteriaList';
 import amSpecificCriteriaDetail from './amSpecificCriteriaDetail/amSpecificCriteriaDetail';
 
+// Find forms
+import partNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import locationFindForm from '../../common/locationFindForm/locationFindForm';
+import auditTypeFindForm from '../../common/auditTypeFindForm/auditTypeFindForm';
+import supplierFindForm from '../../common/supplierFindForm/supplierFindForm';
+
 let AmSpecificCriteria = angular.module( 'app.amspecificcriteria', [
     'ui.router',
     'dx',
@@ -25,7 +31,11 @@ let AmSpecificCriteria = angular.module( 'app.amspecificcriteria', [
     'grid',
     amSpecificCriteriaQuery.name,
     amSpecificCriteriaList.name,
-    amSpecificCriteriaDetail.name
+    amSpecificCriteriaDetail.name,
+    partNumberFindForm.name,
+    locationFindForm.name,
+    auditTypeFindForm.name,
+    supplierFindForm.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

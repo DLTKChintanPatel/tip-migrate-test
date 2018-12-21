@@ -1,4 +1,4 @@
-// LINT_TAG 6FFEDD6535BF62BCB3BCC4F8C92C5AC0C191F61D13A0F12810BB7A570711511A
+// LINT_TAG 944CCA8BE30CCB5B291E3E073272E3C1A28290D285C9A39739E9EE8C24615DCA
 'use strict';
 
 class loginIdProjectAccessService {
@@ -68,7 +68,7 @@ class loginIdProjectAccessService {
             },
             {
                 alignment: 'center',
-                dataField: 'priorityRating',
+                dataField: 'priority',
                 caption: lang.PRIORITY
             },
             {

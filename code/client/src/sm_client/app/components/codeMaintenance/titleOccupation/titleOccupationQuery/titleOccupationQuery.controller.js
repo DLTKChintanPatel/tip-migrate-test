@@ -1,4 +1,4 @@
-// LINT_TAG 78CBB73711FE8A7F617E5765555003C071D0DC1E42C12DAC7CFE6FC2DE81155E
+// LINT_TAG 28C89D15DCF18CA41F8BE1490F5B15DFDF5480306CA6450CE5A6709546134CB6
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -49,7 +49,8 @@ class TitleOccupationQueryController extends TitleOccupationController {
 
     initializeVariables() {
         this.titleOccupationQuery = {
-            activeRecords: true
+            activeRecords: true,
+            includeChildBU: false
         };
     }
 

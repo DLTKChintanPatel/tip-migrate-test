@@ -1,4 +1,4 @@
-// LINT_TAG 9583B8C156A466F9A2ECE0327168D4F893BCB03E3F451F6FB671A13376821521
+// LINT_TAG A5DAEA27242067E29C9B3DF8CB9A54D98FAB841F8F3756D94457868B229A4325
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -128,7 +128,7 @@ class auditScheduleReportController extends auditAdministrationController {
 
         let params = {
             auditType: type,
-            amsn: this.record.amsn,
+            amSn: this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
             supplier: this.record.supplier ? this.record.supplier : "",
             siteCode: this.record.siteCode ? this.record.siteCode : "",
             location: this.record.location ? this.record.location : "",
@@ -218,7 +218,6 @@ class auditScheduleReportController extends auditAdministrationController {
     }
 
     openPartNumberFindForm () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

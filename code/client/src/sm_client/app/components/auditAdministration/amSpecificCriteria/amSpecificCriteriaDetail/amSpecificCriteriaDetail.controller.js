@@ -1,4 +1,4 @@
-// LINT_TAG A022F4178099BBCA89BB566309CB47C295D5A82CDF8D2FCE82B2E7FE9F13F316
+// LINT_TAG 8F9C8F585B76E0A5956B989FB631E1889A6DBE2194AEF763293D7C2B83A3393E
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -171,47 +171,8 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         this.dataChanged();
     }
 
-    dependentListPopulateDefault () {
-        // dependent on planCode and classification
-        let cls = this.critRecord.classification;
-        let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
-        let pcode = this.critRecord.planCode;
-        let tarr;
-        switch ( pcode ) {
-            case "1916":
-                let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
-                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
-                tarr = this.levelList.filter( item => item.planCode == "1916" );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
-
-                switch ( level ) {
-                    case 'Minor':
-                        this.critRecord.inspectionLevel = this.amspecificcriteriadomain.ipSetup.initMinorSampLvl1916;
-                        break;
-                    case 'Major':
-                        this.critRecord.inspectionLevel = this.amspecificcriteriadomain.ipSetup.initMajorSampLvl1916;
-                        break;
-                    case 'Critical':
-                        tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                        this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
-                        this.critRecord.inspectionLevel = "1916-VII";
-                        break;
-                    default:
-                        break;
-                }
-
-                this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
-                break;
-            case "Z14":
-            default:
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
-                tarr = this.levelList.filter( item => item.planCode == pcode );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
-                break;
-        }
-    }
-
     loadInstructionMemoText () {
+        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
@@ -233,6 +194,8 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
                     deferred.resolve();
                 } );
         } else {
+            this.amspecificcriteriadomain.memoText = '';
+            this.amspecificcriteriadomain.memoTextEdited = false;
             deferred.resolve();
         }
 
@@ -328,6 +291,8 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         this.updateHeaderInfo( this.critRecord );
         this.updateButtons();
         this.dataChanged();
+        this.amspecificcriteriadomain.memoText = '';
+        this.amspecificcriteriadomain.memoTextEdited = true;
     }
 
     convertToDecimalPlaces ( fieldValue ) {
@@ -375,12 +340,6 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         };
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
-        gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );

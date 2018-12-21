@@ -1,4 +1,4 @@
-// LINT_TAG 2D045CE16100A0D25951C96AADFAB4B9F0D765372767B7F8EAA821852767F727
+// LINT_TAG 47D75BB55B7E4CD63847858F0F7AF11CA5DEB65D2D4847285B7AF92F8BE88D7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2114,7 +2114,6 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openPartNumberFindForm() {
-        angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this, true);
     }
 

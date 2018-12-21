@@ -1,0 +1,33 @@
+<div id="activation" class=" white-bk" style="padding:20px">
+    <div class="row">   
+        <div class="col-md-8 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6 col-xs-12 ">
+                        <label>{{vm.vari[0].ACTIVATE_SKIP_LOT_CONTROL}}</label>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.skipactive"/>
+                    </div>
+                    <div class="col-md-4 col-sm-6 col-xs-12 ">
+                        <label>{{vm.vari[0].ACTIVATE_OFFLINE_PROCESSING}}</label>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.activateIpOffline"/>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="ipGlobalParamsActivationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

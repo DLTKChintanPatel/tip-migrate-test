@@ -1,4 +1,4 @@
-// LINT_TAG B5C34E358072BC174F828BFAE1A58CDB5DA54185D74B7614A8DB482BD50CB612
+// LINT_TAG BF4485DF4C944D38B40C9F4C01EA9CF848DB866D046EB5768759318E85867F1F
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -299,24 +299,6 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
                 }
             }
         }
-    }
-
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.relationDataEdited) {
-                    event.preventDefault();
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-                doLogout = false;
-                break;
-        }
-        return doLogout;
     }
 }
 

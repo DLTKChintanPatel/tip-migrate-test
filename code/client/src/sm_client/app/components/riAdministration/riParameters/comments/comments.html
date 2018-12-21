@@ -1,0 +1,15 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-sm-12">
+            <label>{{vm.vari[0].COMMENTS}}</label>
+            <div id="riSetupComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:300px" ng-model="vm.unusedHeaderModel"></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12" style="height:24px;">
+            <attachmentbar class="dropdown" settings="vm.commentsAttachSettings" save-parent="vm.commentsAttachmentSaveEvent(attachmentGrp)">
+            </attachmentbar>
+        </div>
+    </div>
+</div>
+<tipzoommemoform lang="vm.vari[0]" pagescope="vm"></tipzoommemoform>

@@ -345,23 +345,20 @@
                     <div class="col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
-                                <label class="section-font-size-header">{{ vm.vari[0].GD_AND_T }}</label>
-                            </div>
-                            <div class="col-sm-6">
-                                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}">{{vm.vari[0].UNIT_OF_MEASURE }}</label>
-                                <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.units2" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/> 
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T }}</label>
-                                <select class="form-control" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'">
+                                <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'">
                                     <option ng-repeat="select in vm.gdtPrimaryList"value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
                             <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
-                                <input type="text" ng-model="vm.gdtDescription" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly/> 
+                                <input type="text" ng-model="vm.critRecord.gdtDescription" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/> 
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-6">
+                                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}">{{vm.vari[0].UNIT_OF_MEASURE }}</label>
+                                <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.units2" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/> 
                             </div>
                         </div>
                     </div>
@@ -372,12 +369,100 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].SPC_CRITERIA_SN }}</label>
-                        <input type="number" ng-model="vm.critRecord.spcCritSn" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataChanged()" />            
+                        <input type="number" ng-model="vm.critRecord.spcCritSn" class="form-control" ng-disabled="true" ng-class="{'required-field': vm.drawRedBorder}" />   
+                        <span 
+                            ng-click="vm.showInfoDrilldownFrom(vm.critRecord.spcCritSn, vm.vari[0].SPC_CRITERIA, vm.enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
+                            ng-show="vm.critRecord.spcCritSn != null && vm.critRecord.spcCritSn > 0" 
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                            class="form-control-feedback"
+                            >
+                            <i class="glyphicon glyphicon-info-sign" />
+                        </span>        
                     </div>
                     <div class="col-sm-6" >
-                        <button class="btn btn-md btn-primary" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T' || vm.critRecord.spcCritSn != null ">{{ vm.vari[0].CREATE_SPC_CRITERIA }}</button>              
+                        <button class="btn btn-md btn-primary" ng-click="vm.toggleSpcCriteria()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T' || vm.critRecord.spcCritSn != null ">{{ vm.vari[0].CREATE_SPC_CRITERIA }}</button>              
                     </div>
                 </div>
+                
+                <!-- <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <fieldset class="scheduler-border" ng-disabled="vm.critRecord.measurementType !== 'V' || vm.isScreenReadOnly">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CHART_UCL_LCL}}">{{vm.vari[0].CHART_UCL_LCL}}</legend>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" ng-model="" value="" ng-change="vm.dataChanged()"/>
+                                    <label>{{vm.vari[0].EXCLUDE_UCL_LCL}}</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" ng-model="" value="" ng-change="vm.dataChanged()"/>
+                                    <label>{{vm.vari[0].CHART_SPECIFIED_LIMITS}}</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" ng-model="" value="" ng-change="vm.dataChanged()"/>
+                                    <label>{{vm.vari[0].CHART_CALCULATED_LIMITS}}</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" ng-model="" value="" ng-change="vm.dataChanged()"/>
+                                    <label>{{vm.vari[0].CHART_CALCULATED_FIXED}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div> -->
+                <!-- <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <fieldset class="scheduler-border" ng-disabled="vm.critRecord.measurementType !== 'V'">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].X_BAR_CHART_CONTROL_LIMITS}}">{{vm.vari[0].X_BAR_CHART_CONTROL_LIMITS}}</legend>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label>{{vm.vari[0].LOWER_LIMIT}}</label>
+                                    <input type="number" capitalize="true" class="form-control"
+                                        ng-class="{'required-field': vm.element.drawRedBorder}"
+                                        ng-disabled="vm.isScreenReadOnly" 
+                                        ng-model="" 
+                                        ng-change="vm.dataChanged()"
+                                    />
+                                </div>
+                                <div class="col-md-4">
+                                    <label>{{vm.vari[0].UPPER_LIMIT}}</label>
+                                    <input type="number" capitalize="true" class="form-control"
+                                        ng-class="{'required-field': vm.element.drawRedBorder}"
+                                        ng-disabled="vm.isScreenReadOnly" 
+                                        ng-model="" 
+                                        ng-change="vm.dataChanged()"
+                                    />
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <fieldset class="scheduler-border" ng-disabled="vm.critRecord.measurementType !== 'V'">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].X_BAR_CHART_CONTROL_LIMITS}}">{{vm.vari[0].RANGE_CHART_CONTROL_LIMITS}}</legend>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label>{{vm.vari[0].LOWER_LIMIT}}</label>
+                                    <input type="number" capitalize="true" class="form-control"
+                                        ng-class="{'required-field': vm.element.drawRedBorder}"
+                                        ng-disabled="vm.isScreenReadOnly" 
+                                        ng-model="" 
+                                        ng-change="vm.dataChanged()"
+                                    />
+                                </div>
+                                <div class="col-md-4">
+                                    <label>{{vm.vari[0].UPPER_LIMIT}}</label>
+                                    <input type="number" capitalize="true" class="form-control"
+                                        ng-class="{'required-field': vm.element.drawRedBorder}"
+                                        ng-disabled="vm.isScreenReadOnly" 
+                                        ng-model="" 
+                                        ng-change="vm.dataChanged()"
+                                    />
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div> -->
             </div>
         </div>
     </div>
@@ -447,7 +532,7 @@
                 <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span ng-show="vm.element.isRequired" class="required">*</span>
                 <!-- <textarea id="" name="" maxlength="{{vm.element.maxlength}}" ng-model="vm.criteriaInsreuctionText" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" style="height:83px"  ng-disabled="vm.isReadOnly" ></textarea> -->
-                <div id="instructionsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px"></div>
+                <div id="instructionsMemo" ng-model="vm.critRecord.instText" ng-change="vm.instTextEdited()" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px"></div>
             </div>
         </div>
         <div class="row">
@@ -491,33 +576,138 @@
 
 <!-- Audit Trail Modal -->
 <div class="modal fade" id="criteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title text-center">{{vm.vari[0].SPECIFIC_CRITERIA_HISTORY}}</h5>
-                </div>
-                <div class="modal-body" >
-                        <div class="row">   
-                            <div class="col-md-12 col-sm-12 col-xs-12">
-                                <tipgrid 
-                                    gridcontainer= "vm.specificCriteriaHistoryListGridContainer" 
-                                    gridconfig= "vm.specificCriteriaHistoryListGridConfig" 
-                                    results= "vm.specificCriteriaHistoryList" 
-                                    gridcanedit= "false"
-                                    stategenericname= "vm.specificCriteriaHistoryListGenericName"
-                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.specificCriteriaHistoryListGridContainer]" 
-                                    lang= "vm.vari[0]"
-                                    securitygroups= "vm.securityGroups"
-                                    savestate= "vm.saveGridConfigOkClick"
-                                    deletestate= "vm.onGridConfigDeleteClick"
-                                    pagescope= "vm">
-                                </tipgrid>
-                            </div>
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SPECIFIC_CRITERIA_HISTORY}}</h5>
+            </div>
+            <div class="modal-body" >
+                    <div class="row">   
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <tipgrid 
+                                gridcontainer= "vm.specificCriteriaHistoryListGridContainer" 
+                                gridconfig= "vm.specificCriteriaHistoryListGridConfig" 
+                                results= "vm.specificCriteriaHistoryList" 
+                                gridcanedit= "false"
+                                stategenericname= "vm.specificCriteriaHistoryListGenericName"
+                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.specificCriteriaHistoryListGridContainer]" 
+                                lang= "vm.vari[0]"
+                                securitygroups= "vm.securityGroups"
+                                savestate= "vm.saveGridConfigOkClick"
+                                deletestate= "vm.onGridConfigDeleteClick"
+                                pagescope= "vm">
+                            </tipgrid>
                         </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                    </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SPC Criteria -->
+<div class="modal2 fade" id="specCriteriaSpcCritModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-md" role="document" style="margin-top: 50px;">
+        <div class="modal-content" ng-disabled="vm.getDisabled()">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].NEW_SPC_CRITERIA_CREATION}}</h5>
+            </div>
+            <div class="modal-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CRITERIA_SN}}</th>
+                        <td ng-bind="vm.critRecord.spcCritSn"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].PART_NUMBER}}</th>
+                        <td ng-bind="vm.critRecord.partNumber"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].PART_REVISION}}</th>
+                        <td ng-bind="vm.critRecord.partRevision"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].OPERATION_CODE}}</th>
+                        <td ng-bind="vm.critRecord.operationCode"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CRITERIA}}</th>
+                        <td ng-bind="vm.critRecord.critCode"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CRITERIA_DESCRIPTION}}</th>
+                        <td ng-bind="vm.critRecord.critDesc"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CRITERIA_REVISION}}</th>
+                        <td ng-bind="vm.critRecord.critRev"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].AQL}}</th>
+                        <td ng-bind="vm.critRecord.aql"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].MEASUREMENT_REQUIRED_FIELD}}</th>
+                        <td ng-bind="vm.critRecord.measurementReq"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].DATE_REVISED}}</th>
+                        <td ng-bind="vm.critRecord.critDate"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].LOGIN_ID}}</th>
+                        <td ng-bind="vm.critRecord.whoModified"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].SAMPLE_SIZE}}</th>
+                        <td ng-bind="vm.critRecord.quantity"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].MINIMUM}}</th>
+                        <td ng-bind="vm.critRecord.specMin"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].TARGET}}</th>
+                        <td ng-bind="vm.critRecord.target"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].MAXIMUM}}</th>
+                        <td ng-bind="vm.critRecord.specMax"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].UNIT_OF_MEASURE}}</th>
+                        <td ng-bind="vm.critRecord.units2"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CHART_UCL_LCL}}</th>
+                        <td>N</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CHART_TYPE}}</th>
+                        <td>X</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].CHART_SUBTYPE}}</th>
+                        <td>V</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{vm.vari[0].MODULE_LINK}}</th>
+                        <td>IP</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="col-sm-11">
+                        <button type="button" class="btn btn-primary btn-md" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}">{{vm.vari[0].CANCEL}}</button>
+                        <button type="button" class="btn btn-primary btn-md" ng-click="vm.createSpcCriteria()" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}">{{vm.vari[0].OK}}</button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
+
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm"></tipinfodrilldownform>

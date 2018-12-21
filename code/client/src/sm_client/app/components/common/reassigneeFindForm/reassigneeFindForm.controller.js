@@ -1,4 +1,4 @@
-// LINT_TAG 73D2CB82E5074B007120384194FEBF9CC1AD75708C17417E1A35C203CF66530B
+// LINT_TAG C574A0FFA6BA5D9D14B128522DD5576B23F67F439BAC409248C49CD6DDE71BDD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -9,6 +9,7 @@ import Enums from '../../common/enums';
 var parentScope = {};
 var fromModuleScreen = "";
 var viewApprovalGroupOnly = false;
+var viewLoginIdOnly = false;
 var multiSelect = false;
 
 class ReassigneeFindFormController{
@@ -92,11 +93,17 @@ class ReassigneeFindFormController{
             }
             else{
                 this.assigneeListGridData = data.data.assigneeRecordList;
-                if( viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
+                if(fromModuleScreen == "LOGIN_ID"){
+                    this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
+                        return row.loginId? true : false;
+                    });
+                }
+                else if( viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
                         return row.apprGrp? true : false;
                     });
                 }
+                
             }
         })
     }
@@ -346,7 +353,7 @@ class ReassigneeFindFormController{
             if(fromModuleScreen == "AM_IDENTIFICATION"){
                 parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                 angular.element('#findAssigneeModel').modal('hide');
-            } else if(parentScope.isAddingApprovalGroupRelation) {
+            } else if(fromModuleScreen == 'LOGIN_OR_APPROVAL_GROUP' || parentScope.isAddingApprovalGroupRelation) {
                 let dataGridApp = getGridInstance(this.assigneeListGridContainer);
                 let selectedRows = dataGridApp.getSelectedRowsData();
                 parentScope.approvalGroupFindFormGridClickOK(selectedRows);
@@ -365,14 +372,17 @@ class ReassigneeFindFormController{
                 else if(fromModuleScreen == "NC_APPROVALS"){
                     parentScope.createNCApprovalGroup(this.newWhoResp);
                 }
-            } else if(fromModuleScreen == "NC_TYPE_APPR") {
+            } else if(fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == "LOGIN_ID" ) {
                 angular.element('#findAssigneeModel').modal('hide');
                 parentScope.approvalGroupClickOk(this.newWhoResp);
             } 
             else if(fromModuleScreen == "APPROVAL_FIND_FORM") {
                 angular.element('#findAssigneeModel').modal('hide');
                 parentScope.approvalGroupClickOk(assigneeRowData);
-            } 
+            } else if (fromModuleScreen == 'RI') {
+                parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
+                angular.element('#findAssigneeModel').modal('hide');
+            }
             else {
                 if(this.newWhoResp){
                     this.isNewAssigneeValid = true;
@@ -495,6 +505,9 @@ export function openReassignModal(parentType, pageScope, fromModule) {
             $('#commentSection').hide();
             break;
         case "SI":
+            $('#commentSection').hide();
+            break;
+        case "RI":
             $('#commentSection').hide();
             break;
         default:

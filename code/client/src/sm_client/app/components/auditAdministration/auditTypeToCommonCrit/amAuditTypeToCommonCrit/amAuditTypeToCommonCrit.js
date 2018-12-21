@@ -1,4 +1,4 @@
-// LINT_TAG FE0B9A5A3D801EB8622A70A8E93FA8D9DA81BFEE0B2C09B9E3B5E1F1AAECE845
+// LINT_TAG 8AC9689BCFEF165262B1BE57DE40FCB56E205BEF036FA78286B260DC2113529C
 
 'use strict';
 import angular from 'angular';
@@ -10,10 +10,11 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import amAuditTypeToCommonCritComponent from './amAuditTypeToCommonCrit.component';
 import amAuditTypeToCommonCritService from './amAuditTypeToCommonCrit.svc';
+import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 import 'angular-ui-sortable';
 
 let amaudittypetocommoncrit = angular.module('amaudittypetocommoncrit', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable',
+	'ui.router','dx','ngSanitize','app.common','ui.sortable', messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

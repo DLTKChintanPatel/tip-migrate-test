@@ -1,4 +1,4 @@
-// LINT_TAG AAB276393F5958B1BEDC85DBCDFFF025E2AF7D03FA7FCF09A301D91CA1737B28
+// LINT_TAG 493C77F4FA386CD1B4D2038ADCD38B2B5C2DD97208D7B06F651A1037A16249C4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -19,6 +19,20 @@ class AuditTypeToCommonRelation extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "traceableBOMQuery tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
     }
 
     setRecord ( record, scope ) {

@@ -1,7 +1,12 @@
-// LINT_TAG FE2655E058FC663706C0121EB49987FD9DCE00665A8C79DA9A647B7E4C4BEED5
+// LINT_TAG 4537402152923FD8CA5D2AB3A905662BA241431961270A99ED0A7CAB2A30CE8D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openAuditTypeFindForm } from '../../common/auditTypeFindForm/auditTypeFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class AmSpecificCriteriaController extends ComponentController {
     constructor ( name, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -14,31 +19,12 @@ class AmSpecificCriteriaController extends ComponentController {
         this.$state = $state;
         this.vari = this.dataService.returnLanguage();
 
+        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
-        this.getIpSetup();
     }
-
-    getIpSetup () {
-        if (  !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
-            this.dataService.getIpSetup( {} ).then( data => {
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( "#amSpecificCriteriaParentWarningModal" ).modal( "show" );
-                } else {
-                    this.domain.ipSetup = data.data.ipSetup;
-                }
-            } );
-        }
-    }
-    
-
-    //determineAccess() {
-    //    this.domain.editAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';
-    //    this.domain.viewAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'V' || this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';
-    //}
 
     isReviewApprovalEnabled () {
         return this.domain.ipSetup && this.domain.ipSetup.reqCritApproval === 'T';
@@ -86,6 +72,12 @@ class AmSpecificCriteriaController extends ComponentController {
         this.domain.headerData.critCode = critRecord ? critRecord.critCode : "";
         this.domain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
         this.domain.headerData.businessUnit = critRecord ? critRecord.businessUnit : "";
+        this.domain.headerData.auditType = critRecord ? critRecord.auditType : "";
+        this.domain.headerData.location = critRecord ? critRecord.location : "";
+        this.domain.headerData.siteCode = critRecord ? critRecord.siteCode : "";
+        this.domain.headerData.partNumber = critRecord ? critRecord.partNumber : "";
+        this.domain.headerData.auditType = supplier ? critRecord.supplier : "";
+
     }
 
     checkIfUnsavedDataAvailable () {
@@ -323,7 +315,7 @@ class AmSpecificCriteriaController extends ComponentController {
     reactivateCrit () {
         $log.info( "reactivateCrit" );
         let params = {
-            "amCriteria": this.domain.modifiedCritRecord,
+            "amCriteria": this.domain.query.active ? this.domain.modifiedCritRecord : this.domain.selectedListRow,
             "businessUnit": this.userData.businessUnit,
             "memoText": this.domain.memoText,
             "memoTextEdited": this.domain.memoTextEdited,
@@ -336,10 +328,24 @@ class AmSpecificCriteriaController extends ComponentController {
                 this.warningMessage = this.vari[0][data.message];
                 angular.element( "#amSpecificCriteriaParentWarningModal" ).modal( "show" );
             } else {
-                // this.domain.criteriaGridData.push( data.critRecord );
-                this.domain.currentGridResults.push( data.amCriteria );
-                this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( data.amCriteria, this.Scope );
+                if (this.domain.query.active) {
+                    this.domain.currentGridResults.push( data.auditCommonCriteria );
+                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                    this.setRecord( data.auditCommonCriteria, this.Scope );
+                } else {
+                    if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
+                        let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.criteriaGridData.splice( rowIndex, 1 );
+                        }
+                    }
+                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
+                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.currentGridResults.splice( rowIndex, 1 );
+                        }
+                    }
+                }
             }
         });
     }
@@ -504,6 +510,76 @@ class AmSpecificCriteriaController extends ComponentController {
             return false;
         }
         return true;
+    }
+
+    openPartNumberFind() {
+        if(this.domain.recordCreationInProcess){
+            openPartNumberFindForm(this, true);
+        }
+    }
+
+    partNumberFindFormGridClickOK ( row ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(row && row[0].partNumber){
+            this.domain.headerData.partNumber = row[0].partNumber;
+        }
+    }
+
+    openLocationFind() {
+        if(this.domain.recordCreationInProcess){
+            angular.element( '#locationQuery' ).modal( 'show' );
+            let lookupParams = {
+                moduleType : "AM"
+            }
+            openLocationFindForm(this, lookupParams, false);
+        }
+    }
+
+    locationFindFormGridClickOK ( row ) {
+        angular.element( '#locationQuery' ).modal( 'hide' );
+        if(row && row[0].locateCode){
+            this.domain.headerData.location = row[0].locateCode;
+        }
+    }
+
+    openAuditTypeFind() {
+        if(this.domain.recordCreationInProcess){
+            angular.element( '#auditTypeQuery' ).modal( 'show' );
+            openAuditTypeFindForm(this, false);
+        }
+        
+    }
+
+    auditTypeFindFormGridClickOK ( row ) {
+        angular.element( '#auditTypeQuery' ).modal( 'hide' );
+        if(row ){
+            this.domain.headerData.auditType = row.auditTypeCode;
+        }
+    }
+
+    openSupplierFind() {
+        if(this.domain.recordCreationInProcess){
+            angular.element( '#supplierQuery' ).modal( 'show' );
+            openSupplierFindForm(this);
+        }
+    }
+
+    supplierFindFormGridClickOK ( row ) {
+        angular.element( '#supplierQuery' ).modal( 'hide' );
+        if(row){
+            this.domain.headerData.supplier = row.supplierNumber;
+        }
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
+            };
+            showInfoDrilldown(this, caption, params)
+        }
     }
 }
 

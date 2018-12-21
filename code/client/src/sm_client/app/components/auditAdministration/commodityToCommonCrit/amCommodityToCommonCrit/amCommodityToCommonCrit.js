@@ -1,4 +1,4 @@
-// LINT_TAG 850C3FCE1599BDD63FE6B7C1CA9A2D9C96556D06E1CC00963E1825904C1D8648
+// LINT_TAG AFBCAEEB9912E78C6800E6E01A6DE3A1099456E64A7C5A16E9F2048803ED3435
 
 'use strict';
 import angular from 'angular';
@@ -12,9 +12,11 @@ import amCommodityToCommonCritComponent from './amCommodityToCommonCrit.componen
 import amCommodityToCommonCritService from './amCommodityToCommonCrit.svc';
 import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
+import commonCriteriaFindForm from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm';
+import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 
 let amcommoditytocommoncrit = angular.module('amcommoditytocommoncrit', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable',
+	'ui.router','dx','ngSanitize','app.common','ui.sortable', commonCriteriaFindForm.name, messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

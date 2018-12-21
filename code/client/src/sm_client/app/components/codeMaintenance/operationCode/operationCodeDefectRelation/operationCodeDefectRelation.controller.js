@@ -1,4 +1,4 @@
-// LINT_TAG FC4C44075F0D6489B1AD148ABF74220A05E7EB01F81E710C7F2A86AB196ECCA1
+// LINT_TAG 59A9944805D3951BCD736D58191D79F835CEBB2B8FDA9D444ECC9DCDC89BA211
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -104,7 +104,7 @@ class OperationCodeDefectController extends OperationCodeController {
 
     loadDefectRelationList () {
         this.screenIsViewOnly = false;
-        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "V" ) {
+        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" ) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             this.domain.saveDataDisable = true;

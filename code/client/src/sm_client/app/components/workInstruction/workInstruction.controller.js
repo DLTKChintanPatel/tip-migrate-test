@@ -1,4 +1,4 @@
-// LINT_TAG 8BD9D1ECE6236B8339186D6CC8A274694282E1D8BF4BF31510EE23C0154EAC0E
+// LINT_TAG 102EE2B91F3791760CAB6F6B1CBBABB8F820B332BB11C8C3C8AC2493568CDF71
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -183,7 +183,6 @@ class WorkInstructionController extends ComponentController {
     openPartNumberFindForm (routeCode, pnData) {
         if ( this.domain.workInstructions.queryType == 'routing' ) {
             this.pnData = [];
-            angular.element( '#partNumberQuery' ).modal( 'show' );
             if(routeCode){
                 this.pnQueryRouteCode = routeCode;
                 this.pnData = pnData

@@ -1,4 +1,4 @@
-// LINT_TAG 157A4CD25850AD1090CAC9B6D0CC931DC88716A4B2B91608FC5CF9B5F50889DA
+// LINT_TAG 73AE857796ECE86D115D10664B2ECBDC11F6F226A6C8B57F1F31A1142DBCE5C9
 'use strict';
 
 class tmLoginIdRelationService {
@@ -17,7 +17,7 @@ class tmLoginIdRelationService {
             {
                 "alignment":    'center',
                 "dataField":    'useAsPrimary',
-                "caption":      lang.PRIMARY_DM_EMAIL_RECIPIENT,
+                "caption":      lang.PRIMARY_TM_EMAIL_RECIPIENT,
                 "allowEditing": true,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
@@ -32,7 +32,7 @@ class tmLoginIdRelationService {
             {
                 "alignment":    'center',
                 "dataField":    'useAsEscalation',
-                "caption":      lang.USE_FOR_DM_ESCALATION,
+                "caption":      lang.USE_FOR_TM_ESCALATION,
                 "allowEditing": true,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {

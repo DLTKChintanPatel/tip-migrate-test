@@ -1,3 +1,5 @@
+// LINT_TAG D46FAD93517C4F60B6ADF97E69B63AEBC39639592A89632AEE3F982606967D6C
+/* eslint-disable */
     'use strict';
 
     var path        = require('path');
@@ -56,10 +58,7 @@
         root: root,
         server: server,
         source: 'src/',
-        stubsjs: [
-        //    bower.directory + 'angular-mocks/angular-mocks.js',
-            client + 'stubs/**/*.js'
-        ],
+
         temp: temp,
 
         /**
@@ -70,10 +69,6 @@
             lib: 'lib.js'
         },
 
-        /**
-         * plato
-         */
-        plato: {js: clientApp + '**/*.js'},
 
         /**
          * browser sync
@@ -107,24 +102,9 @@
         specRunner: client + specRunnerFile,
         specRunnerFile: specRunnerFile,
 
-        /**
-         * The sequence of the injections into specs.html:
-         *  1 testlibraries
-         *      mocha setup
-         *  2 bower
-         *  3 js
-         *  4 spechelpers
-         *  5 specs
-         *  6 templates
-         */
-        testlibraries: [
-            nodeModules + '/mocha/mocha.js',
-            nodeModules + '/chai/chai.js',
-            nodeModules + '/sinon-chai/lib/sinon-chai.js'
-        ],
-        specHelpers: [client + 'test-helpers/*.js'],
+
         specs: [clientApp + '**/*.spec.js'],
-        serverIntegrationSpecs: [client + '/tests/server-integration/**/*.spec.js'],
+  
 
         /**
          * Node settings
@@ -133,52 +113,14 @@
         defaultPort: '8001'
     };
 
-    /**
-     * wiredep and bower settings
-     */
-    config.getWiredepDefaultOptions = function() {
-        var options = {
-            bowerJson: config.bower.json,
-            directory: config.bower.directory,
-            ignorePath: config.bower.ignorePath
-        };
-        return options;
-    };
 
-    /**
-     * karma settings
-     */
-    config.karma = getKarmaOptions();
 
+    
     return config;
 
     ////////////////
 
-    function getKarmaOptions() {
-        var options = {
-            files: [].concat(
-         //       bowerFiles,
-                config.specHelpers,
-                clientApp + '**/*.module.js',
-                clientApp + '**/*.js',
-                temp + config.templateCache.file,
-                config.serverIntegrationSpecs
-            ),
-            exclude: [],
-            coverage: {
-                dir: report + 'coverage',
-                reporters: [
-                    // reporters not supporting the `file` property
-                    {type: 'html', subdir: 'report-html'},
-                    {type: 'lcov', subdir: 'report-lcov'},
-                    {type: 'text-summary'} //, subdir: '.', file: 'text-summary.txt'}
-                ]
-            },
-            preprocessors: {}
-        };
-        options.preprocessors[clientApp + '**/!(*.spec)+(.js)'] = ['coverage'];
-        return options;
-    }
+    
 };
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG A64B4A0A35EEB4DCC6C11F9FBB009131E8284DE23316F7571FBFA64502A7B918
+// LINT_TAG 3485071B6B28F0E4A3014C246E1F7141E4AF0441289D684E61C0E0BA7BA42FA8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1079,9 +1079,12 @@ class IpInspectController extends ComponentController {
                     self.getLookupObj()[key].drawRedBorder = true;
                     //
                     ekey = errors[key][1];
-                    str = self.vari[0][ekey];
+                    str = self.getVariMessage(ekey);
                     dkey = self.getLookupObj()[key].displayLabelID;
-                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ) + '\n' );
+                    if (!dkey) {
+                        dkey = key;
+                    }
+                    errorMsg += ( str.replace( "%1%", self.getVariMessage(dkey) ) + '\n' );
                     if ( self.domain.focusId == "" ) {
                         self.domain.focusId = key;
                     }
@@ -1111,10 +1114,13 @@ class IpInspectController extends ComponentController {
             let key = this.domain.savedDataWarningMsgs[0][0];
             let ekey = this.domain.savedDataWarningMsgs[0][1];
             let dkey = this.getLookupObj()[key].displayLabelID;
+            if (!dkey) {
+                dkey = key;
+            }
 
             this.domain.focusId = key;
-            let createWarningMessage = this.vari[0][ekey];
-            createWarningMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
+            let createWarningMessage = this.getVariMessage(ekey);
+            createWarningMessage = createWarningMessage.replace( "%1%", this.getVariMessage(dkey) );
             this.setIpInspectYesNoMessage( createWarningMessage );
             angular.element( '#warningMessYesNo' ).modal( 'show' );
             return false;
@@ -2180,7 +2186,6 @@ class IpInspectController extends ComponentController {
 
     openPartFind () {
         openPartNumberFindForm( this, true );
-        angular.element( '#partNumberQuery' ).modal( 'show' );
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
@@ -2537,6 +2542,28 @@ class IpInspectController extends ComponentController {
             $log.info( 'params: ' + params );
             this.dataService.unlockIP( params, cleanup );
         }
+    }
+
+
+    // Ip Type save
+
+    saveIpType(){
+        let params = this.iptypeparamsdomain.getSaveIpTypeReqDto();
+        return this.dataService.saveIpdateDeleteIpType(params).then(data =>{
+            if(data.data.message){
+                this.domain.ipInspectMessage = data.data.message;
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
+                return false
+            }
+            else{
+                if(data.data.ipTypeRecord){
+                    this.iptypeparamsdomain.saveIpTypeCallback( data.data.ipTypeRecord, params.isCreating );
+                    // this.domain.setNcType( data.data.ncType );
+                    // this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                }
+                return true;
+            }
+        })
     }
 }
 

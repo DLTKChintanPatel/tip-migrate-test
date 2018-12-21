@@ -1,4 +1,4 @@
-// LINT_TAG A5A9E06AAD1AE3700814DC406A76EA5CA04925D464AA6F69A000C973ABE8EF51
+// LINT_TAG CED5029FFCA9753A7304E0CB5D972CE325A8E3EAD4633C434B9E2ADE8F49E4E7
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -198,7 +198,6 @@ class ncReportsParetoController extends ncReportsController {
     }
 
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
         openPartNumberFindForm( this, true );
     }
 

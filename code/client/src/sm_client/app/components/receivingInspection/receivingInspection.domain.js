@@ -1,4 +1,4 @@
-// LINT_TAG 3A80FB1A15A3B52BDEDECA707A8C35D46B8EB32CA167F47BAF4E1901EDE475C1
+// LINT_TAG A8196FEBA7F45BAFB26C653B8C067522B152A557BBC1CB07F75FA23CB312F78A
 'use strict';
 import $log from 'hlog';
 
@@ -51,13 +51,20 @@ class ReceivingInspectionDomain {
             partRevision: 'PART_REVISION'
         };
         this.savedDataConfirmMsgs = [];
+        this.suffixFocusId = '';
+        this.uiLayout = {
+            typeRev: 0 // Default for new configuration
+        };
 
         // Criteria Tab
+        this.actualCriteriaGridData = [];
         this.RICriteriaListData = [];
         this.currentSelectedRICriteria = {};
         this.currentRICriteriaGridResults = [];
         this.firstRICriteriaLoad = false;
         this.currentRICriteriaIndex = 0;
+        this.previewCriteria = false;
+        this.initiationCriteria = false;
 
         // non-traceable Result
         this.RINonTraceableResultData = [];
@@ -72,6 +79,9 @@ class ReceivingInspectionDomain {
         this.currentRITraceableResultResults = [];
         this.firstRITraceableResultLoad = false;
         this.currentRITraceableResultIndex = 0;
+
+        // Initiation Modal
+        this.initiationData = {};
     }
 
     clearQueryCheckBoxData() {
@@ -91,9 +101,14 @@ class ReceivingInspectionDomain {
         this.modifiedRiIdentRec = angular.copy(this.riIdentRec);
     }
 
+    clearCriteriaTab() {
+        this.RICriteriaListData = angular.copy(this.actualCriteriaGridData);
+    }
+
     cancelChanges() {
         this.recordIsEdited = false;
         this.clearIdentificationTab();
+        this.clearCriteriaTab();
     }
 
     checkEditStatusForAllTab() {
@@ -110,6 +125,14 @@ class ReceivingInspectionDomain {
     }
     setPsPwAdmin(psPwAdmin) {
         this.psPwAdmin = psPwAdmin;
+    }
+
+    getFlagChange(){
+        return this.recordIsEdited;
+    }
+
+    setFlagChange(value){
+        this.recordIsEdited = value;
     }
 
     dumpToLog() {

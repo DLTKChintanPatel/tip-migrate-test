@@ -28,49 +28,32 @@
     </div> -->
 
     <div id="purchasingDetail" style="margin-left:15px">
-        <button type="button" class="btn btn-primary" title="{{vm.vari[0].PURCHASING_DETAIL }}" ng-attr-title="{{vm.vari[0].PURCHASING_DETAIL }}"
-        ng-click="vm.openPurchasingDetail()">
-            <div class="fixed-length" style="width: 120px;">{{vm.vari[0].PURCHASING_DETAIL }}</div>
-        </button>
+        <button class="btn btn-primary" type="button" ng-click="vm.openPurchasingDetail()" ng-attr-title="{{vm.vari[0].PURCHASING_DETAIL}}" style="width: 140px;">{{vm.vari[0].PURCHASING_DETAIL}}</button>
     </div>
     <div id="modifyKeyData">
-        <button class="btn btn-primary" type="button" title="{{vm.vari[0].MODIFY_KEY_DATA }}" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA }}" ng-click="vm.clickModifyKeyData()">
-            <div class="fixed-length" style="width: 120px;">{{vm.vari[0].MODIFY_KEY_DATA }}</div>
-        </button>
+        <button class="btn btn-primary" type="button" ng-click="vm.clickModifyKeyData()" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}" style="width: 140px;">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
     </div>
     <div id="reverseButton">
-        <button class="btn btn-primary" type="button" title="{{vm.vari[0].REVERSE }}" ng-attr-title="{{vm.vari[0].REVERSE }}" ng-click="vm.clickReverseButton()">
-            <div class="fixed-length" style="width: 120px;">{{vm.vari[0].REVERSE }}</div>
-        </button>
+        <button class="btn btn-primary" type="button" ng-click="vm.clickReverseButton()" ng-attr-title="{{vm.vari[0].REVERSE}}" style="width: 80px;">{{vm.vari[0].REVERSE}}</button>
     </div>
-    <div id="initiate">
-        <button class="btn btn-primary" type="button" title="{{vm.vari[0].INITIATE }}" ng-attr-title="{{vm.vari[0].INITIATE }}" ng-click="vm.openInitiationModal()">
-            <div class="fixed-length" style="width: 120px;">{{vm.vari[0].INITIATE }}</div>
-        </button>
-    </div>
-
-    <div id="initiate">
-        <button class="btn btn-primary" type="button" title="{{vm.vari[0].PREVIEW_CRITERIA }}" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA }}" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="!vm.showPreviewCriteria()">
-            <div class="fixed-length" style="width: 120px;">{{vm.vari[0].PREVIEW_CRITERIA }}</div>
-        </button>
+    <div id="previewCriteriaButtton">
+        <button class="btn btn-primary" type="button" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="vm.domain.recordIsEdited || vm.domain.currentSelectedRI.inspStatus != 'W'" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vm.vari[0].PREVIEW_CRITERIA}}</button>
     </div>
 
     <div class="pull-right">
+        <button class="btn btn-primary" type="button" title="{{vm.vari[0].INITIATE }}" ng-attr-title="{{vm.vari[0].INITIATE }}"
+            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.domain.currentSelectedRI.inspStatus != 'W' || vm.domain.currentSelectedRI.inspOrigin != 'R'"
+            ng-click="vm.openInitiationModal()">
+            <div class="fixed-length" style="width: 100px;">{{vm.vari[0].INITIATE }}</div>
+        </button>
         <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
         <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <!-- <button class="btn" title="New" ng-disabled="" ng-hide="vm.hideCreate()" ng-click="vm.createSI()" ng-show="vm.siUserAuth.recordSourceInsp == 'T' || vm.siUserAuth.allowDocumentCreation == 'T' || canCreate"><i
-                class="glyphicon glyphicon-plus noMargin"></i></button>
-        <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.hideDelete()" ng-click="vm.deleteWarning()"><i
-                class="glyphicon glyphicon-minus noMargin"></i></button> -->
         <button class="btn" title="Save" ng-disabled="!vm.canSave()" ng-click="vm.saveChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
         <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-click="vm.cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
-        <!-- <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('RI', vm.risn)"><i
-                class="fa fa-history"></i></button>
-        <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
     </div>
 </h4>
 <!-- <div style="clear:both;">
@@ -99,14 +82,14 @@
                 {{vm.vari[0].CRITERIA}}
             </a>
         </li>
-        <li id="auditResult" role="presentation" ui-sref-active="active" style="max-width:12em">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.nontraceableresult"
+        <li id="auditResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="!vm.isTraceControlled()">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.nontraceableresult"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].RESULTS}}
             </a>
         </li>
-        <li id="auditResult" role="presentation" ui-sref-active="active" style="max-width:12em">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.traceableresult"
+        <li id="auditResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.isTraceControlled()">
+            <a id="tab_4" ng-attr-title="{{vm.vari[0].RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.traceableresult"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].RESULTS}}
             </a>
@@ -270,7 +253,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].PREVIEW }}" ng-click="vm.previewCriteria()">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].PREVIEW }}" ng-click="vm.previewCriteria()">
                     {{ vm.vari[0].PREVIEW }}
                 </button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearPreviewCriteriaFields()">

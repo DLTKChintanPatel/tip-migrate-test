@@ -1,4 +1,4 @@
-// LINT_TAG 163A030C636148F35992B9A5687A6867B34989F5E9AA98089DDD9A69D71CBBBC
+// LINT_TAG D37CF4F6C72258759783A8A5FC265D787CD479A0848655D2658F460BDA22A57E
 'use strict';
 import $log from 'hlog';
 
@@ -11,6 +11,7 @@ class DMCategoryDomain {
         this.queryData = {};
         this.active = true;
         this.approvalGroupGridData = [];
+        this.queryDataRow = {};
     }
 
     clearQueryData() {

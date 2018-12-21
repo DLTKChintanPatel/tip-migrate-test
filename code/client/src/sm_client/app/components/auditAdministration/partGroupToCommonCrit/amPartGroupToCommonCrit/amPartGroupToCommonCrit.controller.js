@@ -1,4 +1,4 @@
-// LINT_TAG A5716FA08C66D60CE1B06A9D8CCE1225D2521BFEC95DC246CCF9132546898DBF
+// LINT_TAG 4C78272C7CDA1D71E88EDFA529B52E06C39B48BD30D6D6B15DB56BDDF2FB34DD
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -7,7 +7,7 @@ import { getGridInstance } from '../../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class AmPartGroupToCommonCritController extends PartGroupToCommonRelationController {
-    constructor(amPartGroupToCommonCritService, dataService, $state, ampartgrouptocommonrelationdomain, $stateParams, $q, $scope, $timeout, $compile) {
+    constructor(amPartGroupToCommonCritService, dataService, $state, ampartgrouptocommonrelationdomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
         super('amPartGroupToCommonCrit', dataService, ampartgrouptocommonrelationdomain, amPartGroupToCommonCritService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.$compile = $compile;
@@ -19,22 +19,32 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         this.isScreenReadOnly = false;
         this.amPartGroupToCommonCritService = amPartGroupToCommonCritService;
         this.domain = ampartgrouptocommonrelationdomain;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
-        if(this.userData.menuAccessMap.AMfrmAmAuditToCrit389.accessType == "V"){
+        if(this.userData.menuAccessMap.AMfrmAmPgrpToCrit389.accessType == "V"){
             this.isScreenReadOnly = true
         }
-        this.amPartGroupToCommonCritListGridConfig = this.getPartGroupToCommonCritGridConfig();
         this.originalGridData = [];
         this.amPartGroupToCommonCritListGridData = [];
         this.commonCritListGridData = [];
         this.relatedCriteriaCodeList = [];
+        this.refreshMapSource();
+        this.amPartGroupToCommonCritListGridConfig = this.getPartGroupToCommonCritGridConfig();
+        this.relationDataEdited = false;
         this.gridcanupdate = !this.isScreenReadOnly;
         this.loadCommonCritList();
         var self = this;
         $scope.$on('PART_GROUP_RECORD_CHANGED',function(event,arg){
             self.loadCommonCritList();
-         });
+        });
 
+    }
+
+    refreshMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.amPartGroupToCommonCritListGridData.slice(),
+            paginate: false
+        }); 
     }
 
     getActiveInactiveCriterias(){
@@ -59,6 +69,12 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 else{
                     this.amPartGroupToCommonCritListGridData = data.partGroupToCommonCritList
                     this.originalGridData = angular.copy(data.partGroupToCommonCritList)
+                    this.refreshMapSource();
+                    this.relationDataEdited = false;
+                    if (this.amPartGroupToCommonCritListGridData.length) {
+                        this.currentSelectedRecord = this.amPartGroupToCommonCritListGridData[0];
+                        this.changeSelectedRow();
+                    }
                 }
             })
         }
@@ -82,16 +98,39 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             superOnContentReady(e);   
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.amPartGroupToCommonCritListGridContainer);
+            let lastSelectedRow = self.currentSelectedRecord;
             let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
+            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes(0);
+            } else if (lastSelectedRow) {
+                this.changeSelectedRow();
             }
             if(!this.isScreenReadOnly ){
                 this.initDragging(e.element, this);
             }
+            let filter =  dataGrid.getCombinedFilter();
+            let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+            this.mapSource.filter(filter ? filter: null);
+            this.mapSource.sort(sortOptions ? sortOptions:null);
+            this.domain.partGroupCritList = this.mapSource.store()._array;
+            // dataGrid.filter(filter);
+            let self_ = this
+            if (filter || sortOptions){
+                this.mapSource.load()
+                .done(function (items) {
+                    $log.info('My filtered datasource', items);
+                    
+                    self_.domain.partGroupCritList= items;
+                });
+            }
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
+            if (!this.currentSelectedRecord) {
+                this.currentSelectedRecord = e.selectedRowsData[0];
+            } else if (this.relationDataEdited) {
+                this.changeSelectedRow();
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -126,6 +165,11 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         };
         return gridConfig;   
     }
+    
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.amPartGroupToCommonCritListGridContainer);
+        dataGrid.selectRows(this.currentSelectedRecord, false);
+    }
 
     initDragging($gridElement, self) {
         $gridElement.find('.myRow').draggable({
@@ -157,16 +201,20 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 targetSequence = targetRowKey.critCodeOrder;
                 var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
                 var moveTo = angular.copy(self.amPartGroupToCommonCritListGridData[targetIndex]);
+                const changedCriterias = [];
                 for (var dataIndex = 0; dataIndex < self.amPartGroupToCommonCritListGridData.length; dataIndex++) {
                     if ((self.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (self.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
                         self.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
+                        changedCriterias.push(self.amPartGroupToCommonCritListGridData[dataIndex]);
                     }
                 }
                 self.amPartGroupToCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
                 self.amPartGroupToCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
+                changedCriterias.push(self.amPartGroupToCommonCritListGridData[targetIndex]);
+                changedCriterias.push(self.amPartGroupToCommonCritListGridData[draggingIndex]);
                 $gridElement.dxDataGrid("instance").refresh();
                 $gridElement.dxDataGrid("instance").repaint();
-                self.saveAMPartGroupToCommonCritData()
+                self.saveAMPartGroupToCommonCritList(changedCriterias)
             }
         });
     }
@@ -207,8 +255,8 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
 
             if (hasDuplicate) {
-                this.warningMessage = DUPLICATE_CRITERIA_EXISTS;
-                angular.element('#partGroupToCommonCritListWarningModal').modal('show');
+                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                angular.element('#partGroupCritWarningModal').modal('show');
             } else if(!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
                 this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
@@ -217,9 +265,8 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
                 this.locationGridKey.rStatus = 'A';
                 this.locationGridKey.partGroup = this.domain.getCurrentPartGroupData().partGroup;
-                this.relationDataEdited = true;
-                this.relationNewRecord = true;
             } else {
+                const newCriterias = [];
                 for(let i=0;i<selectedCriterias.length ; i++){
                     let criteriaObj ={
                         critCode: selectedCriterias[i].critCode,
@@ -230,18 +277,22 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                         partGroup: this.domain.getCurrentPartGroupData().partGroup,
                         rStatus: "A"
                     }
-                    this.amPartGroupToCommonCritListGridData.push(criteriaObj)
+                    newCriterias.push(criteriaObj)
                 }
 
-                this.saveAMPartGroupToCommonCritData();
+                this.saveAMPartGroupToCommonCritList(newCriterias);
             }
         }
     }
 
     saveAMPartGroupToCommonCritData(){
+        this.saveAMPartGroupToCommonCritList([this.currentSelectedRecord]);
+    }
+
+    saveAMPartGroupToCommonCritList(criteriaList){
         if(this.amPartGroupToCommonCritListGridData && this.amPartGroupToCommonCritListGridData.length > 0){
             let params = {
-                auditPgrpToCommonCritList: this.amPartGroupToCommonCritListGridData,
+                auditPgrpToCommonCritList: criteriaList,
                 partGroup: this.domain.getCurrentPartGroupData().partGroup,
                 businessUnit: this.userData.businessUnit,
                 parentBusinessUnit: this.userData.masterBusinessUnit,
@@ -300,6 +351,16 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         }
     }
 
+    openDeleteConfirmationModal() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deactivatePartGroupToCommonCritData();
+                }
+            });
+    }
+
     deactivatePartGroupToCommonCritData(){
         let dataGrid = getGridInstance(this.amPartGroupToCommonCritListGridContainer);
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
@@ -338,13 +399,22 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             partGroup: this.domain.getCurrentPartGroupData().partGroup,
         };
         this.amPartGroupToCommonCritListGridData.push(newPartGroupToCommonCrit);
-        const newRowIndex = this.amPartGroupToCommonCritListGridData.length - 1;
-        const dataGrid = getGridInstance(this.amPartGroupToCommonCritListGridContainer);
-        dataGrid.selectRowsByIndexes(newRowIndex);
+        this.refreshMapSource();
+        this.currentSelectedRecord = newPartGroupToCommonCrit;
+        this.changeSelectedRow();
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
     }
 
     rowCancelChanges() {
-        this.amPartGroupToCommonCritListGridData = this.originalGridData;
+        this.amPartGroupToCommonCritListGridData = angular.copy(this.originalGridData);
+        this.relationDataEdited = false;
+        this.refreshMapSource();
+
+        if (this.amPartGroupToCommonCritListGridData.length) {
+            this.currentSelectedRecord = this.amPartGroupToCommonCritListGridData[0];
+            this.changeSelectedRow();
+        }
     }
 }
 

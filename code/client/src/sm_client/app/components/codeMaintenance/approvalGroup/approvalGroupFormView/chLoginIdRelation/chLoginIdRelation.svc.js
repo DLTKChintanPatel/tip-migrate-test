@@ -1,4 +1,4 @@
-// LINT_TAG BC5AAE2E5633213342E5C95EA97CD579639ED39F55B9FB3A9A4F81986F94141
+// LINT_TAG 96F432A13ED837A4B3231F981E3C8A34AE768B5572ABCABFADFCCF00243E7416
 'use strict';
 
 class chLoginIdRelationService {
@@ -22,6 +22,21 @@ class chLoginIdRelationService {
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.useAsPrimary == 'T' || data.useAsPrimary == true) ? true : false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'useAsEscalation',
+                "caption":      lang.USE_FOR_CH_ESCALATION,
+                "allowEditing": true,
+                "dataType": 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.useAsEscalation == 'T' || data.useAsEscalation == true) ? true : false;
                     return cellvalue;
                 },
                 setCellValue: function (rowData, value) {

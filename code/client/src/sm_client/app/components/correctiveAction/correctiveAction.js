@@ -1,4 +1,4 @@
-// LINT_TAG 958E2966987A2557D77367BD1543E3230FF57505CD8E8526E5056FBA0AD7EBA5
+// LINT_TAG BF14986931B4D82CE1F0571B66C517EBBE96C956106DD9C6764E187E278E7CA6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,12 +17,14 @@ import caDiscrepancy from './caDiscrepancy/caDiscrepancy';
 import caApprovals from './caApprovals/caApprovals';
 import caFollowUp from './caFollowUp/caFollowUp';
 import caTaskPlan from './caTaskPlan/caTaskPlan';
-import caTypeList from './caTypeList/caTypeList';
 import caActionHistory from './caActionHistory/caActionHistory';
 /// import auditResult from './auditResult/auditResult';
 import correctiveActionDomain from './correctiveAction.domain';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import caType from './caAdministration/caModuleSetup/caType/caType';
+import caReports from './caAdministration/caReports/caReports';
+import caLetter from './caAdministration/caModuleSetup/caLetter/caLetter';
+import caProcessReportType from './caAdministration/caModuleSetup/caProcessReportType/caProcessReportType';
 import 'angular-ui-sortable';
 
 let correctiveAction = angular.module('app.correctiveaction', [
@@ -36,10 +38,12 @@ let correctiveAction = angular.module('app.correctiveaction', [
      caApprovals.name,
      caFollowUp.name,
      caTaskPlan.name,
-     caTypeList.name,
      caActionHistory.name,
      'infodrilldownform',
-     caType.name
+     caType.name,
+     caReports.name,
+     caLetter.name,
+     caProcessReportType.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -1,4 +1,4 @@
-// LINT_TAG 292E503497E0172B812F62AB6BA01182FF9A1CA727458E164CEC33C4247C2EC4
+// LINT_TAG A95CB729F39D1E94908BFCEE91AF213001C09EB75657DDE7FC99D5C6A4041C49
 /**
  * Base controller class
  */
@@ -1233,7 +1233,9 @@ class ComponentController {
             valueType: 'html',
             toolbar: {
                 items: [
-                    "undo", "redo", "separator",
+                    "undo", 
+                    "redo", 
+                    "separator",
                     {
                         formatName: "size",
                         formatValues: ["8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt"] },
@@ -1241,16 +1243,34 @@ class ComponentController {
                         formatName: "font",
                         formatValues: ["Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana"]
                     },
-                    "separator", "bold", "italic", "strike", "underline", "separator",
-                    "alignLeft", "alignCenter", "alignRight", "alignJustify", "separator",
+                    "separator", 
+                    "bold", 
+                    "italic", 
+                    "strike", 
+                    "underline", 
+                    "separator",
+                    "alignLeft", 
+                    "alignCenter", 
+                    "alignRight", 
+                    "alignJustify", 
+                    "separator",
                     {
                         formatName: "header",
                         formatValues: [1, 2, 3, 4, 5, false]
-                    }, "separator",
-                    "orderedList", "bulletList", "separator",
-                    "color", "background", "separator",
-                    "link", "image", "separator",
-                    "clear", "codeBlock", "blockquote"
+                    }, 
+                    "separator",
+                    "orderedList", 
+                    "bulletList", 
+                    "separator",
+                    "color", 
+                    // "background", 
+                    "separator",
+                    // "link", 
+                    // "image", 
+                    "separator",
+                    "clear", 
+                    // "codeBlock", 
+                    // "blockquote"
                 ]
             }
         }
@@ -1274,6 +1294,10 @@ class ComponentController {
                 $("#" + parentId).css("width", "100%").css("width", "-=240px");
             }
         })
+    }
+
+    parentRecordChanged(){
+        MYSCOPE.get(this).$broadcast('RECORD_CHANGED');
     }
 }
 //ComponentController.controller.$inject = [$timeout];

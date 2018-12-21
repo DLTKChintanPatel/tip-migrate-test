@@ -1,4 +1,4 @@
-// LINT_TAG 599E5A8AEC1CF94C3CEAD2894A743508697280A1574B7356546A45C3940846CD
+// LINT_TAG 910AF12E3F23EA4C53A07E51531105742DE086D06948DA7EF85E156B2987774F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,10 +12,11 @@ import * as dx from 'DevExpress';
 import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
 import TreeList from '../../../treeList/treeList';
+import reassigneeFIndForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
 
 let businessUnitActivation = angular.module('businessUnitActivation', [
         'ui.router',
-        'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable','treeList'
+        'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable','treeList','reassigneefindform'
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

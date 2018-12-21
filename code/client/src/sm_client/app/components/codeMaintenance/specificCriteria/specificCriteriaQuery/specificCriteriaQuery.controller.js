@@ -1,4 +1,4 @@
-// LINT_TAG 400EFD326C1AAA844FA9C3B1B0E2AF49DB3D19C26A7DAE2AB5223203322E7780
+// LINT_TAG 8B021DCD26181941A6E86F90F7CB4092137AAD3E5241E3D45561DC18465E718F
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -43,6 +43,7 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         }, this);
 
         this.initializeVariables();
+        this.specificcriteriadomain.setCurrentGridResults(this.specificcriteriadomain.criteriaGridData);
 
     }
 
@@ -151,7 +152,6 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
 
     openPartFind () {
         openPartNumberFindForm( this, true );
-        angular.element( '#partNumberQuery' ).modal( 'show' );
     }
 
     partNumberFindFormGridClickOK ( rowData ) {

@@ -1,4 +1,4 @@
-// LINT_TAG B264DF55166E9108CD7F4298DD7753445EEF36D3FA1CE63AD0AFE148223ED7A5
+// LINT_TAG BE29C958A1CA3E5E20025B924D32BACB7EB56C2D6F04266F41C3728AD9BC4A0C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,10 +7,10 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from './../../../grid/grid';
-import keyWordQueryComponent from './keyWordQuery.component';
-import keyWordQueryService from './keyWordQuery.svc';
+import keywordQueryComponent from './keywordQuery.component';
+import keywordQueryService from './keywordQuery.svc';
 
-let keyWordQuery = angular.module('keyWordQuery', [
+let keywordQuery = angular.module('keywordQuery', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -22,7 +22,7 @@ let keyWordQuery = angular.module('keyWordQuery', [
                 template: '<keywordquery></keywordquery>'
             });
     })
-.directive('keywordquery', keyWordQueryComponent)
-.factory('keyWordQueryService', keyWordQueryService.factory);
+.directive('keywordquery', keywordQueryComponent)
+.factory('keywordQueryService', keywordQueryService.factory);
 
-export default keyWordQuery;
+export default keywordQuery;

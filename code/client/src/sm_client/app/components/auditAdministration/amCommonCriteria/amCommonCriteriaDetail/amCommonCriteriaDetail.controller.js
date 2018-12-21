@@ -1,4 +1,4 @@
-// LINT_TAG 6C3C741CCB75000BED3FFC7CB4A6B3399413A8E06F8F3FB5BE95EB1257CA36F
+// LINT_TAG 7DFD8262B152BC16F4F27D601538C698DAB7860FBC457A2157A98AEFC2D581F6
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -167,6 +167,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     
 
     loadInstructionMemoText () {
+        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
@@ -188,6 +189,8 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
                     deferred.resolve();
                 } );
         } else {
+            this.amcommoncriteriadomain.memoText = '';
+            this.amcommoncriteriadomain.memoTextEdited = false;
             deferred.resolve();
         }
 
@@ -197,46 +200,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     skillLevelChanged () {
         this.populateDescriptionField( "skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList );
         this.dataChanged();
-    }
-
-    dependentListPopulateDefault () {
-        // dependent on planCode and classification
-        let cls = this.critRecord.classification;
-        let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
-        let pcode = this.critRecord.planCode;
-        let tarr;
-        switch ( pcode ) {
-            case "1916":
-                let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
-                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
-                tarr = this.levelList.filter( item => item.planCode == "1916" );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
-
-                switch ( level ) {
-                    case 'Minor':
-                        this.critRecord.inspectionLevel = this.amcommoncriteriadomain.ipSetup.initMinorSampLvl1916;
-                        break;
-                    case 'Major':
-                        this.critRecord.inspectionLevel = this.amcommoncriteriadomain.ipSetup.initMajorSampLvl1916;
-                        break;
-                    case 'Critical':
-                        tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                        this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
-                        this.critRecord.inspectionLevel = "1916-VII";
-                        break;
-                    default:
-                        break;
-                }
-
-                this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
-                break;
-            case "Z14":
-            default:
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
-                tarr = this.levelList.filter( item => item.planCode == pcode );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
-                break;
-        }
     }
 
     generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName ) {
@@ -329,6 +292,8 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.updateHeaderInfo( this.critRecord );
         this.updateButtons();
         this.dataChanged();
+        this.amcommoncriteriadomain.memoText = '';
+        this.amcommoncriteriadomain.memoTextEdited = true;
     }
 
     convertToDecimalPlaces ( fieldValue ) {
@@ -376,12 +341,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         };
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
-        gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );

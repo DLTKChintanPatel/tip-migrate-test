@@ -1,4 +1,4 @@
-// LINT_TAG FB00029096EF5BF5456203E30E7F8C402088EB7E0A912F20070F3FB56AAECDBE
+// LINT_TAG C455DED3216EE88BBAE9FA2D92284642F359D6229F0CCE577120A886FD2BD47C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -12,33 +12,18 @@ class AmCommonCriteriaController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.critCodeScope = $scope;
         this.$state = $state;
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
+
+        this.domain.isScreenReadOnly = this.domain.accessType !== "E";
+
         this.vari = this.dataService.returnLanguage();
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
-        this.getIpSetup();
     }
-
-    getIpSetup () {
-        if (  !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
-            this.dataService.getIpSetup( {} ).then( data => {
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( "#amCommonCriteriaParentWarningModal" ).modal( "show" );
-                } else {
-                    this.domain.ipSetup = data.data.ipSetup;
-                }
-            } );
-        }
-    }
-    
-
-    //determineAccess() {
-    //    this.domain.editAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';
-    //    this.domain.viewAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'V' || this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';
-    //}
 
     isReviewApprovalEnabled () {
         return this.domain.ipSetup && this.domain.ipSetup.reqCritApproval === 'T';
@@ -323,13 +308,14 @@ class AmCommonCriteriaController extends ComponentController {
     reactivateCrit () {
         $log.info( "reactivateCrit" );
         let params = {
-            "auditCommonCriteria": this.domain.modifiedCritRecord,
+            "auditCommonCriteria": this.domain.query.active ? this.domain.modifiedCritRecord : this.domain.selectedListRow,
             "businessUnit": this.userData.businessUnit,
             "memoText": this.domain.memoText,
             "memoTextEdited": this.domain.memoTextEdited,
             "isDeleting": false,
             "histReactivate": 'Y'
         };
+
         this.amCommonCriteriaService.saveAmCommonCriteria( params ).then( data =>{
             $log.info( "reactivateCrit result: ", data );
             if ( data.message ) {
@@ -337,9 +323,24 @@ class AmCommonCriteriaController extends ComponentController {
                 angular.element( "#amCommonCriteriaParentWarningModal" ).modal( "show" );
             } else {
                 // this.domain.criteriaGridData.push( data.critRecord );
-                this.domain.currentGridResults.push( data.auditCommonCriteria );
-                this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( data.auditCommonCriteria, this.Scope );
+                if (this.domain.query.active) {
+                    this.domain.currentGridResults.push( data.auditCommonCriteria );
+                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                    this.setRecord( data.auditCommonCriteria, this.Scope );
+                } else {
+                    if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
+                        let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.criteriaGridData.splice( rowIndex, 1 );
+                        }
+                    }
+                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
+                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.currentGridResults.splice( rowIndex, 1 );
+                        }
+                    }
+                }
             }
         });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG D7DF5200B192239A68085117976CB4D176A9949D900BB719794C15B82C71C4A4
+// LINT_TAG F946454A4D606DDF805DB92E23A9D1FF5135E5DC58AC587312F8632F6D56CB17
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -96,7 +96,6 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
     }
     
     openPartNumber() {
-        angular.element("#partNumberQuery").modal("show");
         openPartNumberFindForm(this);
     }
 

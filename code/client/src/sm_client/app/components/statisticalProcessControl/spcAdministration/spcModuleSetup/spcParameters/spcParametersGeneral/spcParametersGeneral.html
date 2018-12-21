@@ -1,0 +1,96 @@
+<div id="reporting" class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class='col-sm-12'>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].GENERAL}}</legend>
+               <div class="row">
+                   <div class="col-sm-5">
+                    <div class="row equal-margin">
+                        <div class="col-sm-8 text-right">
+                            <label>{{vm.vari[0].SKIP_OBVIOUS_OUT_OF_RANGE}}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <div dx-check-box="{bindingOptions: {disabled: '!vm.domain.creatingNewRecord'}}" ng-model="vm.domain.currentSelectedRecord.skipObviousOutValue"></div>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-8 text-right">
+                            <label>{{vm.vari[0].OUT_OF_RANGE_MAX_MIN_FACTOR}}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="number" class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.maxMinFactor" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-8 text-right">
+                            <label>{{vm.vari[0].NUMBER_OF_SUBGROUPS_TO_CHART}}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="number" class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.defaultSubgroups" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
+                        </div>
+                    </div>
+                   </div>
+                   <div class="col-sm-7">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border">{{vm.vari[0].FLOW_RESULTS_FROM_MODULES}}</legend>
+                        <div class="row equal-margin">
+                            <div class="col-sm-8 text-right">
+                                <label>{{vm.vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromri" ng-options="x for x in ['M', 'N', 'P']" style="width:auto; display:inline"></select>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-8 text-right">
+                                <label>{{vm.vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromip" ng-options="x for x in ['M', 'N', 'P']" style="width:auto; display:inline"></select>
+                            </div>
+                        </div>
+                    </fieldset>
+                   </div>
+               </div>
+               <div class="row">
+                   <div class="col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border">{{vm.vari[0].VALIDATION_CODES}}</legend>
+                        <div class="row">
+                            <div class="col-sm-8">
+                                <div class="row equal-margin">
+                                    <div class="col-sm-12">
+                                        <label>{{vm.vari[0].ZERO_TO_TURN_VALIDATIONS}}</label>
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <label>{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <label>{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <label>{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON}}</label>
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <label>{{vm.vari[0].THAT_ALLOW_NULL_VALUES}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="row">
+                                    <div class="col-sm-8">
+                                        <label>{{vm.vari[0].MACHINE_CODE}}</label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.machValidate" ng-options="x for x in ['O', 'L', 'V', 'N']" style="width:auto; display:inline"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                       </fieldset>
+                   </div>
+               </div>
+           </fieldset>
+        </div>
+    </div>
+</div>
