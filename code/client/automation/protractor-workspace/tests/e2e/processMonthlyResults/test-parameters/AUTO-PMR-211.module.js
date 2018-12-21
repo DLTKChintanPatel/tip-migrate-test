@@ -1,0 +1,68 @@
+'use strict';
+var testId = 'AUTO-PMR-211';
+var dataSet = 'PMR001';
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var qualitative = requirePO('ProcessMonthlyResults/Qualitative');
+//TODO: There's an issue with logging all the way out in this test module that I will need to fix later. It's probably due to how the PMR.spec file is set up.
+// 
+// 
+
+try {
+    var data = require(datapath + dataSet + '.module');
+    module.exports = {
+        id: testId,
+        title: 'The application shall use the existing monthly results Qualitative Analysis information when re-processing a month/year reporting period that already exists in the DB.',
+        dataSet: dataSet,
+        input: data.input,
+        requirements: ['SM-REQ-2113'],
+        runTest: function() {
+            this.testFunction();
+        },
+        testFunction: function() {
+            go.to(processMonthlyResults);
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click();
+            go.to(qualitative);
+            var originalValues = {
+                'effectiveWeightField': '',
+                'effectiveRankField': '',
+                'effectiveScoreField': '',
+                'stockImpactWeightField': '',
+                'stockImpactRankField': '',
+                'stockImpactScoreField': '',
+                'qualitativeRatingField': ''
+            };
+            var fieldsToCheck = ['effectiveWeightField','effectiveRankField','effectiveScoreField','stockImpactWeightField','stockImpactRankField','stockImpactScoreField','qualitativeRatingField'];
+            
+            fieldsToCheck.forEach(function(field) {
+                var fieldStr = 'qualitative.' + field;
+                var elem = eval(fieldStr);
+                elem.getAttribute('value').then(function(originalValue) {  
+                    originalValues[field] = originalValue;
+                });
+            });
+
+            //TODO: There's an issue with logging all the way out in this test module that I will need to fix later. It's probably due to how the PMR.spec file is set up.
+            // topMenu.logOut();
+            // browser.waitForAngularEnabled(false);
+            // loginPage.fullLogin();
+            go.to(supplierMaster);
+            go.to(processMonthlyResults);
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click().then(function() {
+                go.to(qualitative);
+                fieldsToCheck.forEach(function(field) {
+                    var fieldStr = 'qualitative.' + field;
+                    var elem = eval(fieldStr);
+                    elem.getAttribute('value').then(function(currentValue) {  
+                        since(fieldStr + ' should be \'#{expected}\', but it\'s \'#{actual}\'').expect(originalValues[field]).toBe(currentValue);
+                    });
+                });
+            });
+
+        }
+    }
+} catch(e) {
+    console.log('Unable to run ' + testId + '. Data set ' + dataSet + ' does not exist for database: ' + browser.params.database.user + '@' + browser.params.database.server);
+}

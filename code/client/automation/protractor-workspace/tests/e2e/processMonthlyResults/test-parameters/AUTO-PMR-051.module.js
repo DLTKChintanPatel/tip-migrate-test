@@ -1,0 +1,78 @@
+'use strict';
+var testId = 'AUTO-PMR-051';
+var dataSet = 'PMR001';
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var c = requireHelper('CommonTools');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
+var supplierCategory = requirePO('SupplierCategory');
+var list = requirePO('SupplierCategory/List');
+var general = requirePO('SupplierCategory/General');
+var comments = requirePO('SupplierCategory/Comments');
+
+try {
+    var data = require(datapath + dataSet + '.module');
+    module.exports = { 
+        id: testId,
+        title: 'The Application shall allow user to calculate active months rating.',
+        dataSet: dataSet,
+        input: data.input,
+        requirements: ['SM-REQ-1126'],
+        runTest: function() {
+            this.setup();
+            this.testFunction();
+            this.reset();
+        },
+        setup: function() {
+            //Go to Supplier Category and change months dropdown to "Active"
+            go.to(supplierCategory);
+            browser.wait(supplierCategory.scope.isPresent(), 5000);
+            list.selectSupplierCategory(data.expected.supplier.category);
+            go.to(general);
+
+            general.monthsDropdown.$('option:checked').getText().then(function(value) {
+                if(value.trim() != 'Active') {
+                    general.monthsDropdown.click();
+                    c.selectFromDropdown(general.monthsDropdown,'Active');
+                    go.to(comments);
+                    comments.saveButton.click();
+                }
+            });
+        },
+        testFunction: function() {
+            //Ensure that entering the data and clicking calculate will work
+            go.to(processMonthlyResults);
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click();
+            go.to(receivingDelivery);
+            
+            receivingDelivery.riDeliveryRatingField.getAttribute('value').then(function(value) {
+                var fieldStr = 'receivingDelivery.riDeliveryRatingField';
+                since('typeof parseFloat('+fieldStr + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
+                // console.log(fieldStr + ' parseFloat(value): ', parseFloat(value));
+                since('isNaN(parseFloat('+ fieldStr +')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
+                since(fieldStr + ' was an empty string.').expect(value).not.toBe('');
+                since(fieldStr + ' was an empty string.').expect(value).not.toBe(' ');
+                since(fieldStr + '\'s value was falsy.').expect(value).toBeTruthy();
+            });
+        },
+        reset: function() {
+            //Reset the months dropdown for the Supplier Category, if necessary
+            go.to(supplierCategory);
+            browser.wait(supplierCategory.scope.isPresent(), 5000);
+            list.selectSupplierCategory(data.expected.supplier.category);
+            go.to(general);
+
+            general.monthsDropdown.$('option:checked').getText().then(function(value) {
+                if(value.trim() != data.expected.supplierCategory.tabs.general.dropdowns.monthsDropdown) {
+                    general.monthsDropdown.click();
+                    c.selectFromDropdown(general.monthsDropdown,data.expected.supplierCategory.tabs.general.dropdowns.monthsDropdown);
+                    go.to(comments);
+                    comments.saveButton.click();
+                }
+            });
+        }
+    }
+} catch(e) {
+    console.log('Unable to run ' + testId + '. Data set ' + dataSet + ' does not exist for database: ' + browser.params.database.user + '@' + browser.params.database.server);
+}

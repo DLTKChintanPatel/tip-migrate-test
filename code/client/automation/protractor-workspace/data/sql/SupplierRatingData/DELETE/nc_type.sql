@@ -1,0 +1,1 @@
+delete from AUTOTESTING.nc_type;

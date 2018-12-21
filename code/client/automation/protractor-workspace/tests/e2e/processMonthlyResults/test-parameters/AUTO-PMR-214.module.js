@@ -1,0 +1,70 @@
+'use strict';
+var testId = 'AUTO-PMR-214';
+var dataSet = 'PMR001';
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var supplierCategory = requirePO('SupplierCategory');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var oneMonth = requirePO('ProcessMonthlyResults/OneMonth');
+var threeMonth = requirePO('ProcessMonthlyResults/ThreeMonth');
+var sixMonth = requirePO('ProcessMonthlyResults/SixMonth');
+var twelveMonth = requirePO('ProcessMonthlyResults/TwelveMonth');
+var list = requirePO('SupplierCategory/List');
+var blendedRating = requirePO('SupplierCategory/BlendedRating');
+
+try {
+    var data = require(datapath + dataSet + '.module');
+    module.exports = {
+        id: testId,
+        title: 'The Application shall provide a "Receiving Delivery Weight" row that will be available to blend.',
+        dataSet: dataSet,
+        input: data.input,
+        requirements: ['SM-REQ-128'],
+        runTest: function() {
+            this.testFunction();
+        },
+        testFunction: function() {
+            go.to(supplierCategory);
+            browser.wait(supplierCategory.scope.isPresent(), 5000);
+            list.selectSupplierCategory(data.expected.supplier.category);
+            go.to(blendedRating);
+
+            var supplierCategoryValues = {
+                'deliveryReceivingWeightField': '',
+                'overallReceivingWeightField': ''
+            };
+
+            var processMonthlyResultsFields = [
+                'riDeliveryRatingDeliverySettingsField',
+                'riDeliveryRatingOverallSettingsField'
+            ];
+    
+            var tabStrs = ['oneMonth','threeMonth','sixMonth','twelveMonth'];
+    
+            Object.keys(supplierCategoryValues).forEach(function(field) {
+                var fieldStr = 'blendedRating.' + field;
+                var elem = eval(fieldStr);
+                elem.getAttribute('value').then(function(originalValue) {  
+                    supplierCategoryValues[field] = originalValue;
+                });
+            });
+
+            go.to(processMonthlyResults);
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click().then(function() {
+                tabStrs.forEach(function(tabStr) {
+                    var tabLink = eval('processMonthlyResults.' + tabStr + 'Tab');
+                    tabLink.click();    
+                    processMonthlyResultsFields.forEach(function(field, fieldIndex) {
+                        var fieldStr = tabStr + '.' + field;
+                        var elem = eval(fieldStr);
+                        elem.getAttribute('value').then(function(originalValue) {
+                            expect(supplierCategoryValues[fieldIndex]).toBe(originalValue);
+                        });
+                    });
+                });
+            });
+        }
+    }
+} catch(e) {
+    console.log('Unable to run ' + testId + '. Data set ' + dataSet + ' does not exist for database: ' + browser.params.database.user + '@' + browser.params.database.server);
+}
