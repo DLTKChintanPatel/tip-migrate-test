@@ -1,4 +1,4 @@
-// LINT_TAG F4FED2EBF60E2CF74E3641DCD97ABC1A49EB82CDA22FC85390CC042E6DD49E18
+// LINT_TAG 8D351AF877FF8476035CAC63220738D9FF0D63F8D6F65F7A57FA26159B82ADB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,17 +11,8 @@ import java.math.BigDecimal;
 
 public class SpcNumResultRegisterRequestDTO extends BaseRequestDTO {
 
-    private long critSn;
     private long sessionSn;
     private BigDecimal measure;
-
-    public long getCritSn() {
-        return critSn;
-    }
-
-    public void setCritSn(long critSn) {
-        this.critSn = critSn;
-    }
 
     public long getSessionSn() {
         return sessionSn;

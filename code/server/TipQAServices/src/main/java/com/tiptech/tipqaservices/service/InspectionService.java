@@ -1,4 +1,4 @@
-// LINT_TAG 138203E5F596178A4C6BA200DEA2B6A3EDB008DB1E911A1F190FCDDA3FD05EBA
+// LINT_TAG 598DA2E8F23E7050C8CE06E35BFE51010F70FCEFB7425E4B8D80BF8F639D70FA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3727,7 +3727,7 @@ public class InspectionService {
                  } else {
                      spcCriteria.setCritRev(1); 
                  }
-                ipCriteria.setSpcCritSn(spcService.createIpSpcCritieria(spcCriteria));
+                ipCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria));
             }
             
             ipCriteria.setCritDate(dateUtils.getCurrentDBDate());
@@ -3933,7 +3933,7 @@ public class InspectionService {
                  } else {
                      spcCriteria.setCritRev(1); 
                  }
-                ipCommonCriteria.setSpcCritSn(spcService.createIpSpcComCritieria(spcCriteria));
+                ipCommonCriteria.setSpcCritSn(spcService.createIpSpcComCriteria(spcCriteria));
             }
             
             ipCommonCriteria.setCritDate(dateUtils.getCurrentDBDate());
