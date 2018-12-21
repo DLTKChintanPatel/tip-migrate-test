@@ -6697,3 +6697,5 @@ RUN_CHART = Run Chart
 SPEC_MAX = Spec Max
 SPEC_MIN = Spec Min
 SESSION_NUMBER = Session Number
+CP = Cp
+CPK = Cpk
