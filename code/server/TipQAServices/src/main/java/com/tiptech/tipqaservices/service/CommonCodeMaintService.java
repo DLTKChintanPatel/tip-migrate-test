@@ -317,6 +317,7 @@ import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import java.util.ArrayList;
 import static java.util.Objects.isNull;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -2271,21 +2272,12 @@ public class CommonCodeMaintService {
         GtCommCritHist gtCommCritHist = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
-        gtCommCritHist = gtCommCritHistDAO.getCommonCalibrationHist(req.getCritCode(), businessUnits);
         if (gtCommCrit != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_COMM_CRIT_CODE");
         } else {
-            if (gtCommCritHist != null && req.isIsNew()) {
-                response.setMessage("DUPLICATE_DMTYPE_CODE_IN_HIST");
-            } else {
                 if (req.isIsNew()) {
-                    gtCommCrit = new GtCommCrit(0, req.getCritSn(), req.getCritCode(), req.getCritRev(), req.getCritDesc(), req.getMeasurementReq(),
-                            req.getAlwNumValues(), req.getCritDate(), req.getWhoModified(), req.getSpecMin(), req.getSpecMax(), req.getTarget(), req.getNewArticle(),
-                            req.getCalArticle(), req.getInstMtsn(), req.getSkillLevel(), req.getClassification(), req.getAttachmentGrp(), req.getBusinessUnit(), req.getPassFailRequired(),
-                            req.getUnits2(), req.getAppliesToPmNewArticle(), req.getAppliesToPmMonthly(), req.getAppliesToPmQuarterly(), req.getAppliesToPmSemiAnnual(), req.getAppliesToPmAnnual(),
-                            req.getAttachmentGrpTemplate(), req.getAppliesToPmWeekly(), req.getNegativeTolerance(), req.getBilateralTolerance(), req.getPositiveTolerance(), req.getMeasurementType(),
-                            req.getToleranceType(), req.getPreloadQtyType(), req.getNumberRowsPerPiece(), req.getAttachmentGrpViewable(), req.getGdtPrimary(), req.getGdtDescription(),
-                            req.getToolNumbersRequired(), req.getMinimumNumberToolsRequired(), req.getAllowAttributeSpecs(), req.getAppliesToPmUses(), req.getAppliesToPmIntervals());
+                    gtCommCrit = new GtCommCrit();
+                    BeanUtils.copyProperties(req, gtCommCrit);
                     gtCommCritDAO.saveOrUpdateCommonCalibration(gtCommCrit, req.isIsNew());
                 } else {
                     gtCommCrit.setCritDesc(req.getCritDesc());
@@ -2296,12 +2288,10 @@ public class CommonCodeMaintService {
 
                     gtCommCritDAO.saveOrUpdateCommonCalibration(gtCommCrit, req.isIsNew());
                 }
-            }
             response.setCritCode(gtCommCrit.getCritCode());
             response.setCritDesc(gtCommCrit.getCritDesc());
             /*response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
               response.setRStatus(gtFedSupplyClass.getRStatus());*/
-
         }
         return response;
     }
