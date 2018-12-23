@@ -407,11 +407,11 @@ public class DMDocumentService {
         return true;
     }
     
-    public ResultDTO saveOrUpdateDmType(DmTypePageHeaderRequestDTO req) throws Exception, Throwable {
+    public DmType saveOrUpdateDmType(DmTypePageHeaderRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
         String success = "";
         DmType dmType = null;
-        
+        DmType dmType1 = new DmType();
         DmTypeHist dmTypeHist = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         dmType = dmTypeDAO.getDmType(businessUnits, req.getDmTypeCode());
@@ -425,10 +425,9 @@ public class DMDocumentService {
             }
             else{
             if (req.getDmTypePk() == 0) {
-                DmType dmType1 = new DmType();
                 PropertyHelper.copyProperties(req, dmType1);
                 dmType1.setCommentsMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getCommentsStringMtsn(), new Long(0)));
-                dmTypeDAO.saveOrUpdateDmType(dmType1);
+               dmType1 = dmTypeDAO.saveOrUpdateDmType(dmType1);
             } else {
                  DmType dmType2 = new DmType();
                  PropertyHelper.copyProperties(req, dmType2);
@@ -442,7 +441,7 @@ public class DMDocumentService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
              
         }
-        return response;
+        return dmType1;
     }
 
     public GEscalationResponseDTO getDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {

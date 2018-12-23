@@ -169,17 +169,18 @@ public class DMDocumentController {
     }
     
     @RequestMapping(value = "/dm/saveOrUpdateDmType", method = RequestMethod.PUT)
-    public ResultDTO saveOrUpdateAssetCategory(@RequestBody DmTypePageHeaderRequestDTO request) throws Throwable {
+    public Object saveOrUpdateAssetCategory(@RequestBody DmTypePageHeaderRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
+        DmType dmType = null;
         try {
-            response = dmDocumentService.saveOrUpdateDmType(request);
+            dmType = dmDocumentService.saveOrUpdateDmType(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ResultDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        return response;
+        return dmType;
     }
     
     @RequestMapping(value = "/dm/getDmVoidDocumentList", method = RequestMethod.PUT)

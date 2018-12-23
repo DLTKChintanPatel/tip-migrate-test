@@ -78,7 +78,7 @@ public class DMTypeDAO {
         return resList;
     }
     
-    public boolean saveOrUpdateDmType(DmType dmType) throws Throwable {
+    public DmType saveOrUpdateDmType(DmType dmType) throws Throwable {
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -95,7 +95,7 @@ public class DMTypeDAO {
             logger.error(e.getMessage());
             throw (e);
         }
-        return true;
+        return dmType;
     }
 
     
