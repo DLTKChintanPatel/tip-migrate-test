@@ -37,9 +37,14 @@ class DMCategoryFormViewController extends DMCategoryController {
             self.setUserAccess();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            self.saveFormData();
-            console.log('save: ' + 'dmCategoryFormView');
-        } );
+            if (this.segmentRecord.dmCategory === '' && this.segmentRecord.dmCategory === null){
+                let warningMessage = "Please Enter a DM Category Code before continuing.";
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.saveFormData();
+                console.log('save: ' + 'dmCategoryFormView');
+            }
+        });
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.cancelChanges();
         } );

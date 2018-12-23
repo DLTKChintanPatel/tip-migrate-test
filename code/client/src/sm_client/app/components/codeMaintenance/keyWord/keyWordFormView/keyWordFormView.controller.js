@@ -56,7 +56,7 @@ class KeywordFormViewController extends KeywordController {
         
         $scope.$on('SAVE_CHANGES', (event) => {
             if (!this.record.keyword) {
-                let warningMessage = "Please Enter a DM Category Code before continuing.";
+                let warningMessage = "Please Enter a Keyword Code before continuing.";
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.saveData();

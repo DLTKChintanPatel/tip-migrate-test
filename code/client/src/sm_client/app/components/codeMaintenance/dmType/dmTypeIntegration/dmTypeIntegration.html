@@ -1,121 +1,48 @@
-<div id="dmTypeIntegration" class=" white-bk" style="padding:20px">
-    <div class="row margin-btn-rows">
-        <div class="col-md-12">
-            <div class="tipitem margin-betn-divs">
-                <label class="section-font-size-header">{{ vm.vari[0].AUTOMATIC_SURVEY_RESULTS_UPDATE_FOR_SUPPLIER_MASTER_SCREEN }}</label>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-12">
-                        <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].UPDATE_SUPPLIER_SURVEY_RESULTS}}">{{vm.vari[0].UPDATE_SUPPLIER_SURVEY_RESULTS}}</legend>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <input type="radio" ng-model="vm.domain.currentSelectedRecord.VUpdateResults" value="M"/>
-                                    <label>{{vm.vari[0].MANUAL}}</label>
+<div class="container-fluid white-bk">
+        <div class="row">
+            <div class="col-xs-4">
+                    <div class="form-group form-group-sm">
+                            <fieldset class="scheduler-border">	
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AUTO_LINK_ACCQUIRED_DOCUMENT}}">{{vm.vari[0].AUTO_LINK_ACCQUIRED_DOCUMENT}}</legend>
+                                <div class="row equal-margin">
+                                    <div class="col-xs-8">
+                                        <label ng-attr-title="{{vm.vari[0].O_OFF}}">{{vm.vari[0].O_OFF}}</label><br>
+                                        <label ng-attr-title="{{vm.vari[0].O_OFF}}">{{vm.vari[0].A_AUDIT_MODULE}}</label><br>
+                                        <label ng-attr-title="{{vm.vari[0].R_RECEIVING_INSPECTION}}">{{vm.vari[0].R_RECEIVING_INSPECTION}}</label><br>
+                                        <label ng-attr-title="{{vm.vari[0].P_PO_PO_LINE}}">{{vm.vari[0].P_PO_PO_LINE}}</label>
+                                    </div>
+                                    <div class="col-xs-4">
+                                            <label ng-attr-title="{{vm.vari[0].MODULE}}">{{vm.vari[0].MODULE}}</label>
+                                        <select class="form-control pull-right" ng-model="vm.domain.dmType.autoLinkDoc" ng-change="vm.domain.setEditedDMType('mustEnterClosureComment', vm.domain.dmType.mustEnterClosureComment);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions"/>
+                                    </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <input type="radio" ng-model="vm.domain.currentSelectedRecord.VUpdateResults" value="A"/>
-                                    <label>{{vm.vari[0].AUTOMATIC}}</label>
-                                </div>
-                            </div>
-                        </fieldset>
-                    </div>
-                    <div class="col-md-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_GT_OR_EQ}}">
-                            {{vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_GT_OR_EQ }}
-                        </label>
-                        <div class="row">
-                            <div class="col-sm-3">
-                                <input type="text" class="form-control"
-                                    ng-model="vm.domain.currentSelectedRecord.vpercentage"
-                                    ng-disabled="vm.isScreenReadOnly"
-                                    ng-change="vm.dataChanged()"
-                                    ng-class="{'required-field': vm.element.drawRedBorder}"
-                                />
-                            </div>
-                            <div class="col-sm-6">
-                                <select class="form-control"
-                                    ng-model="vm.domain.currentSelectedRecord.vlowRating"
-                                    ng-change="vm.dataChanged()"
-                                    ng-disabled="vm.isScreenReadOnly"
-                                >
-                                    <option></option>
-                                </select>
-                            </div>
-                        </div> 
-                    </div>
-                    <div class="col-md-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_LT}}">
-                            {{vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_LT }}
-                        </label>
-                        <div class="row">
-                            <div class="col-sm-6">
-                                <select class="form-control"
-                                    ng-model="vm.domain.currentSelectedRecord.vhiRating"
-                                    ng-change="vm.dataChanged()"
-                                    ng-disabled="vm.isScreenReadOnly"
-                                >
-                                    <option></option>
-                                </select>
-                            </div>
+                                
+                            </fieldset>
                         </div>
-                    </div>
-                </div>       
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AUTO_LINK_ACCQUIRED_DOCUMENT}}">{{vm.vari[0].AUTO_LINK_ACCQUIRED_DOCUMENT}}</legend>
+                    <div class="equal-margin">
+                        <div class="active-box" style="display: inline-block;">
+                            <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.usingNcTrace" ng-change="vm.domain.setEditedDMType('applyWclComntToEntireNc', vm.domain.dmType.applyWclComntToEntireNc);"/>
+                            </div>
+                            <label class "ng-binding" ng-attr-title="{{vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}">{{vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}</label>
+                        </div>
+                </fieldset>
             </div>
         </div>
-    </div>
-    <div class="row margin-btn-rows">
-        <div class="col-md-12">
-            <div class="tipitem margin-betn-divs">
-                <label class="section-font-size-header">{{ vm.vari[0].CA }}</label>
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-12">
-                        <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
-                                ng-true-value="'T'" 
-                                ng-false-value="'F'"
-                                ng-model="vm.domain.currentSelectedRecord.pventClsWOpnCa"
-                            />
-                            {{vm.vari[0].REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AUDIT}}
-                        </label>
+        </div>
+        
+        <!-- Warning Modal -->
+        <div class="modal fade" id="moduleIntegrationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+            <div class="modal-dialog" role="document" style="margin-top: 160px;">
+                <div class="modal-content">
+                    <div class="modal-body" >
+                        {{vm.warningMessage}}
                     </div>
-                    <div class="col-sm-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ALLOW_AUDIT_TO_BE_COMPLETED_WHEN_A_CRITERIA_LINE_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED}}">{{vm.vari[0].ALLOW_AUDIT_TO_BE_COMPLETED_WHEN_A_CRITERIA_LINE_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED }}</label>
-                        <select class="form-control"
-                            ng-model="vm.domain.currentSelectedRecord.allowCompleteWithoutCa"
-                            ng-change="vm.dataChanged()"
-                            ng-disabled="vm.isScreenReadOnly"
-                        >
-                            <option value="N">N</option>
-                            <option value="M">M</option>
-                            <option value="P">P</option>
-                        </select>               
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
                     </div>
-                    <div class="col-sm-12">
-                        <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
-                                ng-true-value="'T'" 
-                                ng-false-value="'F'"
-                                ng-model="vm.domain.currentSelectedRecord.passCritInstToCa"
-                            />
-                            {{vm.vari[0].TRANSFER_CRITERIA_INSTRUCTION_AND_RESULT_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION}}
-                        </label>
-                    </div>
-                    <div class="col-sm-12">
-                        <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
-                                ng-true-value="'T'" 
-                                ng-false-value="'F'"
-                                ng-model="vm.domain.currentSelectedRecord.useTypeToCaTypeRel"
-                            />
-                            {{vm.vari[0].USE_AM_TYPE_TO_CA_TYPE_RELATION}}
-                        </label>
-                    </div>
-                </div>       
+                </div>
             </div>
         </div>
-    </div>
-</div>
-
+        

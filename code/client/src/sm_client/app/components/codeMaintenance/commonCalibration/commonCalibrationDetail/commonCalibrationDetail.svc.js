@@ -18,8 +18,8 @@ class commonCalibrationDetailService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    getCommonCalibrationHistory(request) {
-        return this.dataService.getCommonCalibrationHistory(request).then(result => result.data);
+    getIpCommonCriteriaHistory(request) {
+        return this.dataService.getIpCommonCriteriaHistory(request).then(result => result.data);
     }
 
     getListGridColumns ( lang ) {

@@ -40,23 +40,23 @@ class dmTypeListController extends dmTypeController {
 
     getDMTypeList ( refresh ) {
         //Clear domain data
-        this.dmtypelistGridConfig = this.getNcTypeListGridConfigs();
+        this.dmtypelistGridConfig = this.getDmTypeListGridConfigs();
         if(!this.domain.dmtypelistGridData || this.domain.dmtypelistGridData.length == 0 || !this.$state.previousState.name.includes("app.dmtype") || refresh){
-            this.dmTypeListService.getNcTypeListGridConfigs()
+            this.dmTypeListService.getDMTypeList()
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
                         this.$state.go( 'error', { "data": data.message } );
                     } else {
-                        this.dmtypelistGridData = data.dmtypelist;
-                        this.domain.dmtypelistGridData = this.dmtypelistGridData;
-                        this.domain.dmTypeNameList = data.dmtypelist.map(x => x.typeCode);
+                        this.dmtypeListGridData = data.dmTypeList;
+                        this.domain.dmtypelistGridData = data.dmTypeList;
+                        // this.domain.dmTypeNameList = data.dmtypelist.map(x => x.typeCode);
                         this.domain.firstLoad = true;
-                        this.domain.dmType = {};
-                        this.mapSource = new DevExpress.data.DataSource({
-                            store: this.domain.dmtypelistGridData,
-                            paginate: false
-                        });
+                        // this.domain.dmType = {};
+                        // this.mapSource = new DevExpress.data.DataSource({
+                        //     store: this.domain.dmtypelistGridData,
+                        //     paginate: false
+                        // });
                     }
                 } );
         }
@@ -70,7 +70,7 @@ class dmTypeListController extends dmTypeController {
         }
     }
 
-    getDMTypeListGridConfigs () {
+    getDmTypeListGridConfigs () {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dmTypeListService.getDMTypeListGridColumns( this.vari[0] );
@@ -89,37 +89,37 @@ class dmTypeListController extends dmTypeController {
                 if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
-                    if(rowData){
-                        this.domain.currentRecordIndex = 0;
-                        this.domain.setDMType(rowData);
-                        this.getDispositionCodes();
-                        this.isDMTypeModuleViewOnly();
-                    }
+                    // if(rowData){
+                    //     this.domain.currentRecordIndex = 0;
+                    //     this.domain.setDMType(rowData);
+                    //     this.getDispositionCodes();
+                    //     this.isDMTypeModuleViewOnly();
+                    // }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                // self.mapSource.filter(filter ? filter: null);
+                // self.mapSource.sort(sortOptions ? sortOptions:null);
 
-                self.domain.originalGridData = self.mapSource.store()._array;
+                // self.domain.originalGridData = self.mapSource.store()._array;
 
                 let self_ = this;
-                if (filter || sortOptions){
-                    self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.originalGridData = items;
-                        if(!self_.domain.firstLoad){
-                            self_.domain.currentRecordIndex = 0;
-                            self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                            self_.changeSelectedRow();
-                        }
-                        else{
-                            self_.domain.firstLoad = false;
-                        }
-                    });
-                }
+                // if (filter || sortOptions){
+                //     self_.mapSource.load()
+                //     .done(function (items) {
+                //         $log.info('My filtered datasource', items);
+                //         self_.domain.originalGridData = items;
+                //         if(!self_.domain.firstLoad){
+                //             self_.domain.currentRecordIndex = 0;
+                //             self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
+                //             self_.changeSelectedRow();
+                //         }
+                //         else{
+                //             self_.domain.firstLoad = false;
+                //         }
+                //     });
+                // }
             }
         };
         gridConfig.onRowClick = (e) => {

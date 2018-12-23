@@ -4895,7 +4895,11 @@ class DataService {
         return this.doPut("cm/deleteStockRoomLocation", params);
     }
 
-    
+    // DM TYPE Calling
+    saveOrUpdateDmType(params) {
+        return this.doPut("dm/saveOrUpdateDmType", params);
+    }
+
     //DM Task Code
     //query
     getDMTaskCode(params) {
@@ -4963,6 +4967,22 @@ class DataService {
         return this.doPut("dm/getDmTypeDocumentList", params);
     }
 
+    getCommonCalibration(params) {
+        return this.doPut("cm/getCommonCalibration", params);
+    }
+
+    saveOrUpdateCommonCalibration(params) {
+        return this.doPut("cm/saveOrUpdateCommonCalibration", params);
+    }
+
+    
+    getDmTypeDocumentList(params) {
+        return this.doPut("dm/getDmTypeDocumentList", params);
+    }
+
+    getCommonCalibrationHist(params) {
+        return this.doPut("cm/getCommonCalibrationHist", params);
+    }
 
    
     static factory($q, $http, restService) {

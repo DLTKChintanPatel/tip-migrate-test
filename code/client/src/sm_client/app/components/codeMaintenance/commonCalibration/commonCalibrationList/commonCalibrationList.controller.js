@@ -218,6 +218,11 @@ class CommonCalibrationListController extends CommonCalibrationController {
             },
             {
                 "alignment": 'center',
+                "dataField": 'critRev',
+                "caption":   lang.REVISION
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'critDesc',
                 "caption":   lang.DESCRIPTION
             },
@@ -233,44 +238,19 @@ class CommonCalibrationListController extends CommonCalibrationController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'firstarticle',
-                "caption":   lang.FIRST_ARTICLE
+                "dataField": 'measurementReq',
+                "caption":   lang.MEASUREMENT_REQURED
             },
-            {
-                "alignment": 'center',
-                "dataField": 'lotByLot',
-                "caption":   lang.STANDARD_LOT
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'engineering',
-                "caption":   lang.ENGINEERING
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'rework',
-                "caption":   lang.REWORK
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'aql',
-                "caption":   lang.AQL
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'quantity',
-                "caption":   lang.QUANTITY_OR_PERCENT
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'inspectionLevel',
-                "caption":   lang.INSPECTION_LEVEL
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'critRev',
-                "caption":   lang.REVISION
-            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'inspectionLevel',
+            //     "caption":   lang.INSPECTION_LEVEL
+            // },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'critRev',
+            //     "caption":   lang.REVISION
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'critDate',
@@ -323,9 +303,9 @@ class CommonCalibrationListController extends CommonCalibrationController {
                 "caption":   lang.POSITIVE_TOLERANCE
             },
             {
-               alignment: 'center',
-               dataField: 'measurementType',
-               caption: lang.ATTRIBUTE_VARIABLE
+               "alignment": 'center',
+               "dataField": 'measurementType',
+               "caption": lang.ATTRIBUTE_VARIABLE
             },
             {
                 "alignment": 'center',
@@ -363,46 +343,9 @@ class CommonCalibrationListController extends CommonCalibrationController {
                 "caption":   lang.DEFECT_LOCATION
             },
             {
-                "alignment": 'center',
-                "dataField": 'referenceLocation',
-                "caption":   lang.REFERENCE_LOCATION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'accountability',
-                "caption":   lang.ACCOUNTABILITY_TYPE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'critStatus',
-                "caption":   lang.CRITERIA_STATUS
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'approvedBy',
-                "caption":   lang.APPROVED_BY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateApproved',
-                "dataType":  "date",
-                "caption":   lang.DATE_APPROVED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'completedBy',
-                "caption":   lang.COMPLETED_BY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateCompleted',
-                "dataType":  "date",
-                "caption":   lang.DATE_COMPLETED
-            },
-            {
-               alignment: 'center',
-               dataField: 'preloadQtyType',
-               caption: lang.PRELOAD_DATA_CAPTURE_GRID
+               "alignment": 'center',
+               "dataField": 'preloadQtyType',
+               "caption": lang.PRELOAD_DATA_CAPTURE_GRID
             },
             {
                 "alignment": 'center',
@@ -418,26 +361,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
                 "alignment": 'center',
                 "dataField": 'minimumNumberToolsRequired',
                 "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
-            },
-            {
-               alignment: 'center',
-               dataField: 'showMeasurementLimits',
-               caption: lang.SHOW_MEASUREMENT_LIMITS
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'requireRevision',
-                "caption":   lang.REVISION_REQUIRED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'isReviewTextRevised',
-                "caption":   lang.REVISION_APPR_COMMENT_REVISED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'prvntIfPriorCritIncmp',
-                "caption":   lang.PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP
             },
             {
                 "alignment": 'center',

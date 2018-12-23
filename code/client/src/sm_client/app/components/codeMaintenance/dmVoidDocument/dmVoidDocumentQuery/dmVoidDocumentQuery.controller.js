@@ -22,10 +22,11 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
         this.domain.voidDocumentDataEdited = false;
         this.domain.disabledNavigationBar = false;
         this.queryData = [];
-        this.queryData.selectedStatus = ["NEW", "SPR", "WCA", "WPD", "WD", "WA", "WCL"];
+        this.queryData.selectedStatus = ["WE", "WA", "WR"];
+        this.queryData.selectedType = ["710RESTRICTED","710UNRESTRICTED","CERTIFICATION","DMTYPE","TITLE","TEST","DOCUMENT","PRAP"];
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
-        this.toggleBtn = this.vari[0].CLEAR;
+        this.toggleBtn2 = this.vari[0].CLEAR;
         this.from = '';
         var self = this;
         $scope.$on('tip:logout', () => {
@@ -182,7 +183,7 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
 
     selectAllOpenStatus() {
         if (!this.allOpenStatusSelected) {
-            this.queryData.selectedStatus = ["WE", "WA", "WR", "REL"];
+            this.queryData.selectedStatus = ["WE", "WA", "WR"];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         } else {
@@ -195,12 +196,12 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
 
     selectAllOpenType() {
         if (!this.allOpenTypeSelected) {
-            this.queryData.selectedType = ["WE", "WA", "WR", "REL"];
+            this.queryData.selectedType = ["710RESTRICTED","710UNRESTRICTED","CERTIFICATION","DMTYPE","TITLE","TEST","DOCUMENT","PRAP"];
             this.allOpenTypeSelected = true;
-            this.toggleBtn = this.vari[0].CLEAR;
+            this.toggleBtn2 = this.vari[0].CLEAR;
         } else {
             this.queryData.selectedType = "";
-            this.toggleBtn = this.vari[0].ALL_TYPE;
+            this.toggleBtn2 = this.vari[0].ALL_TYPE;
             this.allOpenTypeSelected = false;
         }
 
