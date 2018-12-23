@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeToCategoryRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
@@ -361,20 +362,20 @@ public class DMDocumentController {
     }
 
     @RequestMapping(value = "/dm/getDmTypeToCatRelList", method = RequestMethod.PUT)
-    public DmTypeToCatRelResponseDTO getDmTypeToCatRelList(@RequestBody DmTypeRequestDTO req) throws Exception {
+    public List<DmTypeToCategoryRelRequestDTO> getDmTypeToCatRelList(@RequestBody DmTypeRequestDTO req) throws Exception {
         DmTypeToCatRelResponseDTO response = new DmTypeToCatRelResponseDTO();
-        List<DmTypeToCatRel> dmTypeToCatRel = new ArrayList<>();
+        List<DmTypeToCategoryRelRequestDTO> dmTypeToCatRel = new ArrayList<>();
         try {
             if (req != null) {
                 dmTypeToCatRel = dmTypeDAO.getDmTypeToCatRelList(req.getBusinessUnit(), req.getDmType());
             }
-            response.setDmTypeToCatRelList(dmTypeToCatRel);
+           
         } catch (Exception e) { 
             logger.error(e.getMessage(), e);
             response = new DmTypeToCatRelResponseDTO();
             response.setMessage(e.getMessage());
         }
-        return response;
+        return dmTypeToCatRel;
     }
     
     @RequestMapping(value = "/dm/getDmTypeHistoryList", method = RequestMethod.PUT)
