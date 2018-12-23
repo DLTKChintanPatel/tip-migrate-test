@@ -1,55 +1,134 @@
-<div id="reporting" class=" white-bk" style="padding:20px">
-    <div class="row margin-btn-rows">
-        <div class="col-md-2 col-sm-3">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>    
-        </div> 
-        <div class="col-md-4 co-md-6">
-            <input type="text" class="form-control" ng-model="vm.domain.queryObj.commodityCode" capitalize="true">    
-        </div> 
-        <div class="col-md-offset-3 col-md-3 co-md-4">
-            <button class="btn btn-default" ng-click="vm.clear()">{{vm.vari[0].CLEAR}}</button>   
-            <button class="btn btn-primary" ng-click="vm.performQuery()">{{vm.vari[0].OK}}</button>  
-        </div>  
-    </div> 
-    <div class="row margin-btn-rows">
-        <div class="col-md-2 col-sm-4">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>    
-        </div> 
-        <div class="col-md-4 co-md-8">
-            <input type="text" class="form-control" ng-model="vm.domain.queryObj.description">    
-        </div>   
-    </div> 
-        <!-- <div class="col-md-6">
-            <div class="equal-margin ">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
-                <input type="text" style="max-width:500px; text-transform:uppercase" class="form-control" ng-model="vm.domain.queryObj.commodityCode">
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" style="max-width:500px" class="form-control" ng-model="vm.domain.queryObj.description" >
-            </div>
-        </div>
-        <div class="pull-right col-md-6">
-            <div class="pull-right">
-                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.clear()">Clear</button>
-                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.performQuery()">Ok</button>
-            </div>
-        </div>
-    </div> -->
-</div>
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div class="white-bk">
+        <div class="row">
+            <div class="col-sm-7">
+                <div class="row">
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.specificcalibrationdomain.query.critCode"
+                            capitalize="true" />
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].SKILL_LEVEL}}</label>
+                        <input type="text" class="form-control input" list="skillLevelMRUList" ng-model="vm.specificcalibrationdomain.query.skillLevel"
+                            capitalize="true" />
+                        <datalist id="skillLevelMRUList">
+                            <option ng-repeat="mruData in vm.skillLevelMRUValues" value="{{mruData}}"></option>
+                        </datalist>
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].DESCRIPTION}}</label>
+                        <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.specificcalibrationdomain.query.defectLocation"
+                            capitalize="true" />
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.specificcalibrationdomain.query.referenceLocation"
+                            capitalize="true" />
+                    </div>
 
-<!-- Warning Modal -->
-<div class="modal fade" id="commodityToCommonQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].CRITERIA_APPLIES_TO}}"
+                                title="{{vm.vari[0].CRITERIA_APPLIES_TO}}">{{vm.vari[0].CRITERIA_APPLIES_TO}}</legend>
+                            <label>{{vm.vari[0].INSPECTION_TYPE}}</label>
+                            <div class="row">
+                                <div class="col-sm-6 form-group has-feedback" >
+                                    <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                        ng-model="vm.specificcalibrationdomain.query.revisionRequired"></div><label>
+                                        {{vm.vari[0].NEW_ARTICLE}}</label>
+                                </div>
+                                <div class="col-sm-6 form-group has-feedback" >
+                                    <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                        ng-model="vm.specificcalibrationdomain.query.revisionRequired2"></div><label>
+                                        {{vm.vari[0].INSPECTION_CALIBRATION}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].CRITERIA_APPLIES_TO}}"
+                                title="{{vm.vari[0].CRITERIA_APPLIES_TO}}">{{vm.vari[0].CRITERIA_APPLIES_TO}}</legend>
+                            <label>{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
+                            <div class="row">
+                                <div class="col-sm-6 form-group has-feedback" >
+                                    <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                        ng-model="vm.specificcalibrationdomain.query.revisionRequired"></div><label>
+                                        {{vm.vari[0].NEW_ARTICLE}}</label>
+                                </div>
+                                <div class="col-sm-6 form-group has-feedback" >
+                                    <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                        ng-model="vm.specificcalibrationdomain.query.revisionRequired2"></div><label>
+                                        {{vm.vari[0].QUATERLY}}</label>
+                                </div>
+                                <div class="col-sm-6 form-group has-feedback" >
+                                        <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                            ng-model="vm.specificcalibrationdomain.query.revisionRequired"></div><label>
+                                            {{vm.vari[0].USES}}</label>
+                                    </div>
+                                    <div class="col-sm-6 form-group has-feedback" >
+                                        <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                            ng-model="vm.specificcalibrationdomain.query.revisionRequired2"></div><label>
+                                            {{vm.vari[0].WEEKLY}}</label>
+                                    </div>
+                                    <div class="col-sm-6 form-group has-feedback" >
+                                            <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                                ng-model="vm.specificcalibrationdomain.query.revisionRequired"></div><label>
+                                                {{vm.vari[0].SEMI_ANNUAL}}</label>
+                                        </div>
+                                        <div class="col-sm-6 form-group has-feedback" >
+                                            <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                                ng-model="vm.specificcalibrationdomain.query.revisionRequired2"></div><label>
+                                                {{vm.vari[0].INTERVALS}}</label>
+                                        </div>
+                                        <div class="col-sm-6 form-group has-feedback" >
+                                                <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                                    ng-model="vm.specificcalibrationdomain.query.revisionRequired"></div><label>
+                                                    {{vm.vari[0].MONTHLY}}</label>
+                                            </div>
+                                            <div class="col-sm-6 form-group has-feedback" >
+                                                <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                                    ng-model="vm.specificcalibrationdomain.query.revisionRequired2"></div><label>
+                                                    {{vm.vari[0].ANNUAL}}</label>
+                                            </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            <div class="col-sm-5">
+                <div class="row">
+                    <div class="col-sm-9 col-xs-6"></div>
+                    <div class="col-sm-3 col-xs-6">
+                        <div class="row">
+                            <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
+                            <button class="btn btn-primary" type="button" ng-click="vm.queryOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-
+<!-- General warning model -->
+<div class="modal" id="specificCalibrationQueryWarningMess" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.specificCalibrationQueryWarningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                    <div class="fixed-length" style="width: 30px;" ng-click="vm.clickWarningOk()">{{vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

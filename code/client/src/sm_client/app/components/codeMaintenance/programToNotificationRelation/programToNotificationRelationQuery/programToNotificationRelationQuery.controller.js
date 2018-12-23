@@ -1,126 +1,78 @@
-// LINT_TAG D6ECCFA3506C25B9A34A2C581701CDAA55E68B08FD612F2AB767CAC2B88BA028
+// LINT_TAG 31A47E8C6F0C26941DEDF5978C4C51A5C649DFCB666BCDD39ED7B80B38A7E75C
 'use strict';
 import $log from 'hlog';
-import ProgramToNotificationRelationController from '../programToNotificationRelation.controller';
+import programToNotificationRelationController from '../programToNotificationRelation.controller';
+import { openProgramFindForm } from '../../../common/programFindForm/programFindForm.controller';
 
-class ProgramToNotificationRelationQueryController extends ProgramToNotificationRelationController {
-    constructor ( programToNotificationRelationService, dataService, programtonotificationrelationdomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'programToNotificationRelationQuery', dataService, programtonotificationrelationdomain, programToNotificationRelationService, $state, $stateParams, $q, $scope, $location, $timeout );
-
-        this.programtonotificationrelationdomain = programtonotificationrelationdomain;
-        this.programToNotificationRelationService = programToNotificationRelationService;
-        this.userData = this.dataService.getUser().getUserData();
+class programToNotificationRelationQueryController extends programToNotificationRelationController {
+    constructor(programToNotificationRelationQueryService, dataService, $state, programtonotificationrelationdomain, $stateParams, $q, $scope, $timeout) {
+        super('programToNotificationRelationQuery', dataService, programtonotificationrelationdomain, programToNotificationRelationQueryService, $state, $stateParams, $q, $scope, $timeout);
+        // super.activate();
+        this.dataService = dataService;
         this.scope = $scope;
-        if($stateParams && $stateParams.accessType){
-            this.programtonotificationrelationdomain.accessType = $stateParams.accessType
-        }
-        this.skillLevelMRUValues = this.dataService.getMRUList( "skillLevelMRU" );
-        this.defectLocationMRUValues = this.dataService.getMRUList( "defectLocationMRU" );
-        this.programtonotificationrelationdomain.deleteDisable = true;
-        if(this.programtonotificationrelationdomain.accessType != "E"){
-            this.programtonotificationrelationdomain.createNewDisable = true;
-        }
-        else{
-            this.programtonotificationrelationdomain.createNewDisable = false;
-        }
-        this.programtonotificationrelationdomain.saveDataDisable = true;
-        this.updateButtons();
-        // this.query = {
-        //     "critCode":          "",
-        //     "skillLevel":        "",
-        //     "defectLocation":    "",
-        //     "referenceLocation": "",
-        //     "critDate":          null,
-        //     "whoModified":       "",
-        //     "critStatus":        "",
-        //     "revisionRequired":  undefined,
-        //     "dateApproved":      null,
-        //     "approvedBy":        "",
-        //     "dateCompleted":     null,
-        //     "completedBy":       ""
-        // };
-        this.critStatusArray = [ "", "N", "W", "A" ];
+        this.domain = programtonotificationrelationdomain;
+        this.programToNotificationRelationQueryService = programToNotificationRelationQueryService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.queryData = [];
 
-        let self = this;
+        var self = this;
         $scope.$on( 'tip:logout', () => {
-            $log.info( "comminCrit tip:logout" );
-            self.removeOrAddListeners( false );
-            var doLogout = self.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
+            $log.info("programToNotificationRelationQuery tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
                 doLogout = true;
             }
-            if ( doLogout ) {
-                self.logout( true );
+            if (doLogout) {
+                self.logout(true);
             } else {
                 self.springlogout();
             }
-        } );
+        });
     }
 
-    activate () {
-        super.activate();
-    }
-
-    queryOk () {
-        if ( this.programtonotificationrelationdomain.query.skillLevel ) {
-            this.dataService.addMRUEntry( "skillLevelMRU", this.programtonotificationrelationdomain.query.skillLevel );
-        }
-        if ( this.programtonotificationrelationdomain.query.defectLocation ) {
-            this.dataService.addMRUEntry( "defectLocationMRU", this.programtonotificationrelationdomain.query.defectLocation );
-        }
+    queryProgram() {
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "critCode":          this.programtonotificationrelationdomain.query.critCode,
-            "skillLevel":        this.programtonotificationrelationdomain.query.skillLevel,
-            "defectLocation":    this.programtonotificationrelationdomain.query.defectLocation,
-            "referenceLocation": this.programtonotificationrelationdomain.query.referenceLocation,
-            "critDate":          this.programtonotificationrelationdomain.query.critDate ? this.dateToFrmtDate( this.programtonotificationrelationdomain.query.critDate ) : null,
-            "whoModified":       this.programtonotificationrelationdomain.query.whoModified,
-            "critStatus":        this.programtonotificationrelationdomain.query.critStatus,
-            "requireRevision":  this.programtonotificationrelationdomain.query.revisionRequired,
-            "approvedBy":        this.programtonotificationrelationdomain.query.approvedBy,
-            "completedBy":       this.programtonotificationrelationdomain.query.completedBy,
-            "dateApproved":      this.programtonotificationrelationdomain.query.dateApproved ? this.dateToFrmtDate( this.programtonotificationrelationdomain.query.dateApproved ) : this.programtonotificationrelationdomain.query.dateApproved,
-            "dateCompleted":     this.programtonotificationrelationdomain.query.dateCompleted ? this.dateToFrmtDate( this.programtonotificationrelationdomain.query.dateCompleted ) : this.programtonotificationrelationdomain.query.dateCompleted
+            //deptNumber: this.queryData.programCode,
+            businessUnit: "ORA"
         };
-        this.programToNotificationRelationService.queryProgramToNotificationRelation( params ).then( data => {
-            if ( data.message ) {
-                this.programToNotificationRelationQueryWarningMessage = this.vari[0][data.message] || data.message;
-                angular.element( '#programToNotificationRelationQueryWarningMess' ).modal( 'show' );
-            } else {
-                this.programtonotificationrelationdomain.clear();
-                this.programtonotificationrelationdomain.criteriaGridData = data.commonCriteriaList;
-                for ( let row of this.programtonotificationrelationdomain.criteriaGridData ) {
-                    row.isInstTextRevised = 'F';
-                    row.isReviewTextRevised = 'F';
+            //this.dataService.getGDepartmentsQueryList(params)
+            this.dataService.getProgramCodeList(params)
+            .then(data => {
+                $log.info('ProgramList: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#generalProgramWarningModal').modal('show');
                 }
-                this.programtonotificationrelationdomain.newQueryExecuted = true;
-                this.programtonotificationrelationdomain.modifiedCritRecord = null;
-                this.$state.go( 'app.programtonotificationrelation.programtonotificationrelationlist' );
-            }
-        } );
+                else {
+                    this.domain.programCodeList = data.data.programCodes;
+                    this.domain.selectedProgram = null;
+                    this.navigateToListTab();
+                }
+            });
     }
 
-    queryClear () {
-        this.programtonotificationrelationdomain.query = {
-            "critCode":          "",
-            "skillLevel":        "",
-            "defectLocation":    "",
-            "referenceLocation": "",
-            "critDate":          null,
-            "whoModified":       "",
-            "critStatus":        "",
-            "revisionRequired":  undefined,
-            "dateApproved":      null,
-            "approvedBy":        "",
-            "dateCompleted":     null,
-            "completedBy":       ""
-        };
-        // this.programtonotificationrelationdomain.clear();
+    navigateToListTab(){
+        this.$state.go('app.programtonotificationrelation.programtonotificationrelationlist'); 
     }
 
-    clickWarningOk () {
+    //Find Form Start
+
+    openProgramFindForm () {
+        angular.element( '#programQuery' ).modal( 'show' );
+        openProgramFindForm( this );
+    }
+
+    programFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#programQuery' ).modal( 'hide' );
+        this.queryData.programCode = selectedRow[0].programCode;
+    }
+
+    //Find Form End
+
+    clearProgram(){
+        this.queryData = [];
     }
 }
 
-export default ProgramToNotificationRelationQueryController;
+export default programToNotificationRelationQueryController;

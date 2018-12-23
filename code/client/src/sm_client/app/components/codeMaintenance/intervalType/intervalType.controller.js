@@ -56,8 +56,8 @@ class IntervalTypeController extends CodeMaintenanceController {
             intervalType: record.intervalType,
             intervalDesc: record.intervalDesc,
             status: "A",
-            alwInterQtyCheckInUpdate : record.alwInterQtyCheckInUpdate == true ? "T" : "F",
-            alwInterQtyPmUpdate : record.alwInterQtyPmUpdate == true ? "T" : "F"
+            alwInterQtyCheckInUpdate : record.alwInterQtyCheckInUpdate,
+            alwInterQtyPmUpdate : record.alwInterQtyPmUpdate
 
             
         }
@@ -77,8 +77,8 @@ class IntervalTypeController extends CodeMaintenanceController {
                     this.domain.currentSelectedRecord.intervalType = data.intervalType;
                     this.domain.currentSelectedRecord.intervalDesc = data.intervalDesc;
                     
-                    this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate = data.alwInterQtyCheckInUpdate == "T" ? true : false;
-                    this.domain.currentSelectedRecord.alwInterQtyPmUpdate = data.alwInterQtyPmUpdate == "T" ? true : false;
+                    this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate = data.alwInterQtyCheckInUpdate == "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord.alwInterQtyPmUpdate = data.alwInterQtyPmUpdate == "T" ? "T" : "F";
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }

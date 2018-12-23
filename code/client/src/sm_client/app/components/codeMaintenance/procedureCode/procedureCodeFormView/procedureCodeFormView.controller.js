@@ -18,26 +18,28 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
-            if(this.domain.currentSelectedRecord.appliesToCalibration==true && this.domain.currentSelectedRecord.appliesToPm==true)
-            {
-                this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;    
-                this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;    
-            }
-            else if(this.domain.currentSelectedRecord.appliesToCalibration==true && this.domain.currentSelectedRecord.appliesToPm==false)
-            {
-                this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;    
-                this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;    
-            }
-            else if(this.domain.currentSelectedRecord.appliesToCalibration==false && this.domain.currentSelectedRecord.appliesToPm==true)
-            {
-                this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;    
-                this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;    
-            }
-            else
-            {
-                this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration=== "T" ? true : false;
-                this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm== "T" ? true : false;
-            }
+            this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;
+            this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;
+            // if(this.domain.currentSelectedRecord.appliesToCalibration==true && this.domain.currentSelectedRecord.appliesToPm==true)
+            // {
+            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;    
+            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;    
+            // }
+            // else if(this.domain.currentSelectedRecord.appliesToCalibration==true && this.domain.currentSelectedRecord.appliesToPm==false)
+            // {
+            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;    
+            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;    
+            // }
+            // else if(this.domain.currentSelectedRecord.appliesToCalibration==false && this.domain.currentSelectedRecord.appliesToPm==true)
+            // {
+            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;    
+            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;    
+            // }
+            // else
+            // {
+            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration=== "T" ? true : false;
+            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm== "T" ? true : false;
+            // }
             
         }
 

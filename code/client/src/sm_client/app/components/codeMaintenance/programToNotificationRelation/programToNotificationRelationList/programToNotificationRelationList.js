@@ -1,28 +1,26 @@
+// LINT_TAG 8E5996836D45A4AA7BE2AC8AAA868EC9901132A990390B05803075B724E75F3
 'use strict';
-import 'angular-ui';
 import angular from 'angular';
+import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from '../../../grid/grid';
 import programToNotificationRelationListComponent from './programToNotificationRelationList.component';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
-import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
+import programToNotificationRelationListService from './programToNotificationRelationList.svc';
 
-let ProgramToNotificationRelationList = angular.module( 'programtonotificationrelationlist', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+let programtonotificationrelationlist = angular.module( 'programtonotificationrelationlist', [
+    'ui.router',
+    'ui.bootstrap'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
             .state( 'app.programtonotificationrelation.programtonotificationrelationlist', {
+                //"abstract": true,
                 "url":      '/programtonotificationrelationlist',
                 "template": '<programtonotificationrelationlist></programtonotificationrelationlist>'
             } );
     } )
-    .directive('programtonotificationrelationlist', programToNotificationRelationListComponent);
-
-export default ProgramToNotificationRelationList;
+    .directive( 'programtonotificationrelationlist', programToNotificationRelationListComponent )
+    .factory( 'programToNotificationRelationListService', programToNotificationRelationListService.factory );
+export default programtonotificationrelationlist;

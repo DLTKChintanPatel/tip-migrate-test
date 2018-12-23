@@ -2889,10 +2889,17 @@ class AppController extends ComponentController {
                                         "url": "app.commoncalibration.commoncalibrationquery",
                                         //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                     },
+                                    
                                     {
                                         "isVisible": true,
                                         "name": lang.DEFAULT_CALIBRATION_PM_CRITERIA,
                                         "url": "",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.DEFAULT_CALIBRATION_PM_CRITERIA,
+                                        //"url": "app.commoncalibration.commoncalibrationquery",
                                         //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                     },
                                     {
@@ -2928,8 +2935,8 @@ class AppController extends ComponentController {
                                             {
                                                 "isVisible": true,
                                                 "name": lang.GT_TYPE,
-                                                "url": "",
-                                                //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                                "url": "app.gttype.gttypelist",
+                                                "accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                             },
                                         ]
                                     },
@@ -3000,7 +3007,7 @@ class AppController extends ComponentController {
                                             {
                                                 "isVisible": this.userCanViewPage('GTfrmGtCommCode262'),
                                                 "name": lang.PROCEDURE_CODE,
-                                                "url": "app.codemaintenance.programcode.programcodequery",
+                                                "url": "app.codemaintenance.procedurecode.procedurecodequery",
                                                 "accessType": this.userData.menuAccessMap["GTfrmGtCommCode262"] ? this.userData.menuAccessMap["GTfrmGtCommCode262"].accessType : "N"
                                             },
                                             {
