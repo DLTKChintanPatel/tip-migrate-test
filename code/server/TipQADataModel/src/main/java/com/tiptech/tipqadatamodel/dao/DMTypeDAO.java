@@ -26,6 +26,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -330,16 +331,24 @@ public class DMTypeDAO {
         return true;
     }
      
-     public List<DmTypeToCatRel> getDmTypeToCatRelList ( String businessUnit, String typeCode ) {
+     public List<DmTypeToCatRel> getDmTypeToCatRelList(String businessUnit, String typeCode) {
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria ca = session.createCriteria( DmTypeToCatRel.class );
+//        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+//        ca.add( Restrictions.eq( "dmTypeCode", typeCode ) );
+//        List<DmTypeToCatRel> resList = (List<DmTypeToCatRel>) ca.list();
+//        if ( resList == null ) {
+//            resList = new ArrayList<>();
+//        }
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DM.DM_CATEGORY, DM.DM_CATEGORY_DESC, DMTC.DM_TYPE_CODE,DMTC.DM_TYPE_TO_CAT_REL_PK FROM DM_TYPE_TO_CAT_REL DMTC,DM_CATEGORY DM WHERE DMTC.DM_CATEGORY=DM.DM_CATEGORY AND DMTC.DM_TYPE_CODE=:DM_TYPE_CODE");
+         
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmTypeToCatRel.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmTypeCode", typeCode ) );
-        List<DmTypeToCatRel> resList = (List<DmTypeToCatRel>) ca.list();
-        if ( resList == null ) {
-            resList = new ArrayList<>();
-        }
-        return resList;  
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("DM_TYPE_CODE", typeCode);
+        query.addEntity(DmTypeToCatRel.class);
+        List<DmTypeToCatRel> result = query.list();
+        return result;
     }
      
      public List<DmTypeHist> getDmTypeHistoryList ( String businessUnit, String typeCode ) {

@@ -104,6 +104,12 @@ public class DMDocumentService {
 
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private MemoService memoService;
+     
+    @Autowired
+    private GTaskPlanTemplateService gTaskPlanTemplateService;
 
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -421,10 +427,14 @@ public class DMDocumentService {
             if (req.getDmTypePk() == 0) {
                 DmType dmType1 = new DmType();
                 PropertyHelper.copyProperties(req, dmType1);
+                dmType1.setCommentsMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getCommentsStringMtsn(), new Long(0)));
                 dmTypeDAO.saveOrUpdateDmType(dmType1);
             } else {
-                dmType.setRevision(dmType.getRevision()+1);
-                dmTypeDAO.saveOrUpdateDmType(dmType);
+                 DmType dmType2 = new DmType();
+                 PropertyHelper.copyProperties(req, dmType2);
+                dmType2.setRevision(dmType.getRevision()+1);
+                dmType2.setCommentsMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getCommentsStringMtsn(), dmType.getCommentsMtsn()));
+                dmTypeDAO.saveOrUpdateDmType(dmType2);
             }
             }
             success = req.getDmTypePk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
@@ -459,12 +469,17 @@ public class DMDocumentService {
 
     public DMTypeRespListResponseDTO getDmTypeDocumentList(DmTypeListRequestDTO req) {
         DMTypeRespListResponseDTO response = new DMTypeRespListResponseDTO();
-
+        List<DmType> finalResult = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         List<DmType> result = dmTypeDAO.getDmTypeDocumentList(buList, req.getDmTypeCode(), req.getTypeDesc());
-        response.setDmTypeList(result);
-
+        if (result.size() > 0) {
+            for (DmType dmType : result) {
+                dmType.setCommentsStringMtsn(gTaskPlanTemplateService.getConvertedTextOfMemo("G", dmType.getBusinessUnit(), dmType.getCommentsMtsn(), null));
+                finalResult.add(dmType);
+            }
+            response.setDmTypeList(finalResult);
+        }
         return response;
     }
 

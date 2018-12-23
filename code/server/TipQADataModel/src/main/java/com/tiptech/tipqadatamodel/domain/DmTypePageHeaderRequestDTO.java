@@ -3,6 +3,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -34,8 +38,11 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
      private Integer escOverdueWr;
      private Integer escOverdueRel;
      private String revisedBy;
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateSerializer.class)
      private Date revisionDate;
      private Long commentsMtsn;
+     private String commentsStringMtsn;
      private long attachmentGrp;
      private String businessUnit;
      private long revision;
@@ -654,6 +661,14 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
         this.activeViewReleasedNoti = activeViewReleasedNoti;
     }
 
+    public String getCommentsStringMtsn() {
+        return commentsStringMtsn;
+    }
+
+    public void setCommentsStringMtsn(String commentsStringMtsn) {
+        this.commentsStringMtsn = commentsStringMtsn;
+    }
+    
 }
 
 

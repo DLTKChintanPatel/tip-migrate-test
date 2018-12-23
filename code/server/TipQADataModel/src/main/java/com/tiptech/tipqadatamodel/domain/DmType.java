@@ -36,6 +36,7 @@ public class DmType  extends DomainBase {
      private String revisedBy;
      private Date revisionDate;
      private Long commentsMtsn;
+     private String commentsStringMtsn;
      private long attachmentGrp;
      private String businessUnit;
      private long revision;
@@ -162,7 +163,7 @@ public class DmType  extends DomainBase {
         this.editDocRevisionWoReverse = editDocRevisionWoReverse;
         this.activeViewReleasedNoti =  activeViewReleasedNoti;
     }
-    public DmType(long dmTypePk, String dmTypeCode, String typeDesc, String typeRestricted, String frequencyType, Short frequencyNumber, String assignAuthOwner, String reqReviewScheduled, String alwViewObsDoc, String alwViewExpReviewDateDoc, String alwViewSupersededDoc, String promptForCommentsReassign, String promptForCommentsReverse, String reassignResetEscalation, Integer escNotifyWe, Integer escNotifyWa, Integer escNotifyWr, Integer escNotifyRel, Integer escOverdueWe, Integer escOverdueWa, Integer escOverdueWr, Integer escOverdueRel, String revisedBy, Date revisionDate, Long commentsMtsn, long attachmentGrp, String businessUnit, long revision, String enableLinkedPc, String appliesToDmViewer, String autoReleaseDoc, String autoLinkDoc, String autoAssignDocAuthor, String autoAssignDocOwner, String alwVdFromWe, String alwVdFromApp, String alwVdFromWrel, String alwVdFromRel, String autoFillTitle, String autoSaveDoc, String autoProcessFromWe, String usingNcTrace, String forceReassignComment, String forceReverseComment, String forcePriorRevSuperseded, String rptHeader, String contractValidate, String projectValidate, String priorityValidate, String lockProjectFld, String lockContractFld, String lockPriorityFld, String pnValidate, String lockSupersededFld, String useAsFillInTemplate, String useDmTypeToCatRel, String activateSecdDocManagement, String alwProcessPrimaryOnly, String alwReleaseSecdOnly, String lockReleaseSecdOnly, String alwEditPeriodicReview, String identifierValidate, String titleValidate, String referencedocValidate, String categoryValidate, String documentrevValidate, String factoryValidate, String editCommentsWoReverse, String editKeywordsWoReverse, String editParentdocWoReverse, String promptForCommentsStatus, String activateParallelEmails, String alwRvrsFromObs, String resetObsStatusToWe, String editTitleWoReverse, String editIdentifierWoReverse, String editAuthorWoReverse, String editOwnerWoReverse, String editDocRevisionWoReverse,String activeViewReleasedNoti) {
+    public DmType(long dmTypePk, String dmTypeCode, String typeDesc, String typeRestricted, String frequencyType, Short frequencyNumber, String assignAuthOwner, String reqReviewScheduled, String alwViewObsDoc, String alwViewExpReviewDateDoc, String alwViewSupersededDoc, String promptForCommentsReassign, String promptForCommentsReverse, String reassignResetEscalation, Integer escNotifyWe, Integer escNotifyWa, Integer escNotifyWr, Integer escNotifyRel, Integer escOverdueWe, Integer escOverdueWa, Integer escOverdueWr, Integer escOverdueRel, String revisedBy, Date revisionDate, Long commentsMtsn, long attachmentGrp, String businessUnit, long revision, String enableLinkedPc, String appliesToDmViewer, String autoReleaseDoc, String autoLinkDoc, String autoAssignDocAuthor, String autoAssignDocOwner, String alwVdFromWe, String alwVdFromApp, String alwVdFromWrel, String alwVdFromRel, String autoFillTitle, String autoSaveDoc, String autoProcessFromWe, String usingNcTrace, String forceReassignComment, String forceReverseComment, String forcePriorRevSuperseded, String rptHeader, String contractValidate, String projectValidate, String priorityValidate, String lockProjectFld, String lockContractFld, String lockPriorityFld, String pnValidate, String lockSupersededFld, String useAsFillInTemplate, String useDmTypeToCatRel, String activateSecdDocManagement, String alwProcessPrimaryOnly, String alwReleaseSecdOnly, String lockReleaseSecdOnly, String alwEditPeriodicReview, String identifierValidate, String titleValidate, String referencedocValidate, String categoryValidate, String documentrevValidate, String factoryValidate, String editCommentsWoReverse, String editKeywordsWoReverse, String editParentdocWoReverse, String promptForCommentsStatus, String activateParallelEmails, String alwRvrsFromObs, String resetObsStatusToWe, String editTitleWoReverse, String editIdentifierWoReverse, String editAuthorWoReverse, String editOwnerWoReverse, String editDocRevisionWoReverse,String activeViewReleasedNoti,String commentsStringMtsn) {
        this.dmTypePk = dmTypePk;
        this.dmTypeCode = dmTypeCode;
        this.typeDesc = typeDesc;
@@ -243,6 +244,7 @@ public class DmType  extends DomainBase {
        this.editOwnerWoReverse = editOwnerWoReverse;
        this.editDocRevisionWoReverse = editDocRevisionWoReverse;
        this.activeViewReleasedNoti =  activeViewReleasedNoti;
+       this.commentsStringMtsn = commentsStringMtsn;
     }
    
     public long getDmTypePk() {
@@ -805,6 +807,14 @@ public class DmType  extends DomainBase {
 
     public void setActiveViewReleasedNoti(String activeViewReleasedNoti) {
         this.activeViewReleasedNoti = activeViewReleasedNoti;
+    }
+
+    public String getCommentsStringMtsn() {
+        return commentsStringMtsn;
+    }
+
+    public void setCommentsStringMtsn(String commentsStringMtsn) {
+        this.commentsStringMtsn = commentsStringMtsn;
     }
 
 }
