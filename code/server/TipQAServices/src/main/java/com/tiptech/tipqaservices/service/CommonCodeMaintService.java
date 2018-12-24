@@ -53,6 +53,7 @@ import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -2268,32 +2269,43 @@ public class CommonCodeMaintService {
 
     public GtCommCritResponseDTO saveOrUpdateCommonCalibration(GtCommCritRequestDTO req) throws Exception {
         GtCommCritResponseDTO response = new GtCommCritResponseDTO();
-        GtCommCrit gtCommCrit = null;
-        GtCommCritHist gtCommCritHist = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtCommCrit gtCommCrit = null;
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
+        GtCommCrit newGtCommCrit = new GtCommCrit();
         if (gtCommCrit != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_COMM_CRIT_CODE");
-        } else {
-                if (req.isIsNew()) {
-                    gtCommCrit = new GtCommCrit();
+        } 
+        else {
+            PropertyHelper.copyProperties(req, newGtCommCrit);
+            //gtCommCritDAO.saveOrUpdateCommonCalibration(gtCommCrit, newGtCommCrit());
+        }
+        String[] excluded = {"gtCommCritPk", "businessUnit", "critRev", "whoModified"};
+        PropertyHelper.copyProperties(req, newGtCommCrit, excluded);
+        if (req.isIsNew()) {
+            newGtCommCrit.setBusinessUnit(req.getBusinessUnit());
+        }
+        newGtCommCrit.setCritRev(newGtCommCrit.getCritRev() + 1);
+        //newGtCommCrit.setCritDate(UtilDAO.getDBCurrentDate());
+        newGtCommCrit.setWhoModified(userInfo.getLoginId());
+        /*if(req.isCaTypeCommentsUpdated()) {
+            gtCommCrit.setCommentsMtsn(memoService.saveMemo("CA", newCaTypeRecord.getBusinessUnit(), req.getCaTypeCommentsText(), newCaTypeRecord.getCommentsMtsn()));
+        }*/
+        gtCommCritDAO.saveOrUpdateCommonCalibration(newGtCommCrit, req.isIsNew());
+        gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(),businessUnits);
+        response.setCommCrit(gtCommCrit);
+        return response;
+        /*     gtCommCrit = new GtCommCrit();
+                    gtCommCrit.setCritRev(gtCommCrit.getCritRev() + 1);
                     BeanUtils.copyProperties(req, gtCommCrit);
-                    gtCommCritDAO.saveOrUpdateCommonCalibration(gtCommCrit, req.isIsNew());
-                } else {
-                    gtCommCrit.setCritDesc(req.getCritDesc());
-                    gtCommCrit.setClassification(req.getClassification());
-                    gtCommCrit.setCritCode(req.getCritCode());
-                    gtCommCrit.setCritRev(req.getCritRev());
-                    gtCommCrit.setCritRev(gtCommCritHist.getCritRev() + 1);
-
                     gtCommCritDAO.saveOrUpdateCommonCalibration(gtCommCrit, req.isIsNew());
                 }
             response.setCritCode(gtCommCrit.getCritCode());
             response.setCritDesc(gtCommCrit.getCritDesc());
             /*response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
-              response.setRStatus(gtFedSupplyClass.getRStatus());*/
+              response.setRStatus(gtFedSupplyClass.getRStatus());
         }
-        return response;
+        return response;*/
     }
 
     // GtCommToCrit Services
@@ -2428,6 +2440,7 @@ public class CommonCodeMaintService {
         List<GProjectProgramRel> gProjectProgram = gProjectProgramRelDao.getProgramToNotificationRelation(bussinessUnits, req);
         List<GProjectProgramRelResponseDTO> gProjectList = new ArrayList<GProjectProgramRelResponseDTO>();
         for (GProjectProgramRel gProject : gProjectProgram) {
+            
             GProjectProgramRelResponseDTO responseDTO = new GProjectProgramRelResponseDTO();
             responseDTO.setBusinessUnit(gProject.getBusinessUnit());
             responseDTO.setProgramCode(gProject.getProgramCode());
