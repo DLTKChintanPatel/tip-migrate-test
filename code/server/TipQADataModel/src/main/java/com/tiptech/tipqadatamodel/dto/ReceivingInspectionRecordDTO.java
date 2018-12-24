@@ -1,4 +1,4 @@
-// LINT_TAG DE854BD9A42A4E70AB41BA9B440C48AF1E00DF21685767D0FCA681C54C2D733F
+// LINT_TAG ECAA79E7A9829D5DBBC5DB3F83A49ED95711C9679EE5564A7876300FE7EF2B24
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -63,6 +63,7 @@ public class ReceivingInspectionRecordDTO {
     private String currentOperDesc;
     private String hostOrderNumber;
     private String isSerialized;
+    private String isLotControlled;
     private Date srcDateInserted;
     private String iitype;
     private String startedBy;
@@ -540,6 +541,14 @@ public class ReceivingInspectionRecordDTO {
 
     public void setIsSerialized(String isSerialized) {
         this.isSerialized = isSerialized;
+    }
+
+    public String getIsLotControlled() {
+        return isLotControlled;
+    }
+
+    public void setIsLotControlled(String isLotControlled) {
+        this.isLotControlled = isLotControlled;
     }
 
     public Date getSrcDateInserted() {

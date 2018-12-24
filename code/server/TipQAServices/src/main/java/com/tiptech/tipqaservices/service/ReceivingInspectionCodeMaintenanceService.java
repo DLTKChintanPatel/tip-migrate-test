@@ -1,4 +1,4 @@
-// LINT_TAG E98F39191D19CD7F2A9AF73CE0C87DA4ECF456C59EC977909E28274ED294D137
+// LINT_TAG 9F50BD47E9FA85ADC868C82C04925ABAF9CB2192D71000BF940D314DE9FE48FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,8 @@ import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageResponse;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -205,7 +207,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                  } else {
                      spcCriteria.setCritRev(1); 
                  }
-                riCriteria.setSpcCritSn(spcService.createIpSpcComCritieria(spcCriteria));
+                riCriteria.setSpcCritSn(spcService.createIpSpcComCriteria(spcCriteria));
             }
             
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());
@@ -367,7 +369,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                  } else {
                      spcCriteria.setCritRev(1); 
                  }
-                riCriteria.setSpcCritSn(spcService.createIpSpcCritieria(spcCriteria));
+                riCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria));
             }
             
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());
@@ -507,6 +509,13 @@ public class ReceivingInspectionCodeMaintenanceService {
         if ( fail ) {
             fails.put( name, pair );
         }
+    }
+    
+    public RiCriteriaUsageListResponseDTO getRiSpecUsage(RiCriteriaUsageListRequestDTO req) {
+        RiCriteriaUsageListResponseDTO response = new RiCriteriaUsageListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response = riCriteriaDAO.getRiCriteriaUsage(businessUnitList, req.getCritCode(), req.getCritSn());
+        return response;
     }
     
 }

@@ -4,6 +4,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageDTO;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
@@ -441,6 +443,48 @@ public class RiCriteriaDAO extends BaseDAO{
 
         RiSetup ipSetup = (RiSetup) query.uniqueResult();
         return ipSetup;
+    }
+    
+    public RiCriteriaUsageListResponseDTO getRiCriteriaUsage(List<String> businessUnitList, String critCode, long critSn){
+        StringBuilder sb = new StringBuilder( 256 );
+
+        sb.append( "SELECT DISTINCT ri_record.RISN,\n" +
+        "                ri_record.RECEIVER_NUM,\n" +
+        "                ri_record.INSP_STATUS,\n" +
+        "                ri_record.DATE_INSP,\n" +
+        "                ri_record.DATE_REC,\n" +
+        "                ri_record.DATE_COMPLETED,\n" +
+        "                ri_record.WHO_RESP,\n" +
+        "                ri_record.SUPPLIER,\n" +
+        "                ri_record.SITE_CODE,\n" +
+        "                ri_record.PART_NUMBER,\n" +
+        "                ri_record.BUSINESS_UNIT,\n" +
+        "                ri_result.CRIT_CODE,\n" +
+        "                ri_result.CRIT_REV\n" +
+        "  FROM ri_record, RI_RESULT\n" +
+        " WHERE     ri_record.RISN = RI_RESULT.RISN\n" +
+        "       AND ri_record.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT\n" +
+        "       AND RI_RESULT.crit_code = :critCode \n" +
+        "       AND RI_RESULT.crit_sn = :critSn \n" +
+        "       AND (RI_RESULT.BUSINESS_UNIT IN (:businessUnitList))" );
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+
+        query.setParameterList( "businessUnitList", businessUnitList );
+        query.setParameter( "critCode", critCode );
+        query.setParameter( "critSn", critSn );
+
+        List<Object[]> queryList = query.list();
+        RiCriteriaUsageListResponseDTO response = new RiCriteriaUsageListResponseDTO();
+        List<RiCriteriaUsageDTO> critUsageList = new ArrayList<>();
+        for(Object[] element: queryList){
+            RiCriteriaUsageDTO record = new RiCriteriaUsageDTO(element);
+            critUsageList.add(record);
+        }
+        response.setCriteriaUsageList(critUsageList);
+        return response;
     }
     
 }

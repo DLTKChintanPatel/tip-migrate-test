@@ -1,4 +1,4 @@
-// LINT_TAG 94059E1F141678C55D8C98D18110668ABD6249C4625A90BA27ABA374B383DBA6
+// LINT_TAG B44A98CCAA1D6BC74656DAC219F7C0795A5AA760932C5B4E57B3487F8410E51D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
@@ -209,6 +211,22 @@ public class ReceivingInspectionCodeMaintenanceController {
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new SaveMultipleRiSpecCritRequestDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ri/getRiSpecUsage", method = RequestMethod.PUT)
+    public @ResponseBody RiCriteriaUsageListResponseDTO getRiSpecUsage(@RequestBody RiCriteriaUsageListRequestDTO request){
+        RiCriteriaUsageListResponseDTO response = null;
+        try {
+            if(request.validate()){
+                response = riCodeMaintenanceService.getRiSpecUsage(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new RiCriteriaUsageListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
