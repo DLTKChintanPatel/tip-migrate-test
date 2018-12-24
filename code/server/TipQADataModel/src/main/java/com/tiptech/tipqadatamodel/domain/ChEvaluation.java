@@ -1,4 +1,4 @@
-// LINT_TAG F5ABE6C66B507AB3D194B0B92B8918B24904CA6A220BE69B8F07A3DD5E78EE8D
+// LINT_TAG 966B13AEDF933862F80B1FDE2E02E1C112D4E9971CFBF15673206438FECA47FB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -35,6 +35,7 @@ public class ChEvaluation  extends DomainBase {
      private String rplSalesOrderNumber;
      private String isLetterDeleted;
      private String defectCode;
+     private String commentsText;
 
     public ChEvaluation() {
     }
@@ -242,8 +243,13 @@ public class ChEvaluation  extends DomainBase {
         this.defectCode = defectCode;
     }
 
+    public String getCommentsText() {
+        return commentsText;
+    }
 
-
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
+    }
 
 }
 

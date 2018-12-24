@@ -1,4 +1,4 @@
-// LINT_TAG 2267B76B6CF87D58CA7FA6A4FFA00715E4852F5A568E29D50A08BA51C60BC461
+// LINT_TAG 64447C91D6542D706E0BA0908693601B275BEA4F5B869BCA56CA305B7C26A622
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -36,6 +36,9 @@ public class ChCca  extends DomainBase {
      private String chLetter;
      private Long chLetterOrd;
      private String isLetterDeleted;
+     private String causeDescription;
+     private String correctiveActionDescription;
+     private String preventiveActionDescription;
 
     public ChCca() {
     }
@@ -264,8 +267,29 @@ public class ChCca  extends DomainBase {
         this.isLetterDeleted = isLetterDeleted;
     }
 
+    public String getCauseDescription() {
+        return causeDescription;
+    }
 
+    public void setCauseDescription(String causeDescription) {
+        this.causeDescription = causeDescription;
+    }
 
+    public String getCorrectiveActionDescription() {
+        return correctiveActionDescription;
+    }
+
+    public void setCorrectiveActionDescription(String correctiveActionDescription) {
+        this.correctiveActionDescription = correctiveActionDescription;
+    }
+
+    public String getPreventiveActionDescription() {
+        return preventiveActionDescription;
+    }
+
+    public void setPreventiveActionDescription(String preventiveActionDescription) {
+        this.preventiveActionDescription = preventiveActionDescription;
+    }
 
 }
 

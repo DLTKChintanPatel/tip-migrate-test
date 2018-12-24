@@ -1,4 +1,4 @@
-// LINT_TAG ECB5BE82F6FEADF2ED029C3009BC6A650EFECD129FB55E1D528707C00F7443E5
+// LINT_TAG 21793766D109719C34E2430D991919A92D52300EA7771E7681F042E40F713DAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,13 +9,15 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
-import com.tiptech.tipqadatamodel.domain.ChCca;
 import com.tiptech.tipqadatamodel.domain.ChClosure;
-import com.tiptech.tipqadatamodel.domain.ChEvaluation;
+import com.tiptech.tipqadatamodel.domain.ChCca;
+import com.tiptech.tipqadatamodel.domain.ChCcaAudit;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
 import com.tiptech.tipqadatamodel.domain.ChComplaint;
 import com.tiptech.tipqadatamodel.domain.ChComplaintAudit;
+import com.tiptech.tipqadatamodel.domain.ChEvaluation;
+import com.tiptech.tipqadatamodel.domain.ChEvaluationAudit;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductAudit;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
@@ -362,4 +364,108 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
     }
 
+    public void saveChEvaluation(ChEvaluation chEvaluation, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChEvaluation(chEvaluation, memoText, true);
+    }
+
+    public void updateChEvaluation(ChEvaluation chEvaluation, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChEvaluation(chEvaluation, memoText, false);
+    }
+
+    private void writeChEvaluation(ChEvaluation chEvaluation, String memoText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        ChEvaluationAudit chEvaluationHist = new ChEvaluationAudit();
+
+        try {
+            long tempMtsn;
+            long mtsn;
+
+            tempMtsn = (chEvaluation.getEvaluationMtsn()== null) ? 0 : chEvaluation.getEvaluationMtsn();
+            if("T".equals(chEvaluation.getIsTextRevised())) {
+                mtsn = memosDAO.updateMemo("CH", memoText, chEvaluation.getBusinessUnit(), tempMtsn);
+            } else {
+                mtsn = tempMtsn;
+            }
+            chEvaluation.setEvaluationMtsn(mtsn);
+
+            if(isNewRecord) {
+                session.save(chEvaluation);
+            } else {
+                session.update(chEvaluation);
+            }
+
+            BeanUtils.copyProperties(chEvaluation, chEvaluationHist);
+            session.save(chEvaluationHist);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveChCca(ChCca chCca, String causeDescription, String caDescription, String preventDescription) throws IllegalAccessException, InvocationTargetException {
+        writeChCca(chCca, causeDescription, caDescription, preventDescription, true);
+    }
+
+    public void updateChCca(ChCca chCca, String causeDescription, String caDescription, String preventDescription) throws IllegalAccessException, InvocationTargetException {
+        writeChCca(chCca, causeDescription, caDescription, preventDescription, false);
+    }
+
+    private void writeChCca(ChCca chCca, String causeDescription, String caDescription, String preventDescription, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        ChCcaAudit chCcaHist = new ChCcaAudit();
+
+        try {
+            long tempMtsn;
+            long mtsn;
+
+            tempMtsn = (chCca.getCauseMtsn()== null) ? 0 : chCca.getCauseMtsn();
+            if("T".equals(chCca.getIsCauseTextRevised())) {
+                mtsn = memosDAO.updateMemo("CH", causeDescription, chCca.getBusinessUnit(), tempMtsn);
+            } else {
+                mtsn = tempMtsn;
+            }
+            chCca.setCauseMtsn(mtsn);
+            
+            tempMtsn = (chCca.getCorrectMtsn()== null) ? 0 : chCca.getCorrectMtsn();
+            if("T".equals(chCca.getIsCaTextRevised())) {
+                mtsn = memosDAO.updateMemo("CH", caDescription, chCca.getBusinessUnit(), tempMtsn);
+            } else {
+                mtsn = tempMtsn;
+            }
+            chCca.setCorrectMtsn(mtsn);
+            tempMtsn = (chCca.getPreventMtsn()== null) ? 0 : chCca.getPreventMtsn();
+            if("T".equals(chCca.getIsCaTextRevised())) {
+                mtsn = memosDAO.updateMemo("CH", preventDescription, chCca.getBusinessUnit(), tempMtsn);
+            } else {
+                mtsn = tempMtsn;
+            }
+            chCca.setPreventMtsn(tempMtsn);
+            
+            if(isNewRecord) {
+                session.save(chCca);
+            } else {
+                session.update(chCca);
+            }
+
+            BeanUtils.copyProperties(chCca, chCcaHist);
+            session.save(chCcaHist);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
 }
