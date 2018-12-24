@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
+import com.tiptech.tipqadatamodel.dto.DmTypeToCategoryRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -77,7 +78,7 @@ public class DMTypeDAO {
         return resList;
     }
     
-    public boolean saveOrUpdateDmType(DmType dmType) throws Throwable {
+    public DmType saveOrUpdateDmType(DmType dmType) throws Throwable {
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -94,7 +95,7 @@ public class DMTypeDAO {
             logger.error(e.getMessage());
             throw (e);
         }
-        return true;
+        return dmType;
     }
 
     
@@ -330,16 +331,21 @@ public class DMTypeDAO {
         return true;
     }
      
-     public List<DmTypeToCatRel> getDmTypeToCatRelList ( String businessUnit, String typeCode ) {
+     public List<DmTypeToCategoryRelRequestDTO> getDmTypeToCatRelList(String businessUnit, String typeCode) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DMTC.DM_TYPE_TO_CAT_REL_PK,DMTC.DM_TYPE_CODE,DM.DM_CATEGORY,DMTC.BUSINESS_UNIT ,DM.DM_CATEGORY_DESC  FROM DM_TYPE_TO_CAT_REL DMTC,DM_CATEGORY DM WHERE DMTC.DM_CATEGORY=DM.DM_CATEGORY AND DMTC.DM_TYPE_CODE=:DM_TYPE_CODE");
+         
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmTypeToCatRel.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmTypeCode", typeCode ) );
-        List<DmTypeToCatRel> resList = (List<DmTypeToCatRel>) ca.list();
-        if ( resList == null ) {
-            resList = new ArrayList<>();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+         List<DmTypeToCategoryRelRequestDTO> result = new ArrayList<>();
+        query.setParameter("DM_TYPE_CODE", typeCode);
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            DmTypeToCategoryRelRequestDTO record = new DmTypeToCategoryRelRequestDTO(element);
+            result.add(record);
         }
-        return resList;  
+        return result;
     }
      
      public List<DmTypeHist> getDmTypeHistoryList ( String businessUnit, String typeCode ) {

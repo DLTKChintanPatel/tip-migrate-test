@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -106,6 +107,7 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
                 gTaskPlanTemplateUpper.setTemplateULSN(gTaskPlanTemplateUpperNext.getNextId());
             }
             session.saveOrUpdate(gTaskPlanTemplateUpper);
+            tx.commit();
             if(gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()== null){
                 gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(new ArrayList<GTaskPlanTemplateLower>());
             }
@@ -122,10 +124,17 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
                         gTaskPlanTemplateLowerNext = getNext("G_TASK_PLAN_TEMPLATE_LOWER", gTaskPlanTemplateLower.getBusinessUnit(), "TEMPLATE_LLSN");
                         gTaskPlanTemplateLower.setTemplateLLSN(gTaskPlanTemplateLowerNext.getNextId());
                     }
-                    session.saveOrUpdate(gTaskPlanTemplateLower);
+                    GTaskCode gTaskCode=null;
+                        gTaskCode = getDMTaskCode(gTaskPlanTemplateLower.getTaskCode());
+                        if(gTaskCode==null){
+                        return false;
+                        }else{
+                           session.saveOrUpdate(gTaskPlanTemplateLower);
+                            tx.commit();
+                        }
                 }
             }
-            tx.commit();
+            
             session.close();
         } catch (Throwable e) {
             if (tx != null) {
@@ -150,5 +159,16 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
             return null;
         }
         return gTaskPlanTemplateUpper;
+    }
+    
+     public GTaskCode getDMTaskCode(String taskCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GTaskCode.class);
+        cr.add(Restrictions.eq("taskCode", taskCode));
+        GTaskCode dmTaskCodeRecord = (GTaskCode) cr.uniqueResult();
+        if(isNull(dmTaskCodeRecord)){
+            return null;
+        }
+        return dmTaskCodeRecord;
     }
 }
