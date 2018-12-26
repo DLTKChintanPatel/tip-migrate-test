@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
@@ -36,6 +37,8 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentToKeywordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
@@ -521,6 +524,7 @@ public class DMDocumentService {
              dmTypeToAprovals = dmTypeDAO.getDmTypeToAprovals(req.getDmTypeCode(), dmTypeToAproval.getApprovalGroup());
             if (dmTypeToAprovals != null && dmTypeToAproval.getDmTypeToAprovalsPk() == 0) {
             response.setMessage("DUPLICATE_APPROVALS_CODE");
+            return response;
         } else {
             dmTypeToAproval.setDmTypeCode(req.getDmTypeCode());
             dmTypeDAO.saveOrUpdateDmTypeToApprovals(dmTypeToAproval);
@@ -542,7 +546,8 @@ public class DMDocumentService {
         for(DmTypeToCatRel dmTypeToCatRel:req.getDmTypeToCatRelList()){
              dmTypeToCatRels = dmTypeDAO.getDmTypeToCatRel(req.getDmTypeCode(), dmTypeToCatRel.getDmCategory());
             if (dmTypeToCatRels != null && dmTypeToCatRel.getDmTypeToCatRelPk() == 0) {
-            response.setMessage("DUPLICATE_DMCATEGORY_CODE");
+             response.setMessage("DUPLICATE_DMCATEGORY_CODE");
+             return response;
         } else {
             dmTypeToCatRel.setDmTypeCode(req.getDmTypeCode());
             dmTypeDAO.saveOrUpdateDmTypeToCatRel(dmTypeToCatRel);
@@ -552,6 +557,55 @@ public class DMDocumentService {
         }
         }
         return response;
+    }
+     
+     public ResultDTO saveOrUpdateDmDocumentToKeyword(DmDocumentToKeywordRequestDTO req) throws Exception, Throwable {
+        ResultDTO response = new ResultDTO();
+        String success = "";
+        DmDocumentToKeyword dmDocumentToKeyword =null;
+       
+        for(DmDocumentToKeyword dmDocToKeyword:req.getDmDocumentToKeywordList()){
+             dmDocumentToKeyword = dmDocumentDAO.getDmDocumentToKeyword(dmDocToKeyword.getDmsn(),dmDocToKeyword.getKeyword());
+            if (dmDocumentToKeyword != null && dmDocToKeyword.getDmDocumentToKeywordPk() == 0) {
+            response.setMessage("DUPLICATE_KEYWORD");
+            return response;
+        } else {
+            dmDocToKeyword.setDmsn(req.getDmsn());
+            dmDocumentDAO.saveOrUpdateDmDocumentToKeyword(dmDocToKeyword);
+            response.setMessage(success);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        }
+        return response;
+    }
+     
+     public DmDocument saveOrUpdateDmDocument(DmDocumentManagementRequestDTO req) throws Exception, Throwable {
+        ResultDTO response = new ResultDTO();
+        String success = "";
+        DmDocument dmDocument = null;
+        DmDocument dmDocument1 = new DmDocument();
+        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(),req.getDmDocumentPk());
+        if (dmDocument != null && req.getDmDocumentPk() == 0) {
+            response.setMessage("DUPLICATE_DM_DOCUMNET");
+        } else {
+           
+            if (req.getDmDocumentPk() == 0) {
+                PropertyHelper.copyProperties(req, dmDocument1);
+                dmDocument1.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(), new Long(0)));
+               dmDocument1 = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument1);
+            } else {
+                DmDocument dmDocument2 = new DmDocument();
+                 PropertyHelper.copyProperties(req, dmDocument2);
+                dmDocument2.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(), dmDocument.getEvalMtsn()));
+                dmDocument1 = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument1);
+            }
+            
+            success = req.getDmDocumentPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
+            response.setMessage(success);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+             
+        }
+        return dmDocument1;
     }
 
 }

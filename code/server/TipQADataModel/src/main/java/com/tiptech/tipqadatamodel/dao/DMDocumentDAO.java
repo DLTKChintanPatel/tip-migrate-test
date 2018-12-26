@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
+import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
@@ -22,6 +23,8 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -47,6 +50,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 public class DMDocumentDAO extends BaseDAO {
 
+     final static Logger logger = LogManager.getLogger(DMDocumentDAO.class);
+     
     @Autowired
     private AgingDAO agingDAO;
 
@@ -704,6 +709,81 @@ public class DMDocumentDAO extends BaseDAO {
                 aging.getAfterDept(), aging.getDocRev(), aging.getActionBy(), aging.getBusinessUnit(),
                 aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin(), session );
         }
+    }
+    
+    public boolean saveOrUpdateDmDocumentToKeyword(DmDocumentToKeyword dmDocumentToKeyword) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmDocumentToKeyword);
+            tx.commit();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+
+    public DmDocumentToKeyword getDmDocumentToKeyword(long dmsn, String keyword) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmDocumentToKeyword.class);
+        ca.add(Restrictions.eq("dmsn", dmsn));
+        if (!StringHelper.isNullorEmpty(keyword)) {
+            ca.add(Restrictions.eq("keyword", keyword));
+        }
+        DmDocumentToKeyword dmDocumentToKeyword = (DmDocumentToKeyword) ca.uniqueResult();
+        return dmDocumentToKeyword;
+    }
+
+    public Boolean deleteDmDocumentToKeyword(String keyword) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_DOCUMENT_TO_KEYWORD \n"
+                + "WHERE KEYWORD = :KEYWORD");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("KEYWORD", keyword);
+        query.executeUpdate();
+        return true;
+    }
+
+    public DmDocument saveOrUpdateDmDocument(DmDocument dmDocument) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmDocument);
+            DmDocumentHist docHist = new DmDocumentHist();
+            org.apache.commons.beanutils.BeanUtils.copyProperties(docHist, dmDocument);
+            session.save(docHist);
+            tx.commit();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return dmDocument;
+    }
+    
+    
+     public DmDocument getDmDocument(String businessUnit, long dmsn,long dmDocumentPk ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmDocument.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        if (dmsn > 0) {
+            ca.add(Restrictions.eq("dmsn", dmsn));
+        }
+        if (dmDocumentPk > 0) {
+           ca.add(Restrictions.eq("dmDocumentPk", dmDocumentPk));
+        }
+        DmDocument dmDocument = (DmDocument) ca.uniqueResult();
+        return dmDocument;
     }
 
 }
