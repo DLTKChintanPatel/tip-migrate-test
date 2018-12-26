@@ -287,6 +287,7 @@ public class DMTypeDAO {
         Criteria ca = session.createCriteria( DmTypeHist.class );
         ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
         ca.add( Restrictions.eq( "dmTypeCode", type ) );
+        ca.addOrder(Order.desc("dmTypeHistPk"));
         DmTypeHist dmTypesHist = (DmTypeHist) ca.uniqueResult();
         return dmTypesHist;
     }

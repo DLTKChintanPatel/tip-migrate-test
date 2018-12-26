@@ -415,7 +415,9 @@ public class DMDocumentService {
         DmTypeHist dmTypeHist = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         dmType = dmTypeDAO.getDmType(businessUnits, req.getDmTypeCode());
-        dmTypeHist = dmTypeDAO.getDmTypeHist(businessUnits, req.getDmTypeCode());
+         if(dmType==null){
+         dmTypeHist = dmTypeDAO.getDmTypeHist(businessUnits, req.getDmTypeCode());
+        }
         
         if (dmType != null && req.getDmTypePk() == 0) {
             response.setMessage("DUPLICATE_DMTYPE_CODE");
@@ -433,7 +435,7 @@ public class DMDocumentService {
                  PropertyHelper.copyProperties(req, dmType2);
                 dmType2.setRevision(dmType.getRevision()+1);
                 dmType2.setCommentsMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getCommentsStringMtsn(), dmType.getCommentsMtsn()));
-                dmTypeDAO.saveOrUpdateDmType(dmType2);
+               dmType1 = dmTypeDAO.saveOrUpdateDmType(dmType2);
             }
             }
             success = req.getDmTypePk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";

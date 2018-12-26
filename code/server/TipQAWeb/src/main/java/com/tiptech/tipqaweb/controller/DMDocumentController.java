@@ -169,7 +169,7 @@ public class DMDocumentController {
     }
     
     @RequestMapping(value = "/dm/saveOrUpdateDmType", method = RequestMethod.PUT)
-    public Object saveOrUpdateAssetCategory(@RequestBody DmTypePageHeaderRequestDTO request) throws Throwable {
+    public Object saveOrUpdateDmType(@RequestBody DmTypePageHeaderRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
         DmType dmType = null;
         try {
