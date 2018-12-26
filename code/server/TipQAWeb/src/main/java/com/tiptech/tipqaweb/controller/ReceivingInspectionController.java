@@ -1,4 +1,4 @@
-// LINT_TAG 9FA6C352E8B953CF94245AF31E6E45A367F960DB9F0E56EB095AC236B9F88B6C
+// LINT_TAG 7F671EE55E03AA0FC54E06D54E44BBAAE3461E0478FA88880100F377076011A5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -46,6 +46,8 @@ import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RiToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
@@ -526,6 +528,24 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RiNcHistoryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/saveRiResult", method = RequestMethod.PUT)
+    public RiResultSaveResponseDTO saveRiResult(@RequestBody RiResultSaveRequestDTO req) {
+        RiResultSaveResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.saveRiResult(req);
+            } else if(req == null) {
+                response = new RiResultSaveResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RiResultSaveResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

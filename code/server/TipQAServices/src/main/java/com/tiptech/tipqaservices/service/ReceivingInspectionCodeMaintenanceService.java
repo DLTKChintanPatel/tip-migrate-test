@@ -1,4 +1,4 @@
-// LINT_TAG 158DDD97F2AFC16A801D7E0A13E3CCA55A3CC40F7471013BE0BD250293BD3263
+// LINT_TAG 9F50BD47E9FA85ADC868C82C04925ABAF9CB2192D71000BF940D314DE9FE48FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -207,7 +207,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                  } else {
                      spcCriteria.setCritRev(1); 
                  }
-                riCriteria.setSpcCritSn(spcService.createIpSpcComCritieria(spcCriteria));
+                riCriteria.setSpcCritSn(spcService.createIpSpcComCriteria(spcCriteria));
             }
             
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());
@@ -369,7 +369,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                  } else {
                      spcCriteria.setCritRev(1); 
                  }
-                riCriteria.setSpcCritSn(spcService.createIpSpcCritieria(spcCriteria));
+                riCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria));
             }
             
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());

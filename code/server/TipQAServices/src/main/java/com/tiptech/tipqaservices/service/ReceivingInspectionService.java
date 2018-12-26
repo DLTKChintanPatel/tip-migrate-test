@@ -1,4 +1,4 @@
-// LINT_TAG 5E60ED9BEB918D4401D4E551F9DB8A4A83DD5BBCECD86620F8A76125CB9D314E
+// LINT_TAG 29ADE9B1C9CF127A82FDCC06A5DE3E1BFCF2A05E3C2F1459DCEB8F637A99A19E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -119,6 +119,8 @@ import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -783,6 +785,7 @@ public class ReceivingInspectionService {
                         insp.append(", ");
                     }
                     insp.append(item);
+                    first = false;
                 }
                 insp.append(")");
             } else {
@@ -812,6 +815,7 @@ public class ReceivingInspectionService {
                         inspSrc.append(", ");
                     }
                     inspSrc.append(item);
+                    first = false;
                 }
                 inspSrc.append(")");
             } else {
@@ -3463,4 +3467,11 @@ public class ReceivingInspectionService {
         return response;
     }
 
+    public RiResultSaveResponseDTO saveRiResult(RiResultSaveRequestDTO req) {
+        RiResultSaveResponseDTO response = new RiResultSaveResponseDTO();
+        
+        //TODO
+        
+        return response;
+    }
 }
