@@ -1,4 +1,4 @@
-// LINT_TAG A6854C822DBF6DA420430042B3DF08EA82BFA648243EDA018069F27AAFD6D189
+// LINT_TAG 9BD345F616D8FAEE399C1C75E5E319CB1943AC5B9B75232AD3F001D3887B84FC
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -73,6 +73,7 @@ import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
 import './codeMaintenance/dmEscalation/dmEscalation';
 import './codeMaintenance/dmVoidDocument/dmVoidDocument';
 import './codeMaintenance/approvalGroup/approvalGroup';
+import './trainingManagement/trainingManagement';
 
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
@@ -182,7 +183,8 @@ export default angular.module( 'app.components', [
     riClause.name,
     'app.ipglobalparams',
     'app.iptypeparams',
-    'app.statisticalprocesscontrol'
+    'app.statisticalprocesscontrol',
+    'app.trainingmanagement',
 ] )
     .controller( 'ComponentController', ComponentController );
 

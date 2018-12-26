@@ -1,4 +1,4 @@
-// LINT_TAG F1453E78BF937FA525E289013C8EC525C3E7EB4B32F85029F29C183E38023584
+// LINT_TAG 6B34A2F286E04BE810B35C2F92998557FCF9E485C90ADF87266BF5A805220AFD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2145,7 +2145,25 @@ class AppController extends ComponentController {
                         "menuName": lang.REPORTS
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                         "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('SRfrmSRBidCalc3'),
+                                        "name": lang.JOB_TYPE,
+                                        "url": "app.trainingmanagement.tmjobtype.tmjobtypequery",
+                                        "accessType": this.userData.menuAccessMap["SRfrmSRBidCalc3"] ? this.userData.menuAccessMap["SRfrmSRBidCalc3"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SRfrmSRBidCalc3'),
+                                        "name": lang.PERSONNEL_CLASS,
+                                        "url": "app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery",
+                                        "accessType": this.userData.menuAccessMap["SRfrmSRBidCalc3"] ? this.userData.menuAccessMap["SRfrmSRBidCalc3"].accessType : "N"
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.SET_UP

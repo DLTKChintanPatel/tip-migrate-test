@@ -1,4 +1,4 @@
-// LINT_TAG 97547CBAD37D7675E2F29EEC75E79E56A44406BF166E034BB5DADCEBC90D1F12
+// LINT_TAG 63708CCD7F108AE62C2BAB6DF77B85BDFEE8D250E892A5CF5ABE5A8AB4242B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5117,6 +5117,14 @@ class DataService {
 
     saveRiResult(params) {
         return this.doPut('ri/saveRiResult', params);
+    }
+
+    getTmJobTypeList(params) {
+        return this.doPut('cm/getJobTypeList', params);
+    }
+
+    saveUpdateTmJobCode(params) {
+        return this.doPut('cm/updateSaveJobType', params);
     }
 
     static factory($q, $http, restService) {
