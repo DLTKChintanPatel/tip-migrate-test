@@ -6708,6 +6708,10 @@ SPC_RULE_VIOLATION_WITH_USER = One or more SPC Rules (%1%) have been violated, n
 SPC_RULE_VIOLATION_WITH_USER_AND_NAME = One or more SPC Rules (%1%) have been violated, notifying %2% (%3%) of the issue.
 DATA = Data
 START = Start
-INSPECT_REMARKS_SOFT = No Inspector's Remarks have been entered. Do you wish to continue?
+JOB_TYPE = Job Type
+DUPLICATE_JOB_TYPE = A duplicate Job Type record exists. Please re-enter
+ENTER_VALID_JOB_CODE = Please Enter Valid Job Code
+DUPLICATE_PERSONNEL_CLASS = A duplicate Personnel Class record exists. Please re-enter
+ENTER_VALID_PERSONNEL_CLASS = Please Enter Valid Personnel ClassINSPECT_REMARKS_SOFT = No Inspector's Remarks have been entered. Do you wish to continue?
 INSPECT_REMARKS_HARD = No Inspector's Remarks have been entered. Please enter remarks before this Inspection can be completed.
 
