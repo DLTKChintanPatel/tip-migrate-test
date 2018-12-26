@@ -1,4 +1,4 @@
-// LINT_TAG 4D7674F7F7C1A636330520708C551136E2D683E749D16F84B02F3905D80CFDBF
+// LINT_TAG 6C620F09B15F7FDAF7318ADB16C7E8E46CCE66B01CFC184CBAC2F9030352BF20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.util;
 
 import java.io.File;
 import java.math.BigDecimal;
+import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -83,6 +84,16 @@ public final class TipUtils {
             return false;
         }
         return one.longValue() == two.longValue();
+    }
+    
+    public static boolean dateEqual(Date one, Date two) {
+        if ( one == null && two == null ) {
+            return true;
+        }
+        if ( one == null || two == null ) {
+            return false;
+        }
+        return one.compareTo(two) == 0;
     }
 
 }

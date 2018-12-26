@@ -1,4 +1,4 @@
-// LINT_TAG BD77DECA66BC1D5BA7EC42BE625FE807161E808A380DAC2462C2E72072DFDE44
+// LINT_TAG F152BC3570628248C15590AAF3E8029C71F85C7191B16CE2A8AD4EB71637685E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
@@ -29,14 +29,14 @@ public class RiFirstArticleDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(RiFirstArticleDAO.class);
 
-    public RiFirstArticle getRiFirstArticle(Session session, long risn, List<String> buList) {
+    public RiFirstArticle getRiFirstArticle(Session session, long risn, String busUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiFirstArticle> criteria = builder.createQuery(RiFirstArticle.class);
         Root<RiFirstArticle> root = criteria.from(RiFirstArticle.class);
 
         final List<Predicate> predicates = new ArrayList<>(2);
 
-        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
         predicates.add(builder.equal(root.get("risn"), risn));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));

@@ -1,4 +1,4 @@
-// LINT_TAG 2E77E00D00EBC0D9716320E259B64F9BFB95C30F3A665E718587890E0C514A67
+// LINT_TAG A063DF4E3763A544FAB8CEB5A2386FA80E69D8D4FA3BE1192E44D52E91A2AE34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -201,9 +201,9 @@ public class ComplaintHandlingController {
         return response;
     }
     
-    @RequestMapping(value = "/ch/saveEvaluation", method = RequestMethod.PUT)
+    @RequestMapping(value = "/ch/saveChCca", method = RequestMethod.PUT)
     public @ResponseBody
-    ChCcaListDTO saveEvaluation(@RequestBody ChCcaListDTO req) {
+    ChCcaListDTO saveChCca(@RequestBody ChCcaListDTO req) {
         ChCcaListDTO response = null;
         try {
             if (req != null && req.validate()) {

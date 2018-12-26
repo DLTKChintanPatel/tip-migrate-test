@@ -1,9 +1,12 @@
-// LINT_TAG 81E1B4FB1E2AD720388566CE57C725F86A997B65749FEFB4F8A89B0A1C6A5F98
+// LINT_TAG D00DBB8C304BD0DF0E6B1E209843FD08070417DC4E44B956A7AF7A4E0E0DB283
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
+import com.tiptech.tipqadatamodel.domain.RiFirstArticleTransact;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
 
 /**
  *
@@ -12,7 +15,9 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class RiResultSaveResponseDTO extends BaseDTO {
 
     private RiRecord riRecord;
+    private List<RiTransact> transactList;
     private RiFirstArticle riFirstArticle;
+    private List<RiFirstArticleTransact> faTransactList;
 
     public RiResultSaveResponseDTO() {
     }
@@ -25,12 +30,28 @@ public class RiResultSaveResponseDTO extends BaseDTO {
         this.riRecord = riRecord;
     }
 
+    public List<RiTransact> getTransactList() {
+        return transactList;
+    }
+
+    public void setTransactList(List<RiTransact> transactList) {
+        this.transactList = transactList;
+    }
+
     public RiFirstArticle getRiFirstArticle() {
         return riFirstArticle;
     }
 
     public void setRiFirstArticle(RiFirstArticle riFirstArticle) {
         this.riFirstArticle = riFirstArticle;
+    }
+
+    public List<RiFirstArticleTransact> getFaTransactList() {
+        return faTransactList;
+    }
+
+    public void setFaTransactList(List<RiFirstArticleTransact> faTransactList) {
+        this.faTransactList = faTransactList;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 42B484FE3F0B4ACF3F763B5D309380B5482AE24E74D5392FB57A0B30DC544D6C
+// LINT_TAG 1AC899F00830FF322513B84DFC77FAD68918C47A5D1378FAFAFC5B91BF22DE4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,13 +6,13 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.interfaces.SampleKeySelectIF;
+import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 
 /**
  *
  * @author Paul
  */
-public class RIMasterRequestDTO implements SampleKeySelectIF {
+public class RIMasterRequestDTO implements MasterKeySelectIF {
 
     private String businessUnit;
     private String partNumber;

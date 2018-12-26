@@ -1,4 +1,4 @@
-// LINT_TAG 491C42E92DE8A8E9863947112A38BEA87E8A1CFE154EE3A1A17F1A48F3405158
+// LINT_TAG 372A7D54E156C039CFED7EAFCC48418BF8A1ED6966109077F9AE336BEA9CAB47
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2409,6 +2409,11 @@ public class ItemDAO extends BaseDAO {
     
     @Transactional
     public List<String> getPartFamilies(List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getPartFamilies(session, buList);
+    }
+    
+    public List<String> getPartFamilies(Session session, List<String> buList) {
         List<String> result;
         
         StringBuilder sql = new StringBuilder(256);
@@ -2417,7 +2422,6 @@ public class ItemDAO extends BaseDAO {
         sql.append("AND PART_FAMILY = PART_NUMBER ");
         sql.append("ORDER BY PART_FAMILY ASC ");
         
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", buList);
         

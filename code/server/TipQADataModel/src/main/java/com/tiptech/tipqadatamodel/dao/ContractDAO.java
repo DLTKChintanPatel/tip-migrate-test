@@ -1,3 +1,4 @@
+// LINT_TAG 3F6BA73643725321DEAAA34A0A88D59966728917FDF74D9A424220F9154D850B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,11 +30,15 @@ import org.springframework.transaction.annotation.Transactional;
  */
 
 @Repository(value = "ContractDAO")
-@Transactional
 public class ContractDAO extends BaseDAO {
 
+    @Transactional
     public GContract getContract(String aContract, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
+        return getContract(session, aContract, businessUnits);
+    }
+    
+    public GContract getContract(Session session, String aContract, List<String> businessUnits) {
         Criteria cr = session.createCriteria(GContract.class);
         cr.add(Restrictions.eq("contract", aContract));
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -42,6 +46,7 @@ public class ContractDAO extends BaseDAO {
         return gContract;
     }
     
+    @Transactional
     public GContract getContractByProject(String aProject, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GContract.class);
@@ -52,6 +57,7 @@ public class ContractDAO extends BaseDAO {
         return gContract;
     }
     
+    @Transactional
     public List<GProgramProjectRel> getProgramProjectRel(String aProject, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProgramProjectRel.class);
@@ -63,6 +69,7 @@ public class ContractDAO extends BaseDAO {
         return gProgramProjectRels;
     }
     
+    @Transactional
     public List<GContract> getContractList(GetContractRequestDTO gContract, List<String> businessUnits) {
         List<GContract> response = new ArrayList<>();
         if(gContract != null){
@@ -115,22 +122,28 @@ public class ContractDAO extends BaseDAO {
         return response;
     }
     
+    @Transactional
     public List<GContract> getProjectCodesPerModule(List<String> businessUnitList, FindFormProjectListRequestDTO req){
         Session session = sessionFactory.getCurrentSession();
+        
+        return getProjectCodesPerModule(session, businessUnitList, req);
+    }
+    
+    public List<GContract> getProjectCodesPerModule(Session session, List<String> businessUnitList, FindFormProjectListRequestDTO req){
         
         Criteria cr = session.createCriteria(GContract.class);
         
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
         
-        if(!StringHelper.isNullorEmpty(req.getProject())){
+        if(!isNullorEmpty(req.getProject())){
             if(req.getProject().contains("%") || req.getProject().contains("_")){
                 cr.add(Restrictions.like("project", req.getProject()));
             }else{
                 cr.add(Restrictions.eq("project", req.getProject()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getContract())){
+        if(!isNullorEmpty(req.getContract())){
             if(req.getContract().contains("%") || req.getContract().contains("_")){
                 cr.add(Restrictions.like("contract", req.getContract()));
             }else{
@@ -138,7 +151,7 @@ public class ContractDAO extends BaseDAO {
             }
         }
         
-        if(!StringHelper.isNullorEmpty(req.getPriorityRating())){
+        if(!isNullorEmpty(req.getPriorityRating())){
             if(req.getPriorityRating().contains("%") || req.getPriorityRating().contains("_")){
                 cr.add(Restrictions.like("priorityRating", req.getPriorityRating()));
             }else{
@@ -146,7 +159,7 @@ public class ContractDAO extends BaseDAO {
             } 
         }
         
-        if(!StringHelper.isNullorEmpty(req.getDescription())){            
+        if(!isNullorEmpty(req.getDescription())){            
             if(req.getDescription().contains("%") || req.getDescription().contains("_")){
                 cr.add(Restrictions.like("projectDesc", req.getDescription()));
             }else{
@@ -154,7 +167,7 @@ public class ContractDAO extends BaseDAO {
             } 
         }
 
-        if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
+        if(!isNullorEmpty(req.getAppliesToFracas())){
             if(req.getAppliesToFracas().contains("%") || req.getAppliesToFracas().contains("_")){
                 cr.add(Restrictions.like("appliesToFracas", req.getAppliesToFracas()));
             }else{
@@ -162,7 +175,7 @@ public class ContractDAO extends BaseDAO {
             }
         }
         
-        if(!StringHelper.isNullorEmpty(req.getDescription())){            
+        if(!isNullorEmpty(req.getDescription())){            
             if(req.getDescription().contains("%") || req.getDescription().contains("_")){
                 cr.add(Restrictions.like("contractType", req.getContractType()));
             }else{
