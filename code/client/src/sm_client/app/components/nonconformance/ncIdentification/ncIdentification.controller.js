@@ -1,4 +1,4 @@
-// LINT_TAG 23BFC6F50EAA6ED94FB654CCFE0A679D6C64E242231CEC74E2B7FEA5A571E104
+// LINT_TAG 3C95BF16B682201422D0F27AA0F5F1CB6148EFF8DC55EEB6079866ADCCCE0240
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -559,6 +559,7 @@ class NcIdentificationController extends NonconformanceController {
             ncRecordParams.businessUnit = this.userData.businessUnit;
             ncRecordParams.isNcCreating = this.domain.isNcCreating;
             ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
+            ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
             ncRecordParams.paDateCheckedStatus = this.paDateCheckedStatus;
             ncRecordParams.isPaCommentsUpdating = this.isPaCommentsUpdating;
             if (ncRecordParams.isPaCommentsUpdating) {
@@ -1534,6 +1535,8 @@ class NcIdentificationController extends NonconformanceController {
     dataModified() {
         if (this.ncRecord.ncsn && !this.dataLoading) {
             this.domain.isNcUpdating = true;
+            this.ncRecord.ncWhoResp = this.userData.loginId;
+            this.domain.ncTypeModified = true;
         }
     }
 
@@ -1599,6 +1602,12 @@ class NcIdentificationController extends NonconformanceController {
             if (!this.ncRecord.ncLotQty) {
                 // default to WO orderQty if not already filled
                 this.ncRecord.ncLotQty = this.workOrder.orderQty;
+            }
+            if (this.ncRecord.ncLotQty == 1) {
+                this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+            }
+            if (this.ncRecord.ncRecNum == 1) {
+                this.ncRecord.ncQtyNc = this.ncRecord.ncRecNum;
             }
             // keep from being bigger than WO OrderQty
             if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty > this.workOrder.orderQty) {

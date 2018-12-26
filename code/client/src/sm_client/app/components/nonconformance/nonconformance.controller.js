@@ -1,4 +1,4 @@
-// LINT_TAG 2E0E04BEAB3C020EFE9D33388435140A077EDA9C6244F69D8BA07CE7CB1C594
+// LINT_TAG 64A04DDADCB55076DD6C4F5B03F3A2ECA2F6DD061F0494F59D6B5BAA5E29A3DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -888,6 +888,7 @@ class NonconformanceController extends ComponentController {
     ncDataWasSaved () {
         this.domain.isNcCreating = false;
         this.domain.isNcUpdating = false;
+        this.domain.ncTypeModified = false;
         if ( this.domain.externalDomain ) {
             this.domain.externalDomain.refreshData = true;
         }
