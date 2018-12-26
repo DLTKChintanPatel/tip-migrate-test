@@ -1,0 +1,1 @@
+select * from ri_record where receipt_line is not null

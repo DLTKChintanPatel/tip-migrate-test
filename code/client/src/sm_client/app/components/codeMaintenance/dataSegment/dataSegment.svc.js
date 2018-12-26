@@ -1,4 +1,4 @@
-// LINT_TAG 7A5D89B36537ED4C6DA2B60AC943AE397F405AA3C49397A7D698316B73EBEB6E
+// LINT_TAG 9EF6475942A99AFCE770AC63BB62F6F7BF2009556C4CDBAE4BB2F0838525258A
 'use strict';
 
 class DataSegmentService {
@@ -30,7 +30,8 @@ class DataSegmentService {
             { "id": 'dropdown', "name": lang.DROPDOWN_SELECT },
             { "id": 'timeControlled', "name": lang.TIME_CONTROLLED },
             { "id": 'sectionHeader', "name": lang.SECTION_HEADER },
-            { "id": 'radiogroup', "name": lang.RADIO_SELECT }
+            { "id": 'radiogroup', "name": lang.RADIO_SELECT },
+            { "id": 'spcDataEntry', "name": lang.SPC_DATA_ENTRY }
         ]
         return elementTypes;
     }

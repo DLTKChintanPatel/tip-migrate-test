@@ -1,0 +1,30 @@
+'use strict';
+var testId = 'AUTO-PMR-162';
+var dataSet = 'PMR001';
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var poDelivery = requirePO('ProcessMonthlyResults/PODelivery');
+
+try {
+    var data = require(datapath + dataSet + '.module');
+    module.exports = {
+        id: testId,
+        title: 'The Application shall display total number of quantity late.',
+        dataSet: dataSet,
+        input: data.input,
+        requirements: ['SM-REQ-1157'],
+        runTest: function() {
+            this.testFunction();
+        },
+        testFunction: function() {
+            go.to(processMonthlyResults);
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click();
+			go.to(poDelivery);
+            since('The poDelivery.latePiecesField is not present.').expect(poDelivery.latePiecesField.isPresent()).toBe(true);
+            since('The value of the poDelivery.latePiecesField field is falsy.').expect(poDelivery.latePiecesField.getAttribute('value')).toBeTruthy();
+        }
+    }
+} catch(e) {
+    console.log('Unable to run ' + testId + '. Data set ' + dataSet + ' does not exist for database: ' + browser.params.database.user + '@' + browser.params.database.server);
+}

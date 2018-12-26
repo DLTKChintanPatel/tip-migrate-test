@@ -5051,6 +5051,14 @@ class DataService {
         return this.doPut('spc/deleteOrReactivateSpcMachine', params);
     }
     
+    saveOrUpdateSpcSession(params) {
+        return this.doPut('spc/updateSaveSession',  params);
+    }
+
+    registerSpcNumResult(params) {
+        return this.doPut('spc/registerNumResult', params);
+    }
+
     getRiInspectAuxData(params) {
         return this.doPut("ri/getRiInspectAuxData", params);
     }

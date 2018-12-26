@@ -1,0 +1,105 @@
+'use strict';
+var testId = 'AUTO-PMR-094';
+var dataSet = 'PMR006';
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var TipGrid = requirePO('TipGrid');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
+var supplierCategory = requirePO('SupplierCategory');
+var list = requirePO('SupplierCategory/List');
+var receiving = requirePO('SupplierCategory/Receiving');
+var comments = requirePO('SupplierCategory/Comments');
+
+try {
+    var data = require(datapath + dataSet + '.module');
+    module.exports = {
+        id: testId,
+        title: 'The Application shall count pieces/lots as QtyEarly by multiplying Early quantity with Scale Factor of reception day if rate method is Scale.',
+        dataSet: dataSet,
+        input: data.input,
+        requirements: ['SM-REQ-308'],
+        // expected: {
+        //     processMonthlyResults: {
+        //         tabs: {
+        //             receivingDelivery: {
+        //                 radios: {
+        //                     dateRangeScaleRadio: 'true'
+        //                 }
+        //             }
+        //         }
+        //     }
+        // },
+        runTest: function () {
+            this.setup();
+            this.testFunction();
+            this.reset();
+        },
+        setup: function() {
+            go.to(supplierCategory);
+            browser.wait(supplierCategory.scope.isPresent(), 5000);
+            list.selectSupplierCategory(data.expected.supplier.category);
+            go.to(receiving);
+            receiving.changeRateMethod('Scale');
+            go.to(comments);
+            comments.saveButton.click();
+        },
+        testFunction: function () {
+            var calculatedEarlyPieces = 0;
+            var calculatedEarlyLots = 0;
+
+            go.to(processMonthlyResults);
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click();
+
+            since('The Date Range calculation is showing as Window on the Receiving Delivery tab when it should be set to Scale.').expect(receivingDelivery.dateRangeScaleRadio.getAttribute('checked')).toBe('true');
+
+            var scaleGrid = new TipGrid(receivingDelivery.scaleFactorGrid);
+            scaleGrid.mapGrid().then(function (scaleRows) {
+                since('The Scale Factor grid is empty.').expect(scaleRows.length>0).toBe(true);
+                var tipGrid = new TipGrid(receivingDelivery.receivingDeliveryGrid);
+                tipGrid.mapColumns(["Lots Early", "Days Early", "Lot Quantity"]).then(function (rows) {
+                    rows.forEach(function (row) {
+                        var daysEarly = parseInt(row["Days Early"]);
+                        if(daysEarly > 0) {
+                            var lowestIndex = 0;
+                            scaleRows.forEach(function (scaleRow, scaleIndex) {
+                                var scaleDays = parseInt(scaleRow["Days (Early/Late)"]);
+                                if(scaleDays < 1 && (0-daysEarly) <= scaleDays) {
+                                    // lowestDay = scaleDays;
+                                    lowestIndex = scaleIndex;
+                                }
+
+                                // if (((scaleIndex + 1) < scaleRows.length) && (parseInt(row["Days Early"]) >= scaleDays) && (parseInt(row["Days Early"]) < parseInt(scaleRows[scaleIndex + 1]["Days (Early/Late)"]))) {
+                                //     calculatedEarlyLots += (parseFloat(row["Lots Early"]) * parseFloat(scaleRow["Scale Factor"]));
+                                //     calculatedEarlyPieces += (parseFloat(row["Quantity Early"]) * parseFloat(scaleRow["Scale Factor"]));
+                                // } else if ((scaleIndex + 1) >= scaleRows.length) {
+                                //     calculatedEarlyLots += (parseFloat(row["Lots Early"]) * parseFloat(scaleRows[scaleRows.length-1]["Scale Factor"]));
+                                //     calculatedEarlyPieces += (parseFloat(row["Quantity Early"]) * parseFloat(scaleRows[scaleRows.length-1]["Scale Factor"]));
+                                // }
+                            });
+
+                            calculatedEarlyLots += ((parseFloat(row["Lots Early"])*100) * (parseFloat(scaleRows[lowestIndex]["Scale Factor"])*100))/100;
+                            calculatedEarlyPieces += ((parseFloat(row["Quantity Early"])*100) * (parseFloat(scaleRows[lowestIndex]["Scale Factor"])*100))/100;
+                        }
+                    });
+                }).then(function () {
+                    // console.log("AUTO-PMR-093 - Expecting earlyPiecesField to equal: " + calculatedEarlyPieces);
+                    // console.log("AUTO-PMR-093 - Expecting earlyLotsField to equal: " + calculatedEarlyLots);
+                    since('Calculated Early Pieces as #{expected}, but the Early Pieces field shows #{actual}.').expect(receivingDelivery.earlyPiecesField.getAttribute('value')).toEqual(calculatedEarlyPieces.toString());
+                    since('Calculated Early Lots as #{expected}, but the Early Lots field shows #{actual}.').expect(receivingDelivery.earlyLotsField.getAttribute('value')).toEqual(calculatedEarlyLots.toString());
+                });
+            });
+        },
+        reset: function() {
+            go.to(supplierCategory);
+            browser.wait(supplierCategory.scope.isPresent(), 5000);
+            list.selectSupplierCategory(data.expected.supplier.category);
+            go.to(receiving);
+            receiving.changeRateMethod(data.expected.supplierCategory.tabs.receiving.dropdowns.rateMethodDropdown);
+            go.to(comments);
+            comments.saveButton.click();
+        }
+    }
+} catch (e) {
+    console.log('Unable to run ' + testId + '. Data set ' + dataSet + ' does not exist for database: ' + browser.params.database.user + '@' + browser.params.database.server);
+}

@@ -1,6 +1,6 @@
   <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-sm-6" ng-show="!vm.xbarChartExpanded && !vm.histogramChartExpanded && !vm.rangeChartExpanded && !vm.runChartExpanded">
+        <div class="col-sm-6" ng-show="!vm.xbarChartIsExpanded && !vm.histogramChartIsExpanded && !vm.rangeChartIsExpanded && !vm.runChartIsExpanded">
             <div id="xbarChart"></div>
             <div class="pull-right">
                 <div class="row">
@@ -9,16 +9,16 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-6" ng-show="!vm.xbarChartExpanded && !vm.histogramChartExpanded && !vm.rangeChartExpanded && !vm.runChartExpanded">
+        <div class="col-sm-6" ng-show="!vm.xbarChartIsExpanded && !vm.histogramChartIsExpanded && !vm.rangeChartIsExpanded && !vm.runChartIsExpanded">
             <div id="histogramChart"></div>
             <div class="pull-right">
                 <div class="row">
-                    <button type="button" class="btn btn-default" id="histogramChartExpand" ng-click="vm.toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                    <label>{{vm.vari[0].CP}}</label>: {{vm.cpk}} <label>{{vm.vari[0].CPK}}</label>: {{vm.cp}} <button type="button" class="btn btn-default" id="histogramChartExpand" ng-click="vm.toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
         </div>
-        <div class="col-sm-12" ng-show="vm.xbarChartExpanded">
-            <div style="width: 1200px; height: 600px;" id="xbarChartExpanded"></div>
+        <div class="col-sm-12" ng-show="vm.xbarChartIsExpanded">
+            <div id="xbarChartExpanded"></div>
             <div class="pull-right">
                 <div class="row">
                     <button type="button" class="btn btn-default" id="xbarSigmaZonesExpanded" ng-click="vm.toggleXbarSigmaZones()">{{vm.showingXbarSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
@@ -26,16 +26,16 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-12" ng-show="vm.histogramChartExpanded">
-            <div style="width: 1200px; height: 600px;" id="histogramChartExpanded"></div>
+        <div class="col-sm-12" ng-show="vm.histogramChartIsExpanded">
+            <div id="histogramChartExpanded"></div>
             <div class="pull-right">
                 <div class="row">
-                    <button type="button" class="btn btn-primary" id="histogramChartShrink" ng-click="vm.toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                    <label>{{vm.vari[0].CP}}</label>: {{vm.cp}} <label>{{vm.vari[0].CPK}}</label>: {{vm.cpk}} <button type="button" class="btn btn-primary" id="histogramChartShrink" ng-click="vm.toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
         </div>
-        <div class="col-sm-12" ng-show="vm.rangeChartExpanded">
-            <div style="width: 1200px; height: 600px;" id="rangeChartExpanded"></div>
+        <div class="col-sm-12" ng-show="vm.rangeChartIsExpanded">
+            <div id="rangeChartExpanded"></div>
             <div class="pull-right">
                 <div class="row">
                     <button type="button" class="btn btn-default" id="rangeSigmaZonesExpanded" ng-click="vm.toggleRangeSigmaZones()">{{vm.showingRangeSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
@@ -43,8 +43,8 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-12" ng-show="vm.runChartExpanded">
-            <div style="width: 1200px; height: 600px;" id="runChartExpanded"></div>
+        <div class="col-sm-12" ng-show="vm.runChartIsExpanded">
+            <div id="runChartExpanded"></div>
             <div class="pull-right">
                 <div class="row">
                     <button type="button" class="btn btn-primary" id="runChartShrink" ng-click="vm.toggleRunChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
@@ -52,7 +52,7 @@
             </div>
         </div>
     </div>
-    <div class="row" ng-show="!vm.xbarChartExpanded && !vm.histogramChartExpanded && !vm.rangeChartExpanded && !vm.runChartExpanded">
+    <div class="row" ng-show="!vm.xbarChartIsExpanded && !vm.histogramChartIsExpanded && !vm.rangeChartIsExpanded && !vm.runChartIsExpanded">
         <div class="col-sm-6">
             <div id="rangeChart"></div>
             <div class="pull-right">
@@ -142,47 +142,47 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedSubgroupData.workOrder ? vm.selectedSubgroupData.workOrder : ''}}
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedSubgroupData.workOrder ? vm.selectedSubgroupData.workOrder : 'test'}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedSubgroupData.operationCode ? vm.selectedSubgroupData.operationCode : ''}}
+                        <label>{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedSubgroupData.operationCode ? vm.selectedSubgroupData.operationCode : 'test'}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedSubgroupData.partNumber ? vm.selectedSubgroupData.partNumber : ''}}
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedSubgroupData.partNumber ? vm.selectedSubgroupData.partNumber : 'test'}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].MACHINE}}</label>: {{vm.selectedSubgroupData.machine ? vm.selectedSubgroupData.machine : ''}}
+                        <label>{{vm.vari[0].MACHINE}}</label>: {{vm.selectedSubgroupData.machine ? vm.selectedSubgroupData.machine : 'test'}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].SESSION_NUMBER}}</label>: {{vm.selectedSubgroupData.sessionSn ? vm.selectedSubgroupData.sessionSn : ''}}
+                        <label>{{vm.vari[0].SESSION_NUMBER}}</label>: {{vm.selectedSubgroupData.sessionSn ? vm.selectedSubgroupData.sessionSn : 'test'}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].REVISION}}</label>: {{vm.selectedSubgroupData.sessionDate ? vm.selectedSubgroupData.sessionDate : ''}}
+                        <label>{{vm.vari[0].REVISION}}</label>: {{vm.selectedSubgroupData.sessionDate ? vm.selectedSubgroupData.sessionDate : 'test'}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].EMPLOYEE}}</label>: {{vm.selectedSubgroupData.employee ? vm.selectedSubgroupData.employee : ''}}
+                        <label>{{vm.vari[0].EMPLOYEE}}</label>: {{vm.selectedSubgroupData.employee ? vm.selectedSubgroupData.employee : 'test'}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].XBAR}}</label>: {{vm.selectedSubgroupData.xbar ? vm.selectedSubgroupData.xbar : ''}}
+                        <label>{{vm.vari[0].XBAR}}</label>: {{vm.selectedSubgroupData.xbar ? vm.selectedSubgroupData.xbar : 'test'}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].XBARBAR}}</label>: {{vm.selectedSubgroupData.xbarBar ? vm.selectedSubgroupData.xbarBar : ''}}
+                        <label>{{vm.vari[0].XBARBAR}}</label>: {{vm.selectedSubgroupData.xbarBar ? vm.selectedSubgroupData.xbarBar : 'test'}}
                     </div>
                 </div>
             </div>

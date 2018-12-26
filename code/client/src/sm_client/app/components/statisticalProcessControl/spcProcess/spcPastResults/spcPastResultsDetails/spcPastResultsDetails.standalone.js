@@ -1,4 +1,4 @@
-// LINT_TAG 730161B440B1B92CF45C3BB1AF554736F26167C3937E50921042D7BC7684E0A5
+// LINT_TAG 77D7F45513638F9DE99691799C97D7CDF9D4B57C1BE8BC47601B572E386D7B2E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,7 +7,7 @@ import spcPastResultsDetailsService from './spcPastResultsDetails.svc';
 import spcPastResultsDomainStandalone from './spcPastResults.standalone.domain';
 import spcPastResultsService from './../spcPastResults.svc';
 import template from './spcPastResultsDetails.standalone.html!text';
-import controller from './spcPastResultsDetails.controller';
+import controller from './spcPastResultsDetailsStandalone.controller';
 
 let spcPastResultsDetailsComponent = function(){
 	return {

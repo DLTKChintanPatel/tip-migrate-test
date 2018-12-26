@@ -1,4 +1,4 @@
-// LINT_TAG B10CAC06E5C0D838F014042EE7E308B025523353CABF55E8D92F8892BB5A8E49
+// LINT_TAG 2D14230F337E0D0E8DB0B876125D4462ECDA5B93CB2B89D7BED40C4C6EF5B6CF
 'use strict';
 import $log from 'hlog';
 
@@ -58,6 +58,19 @@ class ShopFloorExecutionService {
     startWorkOrderOperation ( request ) {
         return this.dataService.startWorkOrderOperation( request ).then( result => result.data );
     }
+
+    saveOrUpdateSpcSession ( request ) {
+        return this.dataService.saveOrUpdateSpcSession( request ).then( result => result.data );
+    }
+
+    registerSpcNumResult ( request ) {
+        return this.dataService.registerSpcNumResult( request ).then( result => result.data );
+    }
+
+    getLoginIdQueryResult(params) {
+        return this.dataService.getLoginIdQueryResult(params).then(result => result.data);
+    }
+
 
     getOpListGridColumns ( lang ) {
         let columns = [
