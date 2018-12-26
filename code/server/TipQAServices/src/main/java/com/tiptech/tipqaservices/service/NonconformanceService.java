@@ -1,4 +1,4 @@
-// LINT_TAG AFA2A621E0EFF2C3C2EA1D4BE856F580A6374C193FA9B92A029C4806B54E12B8
+// LINT_TAG FA0BB1E7A1813443830EDAE432EAAF0040154F934C74CAABFF18700DC50241F9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2269,11 +2269,31 @@ public class NonconformanceService {
             }
             if(ncRecord != null){
                 NcType ncType;
-                if (req.isIsNcCreating()) {
+                if (req.isIsNcCreating() || req.isIsNcTypeModified()) {
                     ncType = ncTypeDAO.getNcType(request.getNcType(), 0, request.getBusinessUnit());
                 } else {
                     ncType = ncTypeDAO.getNcType(request.getNcType(), request.getNcTypeRev(), request.getBusinessUnit());
                 }
+                
+                //For Changed NC Type
+                if(req.isIsNcTypeModified() && req.getNonconformance().getNcStatus() != null){
+                    //Check Nc Status and update it
+                    if("SPR".equals(req.getNonconformance().getNcStatus()) && "F".equals(ncType.getActivateSpr())){
+                        req.getNonconformance().setNcStatus("NEW");
+                    }
+                    if("WPD".equals(req.getNonconformance().getNcStatus()) && "F".equals(ncType.getActivatePre())){
+                        req.getNonconformance().setNcStatus("NEW");
+                    }
+                    //Set next escalation date
+                    if(ncType.getEscNotifyNew() != null && ncType.getEscNotifyNew() > 0){
+                        ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
+                        ncRecord.setLastEscLoginid("");
+                    }
+                    //Update Nc Revision
+                    String newNcRev = StringHelper.IncRevLetter(req.getNonconformance().getNcRev());
+                    req.getNonconformance().setNcRev(newNcRev);
+                }
+                
                 String resp = validateNonconformanceData(request, ncType, req.getUserAcceptedAllWarnings());
                 if (!("".equals(resp))) {
                     req.setMessage(resp);

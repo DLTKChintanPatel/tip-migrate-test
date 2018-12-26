@@ -5934,3 +5934,4 @@ SPECIAL_CHARACTER_CHANGE_WARNING = Setting or changing the special characters ca
 ITEM_MASTER_CONTROL = Item Master Control
 DATABASE_VERSION = Database Version
 PLEASE_ENTER_LOCATION_CODE = Please Enter Location Code
+CHANGE_TYPE = Change Type

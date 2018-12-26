@@ -1,3 +1,4 @@
+// LINT_TAG D0707884FDB1018391090DF6FA7F04966D9595254C442DD14C4093CB3E7E2D0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,11 +6,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import java.math.BigDecimal;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -20,6 +18,7 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
 
     private boolean isNcCreating;
     private boolean isNcUpdating;
+    private boolean isNcTypeModified;
     private boolean isNcDeleting;
     private boolean isPaCommentsUpdating;
     private boolean isSerialized;
@@ -51,6 +50,14 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
         this.isNcUpdating = isNcUpdating;
     }
 
+    public boolean isIsNcTypeModified() {
+        return isNcTypeModified;
+    }
+
+    public void setIsNcTypeModified(boolean isNcTypeModified) {
+        this.isNcTypeModified = isNcTypeModified;
+    }
+    
     public boolean isIsNcDeleting() {
         return isNcDeleting;
     }
