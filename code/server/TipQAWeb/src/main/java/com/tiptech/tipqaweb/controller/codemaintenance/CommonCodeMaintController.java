@@ -85,6 +85,8 @@ import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
 
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
@@ -183,6 +185,7 @@ import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtProgramToLoginResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
@@ -1896,12 +1899,12 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    @RequestMapping(value = "/cm/getProgramtoNotificationRelation", method = RequestMethod.PUT)
-    public GProjectProgramRelResponseListDTO getProgramtoNotificationRelation(@RequestBody GProjectProgramRelRequestDTO req){
-        GProjectProgramRelResponseListDTO responseDTO = null;
+    @RequestMapping(value = "/cm/getProgramToLogin", method = RequestMethod.PUT)
+    public GtProgramToLoginResponseListDTO getProgramToLogin(@RequestBody GtProgramToLoginRequestDTO req){
+        GtProgramToLoginResponseListDTO responseDTO = null;
         try{
             if (req != null && req.validate()) {
-            responseDTO = commonCodeMaintService.getProgramtoNotificationRelation(req);
+            responseDTO = commonCodeMaintService.getProgramToLogin(req);
             }  
         }catch(Exception e){
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -1913,11 +1916,11 @@ public class CommonCodeMaintController {
         return responseDTO;
         
     }
-    @RequestMapping(value = "/cm/saveOrUpdateProgramtoNotificationRelation", method = RequestMethod.PUT)
-    public GProjectProgramRelResponseListDTO saveorUpdateProgramCodeRelation(@RequestBody GProjectProgramRelRequestListDTO req){
-        GProjectProgramRelResponseListDTO response = null;
+    @RequestMapping(value = "/cm/saveorUpdateProgramToLoginRelation", method = RequestMethod.PUT)
+    public GtProgramToLoginResponseListDTO saveorUpdateProgramToLoginRelation(@RequestBody GtProgramToLoginRequestListDTO req){
+        GtProgramToLoginResponseListDTO response = null;
         try{
-            response =commonCodeMaintService.saveOrUpdateProgramtoNotificationRelation(req);
+            response =commonCodeMaintService.saveOrUpdateProgramToLogin(req);
         }catch(Exception e){
             logger.error(e.getMessage(), e);
             //response = new GProjectProgramRelResponseDTO();
