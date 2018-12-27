@@ -1,4 +1,4 @@
-// LINT_TAG E61C95692523CE4E70AD7526A6538866FA4A8BCD7458CF420B52E15F17C98158
+// LINT_TAG 108ADB1029F42E56BBC9F33698A73E1F5669F588B7C4AA54971C7DCDFA2BE679
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -214,6 +214,26 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
             }
         };
+        this.sortableOptionsSubAssyView = {
+            "connectWith": '#NCDiscrepancyParentId .tipitem',
+            'ui-floating': true,
+            "helper": 'clone',
+            "receive":        () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if( this.receiving ) {
+                    this.subAssyView.map( function ( i ) {
+                        if( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } )
+                    this.receiving = false;
+                }
+            }
+        };
         this.sortableOptionsStandardView = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
@@ -240,6 +260,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 "disabled": true
             };
             this.sortableOptionsGeneralView = {
+                "disabled": true
+            };
+            this.sortableOptionsSubAssyView = {
                 "disabled": true
             };
             this.sortableOptionsStandardView = {
@@ -306,8 +329,9 @@ class ncDiscrepancyController extends NonconformanceController {
         this.setupAttachBars( this.investigationAttachSettings );
     }
 
-    assignViewDataSources ( generalView, standardView, NCDrawerView ) {
+    assignViewDataSources ( generalView, subAssyView,  standardView, NCDrawerView ) {
         this.assignUILayoutDataSources( generalView );
+        this.assignUILayoutDataSources( subAssyView );
         this.assignUILayoutDataSources( standardView );
         this.assignUILayoutDataSources( NCDrawerView );
     }
@@ -403,23 +427,6 @@ class ncDiscrepancyController extends NonconformanceController {
                 "drawRedBorder":     false
             },
             {
-                "id":               "dispPn",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PART_NUMBER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "dataSourceName":   "ncLineItem",
-                "ngBlurEventName":  "validatePartNum",
-                "bindValue":        "dispPn",
-                "ngClickEventName": "insertPartNumber",
-                "ngEnterEventName": "handleNcLineItemPartNumberBarcode",
-                "isLockIconVisible":        true,
-                "isRequiredIconVisible":    false,
-                "isLookupIconVisible":      true,
-                "isNullIconVisible":        true,
-                "isValidationIconVisible":  true
-            },
-            {
                 "id":                "defectLocation",
                 "elementType":       "dropdown",
                 "displayLabelID":    "DEFECT_LOCATION",
@@ -448,30 +455,6 @@ class ncDiscrepancyController extends NonconformanceController {
                 "inputBindValue":    "causeCodeDescription",
                 "ngChangeEventName": "updateCauseCodeDescription",
                 "drawRedBorder":     false
-            },
-            {
-                "id":                "dispPnSn",
-                "elementType":       "input",
-                "displayLabelID":    "SERIAL_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "ncLineItem",
-                "bindValue":         "dispPnSn",
-                "ngChangeEventName": "dataModified",
-                "ngEnterEventName":  "handleNcLineItemSerialNumberBarcode",
-                "isLockIconVisible":        true
-            },
-            {
-                "id":                "referenceDesignator",
-                "elementType":       "input",
-                "displayLabelID":    "REFERENCE_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "ncLineItem",
-                "cssClass":          'uppercase',
-                "bindValue":         "referenceDesignator",
-                "ngChangeEventName": "dataModified",
-                "isRequiredIconVisible":    true
             },
             {
                 "id":                "processCode",
@@ -528,6 +511,50 @@ class ncDiscrepancyController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
+            },
+        ];
+
+        this.subAssyView = [
+            {
+                "id":                      "dispPn",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PART_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "ncLineItem",
+                "ngBlurEventName":         "validatePartNum",
+                "bindValue":               "dispPn",
+                "ngClickEventName":        "insertPartNumber",
+                "ngEnterEventName":        "handleNcLineItemPartNumberBarcode",
+                "isLockIconVisible":        true,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true
+            },
+            {
+                "id":                "dispPnSn",
+                "elementType":       "input",
+                "displayLabelID":    "SERIAL_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "ncLineItem",
+                "bindValue":         "dispPnSn",
+                "ngChangeEventName": "dataModified",
+                "ngEnterEventName":  "handleNcLineItemSerialNumberBarcode",
+                "isLockIconVisible":  true
+            },
+            {
+                "id":                "referenceDesignator",
+                "elementType":       "input",
+                "displayLabelID":    "REFERENCE_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "ncLineItem",
+                "cssClass":          'uppercase',
+                "bindValue":         "referenceDesignator",
+                "ngChangeEventName": "dataModified",
+                "isRequiredIconVisible":  true
             },
         ];
 
@@ -816,6 +843,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
                 this.generalView = this.generalView.filter(function(el) { return el.id != element; });
+                this.subAssyView = this.subAssyView.filter(function(el) { return el.id != element; });
                 this.standardView = this.standardView.filter(function(el) { return el.id != element; });
                 this.NCDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
@@ -926,13 +954,13 @@ class ncDiscrepancyController extends NonconformanceController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
         super.activateTypeCodeSetup( combinedArrayOfAllSection );
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
         super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateNcType );
     }
 
@@ -1811,7 +1839,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
         let promise1 = this.loadMemosForLine( this.scope.currentNumber );
         promise1.then( () => {
-            this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
+            this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView );
         } );
     }
 
@@ -1975,7 +2003,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.discrepancyAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -2010,10 +2038,13 @@ class ncDiscrepancyController extends NonconformanceController {
                     let uiLayoutObj = angular.fromJson( result.layoutObject );
                     if ( uiLayoutObj ) {
                         $log.info( "Loading custom layout from server" );
-                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView ] );
-                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.standardView, this.NCDrawerView ] );
+                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView ] );
+                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ] );
                         if ( uiLayoutObj.generalView ) {
                             this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.subAssyView ) {
+                            this.subAssyView = this.mergeUiLayout( uiLayoutObj.subAssyView, this.subAssyView, allSavedElements, allDefaultElements );
                         }
                         if ( uiLayoutObj.standardView ) {
                             this.standardView = this.mergeUiLayout( uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements );
@@ -2028,8 +2059,8 @@ class ncDiscrepancyController extends NonconformanceController {
                         $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
-                let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+                this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView );
+                let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
@@ -2101,10 +2132,11 @@ class ncDiscrepancyController extends NonconformanceController {
                 let ncType = this.ncType.typeCode;
                 let typeRev = this.ncType.typeRev;
                 let generalView = this.getViewWithoutDataSources( this.generalView );
+                let subAssyView = this.getViewWithoutDataSources( this.subAssyView );
                 let standardView = this.getViewWithoutDataSources( this.standardView );
                 let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
         
-                let uiLayout = { "generalView": generalView, "standardView": standardView, "NCDrawerView": NCDrawerView };
+                let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView };
                 let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
         
                 let params = {
