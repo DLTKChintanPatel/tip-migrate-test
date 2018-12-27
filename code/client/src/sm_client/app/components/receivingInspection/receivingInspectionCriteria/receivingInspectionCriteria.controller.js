@@ -1,4 +1,4 @@
-// LINT_TAG D1DC28C4B65B45F43F2516959F25BA047FB4538AE83F7182237E9F6CCA17B7B5
+// LINT_TAG FA95B89BF505A969C381628994099D274347185916A2E488FC59B6914F71E2F1
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -68,6 +68,26 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         if (this.domain.previewCriteria || this.domain.initiationCriteria) {
             this.loadCriteriaFromDomain();
         }
+
+        if(!this.domain.riFirstArticle || this.domain.riFirstArticle.risn !== this.domain.currentSelectedRI.risn) {
+            this.loadFirstArticle();
+        }
+
+        this.faiPartTypes = [{
+            "id": 'D',
+            "name": this.vari[0].DETAIL
+        }, {
+            "id": 'A',
+            "name": this.vari[0].ASSEMBLY
+        }];
+
+        this.faiFaiTypes = [{
+            "id": 'P',
+            "name": this.vari[0].PARTIAL
+        }, {
+            "id": 'F',
+            "name": this.vari[0].FULL
+        }];
         
         $scope.$on('RELOAD_CRITERIA_TAB', function () {
             self.loadCriteriaFromDomain();
@@ -115,6 +135,23 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.domain.previewCriteria = false;
         this.domain.initiationCriteria = false;
     }
+
+    loadFirstArticle() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            risn: this.domain.currentSelectedRI.risn
+        };
+        this.receivingInspectionCriteriaService.riGetRiFirstArticle(params).then(data => {
+            $log.info("riGetRiFirstArticle result: ", data);
+            if(data.message) {
+                this.showWarningMessages(data.message);
+            } else {
+                this.domain.riFirstArticle = data.riFirstArticle;
+                this.domain.riFirstArticleTransact = data.riFaTrans;
+            }
+        });
+    }
+
     
     loadData() {
         let params = {
@@ -134,6 +171,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     paginate: false
                 });
                 this.loadAuxillaryData();
+                this.loadFirstArticle();
             }
         });
     }
@@ -1156,29 +1194,16 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     // FAI Details
     faiDetailOpen() {
         this.riFaiDetailGridConfig = this.getFaiGridConfig(this.vari[0]);
-        this.getFaiDetailList();
+        
+        this.getFaiTextArea(this.domain.riFirstArticle);
+        
+        angular.element('#faiDetailModal').modal('show');
     }
 
-    getFaiDetailList() {
-        let params = {
-            "risn": this.domain.currentSelectedRI.risn,
-            "businessUnit": this.userData.businessUnit
-        };
+    getFaiTextArea(fai) {
+        this.faiAttachSettings.attachmentGrp = fai.faiScopeAttachGrp;
 
-        this.receivingInspectionCriteriaService.getIpFaiDetailList(params).then(data => {
-            if (data.message) {
-                this.showWarningMessages(data.message);
-            } else {
-                this.riFaiDetailGridData = data.faiDetailList;
-                angular.element('#riFaiDetail').modal('show');
-            }
-        });
-    }
-
-    getFaiTextArea(selectedRow) {
-        this.faiAttachSettings.attachmentGrp = selectedRow.data.faiScopeAttachGrp;
-
-        this.getMemoText(selectedRow.data.faiScopeMtsn).then(data => {
+        this.getMemoText(fai.faiScopeMtsn).then(data => {
             this.faiTextArea = data;
         }).catch(message => {
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1250,7 +1275,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     getMemoText(mtsn) {
-        if (!mtsn) {
+        if (!mtsn || mtsn == 0) {
             return new Promise((resolve, reject) => {
                 resolve('');
             });
@@ -1263,17 +1288,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     "mtsn": mtsn,
                     "businessUnit": this.userData.businessUnit
                 };
-                if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
-                    this.receivingInspectionService.getMemoText(riMemoTextRequestDTO).then(data => {
-                        if (data.message) {
-                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
-                        } else {
-                            res(data.memoHtml);
-                        }
-                    });
-                } else {
-                    res('');
-                }
+                this.receivingInspectionService.getMemoText(riMemoTextRequestDTO).then(data => {
+                    if (data.message) {
+                        rej(this.getVariMessage(data.message));
+                    } else {
+                        res(data.memoHtml);
+                    }
+                });
+                
             } else {
                 res('');
             }
@@ -1713,7 +1735,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     // utils
     showWarningMessages(message){
-        message = this.vari[0][message] ? this.vari[0][message] : message;
+        message = this.getVariMessage(message);
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
