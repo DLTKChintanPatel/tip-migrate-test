@@ -32,12 +32,14 @@
                     <div class="row">
                         <div class="col-xs-12 col-sm-12  col-md-12">
                             <div class="equal-margin form-group-checkbox pl10">
-                                <div id="appliesToCalibration" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.appliesToCalibration" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION}}">{{vm.vari[0].CALIBRATION}}</label>
+                                <!-- <div id="appliesToCalibration" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.appliesToCalibration" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION}}">{{vm.vari[0].CALIBRATION}}</label> -->
+                                <label><input type="checkbox" ng-model="vm.record.appliesToCalibration" id="appliesToCalibration" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].CALIBRATION}}</label>
                             </div>
                             <div class="equal-margin form-group-checkbox pl10">
-                                <div id="appliesToPm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.appliesToPm" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENTIVE_MAINTENANCE}}">{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>                              
+                                <!-- <div id="appliesToPm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.appliesToPm" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENTIVE_MAINTENANCE}}">{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>                               -->
+                                <label><input type="checkbox" ng-model="vm.record.appliesToPm" id="appliesToPm" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
                             </div>
                         </div>
                     </div>

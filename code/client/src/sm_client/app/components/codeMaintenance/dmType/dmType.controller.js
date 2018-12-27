@@ -19,6 +19,7 @@ class DMTypeController extends ComponentController {
         this.dmTypeListGenericName = this.enums.DM_TYPE_LIST_GRID_GENERIC_NAME;
         this.useHistory = false;
         this.newDMType = false;
+
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -65,7 +66,17 @@ class DMTypeController extends ComponentController {
         }
         else {
             dmTypeReq.dmTypePk = this.domain.dmType.dmTypePk ? this.domain.dmType.dmTypePk : 0;
+
+
+
+
+
             dmTypeReq.businessUnit = this.domain.dmType.businessUnit;
+
+
+
+
+
         }
         let params = this.domain.dmType;
         if (params.dmTypePk === 0) {
@@ -76,6 +87,8 @@ class DMTypeController extends ComponentController {
         this.dataService.saveOrUpdateDmType(params).then(data => {
             if (data.data.message == "DUPLICATE_DMTYPE_CODE") {
                 this.warningMessage = this.vari[0].DUPLICATE_DMTYPE_CODE;
+
+
                 angular.element("#parentWarningMess").modal("show")
                 this.preventWarningMessageClickOk = null
             }
@@ -140,6 +153,9 @@ class DMTypeController extends ComponentController {
         this.dataService.deleteDmType(params).then(data => {
             if (data.data.message) {
                 if (data.data.message == "NC_TYPE_NOT_FOUND") {
+
+
+
                     this.warningMessage = this.vari[0][data.data.message]
                 }
                 else if (data.data.message.includes("NC_TYPE:")) {

@@ -1,32 +1,31 @@
 'use strict';
-import angular from 'angular';
 import 'angular-ui';
+import angular from 'angular';
 import 'angular-ui-router';
-import specificCalibrationQueryComponent from './specificCalibrationQuery.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import specificCalibrationQueryService from './specificCalibrationQuery.svc';
-import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
+import specificCalibrationQueryComponent from './specificCalibrationQuery.component';
+import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
-let specificCalibrationQuery = angular.module('specificcalibrationquery', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable'
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
-        $urlRouterProvider.otherwise('/');
+let SpecificCalibrationQuery = angular.module( 'specificcalibrationquery', [
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+] )
+    .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.specificcalibration.specificcalibrationquery', {
-                url: '/specificcalibrationquery',
-                template: '<specificcalibrationquery></specificcalibrationquery>',
-                params: {
-                    accessType : null, 
-                },
-            });
-    })
-.directive('specificcalibrationquery', specificCalibrationQueryComponent)
-.factory('specificCalibrationQueryService', specificCalibrationQueryService.factory);
+        .state('app.specificcalibration.specificcalibrationquery', {
+            url: '/specificcalibrationquery',
+            template: '<specificcalibrationquery></specificcalibrationquery>',
+            params: {
+                accessType : null, 
+            },
+        });
+    } )
+    .directive('specificcalibrationquery', specificCalibrationQueryComponent)
 
-export default specificCalibrationQuery;
+export default SpecificCalibrationQuery;

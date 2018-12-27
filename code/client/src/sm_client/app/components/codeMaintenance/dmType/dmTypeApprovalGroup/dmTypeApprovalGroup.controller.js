@@ -146,23 +146,6 @@ class dmTypeApprovalGroupController extends dmTypeController {
                 return;
             }
             $.each( columns, function ( index, col ) {
-                // if(col.dataField === 'disposition'){
-                //     // col.cellTemplate = (container, options) => {
-                //     //     if (options.data.disposition) {
-                //     //         container.append(`${options.data.disposition} `);
-                //     //     } else {
-                //     //         container.append(`${""} `);
-                //     //     }
-                //     //     // if (self.domain.dmType.businessUnit == self.userData.businessUnit) {
-                //     //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
-                //     //     // }
-                //     // };
-                //     col.lookup = {
-                //         "dataSource": self.domain.dispositionCodeList,
-                //         "valueExpr": 'disCode',
-                //         "displayExpr": 'disCode'
-                //     };
-                // }
                 if(col.dataField === 'approvalGroup'){
                     col.cellTemplate = (container, options) => {
                         if (options.data.approvalGroup) {

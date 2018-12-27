@@ -1,7 +1,8 @@
 // LINT_TAG A90C668CF460BE14CFEAEFEBD61322ADE6EEF6F98B736A7B74D31EB5B2FC98A2
 'use strict';
 import $log from 'hlog';
-import ProcedureCodeController from '../procedureCode.controller'
+import ProcedureCodeController from '../procedureCode.controller';
+import { openProcedureFindForm } from "../../../common/procedureFindForm/procedureFindForm.controller";
 
 class ProcedureCodeQueryController extends ProcedureCodeController {
     constructor(procedureCodeQueryService, dataService, $state, procedurecodedomain, $stateParams, $q, $scope, $location, $timeout, procedurecodeservice) {
@@ -30,8 +31,8 @@ class ProcedureCodeQueryController extends ProcedureCodeController {
             commDesc: this.domain.queryData.commDesc,
             status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            appliesToCalibration : this.domain.queryData.appliesToCalibration == true ? "T" : "F",
-            appliesToPm : this.domain.queryData.appliesToPm  == true ? "T" : "F",
+            appliesToCalibration : this.domain.queryData.appliesToCalibration,
+            appliesToPm : this.domain.queryData.appliesToPm,
         };
         this.listProcedureCode( params )
             .then( data => {
@@ -47,6 +48,11 @@ class ProcedureCodeQueryController extends ProcedureCodeController {
                 }
             } );
     }
+    openProcedureFindForm() {
+        angular.element('#procedureFindQuery').modal('show');
+        openProcedureFindForm(this);
+     }
+
 
     listProcedureCode( params ) {
         return this.dataService.listProcedureCode(params).then(result => result.data);

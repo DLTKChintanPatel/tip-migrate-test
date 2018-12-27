@@ -17,63 +17,63 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
         this.assetCriticalitycodeService = assetcriticalitycodeservice;
         this.domain = assetcriticalitycodedomain;
 
-        this.gridListContainer = this.enums.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.ASSET_CLASSIFICATION_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.ASSET_ASSET_CRITICALITY_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.ASSET_CRITICALITY_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
 
         this.routingListGridData = []
-        if(this.domain.originalGridData){
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
-        $scope.$on( 'RECORD_CHANGED', function ( ) {
+        $scope.$on('RECORD_CHANGED', function () {
             self.updateGridRow();
-        } );
-        $scope.$on( 'DELETE_DATA', function ( ) {
+        });
+        $scope.$on('DELETE_DATA', function () {
             self.updateGridRow();
-        } );
+        });
 
-    } 
-
-    updateGridRow(){
-        let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
 
-    getListGridConfigs (self) {
+    updateGridRow() {
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+    getListGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
+            if (self.domain.originalGridData.length > 0) {
+                if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                    e.component.selectRowsByIndexes(0);
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -86,49 +86,46 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'assetcriticalitycode',
-               caption: lang.ASSET_CLASSIFICATION
-           }, 
-           {            
+            {
                 alignment: 'center',
-                dataField: 'assetcriticalitycodeDesc',
+                dataField: 'toolCriticalityCode',
+                caption: lang.ASSET_CRITICALITY_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'toolCriticalityDesc',
                 caption: lang.DESCRIPTION
 
-           },
-           {            
-            alignment: 'center',
-            dataField: 'Use/StandardToolonInspections',
-            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
-
             },
-            {            
+            {
                 alignment: 'center',
-                dataField: 'default',
-                caption: lang.DEFUALT
-
-           },
-           {            
-            alignment: 'center',
-            dataField: 'priority',
-            caption: lang.PRIORITY
+                dataField: 'isDefault',
+                caption: lang.DEFAULT,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.isDefault == 'T' || data.isDefault == true) ? true : false;
+                    return cellvalue;
+                },
 
             },
-            {            
+            {
+                alignment: 'center',
+                dataField: 'priority',
+                caption: lang.PRIORITY,
+            },
+            {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
 
-            }          
-           
-            
+            }
+
+
         ]
         return columns;
     }
-  
+
 }
 
 export default AssetCriticalitycodeListController;

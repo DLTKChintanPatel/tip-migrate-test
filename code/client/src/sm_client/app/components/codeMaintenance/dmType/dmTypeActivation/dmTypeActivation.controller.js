@@ -87,3 +87,4 @@ class DmTypeActivationController extends DmTypeController {
 
 export default DmTypeActivationController;
 
+

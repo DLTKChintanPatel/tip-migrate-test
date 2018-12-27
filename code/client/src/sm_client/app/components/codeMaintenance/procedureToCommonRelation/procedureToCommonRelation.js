@@ -1,33 +1,25 @@
-// LINT_TAG 905C4E4CE653BD78AD5E17E91B59F0E028A3FEE4EF3340E20B8B46977767024
+// LINT_TAG DAD6EA3BDC285387A90BDFC667B7F2D28EF165CBB443C58F90477102FBD256DB
 'use strict';
-import 'angular-ui';
 import angular from 'angular';
+import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from '../../grid/grid';
-import procedureToCommonRelationComponent from './procedureToCommonRelation.component';
-import procedureToCommonRelationService from './procedureToCommonRelation.svc';
+import procedureToCommonRelationComponent from './procedureToCommonRelation.component.js';
 import procedureToCommonRelationDomain from './procedureToCommonRelation.domain';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
-import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
+import procedureToCommonRelationService from './procedureToCommonRelation.svc';
+import 'angular-ui-sortable';
 import procedureToCommonRelationQuery from './procedureToCommonRelationQuery/procedureToCommonRelationQuery';
 import procedureToCommonRelationList from './procedureToCommonRelationList/procedureToCommonRelationList';
-import procedureToCommonRelationDetail from './procedureToCommonRelationDetail/procedureToCommonRelationDetail';
-import procedureToCommonRelationReview from './procedureToCommonRelationReview/procedureToCommonRelationReview';
+import procedureToCommonRelationFormView from './procedureToCommonRelationFormView/procedureToCommonRelationFormView';
 
-let ProcedureToCommonRelation = angular.module( 'app.proceduretocommonrelation', [
+
+let procedureToCommonRelation = angular.module( 'app.proceduretocommonrelation', [
     'ui.router',
-    'dx',
-    'ngSanitize',
-    'app.common',
-    'grid',
-    procedureToCommonRelationQuery.name,
+    'ui.bootstrap',
     procedureToCommonRelationList.name,
-    procedureToCommonRelationDetail.name,
-    procedureToCommonRelationReview.name
+    procedureToCommonRelationQuery.name,
+    procedureToCommonRelationFormView.name
+    
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -41,6 +33,5 @@ let ProcedureToCommonRelation = angular.module( 'app.proceduretocommonrelation',
     } )
     .directive( 'proceduretocommonrelation', procedureToCommonRelationComponent )
     .factory( 'proceduretocommonrelationdomain', procedureToCommonRelationDomain.factory )
-    .factory( 'procedureToCommonRelationService', procedureToCommonRelationService.factory );
-
-export default ProcedureToCommonRelation;
+    .factory( 'proceduretocommonrelationservice', procedureToCommonRelationService.factory );
+export default procedureToCommonRelation;

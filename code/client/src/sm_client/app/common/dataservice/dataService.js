@@ -3335,11 +3335,18 @@ class DataService {
             return this.doPut('Inspection/Unlock', params);
         }
     }
-
+    getCommonRelationList(params){
+        return this.doPut('cm/getCommonRelation',params);
+    }
+    saveOrUpdateProceduretoCommonRel(params){
+        return this.doPut('cm/saveOrUpdateProceduretoCommonRelation',params);
+    }
     findCommonCriteriaIpList(params) {
         return this.doPut('find/getIpCommonCriteriaList', params);
     }
-
+    findCommonCriteriaList(params) {
+        return this.doPut('cm/getCommonCalibration', params);
+    }
     findCommonCriteriaAmList(params) {
         return this.doPut('find/getAmCommonCriteriaList', params);
     }
@@ -4788,8 +4795,11 @@ class DataService {
     listAssetCriticality(params) {
         return this.doPut("cm/assetCriticality", params);
     }
+    // saveUpdateAssetCriticality(params) {
+    //     return this.doPut("cm/saveOrUpdateAssetCriticality", params);
+    // }
     saveUpdateAssetCriticality(params) {
-        return this.doPut("cm/saveOrUpdateAssetCriticalityCodes", params);
+        return this.doPut("cm/saveOrUpdateAssetCriticality", params);
     }
 
     deleteAssetCriticality(params) {
@@ -4904,6 +4914,7 @@ class DataService {
         return this.doPut("dm/deleteDmType", params);
     }
 
+
     //DM Task Code
     //query
     getDMTaskCode(params) {
@@ -4988,6 +4999,7 @@ class DataService {
         return this.doPut("cm/getCommonCalibrationHist", params);
     }
 
+
     saveOrUpdateDmTypeToApprovals(params) {
         return this.doPut("dm/saveOrUpdateDmTypeToApprovals", params);
     }
@@ -5015,6 +5027,7 @@ class DataService {
     getDmTypeToCatRelList(params) {
         return this.doPut("dm/getDmTypeToCatRelList", params);
     }
+   
    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -1,33 +1,25 @@
-// LINT_TAG 905C4E4CE653BD78AD5E17E91B59F0E028A3FEE4EF3340E20B8B46977767024
+// LINT_TAG DAD6EA3BDC285387A90BDFC667B7F2D28EF165CBB443C58F90477102FBD256DB
 'use strict';
-import 'angular-ui';
 import angular from 'angular';
+import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from '../../grid/grid';
-import programToNotificationRelationComponent from './programToNotificationRelation.component';
-import programToNotificationRelationService from './programToNotificationRelation.svc';
+import programToNotificationRelationComponent from './programToNotificationRelation.component.js';
 import programToNotificationRelationDomain from './programToNotificationRelation.domain';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
-import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
+import programToNotificationRelationService from './programToNotificationRelation.svc';
+import 'angular-ui-sortable';
 import programToNotificationRelationQuery from './programToNotificationRelationQuery/programToNotificationRelationQuery';
 import programToNotificationRelationList from './programToNotificationRelationList/programToNotificationRelationList';
-import programToNotificationRelationDetail from './programToNotificationRelationDetail/programToNotificationRelationDetail';
-import programToNotificationRelationReview from './programToNotificationRelationReview/programToNotificationRelationReview';
+import programToNotificationRelationFormView from './programToNotificationRelationFormView/programToNotificationRelationFormView';
 
-let ProgramToNotificationRelation= angular.module( 'app.programtonotificationrelation', [
+
+let programToNotificationRelation = angular.module( 'app.programtonotificationrelation', [
     'ui.router',
-    'dx',
-    'ngSanitize',
-    'app.common',
-    'grid',
-    programToNotificationRelationQuery.name,
+    'ui.bootstrap',
     programToNotificationRelationList.name,
-    programToNotificationRelationDetail.name,
-    programToNotificationRelationReview.name
+    programToNotificationRelationQuery.name,
+    programToNotificationRelationFormView.name
+    
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -41,6 +33,5 @@ let ProgramToNotificationRelation= angular.module( 'app.programtonotificationrel
     } )
     .directive( 'programtonotificationrelation', programToNotificationRelationComponent )
     .factory( 'programtonotificationrelationdomain', programToNotificationRelationDomain.factory )
-    .factory( 'programToNotificationRelationService', programToNotificationRelationService.factory );
-
-export default ProgramToNotificationRelation;
+    .factory( 'programtonotificationrelationservice', programToNotificationRelationService.factory );
+export default programToNotificationRelation;

@@ -1,28 +1,26 @@
+// LINT_TAG 8E5996836D45A4AA7BE2AC8AAA868EC9901132A990390B05803075B724E75F3
 'use strict';
-import 'angular-ui';
 import angular from 'angular';
+import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from '../../../grid/grid';
 import procedureToCommonRelationListComponent from './procedureToCommonRelationList.component';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
-import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
+import procedureToCommonRelationListService from './procedureToCommonRelationList.svc';
 
-let ProcedureToCommonRelationList = angular.module( 'proceduretocommonrelationlist', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+let proceduretocommonrelationlist = angular.module( 'proceduretocommonrelationlist', [
+    'ui.router',
+    'ui.bootstrap'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
             .state( 'app.proceduretocommonrelation.proceduretocommonrelationlist', {
+                //"abstract": true,
                 "url":      '/proceduretocommonrelationlist',
                 "template": '<proceduretocommonrelationlist></proceduretocommonrelationlist>'
             } );
     } )
-    .directive('proceduretocommonrelationlist', procedureToCommonRelationListComponent);
-
-export default ProcedureToCommonRelationList;
+    .directive( 'proceduretocommonrelationlist', procedureToCommonRelationListComponent )
+    .factory( 'procedureToCommonRelationListService', procedureToCommonRelationListService.factory );
+export default proceduretocommonrelationlist;

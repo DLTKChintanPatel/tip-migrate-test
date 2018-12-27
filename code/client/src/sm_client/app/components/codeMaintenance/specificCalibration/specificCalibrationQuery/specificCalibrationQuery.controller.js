@@ -1,78 +1,112 @@
+// LINT_TAG D6ECCFA3506C25B9A34A2C581701CDAA55E68B08FD612F2AB767CAC2B88BA028
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
-import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
-
 
 class SpecificCalibrationQueryController extends SpecificCalibrationController {
-    constructor(specificCalibrationQueryService, dataService, $state, specificcalibrationdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('specificCalibrationQuery', dataService, specificcalibrationdomain,specificCalibrationQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
-        super.activate();
-        this.specificCalibrationQueryService = specificCalibrationQueryService;
-        this.domain = specificcalibrationdomain;
-        this.warningMessage = "";
+    constructor ( specificCalibrationService, dataService, specificcalibrationdomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'specificCalibrationQuery', dataService, specificcalibrationdomain, specificCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout );
+
+        this.specificcalibrationdomain = specificcalibrationdomain;
+        this.specificCalibrationService = specificCalibrationService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.scope = $scope;
         if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+            this.specificcalibrationdomain.accessType = $stateParams.accessType
         }
-        this.operationCode = "";
-        this.operationDesc = "";
-        //this.initializeVariables();
-        this.vari = this.dataService.returnLanguage();
-        let self1= this;
+        this.skillLevelMRUValues = this.dataService.getMRUList( "skillLevelMRU" );
+        this.defectLocationMRUValues = this.dataService.getMRUList( "defectLocationMRU" );
+        this.specificcalibrationdomain.deleteDisable = true;
+        if(this.specificcalibrationdomain.accessType != "E"){
+            this.specificcalibrationdomain.createNewDisable = true;
+        }
+        else{
+            this.specificcalibrationdomain.createNewDisable = false;
+        }
+        this.specificcalibrationdomain.saveDataDisable = true;
+        this.updateButtons();
+        
+        this.critStatusArray = [ "", "N", "W", "A" ];
+
+        let self = this;
         $scope.$on( 'tip:logout', () => {
-            $log.info( "specificCriteriaDetail tip:logout" );
-            self1.removeOrAddListeners( false );
-            var doLogout = self1.cleanup( "tip:logout" );
+            $log.info( "comminCrit tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
             if ( doLogout ) {
-                self1.logout( true );
+                self.logout( true );
             } else {
-                self1.springlogout();
+                self.springlogout();
             }
         } );
-
-        $scope.$on('LANGUAGE_READY', function (event, arg) {
-            self1.vari = self1.dataService.returnLanguage();
-        });
     }
 
-    // intializeVariables(){
+    activate () {
+        super.activate();
+    }
 
-    // }
-    performQuery(){
-        let params={
-            commodityCode: this.domain.queryObj.commodityCode ? this.domain.queryObj.commodityCode.toUpperCase(): "",
-            description: this.domain.queryObj.description,
-            businessUnit: this.userData.businessUnit,
-            parentBusinessUnit: this.userData.masterBusinessUnit,
-            allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
+    queryOk () {
+        if ( this.specificcalibrationdomain.query.skillLevel ) {
+            this.dataService.addMRUEntry( "skillLevelMRU", this.specificcalibrationdomain.query.skillLevel );
         }
-        this.specificCalibrationQueryService.getCommodityList(params).then(data =>{
-            $log.info( "performQuery", data );
-            if(data.message){
-                this.warningMessage = data.message;
-                angular.element("#specificCalibrationQueryWarningModal").modal("show");
-            }
-            else{
-                if(data.commodityCodeList){
-                    this.domain.commodityCodeGridData = data.commodityCodeList;
+        if ( this.specificcalibrationdomain.query.defectLocation ) {
+            this.dataService.addMRUEntry( "defectLocationMRU", this.specificcalibrationdomain.query.defectLocation );
+        }
+        let params = {
+            "businessUnit":      this.userData.businessUnit,
+            "critCode":          this.specificcalibrationdomain.query.critCode,
+            "skillLevel":        this.specificcalibrationdomain.query.skillLevel,
+            "defectLocation":    this.specificcalibrationdomain.query.defectLocation,
+            "referenceLocation": this.specificcalibrationdomain.query.referenceLocation,
+            "critDate":          this.specificcalibrationdomain.query.critDate ? this.dateToFrmtDate( this.specificcalibrationdomain.query.critDate ) : null,
+            "whoModified":       this.specificcalibrationdomain.query.whoModified,
+            "critStatus":        this.specificcalibrationdomain.query.critStatus,
+            "requireRevision":  this.specificcalibrationdomain.query.revisionRequired,
+            "approvedBy":        this.specificcalibrationdomain.query.approvedBy,
+            "completedBy":       this.specificcalibrationdomain.query.completedBy,
+            "dateApproved":      this.specificcalibrationdomain.query.dateApproved ? this.dateToFrmtDate( this.specificcalibrationdomain.query.dateApproved ) : this.specificcalibrationdomain.query.dateApproved,
+            "dateCompleted":     this.specificcalibrationdomain.query.dateCompleted ? this.dateToFrmtDate( this.specificcalibrationdomain.query.dateCompleted ) : this.specificcalibrationdomain.query.dateCompleted
+        };
+        this.specificCalibrationService.querySpecificCalibration( params ).then( data => {
+            if ( data.message ) {
+                this.specificCalibrationQueryWarningMessage = this.vari[0][data.message] || data.message;
+                angular.element( '#specificCalibrationQueryWarningMess' ).modal( 'show' );
+            } else {
+                this.specificcalibrationdomain.clear();
+                this.specificcalibrationdomain.criteriaGridData = data.commonCriteriaList;
+                for ( let row of this.specificcalibrationdomain.criteriaGridData ) {
+                    row.isInstTextRevised = 'F';
+                    row.isReviewTextRevised = 'F';
                 }
-                else{
-                    this.domain.commodityCodeGridData = [];
-                }   
-                this.domain.newQueryExecuted = true
-                this.domain.currentSelectedCommodityRecord = null;
-                this.$state.go("app.specificcalibration.specificcalibrationlist");
+                this.specificcalibrationdomain.newQueryExecuted = true;
+                this.specificcalibrationdomain.modifiedCritRecord = null;
+                this.$state.go( 'app.specificcalibration.specificcalibrationlist' );
             }
-        });
+        } );
     }
 
-    clear(){
-        this.domain.queryObj.commodityCode = "";
-        this.domain.queryObj.description = "";
+    queryClear () {
+        this.specificcalibrationdomain.query = {
+            "critCode":          "",
+            "skillLevel":        "",
+            "defectLocation":    "",
+            "referenceLocation": "",
+            "critDate":          null,
+            "whoModified":       "",
+            "critStatus":        "",
+            "revisionRequired":  undefined,
+            "dateApproved":      null,
+            "approvedBy":        "",
+            "dateCompleted":     null,
+            "completedBy":       ""
+        };
+        // this.specificcalibrationdomain.clear();
+    }
+
+    clickWarningOk () {
     }
 }
 

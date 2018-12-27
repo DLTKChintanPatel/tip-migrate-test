@@ -13,6 +13,7 @@ class AssetCriticalitycodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        //this.currentSelectedRecord = [];
     }
 
     createRecord(){

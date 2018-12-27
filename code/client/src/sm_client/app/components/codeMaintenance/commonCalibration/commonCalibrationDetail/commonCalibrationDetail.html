@@ -91,6 +91,11 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header">{{ vm.vari[0].CRITERIA_APPLIES_TO_PREVENTIVE_MAINTAINTENANCE }}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
@@ -198,6 +203,18 @@
                             ng-model="vm.critRecord.measurementType" value="V"> {{ vm.vari[0].VARIABLE }}
                     </label>
                 </div>
+                <div class="col-sm-3">
+                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                    <select class="form-control" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'">
+                        <option ng-repeat="select in vm.gdtPrimaryList" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
+                <div class="col-sm-3">
+                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY
+                        }}</label>
+                    <input type="text" ng-model="vm.gdtDescription" ng-disabled="vm.isScreenReadOnly" class="form-control"
+                        ng-class="{'required-field': vm.drawRedBorder}" readonly />
+                </div>
             </div>
         </div>
     </div>
@@ -234,6 +251,7 @@
                 </div>
             </div>
         </div>
+
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">

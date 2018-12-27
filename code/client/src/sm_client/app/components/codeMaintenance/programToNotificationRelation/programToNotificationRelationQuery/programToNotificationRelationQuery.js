@@ -1,31 +1,27 @@
+// LINT_TAG 5A4EB1E5FF0BE5C98AE1648E2B18B98AB758D01EDD876D3864877DF6EEAE986F
 'use strict';
-import 'angular-ui';
 import angular from 'angular';
+import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from '../../../grid/grid';
 import programToNotificationRelationQueryComponent from './programToNotificationRelationQuery.component';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
-import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
+import programToNotificationRelationQueryService from './programToNotificationRelationQuery.svc';
+import ProgramFindForm from '../../../common/programFindForm/programFindForm';
 
 let ProgramToNotificationRelationQuery = angular.module( 'programtonotificationrelationquery', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+    'ui.bootstrap'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
             .state( 'app.programtonotificationrelation.programtonotificationrelationquery', {
+                //"abstract": true,
                 "url":      '/programtonotificationrelationquery',
-                "template": '<programtonotificationrelationquery></programtonotificationrelationquery>',
-                params: {
-                    accessType : null, 
-                },
+                "template": '<programtonotificationrelationquery></programtonotificationrelationquery>'
             } );
     } )
-    .directive('programtonotificationrelationquery', programToNotificationRelationQueryComponent)
-
+    .directive( 'programtonotificationrelationquery', programToNotificationRelationQueryComponent )
+    .factory( 'programToNotificationRelationQueryService', programToNotificationRelationQueryService.factory );
 export default ProgramToNotificationRelationQuery;

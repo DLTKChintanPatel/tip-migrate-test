@@ -48,6 +48,7 @@ class dmTypeListController extends dmTypeController {
                     if ( data.message ) {
                         this.$state.go( 'error', { "data": data.message } );
                     } else {
+                        // this.domain.dmTypeNameList = data.dmtypelist.map(x => x.typeCode);
                         //self.getDMTypeList();
                         this.dmtypeListGridData = data.dmTypeList;
                         this.domain.dmtypelistGridData = data.dmTypeList;
@@ -73,6 +74,7 @@ class dmTypeListController extends dmTypeController {
     }
 
     getDmTypeListGridConfigs () {
+
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dmTypeListService.getDMTypeListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -87,6 +89,45 @@ class dmTypeListController extends dmTypeController {
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+
+                let lastSelectedRow = self.domain.dmType;
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
+                    e.component.selectRowsByIndexes(0);
+                    let rowData = e.component.getSelectedRowsData(0)[0];
+                    // if(rowData){
+                    //     this.domain.currentRecordIndex = 0;
+                    //     this.domain.setDMType(rowData);
+                    //     this.getDispositionCodes();
+                    //     this.isDMTypeModuleViewOnly();
+                    // }
+                } else if ( lastSelectedRow ) {
+                    this.changeSelectedRow();
+                }
+
+                // self.mapSource.filter(filter ? filter: null);
+                // self.mapSource.sort(sortOptions ? sortOptions:null);
+
+                // self.domain.originalGridData = self.mapSource.store()._array;
+
+                let self_ = this;
+                // if (filter || sortOptions){
+                //     self_.mapSource.load()
+                //     .done(function (items) {
+                //         $log.info('My filtered datasource', items);
+                //         self_.domain.originalGridData = items;
+                //         if(!self_.domain.firstLoad){
+                //             self_.domain.currentRecordIndex = 0;
+                //             self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
+                //             self_.changeSelectedRow();
+                //         }
+                //         else{
+                //             self_.domain.firstLoad = false;
+                //         }
+                //     });
+                // }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
