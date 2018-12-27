@@ -1,6 +1,9 @@
-// LINT_TAG 77208D18DA56DB6F6279E7EF12E1956947F2B4A66407C843C6566395027994EC
+// LINT_TAG 8314A0E1F48712A3C8A220DB58B8D0DCCBA8465569897BE5543FA173FA8CB8B2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -14,6 +17,7 @@ public class TmJobCode  extends DomainBase {
      private String jobCode;
      private String businessUnit;
      private String jobCodeDesc;
+     @JsonProperty("RStatus")
      private String RStatus;
 
     public TmJobCode() {

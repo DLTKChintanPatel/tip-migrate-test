@@ -1,6 +1,9 @@
-// LINT_TAG 6D877C8E5C94361DAD5BDEB4CC370D3820ED3B47E2D3746454F1B8947C73A73A
+// LINT_TAG 787D9207615D2D86282250E1A197FF342CA6A615070EA289B1B6592CDD88D7EF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -14,6 +17,7 @@ public class TmTrainingType  extends DomainBase {
      private String trainingType;
      private String businessUnit;
      private String trainingTypeDesc;
+     @JsonProperty("RStatus")
      private String RStatus;
 
     public TmTrainingType() {
