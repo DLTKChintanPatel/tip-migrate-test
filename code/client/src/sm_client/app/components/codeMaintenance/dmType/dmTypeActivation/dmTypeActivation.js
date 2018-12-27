@@ -5,21 +5,22 @@ import 'angular-ui';
 import 'angular-ui-router';
 import dmTypeActivationComponent from './dmTypeActivation.component';
 import dmTypeActivationService from './dmTypeActivation.svc';
+import  openLoginIdFind from '../../../common/loginIdFindForm/loginIdFindForm';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 
-let dmTypeActivationModule = angular.module('app.dmtype.dmtypeactivation', [
-	'ui.router', 'ui.bootstrap'
+let dmTypeActivationModule = angular.module('dmtypeactivation', [
+	'ui.router', 'ui.bootstrap', openLoginIdFind.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.dmtype.dmtypeactivation', {
-                url: '/dmtypeactivation',
-                template: '<dmtypeactivation></dmtypeactivation>'
+                "url": '/dmtypeactivation',
+                "template": '<dmtypeactivation></dmtypeactivation>'
             });
     })
     .directive('dmtypeactivation', dmTypeActivationComponent)

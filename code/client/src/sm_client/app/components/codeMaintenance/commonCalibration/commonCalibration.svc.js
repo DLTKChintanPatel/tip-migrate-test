@@ -14,8 +14,8 @@ class commonCalibrationService {
         return this.dataService.queryCommonCalibration(params).then(data => data.data);
     }
 
-    saveCommonCalibration(params) {
-        return this.dataService.saveCommonCalibration(params).then(data => data.data);
+    saveOrUpdateCommonCalibration(params) {
+        return this.dataService.saveOrUpdateCommonCalibration(params).then(data => data.data);
     }
 
     deleteCommonCalibration(params) {

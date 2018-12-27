@@ -4,12 +4,13 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import dmTypeIntegrationComponent from './dmTypeIntegration.component';
+import dmTypeIntegrationModuleService from './dmTypeIntegrationModule.svc';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 
-let dmTypeIntegrationModule = angular.module('app.dmtype.dmtypeintegration', [
+let dmTypeIntegrationModule = angular.module('dmtypeintegration', [
 	'ui.router', 'ui.bootstrap'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -17,10 +18,12 @@ let dmTypeIntegrationModule = angular.module('app.dmtype.dmtypeintegration', [
 
         $stateProvider
             .state('app.dmtype.dmtypeintegration', {
-                url: '/dmtypeintegration',
-                template: '<dmtypeintegration></dmtypeintegration>'
+                "url": '/dmtypeintegration',
+                "template": '<dmtypeintegration></dmtypeintegration>'
             });
     })
-.directive('dmtypeintegration', dmTypeIntegrationComponent);
+.directive('dmtypeintegration', 
+dmTypeIntegrationComponent)
 
+.factory( 'dmTypeIntegrationModuleService', dmTypeIntegrationModuleService.factory );
 export default dmTypeIntegrationModule;

@@ -4,12 +4,13 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import ncTypeSetupTaskPlanTemplateComponent from './dmTypeCategoryRelation.component';
-import ncTypeSetupTaskPlanTemplateService from './dmTypeCategoryRelation.svc';
+import dmTypeCategoryComponent from './dmTypeCategoryRelation.component';
+import dmTypeCategoryService from './dmTypeCategoryRelation.svc';
+import  openDMCategoryFindForm  from '../../../common/dmCategoryFindForm/dmCategoryFindForm';
 
-let nctypesetuptaskplantemplate = angular.module( 'dmtypecategoryrelation', [
+let dmTypeCategoryRelation = angular.module( 'dmtypecategoryrelation', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap', openDMCategoryFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -20,7 +21,7 @@ let nctypesetuptaskplantemplate = angular.module( 'dmtypecategoryrelation', [
                 "url":      '/taskplantemplate',
                 "template": '<dmtypecategoryrelation></dmtypecategoryrelation>'
             } );
-    } )
-    .directive( 'dmtypecategoryrelation', ncTypeSetupTaskPlanTemplateComponent )
-    .factory( 'dmtypecategoryrelationService', ncTypeSetupTaskPlanTemplateService.factory );
-export default nctypesetuptaskplantemplate;
+    })
+    .directive( 'dmtypecategoryrelation', dmTypeCategoryComponent )
+    .factory( 'dmtypecategoryrelationService', dmTypeCategoryService.factory );
+export default dmTypeCategoryRelation;

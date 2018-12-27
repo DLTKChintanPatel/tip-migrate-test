@@ -16,7 +16,6 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import commonCalibrationQuery from './commonCalibrationQuery/commonCalibrationQuery';
 import commonCalibrationList from './commonCalibrationList/commonCalibrationList';
 import commonCalibrationDetail from './commonCalibrationDetail/commonCalibrationDetail';
-import commonCalibrationReview from './commonCalibrationReview/commonCalibrationReview';
 
 let CommonCalibration = angular.module( 'app.commoncalibration', [
     'ui.router',
@@ -26,18 +25,18 @@ let CommonCalibration = angular.module( 'app.commoncalibration', [
     'grid',
     commonCalibrationQuery.name,
     commonCalibrationList.name,
-    commonCalibrationDetail.name,
-    commonCalibrationReview.name
+    commonCalibrationDetail.name
+
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state( 'app.commoncalibration', {
-                "abstract": true,
-                "url":      '/commoncalibration',
-                "template": '<commoncalibration></commoncalibration>'
-            } );
+        .state('app.commoncalibration', {
+            abstract: true,
+            url: '/commoncalibration',
+            template: '<commoncalibration></commoncalibration>'
+        });
     } )
     .directive( 'commoncalibration', commonCalibrationComponent )
     .factory( 'commoncalibrationdomain', commonCalibrationDomain.factory )

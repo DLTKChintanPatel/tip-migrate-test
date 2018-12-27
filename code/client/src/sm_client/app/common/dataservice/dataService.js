@@ -4895,7 +4895,15 @@ class DataService {
         return this.doPut("cm/deleteStockRoomLocation", params);
     }
 
-    
+    // DM TYPE Calling
+    saveOrUpdateDmType(params) {
+        return this.doPut("dm/saveOrUpdateDmType", params);
+    }
+
+    deleteDmType(params) {
+        return this.doPut("dm/deleteDmType", params);
+    }
+
     //DM Task Code
     //query
     getDMTaskCode(params) {
@@ -4963,7 +4971,50 @@ class DataService {
         return this.doPut("dm/getDmTypeDocumentList", params);
     }
 
+    getCommonCalibration(params) {
+        return this.doPut("cm/getCommonCalibration", params);
+    }
 
+    saveOrUpdateCommonCalibration(params) {
+        return this.doPut("cm/saveOrUpdateCommonCalibration", params);
+    }
+
+    
+    getDmTypeDocumentList(params) {
+        return this.doPut("dm/getDmTypeDocumentList", params);
+    }
+
+    getCommonCalibrationHist(params) {
+        return this.doPut("cm/getCommonCalibrationHist", params);
+    }
+
+    saveOrUpdateDmTypeToApprovals(params) {
+        return this.doPut("dm/saveOrUpdateDmTypeToApprovals", params);
+    }
+
+    deleteDmTypeToApprovals(params) {
+        return this.doPut("dm/deleteDmTypeToApprovals", params);
+    }
+
+    getDmTypeToAprovalsList(params) {
+        return this.doPut("dm/getDmTypeToAprovalsList", params);
+    }
+
+    getDmTypeHistoryList(params) {
+        return this.doPut("dm/getDmTypeHistoryList", params);
+    }
+
+    saveOrUpdateDmTypeToCatRel(params) {
+        return this.doPut("dm/saveOrUpdateDmTypeToCatRel", params);
+    }
+
+    deleteDmTypeToCatRel(params) {
+        return this.doPut("dm/deleteDmTypeToCatRel", params);
+    }
+
+    getDmTypeToCatRelList(params) {
+        return this.doPut("dm/getDmTypeToCatRelList", params);
+    }
    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

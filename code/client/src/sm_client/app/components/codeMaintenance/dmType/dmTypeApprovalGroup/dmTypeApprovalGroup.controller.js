@@ -4,9 +4,7 @@ import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
-import { openDispositionCodeFindForm } from '../../../common/dispositionCodeFindForm/dispositionCodeFindForm.controller';
-import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
-import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class dmTypeApprovalGroupController extends dmTypeController {
     constructor(dmTypeApprovalGroupService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, $compile){
@@ -20,8 +18,8 @@ class dmTypeApprovalGroupController extends dmTypeController {
         this.vari = this.dataService.returnLanguage();
         this.$compile = $compile;
 
-        this.approvalGroupDMTypeListGridContainer = this.enums.APPROVAL_GROUP_NC_TYPE_LIST_GRID_CONTAINER;
-        this.approvalGroupDMTypeListGenericName = this.enums.APPROVAL_GROUP_NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.approvalGroupDMTypeListGridContainer = this.enums.APPROVAL_GROUP_DM_TYPE_LIST_GRID_CONTAINER;
+        this.approvalGroupDMTypeListGenericName = this.enums.APPROVAL_GROUP_DM_TYPE_LIST_GRID_GENERIC_NAME;
         this.approvalGroupDMTypeList = [];
         this.approvalGroupDMTypeListGridConfig = null;
         this.selectedRelationIndex = 0;
@@ -74,9 +72,9 @@ class dmTypeApprovalGroupController extends dmTypeController {
     }
 
     manageScreenAccess(){
-        this.isScreenReadOnlyGrid = false;
+        this.isScreenReadOnlyGrid = this.domain.screenIsViewOnly;
         this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.isDMTypeModuleViewOnly()){
+        if(this.userData.businessUnit != this.domain.dmType.businessUnit){
             this.isScreenReadOnlyGrid = true;
             this.gridCanEdit = !this.isScreenReadOnlyGrid
         }
@@ -84,18 +82,18 @@ class dmTypeApprovalGroupController extends dmTypeController {
 
 
     getApprovalListData(){
-        if(this.domain.dmType && this.domain.dmType.typeCode){
+        if(this.domain.dmType && this.domain.dmType.dmTypeCode){
             let params ={
-                typeCode:         this.domain.dmType.typeCode,
+                dmType:         this.domain.dmType.dmTypeCode,
                 businessUnit:   this.domain.dmType.businessUnit
             }
-            this.dmTypeApprovalGroupService.ncApprovalGroupByDMTypeList(params).then(data =>{
+            this.dataService.getDmTypeToAprovalsList(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
                     angular.element("#apprWarningMess").modal("show");
                 }
                 else{
-                    this.approvalGroupDMTypeList = data.approvalGroupList ? data.approvalGroupList : [];
+                    this.approvalGroupDMTypeList = data.data.dmTypeToAprovalsList ? data.data.dmTypeToAprovalsList : [];
                     this.orignalGridData = angular.copy(this.approvalGroupDMTypeList);
                 }
             })
@@ -148,23 +146,23 @@ class dmTypeApprovalGroupController extends dmTypeController {
                 return;
             }
             $.each( columns, function ( index, col ) {
-                if(col.dataField === 'disposition'){
-                    // col.cellTemplate = (container, options) => {
-                    //     if (options.data.disposition) {
-                    //         container.append(`${options.data.disposition} `);
-                    //     } else {
-                    //         container.append(`${""} `);
-                    //     }
-                    //     // if (self.domain.dmType.businessUnit == self.userData.businessUnit) {
-                    //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
-                    //     // }
-                    // };
-                    col.lookup = {
-                        "dataSource": self.domain.dispositionCodeList,
-                        "valueExpr": 'disCode',
-                        "displayExpr": 'disCode'
-                    };
-                }
+                // if(col.dataField === 'disposition'){
+                //     // col.cellTemplate = (container, options) => {
+                //     //     if (options.data.disposition) {
+                //     //         container.append(`${options.data.disposition} `);
+                //     //     } else {
+                //     //         container.append(`${""} `);
+                //     //     }
+                //     //     // if (self.domain.dmType.businessUnit == self.userData.businessUnit) {
+                //     //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
+                //     //     // }
+                //     // };
+                //     col.lookup = {
+                //         "dataSource": self.domain.dispositionCodeList,
+                //         "valueExpr": 'disCode',
+                //         "displayExpr": 'disCode'
+                //     };
+                // }
                 if(col.dataField === 'approvalGroup'){
                     col.cellTemplate = (container, options) => {
                         if (options.data.approvalGroup) {
@@ -177,65 +175,33 @@ class dmTypeApprovalGroupController extends dmTypeController {
                         }
                     };
                 }
-                if ( col.dataField === 'applyToWa' ) {
-                    col.lookup = {
-                        "dataSource": [
-                            { "key": 'T', "value": 'T' },
-                            { "key": 'F', "value": 'F' },
-                            { "key": '', "value": '' } ],
-                        "valueExpr":   'key',
-                        "displayExpr": 'value'
-                    };
-                }
-                if ( col.dataField === 'applyToPopup' ) {
-                    col.lookup = {
-                        "dataSource": [
-                            { "key": 'T', "value": 'T' },
-                            { "key": 'F', "value": 'F' },
-                            { "key": '', "value": '' } ],
-                        "valueExpr":   'key',
-                        "displayExpr": 'value'
-                    };
-                }
-                if(col.dataField === 'locateCode'){
-                    col.cellTemplate = (container, options) => {
-                        if (options.data.locateCode) {
-                            container.append(`${options.data.locateCode} `);
-                        } else {
-                            container.append(`${""} `);
-                        }
-                        if (self.domain.dmType.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
-                        }
-                    };
-                }
             } );
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-                if ( e.dataField == 'disposition' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.maxLength = 3;
-                    self.columnValueChanged(e, "disposition");
-                }
-                if ( e.dataField == 'approvalGroup' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.maxLength = 8;
-                    self.columnValueChanged(e, "approvalGroup");
-                }
-                if ( e.dataField == 'asmntOrder' ) {
-                    self.columnValueChanged(e, "asmntOrder");
-                }
-                if ( e.dataField == 'applyToWa' ) {
-                    self.columnValueChanged(e, "applyToWa");
-                }
-                if ( e.dataField == 'applyToPopup' ) {
-                    self.columnValueChanged(e, "applyToPopup");
-                }
-                if ( e.dataField == 'locateCode' ) {
-                    self.columnValueChanged(e, "locateCode");
-                }
+                // if ( e.dataField == 'disposition' ) {
+                //     e.editorElement.addClass( "uppercase" );
+                //     e.editorOptions.maxLength = 3;
+                //     self.columnValueChanged(e, "disposition");
+                // }
+                // if ( e.dataField == 'approvalGroup' ) {
+                //     e.editorElement.addClass( "uppercase" );
+                //     e.editorOptions.maxLength = 8;
+                //     self.columnValueChanged(e, "approvalGroup");
+                // }
+                // if ( e.dataField == 'asmntOrder' ) {
+                //     self.columnValueChanged(e, "asmntOrder");
+                // }
+                // if ( e.dataField == 'applyToWa' ) {
+                //     self.columnValueChanged(e, "applyToWa");
+                // }
+                // if ( e.dataField == 'applyToPopup' ) {
+                //     self.columnValueChanged(e, "applyToPopup");
+                // }
+                // if ( e.dataField == 'locateCode' ) {
+                //     self.columnValueChanged(e, "locateCode");
+                // }
             // }
         };
         gridConfig.onEditingStart = (e) => {
@@ -246,30 +212,30 @@ class dmTypeApprovalGroupController extends dmTypeController {
             }
         };
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
-            if (e.data && (e.data.businessUnit != self.userData.businessUnit ) ) {
-                self.disableDeleteButton = true;
-                e.component.columnOption("disposition", "allowEditing", false);
-                e.component.columnOption("approvalGroup", "allowEditing", false);
-                e.component.columnOption("applyToWa", "allowEditing", false);
-                e.component.columnOption("asmntOrder", "allowEditing", false);
-                e.component.columnOption("applyToPopup", "allowEditing", false);
-                e.component.columnOption("locateCode", "allowEditing", false);
-            } else {
-                self.disableDeleteButton = false;
-                e.component.columnOption("disposition", "allowEditing", true);
-                e.component.columnOption("approvalGroup", "allowEditing", true);
-                e.component.columnOption("applyToWa", "allowEditing", true);
-                e.component.columnOption("asmntOrder", "allowEditing", true);
-                e.component.columnOption("applyToPopup", "allowEditing", true);
-                e.component.columnOption("locateCode", "allowEditing", this.domain.dmType.enableApprovalRelation == "T");
-            }
-            if ( self.isGridDataModified == false) {
-                self.newRecIndex = self.approvalGroupDMTypeList.indexOf(e.data);
-                e.component.selectRowsByIndexes(self.newRecIndex);
-            } else {
-                e.cancel = true;
-            }
+            // $log.info('onCellClick', e);
+            // if (e.data && (e.data.businessUnit != self.userData.businessUnit ) ) {
+            //     self.disableDeleteButton = true;
+            //     e.component.columnOption("disposition", "allowEditing", false);
+            //     e.component.columnOption("approvalGroup", "allowEditing", false);
+            //     e.component.columnOption("applyToWa", "allowEditing", false);
+            //     e.component.columnOption("asmntOrder", "allowEditing", false);
+            //     e.component.columnOption("applyToPopup", "allowEditing", false);
+            //     e.component.columnOption("locateCode", "allowEditing", false);
+            // } else {
+            //     self.disableDeleteButton = false;
+            //     e.component.columnOption("disposition", "allowEditing", true);
+            //     e.component.columnOption("approvalGroup", "allowEditing", true);
+            //     e.component.columnOption("applyToWa", "allowEditing", true);
+            //     e.component.columnOption("asmntOrder", "allowEditing", true);
+            //     e.component.columnOption("applyToPopup", "allowEditing", true);
+            //     e.component.columnOption("locateCode", "allowEditing", this.domain.dmType.enableApprovalRelation == "T");
+            // }
+            // if ( self.isGridDataModified == false) {
+            //     self.newRecIndex = self.approvalGroupDMTypeList.indexOf(e.data);
+            //     e.component.selectRowsByIndexes(self.newRecIndex);
+            // } else {
+            //     e.cancel = true;
+            // }
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
 
         }
@@ -316,59 +282,48 @@ class dmTypeApprovalGroupController extends dmTypeController {
 
     getApprovalListColumn(lang, isLocationVisible){
         let columns = [
-            {
-                alignment: 'center',
-                dataField: 'disposition',
-                "allowEditing": true,
-                caption: lang.DISPOSITION_CODE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'asmntOrder',
-                "allowEditing": true,
-                caption: lang.ASSIGN_ORDER,
-                dataType: 'number',
-            },
-            {
-                alignment: 'center',
-                dataField: 'approvalGroup',
-                "allowEditing": true,
-                caption: lang.APPROVAL_GROUP
-            },
-            {
-                alignment: 'center',
-                dataField: 'applyToWa',
-                "allowEditing": true,
-                caption: lang.APPLIES_TO_WA,
-            },
-            {
-                alignment: 'center',
-                dataField: 'applyToPopup',
-                caption: lang.APPLIES_TO_POPUP,
-                "allowEditing": true,
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateModified',
-                "allowEditing": false,
-                caption: lang.DATE_MODIFIED,
-                dataType: "date",
-                cssClass: 'readonly'
-            },
-            {
-                alignment: 'center',
-                dataField: 'whoModified',
-                "allowEditing": false,
-                caption: lang.WHO_MODIFIED,
-                cssClass: 'readonly'
-            },
-            {
-                alignment: 'center',
-                dataField: 'locateCode',
-                "allowEditing": isLocationVisible,
-                caption: lang.LOCATION_CODE,
-            }
-        ];
+                {
+                    "alignment":    'center',
+                    "dataField":    'approvalGroup',
+                    "caption":      lang.LOGIN_ID_APPROVAL_GROUP,
+                },
+                {
+                    "alignment":    'center',
+                    "dataField":    'asmntOrder',
+                    "caption":      lang.ASSIGNMENT_ORDER,
+                    "allowEditing": true,
+                },
+                {
+                    "alignment":    'center',
+                    "dataField":    'approvals',
+                    "caption":      lang.APPROVAL,
+                    "allowEditing": true,
+                    "dataType": 'boolean',
+                    calculateCellValue: function (data) {
+                        let cellvalue = (data.approvals == 'T' || data.approvals == true) ? true : false;
+                        return cellvalue;
+                    },
+                    setCellValue: function (rowData, value) {
+                        var newValue = (value == true ? 'T' : 'F');
+                        this.defaultSetCellValue(rowData, newValue);
+                    }
+                },
+                {
+                    "alignment":    'center',
+                    "dataField":    'notification',
+                    "caption":      lang.NOTIFICATION,
+                    "allowEditing": true,
+                    "dataType": 'boolean',
+                    calculateCellValue: function (data) {
+                        let cellvalue = (data.notification == 'T' || data.notification == true) ? true : false;
+                        return cellvalue;
+                    },
+                    setCellValue: function (rowData, value) {
+                        var newValue = (value == true ? 'T' : 'F');
+                        this.defaultSetCellValue(rowData, newValue);
+                    }
+                },
+            ];
         return columns;
     }
 
@@ -394,22 +349,14 @@ class dmTypeApprovalGroupController extends dmTypeController {
         this.isGridDataModified = false;
     }
 
-    addRow(){
+    addRow() {
         let row ={            
-            "ncApprovalsPk":        0,
-            "dmType":               this.domain.dmType.typeCode,
+            "dmTypeToAprovalsPk": 0,
             "approvalGroup":        "",
-            "disposition":          "",
             "asmntOrder":           null,
-            "applyToWa":            "T",
-            "applyToPopup":         "F",
+            "approvals":            "T",
+            "notification":         "T",
             "businessUnit":         this.domain.dmType.businessUnit,
-            "locateCode":           "",
-            "dateModified":         null,
-            "whoModified":          this.userData.loginId,
-            "isNew":                "T",
-            "isEdited":             "F",
-            "isDelete":             "F"
         }
         this.approvalGroupDMTypeList.push(row);
         this.selectedRelationIndex = this.approvalGroupDMTypeList.length - 1;
@@ -423,25 +370,13 @@ class dmTypeApprovalGroupController extends dmTypeController {
     saveData () {
         let error = false;
         for(let i = 0;i<this.approvalGroupDMTypeList.length;i++){
-            if(!this.approvalGroupDMTypeList[i].disposition){
-                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION
-                angular.element( "#apprWarningMess" ).modal( "show" );
-                error = true;
-                break;
-            }
-            else if(!this.approvalGroupDMTypeList[i].approvalGroup){
+            if(!this.approvalGroupDMTypeList[i].approvalGroup){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP
                 angular.element( "#apprWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
-            else if(this.approvalGroupDMTypeList[i].applyToWa != "T" && this.approvalGroupDMTypeList[i].applyToWa != "F"){
-                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPLY_TO_WA
-                angular.element( "#apprWarningMess" ).modal( "show" );
-                error = true;
-                break;
-            }
-            else if(this.approvalGroupDMTypeList[i].asmtOrder == 0 || this.approvalGroupDMTypeList[i].asmtOrder <0 ){
+            else if(this.approvalGroupDMTypeList[i].asmntOrder == 0 || this.approvalGroupDMTypeList[i].asmntOrder <0 ){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_POSITIVE_ASMNT_ORDER
                 angular.element( "#apprWarningMess" ).modal( "show" );
                 error = true;
@@ -449,34 +384,11 @@ class dmTypeApprovalGroupController extends dmTypeController {
             }
         }
         if(!error){
-            for(let i = 0;i<this.approvalGroupDMTypeList.length && !error;i++){
-                for(let j =0;j<this.orignalGridData.length && this.approvalGroupDMTypeList[i].isEdited == "T" && !error;j++){
-                    if(this.domain.dmType.enableApprovalRelation =="T"){
-                        if( this.orignalGridData[j].disposition == this.approvalGroupDMTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.approvalGroupDMTypeList[i].approvalGroup &&  this.orignalGridData[j].locateCode == this.approvalGroupDMTypeList[i].locateCode){
-                            this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
-                            angular.element( "#apprWarningMess" ).modal( "show" );
-                            error = true;
-                            break;
-                        }
-                    }
-                    else{
-                        if( this.orignalGridData[j].disposition == this.approvalGroupDMTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.approvalGroupDMTypeList[i].approvalGroup){
-                            this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
-                            angular.element( "#apprWarningMess" ).modal( "show" );
-                            error = true;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-        if(!error){
             let params = {
-                ncApprovalsList: this.approvalGroupDMTypeList,
-                businessUnit: this.domain.dmType.businessUnit,
-                typeCode: this.domain.dmType.typeCode
+                dmTypeToAprovalsList: this.approvalGroupDMTypeList,
+                dmTypeCode: this.domain.dmType.dmTypeCode,
             };
-            this.dmTypeApprovalGroupService.createUpdateDeleteNcApproval( params ).then( data =>{
+            this.dataService.saveOrUpdateDmTypeToApprovals( params ).then( data =>{
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
                     if ( data.message == "RELATION_EXIST" ) {
@@ -499,7 +411,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
                     getGridInstance( this.approvalGroupDMTypeListGridContainer ).refresh();
                     this.isGridDataModified = false;
                 }
-            } );
+            });
         }
     }
 
@@ -519,15 +431,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
 
     deleteRow ( row, defer, e) {
         if ( row ) {
-            let apprGrpArray = [];
-            row.isDelete = "T";
-            apprGrpArray.push(row);
-            let params = {
-                ncApprovalsList: apprGrpArray,
-                businessUnit: this.domain.dmType.businessUnit,
-                typeCode: this.domain.dmType.typeCode
-            };
-            this.dmTypeApprovalGroupService.createUpdateDeleteNcApproval( params ).then( data =>{
+            this.dataService.deleteDmTypeToApprovals( row ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     angular.element( "#apprWarningMess" ).modal( "show" );
@@ -544,61 +448,37 @@ class dmTypeApprovalGroupController extends dmTypeController {
         }
     }
 
-    openGridDispositionCode(index){
-        if(!this.isScreenReadOnlyGrid){
-            let datagrid = getGridInstance(this.approvalGroupDMTypeListGridContainer);
-            this.gridDataKey = datagrid.getKeyByRowIndex(index);
-            angular.element("#dispositionCodeQuery").modal("show");
-            openDispositionCodeFindForm(this);
-        }
-    }
-
-    dispositionCodeFindFormGridClickOK(selectedRowData){
-        angular.element('#dispositionCodeQuery').modal('hide');
-        if(selectedRowData && selectedRowData.disCode){
-            this.gridDataKey.disposition = selectedRowData.disCode;
-            this.gridDataKey.isEdited = "T";
-            this.dataChangedInGrid()
-        }
-    }
-
-    openLocationCodeFindForm(index){
-        if(this.domain.dmType.enableApprovalRelation =="T" && !this.isScreenReadOnlyGrid){
-            let datagrid = getGridInstance(this.approvalGroupDMTypeListGridContainer);
-            this.gridDataKey = datagrid.getKeyByRowIndex(index);
-            let params ={
-                moduleType: "NC"
-            }
-            angular.element("#locationQuery").modal("show");
-            openLocationFindForm(this, params, false);
-        }
-    }
-
-    locationFindFormGridClickOK(selectedRowData){
-        angular.element("#locationQuery").modal("hide");
-        if(selectedRowData && selectedRowData[0].locateCode){
-            this.gridDataKey.locateCode = selectedRowData[0].locateCode;
-            this.gridDataKey.isEdited = "T";
-            this.dataChangedInGrid()
-        }
-    }
-
     openGridPersonApprovalGroupModal(index){
-        if(!this.isScreenReadOnlyGrid){
-            let datagrid = getGridInstance(this.approvalGroupDMTypeListGridContainer);
-            this.gridDataKey = datagrid.getKeyByRowIndex(index);
-            openPersonApprovalGroupModal(this, "NC_TYPE_APPR", true);
-        }
+        angular.element('#loginIdQuery').modal('show');
+         openLoginIdFindForm(this, false);
     }
 
-    approvalGroupClickOk(apprGroup){
-        if(apprGroup){
-            this.gridDataKey.approvalGroup = apprGroup;
-            this.gridDataKey.isEdited = "T";
-            this.dataChangedInGrid()
-        }
-    }
+    // approvalGroupClickOk(apprGroup){
+    //     if(apprGroup){
+    //         this.gridDataKey.approvalGroup = apprGroup;
+    //         this.gridDataKey.isEdited = "T";
+    //         this.dataChangedInGrid()
+    //     }
+    // }
     
+    loginIdFindFormGridClickOK(data) {
+        let exist = false;
+        for (let j = 0; j < this.approvalGroupDMTypeList.length; j++) {
+            if (data[0].loginId === this.approvalGroupDMTypeList[j].approvalGroup) {
+                exist = true;
+                break;
+            } else {
+                exist = false;
+            }
+        }
+        if (!exist) {
+            if (data != null && data[0] != null) {
+                this.approvalGroupDMTypeList[this.selectedRelationIndex].approvalGroup = data[0].loginId;
+            }
+        }
+        angular.element('#loginIdQuery').modal('hide');
+    }
+
     locationChange(){
         getGridInstance(this.approvalGroupDMTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.dmType.enableApprovalRelation =="T" );
         getGridInstance(this.approvalGroupDMTypeListGridContainer).refresh()

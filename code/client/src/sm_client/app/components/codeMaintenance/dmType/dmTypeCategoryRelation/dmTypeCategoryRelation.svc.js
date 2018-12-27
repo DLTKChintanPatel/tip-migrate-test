@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 
-class ncTypeSetupTaskPlanTemplateService {
+class dmTypeCategoryService {
     constructor (dataService) {
         this.dataService = dataService;
     }
@@ -28,9 +28,9 @@ class ncTypeSetupTaskPlanTemplateService {
     }
 
     static factory (dataService) {
-        return new ncTypeSetupTaskPlanTemplateService(dataService);
+        return new dmTypeCategoryService(dataService);
     }
 }
 
-ncTypeSetupTaskPlanTemplateService.factory.$inject = ['dataService'];
-export default ncTypeSetupTaskPlanTemplateService;
+dmTypeCategoryService.factory.$inject = ['dataService'];
+export default dmTypeCategoryService;

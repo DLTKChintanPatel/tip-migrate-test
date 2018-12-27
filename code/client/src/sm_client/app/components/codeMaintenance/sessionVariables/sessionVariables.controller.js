@@ -22,6 +22,7 @@ class SessionVariablesController extends ComponentController {
         this.introLoading = false;
         this.complimentaryCloseList = ['Sincerely', 'Respectfully'];
         let introMemoEditable = document.getElementById('introMemo');
+        this.frcPassword = null;
         let self = this;
         this.currentSelectedRecord = {};
         this.recordEdited = false;
@@ -306,6 +307,16 @@ class SessionVariablesController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    openDmTypeFindForm() {
+        angular.element( '#dmTypeFormQuery' ).modal( 'show' );
+        openDmTypeFindForm( this, true );
+    }
+
+    dmTypeFindFormGridClickOK(data) {
+        this.frcPassword = data[0].dmTypeCode;
+        angular.element( '#dmTypeFormQuery' ).modal( 'hide' );
     }
 }
 

@@ -48,15 +48,15 @@ class KeywordFormViewController extends KeywordController {
             self.domain.recordEdited = true;
             self.domain.saveDataDisable = false;
              self.changeRecordTo(newKeywordRecord);
-        } );
+        });
 
         $scope.$on('DELETE_DEPARTMENT_RECORD', function (event, arg) {
             self.changeRecordTo(self.domain.currentSelectedRecord);
-        } );
+        });
         
         $scope.$on('SAVE_CHANGES', (event) => {
             if (!this.record.keyword) {
-                let warningMessage = "Please Enter a DM Category Code before continuing.";
+                let warningMessage = "Please Enter a Keyword Code before continuing.";
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.saveData();

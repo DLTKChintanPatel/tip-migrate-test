@@ -12,26 +12,21 @@ class dmTypeListService {
         let request = {
             "businessUnit": userData.businessUnit
         };
-        return this.dataService.getDmTypeList( request ).then( result => result.data );
+        return this.dataService.getDmTypeDocumentList( request ).then( result => result.data );
     }
 
     getDMTypeListGridColumns ( lang ) {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'typeCode',
+                "dataField": 'dmTypeCode',
                 "caption":   lang.DM_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.DM_TYPE_LIST
+                "caption":   lang.DESCRIPTION
             },
-            {
-                "alignment": 'center',
-                "dataField": 'typeRev',
-                "caption":   lang.DM_TYPE_FILTER
-            }
         ];
         return columns;
     }

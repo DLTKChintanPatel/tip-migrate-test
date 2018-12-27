@@ -519,7 +519,17 @@ class Enums {
         // procedure Code action
         this.PROCEDURE_CODE_LIST_GENERIC_NAME = "procedureCodeListGenericName";
         this.PROCEDURE_CODE_LIST_GRID_CONTAINER = "procedureCodeGridContainer";
-        
+
+        // DM TYPE
+
+        this.DM_TYPE_LIST_GRID_CONTAINER = "dmTypeListGridContainer";
+        this.DM_TYPE_LIST_GRID_GENERIC_NAME = "dmTypeList";
+        this.APPROVAL_GROUP_DM_TYPE_LIST_GRID_CONTAINER = "approvalGroupDMTypeListGridContainer";
+        this.APPROVAL_GROUP_DM_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupDMTypeListGeneraicName";
+        this.DM_TYPE_HISTORY_LIST_GRID_CONTAINER = "dmTypeHistoryListGridContainer";
+        this.DM_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "dmTypeHistoryListGeneraicName";
+        this.CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer";
+        this.CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName";
         // repair action
         this.REPAIR_LIST_GENERIC_NAME = "repairListGenericName";
         this.REPAIR_LIST_GRID_CONTAINER = "repairGridContainer";

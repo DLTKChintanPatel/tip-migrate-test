@@ -13,12 +13,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label>{{vm.vari[0].WA}}</label>
+                                            <label>{{vm.vari[0].WE}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.activateApp == 'F'"
-                                                ng-model="vm.domain.dmType.escNotifyWa" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escNotifyWe" ng-change="vm.dataModified()" />
                                         </div>
                                     </div>
                                 </div>
@@ -27,12 +26,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label>{{vm.vari[0].WCA_ONLY}}</label>
+                                            <label>{{vm.vari[0].WA}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.activateNca == 'F'"
-                                                ng-model="vm.domain.dmType.escNotifyWca" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escNotifyWa" ng-change="vm.dataModified()" />
                                         </div>
                                     </div>
                                 </div>
@@ -42,12 +40,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label>{{vm.vari[0].WCL_ONLY}}</label>
+                                            <label>{{vm.vari[0].WR}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.activateCls == 'F'"
-                                                ng-model="vm.domain.dmType.escNotifyWcl" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escNotifyWr" ng-change="vm.dataModified()" />
                                         </div>
                                     </div>
                                 </div>
@@ -56,18 +53,20 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label>{{vm.vari[0].WPD_ONLY}}</label>
+                                            <label>{{vm.vari[0].REL}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.activatePre == 'F'"
-                                                ng-model="vm.domain.dmType.escNotifyWpd" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escNotifyRel" ng-change="vm.dataModified()" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </fieldset>
                     </div>
+
+
+
                     <div class="col-md-6 col-xs-12 col-sm-6">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ESCALATION}}">{{vm.vari[0].ESCALATION}}</legend>
@@ -76,12 +75,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label>{{vm.vari[0].WA}}</label>
+                                            <label>{{vm.vari[0].WE}} <span>*</span> </label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.activateApp == 'F'"
-                                                ng-model="vm.domain.dmType.escOverdueWa" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escOverdueWe" ng-change="vm.dataModified()" />
                                         </div>
                                     </div>
                                 </div>
@@ -90,12 +88,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label>{{vm.vari[0].WCA_ONLY}}</label>
+                                            <label>{{vm.vari[0].WA}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.activateNca == 'F'"
-                                                ng-model="vm.domain.dmType.escOverdueWca" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escOverdueWa" ng-change="vm.dataModified()" />
                                         </div>
                                     </div>
                                 </div>
@@ -104,12 +101,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label>{{vm.vari[0].WCL_ONLY}}</label>
+                                            <label>{{vm.vari[0].WR}} <span>*</span> </label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.activateCls == 'F'"
-                                                ng-model="vm.domain.dmType.escOverdueWcl" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escOverdueWr" ng-change="vm.dataModified()" />
                                         </div>
                                     </div>
                                 </div>
@@ -118,12 +114,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label>{{vm.vari[0].WPD_ONLY}}</label>
+                                            <label>{{vm.vari[0].REL}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.activatePre == 'F'"
-                                                ng-model="vm.domain.dmType.escOverdueWpd" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escOverdueRel" ng-change="vm.dataModified()" />
                                         </div>
                                     </div>
                                 </div>
@@ -143,7 +138,7 @@
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WA}}</label>
+                                <label>{{vm.vari[0].REL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
@@ -164,7 +159,7 @@
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WA}}</label>
+                                <label>{{vm.vari[0].REL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"

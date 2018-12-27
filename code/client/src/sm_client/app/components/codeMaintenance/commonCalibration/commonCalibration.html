@@ -2,7 +2,7 @@
     <div class="white-bk">
         <div class="row margin-btn-rows">
             <div class="col-md-4 col-sm-4">
-                <h4>{{vm.vari[0].COMMON_CALIBRATION_PM_CRITERIA}}</h4>
+                <h4>{{vm.vari[0].COMMON_CALIBRATION}}</h4>
             </div>
             <div class="col-md-4 col-sm-4">
             </div>
@@ -33,24 +33,7 @@
                 </button>
             </div>
         </div>
-        <div class="row margin-btn-rows">
-            <div class="col-sm-9">
-                <div class="row">
-                    <div class="col-sm-4 form-group has-feedback">
-                        <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
-                        <input id="commonCriteriaCode" type="text" class="form-control input" ng-model="vm.domain.headerData.critCode" ng-readonly="true" capitalize="true"/>
-                    </div>
-                    <div class="col-sm-4 form-group has-feedback">
-                        <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.critStatus" ng-readonly="true" />
-                    </div>
-                    <div class="col-sm-4 form-group has-feedback">
-                        <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true" />
-                    </div>
-                </div>
-            </div>
-        </div>
+        
     </div>
 </div>
 <div>
@@ -72,13 +55,6 @@
                 <a id="ipIdent" ng-attr-title="{{vm.vari[0].COMMON_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.commoncalibration.commoncalibrationdetail"
                     aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].COMMON_CRITERIA}}
-                    </a>
-            </li>
-            <li id="ipInspection" role="presentation" ui-sref-active="active" style="max-width:18em">
-                <a id="ipInspect" ng-attr-title="{{vm.vari[0].REVIEW_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.commoncalibration.commoncalibrationreview"
-                    aria-controls="tab_disposition" role="tab" ng-disabled="!vm.isReviewApprovalEnabled()"
-                    style="{{!vm.isReviewApprovalEnabled() ? 'pointer-events: none; cursor: not-allowed; color: #777777 !important;' : ''}}">
-                        {{vm.vari[0].REVIEW_APPROVAL}}
                     </a>
             </li>
         </ul>

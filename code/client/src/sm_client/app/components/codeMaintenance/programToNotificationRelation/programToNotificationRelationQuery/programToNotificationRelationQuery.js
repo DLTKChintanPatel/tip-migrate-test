@@ -11,21 +11,21 @@ import programToNotificationRelationQueryComponent from './programToNotification
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
-let ProgramToNotificationRelationQuery = angular.module( 'commoncalibrationquery', [
+let ProgramToNotificationRelationQuery = angular.module( 'programtonotificationrelationquery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state( 'app.commoncalibration.commoncalibrationquery', {
-                "url":      '/commoncalibrationquery',
-                "template": '<commoncalibrationquery></commoncalibrationquery>',
+            .state( 'app.programtonotificationrelation.programtonotificationrelationquery', {
+                "url":      '/programtonotificationrelationquery',
+                "template": '<programtonotificationrelationquery></programtonotificationrelationquery>',
                 params: {
                     accessType : null, 
                 },
             } );
     } )
-    .directive('commoncalibrationquery', programToNotificationRelationQueryComponent)
+    .directive('programtonotificationrelationquery', programToNotificationRelationQueryComponent)
 
 export default ProgramToNotificationRelationQuery;

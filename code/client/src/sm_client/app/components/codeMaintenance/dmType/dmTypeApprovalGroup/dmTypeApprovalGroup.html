@@ -2,7 +2,6 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-12 col-sm-12 col-xs-12">
             <div class="row">
-                
                 <div class="col-md-offset-2 col-md-4 col-sm-4">
                     <div class="pull-right">
                         <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.dmType || !(vm.domain.dmType.dmTypePk > 0)"
@@ -42,12 +41,7 @@
     </div>
 </div>
 
-
- <tipdispositioncodefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipdispositioncodefindform>
-
- <tiplocationfindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tiplocationfindform>
-
-<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tipreassigneefindform> 
+ <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
     
 <!-- Warning Modal -->
 <div class="modal fade" id="apprWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

@@ -55,7 +55,7 @@ class dmTypeCommentsController extends dmTypeController {
     initAttachmentBars () {
         this.commentAttachmentSetting ={
             "isViewOnly":          this.screenIsViewOnly,
-            "moduleType":          "NC",
+            "moduleType":          "DM",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -73,7 +73,7 @@ class dmTypeCommentsController extends dmTypeController {
         this.commentAttachmentSetting.attachmentGrp = dmType.attachmentGrp;
         if(dmType && dmType.commentsMtsn > 0){
             let memoRequestDto = {
-                "moduleType":   "NC",
+                "moduleType":   "DM",
                 "rStatus":      "A",
                 "mtsn":         dmType.commentsMtsn,
                 "businessUnit": dmType.businessUnit

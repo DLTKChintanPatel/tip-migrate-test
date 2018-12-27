@@ -113,7 +113,7 @@ class DMCategoryFindFormController{
         this.clearFields();
     }
 
-    clearFields(){
+    clearFields() {
         this.findForm ={}
         this.dmCategoryRowData = {}
     }

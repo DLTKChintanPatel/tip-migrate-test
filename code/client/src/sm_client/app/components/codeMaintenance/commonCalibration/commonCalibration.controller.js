@@ -141,6 +141,10 @@ class CommonCalibrationController extends ComponentController {
 
     createNewCrit () {
         this.domain.doCreateNew = true;
+        $( '#createNewCritButton' ).prop( 'disabled', true );
+        $( '#deleteRecordButton' ).prop( 'disabled', true );
+        $( '#saveRecordButton' ).prop( 'disabled', this.domain.saveDataDisable );
+        $( '#cancelRecordChangesButton' ).prop( 'disabled', this.domain.saveDataDisable );
         this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
         this.$state.go('app.commoncalibration.commoncalibrationdetail');
     }
@@ -242,21 +246,21 @@ class CommonCalibrationController extends ComponentController {
     saveRecord () {
         this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
         if ( this.domain.modifiedCritRecord ) {
-            this.domain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.instText );
-            this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.reviewText );
-            if ( this.domain.recordCreationInProcess ) {
-                this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
-                if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '' ) {
-                    this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
-                    angular.element( "#commonCalibrationParentWarningModal" ).modal( "show" );
-                    return;
-                } 
-                // else if ( this.checkIfHeaderValuesEmpty() ) {
-                //     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
-                //     angular.element( "#commonCalibrationYesNoParentWarningModal" ).modal( "show" );
-                //     return;
-                // }
-            }
+            // this.domain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.instText );
+            // this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.reviewText );
+            // if ( this.domain.recordCreationInProcess ) {
+            //     this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
+            //     if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '' ) {
+            //         this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+            //         angular.element( "#commonCalibrationParentWarningModal" ).modal( "show" );
+            //         return;
+            //     } 
+            //     // else if ( this.checkIfHeaderValuesEmpty() ) {
+            //     //     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
+            //     //     angular.element( "#commonCalibrationYesNoParentWarningModal" ).modal( "show" );
+            //     //     return;
+            //     // }
+            // }
             this.domain.userAcceptedWarnings = [];
             this.saveDataToDb();
         }
@@ -274,17 +278,23 @@ class CommonCalibrationController extends ComponentController {
 
     saveDataToDb () {
         $log.info( "saveDataToDb" );
-        let params = {
-            "critRecord":           this.domain.modifiedCritRecord,
-            "businessUnit":         this.userData.businessUnit,
-            "isCreating":           ( this.domain.modifiedCritRecord.ipCommCritPk != 0 && this.domain.modifiedCritRecord.ipCommCritPk > 0 ) ? false : true,
-            "isUpdating":           this.domain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
-            "userAcceptedWarnings": this.domain.userAcceptedWarnings
-        };
-        this.commonCalibrationService.saveCommonCalibration( params ).then( data =>{
-            $log.info( "saveDataToDb result: ", data );
+        // let params = {
+        //     "critRecord":           this.domain.modifiedCritRecord,
+        //     "businessUnit":         this.userData.businessUnit,
+        //     "isCreating":           ( this.domain.modifiedCritRecord.ipCommCritPk != 0 && this.domain.modifiedCritRecord.ipCommCritPk > 0 ) ? false : true,
+        //     "isUpdating":           this.domain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
+        //     "userAcceptedWarnings": this.domain.userAcceptedWarnings
+        // };
+        let params = angular.copy(this.domain.modifiedCritRecord);
+        if (params.critSn === 0) {
+            params.isNew = true;
+        } else {
+            params.isNew = false;
+        }
+        this.commonCalibrationService.saveOrUpdateCommonCalibration( params ).then( data =>{
+            $log.info( "saveOrUpdateCommonCalibration: ", data );
             if ( data.message ) {
-                if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
+                if ( data.message == "DUPLICATE_COMM_CRIT_CODE" ) {
                     this.warningMessage = this.vari[0][data.message];
                     angular.element( "#commonCalibrationParentWarningModal" ).modal( "show" );
                 } else if ( data.message == "IP_CRIT_NOT_FOUND" ) {
@@ -304,7 +314,7 @@ class CommonCalibrationController extends ComponentController {
                     this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.critRecord;
                 } else {
                     // this.domain.criteriaGridData.push( data.critRecord );
-                    this.domain.currentGridResults.push( data.critRecord );
+                    this.domain.currentGridResults.push( params );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                 }
                 this.setRecord( data.critRecord, this.Scope );

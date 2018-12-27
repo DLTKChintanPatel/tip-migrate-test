@@ -15,8 +15,7 @@ let dmtypevalidation = angular.module( 'dmtypevalidation', [
 
         $stateProvider
             .state( 'app.dmtype.dmtypevalidation', {
-                //"abstract": true,
-                "url":      '/validation',
+                "url":'/validation',
                 "template": '<dmtypevalidation></dmtypevalidation>'
             } );
     } )

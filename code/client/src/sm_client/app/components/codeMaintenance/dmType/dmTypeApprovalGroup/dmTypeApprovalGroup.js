@@ -6,16 +6,13 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import dmTypeApprovalGroupComponent from './dmTypeApprovalGroup.component';
 import dmTypeApprovalGroupService from './dmTypeApprovalGroup.svc';
-import dispositionCodeFindForm from '../../../common/dispositionCodeFindForm/dispositionCodeFindForm';
-import locationFindForm from '../../../common/locationFindForm/locationFindForm';
-import reassigneeFIndForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
-
+import openLoginIdFindForms from '../../../common/loginIdFindForm/loginIdFindForm';
 let dmtypeapprovalgroup = angular.module( 'dmtypeapprovalgroup', [
     'ui.router',
     'ui.bootstrap', 
     'dispositioncodefindform',
     'locationfindform',
-    'reassigneefindform'
+    'reassigneefindform', openLoginIdFindForms.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

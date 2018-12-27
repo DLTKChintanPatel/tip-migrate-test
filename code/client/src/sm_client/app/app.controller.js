@@ -2892,7 +2892,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true,
                                         "name": lang.DEFAULT_CALIBRATION_PM_CRITERIA,
-                                        "url": "app.commoncalibration.commoncalibrationquery",
+                                        "url": "",
                                         //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                     },
                                     {
@@ -2928,7 +2928,7 @@ class AppController extends ComponentController {
                                             {
                                                 "isVisible": true,
                                                 "name": lang.GT_TYPE,
-                                                "url": "app.commoncalibration.commoncalibrationquery",
+                                                "url": "",
                                                 //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                             },
                                         ]

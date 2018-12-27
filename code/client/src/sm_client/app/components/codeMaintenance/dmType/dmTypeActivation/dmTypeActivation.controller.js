@@ -2,19 +2,38 @@
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller'
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class DmTypeActivationController extends DmTypeController {
-	constructor(dmTypeActivationService, dataService, $state, dmTypeDomain, $stateParams, $q, $scope, $location, $timeout, dmTypeService) {
-        super("dmTypeActivation", dmTypeService, dataService, $state, dmTypeDomain, $stateParams, $q, $scope, $timeout);
-		let self = this;
+	constructor(dmTypeActivationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $location, $timeout){
+        super('dmTypeActivation', dataService, dmtypedomain, dmTypeActivationService, $state, $stateParams, $q, $scope, $timeout);
+        // super.activate();
+        this.dataService = dataService;
         this.scope = $scope;
-        this.location = $location;
-        this.$state = $state;
-        this.domain = dmTypeDomain;
+        this.domain = dmtypedomain;
         this.dmTypeActivationService = dmTypeActivationService;
-        this.parentScope = $scope.$parent.$parent;
-		this.dmTypeService = dmTypeService;
-        this.frequencyTypeList = ['D', 'W', 'M', 'Y']
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.frequencyNumberStatus = true;
+        //this.manageScreenAccess();
+        this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
+        let self = this;
+
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "dmTypeIntegration tip:logout" );
@@ -29,8 +48,42 @@ class DmTypeActivationController extends DmTypeController {
                 self.springlogout();
             }
         } );
-	}
+
+        this.loadData(); 
+    }
+    lookupAssignedTo() {
+        $log.info("lookupAssignedTo");
+        openLoginIdFindForm(this, false);
+        angular.element('#loginIdQuery').modal('show');
+    }
+    loginIdFindFormGridClickOK(rows) {
+        angular.element('#loginIdQuery').modal('hide');
+        this.domain.dmType.autoAssignDocOwner = rows[0].loginId;
+    }
+
+    loadData(){
+        if(this.domain.ncType){
+            this.revDate = this.dateToFrmtDate(this.domain.ncType.revDate);
+        }
+    }
+
+    dataChanged() {
+        console.log("changed");
+    }
+
+    frequencyNumberDisable() {
+
+    }
+
+
+    // manageScreenAccess(){
+    //     this.screenIsViewOnly= false;
+    //     if(this.isNcTypeModuleViewOnly()){
+    //         this.screenIsViewOnly = true;
+    //     }
+    // }
 }
 
 
 export default DmTypeActivationController;
+

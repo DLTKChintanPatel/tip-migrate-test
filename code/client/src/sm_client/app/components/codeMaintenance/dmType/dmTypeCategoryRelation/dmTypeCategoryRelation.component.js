@@ -4,7 +4,7 @@
 import template from './dmTypeCategoryRelation.html!text';
 import controller from './dmTypeCategoryRelation.controller';
 
-let ncTypeSetupTaskPlanTemplateComponent = function(){
+let dmTypeCategoryComponent = function(){
     return {
 		template,
 		controller,
@@ -15,4 +15,4 @@ let ncTypeSetupTaskPlanTemplateComponent = function(){
 	};
 }
 
-export default ncTypeSetupTaskPlanTemplateComponent;
+export default dmTypeCategoryComponent;
