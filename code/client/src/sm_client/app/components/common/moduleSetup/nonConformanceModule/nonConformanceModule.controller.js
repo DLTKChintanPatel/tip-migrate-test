@@ -1,4 +1,4 @@
-// LINT_TAG D5A4F62A768512E637E9220DCB96134AEF502F0C418A376CFE89C4615622AF51
+// LINT_TAG E474D3071B3D629AA65B8F8F7927E9DE2D9F3157D2A4ED4F276DB4C1D9FE365C
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -24,6 +24,7 @@ class NonConformanceModuleController {
         data.ncPwadmin.allowPhysicalAccountProcess = data.ncPwadmin.allowPhysicalAccountProcess == 'T' ? true : false;
         data.ncPwadmin.allowLinkIpToNc = data.ncPwadmin.allowLinkIpToNc == 'T' ? true : false;
         data.ncPwadmin.allowMarkDispActionComp = data.ncPwadmin.allowMarkDispActionComp == 'T' ? true : false;
+        data.ncPwadmin.allowUserHoldNc = data.ncPwadmin.allowUserHoldNc == 'T' ? true : false;
         data.ncPwadmin.allowConfigUpdate = data.ncPwadmin.allowConfigUpdate == 'T' ? true : false;
         data.ncPwadmin.allowEarlyEditWclComments = data.ncPwadmin.allowEarlyEditWclComments == 'T' ? true : false;
         data.ncPwadmin.allowEarlyEditWcaComments = data.ncPwadmin.allowEarlyEditWcaComments == 'T' ? true : false;
@@ -82,6 +83,7 @@ class NonConformanceModuleController {
         nonConformance.allowPhysicalAccountProcess = nonConformance.allowPhysicalAccountProcess == true ? 'T' : 'F';
         nonConformance.allowLinkIpToNc = nonConformance.allowLinkIpToNc == true ? 'T' : 'F';
         nonConformance.allowMarkDispActionComp = nonConformance.allowMarkDispActionComp == true ? 'T' : 'F';
+        nonConformance.allowUserHoldNc = nonConformance.allowUserHoldNc == true ? 'T' : 'F';
         nonConformance.allowConfigUpdate = nonConformance.allowConfigUpdate == true ? 'T' : 'F';
         nonConformance.allowEarlyEditWclComments = nonConformance.allowEarlyEditWclComments == true ? 'T' : 'F';
         nonConformance.allowEarlyEditWcaComments = nonConformance.allowEarlyEditWcaComments == true ? 'T' : 'F';
