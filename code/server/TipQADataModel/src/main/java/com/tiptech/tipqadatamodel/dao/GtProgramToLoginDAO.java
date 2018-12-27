@@ -34,7 +34,7 @@ public class GtProgramToLoginDAO extends BaseDAO{
     public List<GtProgramToLogin> getProgramToLogin(List<String> businessUnits, GtProgramToLoginRequestDTO req) {
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtInterval.class);
+        Criteria cr = session.createCriteria(GtProgramToLogin.class);
         
         if (!StringHelper.isNullorEmpty(req.getProgramCode())) {
             if (req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
