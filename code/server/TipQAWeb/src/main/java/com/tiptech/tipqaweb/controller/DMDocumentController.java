@@ -6,7 +6,10 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
@@ -19,7 +22,9 @@ import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentToKeywordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
@@ -64,6 +69,9 @@ public class DMDocumentController {
     
     @Autowired
     private DMTypeDAO dmTypeDAO;
+    
+     @Autowired
+    private DMDocumentDAO dMDocumentDAO;
     
     @RequestMapping(value = "/dv/dmDocumentList", method = RequestMethod.PUT)
     public @ResponseBody
@@ -169,7 +177,7 @@ public class DMDocumentController {
     }
     
     @RequestMapping(value = "/dm/saveOrUpdateDmType", method = RequestMethod.PUT)
-    public Object saveOrUpdateAssetCategory(@RequestBody DmTypePageHeaderRequestDTO request) throws Throwable {
+    public Object saveOrUpdateDmType(@RequestBody DmTypePageHeaderRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
         DmType dmType = null;
         try {
@@ -291,7 +299,7 @@ public class DMDocumentController {
         try {
 
             if (req != null) {
-                isDeleted = dmTypeDAO.deleteDmTypeToApprovals(req.getDmTypeToAprovalsPk());
+                isDeleted = dmTypeDAO.deleteDmTypeToApprovals(req.getApprovalGroup());
                 if (isDeleted) {
                     response.setSuccess(isDeleted);
                     response.setMessage("RECORD_DELETED");
@@ -346,7 +354,7 @@ public class DMDocumentController {
         try {
 
             if (req != null) {
-                isDeleted = dmTypeDAO.deleteDmTypeToCatRel(req.getDmTypeToCatRelPk());
+                isDeleted = dmTypeDAO.deleteDmTypeToCatRel(req.getDmCategory());
                 if (isDeleted) {
                     response.setSuccess(isDeleted);
                     response.setMessage("RECORD_DELETED");
@@ -406,5 +414,58 @@ public class DMDocumentController {
             response.setMessage(e.getMessage());
         }
         return response;
+    }
+    
+    @RequestMapping(value = "/dm/saveOrUpdateDmDocumentToKeyword", method = RequestMethod.PUT)
+    public ResultDTO saveOrUpdateDmDocumentToKeyword(@RequestBody DmDocumentToKeywordRequestDTO request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        try {
+             if (request != null) {
+            response = dmDocumentService.saveOrUpdateDmDocumentToKeyword(request);
+             }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/deleteDmDocumentToKeyword", method = RequestMethod.PUT)
+    public ResultDTO deleteDmDocumentToKeyword(@RequestBody DmDocumentToKeyword request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        boolean isDeleted = false;
+        try {
+            isDeleted = dMDocumentDAO.deleteDmDocumentToKeyword(request.getKeyword());
+            if (isDeleted) {
+                response.setSuccess(isDeleted);
+                response.setMessage("RECORD_DELETED");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/dm/saveOrUpdateDmDocument", method = RequestMethod.PUT)
+    public Object saveOrUpdateDmDocument(@RequestBody DmDocumentManagementRequestDTO request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        DmDocument dmDocument = null;
+        try {
+            if (request != null) {
+                dmDocument = dmDocumentService.saveOrUpdateDmDocument(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return dmDocument;
     }
 }
