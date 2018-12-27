@@ -1,14 +1,18 @@
+// LINT_TAG 7CBCADCAB4B8A4A79F4E7EC07F77F2AE658F1D4189B4326340E9887A1C41970D
 'use strict';
+import template from './tmPersonnelClassList.html!text';
+import controller from './tmPersonnelClassList.controller';
 
-class tmPersonnelClassListService {
-    constructor ( dataService ) {
-        this.dataService = dataService;
-    }
+let tmPersonnelClassListComponent = function(){
+	return {
+		template,
+		controller,
+		restrict: 'E',
+		controllerAs: 'vm',
+		scope: {},
+		bindToController: true
+	};
+};
 
-    static factory ( dataService ) {
-        return new tmPersonnelClassListService( dataService );
-    }
-}
+export default tmPersonnelClassListComponent;
 
-tmPersonnelClassListService.factory.$inject = [ 'dataService' ];
-export default tmPersonnelClassListService;

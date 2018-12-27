@@ -1,3 +1,4 @@
+// LINT_TAG 4A978FF92DEE22E962E2D6B7DB46D162D690AB741EA432BB06C32AE402132FAB
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -55,9 +56,9 @@ class TmPersonnelClassController extends TrainingManagementController {
             businessUnit: this.userData.businessUnit
         }
 
-        this.dataService.saveUpdateTmJobCode( params )
+        this.dataService.saveUpdateTmPersonnelClass( params )
             .then( data => {
-                $log.info( 'tmjobCode: ', data );
+                $log.info( 'saveUpdateTmPersonnelClass: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE_PERSONNEL_CLASS" ) {
                         this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_PERSONNEL_CLASS);
@@ -117,9 +118,9 @@ class TmPersonnelClassController extends TrainingManagementController {
         }
         params.personnelClassRecord.RStatus = "I";
 
-        this.dataService.saveUpdateTmJobCode( params )
+        this.dataService.saveUpdateTmPersonnelClass( params )
             .then( data => {
-                $log.info( 'tmJobCode: ', data );
+                $log.info( 'saveUpdateTmPersonnelClass: ', data );
                 if ( data.data.message ) {
                     this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
                     angular.element('#warningMess').modal('show');
@@ -152,9 +153,9 @@ class TmPersonnelClassController extends TrainingManagementController {
         }
         params.personnelClassRecord.RStatus = "A";
 
-        this.dataService.saveUpdateTmJobCode( params )
+        this.dataService.saveUpdateTmPersonnelClass( params )
             .then( data => {
-                $log.info( 'tmjobcode: ', data );
+                $log.info( 'saveUpdateTmPersonnelClass: ', data );
                 if ( data.data.message ) {
                     this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
                     angular.element('#warningMess').modal('show');
