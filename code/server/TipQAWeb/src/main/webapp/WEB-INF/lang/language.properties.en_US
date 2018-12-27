@@ -5936,3 +5936,4 @@ DATABASE_VERSION = Database Version
 PLEASE_ENTER_LOCATION_CODE = Please Enter Location Code
 CHANGE_TYPE = Change Type
 SUBASSY_COMPONENT_PN_INFO = Subassy/Component Part Information
+ALLOW_USER_HOLD_NC = Allow user to hold a NC
