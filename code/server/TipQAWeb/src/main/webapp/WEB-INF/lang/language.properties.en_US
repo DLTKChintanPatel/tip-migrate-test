@@ -6715,4 +6715,15 @@ DUPLICATE_PERSONNEL_CLASS = A duplicate Personnel Class record exists. Please re
 ENTER_VALID_PERSONNEL_CLASS = Please Enter Valid Personnel Class
 INSPECT_REMARKS_SOFT = No Inspector's Remarks have been entered. Do you wish to continue?
 INSPECT_REMARKS_HARD = No Inspector's Remarks have been entered. Please enter remarks before this Inspection can be completed.
-
+DUPLICATE_SKILL_CLASSIFICATION = A duplicate Skill Classification record exists. Please re-enter
+ENTER_VALID_SKILL_CLASSIFICATION = Please Enter Valid Skill Classification
+DUPLICATE_PERSONNEL_TYPE = A duplicate Personnel Type record exists. Please re-enter
+ENTER_VALID_PERSONNEL_TYPE = Please Enter Valid Personnel Type
+DUPLICATE_FOLLOW_UP_FREQUENCY = A duplicate Follow-up Frequency record exists. Please re-enter
+ENTER_VALID_FOLLOW_UP_FREQUENCY = Please Enter Valid Follow-up Frequency
+DUPLICATE_TRAINING_METHOD = A duplicate Training Method record exists. Please re-enter
+ENTER_VALID_TRAINING_METHOD = Please Enter Valid Training Method
+DUPLICATE_ROOM_SETUP = A duplicate Room Setup record exists. Please re-enter
+ENTER_VALID_ROOM_SETUP = Please Enter Valid Room Setup
+DUPLICATE_TRAINING_TYPE = A duplicate Training Type record exists. Please re-enter
+ENTER_VALID_TRAINING_TYPE = Please Enter Valid Training Type

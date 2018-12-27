@@ -1,6 +1,9 @@
-// LINT_TAG 25A431D933D4F7974B521D0BD8977D23CAE7DA273244C33810639FC22039B596
+// LINT_TAG D853C213234B8D4991FEB91E265A41FD9F343722868341D0F482C14A3C4A4CC8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -14,6 +17,7 @@ public class TmRoomSetup  extends DomainBase {
      private String roomSetup;
      private String roomSetupDesc;
      private String businessUnit;
+     @JsonProperty("RStatus")
      private String RStatus;
 
     public TmRoomSetup() {

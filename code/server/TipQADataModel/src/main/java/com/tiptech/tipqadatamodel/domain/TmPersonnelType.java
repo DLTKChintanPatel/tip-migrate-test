@@ -1,6 +1,9 @@
-// LINT_TAG 531D8340D8E8C58A042AE20F8D324A984B4D0F2DEC6DC7393387B2A2169C7E7
+// LINT_TAG 108342CB18E460EC992847FB4D885047A48A2561ED41E7F095C44391A3F4C0C4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -14,6 +17,7 @@ public class TmPersonnelType  extends DomainBase {
      private String personnelType;
      private String businessUnit;
      private String personnelTypeDesc;
+     @JsonProperty("RStatus")
      private String RStatus;
 
     public TmPersonnelType() {
