@@ -1,4 +1,4 @@
-// LINT_TAG 6A5E1977FC5CF25DB814C6F3521EAFDF29A0F9452F869F1547EFC821F4A4BA12
+// LINT_TAG D00EF96A13BA321FB7A29C463FD1DCDB8FC72E72A532E42741723F3F3565F507
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -154,6 +154,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
+import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 
 @Service(value = "ReceivingInspectionService")
 @Scope("singleton")
@@ -3826,6 +3827,56 @@ public class ReceivingInspectionService {
 
             riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
         }
+
+        return response;
+    }
+
+    @Transactional
+    public RITransactListResponseDTO splitRiTransact(RITransactSplitRequestDTO req) throws Exception {
+        RITransactListResponseDTO response = new RITransactListResponseDTO();
+
+        Session session = sessionFactory.getCurrentSession();
+
+        RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+        if(riRecord == null) {
+            response.setMessage("RI_RECORD_NOT_FOUND");
+            return response;
+        }
+        if("T".equals(riRecord.getIsSerialized())) {
+            response.setMessage("SERIALIZED_NOT_SPLIT");
+            return response;
+        }
+
+        RiTransact sourceTransact = riTransactDAO.getRiTransact(session, req.getSourceTransact().getRiTransactPk());
+        if(sourceTransact == null || sourceTransact.getQtySn() == null || !"O".equals(sourceTransact.getAction())) {
+            response.setMessage("RI_TRANSACT_NOT_FOUND");
+            return response;
+        }
+        if(req.getSplitAmount().compareTo(sourceTransact.getQtySn()) >= 0) {
+            response.setMessage("TRACEABLE_SPLIT_ERR");
+            return response;
+        }
+
+        BigDecimal newSourceValue = sourceTransact.getQtySn().subtract(req.getSplitAmount());
+
+        RiTransact newTransact = new RiTransact();
+        String[] ignore = {"riTransactPk", "riTransactSn", "qtySn", "revision", "dateTransact", "riNcsn"};
+
+        PropertyHelper.copyProperties(sourceTransact, newTransact, ignore);
+        newTransact.setRevision(1L);
+        newTransact.setQtySn(req.getSplitAmount());
+        newTransact.setDateTransact(dateUtils.getCurrentDBDate());
+
+        riTransactDAO.saveRiTransact(session, newTransact);
+
+        sourceTransact.setQtySn(newSourceValue);
+        riTransactDAO.saveRiTransact(session, sourceTransact);
+
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+
+        List<RiTransactDTO> list = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), buList);
+
+        response.setTransactList(list);
 
         return response;
     }

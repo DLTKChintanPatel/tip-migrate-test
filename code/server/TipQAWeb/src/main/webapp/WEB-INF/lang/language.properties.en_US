@@ -6715,4 +6715,5 @@ DUPLICATE_PERSONNEL_CLASS = A duplicate Personnel Class record exists. Please re
 ENTER_VALID_PERSONNEL_CLASS = Please Enter Valid Personnel Class
 INSPECT_REMARKS_SOFT = No Inspector's Remarks have been entered. Do you wish to continue?
 INSPECT_REMARKS_HARD = No Inspector's Remarks have been entered. Please enter remarks before this Inspection can be completed.
-
+SERIALIZED_NOT_SPLIT = Serialized records may not be split.
+RI_TRANSACT_NOT_FOUND = RI Transact not found.
