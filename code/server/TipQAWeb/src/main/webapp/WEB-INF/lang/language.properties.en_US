@@ -5935,3 +5935,4 @@ ITEM_MASTER_CONTROL = Item Master Control
 DATABASE_VERSION = Database Version
 PLEASE_ENTER_LOCATION_CODE = Please Enter Location Code
 CHANGE_TYPE = Change Type
+SUBASSY_COMPONENT_PN_INFO = Subassy/Component Part Information
