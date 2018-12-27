@@ -73,10 +73,11 @@ public class GtProgramToLoginDAO extends BaseDAO{
 
     }
 
-    public GtProgramToLogin getProgramToLogin(String programCode,List<String> businessUnits) {
+    public GtProgramToLogin getProgramToLogin(String programCode,String loginid,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtInterval.class);
+        Criteria cr = session.createCriteria(GtProgramToLogin.class);
         cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.eq("loginid", loginid));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", rstatus));
         GtProgramToLogin response = (GtProgramToLogin) cr.uniqueResult();
@@ -115,7 +116,7 @@ public class GtProgramToLoginDAO extends BaseDAO{
         }
     }
 
-    public void deleteProgramToLogin(GtProgramToLogin programToLogin) {
+    /*public void deleteProgramToLogin(GtProgramToLogin programToLogin) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
@@ -128,7 +129,7 @@ public class GtProgramToLoginDAO extends BaseDAO{
             session.close();
             throw e;
         }
-    }
+    }*/
     
     
 }

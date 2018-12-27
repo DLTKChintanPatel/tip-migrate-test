@@ -39,6 +39,8 @@ import com.tiptech.tipqadatamodel.dao.GtIndustrialSecClassDAO;
 
 import com.tiptech.tipqadatamodel.dao.GtIntervalDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterHistDAO;
 import com.tiptech.tipqadatamodel.dao.GtProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GtRepairCdDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
@@ -54,7 +56,6 @@ import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -109,6 +110,8 @@ import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
 import com.tiptech.tipqadatamodel.domain.GtIndustrialSecClass;
 import com.tiptech.tipqadatamodel.domain.GtInterval;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.GtRepairCd;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
@@ -196,6 +199,8 @@ import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
 
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
@@ -300,6 +305,10 @@ import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtMasterHistResponseDTO;
+import com.tiptech.tipqaservices.dto.GtMasterHistResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.GtMasterResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtProgramToLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProgramToLoginResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
@@ -324,7 +333,6 @@ import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import java.util.ArrayList;
 import static java.util.Objects.isNull;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -497,6 +505,12 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GtProgramToLoginDAO gtProgramToLoginDAO;
+
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
+
+    @Autowired
+    private GtMasterHistDAO gtMasterHistDAO;
 
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -2442,7 +2456,7 @@ public class CommonCodeMaintService {
 
     }
 
-    public GProjectProgramRelResponseListDTO getProgramtoNotificationRelation(@RequestBody GProjectProgramRelRequestDTO req) {
+    /*public GProjectProgramRelResponseListDTO getProgramtoNotificationRelation(@RequestBody GProjectProgramRelRequestDTO req) {
         GProjectProgramRelResponseListDTO responseDTOList = new GProjectProgramRelResponseListDTO();
         List<String> bussinessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GProjectProgramRel> gProjectProgram = gProjectProgramRelDao.getProgramToNotificationRelation(bussinessUnits, req);
@@ -2462,7 +2476,7 @@ public class CommonCodeMaintService {
 
         return responseDTOList;
 
-    }
+    }*/
 
     public GProjectProgramRelResponseListDTO saveOrUpdateProgramtoNotificationRelation(GProjectProgramRelRequestListDTO req) throws Exception {
         GProjectProgramRelResponseListDTO response = new GProjectProgramRelResponseListDTO();
@@ -2848,29 +2862,99 @@ GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();
         List<GtProgramToLoginResponseDTO> gtPLList = new ArrayList<GtProgramToLoginResponseDTO>();
         GtProgramToLogin gtProgramToLogin = null;
         String programCode = req.getProgramCode();
-        for (GtProgramToLoginRequestDTO gtPTLoginRequestDTO : req.getGtProgramToLoginRequest()) {
-            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(gtPTLoginRequestDTO.getBusinessUnit());
-            gtProgramToLogin = gtProgramToLoginDAO.getProgramToLogin(req.getProgramCode(), businessUnits);
+        for (GtProgramToLoginRequestDTO gtProgramToLoginRequest : req.getGtProgramToLoginRequest()) {
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(gtProgramToLoginRequest.getBusinessUnit());
+            gtProgramToLogin = gtProgramToLoginDAO.getProgramToLogin(gtProgramToLoginRequest.getProgramCode(),gtProgramToLoginRequest.getLoginid(),businessUnits);
 
-            if (gtProgramToLogin != null && gtPTLoginRequestDTO.isIsNew()) {
+            if (gtProgramToLogin != null && gtProgramToLoginRequest.isIsNew()) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 response.setMessage("DUPLICATE_INDUSTRIAL_SECURITY_CLASS_CODE");
             } else {
-                if (gtPTLoginRequestDTO.isIsNew()) {
-                    gtProgramToLogin = new GtProgramToLogin(0, gtPTLoginRequestDTO.getProgramCode(), gtPTLoginRequestDTO.getLoginid(), gtPTLoginRequestDTO.getBusinessUnit(), gtPTLoginRequestDTO.getOrigBusinessUnit());
-                    gtProgramToLoginDAO.saveOrUpdateProgramToLogin(gtProgramToLogin, gtPTLoginRequestDTO.isIsNew());
+                if (gtProgramToLoginRequest.isIsNew()) {
+                    gtProgramToLogin = new GtProgramToLogin(0, programCode, gtProgramToLoginRequest.getLoginid(), gtProgramToLoginRequest.getBusinessUnit(), gtProgramToLoginRequest.getOrigBusinessUnit());
+                    gtProgramToLoginDAO.saveOrUpdateProgramToLogin(gtProgramToLogin, gtProgramToLoginRequest.isIsNew());
                 } else {
-                    gtProgramToLogin.setLoginid(gtPTLoginRequestDTO.getLoginid());
-                    gtProgramToLoginDAO.saveOrUpdateProgramToLogin(gtProgramToLogin, gtPTLoginRequestDTO.isIsNew());
+                    gtProgramToLogin.setLoginid(gtProgramToLoginRequest.getLoginid());
+                    gtProgramToLoginDAO.saveOrUpdateProgramToLogin(gtProgramToLogin, gtProgramToLoginRequest.isIsNew());
                 }
                 PropertyHelper.copyProperties(gtProgramToLogin, responseDTO);
                 gtPLList.add(responseDTO);
-                
+
                 response.setGtProgramToLoginList(gtPLList);
             }
-            
+
         }
         return response;
 
     }
+
+    public GtMasterResponseListDTO getGtMaster(GtMasterRequestDTO req) {
+
+        GtMasterResponseListDTO responseList = new GtMasterResponseListDTO();
+
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtMaster> gtMaster = gtMasterDAO.getGtMaster(businessUnits, req);
+        List<GtMasterResponseDTO> gtMasterlist = new ArrayList<GtMasterResponseDTO>();
+        for (GtMaster gtmast : gtMaster) {
+            GtMasterResponseDTO response = new GtMasterResponseDTO();
+            PropertyHelper.copyProperties(gtmast, response);
+            gtMasterlist.add(response);
+
+        }
+        responseList.setGtMasterResponseList(gtMasterlist);
+        return responseList;
+
+    }
+
+    public GtMasterResponseDTO saveOrUpdateGtMaster(GtMasterRequestDTO req) {
+        GtMasterResponseDTO response = new GtMasterResponseDTO();
+        GtMaster gtMaster = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
+
+         GtMaster newGtMaster = new GtMaster();
+        if (gtMaster != null && req.isIsNew()) {
+
+            response.setMessage("DUPLICATE_GTMASTER");
+        } else {
+
+            String[] excluded = {"gtMasterPk", "whoModified"};
+            req.setRStatus("A");
+            //req.setToolNumRev(1l);
+            PropertyHelper.copyProperties(req, newGtMaster, excluded);
+            newGtMaster.setWhoModified(userInfo.getLoginId());
+
+            if (req.isIsNew()) {
+
+           
+                gtMasterDAO.saveOrUpdateGtMaster(newGtMaster, req.isIsNew());
+            } else {
+                newGtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                gtMasterDAO.saveOrUpdateGtMaster(newGtMaster, req.isIsNew());
+            }
+        }
+
+        PropertyHelper.copyProperties(newGtMaster, response);
+
+        return response;
+    }
+
+    public GtMasterHistResponseListDTO getGtMasterHist(GtMasterHistRequestDTO req) {
+
+        GtMasterHistResponseListDTO responseList = new GtMasterHistResponseListDTO();
+
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtMasterHist> gtMasterHist = gtMasterHistDAO.getGtMasterHist(businessUnits, req);
+        List<GtMasterHistResponseDTO> gtMasterHistlist = new ArrayList<GtMasterHistResponseDTO>();
+        for (GtMasterHist gtmast : gtMasterHist) {
+            GtMasterHistResponseDTO response = new GtMasterHistResponseDTO();
+            PropertyHelper.copyProperties(gtmast, response);
+            gtMasterHistlist.add(response);
+
+        }
+        responseList.setGtMasterHistList(gtMasterHistlist);
+        return responseList;
+
+    }
+
 }
