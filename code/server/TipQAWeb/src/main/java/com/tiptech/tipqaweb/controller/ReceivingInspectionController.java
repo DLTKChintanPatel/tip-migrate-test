@@ -1,4 +1,4 @@
-// LINT_TAG 7F671EE55E03AA0FC54E06D54E44BBAAE3461E0478FA88880100F377076011A5
+// LINT_TAG 23000DA8B8DB0FD112B81FF72B8FA341E6429BEA7EE7ACB9958A1064ED2C7399
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -34,6 +34,7 @@ import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMaintainLocByInspListResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
+import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiNcHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiNcHistoryResponseDTO;
@@ -546,6 +547,24 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RiResultSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/splitRiTransact", method = RequestMethod.PUT)
+    public RITransactListResponseDTO splitRiTransact(@RequestBody RITransactSplitRequestDTO req) {
+        RITransactListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.splitRiTransact(req);
+            } else if(req == null) {
+                response = new RITransactListResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RITransactListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
