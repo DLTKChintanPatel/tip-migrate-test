@@ -1813,15 +1813,15 @@ public class CommonCodeMaintController {
     }
     
     @RequestMapping(value = "/cm/getCommonCalibration", method = RequestMethod.PUT)
-    public GtCommCritResponseListDTO getCommonCalibration(@RequestBody GtCommCritRequestDTO req) {
-         GtCommCritResponseListDTO response = null;
+    public GtCommCritResponseDTO getCommonCalibration(@RequestBody GtCommCritRequestDTO req) {
+         GtCommCritResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getCommonCalibration(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new GtCommCritResponseListDTO();
+            response = new GtCommCritResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -1872,15 +1872,15 @@ public class CommonCodeMaintController {
     }
     */
     @RequestMapping(value = "/cm/getSpecificCalibration", method = RequestMethod.PUT)
-    public GtCalCriteriaSpecificCalibrationResponseListDTO getSpecificCalibration(@RequestBody GtCalCriteriaSpecificCalibrationRequestDTO req) {
-         GtCalCriteriaSpecificCalibrationResponseListDTO response = null;
+    public GtCalCriteriaSpecificCalibrationResponseDTO getSpecificCalibration(@RequestBody GtCalCriteriaSpecificCalibrationRequestDTO req) {
+         GtCalCriteriaSpecificCalibrationResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getSpecificCalibration(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new GtCalCriteriaSpecificCalibrationResponseListDTO();
+            response = new GtCalCriteriaSpecificCalibrationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

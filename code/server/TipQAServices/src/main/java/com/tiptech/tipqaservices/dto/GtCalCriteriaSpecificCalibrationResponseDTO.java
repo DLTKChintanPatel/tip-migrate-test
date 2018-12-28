@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -17,6 +18,16 @@ import java.util.Date;
 public class GtCalCriteriaSpecificCalibrationResponseDTO extends BaseDTO{
 
     private GtCalCriteria gtCalCriteria;
+    List<GtCalCriteria> gtCalCriteriaList;
+
+    public List<GtCalCriteria> getGtCalCriteriaList() {
+        return gtCalCriteriaList;
+    }
+
+    public void setGtCalCriteriaList(List<GtCalCriteria> gtCalCriteriaList) {
+        this.gtCalCriteriaList = gtCalCriteriaList;
+    }
+    
 
     public GtCalCriteria getGtCalCriteria() {
         return gtCalCriteria;

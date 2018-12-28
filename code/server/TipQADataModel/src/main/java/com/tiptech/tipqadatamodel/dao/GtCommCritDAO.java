@@ -320,7 +320,7 @@ public class GtCommCritDAO extends BaseDAO {
 
     public GtCommCritHist getCommonCalibration(List<String> businessUnitList, long critRev, String critCode) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaTypeHist.class);
+        Criteria cr = session.createCriteria(GtCommCritHist.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("critRev", critRev));
         cr.add(Restrictions.eq("critCode", critCode));
@@ -347,27 +347,27 @@ public class GtCommCritDAO extends BaseDAO {
     }
 
     public void saveOrUpdateCommonCalibration(GtCommCrit gtCommCrit, boolean isNewRecord) throws Exception {
-       Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
-           tx.setTimeout(1000);
+            tx.setTimeout(1000);
             if (isNewRecord) {
                 session.save(gtCommCrit);
             } else {
                 session.update(gtCommCrit);
             }
             List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(gtCommCrit.getBusinessUnit());
-        GtCommCrit gtCommCritnew = getCommonCalibration(gtCommCrit.getCritCode(),businessUnits );
-        if(isNull(gtCommCritnew)) {
-            gtCommCritnew = new GtCommCrit();
-        }
+            businessUnits.add(gtCommCrit.getBusinessUnit());
+            GtCommCrit gtCommCritnew = getCommonCalibration(gtCommCrit.getCritCode(), businessUnits);
+            if (isNull(gtCommCritnew)) {
+                gtCommCritnew = new GtCommCrit();
+            }
             String[] excluded = {"gtCommCritPk"};
             GtCommCritHist gtCommCritHist = new GtCommCritHist();
-            copyProperties(gtCommCrit, gtCommCritHist,excluded);
+            copyProperties(gtCommCrit, gtCommCritHist, excluded);
             session.save(gtCommCritHist);
-           tx.commit();
+            tx.commit();
             session.close();
         } catch (Exception e) {
             if (tx != null) {

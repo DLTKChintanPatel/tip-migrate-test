@@ -1,13 +1,18 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
+import com.tiptech.tipqadatamodel.domain.GtCommCrit;
+import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -156,28 +161,30 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         return list;
 
     }
+    
+    public GtCalCriteriahst getCommonCalibration(List<String> businessUnitList, long critRev, String critCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCalCriteriahst.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("critRev", critRev));
+        cr.add(Restrictions.eq("critCode", critCode));
+        //snippet to get the latest revision from history table
+        /*List<GtCommCritHist> gtCommCritHist = (List<GtCommCritHist>) cr.list();
+        if (gtCommCritHist != null && !gtCommCritHist.isEmpty()) {
+            return gtCommCritHist.get(0);
+        } else {
+            return null;
+
+        }*/
+        GtCalCriteriahst calCrit = (GtCalCriteriahst) cr.uniqueResult();
+        return calCrit;
+    }
 
     public GtCalCriteria getSpecificCalibration(List<String> businessUnits, String critCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCalCriteria.class);
-        /*cr.add(Restrictions.like("toolNum", toolNum));
-       cr.add(Restrictions.like("critCode", critCode));
-       cr.add(Restrictions.like("classification", classification));
-       cr.add(Restrictions.like("skillLevel", skillLevel));
-       cr.add(Restrictions.like("newArticle", newArticle));
-       cr.add(Restrictions.like("calArticle", calArticle));*/
-
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.like("critCode", critCode));
-
-        /*  cr.add(Restrictions.eq("appliesToPmNewArticle", appliesToPmNewArticle));
-       cr.add(Restrictions.eq("appliesToPmWeekly",  appliesToPmWeekly));
-       cr.add(Restrictions.eq("appliesToPmMonthly", appliesToPmMonthly));
-       cr.add(Restrictions.eq("appliesToPmQuarterly",  appliesToPmQuarterly));
-       cr.add(Restrictions.eq("appliesToPmSemiAnnual",  appliesToPmSemiAnnual));
-       cr.add(Restrictions.eq("appliesToPmAnnual",  appliesToPmAnnual));
-       
-       cr.add(Restrictions.eq("appliesToPmUses",  appliesToPmUses));*/
         GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
         return gtCalCriteria;
     }
@@ -194,9 +201,15 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             } else {
                 session.update(gtCalCriteria);
             }
+             List<String> businessUnits = new ArrayList<>();
+            businessUnits.add(gtCalCriteria.getBusinessUnit());
+            GtCalCriteria gtCalCriterianew = getSpecificCalibration(businessUnits, gtCalCriteria.getCritCode());
+            if (isNull(gtCalCriterianew)) {
+                gtCalCriterianew = new GtCalCriteria();
+            }
             String[] excluded = {"gtCommCritPk"};
             GtCalCriteriahst gtCommCritHist = new GtCalCriteriahst();
-            BeanUtils.copyProperties(gtCalCriteria, gtCommCritHist);
+            BeanUtils.copyProperties(gtCalCriteria, gtCommCritHist, excluded);
             session.save(gtCommCritHist);
             transaction.commit();
             session.close();
