@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentToKeywordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
@@ -53,6 +54,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -410,11 +412,11 @@ public class DMDocumentService {
         return true;
     }
     
-    public DmType saveOrUpdateDmType(DmTypePageHeaderRequestDTO req) throws Exception, Throwable {
+    public DmTypeResponseDTO saveOrUpdateDmType(DmTypePageHeaderRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
         String success = "";
         DmType dmType = null;
-        DmType dmType1 = new DmType();
+        DmTypeResponseDTO dmType1 = new DmTypeResponseDTO();
         DmTypeHist dmTypeHist = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         dmType = dmTypeDAO.getDmType(businessUnits, req.getDmTypeCode());
@@ -423,28 +425,32 @@ public class DMDocumentService {
         }
         
         if (dmType != null && req.getDmTypePk() == 0) {
-            response.setMessage("DUPLICATE_DMTYPE_CODE");
+            dmType1.setMessage("DUPLICATE_DMTYPE_CODE");
+                return dmType1;
         } else {
             if(dmTypeHist != null && req.getDmTypePk() == 0){
-                response.setMessage("DUPLICATE_DMTYPE_CODE_IN_HIST");
+                dmType1.setMessage("DUPLICATE_DMTYPE_CODE_IN_HIST");
+                return dmType1;
             }
             else{
             if (req.getDmTypePk() == 0) {
-                PropertyHelper.copyProperties(req, dmType1);
-                dmType1.setCommentsMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getCommentsStringMtsn(), new Long(0)));
-               dmType1 = dmTypeDAO.saveOrUpdateDmType(dmType1);
+                DmType dmType4= new DmType();
+                PropertyHelper.copyProperties(req, dmType4);
+                dmType4.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), new Long(0)));
+               DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType4);
+               dmType1.setDmType(dmType3);
             } else {
                  DmType dmType2 = new DmType();
                  PropertyHelper.copyProperties(req, dmType2);
                 dmType2.setRevision(dmType.getRevision()+1);
-                dmType2.setCommentsMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getCommentsStringMtsn(), dmType.getCommentsMtsn()));
-               dmType1 = dmTypeDAO.saveOrUpdateDmType(dmType2);
+                dmType2.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), dmType.getCommentsMtsn()));
+                DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType2);
+               dmType1.setDmType(dmType3);
             }
-            }
-            success = req.getDmTypePk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
+             success = req.getDmTypePk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
             response.setMessage(success);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-             
+            }
         }
         return dmType1;
     }
@@ -565,7 +571,7 @@ public class DMDocumentService {
         DmDocumentToKeyword dmDocumentToKeyword =null;
        
         for(DmDocumentToKeyword dmDocToKeyword:req.getDmDocumentToKeywordList()){
-             dmDocumentToKeyword = dmDocumentDAO.getDmDocumentToKeyword(dmDocToKeyword.getDmsn(),dmDocToKeyword.getKeyword());
+             dmDocumentToKeyword = dmDocumentDAO.getDmDocumentToKeyword(req.getDmsn(),dmDocToKeyword.getKeyword());
             if (dmDocumentToKeyword != null && dmDocToKeyword.getDmDocumentToKeywordPk() == 0) {
             response.setMessage("DUPLICATE_KEYWORD");
             return response;
@@ -591,6 +597,7 @@ public class DMDocumentService {
            
             if (req.getDmDocumentPk() == 0) {
                 PropertyHelper.copyProperties(req, dmDocument1);
+                dmDocument1.setDmsn(dmDocumentDAO.getNextDmsn(req.getBusinessUnit()));
                 dmDocument1.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(), new Long(0)));
                dmDocument1 = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument1);
             } else {
@@ -606,6 +613,27 @@ public class DMDocumentService {
              
         }
         return dmDocument1;
+    }
+     
+      public ResultDTO saveOrUpdateDmChildDocument(DmChildDocsRequestDTO req) throws Exception, Throwable {
+        ResultDTO response = new ResultDTO();
+        String success = "";
+        DmChildDocs DmChildDocs = null;
+
+        for (DmChildDocs dmChildDoc : req.getDmChildDocsList()) {
+            DmChildDocs = dmDocumentDAO.getDmChildDocument(req.getDmsn(), dmChildDoc.getChildDmsn());
+            if (DmChildDocs != null && dmChildDoc.getDmChildDocsPk() == 0) {
+                response.setMessage("DUPLICATE_CHILD_DMSN");
+                return response;
+            } else {
+                dmChildDoc.setDmsn(req.getDmsn());
+                dmDocumentDAO.saveOrUpdateDmChildDocument(dmChildDoc);
+                success = dmChildDoc.getDmChildDocsPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
+                response.setMessage(success);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+        }
+        return response;
     }
 
 }
