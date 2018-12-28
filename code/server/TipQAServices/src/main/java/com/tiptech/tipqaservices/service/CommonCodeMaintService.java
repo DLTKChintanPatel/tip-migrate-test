@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -333,6 +334,7 @@ import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import java.util.ArrayList;
 import static java.util.Objects.isNull;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -2296,11 +2298,16 @@ public class CommonCodeMaintService {
         GtCommCrit gtCommCrit = null;
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
         GtCommCrit newGtCommCrit = new GtCommCrit();
-        if (gtCommCrit != null && req.isIsNew()) {
-            response.setMessage("DUPLICATE_COMM_CRIT_CODE");
-        } else {
-            PropertyHelper.copyProperties(req, newGtCommCrit);
-            //gtCommCritDAO.saveOrUpdateCommonCalibration(gtCommCrit, newGtCommCrit());
+          if(req.isIsNew()) {
+            if(!isNull(gtCommCrit)) {
+                response.setMessage("DUPLICATE_COMM_CRIT_CODE");
+                return response;
+            }
+        } else if (!isNull(gtCommCrit)) {
+            BeanUtils.copyProperties(gtCommCrit, newGtCommCrit);
+        }  else {
+            response.setMessage("CA_TYPE_NOT_FOUND");
+            return response;
         }
         String[] excluded = {"gtCommCritPk", "businessUnit", "critRev", "whoModified"};
         PropertyHelper.copyProperties(req, newGtCommCrit, excluded);
@@ -2317,17 +2324,7 @@ public class CommonCodeMaintService {
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
         response.setCommCrit(gtCommCrit);
         return response;
-        /*     gtCommCrit = new GtCommCrit();
-                    gtCommCrit.setCritRev(gtCommCrit.getCritRev() + 1);
-                    BeanUtils.copyProperties(req, gtCommCrit);
-                    gtCommCritDAO.saveOrUpdateCommonCalibration(gtCommCrit, req.isIsNew());
-                }
-            response.setCritCode(gtCommCrit.getCritCode());
-            response.setCritDesc(gtCommCrit.getCritDesc());
-            /*response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
-              response.setRStatus(gtFedSupplyClass.getRStatus());
-        }
-        return response;*/
+        
     }
 
     // GtCommToCrit Services
@@ -2775,21 +2772,21 @@ GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();
 
     }
 
-    public GtTypeResponseListDTO getGtType(GtTypeRequestDTO req) {
-        GtTypeResponseListDTO response = new GtTypeResponseListDTO();
+    public GtTypeResponseDTO getGtType(GtTypeRequestDTO req) {
+        GtTypeResponseDTO response = new GtTypeResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtType> gtType = gtTypeDAO.getGtType(businessUnits, req);
-        List<GtTypeResponseDTO> gtTypeList = new ArrayList<GtTypeResponseDTO>();
+        List<GtType> gtTypeList = new ArrayList<GtType>();
 
-        for (GtType gtTyp : gtType) {
-            GtTypeResponseDTO gtTypeResponseDTO = new GtTypeResponseDTO();
+        for (GtType gtTy : gtType) {
+            GtType newgtType = new GtType();
 
-            PropertyHelper.copyProperties(gtTyp, gtTypeResponseDTO);
-            gtTypeList.add(gtTypeResponseDTO);
+            PropertyHelper.copyProperties(gtTy, newgtType);
+            gtTypeList.add(newgtType);
 
         }
 
-        response.setGtTypeReponseList(gtTypeList);
+        response.setGtTypeList(gtTypeList);
 
         return response;
     }
@@ -2804,9 +2801,9 @@ GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();
             response.setMessage("DUPLICATE_COMM_CRIT_CODE");
         } else {
                 gtType = new GtType();
-                PropertyHelper.copyProperties(req, gtType);
+                PropertyHelper.copyProperties(req, newgtType);
         }
-        String[] excluded = {"gtCommCritPk", "businessUnit", "typeRev", "whoModified"};
+        String[] excluded = {"gtTypePk", "businessUnit", "typeRev", "whoModified"};
         PropertyHelper.copyProperties(req, newgtType, excluded);
         if (req.isIsNew()) {
             newgtType.setBusinessUnit(req.getBusinessUnit());

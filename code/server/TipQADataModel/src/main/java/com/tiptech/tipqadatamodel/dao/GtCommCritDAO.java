@@ -6,12 +6,15 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -344,21 +347,27 @@ public class GtCommCritDAO extends BaseDAO {
     }
 
     public void saveOrUpdateCommonCalibration(GtCommCrit gtCommCrit, boolean isNewRecord) throws Exception {
-        Transaction tx = null;
+       Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
-            tx.setTimeout(1000);
+           tx.setTimeout(1000);
             if (isNewRecord) {
                 session.save(gtCommCrit);
             } else {
                 session.update(gtCommCrit);
             }
+            List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(gtCommCrit.getBusinessUnit());
+        GtCommCrit gtCommCritnew = getCommonCalibration(gtCommCrit.getCritCode(),businessUnits );
+        if(isNull(gtCommCritnew)) {
+            gtCommCritnew = new GtCommCrit();
+        }
             String[] excluded = {"gtCommCritPk"};
             GtCommCritHist gtCommCritHist = new GtCommCritHist();
-            copyProperties(gtCommCrit, gtCommCritHist);
+            copyProperties(gtCommCrit, gtCommCritHist,excluded);
             session.save(gtCommCritHist);
-            tx.commit();
+           tx.commit();
             session.close();
         } catch (Exception e) {
             if (tx != null) {

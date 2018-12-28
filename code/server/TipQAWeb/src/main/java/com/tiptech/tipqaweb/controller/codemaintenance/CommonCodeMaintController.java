@@ -1991,15 +1991,15 @@ public class CommonCodeMaintController {
         return response;
     }
 @RequestMapping(value = "/cm/getGtType", method = RequestMethod.PUT)
-    public GtTypeResponseListDTO getGtType(@RequestBody GtTypeRequestDTO req) {
-        GtTypeResponseListDTO response = null;
+    public GtTypeResponseDTO getGtType(@RequestBody GtTypeRequestDTO req) {
+        GtTypeResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getGtType(req);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new GtTypeResponseListDTO();
+            response = new GtTypeResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
