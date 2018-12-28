@@ -1,3 +1,4 @@
+// LINT_TAG 45F7A8B31D10BA65E6C733D1BE39FA99EF37605D8DA5234B4B2269DDF5FBE389
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,6 +12,8 @@ import controller from './trainingManagementState.controller';
 
 import tmJobType from './tmAdministration/tmCodeMaintenance/tmJobType/tmJobType';
 import tmPersonnelClass from './tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass';
+
+import tmSetup from './tmAdministration/tmSetup/tmSetup';
 
 let trainingManagementComponent = function () {
     return {
@@ -28,6 +31,7 @@ let trainingManagement = angular.module( 'app.trainingmanagement', [
     'ui.bootstrap',
     tmJobType.name,
     tmPersonnelClass.name,
+    tmSetup.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
