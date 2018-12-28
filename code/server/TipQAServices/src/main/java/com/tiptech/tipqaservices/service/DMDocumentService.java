@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -485,7 +486,7 @@ public class DMDocumentService {
         List<DmType> result = dmTypeDAO.getDmTypeDocumentList(buList, req.getDmTypeCode(), req.getTypeDesc());
         if (result.size() > 0) {
             for (DmType dmType : result) {
-                dmType.setCommentsStringMtsn(gTaskPlanTemplateService.getConvertedTextOfMemo("G", dmType.getBusinessUnit(), dmType.getCommentsMtsn(), null));
+                dmType.setCommentsStringMtsn(gTaskPlanTemplateService.getConvertedTextOfMemo("DM", dmType.getBusinessUnit(), dmType.getCommentsMtsn(), null));
                 finalResult.add(dmType);
             }
             response.setDmTypeList(finalResult);
@@ -585,11 +586,12 @@ public class DMDocumentService {
         return response;
     }
      
-     public DmDocument saveOrUpdateDmDocument(DmDocumentManagementRequestDTO req) throws Exception, Throwable {
+     public DmDcoumentManagementResponseDTO saveOrUpdateDmDocument(DmDocumentManagementRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
         String success = "";
         DmDocument dmDocument = null;
         DmDocument dmDocument1 = new DmDocument();
+        DmDcoumentManagementResponseDTO dmDocument4 = new DmDcoumentManagementResponseDTO();
         dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(),req.getDmDocumentPk());
         if (dmDocument != null && req.getDmDocumentPk() == 0) {
             response.setMessage("DUPLICATE_DM_DOCUMNET");
@@ -600,11 +602,13 @@ public class DMDocumentService {
                 dmDocument1.setDmsn(dmDocumentDAO.getNextDmsn(req.getBusinessUnit()));
                 dmDocument1.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(), new Long(0)));
                dmDocument1 = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument1);
+               dmDocument4.setDmDocument(dmDocument1);
             } else {
                 DmDocument dmDocument2 = new DmDocument();
                  PropertyHelper.copyProperties(req, dmDocument2);
                 dmDocument2.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(), dmDocument.getEvalMtsn()));
-                dmDocument1 = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument1);
+                dmDocument1 = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument2);
+                dmDocument4.setDmDocument(dmDocument1);
             }
             
             success = req.getDmDocumentPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
@@ -612,7 +616,7 @@ public class DMDocumentService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
              
         }
-        return dmDocument1;
+        return dmDocument4;
     }
      
       public ResultDTO saveOrUpdateDmChildDocument(DmChildDocsRequestDTO req) throws Exception, Throwable {

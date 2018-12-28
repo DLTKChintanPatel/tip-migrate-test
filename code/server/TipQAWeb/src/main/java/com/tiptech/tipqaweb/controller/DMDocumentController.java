@@ -9,7 +9,6 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
-import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
@@ -23,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -406,7 +407,8 @@ public class DMDocumentController {
                 PropertyHelper.copyProperties(dmTypeHistList.get(0), dmType);
                 dmType.setRevision(dmType.getRevision()+1);
                 dmType.setDmTypePk(0);
-                dmTypeDAO.saveOrUpdateDmType(dmType);
+                DmType dmType1 = dmTypeDAO.saveOrUpdateDmType(dmType);
+                PropertyHelper.copyProperties(dmType1, dmTypeHistList.get(0));
                 List<DmTypeHist> dmTypeHistList1 = new ArrayList<>();
                 dmTypeHistList1.add(dmTypeHistList.get(0));
                 response.setDmTypeHistList(dmTypeHistList1);// here we need to add revision puls 1 in front end
@@ -457,9 +459,9 @@ public class DMDocumentController {
     }
 
     @RequestMapping(value = "/dm/saveOrUpdateDmDocument", method = RequestMethod.PUT)
-    public Object saveOrUpdateDmDocument(@RequestBody DmDocumentManagementRequestDTO request) throws Throwable {
+    public DmDcoumentManagementResponseDTO saveOrUpdateDmDocument(@RequestBody DmDocumentManagementRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
-        DmDocument dmDocument = null;
+        DmDcoumentManagementResponseDTO dmDocument = null;
         try {
             if (request != null) {
                 dmDocument = dmDocumentService.saveOrUpdateDmDocument(request);
@@ -507,5 +509,22 @@ public class DMDocumentController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
+    }
+    
+     @RequestMapping(value = "/dm/getDmChildDocumentList", method = RequestMethod.PUT)
+    public List<DmChildDocsResponseDTO> getDmChildDocumentList(@RequestBody DmChildDocs req) throws Exception {
+        ResultDTO response = new ResultDTO();
+        List<DmChildDocsResponseDTO> dmChildDocs = new ArrayList<>();
+        try {
+            if (req != null) {
+                dmChildDocs = dMDocumentDAO.getDmChildDocsList(req.getDmsn(),req.getBusinessUnit());
+            }
+           
+        } catch (Exception e) { 
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+        }
+        return dmChildDocs;
     }
 }
