@@ -2401,7 +2401,7 @@ public class CommonCodeMaintService {
 
     }
 
-    public GtCalCriteriaSpecificCalibrationResponseDTO saveorUpdateSpecificCalibration(GtCalCriteriaSpecificCalibrationRequestDTO req) throws Exception {
+    /*public GtCalCriteriaSpecificCalibrationResponseDTO saveorUpdateSpecificCalibration(GtCalCriteriaSpecificCalibrationRequestDTO req) throws Exception {
         GtCalCriteriaSpecificCalibrationResponseDTO responseDTO = new GtCalCriteriaSpecificCalibrationResponseDTO();
         GtCalCriteria gtCalCriteria = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -2454,6 +2454,36 @@ public class CommonCodeMaintService {
         }
         return responseDTO;
 
+    }*/
+    
+    
+    public GtCalCriteriaSpecificCalibrationResponseDTO saveorUpdateSpecificCalibration(GtCalCriteriaSpecificCalibrationRequestDTO req) throws Exception {
+        GtCalCriteriaSpecificCalibrationResponseDTO response = new GtCalCriteriaSpecificCalibrationResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtCalCriteria gtCalCriteria = null;
+        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnits, req.getCritCode());
+        GtCalCriteria newgtCalCriteria = new GtCalCriteria();
+        if (gtCalCriteria != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_COMM_CRIT_CODE");
+        } else {
+            PropertyHelper.copyProperties(req, gtCalCriteria);
+            //gtCalCriteriaSpecificDAO.saveorUpdateSpecificCalibration(gtCalCriteria, newgtCalCriteria());
+        }
+        String[] excluded = {"gtCalCriteriaPk", "businessUnit", "critRev", "whoModified"};
+        PropertyHelper.copyProperties(req, newgtCalCriteria, excluded);
+        if (req.isIsNew()) {
+            newgtCalCriteria.setBusinessUnit(req.getBusinessUnit());
+        }
+        newgtCalCriteria.setCritRev(newgtCalCriteria.getCritRev() + 1);
+        //newgtCalCriteria.setCritDate(UtilDAO.getDBCurrentDate());
+        newgtCalCriteria.setWhoModified(userInfo.getLoginId());
+        /*if(req.isCaTypeCommentsUpdated()) {
+            gtCalCriteria.setCommentsMtsn(memoService.saveMemo("CA", newCaTypeRecord.getBusinessUnit(), req.getCaTypeCommentsText(), newCaTypeRecord.getCommentsMtsn()));
+        }*/
+        gtCalCriteriaSpecificDAO.saveOrUpdate(newgtCalCriteria, req.isIsNew());
+        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnits, req.getCritCode());
+        response.setGtCalCriteria(gtCalCriteria);
+        return response;
     }
 
     /*public GProjectProgramRelResponseListDTO getProgramtoNotificationRelation(@RequestBody GProjectProgramRelRequestDTO req) {
@@ -2765,28 +2795,34 @@ GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();
     }
 
     public GtTypeResponseDTO saveOrUpdateGtType(GtTypeRequestDTO req) throws Exception {
-
         GtTypeResponseDTO response = new GtTypeResponseDTO();
         GtType gtType = null;
-        List<String> busineesUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtType = gtTypeDAO.getGtType(req.getGtype(), busineesUnits);
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtType = gtTypeDAO.getGtType(req.getGtype(), businessUnits);
+        GtType newgtType = new GtType();
         if (gtType != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_COMM_CRIT_CODE");
         } else {
-
-            if (req.isIsNew()) {
                 gtType = new GtType();
                 PropertyHelper.copyProperties(req, gtType);
-                // gtToolFamily.setRStatus("A");
-                gtTypeDAO.saveOrUpdate(gtType);
-            } else {
-                gtTypeDAO.saveOrUpdateGtType(gtType, req.isIsNew());
-            }
-            PropertyHelper.copyProperties(req, response);
         }
+        String[] excluded = {"gtCommCritPk", "businessUnit", "typeRev", "whoModified"};
+        PropertyHelper.copyProperties(req, newgtType, excluded);
+        if (req.isIsNew()) {
+            newgtType.setBusinessUnit(req.getBusinessUnit());
+        }
+        newgtType.setTypeRev(newgtType.getTypeRev()+ 1);
+        //newgtCalCriteria.setCritDate(UtilDAO.getDBCurrentDate());
+        newgtType.setWhoModified(userInfo.getLoginId());
+        /*if(req.isCaTypeCommentsUpdated()) {
+            gtCalCriteria.setCommentsMtsn(memoService.saveMemo("CA", newCaTypeRecord.getBusinessUnit(), req.getCaTypeCommentsText(), newCaTypeRecord.getCommentsMtsn()));
+        }*/
+        gtTypeDAO.saveOrUpdateGtType(newgtType, req.isIsNew());
+        gtType = gtTypeDAO.getGtType(req.getGtype(), businessUnits);
+        response.setGtType(gtType);
         return response;
     }
-
+       
     public GtCommCritHistResponseListDTO getCommonCalibrationHist(GtCommCritHistRequestDTO req) {
         GtCommCritHistResponseListDTO response = new GtCommCritHistResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -2851,7 +2887,7 @@ GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();
             gtProgramToLoginResponseDTO.setBusinessUnit(pl.getBusinessUnit());
             gtProgramToLoginResponseDTO.setOrigBusinessUnit(pl.getOrigBusinessUnit());
             programToLoginList.add(gtProgramToLoginResponseDTO);
-        }
+       }
         response.setGtProgramToLoginList(programToLoginList);
         return response;
     }
