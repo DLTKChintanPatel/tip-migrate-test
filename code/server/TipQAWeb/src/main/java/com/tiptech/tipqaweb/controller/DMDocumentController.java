@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmType;
@@ -21,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
@@ -41,6 +43,7 @@ import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
@@ -177,9 +180,10 @@ public class DMDocumentController {
     }
     
     @RequestMapping(value = "/dm/saveOrUpdateDmType", method = RequestMethod.PUT)
-    public Object saveOrUpdateDmType(@RequestBody DmTypePageHeaderRequestDTO request) throws Throwable {
+    public DmTypeResponseDTO saveOrUpdateDmType(@RequestBody DmTypePageHeaderRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
-        DmType dmType = null;
+        DmTypeResponseDTO dmType = null;
+        Object object=null;
         try {
             dmType = dmDocumentService.saveOrUpdateDmType(request);
         } catch (Exception e) {
@@ -467,5 +471,41 @@ public class DMDocumentController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return dmDocument;
+    }
+    
+    @RequestMapping(value = "/dm/saveOrUpdateDmChildDocument", method = RequestMethod.PUT)
+    public ResultDTO saveOrUpdateDmChildDocument(@RequestBody DmChildDocsRequestDTO request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        try {
+             if (request != null) {
+            response = dmDocumentService.saveOrUpdateDmChildDocument(request);
+             }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/deleteDmChildDocument", method = RequestMethod.PUT)
+    public ResultDTO deleteDmChildDocument(@RequestBody DmChildDocs request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        boolean isDeleted = false;
+        try {
+            isDeleted = dMDocumentDAO.deleteDmChildDocument(request.getDmsn(),request.getChildDmsn());
+            if (isDeleted) {
+                response.setSuccess(isDeleted);
+                response.setMessage("RECORD_DELETED");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
 }

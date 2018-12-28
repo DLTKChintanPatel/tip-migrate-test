@@ -785,5 +785,48 @@ public class DMDocumentDAO extends BaseDAO {
         DmDocument dmDocument = (DmDocument) ca.uniqueResult();
         return dmDocument;
     }
+     
+     public boolean saveOrUpdateDmChildDocument(DmChildDocs dmChildDocs) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmChildDocs);
+            tx.commit();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+
+    public DmChildDocs getDmChildDocument(long dmsn, long chilDmsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmChildDocs.class);
+        if(dmsn>0){
+            ca.add(Restrictions.eq("dmsn", dmsn));
+        }
+        if (chilDmsn>0) {
+            ca.add(Restrictions.eq("childDmsn", chilDmsn));
+        }
+        DmChildDocs dmChildDocs = (DmChildDocs) ca.uniqueResult();
+        return dmChildDocs;
+    }
+
+    public Boolean deleteDmChildDocument(long dmsn,long chilDmsn) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_CHILD_DOCS \n"
+                + "WHERE CHILD_DMSN = :CHILD_DMSN AND DMSN =:DMSN ");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("CHILD_DMSN", chilDmsn);
+         query.setParameter("DMSN", dmsn);
+        query.executeUpdate();
+        return true;
+    }
 
 }
