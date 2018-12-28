@@ -1,4 +1,4 @@
-// LINT_TAG FA0BB1E7A1813443830EDAE432EAAF0040154F934C74CAABFF18700DC50241F9
+// LINT_TAG F7B96FD0FA4E913FB7F1419C9F3FC016A4F5FC7A12CD5EDDC57E65AE66E592EF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcDispManager;
+import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcProLog;
@@ -146,6 +147,7 @@ import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcHoldOrReleaseRequestDTO;
 import com.tiptech.tipqaservices.dto.NcKeyDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcKeyDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcKeyDataUpdateListRequestDTO;
@@ -2274,6 +2276,15 @@ public class NonconformanceService {
                 } else {
                     ncType = ncTypeDAO.getNcType(request.getNcType(), request.getNcTypeRev(), request.getBusinessUnit());
                 }
+               
+                String resp = validateNonconformanceData(request, ncType, req.getUserAcceptedAllWarnings());
+                if (!("".equals(resp))) {
+                    req.setMessage(resp);
+                    req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return req;
+                }
+
+                BeanUtils.copyProperties(request, ncRecord, PropertyHelper.getNullPropertyNames(request));
                 
                 //For Changed NC Type
                 if(req.isIsNcTypeModified() && req.getNonconformance().getNcStatus() != null){
@@ -2289,19 +2300,11 @@ public class NonconformanceService {
                         ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
                         ncRecord.setLastEscLoginid("");
                     }
-                    //Update Nc Revision
+                    //Update Nc_Rev
                     String newNcRev = StringHelper.IncRevLetter(req.getNonconformance().getNcRev());
                     req.getNonconformance().setNcRev(newNcRev);
                 }
                 
-                String resp = validateNonconformanceData(request, ncType, req.getUserAcceptedAllWarnings());
-                if (!("".equals(resp))) {
-                    req.setMessage(resp);
-                    req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return req;
-                }
-
-                BeanUtils.copyProperties(request, ncRecord, PropertyHelper.getNullPropertyNames(request));
                 this.initializeOrUpdateNc(req, ncRecord);
                 if(ncPkTemp != 0){
                     ncRecord.setNonconformPk(ncPkTemp);
@@ -2361,6 +2364,22 @@ public class NonconformanceService {
                             ncRecord.setCheckedInBy(null);
                         }
                     }
+                    
+                    //NC Hold or Rel Status Updated
+                    if(req.isIsNcHoldOrRelUpdating()){
+                        NcHoldRel ncHoldRel = nonconformanceDAO.getHoldRelNc(req.getNcsn(), req.getBusinessUnit());
+                        if(ncHoldRel != null){
+                            if("T".equals(ncHoldRel.getIsOnHold())){
+                                ncRecord.setNextEscDate(null);
+                                ncRecord.setLastEscLoginid("");
+                            }else{
+                                //Set next escalation date
+                                if(ncType.getEscNotifyNew() != null && ncType.getEscNotifyNew() > 0){
+                                    ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
+                                }
+                            }
+                        }
+                    }
 
                     nonconformanceDAO.updateNonconformance(ncRecord);
                     if (!previousStatus.equals(ncRecord.getNcStatus()) || !previousResp.equals(ncRecord.getNcWhoResp())) {
@@ -2417,6 +2436,13 @@ public class NonconformanceService {
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 
+        return req;
+    }
+    
+    public NcHoldOrReleaseRequestDTO holdOrReleaseNc(NcHoldOrReleaseRequestDTO req) throws InvocationTargetException, SQLException, Exception{
+        NcHoldRel request = req.getNcHoldRel();
+        //save Nc Hold Or Rel data
+        nonconformanceDAO.saveUpdateNcHoldRel(request);
         return req;
     }
     
@@ -2735,7 +2761,11 @@ public class NonconformanceService {
 
         List<GFracasIdentifier> fracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(businessUnits, "A");
         List<GPartCriticality> partCriticalityList = partCriticalityDAO.getPartCriticalityList(businessUnits);
-
+        
+        // get NcHoldRel result
+        NcHoldRel ncHoldRel = nonconformanceDAO.getHoldRelNc(aRequest.getNcsn(), aRequest.getBusinessUnit());
+        
+        ncResponse.setNcHoldRel(ncHoldRel);
         ncResponse.setProcessCodes(ncProcessCodes);
         ncResponse.setNcCauseCodes(ncCauseCodes);
         ncResponse.setNcDefectCodes(ncDefectCodes);

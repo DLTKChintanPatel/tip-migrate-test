@@ -1,4 +1,4 @@
-// LINT_TAG 8DEF41AFC977AF0696DDFB23D403BCD25228F4654DAC8C80B1812A9A50836A60
+// LINT_TAG 805BAF91F14F80C11CD352AFF59EAE3400512E851D17F1DCE56B9093D10A6A31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcHoldOrReleaseRequestDTO;
 import com.tiptech.tipqaservices.dto.NcKeyDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcKeyDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcKeyDataUpdateListRequestDTO;
@@ -575,6 +576,22 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             response = new NcCreateAndUpdateRequestDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/holdOrRelease", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcHoldOrReleaseRequestDTO holdOrReleaseNc(@RequestBody NcHoldOrReleaseRequestDTO req) {
+        NcHoldOrReleaseRequestDTO response = null;
+        try {
+            if (req.getNcHoldRel() != null) {
+                response = nonconformanceService.holdOrReleaseNc(req);
+            }
+        } catch (Exception e) {
+            response = new NcHoldOrReleaseRequestDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

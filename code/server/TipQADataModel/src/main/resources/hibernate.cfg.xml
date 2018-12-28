@@ -404,5 +404,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GAgents.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentStatus.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GLocToBinLocRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcHoldRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcHoldRelHist.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

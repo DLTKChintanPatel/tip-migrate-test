@@ -1,4 +1,4 @@
-// LINT_TAG 2B7ACD0743985EBBC0B198633F3612DF49633D3E7657F2279D11A3AF025A5195
+// LINT_TAG 3B1D4EE1F9D23D91F42FC3085477231FBA1179D8D5271B4EADF231979852A441
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
@@ -39,6 +40,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private NcType ncTypeObject;
     private NcPwadmin ncPwadminObject;
     private Nonconform ncRecord;
+    private NcHoldRel ncHoldRel;
     private List<GProcessCodes> processCodes;
     private List<GDefectLocation> ncDefectLocation;
     private List<GDefectCodes> ncDefectCodes;
@@ -110,6 +112,14 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
         this.ncRecord = ncRecord;
     }
 
+    public NcHoldRel getNcHoldRel() {
+        return ncHoldRel;
+    }
+
+    public void setNcHoldRel(NcHoldRel ncHoldRel) {
+        this.ncHoldRel = ncHoldRel;
+    }
+    
     public List<GProcessCodes> getProcessCodes() {
         return processCodes;
     }
