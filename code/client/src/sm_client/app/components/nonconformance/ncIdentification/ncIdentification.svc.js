@@ -1,4 +1,4 @@
-// LINT_TAG F5579300D275D1C77CFA8918CC64C15FE94D6124FBCB4B4E125F4A994B8CF95E
+// LINT_TAG 19F6214EEBF51843CC2433B780CB107FE3A193B3971C807D81C790464F572D7D
 'use strict';
 
 class ncIdentificationService {
@@ -8,6 +8,10 @@ class ncIdentificationService {
 
     saveNcIdentification ( request ) {
         return this.dataService.saveNcIdentification( request ).then( result => result.data );
+    }
+
+    holdOrRelNc ( request ) {
+        return this.dataService.holdOrRelNc( request ).then( result => result.data );
     }
 
     reassignNc ( request ) {
