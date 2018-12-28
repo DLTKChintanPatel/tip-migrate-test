@@ -1,8 +1,8 @@
-// LINT_TAG A90C668CF460BE14CFEAEFEBD61322ADE6EEF6F98B736A7B74D31EB5B2FC98A2
+// LINT_TAG 4870629E8D2C0C816DD9A13E088EC2E7D79A1428C0BA0AAA958CDDD047460351
 'use strict';
 import $log from 'hlog';
 import ProcedureCodeController from '../procedureCode.controller';
-import { openProcedureFindForm } from "../../../common/procedureFindForm/procedureFindForm.controller";
+import { openProcedureFindForm } from "../../../common/procedureCodeFindForm/procedureCodeFindForm.controller";
 
 class ProcedureCodeQueryController extends ProcedureCodeController {
     constructor(procedureCodeQueryService, dataService, $state, procedurecodedomain, $stateParams, $q, $scope, $location, $timeout, procedurecodeservice) {

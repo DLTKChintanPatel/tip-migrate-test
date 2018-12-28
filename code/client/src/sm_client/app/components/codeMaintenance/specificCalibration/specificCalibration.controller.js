@@ -1,4 +1,4 @@
-// LINT_TAG AA9A2844A15487653FA74EA25D779C796B4FADE435E5CB7FEBD166683D366C8
+// LINT_TAG D79C8121322C809D9FCB9F15024A819A93FF96A91417902EEE204BD602287FCA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -33,13 +33,6 @@ class SpecificCalibrationController extends ComponentController {
             } );
         }
     }
-    
-
-    //determineAccess() {
-    //    this.domain.editAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';
-    //    this.domain.viewAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'V' || this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';
-    //}
-
     isReviewApprovalEnabled () {
         return this.domain.ipSetup && this.domain.ipSetup.reqCritApproval === 'T';
     }
@@ -197,21 +190,6 @@ class SpecificCalibrationController extends ComponentController {
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
-    // newRecord () {
-    //     return {
-    //         "critStatus":      "",
-    //         "measurementType": this.domain.ipSetup && this.domain.ipSetup.sampMthdDflt ? this.domain.ipSetup.sampMthdDflt : null,
-    //         "aql":             this.domain.ipSetup && this.domain.ipSetup.aqlDflt ? this.domain.ipSetup.aqlDflt : null,
-    //         "inspectionLevel": this.domain.ipSetup && this.domain.ipSetup.inspLevelDflt ? this.domain.ipSetup.inspLevelDflt : null,
-    //         "units2":          this.domain.ipSetup && this.domain.ipSetup.defUnits ? this.domain.ipSetup.defUnits : null,
-    //         "classification":  this.domain.ipSetup && this.domain.ipSetup.dfltClassification ? this.domain.ipSetup.dfltClassification : null,
-    //         "firstarticle":    this.domain.ipSetup && this.domain.ipSetup.dfltFirstarticle === 'T' ? 'T' : 'F',
-    //         "lotByLot":        this.domain.ipSetup && this.domain.ipSetup.dfltLotByLot === 'T' ? 'T' : 'F',
-    //         "rework":          this.domain.ipSetup && this.domain.ipSetup.dfltRework === 'T' ? 'T' : 'F',
-    //         "engineering":     this.domain.ipSetup && this.domain.ipSetup.dfltEngineering === 'T' ? 'T' : 'F'
-    //     };
-    // }
-
     copyCommonCriterion ( commonCriterion ) {
         let newCommonCriterion = {};
         for ( let key in commonCriterion ) {
@@ -251,11 +229,7 @@ class SpecificCalibrationController extends ComponentController {
                     angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
                     return;
                 } 
-                // else if ( this.checkIfHeaderValuesEmpty() ) {
-                //     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
-                //     angular.element( "#specificCalibrationYesNoParentWarningModal" ).modal( "show" );
-                //     return;
-                // }
+                
             }
             this.domain.userAcceptedWarnings = [];
             this.saveDataToDb();

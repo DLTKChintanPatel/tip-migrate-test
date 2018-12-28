@@ -1,4 +1,4 @@
-// LINT_TAG 5A4EB1E5FF0BE5C98AE1648E2B18B98AB758D01EDD876D3864877DF6EEAE986F
+// LINT_TAG D22201194C158914F359C0EB4697DA7E95C903922DBE645A95A73813384867BD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,8 +8,8 @@ import programToNotificationRelationQueryComponent from './programToNotification
 import programToNotificationRelationQueryService from './programToNotificationRelationQuery.svc';
 import ProgramFindForm from '../../../common/programFindForm/programFindForm';
 
-let ProgramToNotificationRelationQuery = angular.module( 'programtonotificationrelationquery', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+let programtonotificationrelationquery = angular.module( 'programtonotificationrelationquery', [
+    'ui.router',
     'ui.bootstrap'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
@@ -24,4 +24,4 @@ let ProgramToNotificationRelationQuery = angular.module( 'programtonotificationr
     } )
     .directive( 'programtonotificationrelationquery', programToNotificationRelationQueryComponent )
     .factory( 'programToNotificationRelationQueryService', programToNotificationRelationQueryService.factory );
-export default ProgramToNotificationRelationQuery;
+export default programtonotificationrelationquery;

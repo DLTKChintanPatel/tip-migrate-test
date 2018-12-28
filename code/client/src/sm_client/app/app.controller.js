@@ -1,4 +1,4 @@
-// LINT_TAG 7FC97DFA9B01788F895F8ADC879B4C8E2F23B3406DF25DB81ACF807F2AF100A7
+// LINT_TAG 54633371E6E2F5F09FA06989CDA277DE20A4C308E370D2F0D9AD557719145C7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2868,6 +2868,36 @@ class AppController extends ComponentController {
                                         "name": lang.GT_PROCESS,
                                         "url": "app.accesscontrol.loginid.loginidquery",// app.gageandtool.gtprocess
                                         "accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.ASSET_INVENTORY,
+                                        "url": "app.assetinventory.assetinventoryquery",// app.gageandtool.gtprocess
+                                        //'"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.ASSET_REPAIR,
+                                        "url": "app.assetrepair.assetrepairquery",// app.gageandtool.gtprocess
+                                        //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.CALIBRATION_SCHEDULE,
+                                        "url": "app.codemaintenance.gtcalibrationschedule",// app.gageandtool.gtprocess
+                                        //'"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.PM_SCHEDULE,
+                                        "url": "app.codemaintenance.gtpmschedule",// app.gageandtool.gtprocess
+                                        //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.CALIBRATION_CERTIFICATION_LETTER,
+                                        "url": "app.codemaintenance.gtcertificationletter",// app.gageandtool.gtprocess
+                                        //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     }
                                 ]
                             }

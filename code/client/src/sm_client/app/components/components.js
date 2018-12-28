@@ -1,4 +1,4 @@
-// LINT_TAG 7BFDA3D0018E5170BBAE457A7CBAA9E80A021C450B534C68C9C78067C4FE96DF
+// LINT_TAG 632F6D2419E31090862EEFFBA7BCDB6B22939BBCB696CFE69CA4C5B1A5DA68CF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -79,12 +79,17 @@ import './codeMaintenance/dmType/dmType';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 import './codeMaintenance/specificCalibration/specificCalibration';
-import './codeMaintenance/commonCalibration/commonCalibration';//import './codeMaintenance/assetStatus/assetStatus';
+import './codeMaintenance/commonCalibration/commonCalibration';
+//import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/sessionVariables/sessionVariables';
 import './codeMaintenance/procedureToCommonRelation/procedureToCommonRelation';
 import './codeMaintenance/programToNotificationRelation/programToNotificationRelation';
-
+import './codeMaintenance/assetInventory/assetInventory';
+import './codeMaintenance/assetRepair/assetRepair';
+import './codeMaintenance/gtPMSchedule/gtPMSchedule';
+import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
+import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
 //import './codeMaintenance/assetFamily/assetFamily';
 //import './codeMaintenance/sessionVariables/sessionVariables';
 
@@ -188,9 +193,14 @@ export default angular.module( 'app.components', [
     'app.commoncalibration',
     'app.proceduretocommonrelation',
     'app.programtonotificationrelation',
-   // 'app.assetfamily',
+    //'app.assetfamily',
     //'app.dmtypeescalation'
-    'app.sessionvariables'
-] )
+    'app.sessionvariables',
+    'app.assetinventory',
+    'app.assetrepair',
+    'app.gtpmschedule',
+    'app.gtcertificationletter',
+    'app.gtcalibrationschedule'
+    ] )
     .controller( 'ComponentController', ComponentController );
 
