@@ -1,6 +1,6 @@
 <div class="row equal-margin">
         <div class="col-xs-2">
-            <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}" class="ng-binding" title="{{vm.vari[0].DM_TYPE_FILTER}}">{{vm.vari[0].DM_TYPE_FILTER}}</label>
+            <label ng-attr-title="{{vm.vari[0].DM_TYPE_FILTER}}" class="ng-binding" title="{{vm.vari[0].DM_TYPE_FILTER}}">{{vm.vari[0].DM_TYPE_FILTER}}</label>
         </div>
         <div class="col-xs-2">
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.typeOrder"
@@ -8,18 +8,13 @@
         </div>
     </div>
         <div class="container-fluid white-bk">
-            <tipgrid 
-            gridcontainer="vm.dmtypeListGridContainer" 
-            gridconfig="vm.dmtypeListGridConfig" 
-            results="vm.domain.dmtypelistGridData"
-            pagescope="vm"
-            lang="vm.vari[0]">
+            <tipgrid gridcontainer="vm.dmtypeListGridContainer" gridconfig="vm.dmtypeListGridConfig" results="vm.dmtypeListGridData" pagescope="vm" lang="vm.vari[0]">
             </tipgrid> 
     </div>
 
 
 <!-- Warning Modal -->
-<div class="modal fade" id="dmtypelistWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="dmtypeListWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
