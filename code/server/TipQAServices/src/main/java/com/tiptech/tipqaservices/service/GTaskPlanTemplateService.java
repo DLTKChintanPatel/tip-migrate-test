@@ -1,4 +1,4 @@
-// LINT_TAG 8721AF09C3CD9A272422CE844A2995592A8C502794B842D161BB9E00A5230114
+// LINT_TAG 7437EF0FE62146EB292DF80E6258CE369BFFCBE09DEC8E306515D754C289DE26
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -56,7 +56,7 @@ public class GTaskPlanTemplateService {
                 gTaskPlanTemplateUpper = new GTaskPlanTemplateUpper();
                 PropertyHelper.copyProperties(req, gTaskPlanTemplateUpper);
                 gTaskPlanTemplateUpper.setRStatus("A");
-               if (gTaskPlanTemplateUpper.getGtaskPlanTemplateLower().size() > 0 || gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()!= null ) {
+               if (gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()!= null && gTaskPlanTemplateUpper.getGtaskPlanTemplateLower().size() > 0 ) {
                     List<GTaskPlanTemplateLower> gtaskPlanTemplateLoweList = new ArrayList<GTaskPlanTemplateLower>();
                     for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
                         gTaskPlanTemplateLower.setTaskPlanMTSN(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMTSN(), new Long(0)));
@@ -164,11 +164,11 @@ public class GTaskPlanTemplateService {
     public String getConvertedTextOfMemo(String moduleType, String businessUnit, Long taskPlanMtsn, String RStatus) {
         String memoText = "";
         MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
-        MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
+        MemoResponseDTO memoResponseDTO = null;
 
         memoRequestDTO.setModuleType(moduleType);
         memoRequestDTO.setBusinessUnit(businessUnit);
-        memoRequestDTO.setMtsn(taskPlanMtsn);
+        memoRequestDTO.setMtsn(taskPlanMtsn != null ? taskPlanMtsn : 0L);
         memoRequestDTO.setrStatus(RStatus);
         memoResponseDTO = memoService.getMemoText(memoRequestDTO, businessUnit, false);
         memoText = memoResponseDTO.getText();
