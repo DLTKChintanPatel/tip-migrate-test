@@ -1,4 +1,4 @@
-// LINT_TAG B297C48AD2D266EFE79DD3379E55DDDE27BE77685FFC97A5A05A2CE1036A2027
+// LINT_TAG 4A4CA28D213894AE646BD887DB9121E9A3C6281B40DB5A02807C6DF92C6A0E8D
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,7 +13,7 @@ let assetRepairFormView = angular.module('assetRepairFormView', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.codemaintenance.assetrepair.assetrepairformview', {
+            .state('app.assetrepair.assetrepairformview', {
                 url: '/assetrepairformview',
                 template: '<assetrepairformview></assetrepairformview>'
             });

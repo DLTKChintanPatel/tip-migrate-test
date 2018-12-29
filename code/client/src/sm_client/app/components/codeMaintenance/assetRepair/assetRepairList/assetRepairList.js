@@ -1,4 +1,4 @@
-// LINT_TAG A7B42AEC85CC6DC23479CCEBD3593B67D564B9666550834DA948279C08D50992
+// LINT_TAG 374050B6966073C34D897B88C58548D1B4378A4ECDD5D9CB74AE73D4F40B0EE2
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,7 +13,7 @@ let assetRepairList = angular.module('assetRepairList', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.codemaintenance.assetrepair.assetrepairlist', {
+            .state('app.assetrepair.assetrepairlist', {
                 url: '/assetrepairlist',
                 template: '<assetrepairlist></assetrepairlist>'
             });

@@ -1,33 +1,156 @@
 <div class="white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_CLASSIFICATION}}">{{vm.vari[0].ASSET_CLASSIFICATION}}</label>
-                <input type="text" maxlength="5" id="toolClass" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
-                    class="form-control" ng-model="vm.record.toolClass" ng-change="vm.domain.recordIsEdited()"
-                    capitalize="true">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
+                    <input type="number" maxlength="5" class="form-control" ng-model="vm.domain.queryData.toolClass" capitalize="true"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
             </div>
+            <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
+                        <input type="number" maxlength="5" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.domain.queryData.toolClass" capitalize="true">
+                    </div>
+                </div>
         </div>
-    </div>
-    <fieldset ng-disabled="vm.domain.currentSelectedRecord.status == 'I'">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.toolClassDesc" ng-change="vm.domain.recordIsEdited()"
-                        id="toolClassDesc">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                    <select class="form-control" ng-model="vm.domain.queryData.toolClass" capitalize="true"><option></option></select><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
         <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                        <input type="text" class="form-control" ng-model="vm.domain.queryData.toolClass" capitalize="true"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
-    </fieldset>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_STARTED}}">{{vm.vari[0].DATE_REPAIR_STARTED}}</label>
+                    <input type="date" class="form-control" ng-model="vm.domain.queryData.toolClass" capitalize="true">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_HOURS}}">{{vm.vari[0].REPAIR_HOURS}}</label>
+                    <input type="number"  maxlength="4" class="form-control" ng-model="vm.domain.queryData.toolClassDesc" id="toolClassDesc">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_COMPLETED}}">{{vm.vari[0].DATE_REPAIR_COMPLETED}}</label>
+                    <input type="date" class="form-control" ng-model="vm.domain.queryData.toolClass" capitalize="true">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_COST}}">{{vm.vari[0].REPAIR_COST}}</label>
+                    <input type="number" class="form-control" ng-model="vm.domain.queryData.toolClassDesc" id="toolClassDesc">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_CODE}}">{{vm.vari[0].REPAIR_CODE}}</label>
+                    <input type="number" class="form-control" ng-model="vm.domain.queryData.toolClassDesc" id="toolClassDesc">
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACED_BY_TOOLNUM}}">{{vm.vari[0].REPLACED_BY_TOOLNUM}}</label>
+                        <input type="text" class="form-control" ng-model="vm.domain.queryData.toolClass" capitalize="true">
+                    </div>
+                </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryData.toolClass" capitalize="true"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIRED_BY}}">{{vm.vari[0].REPAIRED_BY}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryData.toolClassDesc" id="toolClassDesc">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
+                    <div class="row">
+                            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    
+                    <input type="number" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.domain.queryData.toolClassDesc" id="toolClassDesc"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+                   </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                    <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].GENERATE_NC}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_STATUS}}">{{vm.vari[0].NC_STATUS}}</label>
+                    <input type="text" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.domain.queryData.toolClassDesc" id="toolClassDesc">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
+                        <input type="text" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.domain.queryData.toolClass" capitalize="true"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+        <div class="row">
+            <div class="col-md-6">
+                <fieldset class="scheduler-border">
+                <div class="row">
+                        <div class="col-md-12">
+                        <input type="checkbox" ng-model="vm.record.waitingAudit"/>
+                        <label>{{vm.vari[0].NONCONFORMANCE_REQ}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                        <div class="col-md-12">
+                        <input type="checkbox" ng-model="vm.record.waitingAudit"/>
+                        <label>{{vm.vari[0].REPLACEMENT_ACTION}}</label>
+                    </div>
+                </div>
+            </fieldset>
+            </div>
+        </div>
+        <div class="row">
+                <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
+                            <div id="commentsText" contenteditable="false" ng-model="vm.commentsForType" ng-change="vm.commentChanged()" class="form-control input-md input-sm" style="overflow:auto;resize:both;height:500px"></div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
+                                </div>
+                            </div> 
+                    </fieldset>
 </div>
 <div class="modal" id="warningMessassetClassificationFormView" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">

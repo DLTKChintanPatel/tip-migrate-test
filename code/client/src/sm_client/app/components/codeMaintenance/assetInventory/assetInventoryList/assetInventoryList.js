@@ -1,4 +1,4 @@
-// LINT_TAG A7B42AEC85CC6DC23479CCEBD3593B67D564B9666550834DA948279C08D50992
+// LINT_TAG D032F87F332387CC72F198612B05A4306380BCCD1453F3F85DA693D261F4B003
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,7 +13,7 @@ let assetInventoryList = angular.module('assetInventoryList', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.codemaintenance.assetinventory.assetinventorylist', {
+            .state('app.assetinventory.assetinventorylist', {
                 url: '/assetinventorylist',
                 template: '<assetinventorylist></assetinventorylist>'
             });
