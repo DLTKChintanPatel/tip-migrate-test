@@ -1,0 +1,108 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GDmCustomerRel;
+import com.tiptech.tipqadatamodel.dto.GDmCustomerRelResponseDTO;
+import java.util.ArrayList;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author CSD5597
+ */
+@Repository(value = "GDmCustomerRelDAO")
+@Transactional
+public class GDmCustomerRelDAO {
+    
+     @Autowired
+    private SessionFactory sessionFactory;
+
+    public GDmCustomerRel getGDmCustomerRel(long dmDocumentPk, long siteId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDmCustomerRel.class);
+        cr.add(Restrictions.eq("dmDocumentPk", dmDocumentPk));
+        cr.add(Restrictions.eq("siteId", siteId));
+       // cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GDmCustomerRel gDmCustomerRel = (GDmCustomerRel) cr.uniqueResult();
+
+        return gDmCustomerRel;
+    }
+
+    public Boolean deleteGDmCustomerRel(GDmCustomerRel gDmCustomerRel) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(gDmCustomerRel);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
+    }
+
+    public Boolean saveGDmCustomerRel(GDmCustomerRel gDmCustomerRel) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(gDmCustomerRel);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
+    }
+
+    public List<GDmCustomerRelResponseDTO> getGDmCustomerRelList(long dmDocumentPk) {
+
+        StringBuilder sql = new StringBuilder(2048); // need to do proper queris
+        sql.append("SELECT R.*, GCS.CUSTOMER_NUMBER,GCS.CUSTOMER_NAME_2,GCS.SITE_ID,GCS.INSTITUTION,GCS.STATE,GCS.ADDRESS1,GCS.ADDRESS2,GCS.ADDRESS3,GCS.ADDRESS4\n"
+                + "FROM G_DM_CUSTOMER_REL R, G_CUSTOMER_SITES GCS\n"
+                + "WHERE (R.SITE_ID = GCS.SITE_ID)\n"
+                + "AND R.DM_DOCUMENT_PK = :DM_DOCUMENT_PK\n"
+                + "ORDER BY R.SITE_ID");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        List<GDmCustomerRelResponseDTO> result = new ArrayList<>();
+        query.setParameter("DM_DOCUMENT_PK", dmDocumentPk);
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            GDmCustomerRelResponseDTO record = new GDmCustomerRelResponseDTO(element);
+            result.add(record);
+        }
+        return result;
+    }
+}

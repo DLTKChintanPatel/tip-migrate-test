@@ -88,13 +88,20 @@ public class GDmItemMasterDAO {
     public List<GDmItemMasterRelResponseDTO> getGDmItemMasterRelList(String businessUnit, long dmsn) {
 
         StringBuilder sql = new StringBuilder(2048); // need to do proper queris
-        sql.append("SELECT GDIM.G_DM_ITEM_MASTER_REL_PK,GDIM.DMSN,GDIM.PART_NUMBER,GDIM.BUSINESS_UNIT,GDIM.WHO_MODIFIED,GDIM.DATE_MODIFIED,GDIM.DMSN_BUSINESS_UNIT  FROM G_DM_ITEM_MASTER_REL GDIM,G_VENDOR GV WHERE GDMV.SUPPLIER=GV.VNumber AND GDMV.DMSN=:DMSN AND GDMV.DMSN_BUSINESS_UNIT=:DMSN_BUSINESS_UNIT ");
+        sql.append("SELECT R.*, ITEM.PART_DESC, ITEM.DESIGN_AUTHORITY, ITEM.PART_CRITICALITY_CODE,\n"
+                + "ITEM.PART_GROUP, ITEM.PART_BUYER, ITEM.PART_PLANNER, ITEM.COMM_REF_NUM\n"
+                + "FROM G_DM_ITEM_MASTER_REL R, G_ITEM_MASTER ITEM\n"
+                + "WHERE (R.PART_NUMBER = ITEM.PART_NUMBER)\n"
+                + "AND ITEM.BUSINESS_UNIT IN (:BU, :PBU)\n"
+                + "AND R.DMSN = :DMSN\n"
+                + "AND R.BUSINESS_UNIT IN (:BU, :PBU)\n"
+                + "ORDER BY R.PART_NUMBER ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         List<GDmItemMasterRelResponseDTO> result = new ArrayList<>();
         query.setParameter("DMSN", dmsn);
-        query.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
+       // query.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
             GDmItemMasterRelResponseDTO record = new GDmItemMasterRelResponseDTO(element);
