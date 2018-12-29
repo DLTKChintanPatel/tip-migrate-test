@@ -592,7 +592,9 @@ public class DMDocumentService {
         DmDocument dmDocument = null;
         DmDocument dmDocument1 = new DmDocument();
         DmDcoumentManagementResponseDTO dmDocument4 = new DmDcoumentManagementResponseDTO();
+        if(req.getDmsn()>0){
         dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(),req.getDmDocumentPk());
+        }
         if (dmDocument != null && req.getDmDocumentPk() == 0) {
             response.setMessage("DUPLICATE_DM_DOCUMNET");
         } else {
@@ -606,6 +608,7 @@ public class DMDocumentService {
             } else {
                 DmDocument dmDocument2 = new DmDocument();
                  PropertyHelper.copyProperties(req, dmDocument2);
+                  dmDocument2.setRevision(dmDocument.getRevision()+1);
                 dmDocument2.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(), dmDocument.getEvalMtsn()));
                 dmDocument1 = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument2);
                 dmDocument4.setDmDocument(dmDocument1);

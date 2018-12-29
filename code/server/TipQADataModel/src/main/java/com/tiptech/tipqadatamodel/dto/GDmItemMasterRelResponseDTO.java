@@ -14,35 +14,38 @@ import java.util.Date;
  */
 public class GDmItemMasterRelResponseDTO {
 
-    private BigDecimal GDmItemMasterRelPk;
     private BigDecimal dmsn;
     private String partNumber;
-    private String businessUnit;
     private String whoModified;
+    private String businessUnit;
     private Date dateModified;
     private String dmsnBusinessUnit;
+    private BigDecimal GDmItemMasterRelPk;
     private String description;
     private String designAuthority;
-    private String partGroup;
     private String partCriticalityCode;
-    private String comodityCode;
+    private String partGroup;
     private String buyer;
     private String planner;
+    private String comodityCode;
 
     public GDmItemMasterRelResponseDTO(Object[] element) {
-        this.GDmItemMasterRelPk = (BigDecimal) element[0];
-        this.dmsn = (BigDecimal) element[1];
-        this.partNumber = (String) element[2];
+
+        this.dmsn = (BigDecimal) element[0];
+        this.partNumber = (String) element[1];
+        this.whoModified = (String) element[2];
         this.businessUnit = (String) element[3];
-        this.whoModified = (String) element[4];
-        this.dateModified = (element[5] != null) ? (Date) element[5] : null;
-        this.dmsnBusinessUnit = (String) element[6];
+        this.dateModified = (element[4] != null) ? (Date) element[4] : null;
+        this.dmsnBusinessUnit = (String) element[5];
+        this.GDmItemMasterRelPk = (BigDecimal) element[6];
         this.description = (String) element[7];
-        this.partGroup = (String) element[8];
+        this.designAuthority = (String) element[8];
         this.partCriticalityCode = (String) element[9];
-        this.comodityCode = (String) element[10];
+        this.partGroup = (String) element[10];
         this.buyer = (String) element[11];
         this.planner = (String) element[12];
+        this.comodityCode = (String) element[13];
+
     }
 
     public BigDecimal getGDmItemMasterRelPk() {
