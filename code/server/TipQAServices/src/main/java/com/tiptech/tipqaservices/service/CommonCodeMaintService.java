@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritHistDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommToCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommToCritandComcodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtIndustrialSecClassDAO;
@@ -108,6 +109,8 @@ import com.tiptech.tipqadatamodel.domain.GtCommCode;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
+import com.tiptech.tipqadatamodel.domain.GtCustTrans;
+import com.tiptech.tipqadatamodel.domain.GtCustTransResDTO;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyClass;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
 import com.tiptech.tipqadatamodel.domain.GtIndustrialSecClass;
@@ -198,6 +201,7 @@ import com.tiptech.tipqadatamodel.dto.GtCommCritHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestListDTO;
+import com.tiptech.tipqadatamodel.dto.GtCustTransRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
@@ -300,6 +304,9 @@ import com.tiptech.tipqaservices.dto.GtCommCritResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommToCritResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommToCritResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtCustTransResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCustTransResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtCustTransResposesListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
@@ -526,7 +533,9 @@ public class CommonCodeMaintService {
     @Autowired
     private GtTypeHistDAO gtTypeHistDAO;
     
-
+    @Autowired
+    private GtCustTransDAO gtCustTransDAO;
+   
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -2856,7 +2865,7 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public GtRepairResponseDTO saveOrUpdateGtType(GtRepairRequestDTO req) throws Exception {
+    public GtRepairResponseDTO saveOrUpdateToolRepair(GtRepairRequestDTO req) throws Exception {
         GtRepairResponseDTO response = new GtRepairResponseDTO();
         GtRepair gtRepair = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -2890,4 +2899,55 @@ public class CommonCodeMaintService {
         return response;
     }
     
+    public GtCustTransResponseListDTO getOutTransactions(GtCustTransRequestDTO req) {
+        GtCustTransResponseListDTO response = new GtCustTransResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtCustTrans> custtrans = gtCustTransDAO.getOutTransactions(businessUnits, req);
+        List<GtCustTransResponseDTO> custtransList = new ArrayList<GtCustTransResponseDTO>();
+        for (GtCustTrans ct : custtrans) {
+            GtCustTransResponseDTO gtCustTransResponseDTO = new GtCustTransResponseDTO();
+
+            PropertyHelper.copyProperties(ct, gtCustTransResponseDTO);
+
+            custtransList.add(gtCustTransResponseDTO);
+        }
+        response.setGtCustTransList(custtransList);
+        return response;
+    }
+	
+     public GtCustTransResponseDTO saveOrUpdateOutTransactions(GtCustTransRequestDTO req) throws Exception {
+        GtCustTransResponseDTO response = new GtCustTransResponseDTO();
+        GtCustTrans gtCustTrans = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtCustTrans = gtCustTransDAO.getOutTransactions(req.getDeptNum(), businessUnits);
+        if (gtCustTrans != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_GT_CUST_TRANS");
+        }    
+        else {
+                if (req.isIsNew()) {
+                    gtCustTrans = new GtCustTrans(0, req.getToolNum(), req.getGtype(), req.getToolNumStatus(), req.getCustomerNumber(), req.getOwningContract(), req.getContractAuthDoc(), req.getContractAuthDate(), req.getShipperNumber(),
+    req.getShipperDate(), req.getShipperAuthDoc(), req.getShipperAuthDate(), req.getShipperDd250(), req.getShipperDd1149(), req.getReceivingDocument(), req.getUidHdrsn(),
+    req.getPostUid(), req.getOutEmployee(), req.getInEmployee(), req.getOutDate(), req.getInDate(), req.getDueDate(), req.getCustUseInMtsn(),
+    req.getCustUseOutMtsn(), req.getOutQty(), req.getOutLocation(), req.getInLocation(), req.getOutStockRoom(),req.getInStockRoom(),req.getDeptNum(),
+    req.getCustUseSn(), req.getIssuedToLocation(), req.getCustUseGroup(),req.getBusinessUnit(), req.getParentToolNum(), req.getProgramCode(), req.getContractDate(), req.getSendProgramNotification()); 
+                    gtCustTransDAO.saveOrUpdateOutTransactions(gtCustTrans, req.isIsNew());
+                } else {
+                   PropertyHelper.copyProperties(req, gtCustTrans);
+                            
+                    gtCustTransDAO.saveOrUpdateOutTransactions(gtCustTrans, req.isIsNew());
+                }
+                PropertyHelper.copyProperties(gtCustTrans, response);
+          
+     }
+
+        return response;
+}
+
+     public GtCustTransResposesListDTO getGtCustTransList(GtCustTransRequestDTO req) {
+        GtCustTransResposesListDTO response = new GtCustTransResposesListDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtCustTransResDTO> custtransList = gtCustTransDAO.getGtCustTransList(req, businessUnitList);
+        response.setGtCustTransResposesList(custtransList);
+        return response;
+    }
 }

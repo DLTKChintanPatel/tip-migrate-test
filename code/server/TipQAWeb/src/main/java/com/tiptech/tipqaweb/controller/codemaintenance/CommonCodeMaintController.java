@@ -77,6 +77,7 @@ import com.tiptech.tipqadatamodel.dto.GtCommCritHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestListDTO;
+import com.tiptech.tipqadatamodel.dto.GtCustTransRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
@@ -172,6 +173,9 @@ import com.tiptech.tipqaservices.dto.GtCommCritHistResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommToCritResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtCustTransResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCustTransResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtCustTransResposesListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
@@ -2158,5 +2162,65 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+    @RequestMapping(value = "/gt/saveOrUpdateToolRepair", method = RequestMethod.PUT)
+    public GtRepairResponseDTO saveOrUpdateToolRepair(@RequestBody GtRepairRequestDTO request) {
+        GtRepairResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateToolRepair(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtRepairResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
+    @RequestMapping(value = "/cm/getOutTransactions", method = RequestMethod.PUT)
+    public GtCustTransResponseListDTO getOutTransactions(@RequestBody GtCustTransRequestDTO req) {
+         GtCustTransResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getOutTransactions(req);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtCustTransResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+	
+	
+ @RequestMapping(value = "/cm/saveOrUpdateOutTransactions", method = RequestMethod.PUT)
+    public GtCustTransResponseDTO  saveOrUpdateOutTransactions(@RequestBody GtCustTransRequestDTO request) {
+        GtCustTransResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateOutTransactions(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCustTransResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getGtCustTransList", method = RequestMethod.PUT)
+    public GtCustTransResposesListDTO getGtCustTransList(@RequestBody GtCustTransRequestDTO req) {
+        GtCustTransResposesListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+            response = commonCodeMaintService.getGtCustTransList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCustTransResposesListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }  
 }
