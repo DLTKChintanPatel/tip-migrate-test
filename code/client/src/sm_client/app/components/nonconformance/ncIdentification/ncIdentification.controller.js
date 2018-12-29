@@ -1,4 +1,4 @@
-// LINT_TAG 2EAB5E52E3ADB12B15AFEC5DE46900B9703284477813AD355D177F9765CA105F
+// LINT_TAG 3AC211ED31BDE05C82786128F3D4DA84BE7F6394ED0CC45CABE252EE01BBA6E7
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -204,7 +204,16 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.ncRecord = this.ncData.ncRecord;
                         this.ncHoldRel = this.ncData.ncHoldRel;
-                        this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.frmtDateToDate(this.ncHoldRel.dateModified) : null;
+                        if(this.ncHoldRel == null  || this.ncHoldRel.isOnHold == 'F'){
+                            if(this.ncHoldRel == null ){
+                                this.ncHoldRel = {};
+                            }
+                            this.ncHoldRel.whoModified = "";
+                            this.ncHoldRel.dateModified = null;
+                            this.ncHoldRel.isOnHold == 'F'
+                        }else{
+                            this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.frmtDateToDate(this.ncHoldRel.dateModified) : null;
+                        }
                         //super.setHeaderInfo( this.ncRecord, this.parentScope );
                         // let row = {
                         //     "ncSupplier":    this.ncRecord.ncSupplier,
@@ -632,7 +641,16 @@ class NcIdentificationController extends NonconformanceController {
                         this.domain.setNcData(ncData);
                         this.ncRecord = ncData.ncRecord;
                         this.ncHoldRel = ncData.ncHoldRel;
-                        this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.frmtDateToDate(this.ncHoldRel.dateModified) : null;
+                        if(this.ncHoldRel == null  || this.ncHoldRel.isOnHold == 'F'){
+                            if(this.ncHoldRel == null ){
+                                this.ncHoldRel = {};
+                            }
+                            this.ncHoldRel.whoModified = "";
+                            this.ncHoldRel.dateModified = null;
+                            this.ncHoldRel.isOnHold == 'F'
+                        }else{
+                            this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.frmtDateToDate(this.ncHoldRel.dateModified) : null;
+                        }
                         this.updateWithNcRecord(this.ncRecord);
                         this.formatDate();
                     } else {
@@ -1298,7 +1316,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
             }
-            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || this.ncHoldRel.isOnHold == 'T') {
+            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.ncHoldRel && this.ncHoldRel.isOnHold == 'T')) {
                 this.setScreenViewOnly();
             }
         }
@@ -4578,7 +4596,16 @@ class NcIdentificationController extends NonconformanceController {
                             this.domain.setNcData(ncData);
                             this.ncRecord = ncData.ncRecord;
                             this.ncHoldRel = this.ncData.ncHoldRel;
-                            this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.frmtDateToDate(this.ncHoldRel.dateModified) : null;
+                            if(this.ncHoldRel == null  || this.ncHoldRel.isOnHold == 'F'){
+                                if(this.ncHoldRel == null ){
+                                    this.ncHoldRel = {};
+                                }
+                                this.ncHoldRel.whoModified = "";
+                                this.ncHoldRel.dateModified = null;
+                                this.ncHoldRel.isOnHold == 'F';
+                            }else{
+                                this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.frmtDateToDate(this.ncHoldRel.dateModified) : null;
+                            }
                             this.updateWithNcRecord(this.ncRecord);
                             this.updateViews();
                         }
