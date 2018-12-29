@@ -88,6 +88,7 @@ import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtRepairRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
@@ -188,6 +189,7 @@ import com.tiptech.tipqaservices.dto.GtMasterResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtProgramToLoginResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
@@ -2006,6 +2008,23 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/cm/getGtTypeHist", method = RequestMethod.PUT)
+    public GtTypeResponseDTO getGtTypeHist(@RequestBody GtTypeRequestDTO req) {
+        GtTypeResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getGtTypeHist(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        return response;
+    }
  @RequestMapping(value = "/cm/getSpecificCalibrationHist", method = RequestMethod.PUT) public GtCalCriteriahstResponseListDTO getGtCalCriteriahst(@RequestBody GtCalCriteriahstRequestDTO req) {
         GtCalCriteriahstResponseListDTO response = null;
         try {
@@ -2123,5 +2142,21 @@ public class CommonCodeMaintController {
         }
         return response;
     }
- 
+    
+     @RequestMapping(value = "/gt/getToolRepair", method = RequestMethod.PUT)
+    public GtRepairResponseDTO getToolRepair(@RequestBody GtRepairRequestDTO req) {
+        GtRepairResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getToolRepair(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtRepairResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
 }

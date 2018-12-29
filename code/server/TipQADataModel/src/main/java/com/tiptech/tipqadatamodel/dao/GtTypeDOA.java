@@ -916,11 +916,17 @@ public class GtTypeDOA extends BaseDAO {
         cr.add(Restrictions.eq("gtype", gtype));
         cr.add(Restrictions.eq("typeRev", typeRev));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
         GtTypeHist typehist = (GtTypeHist) cr.uniqueResult();
         return typehist;
     }
-    
+     public GtTypeHist getGtTypeHist(String gtype, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtType.class);
+        cr.add(Restrictions.eq("gtype", gtype));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtTypeHist typehist = (GtTypeHist) cr.uniqueResult();
+        return typehist;
+    }
     public GtType getGtType(String gtype, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtType.class);

@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterHistDAO;
 import com.tiptech.tipqadatamodel.dao.GtProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GtRepairCdDAO;
+import com.tiptech.tipqadatamodel.dao.GtRepairDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolClassDAO;
@@ -50,6 +51,7 @@ import com.tiptech.tipqadatamodel.dao.GtToolCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolLimitationsDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
+import com.tiptech.tipqadatamodel.dao.GtTypeHistDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
@@ -114,6 +116,7 @@ import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtProgramToLogin;
+import com.tiptech.tipqadatamodel.domain.GtRepair;
 import com.tiptech.tipqadatamodel.domain.GtRepairCd;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
@@ -122,6 +125,7 @@ import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.GtToolLimitations;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
@@ -205,6 +209,7 @@ import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtRepairRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
@@ -314,6 +319,7 @@ import com.tiptech.tipqaservices.dto.GtProgramToLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProgramToLoginResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
@@ -513,6 +519,13 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GtMasterHistDAO gtMasterHistDAO;
+    
+    @Autowired
+    private GtRepairDAO gtRepairDAO;
+    
+    @Autowired
+    private GtTypeHistDAO gtTypeHistDAO;
+    
 
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -2597,6 +2610,25 @@ public class CommonCodeMaintService {
 
         return response;
     }
+    
+        public GtTypeResponseDTO getGtTypeHist(GtTypeRequestDTO req) {
+        GtTypeResponseDTO response = new GtTypeResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<GtTypeHist> gtTypeHist = gtTypeHistDAO.getGtTypeHist(businessUnits, req);
+        List<GtTypeHist> gtTypeHistList = new ArrayList<GtTypeHist>();
+
+        for (GtTypeHist typeHist : gtTypeHist) {
+            GtTypeHist newgtTypeHist = new GtTypeHist();
+
+            PropertyHelper.copyProperties(typeHist, newgtTypeHist);
+            gtTypeHistList.add(newgtTypeHist);
+
+        }
+
+        response.setGtTypeHistList(gtTypeHistList);
+
+        return response;
+    }
 
     public GtTypeResponseDTO saveOrUpdateGtType(GtTypeRequestDTO req) throws Exception {
         GtTypeResponseDTO response = new GtTypeResponseDTO();
@@ -2808,4 +2840,54 @@ public class CommonCodeMaintService {
 
     }
 
+    public GtRepairResponseDTO getToolRepair(GtRepairRequestDTO req) {
+        GtRepairResponseDTO response = new GtRepairResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtRepair> repair = gtRepairDAO.getToolRepair(businessUnits, req);
+        List<GtRepair> repairList = new ArrayList<GtRepair>();
+        for (GtRepair cc : repair) {
+            GtRepair gtRepair = new GtRepair();
+
+            PropertyHelper.copyProperties(cc, gtRepair);
+
+            repairList.add(gtRepair);
+        }
+        response.setGtRepairList(repairList);
+        return response;
+    }
+    
+    public GtRepairResponseDTO saveOrUpdateGtType(GtRepairRequestDTO req) throws Exception {
+        GtRepairResponseDTO response = new GtRepairResponseDTO();
+        GtRepair gtRepair = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtRepair = gtRepairDAO.getToolRepair(req.getToolNum(), businessUnits);
+        GtRepair newgtRepair = new GtRepair();
+        if(req.isIsNew()) {
+            if(!isNull(gtRepair)) {
+                response.setMessage("DUPLICATE_COMM_CRIT_CODE");
+                return response;
+            }
+        } else if (!isNull(gtRepair)) {
+            BeanUtils.copyProperties(gtRepair, newgtRepair);
+        }  else {
+            response.setMessage("TOOL_NUM_NOT_FOUND");
+            return response;
+        }
+       // String[] excluded = {"gtTypePk", "businessUnit", "typeRev", "whoModified"};
+        PropertyHelper.copyProperties(req, newgtRepair);
+        //if (req.isIsNew()) {
+        //  newgtRepair.setBusinessUnit(req.getBusinessUnit());
+        //}
+        //newgtRepair.setTypeRev(newgtRepair.getTypeRev()+ 1);
+        //newgtCalCriteria.setCritDate(UtilDAO.getDBCurrentDate());
+        //newgtRepair.setWhoModified(userInfo.getLoginId());
+        /*if(req.isCaTypeCommentsUpdated()) {
+            gtCalCriteria.setCommentsMtsn(memoService.saveMemo("CA", newCaTypeRecord.getBusinessUnit(), req.getCaTypeCommentsText(), newCaTypeRecord.getCommentsMtsn()));
+        }*/
+        gtRepairDAO.saveOrUpdateToolRepair(newgtRepair, req.isIsNew());
+        gtRepair = gtRepairDAO.getToolRepair(req.getToolNum(), businessUnits);
+        response.setGtrepair(gtRepair);
+        return response;
+    }
+    
 }
