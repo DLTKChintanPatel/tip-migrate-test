@@ -22,10 +22,11 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author SriHarsha
  */
-	@Repository("GtMasterDAO")
+@Repository("GtMasterDAO")
 @Transactional
-public class GtMasterDAO extends BaseDAO{
-             public List<GtMaster> getGtMaster(List<String> businessUnits, GtMasterRequestDTO req) {
+public class GtMasterDAO extends BaseDAO {
+
+    public List<GtMaster> getGtMaster(List<String> businessUnits, GtMasterRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtMaster.class);
 
@@ -262,21 +263,18 @@ public class GtMasterDAO extends BaseDAO{
         List<GtMaster> list = cr.list();
         return list;
     }
-    
+
     public GtMaster getGtMaster(List<String> businessUnits, String toolNum) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtMaster.class);
-       
+
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.like("toolNum", toolNum));
 
-    
         GtMaster gtMaster = (GtMaster) cr.uniqueResult();
         return gtMaster;
     }
-    
-    
-    
+
     public void saveOrUpdateGtMaster(GtMaster gtMaster, boolean isNewRecord) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
@@ -293,7 +291,7 @@ public class GtMasterDAO extends BaseDAO{
             GtMasterHist gtMasterHist = new GtMasterHist();
             PropertyHelper.copyProperties(gtMaster, gtMasterHist, excluded);
             session.save(gtMasterHist);
-            
+
             transaction.commit();
         } catch (Exception e) {
             if (transaction != null) {
@@ -304,6 +302,3 @@ public class GtMasterDAO extends BaseDAO{
         }
     }
 }
-
-    
-

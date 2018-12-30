@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtIndustrialSecClassDAO;
 
 import com.tiptech.tipqadatamodel.dao.GtIntervalDAO;
+import com.tiptech.tipqadatamodel.dao.GtInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterHistDAO;
@@ -115,6 +116,8 @@ import com.tiptech.tipqadatamodel.domain.GtFedSupplyClass;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
 import com.tiptech.tipqadatamodel.domain.GtIndustrialSecClass;
 import com.tiptech.tipqadatamodel.domain.GtInterval;
+import com.tiptech.tipqadatamodel.domain.GtInventory;
+import com.tiptech.tipqadatamodel.domain.GtInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
@@ -314,6 +317,7 @@ import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseListDTO;
 
 import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtInventoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterHistResponseDTO;
@@ -542,6 +546,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GtPreventMaintenanceDAO gtPreventMaintenanceDAO;
+            
+    @Autowired
+    private GtInventoryDAO gtInventoryDAO;
     
 
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
@@ -3055,4 +3062,58 @@ public class CommonCodeMaintService {
 
         return response;
     }
+
+     public GtInventoryResponseDTO getInventory(GtInventoryRequestDTO req) {
+        GtInventoryResponseDTO response = new GtInventoryResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtInventory> inventory = gtInventoryDAO.getInventory(businessUnits, req);
+        List<GtInventory> inventoryList = new ArrayList<GtInventory>();
+        for (GtInventory cc : inventory) {
+            GtInventory gtInventory = new GtInventory();
+
+            PropertyHelper.copyProperties(cc, gtInventory);
+
+            inventoryList.add(gtInventory);
+        }
+        response.setGtInventoryList(inventoryList);
+        return response;
+    }
+
+    public GtInventoryResponseDTO saveOrUpdateInventory(GtInventoryRequestDTO req) throws Exception {
+        GtInventoryResponseDTO response = new GtInventoryResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtInventory gtInventory = null;
+        gtInventory = gtInventoryDAO.getInventory(req.getItemNumber(), businessUnits);
+        GtInventory newgtInventory = new GtInventory();
+        if (req.isIsNew()) {
+            if (!isNull(gtInventory)) {
+                response.setMessage("DUPLICATE_COMM_CRIT_CODE");
+                return response;
+            }
+        } else if (!isNull(gtInventory)) {
+            BeanUtils.copyProperties(gtInventory, newgtInventory);
+        } else {
+            response.setMessage("CA_TYPE_NOT_FOUND");
+            return response;
+        }
+        String[] excluded = {"gtInventoryPk", "businessUnit", "RStatus", "whoModified"};
+        PropertyHelper.copyProperties(req, newgtInventory, excluded);
+        if (req.isIsNew()) {
+            newgtInventory.setBusinessUnit(req.getBusinessUnit());
+        }
+         newgtInventory.setRStatus("A");
+        //newgtInventory.setCritRev(newgtInventory.getCritRev() + 1);
+        //newGtCommCrit.setCritDate(UtilDAO.getDBCurrentDate());
+        newgtInventory.setWhoModified(userInfo.getLoginId());
+        /*if(req.isCaTypeCommentsUpdated()) {
+            gtCommCrit.setCommentsMtsn(memoService.saveMemo("CA", newCaTypeRecord.getBusinessUnit(), req.getCaTypeCommentsText(), newCaTypeRecord.getCommentsMtsn()));
+        }*/
+        gtInventoryDAO.saveOrUpdateInventory(newgtInventory, req.isIsNew());
+        gtInventory = gtInventoryDAO.getInventory(req.getItemNumber(), businessUnits);
+        response.setGtInventory(gtInventory);
+        return response;
+
+    }
 }
+
+
