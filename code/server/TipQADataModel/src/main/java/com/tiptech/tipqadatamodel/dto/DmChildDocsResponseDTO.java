@@ -45,10 +45,11 @@ private BigDecimal dmChildDocsPk;
         this.docRev = (String) element[9];
         this.dmStaus = (String) element[10];
         this.childDocRev1 = (String) element[11];
-        this.childDmStaus = (String) element[12];
-        this.fileName = (String) element[13];
-        this.dmrsn = (BigDecimal) element[14];
-        this.reasonModified = (String) element[15];
+        this.childTitile = (String) element[12];
+        this.childDmStaus = (String) element[13];
+        this.fileName = (String) element[14];
+        this.dmrsn = (BigDecimal) element[15];
+        this.reasonModified = (String) element[16];
 
     }
 
