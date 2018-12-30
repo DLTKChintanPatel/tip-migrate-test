@@ -740,7 +740,7 @@ public class DMDocumentDAO extends BaseDAO {
         return dmDocumentToKeyword;
     }
 
-    public Boolean deleteDmDocumentToKeyword(String keyword) {
+    public Boolean deleteDmDocumentToKeyword(String keyword,long dmsn) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
@@ -748,6 +748,7 @@ public class DMDocumentDAO extends BaseDAO {
                 + "WHERE KEYWORD = :KEYWORD");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("KEYWORD", keyword);
+         query.setParameter("DMSN", dmsn);
         query.executeUpdate();
         return true;
     }
@@ -834,9 +835,9 @@ public class DMDocumentDAO extends BaseDAO {
      public List<DmChildDocsResponseDTO> getDmChildDocsList(long dmsn, String BusinessUnit) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT chd.DM_CHILD_DOCS_PK,Chd.DMSN, CHD.CHILD_DMSN, CHD.OWNED_BY_PARENT, CHD.BUSINESS_UNIT,chd.Child_use_group, chd.Child_doc_rev,\n"
+        sql.append("SELECT chd.DM_CHILD_DOCS_PK,Chd.DMSN, CHD.CHILD_DMSN, CHD.OWNED_BY_PARENT, CHD.BUSINESS_UNIT,chd.Child_use_group,\n"
                 + "chd.DATE_MODIFIED, chd.WHO_MODIFIED, doc.doc_title AS PARENTTITLE, doc.doc_rev, doc.dm_status, \n"
-                + "d2.doc_rev as child_doc_rev, D2.doc_title AS CHILDTITLE ,D2.dm_status AS CHILDdmstatus, d2.Filename, d2.dmrsn\n"
+                + "d2.doc_rev as child_doc_rev, D2.doc_title AS CHILDTITLE ,D2.dm_status AS CHILDdmstatus, d2.Filename, d2.dmrsn,CHD.REASON_MODIFIED\n"
                 + "FROM DM_CHILD_DOCS chd, dm_document doc, dm_document d2\n"
                 + "WHERE chd.Dmsn = doc.Dmsn \n"
                 + "and chd.Business_unit = doc.Business_unit\n"
