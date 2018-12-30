@@ -17,7 +17,7 @@ public class DmChildDocsRequestDTO {
      private long dmsn;
      private String businessUnit;
      
-     private List<DmChildDocs> DmChildDocsList;
+     private List<DmChildDocs> dmChildDocsList;
 
     public long getDmsn() {
         return dmsn;
@@ -36,11 +36,11 @@ public class DmChildDocsRequestDTO {
     }
 
     public List<DmChildDocs> getDmChildDocsList() {
-        return DmChildDocsList;
+        return dmChildDocsList;
     }
 
-    public void setDmChildDocsList(List<DmChildDocs> DmChildDocsList) {
-        this.DmChildDocsList = DmChildDocsList;
+    public void setDmChildDocsList(List<DmChildDocs> dmChildDocsList) {
+        this.dmChildDocsList = dmChildDocsList;
     }
-     
+
 }

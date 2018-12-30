@@ -443,7 +443,7 @@ public class DMDocumentController {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
         try {
-            isDeleted = dMDocumentDAO.deleteDmDocumentToKeyword(request.getKeyword());
+            isDeleted = dMDocumentDAO.deleteDmDocumentToKeyword(request.getKeyword(),request.getDmsn());
             if (isDeleted) {
                 response.setSuccess(isDeleted);
                 response.setMessage("RECORD_DELETED");

@@ -569,6 +569,7 @@ public class DMDocumentService {
      public ResultDTO saveOrUpdateDmDocumentToKeyword(DmDocumentToKeywordRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
         String success = "";
+        boolean success1 = false;
         DmDocumentToKeyword dmDocumentToKeyword =null;
        
         for(DmDocumentToKeyword dmDocToKeyword:req.getDmDocumentToKeywordList()){
@@ -578,7 +579,7 @@ public class DMDocumentService {
             return response;
         } else {
             dmDocToKeyword.setDmsn(req.getDmsn());
-            dmDocumentDAO.saveOrUpdateDmDocumentToKeyword(dmDocToKeyword);
+           success1 = dmDocumentDAO.saveOrUpdateDmDocumentToKeyword(dmDocToKeyword);
             response.setMessage(success);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
