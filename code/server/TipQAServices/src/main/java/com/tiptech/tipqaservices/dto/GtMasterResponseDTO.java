@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -14,7 +15,8 @@ import java.util.Date;
  * @author SriHarsha
  */
 public class GtMasterResponseDTO extends BaseDTO {
-
+    
+    private GtMaster gtMaster;
     private String toolNum;
     private String stockRoom;
     private String gtype;
@@ -1756,4 +1758,13 @@ public class GtMasterResponseDTO extends BaseDTO {
         this.priority = priority;
     }
 
+    public GtMaster getGtMaster() {
+        return gtMaster;
+    }
+
+    public void setGtMaster(GtMaster gtMaster) {
+        this.gtMaster = gtMaster;
+    }
+    
+    
 }

@@ -15,6 +15,8 @@ import java.util.List;
 public class GtMasterHistResponseListDTO extends BaseDTO {
 
     private List<GtMasterHistResponseDTO> gtMasterHistList;
+    
+    
 
     /**
      * @return the gtMasterHistList

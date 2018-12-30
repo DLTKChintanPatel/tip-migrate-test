@@ -10,7 +10,9 @@ import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -914,11 +916,17 @@ public class GtTypeDOA extends BaseDAO {
         cr.add(Restrictions.eq("gtype", gtype));
         cr.add(Restrictions.eq("typeRev", typeRev));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
         GtTypeHist typehist = (GtTypeHist) cr.uniqueResult();
         return typehist;
     }
-    
+     public GtTypeHist getGtTypeHist(String gtype, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtType.class);
+        cr.add(Restrictions.eq("gtype", gtype));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtTypeHist typehist = (GtTypeHist) cr.uniqueResult();
+        return typehist;
+    }
     public GtType getGtType(String gtype, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtType.class);
@@ -941,10 +949,16 @@ public class GtTypeDOA extends BaseDAO {
             } else {
                 session.update(gtType);
             }
+             List<String> businessUnits = new ArrayList<>();
+            businessUnits.add(gtType.getBusinessUnit());
+            GtType gtTypenew = getGtType(gtType.getGtype(), businessUnits);
+            if (isNull(gtTypenew)) {
+                gtTypenew = new GtType();
+            }
                
             String[] excluded = {"gtTypePk"};
             GtTypeHist gtTypeHist = new GtTypeHist();
-            copyProperties(gtType, gtTypeHist);
+            copyProperties(gtType, gtTypeHist, excluded);
             session.save(gtTypeHist);
            
             tx.commit();

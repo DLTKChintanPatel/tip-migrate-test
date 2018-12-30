@@ -6,8 +6,10 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -16,6 +18,19 @@ import java.util.Date;
 public class GtTypeResponseDTO extends BaseDTO {
     
     private GtType gtType;
+    List<GtType> gtTypeList;
+    private GtTypeHist gtTypeHist;
+    List<GtTypeHist> gtTypeHistList;
+
+    public List<GtType> getGtTypeList() {
+        return gtTypeList;
+    }
+
+    public void setGtTypeList(List<GtType> gtTypeList) {
+        this.gtTypeList = gtTypeList;
+    }
+    
+       
 
     public GtType getGtType() {
         return gtType;
@@ -23,6 +38,22 @@ public class GtTypeResponseDTO extends BaseDTO {
 
     public void setGtType(GtType gtType) {
         this.gtType = gtType;
+    }
+
+    public GtTypeHist getGtTypeHist() {
+        return gtTypeHist;
+    }
+
+    public void setGtTypeHist(GtTypeHist gtTypeHist) {
+        this.gtTypeHist = gtTypeHist;
+    }
+
+    public List<GtTypeHist> getGtTypeHistList() {
+        return gtTypeHistList;
+    }
+
+    public void setGtTypeHistList(List<GtTypeHist> gtTypeHistList) {
+        this.gtTypeHistList = gtTypeHistList;
     }
     
     
