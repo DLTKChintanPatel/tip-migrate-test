@@ -1,4 +1,4 @@
-// LINT_TAG 4EBF7D3C1882EA15236C86D50DA5B6B1662B4D869B94FBC6B6AFB28FCDB5E7AC
+// LINT_TAG 59DB7DC7E49829137B32385D73297D0045F8AC2D5D23AAA34032A45043F8246E
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -79,7 +79,7 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
                 this.specificcalibrationdomain.clear();
                 /*
                 get the api key for calling the data ( gtSpecificCalibration )*/
-                this.specificcalibrationdomain.criteriaGridData = data.gtSpecificCalibration;
+                this.specificcalibrationdomain.criteriaGridData = data.gtCalCriteriaList;
                 for (let row of this.specificcalibrationdomain.criteriaGridData) {
                     row.isInstTextRevised = 'F';
                     row.isReviewTextRevised = 'F';

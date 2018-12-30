@@ -1,4 +1,4 @@
-// LINT_TAG E1334F208A78F1F3E660EF52BE64D2A3FF34AA3B44B6DE277232E2C413B10842
+// LINT_TAG AE24BD33CF9583F535F987C6CFA244A50AFFDBCFE0170C621C198E35B4217766
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -18,10 +18,16 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-
+        //this.critRecord.preloadQtyType=true;
         var self = this;
-        getValue=function(){
-            alert(this.TControle);
+        this.getValue=function(){
+            if(this.critRecord.TControl=="S")
+                this.preloadQtyType=false;
+            else 
+                this.preloadQtyType=true;
+        }
+        this.EnableDataCapture=function(){
+            alert(this.DataCapture)
         }
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificCalibrationDetail tip:logout" );
@@ -153,7 +159,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
 
     loadDataOnScreen () {
         let self = this;
-        this.dataLoading = true;
+        this.dataLoading = true;this.preloadQtyType=true;this.toleranceControlDisable = true;
+        this.measurementReqDisable=true;this.measurementShowDisable=true;
         this.critRecord = this.specificcalibrationdomain.modifiedCritRecord ? angular.copy( this.specificcalibrationdomain.modifiedCritRecord ) : angular.copy( this.specificcalibrationdomain.selectedListRow );
         if ( this.critRecord ) {
             this.critDate = this.frmtDateToDate( this.critRecord.critDate );
@@ -183,6 +190,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             this.updateHeaderInfo();
         }
         this.manageScreenAccess();
+        this.preloadQtyType=true;
         setTimeout( function () {
             self.dataLoading = false;
         }, 300 );
@@ -191,9 +199,10 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     manageScreenAccess () {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
+        //this.critRecord.preloadQtyType=true;
         this.specificcalibrationdomain.saveDataDisable = this.specificcalibrationdomain.modifiedCritRecord || this.isDataModified ? false : true;
         if ( this.specificcalibrationdomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
-            this.isScreenReadOnly = true;
+            this.isScreenReadOnly = true;this.preloadQtyType=true;
             $( '#instructionsMemo' ).attr( 'contenteditable', !this.isScreenReadOnly );
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
@@ -217,14 +226,20 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     }
 
     enableDisableMeasurmentReq () {
-        if ( this.critRecord.measurementType == "A" ) {
+        //if ( this.critRecord.measurementType == "A" ) {
+        if ( this.DataCapture == "A" ) {
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
+            this.measurementShowDisable=false;
             this.critRecord.measurementReq = "F";
             this.critRecord.allowAttributeSpecs = "F"
             this.emptyCharecteristicFields();
-        } else {
+        } else if(this.DataCapture=="V"){
             this.measurementReqDisable = false;
+            this.measurementShowDisable=true;
+            this.critRecord.measurementReq = "F";
+            this.critRecord.allowAttributeSpecs = "F"
+            this.toleranceControlDisable = true;
             if ( !this.dataLoading ) {
                 this.critRecord.measurementReq == "F";
             }
@@ -242,7 +257,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 this.critRecord.units2 = null;
             }
         } else {
-            this.toleranceControlDisable = true;
+            this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
@@ -541,7 +556,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
 
     updateDomainCritObjectOnTabChange () {
         if ( this.critRecord ) {
-            if ( this.isDataModified && !this.isScreenReadOnly ) {
+            //if ( this.isDataModified && !this.isScreenReadOnly ) {
+            if ( this.isDataModified) {
                 // this.assignBooleanFieldToStringProperty();
                 // this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
                 this.specificcalibrationdomain.modifiedCritRecord = this.critRecord;
@@ -568,7 +584,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     }
 
     dataChanged () {
-        if ( !this.dataLoading && !this.isScreenReadOnly ) {
+        //if ( !this.dataLoading && !this.isScreenReadOnly ) {
+        if ( !this.dataLoading ) {
             this.isDataModified = true;
             this.specificcalibrationdomain.saveDataDisable = false;
             this.specificcalibrationdomain.createNewDisable = true;
@@ -664,49 +681,56 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     }
 
     handleTolearenceTypeSelection () {
-        if ( this.critRecord.toleranceType == "T" ) {
+        //if ( this.critRecord.toleranceType == "T" ) {
+        if(this.Tolerance=="T"){
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = false;
-        } else if ( this.critRecord.toleranceType == "D" ) {
+        //} else if ( this.critRecord.toleranceType == "D" ) {
+        } else if ( this.Tolerance == "D" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
-        } else if ( this.critRecord.toleranceType == "B" ) {
+        //} else if ( this.critRecord.toleranceType == "B" ) {
+        } else if ( this.Tolerance == "B" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = false;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = false;
-        } else if ( this.critRecord.toleranceType == "U" ) {
+        //} else if ( this.critRecord.toleranceType == "U" ) {
+        } else if ( this.Tolerance == "U" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = false;
             this.negativeToleranceDisable = false;
             this.targetDisable = false;
-        } else if ( this.critRecord.toleranceType == "N" ) {
+        //} else if ( this.critRecord.toleranceType == "N" ) {
+        } else if ( this.Tolerance == "N" ) {
             this.specMinDisable = false;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
-        } else if ( this.critRecord.toleranceType == "X" ) {
+        //} else if ( this.critRecord.toleranceType == "X" ) {
+        } else if ( this.Tolerance == "X" ) {
             this.specMinDisable = true;
             this.specMaxDisable = false;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
-        } else if ( this.critRecord.toleranceType == "M" ) {
+        //} else if ( this.critRecord.toleranceType == "M" ) {
+        } else if ( this.Tolerance == "M" ) {
             this.specMinDisable = false;
             this.specMaxDisable = false;
             this.bilateralToleranceDisable = true;

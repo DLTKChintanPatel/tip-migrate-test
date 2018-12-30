@@ -1,4 +1,4 @@
-// LINT_TAG 632F6D2419E31090862EEFFBA7BCDB6B22939BBCB696CFE69CA4C5B1A5DA68CF
+// LINT_TAG DAC09C75ADD85FA48ADA91FF39A5AE4E26206545AA5F2BA23F7AB580A81E2667
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -82,6 +82,7 @@ import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
+import './codeMaintenance/defaultCalibration/defaultCalibration';
 import './codeMaintenance/sessionVariables/sessionVariables';
 import './codeMaintenance/procedureToCommonRelation/procedureToCommonRelation';
 import './codeMaintenance/programToNotificationRelation/programToNotificationRelation';
@@ -92,7 +93,7 @@ import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
 import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
 //import './codeMaintenance/assetFamily/assetFamily';
 //import './codeMaintenance/sessionVariables/sessionVariables';
-
+import './codeMaintenance/gtType/gtType';
 //import './codeMaintenance/assetStatus/assetStatus';
 //import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
 import DataService from '../common/dataservice/dataService';
@@ -200,7 +201,9 @@ export default angular.module( 'app.components', [
     'app.assetrepair',
     'app.gtpmschedule',
     'app.gtcertificationletter',
-    'app.gtcalibrationschedule'
+    'app.gtcalibrationschedule',
+    'app.defaultcalibration',
+    'app.gttype'
     ] )
     .controller( 'ComponentController', ComponentController );
 

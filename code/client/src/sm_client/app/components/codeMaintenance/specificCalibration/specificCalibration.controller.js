@@ -1,4 +1,4 @@
-// LINT_TAG D79C8121322C809D9FCB9F15024A819A93FF96A91417902EEE204BD602287FCA
+// LINT_TAG 609BE840E983742A3310F1B2D98EE7D253276E140955E298E06EFFD3F40BD64C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -255,7 +255,8 @@ class SpecificCalibrationController extends ComponentController {
             "isUpdating":           this.domain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings
         };
-        this.specificCalibrationService.saveSpecificCalibration( params ).then( data =>{
+        //this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
+        this.specificCalibrationService.SaveOrUpdateSpecificCalibration( this.domain.modifiedCritRecord ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.message ) {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {

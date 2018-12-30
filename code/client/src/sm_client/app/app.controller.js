@@ -1,4 +1,4 @@
-// LINT_TAG 54633371E6E2F5F09FA06989CDA277DE20A4C308E370D2F0D9AD557719145C7
+// LINT_TAG BEBD799459A866D9EA236C47311D9ED0080A2BFB814EDC1ED51B62F87E69A044
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2919,17 +2919,10 @@ class AppController extends ComponentController {
                                         "url": "app.commoncalibration.commoncalibrationquery",
                                         //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                     },
-                                    
                                     {
                                         "isVisible": true,
                                         "name": lang.DEFAULT_CALIBRATION_PM_CRITERIA,
-                                        "url": "",
-                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": true,
-                                        "name": lang.DEFAULT_CALIBRATION_PM_CRITERIA,
-                                        //"url": "app.commoncalibration.commoncalibrationquery",
+                                        "url": "app.defaultcalibration.defaultcalibrationdetail",
                                         //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                     },
                                     {
@@ -2967,7 +2960,7 @@ class AppController extends ComponentController {
                                                 "name": lang.GT_TYPE,
                                                 "url": "app.gttype.gttypelist",
                                                 "accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
-                                            },
+                                            }
                                         ]
                                     },
 

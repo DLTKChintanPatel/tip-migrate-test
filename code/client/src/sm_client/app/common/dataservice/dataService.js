@@ -1,4 +1,4 @@
-// LINT_TAG 5F5D793B3C9D3142E7435521BD495675C2A8D8E38641A739AA2F514E8C4D8010
+// LINT_TAG E0F0C65729571A21DFCA9A6CF1613855FB2107DE63D9AB54F23EAF8638488AFF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5027,8 +5027,28 @@ class DataService {
     getDmTypeToCatRelList(params) {
         return this.doPut("dm/getDmTypeToCatRelList", params);
     }
-   
-   
+    getSpecificCalibrationList(params) {
+        return this.doPut("cm/getSpecificCalibration", params);
+    }
+    SaveOrUpdateDefaultCalibration(params){
+        return this.doPut("cm/saveOrUpdateSpecificCalibration", params);
+    }
+    SaveOrUpdateSpecificCalibration(params) {
+        return this.doPut("cm/saveOrUpdateSpecificCalibration", params);
+    }
+
+    getData(params){
+        return this.doPut("cm/getCommonRelation",params)
+    }
+    getGTTypeList(params){
+        return this.doPut('cm/getGtType',params);
+    }
+    getLoginIdList(params) {
+        return this.doPut('find/getLoginIdList', params);
+    }
+    gtTypeHistoryList(params){
+        return this.doPut('cm/getGtTypeHist',params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
