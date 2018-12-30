@@ -14,7 +14,7 @@ import java.util.List;
 public class GDmCustomerRelRequestDTO {
     
     private long dmDocumentPk;
-    private List<GDmCustomerRel> gDmCustomerRelList;
+    private List<GDmCustomerRel> dmCustomerRelList;
 
     public long getDmDocumentPk() {
         return dmDocumentPk;
@@ -24,12 +24,12 @@ public class GDmCustomerRelRequestDTO {
         this.dmDocumentPk = dmDocumentPk;
     }
 
-    public List<GDmCustomerRel> getgDmCustomerRelList() {
-        return gDmCustomerRelList;
+    public List<GDmCustomerRel> getDmCustomerRelList() {
+        return dmCustomerRelList;
     }
 
-    public void setgDmCustomerRelList(List<GDmCustomerRel> gDmCustomerRelList) {
-        this.gDmCustomerRelList = gDmCustomerRelList;
+    public void setDmCustomerRelList(List<GDmCustomerRel> dmCustomerRelList) {
+        this.dmCustomerRelList = dmCustomerRelList;
     }
-    
+
 }

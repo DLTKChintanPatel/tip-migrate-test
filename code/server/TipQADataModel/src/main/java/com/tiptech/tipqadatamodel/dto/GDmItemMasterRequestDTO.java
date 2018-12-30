@@ -17,7 +17,7 @@ public class GDmItemMasterRequestDTO {
     
     private long dmsn;
     private String businessUnit;
-    private List<GDmItemMasterRel> GDmItemMasterRelList;
+    private List<GDmItemMasterRel> dmItemMasterRelList;
 
     public long getDmsn() {
         return dmsn;
@@ -30,17 +30,16 @@ public class GDmItemMasterRequestDTO {
     public String getBusinessUnit() {
         return businessUnit;
     }
-
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
 
-    public List<GDmItemMasterRel> getGDmItemMasterRelList() {
-        return GDmItemMasterRelList;
+    public List<GDmItemMasterRel> getDmItemMasterRelList() {
+        return dmItemMasterRelList;
     }
 
-    public void setGDmItemMasterRelList(List<GDmItemMasterRel> GDmItemMasterRelList) {
-        this.GDmItemMasterRelList = GDmItemMasterRelList;
+    public void setDmItemMasterRelList(List<GDmItemMasterRel> dmItemMasterRelList) {
+        this.dmItemMasterRelList = dmItemMasterRelList;
     }
-    
+
 }

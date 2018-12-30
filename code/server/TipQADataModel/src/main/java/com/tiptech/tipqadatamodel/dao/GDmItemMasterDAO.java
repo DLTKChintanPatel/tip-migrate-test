@@ -92,9 +92,9 @@ public class GDmItemMasterDAO {
                 + "ITEM.PART_GROUP, ITEM.PART_BUYER, ITEM.PART_PLANNER, ITEM.COMM_REF_NUM\n"
                 + "FROM G_DM_ITEM_MASTER_REL R, G_ITEM_MASTER ITEM\n"
                 + "WHERE (R.PART_NUMBER = ITEM.PART_NUMBER)\n"
-                + "AND ITEM.BUSINESS_UNIT IN (:BU, :PBU)\n"
+//                + "AND ITEM.BUSINESS_UNIT IN (:BU, :PBU)\n"
                 + "AND R.DMSN = :DMSN\n"
-                + "AND R.BUSINESS_UNIT IN (:BU, :PBU)\n"
+                //+ "AND R.BUSINESS_UNIT IN (:BU, :PBU)\n"
                 + "ORDER BY R.PART_NUMBER ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -108,5 +108,19 @@ public class GDmItemMasterDAO {
             result.add(record);
         }
         return result;
+    }
+    
+     public Boolean deleteGDmItemMastersRel(GDmItemMasterRel req) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_DM_ITEM_MASTER_REL \n"
+                + "WHERE PART_NUMBER = :PART_NUMBER AND BUSINESS_UNIT = :BUSINESS_UNIT  AND DMSN = :DMSN ");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("PART_NUMBER", req.getPartNumber());
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        query.setParameter("DMSN", req.getDmsn());
+        query.executeUpdate();
+        return true;
     }
 }

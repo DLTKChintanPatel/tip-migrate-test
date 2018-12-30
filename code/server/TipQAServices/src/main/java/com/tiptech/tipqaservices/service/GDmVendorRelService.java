@@ -36,7 +36,7 @@ public class GDmVendorRelService {
         String success = "";
         GDmVendorRel gDmVendorRel = null;
 
-        for (GDmVendorRel gDmVendorRelObj : req.getGDmVendorRelList()) {
+        for (GDmVendorRel gDmVendorRelObj : req.getDmVendorRelList()) {
             gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(req.getDmsn(), gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getSiteCode(), gDmVendorRelObj.getBusinessUnit());
             if (gDmVendorRel != null && gDmVendorRelObj.getGDmVendorRelPk() == 0) {
                 response.setMessage("DUPLICATE_SUPPLIER");
@@ -52,12 +52,12 @@ public class GDmVendorRelService {
         return response;
     }
 
-    public ResultDTO deleteGDmVendorRel(GDmVendorRelationRequestDTO req) throws Exception {
+    public ResultDTO deleteGDmVendorRel(GDmVendorRel req) throws Exception {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
-        GDmVendorRel gDmVendorRel = new GDmVendorRel();
-        PropertyHelper.copyProperties(req, gDmVendorRel);
-        isDeleted = gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel);
+        //GDmVendorRel gDmVendorRel = new GDmVendorRel();
+        //PropertyHelper.copyProperties(req, gDmVendorRel);
+        isDeleted = gDmVendorRelDAO.deleteGDmVendorsRel(req);
         if (isDeleted) {
             response.setSuccess(isDeleted);
             response.setMessage("RECORD_DELETED");

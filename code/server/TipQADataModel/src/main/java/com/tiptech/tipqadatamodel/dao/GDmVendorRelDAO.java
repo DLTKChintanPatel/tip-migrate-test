@@ -95,7 +95,7 @@ public class GDmVendorRelDAO {
     public List<GDmVendorRelationRequestDTO> getGDmVendorRelList(String businessUnit, long dmsn) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT GDMV.G_DM_VENDOR_REL_PK,GDMV.DMSN,GDMV.SUPPLIER,GDMV.SITE_CODE ,GDMV.BUSINESS_UNIT,GDMV.WHO_MODIFIED,GDMV.DATE_MODIFIED,GDMV.DMSN_BUSINESS_UNIT,GV.VName,GV.SR_CATEGORY,GV.V_TYPE  FROM G_DM_VENDOR_REL GDMV,G_VENDOR GV WHERE GDMV.SUPPLIER=GV.VNumber AND GDMV.DMSN=:DMSN AND GDMV.DMSN_BUSINESS_UNIT=:DMSN_BUSINESS_UNIT ");
+        sql.append("SELECT DISTINCT GDMV.G_DM_VENDOR_REL_PK,GDMV.DMSN,GDMV.SUPPLIER,GDMV.SITE_CODE ,GDMV.BUSINESS_UNIT,GDMV.WHO_MODIFIED,GDMV.DATE_MODIFIED,GDMV.DMSN_BUSINESS_UNIT,GV.V_NAME,GV.SR_CATEGORY,GV.V_TYPE  FROM G_DM_VENDOR_REL GDMV,G_VENDOR GV WHERE GDMV.SUPPLIER=GV.V_NUMBER AND GDMV.DMSN=:DMSN AND GDMV.DMSN_BUSINESS_UNIT=:DMSN_BUSINESS_UNIT ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -108,5 +108,21 @@ public class GDmVendorRelDAO {
             result.add(record);
         }
         return result;
+    }
+    
+    
+    public Boolean deleteGDmVendorsRel(GDmVendorRel req) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_DM_VENDOR_REL \n"
+                + "WHERE SUPPLIER = :SUPPLIER AND SITE_CODE = :SITE_CODE AND BUSINESS_UNIT = :BUSINESS_UNIT  AND DMSN = :DMSN ");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("SUPPLIER", req.getSupplier());
+        query.setParameter("SITE_CODE", req.getSiteCode());
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        query.setParameter("DMSN", req.getDmsn());
+        query.executeUpdate();
+        return true;
     }
 }
