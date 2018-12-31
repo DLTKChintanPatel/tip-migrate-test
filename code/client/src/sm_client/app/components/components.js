@@ -100,7 +100,7 @@ import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
-
+import './codeMaintenance/documentManagement/documentManagement';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 import keyword from './codeMaintenance/keyword/keyword';
 import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
@@ -203,7 +203,8 @@ export default angular.module( 'app.components', [
     'app.gtcertificationletter',
     'app.gtcalibrationschedule',
     'app.defaultcalibration',
-    'app.gttype'
+    'app.gttype',
+    'app.documentmanagement',
     ] )
     .controller( 'ComponentController', ComponentController );
 
