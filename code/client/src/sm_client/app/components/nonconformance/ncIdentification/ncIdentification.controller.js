@@ -1,4 +1,4 @@
-// LINT_TAG 3AC211ED31BDE05C82786128F3D4DA84BE7F6394ED0CC45CABE252EE01BBA6E7
+// LINT_TAG 84A294EDB6CDC7A488B1C0925FAB84645693914E39E573C5D57C94166C974138
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -3537,6 +3537,28 @@ class NcIdentificationController extends NonconformanceController {
         angular.element('#receiverQuery').modal('hide');
         if (!this.addNewReceiversFlag) {
             this.ncRecord.ncRecNum = selectedRow.receiverNum;
+            this.ncRecord.ncLotQty = selectedRow.lotQty;
+            if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty == 1) {
+                /** TODO This logic should be generic whenever the lot quantity is set to 1.
+                 * In that case we should also name nonconfirming qty field to readonly.
+                 * This is based on WR-MISC-JMW-3001.02 */
+                this.ncRecord.ncQtyNc = 1;
+            }
+            this.ncRecord.ncPn = selectedRow.partNumber;
+            this.ncRecord.ncPnRev = selectedRow.partRevision;
+            this.ncRecord.ncLn = selectedRow.lineNumber;
+            this.ncRecord.ncPo = selectedRow.poNumber.toUpperCase();
+            this.ncRecord.releaseNum = selectedRow.releaseNum;
+            this.ncRecord.ncProject = selectedRow.wdsProject;
+            this.ncRecord.ncCommodity = selectedRow.commRefNum;
+            this.ncRecord.ncSupplier = selectedRow.supplier;
+            this.ncRecord.siteCode = selectedRow.siteCode;
+            this.ncRecord.ncModelNumber = selectedRow.modelNumber;
+            this.ncRecord.ncPartCriticality = selectedRow.partCriticalityCode;
+            this.ncRecord.ncBuyer = selectedRow.partBuyer;
+            this.ncRecord.planner = selectedRow.planner;
+            this.ncRecord.ncPnDesc = selectedRow.partDesc;
+            this.ncRecord.customerNumber = selectedRow.customerNumber;
             this.dataModified();
         } else {
             this.addNewAssociatedReceivers(selectedRow);
