@@ -427,7 +427,7 @@ public class DMDocumentController {
         ResultDTO response = new ResultDTO();
         try {
              if (request != null) {
-            response = dmDocumentService.saveOrUpdateDmDocumentToKeyword(request);
+            //response = dmDocumentService.saveOrUpdateDmDocumentToKeyword(request);
              }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

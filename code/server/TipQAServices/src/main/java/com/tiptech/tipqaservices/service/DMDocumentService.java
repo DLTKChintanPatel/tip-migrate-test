@@ -8,12 +8,14 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
@@ -23,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
@@ -116,6 +119,9 @@ public class DMDocumentService {
      
     @Autowired
     private GTaskPlanTemplateService gTaskPlanTemplateService;
+    
+    @Autowired
+    DMCategoryDAO dMCategoryDAO;
 
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -566,7 +572,7 @@ public class DMDocumentService {
         return response;
     }
      
-     public ResultDTO saveOrUpdateDmDocumentToKeyword(DmDocumentToKeywordRequestDTO req) throws Exception, Throwable {
+     public ResultDTO saveOrUpdateDmDocumentToKeyword(DmDocumentManagementRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
         String success = "";
         boolean success1 = false;
@@ -593,11 +599,15 @@ public class DMDocumentService {
         DmDocument dmDocument = null;
         DmDocument dmDocument1 = new DmDocument();
         DmDcoumentManagementResponseDTO dmDocument4 = new DmDcoumentManagementResponseDTO();
-        if(req.getDmsn()>0){
-        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(),req.getDmDocumentPk());
+       // if(req.getDmsn()>0){
+        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(),req.getDmDocumentPk(),req.getDmTypeCode(),req.getFilename());
+       // }
+        if(!StringHelper.isNullorEmpty(req.getProject())|| !StringHelper.isNullorEmpty(req.getContract())||!StringHelper.isNullorEmpty(req.getPriorityRating())){
+            return dmDocument4 = getValidationMsg(req);
         }
         if (dmDocument != null && req.getDmDocumentPk() == 0) {
-            response.setMessage("DUPLICATE_DM_DOCUMNET");
+            //response.setMessage("DUPLICATE_DM_DOCUMNET");
+            dmDocument4.setMessage("DUPLICATE_DM_DOCUMNET");
         } else {
            
             if (req.getDmDocumentPk() == 0) {
@@ -605,6 +615,11 @@ public class DMDocumentService {
                 dmDocument1.setDmsn(dmDocumentDAO.getNextDmsn(req.getBusinessUnit()));
                 dmDocument1.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(), new Long(0)));
                dmDocument1 = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument1);
+               if(req.getDmDocumentToKeywordList().size()>0){
+                   req.setDmsn(dmDocument1.getDmsn());
+                   saveOrUpdateDmDocumentToKeyword(req);
+                   dmDocument1.setDmDocumentToKeywordList(req.getDmDocumentToKeywordList());
+               }
                dmDocument4.setDmDocument(dmDocument1);
             } else {
                 DmDocument dmDocument2 = new DmDocument();
@@ -612,6 +627,10 @@ public class DMDocumentService {
                   dmDocument2.setRevision(dmDocument.getRevision()+1);
                 dmDocument2.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(), dmDocument.getEvalMtsn()));
                 dmDocument1 = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument2);
+                 if(req.getDmDocumentToKeywordList().size()>0){
+                   saveOrUpdateDmDocumentToKeyword(req);
+                   dmDocument1.setDmDocumentToKeywordList(req.getDmDocumentToKeywordList());
+               }
                 dmDocument4.setDmDocument(dmDocument1);
             }
             
@@ -642,6 +661,38 @@ public class DMDocumentService {
             }
         }
         return response;
+    }
+      
+     public DmDcoumentManagementResponseDTO getValidationMsg(DmDocumentManagementRequestDTO req) {
+        DmDcoumentManagementResponseDTO dmDocument = new DmDcoumentManagementResponseDTO();
+        dmDocument.setDmDocument(null);
+        if (!StringHelper.isNullorEmpty(req.getProject())) {
+            GContract gContract = dmDocumentDAO.getContract(null, req.getProject(), null);
+            if (gContract == null) {
+                dmDocument.setMessage("PROJECT_IS_NOT_VALID");
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getContract())) {
+            GContract gContract = dmDocumentDAO.getContract(req.getContract(), null, null);
+            if (gContract == null) {
+                dmDocument.setMessage("CONTRACT_IS_NOT_VALID");
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getPriorityRating())) {
+            GContract gContract = dmDocumentDAO.getContract(null, null, req.getPriorityRating());
+            if (gContract == null) {
+                dmDocument.setMessage("PRIORTY_RATING_IS_NOT_VALID");
+            }
+        }
+        
+        if (!StringHelper.isNullorEmpty(req.getDmCategory())) {
+            DmCategory dmCategory = dMCategoryDAO.dmCategoryCheck(req.getDmCategory());
+            if (dmCategory == null) {
+                dmDocument.setMessage("DMCATEGORY_IS_NOT VALID");
+            }
+        }
+        return dmDocument;
+
     }
 
 }

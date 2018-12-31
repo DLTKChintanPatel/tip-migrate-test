@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
@@ -58,7 +59,7 @@ public class DMDocumentDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-
+    
     public List<DmDocumentResultDTO> getDmDocumentList ( String businessUnit, String supplier, String siteCode ) {
         StringBuilder sql = new StringBuilder( 1024 );
         sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
@@ -774,7 +775,7 @@ public class DMDocumentDAO extends BaseDAO {
     }
     
     
-     public DmDocument getDmDocument(String businessUnit, long dmsn,long dmDocumentPk ) {
+     public DmDocument getDmDocument(String businessUnit, long dmsn,long dmDocumentPk ,String dmType,String fileNme ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(DmDocument.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
@@ -783,6 +784,12 @@ public class DMDocumentDAO extends BaseDAO {
         }
         if (dmDocumentPk > 0) {
            ca.add(Restrictions.eq("dmDocumentPk", dmDocumentPk));
+        }
+         if (!StringHelper.isNullorEmpty(dmType)) {
+            ca.add(Restrictions.eq("dmTypeCode", dmType));
+        }
+          if (!StringHelper.isNullorEmpty(fileNme)) {
+            ca.add(Restrictions.eq("filename", fileNme));
         }
         DmDocument dmDocument = (DmDocument) ca.uniqueResult();
         return dmDocument;
@@ -864,5 +871,21 @@ public class DMDocumentDAO extends BaseDAO {
         }
         return result;
     }
-
+     
+    public GContract getContract(String aContract, String project, String priortyRating) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GContract.class);
+        if (!StringHelper.isNullorEmpty(aContract)) {
+            cr.add(Restrictions.eq("contract", aContract));
+        }
+        if (!StringHelper.isNullorEmpty(project)) {
+            cr.add(Restrictions.eq("project", project));
+        }
+        if (!StringHelper.isNullorEmpty(priortyRating)) {
+            cr.add(Restrictions.eq("priorityRating", priortyRating));
+        }
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GContract gContract = (GContract) cr.uniqueResult();
+        return gContract;
+    }
 }
