@@ -8,9 +8,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.GDmCustomerRelDAO;
 import com.tiptech.tipqadatamodel.domain.GDmCustomerRel;
 import com.tiptech.tipqadatamodel.domain.GDmCustomerRelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GDmCustomerRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -36,7 +34,7 @@ public class GDmCustomerRelService {
         String success = "";
         GDmCustomerRel gDmCustomerRel = null;
 
-        for (GDmCustomerRel gDmCustomerRelObj : req.getgDmCustomerRelList()) {
+        for (GDmCustomerRel gDmCustomerRelObj : req.getDmCustomerRelList()) {
             gDmCustomerRel = gDmCustomerRelDAO.getGDmCustomerRel(req.getDmDocumentPk(), gDmCustomerRelObj.getSiteId(), gDmCustomerRelObj.getBusinessUnit());
             if (gDmCustomerRel != null && gDmCustomerRelObj.getGDmCustomerRelPk() == 0) {
                 response.setMessage("DUPLICATE_SUPPLIER");
@@ -52,12 +50,12 @@ public class GDmCustomerRelService {
         return response;
     }
 
-    public ResultDTO deleteGDmCustomerRel(GDmCustomerRelResponseDTO req) throws Exception {
+    public ResultDTO deleteGDmCustomerRel(GDmCustomerRel req) throws Exception {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
-        GDmCustomerRel gDmCustomerRel = new GDmCustomerRel();
-        PropertyHelper.copyProperties(req, gDmCustomerRel); // todo need to remove few varibales for copying orginal bean
-        isDeleted = gDmCustomerRelDAO.deleteGDmCustomerRel(gDmCustomerRel);
+        //GDmCustomerRel gDmCustomerRel = new GDmCustomerRel();
+        //PropertyHelper.copyProperties(req, gDmCustomerRel); // todo need to remove few varibales for copying orginal bean
+        isDeleted = gDmCustomerRelDAO.deleteGDmCustomersRel(req);
         if (isDeleted) {
             response.setSuccess(isDeleted);
             response.setMessage("RECORD_DELETED");
