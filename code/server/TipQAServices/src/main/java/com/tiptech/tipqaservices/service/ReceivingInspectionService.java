@@ -1,4 +1,4 @@
-// LINT_TAG D00EF96A13BA321FB7A29C463FD1DCDB8FC72E72A532E42741723F3F3565F507
+// LINT_TAG 9C8A2BD5B13BE13B3A4FBCC9AADC9D80C7A5E91990DD7A56D5785D4CF42CE200
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -154,6 +154,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 
 @Service(value = "ReceivingInspectionService")
@@ -1881,8 +1882,10 @@ public class ReceivingInspectionService {
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
+        List<RICriteriaRecordDTO> result = req.getRiCriteriaRecords();
+        response.setRiCriteriaRecords(result);
         List<RICriteriaRecordDTO> data = req.getRiCriteriaRecords();
-        List<RICriteriaRecordDTO> critData = new ArrayList<>();
+        
         Set<String> processed = new HashSet<>();
 
         // process list, criteria at a time, generally just one
@@ -1895,14 +1898,19 @@ public class ReceivingInspectionService {
 
             while(first != null) {
                 first = null;
+                List<RICriteriaRecordDTO> critData = new ArrayList<>();
+                // find unprocessed and pull the set for the next unprocessed
                 for(RICriteriaRecordDTO item : data) {
-                    if(processed.contains(item.getCritCode())) {
+                    if("X".equals(item.getCritType())) {
+                        continue;
+                    }
+                    if(processed.contains(item.getCritCode() + ":" + item.getCritSn())) {
                         continue;
                     }
 
                     first = (first == null ? item : first);
 
-                    if(StringUtils.equals(first.getCritCode(), item.getCritCode())) {
+                    if(StringUtils.equals(first.getCritCode(), item.getCritCode()) && TipUtils.longEqual(first.getCritSn(), item.getCritSn())) {
                         critData.add(item);
                     }
                 }
@@ -1910,7 +1918,7 @@ public class ReceivingInspectionService {
                     break;
                 }
 
-                processed.add(first.getCritCode());
+                processed.add(first.getCritCode() + ":" + first.getCritSn());
 
                 // validate list
                 String message = "";
@@ -2127,7 +2135,14 @@ public class ReceivingInspectionService {
                         riNumResult.setDateModified(now);
                         receivingDAO.saveRiNumResult(session, riNumResult);
                     }
-
+                    
+                    rec.setRevisionDate(riResult.getRevisionDate());
+                    rec.setLoginId(riResult.getLoginId());
+                    rec.setResultMtsn(riResult.getResultMtsn());
+                    rec.setResultAttachmentGrp(riResult.getResultAttachmentGrp());
+                    
+                    rec.setRiNumResultPk(riNumResult.getRiNumResultPk());
+                    rec.setNumCritType(riNumResult.getCritType());
                 }
             }
             tx.commit();
@@ -2138,6 +2153,7 @@ public class ReceivingInspectionService {
             throw (e);
         }
         //
+        response.setRiCriteriaRecords(result);
         return response;
     }
 
@@ -3852,19 +3868,21 @@ public class ReceivingInspectionService {
             response.setMessage("RI_TRANSACT_NOT_FOUND");
             return response;
         }
-        if(req.getSplitAmount().compareTo(sourceTransact.getQtySn()) >= 0) {
+        
+        BigDecimal splitQty = req.getSplitAmount().setScale(4, RoundingMode.HALF_UP);
+        if(splitQty.compareTo(sourceTransact.getQtySn()) >= 0) {
             response.setMessage("TRACEABLE_SPLIT_ERR");
             return response;
         }
-
-        BigDecimal newSourceValue = sourceTransact.getQtySn().subtract(req.getSplitAmount());
+        
+        BigDecimal newSourceValue = sourceTransact.getQtySn().subtract(splitQty);
 
         RiTransact newTransact = new RiTransact();
         String[] ignore = {"riTransactPk", "riTransactSn", "qtySn", "revision", "dateTransact", "riNcsn"};
 
         PropertyHelper.copyProperties(sourceTransact, newTransact, ignore);
         newTransact.setRevision(1L);
-        newTransact.setQtySn(req.getSplitAmount());
+        newTransact.setQtySn(splitQty);
         newTransact.setDateTransact(dateUtils.getCurrentDBDate());
 
         riTransactDAO.saveRiTransact(session, newTransact);

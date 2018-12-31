@@ -1,4 +1,4 @@
-// LINT_TAG 61112A06C105B13B479D5352EE94AF35F29433770CA4950858C1147FA82956C7
+// LINT_TAG E68A44CDE7743655E77B5CE4FB0E2CDD45B7CFBFF7409E26A620280E68CDAFD9
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -6,29 +6,19 @@ import java.util.Date;
 
 public class RICriteriaRecordDTO {
 
+    //Following properties are taken from RI_RESULT table, need to verify if thats correct or not
+    
     private String critCode;
-    private String critDesc;
     private String planCode;
     private String inspectionLevel;
     private BigDecimal aql;
     private BigDecimal sampleSize;
     private String defectLocation;
-    private String classification;
-    private String measurementReq;
     private String skillLevel;
-    private String componentPartNumber;
-    private String referenceLocation;
-    private String whoModified;
     private Date revisionDate;
     private Long critSn;
     private Long critRev;
-    private long instMtsn;
-    private long attachmentGrp;
-    private long attachmentGrpTemplate;
-    private long attachmentGrpViewable;
     private long riResultPk;
-
-    //TODO: Following properties are taken from RI_RESULT table, need to verify if thats correct or not
     private String faiComplete;
     private String currentLevel;
     private BigDecimal passQty;
@@ -37,17 +27,18 @@ public class RICriteriaRecordDTO {
     private String critType;
     private String operationStatus;
     private String originatingBusinessUnit; // from criteria businessUnit
-    private BigDecimal childNcsn; // confused as Nc Number
-    private BigDecimal rejectQty; // confused: as "C"
+    private BigDecimal childNcsn; // label as Nc Number
+    private BigDecimal rejectQty; // label: as "C"
     private Long resultMtsn;
     private String resultText;
     private long resultAttachmentGrp;
     private String loginId; // ri_result
     private String faiResultTrace;
     
+    // misc tables
     private String componentPartDesc; // gItemMaster
     private String ncStatus; // from nonconform via childNcsn
-
+    
     // fields added to list from ri_num_result
     private String serialNum;
     private String piece;
@@ -60,6 +51,16 @@ public class RICriteriaRecordDTO {
     private String numCritType;
 
     // fields added to list from criteria
+    private String critDesc;
+    private String classification;
+    private String measurementReq;
+    private String componentPartNumber;
+    private String referenceLocation;
+    private String whoModified;
+    private long instMtsn;
+    private long attachmentGrp;
+    private long attachmentGrpTemplate;
+    private long attachmentGrpViewable;
     private BigDecimal specMin;
     private BigDecimal target;
     private BigDecimal specMax;
