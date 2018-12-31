@@ -1,4 +1,4 @@
-// LINT_TAG 9C8A2BD5B13BE13B3A4FBCC9AADC9D80C7A5E91990DD7A56D5785D4CF42CE200
+// LINT_TAG 22459FFFCA1D7CF0D54CE8F86AC42B28944A420231A66CEECC419658DDF6DA52
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.RiCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
+import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
@@ -70,6 +71,7 @@ import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.RiClauseDTO;
 import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
@@ -155,6 +157,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 
 @Service(value = "ReceivingInspectionService")
@@ -240,6 +243,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private RiMasterDAO riMasterDAO;
+    
+    @Autowired
+    private RiPoLineItemDAO riPoLineItemDAO;
 
     @Autowired
     private RiSetupDAO riSetupDAO;
@@ -3896,6 +3902,28 @@ public class ReceivingInspectionService {
 
         response.setTransactList(list);
 
+        return response;
+    }
+    
+    @Transactional
+    public RIPurchaseDetailResponseDTO getPurchaseDetail(RICriteriaAuxRequestDTO req) {
+        RIPurchaseDetailResponseDTO response = new RIPurchaseDetailResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+        
+        List<RiClauseDTO> clauseList = receivingDAO.getClauseList(session, req.getRisn(), req.getBusinessUnit());
+        response.setClauseList(clauseList);
+        
+        RiPoLineItem lineItem = null;
+        if(riRecord.getPoNumber() != null && riRecord.getLineNumber() != null && riRecord.getReleaseNum() != null) {
+            lineItem = riPoLineItemDAO.getLineItem(session, riRecord.getReleaseNum(), riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getLineNumber());
+        }
+        if(lineItem != null){
+            response.setRiPoLineItem(lineItem);
+        }
+        
         return response;
     }
 }

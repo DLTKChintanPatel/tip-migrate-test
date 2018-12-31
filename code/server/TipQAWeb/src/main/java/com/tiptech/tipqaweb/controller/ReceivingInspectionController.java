@@ -1,4 +1,4 @@
-// LINT_TAG 23000DA8B8DB0FD112B81FF72B8FA341E6429BEA7EE7ACB9958A1064ED2C7399
+// LINT_TAG 532C2429EB3C1335EAEB6D3BC3FE013B87F3109BCB1BB4A9DFD79B423EC083B9
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
 import com.tiptech.tipqaservices.dto.RINonTraceableResultsResponseDTO;
+import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
 import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
@@ -565,6 +566,24 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RITransactListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getPurchasingDetail", method = RequestMethod.PUT)
+    public RIPurchaseDetailResponseDTO getPurchaseDetail(@RequestBody RICriteriaAuxRequestDTO req) {
+        RIPurchaseDetailResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getPurchaseDetail(req);
+            } else if(req == null) {
+                response = new RIPurchaseDetailResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RIPurchaseDetailResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

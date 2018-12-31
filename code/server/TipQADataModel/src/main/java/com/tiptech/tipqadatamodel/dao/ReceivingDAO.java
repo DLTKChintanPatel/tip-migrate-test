@@ -1,4 +1,4 @@
-// LINT_TAG 493CE2481615D763F7E74CB1F994F80791E22A9E4D1796CE4E737A7FE0CA0CE5
+// LINT_TAG 9FC50A0FCDED2210593CBE9CEB6C04A66FD4396C582B88403ACE86CE959533D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.RICriteriaRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.RiClauseDTO;
 import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
@@ -2503,4 +2504,51 @@ public class ReceivingDAO extends BaseDAO {
 
         return response;
     }
+    
+    public List<RiClauseDTO> getClauseList(Session session, Long risn, String businessUnit) {
+        List<RiClauseDTO> response = new ArrayList<>();
+        
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT RRC.RISN, \n");
+        sql.append("    RRC.BUSINESS_UNIT, \n");
+        sql.append("    RRC.CLAUSE_CODE, \n");
+        sql.append("    GC.CLAUSE_DESC, \n");
+        sql.append("    RRC.CLAUSE_MTSN, \n");
+        sql.append("    RRC.ATTACHMENT_GRP, \n");  // 5
+        sql.append("    RRC.ORIG_BUSINESS_UNIT, \n");
+        sql.append("    RI_RECEIVER_CLAUSE_PK \n");
+        sql.append("FROM RI_RECEIVER_CLAUSE RRC \n");
+        sql.append("INNER JOIN G_CLAUSE_CODE GC ON GC.CLAUSE_CODE = RRC.CLAUSE_CODE AND GC.BUSINESS_UNIT = RRC.ORIG_BUSINESS_UNIT \n");
+        sql.append("WHERE RRC.RISN = :risn \n");
+        sql.append("AND RRC.BUSINESS_UNIT = :busUnit");
+        
+        logger.debug(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("risn", risn);
+        query.setParameter("busUnit", businessUnit);
+        
+        List<Object[]> results = query.list();
+        if(results != null) {
+            for(Object[] item : results) {
+                RiClauseDTO dto = new RiClauseDTO();
+                
+                dto.setRisn(((BigDecimal)item[0]).longValue());
+                dto.setBusinessUnit((String)item[1]);
+                dto.setClauseCode((String)item[2]);
+                dto.setClauseDesc((String)item[3]);
+                if(item[4] != null){
+                    dto.setClauseMtsn(((BigDecimal)item[4]).longValue());
+                }
+                dto.setAttachmentGrp(((BigDecimal)item[5]).longValue());
+                dto.setOrigBusinessUnit((String)item[6]);
+                dto.setRiReceiverClausePk(((BigDecimal)item[7]).longValue());
+                
+                response.add(dto);
+            }
+        }
+        
+        return response;
+    }
+    
 }
