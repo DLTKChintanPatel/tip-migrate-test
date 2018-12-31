@@ -888,4 +888,16 @@ public class DMDocumentDAO extends BaseDAO {
         GContract gContract = (GContract) cr.uniqueResult();
         return gContract;
     }
+    
+    public List<DmDocumentHist> getDmDocumentHistoryList ( String businessUnit, long dmsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmDocumentHist.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmsn", dmsn ) );
+        List<DmDocumentHist> resList = (List<DmDocumentHist>) ca.list();
+        if ( resList == null ) {
+            resList = new ArrayList<>();
+        }
+        return resList;
+    }
 }

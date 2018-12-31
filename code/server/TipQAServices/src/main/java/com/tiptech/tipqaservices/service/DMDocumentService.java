@@ -42,7 +42,6 @@ import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmDocumentToKeywordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
@@ -688,7 +687,7 @@ public class DMDocumentService {
         if (!StringHelper.isNullorEmpty(req.getDmCategory())) {
             DmCategory dmCategory = dMCategoryDAO.dmCategoryCheck(req.getDmCategory());
             if (dmCategory == null) {
-                dmDocument.setMessage("DMCATEGORY_IS_NOT VALID");
+                dmDocument.setMessage("DMCATEGORY_IS_NOT_VALID");
             }
         }
         return dmDocument;
