@@ -5049,6 +5049,9 @@ class DataService {
     gtTypeHistoryList(params){
         return this.doPut('cm/getGtTypeHist',params);
     }
+    saveOrUpdateDmDocument(params) {
+        return this.doPut("dm/saveOrUpdateDmDocument", params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
