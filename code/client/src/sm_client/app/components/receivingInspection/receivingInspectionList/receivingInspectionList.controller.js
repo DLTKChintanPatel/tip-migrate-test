@@ -1,4 +1,4 @@
-// LINT_TAG 38B9DEE718F9304A9CB6C8134ACCB97E1DFA764CADC4BEF4054A5AF4FA37E62F
+// LINT_TAG 1384E114603E0179A8326682E847106D13B8C3CF353E60304C7B27532D80547D
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -74,7 +74,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 self.domain.clear();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DevExpress.data.DataSource({
-                    store: self.domain.receivingInspectionListData.slice(),
+                    store: self.domain.receivingInspectionListData,
                     paginate: false
                 });
             }

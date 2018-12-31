@@ -1,4 +1,4 @@
-// LINT_TAG 86A80558E2F7AA633A7645536FA3BCCEAD69145AE4A94D9328EA04811DB5D2DC
+// LINT_TAG BAA1111F0FEEA84936002B034B5EB68FA503147246C01AA9B552CBDE6A7FB61E
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -22,27 +22,95 @@ class TraceableResultController extends RIResultController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.Timeout = $timeout;
+        
         this.RITraceableResultGridContainer = this.enums.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
         this.RITraceableResultGenericName = this.enums.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME;
+        this.RITraceableResultGridConfig = this.getListGridConfig(this);
+
         this.riFaiCompleteGridContainer = this.enums.RI_FAI_COMPLETE_SERIAL_GRID_CONTAINER;
+        
         this.traceGridContainer = this.enums.RI_FAI_COMP_TRACE_GRID_CONTAINER;
         this.assignGridContainer = this.enums.RI_FAI_COMP_ASSIGNED__GRID_CONTAINER;
-
+        
         let self = this;
         this.getAttachmentSettings();
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', function (event, arg) {
+            self.loadGridData(self);
         });
-        this.loadGridData();
+        this.loadGridData(this);
     }
 
-    loadGridData() {
-        this.domain.RITraceableResultData = this.domain.modifiedRiIdentRec ? this.domain.modifiedRiIdentRec.transactList : [];
-        this.domain.RITraceableResultData = this.domain.RITraceableResultData ? this.domain.RITraceableResultData : [];
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.RITraceableResultData.slice(),
+    loadGridData(self) {
+        self.domain.RITraceableResultData = self.domain.modifiedRiIdentRec ? self.domain.modifiedRiIdentRec.transactList : [];
+        self.domain.RITraceableResultData = self.domain.RITraceableResultData ? self.domain.RITraceableResultData : [];
+        self.mapSource = new DevExpress.data.DataSource({
+            store: self.domain.RITraceableResultData,
             paginate: false
         });
-        this.RITraceableResultGridConfig = this.getListGridConfig(this);
+        self.setQtyColumn(self, 1);
+    }
+
+    setQtyColumn(self, loop) {
+        let dataGrid = getGridInstance(self.RITraceableResultGridContainer);
+        if (!dataGrid && loop < 40){
+            this.Timeout(() => { this.setQtyColumn(self, ++loop);}, 100);
+        } else{
+            $log.info("dataGrid: ", dataGrid);
+            if(dataGrid){ 
+                if (self.domain.currentSelectedRI && self.domain.currentSelectedRI.isSerialized == 'T') {
+                    dataGrid.columnOption("qtySn", "visible", "false");
+                    $log.info("qtySn visible to false");
+                } else {
+                    dataGrid.columnOption("qtySn", "visible", "true");
+                    $log.info("qtySn visible to true");
+                }
+                dataGrid.repaint();
+            }
+        }
+    }
+
+    canSplit() {
+        if (this.domain.currentRITraceableResultRecord && this.domain.currentRITraceableResultRecord.action == 'O' && this.domain.currentRITraceableResultRecord.qtySn > 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    openSplit() {
+        this.splitQty = "";
+        angular.element("#riTraceableSplitModal").modal('show');
+    }
+
+    doSplit() {
+        // validate
+        if (this.splitQty >= this.domain.currentRITraceableResultRecord.qtySn) {
+            let msg = this.vari[0].TRACEABLE_SPLIT_ERR;
+            msg = msg.replace("%1%", this.domain.currentRITraceableResultRecord.qtySn);
+            this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
+        angular.element("#riTraceableSplitModal").modal('hide');
+        if (this.splitQty == 0) {
+            return;
+        }
+        let params = {};
+        params.risn = this.domain.currentSelectedRI.risn;
+        params.businessUnit = this.userData.businessUnit;
+        params.sourceTransact = this.domain.currentRITraceableResultRecord;
+        params.splitAmount = this.splitQty;
+        this.traceableResultService.splitRiTransact(params).then(data => {
+            $log.info("splitRiTransact result: ", data);
+            if (data.message) {
+                let msg = this.getVariMessage(data.message);
+                msg = msg.replace("%1%", this.domain.currentRITraceableResultRecord.qtySn);
+                this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.RITraceableResultData = data.transactList;
+            }
+        });
     }
 
     changeSelectedRow() {
@@ -55,6 +123,7 @@ class TraceableResultController extends RIResultController {
         gridConfig.columns = self.traceableResultService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.repaintChangesOnly = true;
         gridConfig.export = {
             enabled: true
         };
@@ -70,7 +139,7 @@ class TraceableResultController extends RIResultController {
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.RITraceableResultGridContainer);
-
+            
             if (this.domain.RITraceableResultData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);

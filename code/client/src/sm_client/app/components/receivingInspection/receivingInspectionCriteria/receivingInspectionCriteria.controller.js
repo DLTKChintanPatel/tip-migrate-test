@@ -1,4 +1,4 @@
-// LINT_TAG FA95B89BF505A969C381628994099D274347185916A2E488FC59B6914F71E2F1
+// LINT_TAG 36A39E78AD03B5DFCC843593652E7BAD7D470BC04DD79B2DE770BD5437A76E86
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -800,23 +800,25 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         }
 
         return this.receivingInspectionCriteriaService.riInspectionSave(saveInspectionRowRequestDTO).then(result => {
+            $log.info("riInspectionSave result", result);
             saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             if(result.message){
                 this.saveFunction = this.saveMultiRow;
                 this.handleSaveCriteriaValidation(result.message, rowData);
                 return;
-            }
-            if (rowData) {
-                if (angular.isArray(result.riCriteriaRecords)) {
-                    for (let i = 0; i < rowData.length; i++) {
-                        angular.merge(rowData[i], result.riCriteriaRecords[i]);
-                        angular.merge(rowData[i], saveChecks); //Reset criteria save state.
+            } else {
+                if (rowData) {
+                    if (angular.isArray(result.riCriteriaRecords)) {
+                        for (let i = 0; i < rowData.length; i++) {
+                            angular.merge(rowData[i], result.riCriteriaRecords[i]);
+                            angular.merge(rowData[i], saveChecks); //Reset criteria save state.
+                        }
+                        this.domain.actualCriteriaGridData = angular.copy(this.domain.RICriteriaListData);
                     }
-                    this.domain.actualCriteriaGridData = angular.copy(this.domain.RICriteriaListData);
                 }
+                this.domain.setFlagChange(false);
+                this.resetSaveChecks();
             }
-            this.domain.setFlagChange(false);
-            this.resetSaveChecks();
         });
     }
 
@@ -1611,70 +1613,61 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     handleSaveCriteriaValidation(message, rowData) {
-        return new Promise((resolve, reject) => {
-            let errors;
-            let isJson = true;
-            let self = this;
-            try {
-                errors = JSON.parse(message);
-            } catch (e) {
-                isJson = false;
-            }
-            if (message.indexOf("exception") >= 0 || !isJson) {
-                if (this.vari[0][message]) {
-                    this.warningMessage = this.vari[0][message];
+        let errors;
+        let isJson = true;
+        let self = this;
+        try {
+            errors = JSON.parse(message);
+        } catch (e) {
+            isJson = false;
+        }
+        if (message.indexOf("exception") >= 0 || !isJson) {
+            let msg = this.getVariMessage(message);
+            this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.validData = true;
+            this.domain.savedDataConfirmMsgs = [];
+            this.userAcceptedWarnings = [];
+
+            let str = "";
+            let errorMsg = "";
+            let ekey = "";
+            let dkey = "";
+
+            Object.keys(errors).forEach(key => {
+                let valType = errors[key][0];
+                if (valType == 'V' || valType == 'N') {
+                    self.validData = false;
+                    ekey = errors[key][1];
+                    str = self.getVariMessage(ekey);
+                    dkey = key;
+                    errorMsg += (str.replace("%1%", self.getVariMessage(dkey)) + '\n');
                 } else {
-                    this.warningMessage = message;
+                    ekey = errors[key][1];
+                    let pair = [key, ekey];
+                    self.domain.savedDataConfirmMsgs.push(pair);
                 }
+            });
+
+            if (!this.validData) {
+                // If there are Errors, user cannot continue.
+                this.domain.savedDataConfirmMsgs = [];
+                this.warningMessage = errorMsg;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                         reject(response);
                     }
                 });
             } else {
-                this.validData = true;
-                this.domain.savedDataConfirmMsgs = [];
-                this.userAcceptedWarnings = [];
-
-                let str = "";
-                let errorMsg = "";
-                let ekey = "";
-                let dkey = "";
-
-                Object.keys(errors).forEach(key => {
-                    let valType = errors[key][0];
-                    if (valType == 'V' || valType == 'N') {
-                        self.validData = false;
-                        ekey = errors[key][1];
-                        str = self.vari[0][ekey];
-                        dkey = key;
-                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
-                    } else {
-                        ekey = errors[key][1];
-                        let pair = [key, ekey];
-                        self.domain.savedDataConfirmMsgs.push(pair);
-                    }
-                });
-
-                if (!this.validData) {
-                    // If there are Errors, user cannot continue.
-                    this.domain.savedDataConfirmMsgs = [];
-                    this.warningMessage = errorMsg;
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                            reject(response);
-                        }
-                    });
+                // If there are Warnings, user must accept them to continue
+                if (this.domain.savedDataConfirmMsgs != []) {
+                    this.showNextCriteriaWarningMessage(rowData).then(res => resolve(res).catch(err => reject(err)));
                 } else {
-                    // If there are Warnings, user must accept them to continue
-                    if (this.domain.savedDataConfirmMsgs != []) {
-                        this.showNextCriteriaWarningMessage(rowData).then(res => resolve(res).catch(err => reject(err)));
-                    } else {
-                        resolve();
-                    }
+                    resolve();
                 }
             }
-        });
+        }
+        
     }
 
     showNextCriteriaWarningMessage(rowData) {

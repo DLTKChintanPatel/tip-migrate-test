@@ -1,4 +1,4 @@
-// LINT_TAG A802372ABD2A8AED31B426C0558F4B180101EEB4AF83896DAFB39FF6511E92AB
+// LINT_TAG 30011E4A268508CB3D6D90337664E1883E57A160F32F1E75FC76EA18C50646E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5105,6 +5105,10 @@ class DataService {
 
     riSaveRiFirstArticle(params) {
         return this.doPut("ri/saveRiFirstArticle", params);
+    }
+
+    splitRiTransact(params) {
+        return this.doPut("ri/splitRiTransact", params);
     }
 
     listSpcSubgroups(params) {

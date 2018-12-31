@@ -1,9 +1,13 @@
-// LINT_TAG E632E7C43558E415BBBC93A1BDF524FB852A61DC55DB460D00652461D331090B
+// LINT_TAG 941A7757BEF61A900248CE42610A003BB61FA9DC1047CBBE91AD6CF80FD012D9
 'use strict';
 
 class TraceableResultService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    splitRiTransact(params) {
+        return this.dataService.splitRiTransact(params).then(result => result.data);
     }
 
     getListGridColumns(lang) {
@@ -19,6 +23,11 @@ class TraceableResultService {
                 caption: lang.SERIAL_NUMBER
             },
             {
+                name: 'qtySn',
+                alignment: 'center',
+                dataField: 'qtySn',
+                caption: lang.QUANTITY
+            },{
                 alignment: 'center',
                 dataField: 'lotCode',
                 caption: lang.LOT_CODE
