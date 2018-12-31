@@ -1638,7 +1638,7 @@ class AppController extends ComponentController {
             "keyId": 2,
             "menuHeading": lang.DOCUMENT_MANAGEMENT,
             "markedFavorite": false,
-            "url": "#",//TODO: need to update
+            "url": "app.documentmanagement.dmlist",//TODO: need to update
             "isAMIAccess": true,//TODO: need to update
             "parentID": 1,
             "checkBoxVisible": true
@@ -2352,7 +2352,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true,//TODO: need to update
                                         "name": lang.DOCUMENT_MANAGEMENT,
-                                        "url": "#"//TODO: need to update
+                                        "url": "app.documentmanagement.dmlist"//TODO: need to update
                                     },
                                     {
                                         "isVisible": true,
