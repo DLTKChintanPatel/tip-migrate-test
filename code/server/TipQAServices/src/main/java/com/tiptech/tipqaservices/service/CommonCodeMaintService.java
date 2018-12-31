@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.dao.GtToolClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolLimitationsDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.GtTypeHistDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -132,6 +133,7 @@ import com.tiptech.tipqadatamodel.domain.GtToolClass;
 import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.GtToolLimitations;
+import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
@@ -223,6 +225,7 @@ import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
@@ -341,6 +344,8 @@ import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolFamilyResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolFamilyResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtToolUseResponseDTO;
+import com.tiptech.tipqaservices.dto.GtToolUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
@@ -549,6 +554,9 @@ public class CommonCodeMaintService {
             
     @Autowired
     private GtInventoryDAO gtInventoryDAO;
+    
+    @Autowired
+    private GtToolUseDAO gtToolUseDAO;
     
 
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
@@ -3114,6 +3122,48 @@ public class CommonCodeMaintService {
         return response;
 
     }
+    
+        public GtToolUseResponseListDTO getInTransactions(GtToolUseRequestDTO req) {
+        GtToolUseResponseListDTO response = new GtToolUseResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtToolUse> tooluse = gtToolUseDAO.getInTransactions(businessUnits, req);
+        List<GtToolUseResponseDTO>  tooluseList = new ArrayList<GtToolUseResponseDTO>();
+        for (GtToolUse tu : tooluse) {
+            GtToolUseResponseDTO gtToolUseResponseDTO = new GtToolUseResponseDTO();
+
+            PropertyHelper.copyProperties(tu, gtToolUseResponseDTO);
+
+            tooluseList.add(gtToolUseResponseDTO);
+        }
+        response.setGtToolUseList(tooluseList);
+        return response;
+    }
+        
+    public GtToolUseResponseDTO saveOrUpdateInTransactions(GtToolUseRequestDTO req) throws Exception {
+       GtToolUseResponseDTO response = new GtToolUseResponseDTO();
+       GtToolUse gtToolUse=new GtToolUse();
+       List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtToolUse = gtToolUseDAO.getInTransactions(req.getToolNum(), businessUnits);
+       if (gtToolUse != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_GT_TOOL_USE");
+        }    
+        else {
+            PropertyHelper.copyProperties(req, gtToolUse);
+           if(req.isIsNew()){
+            
+                   
+                    gtToolUseDAO.saveOrUpdateInTransactions(gtToolUse, req.isIsNew());
+           }
+           else{
+               gtToolUseDAO.saveOrUpdateInTransactions(gtToolUse, req.isIsNew());
+           }
+        }
+                PropertyHelper.copyProperties(gtToolUse, response);
+            
+        return response;
+        
+}
+    
 }
 
 
