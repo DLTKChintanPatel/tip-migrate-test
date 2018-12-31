@@ -95,8 +95,8 @@ class DMTypeController extends ComponentController {
             else if (data.data.message == "DUPLICATE_DMTYPE_CODE_IN_HIST") {
                 this.warningYesNoMessage = this.vari[0].DUPLICATE_DMTYPE_CODE_IN_HIST;
                 angular.element("#warningMessYesNo").modal("show")
-                this.typeHist = data.data.dmTypeHist;
-                this.domain.dmType.typeRev = this.typeHist.typeRev;
+                // this.typeHist = data.data.dmTypeHist;
+                // this.domain.dmType.typeRev = this.typeHist.typeRev;
                 this.clickWarningYes = this.setHistoryToData;
                 this.clickWarningNo = this.saveData;
             }
@@ -106,17 +106,17 @@ class DMTypeController extends ComponentController {
                 this.preventWarningMessageClickOk = null
             }
             else {
-                if (data.data) {
+                if (data.data.dmType) {
                     this.useHistory = false
-                    this.domain.dmType = data.data;
+                    this.domain.dmType = data.data.dmType;
                     // this.domain.dmType.isCommentRevised = "F";
                     // this.domain.dmType.isAttachmentModified = "F";
                     // this.domain.dmType.commentText ="";
                     this.domain.originalDMType = angular.copy(this.domain.dmType);
                     if (!this.newDMType) {
-                        this.domain.dmTypeListGridData[this.domain.currentRecordIndex] = data.data;
+                        this.domain.dmTypeListGridData[this.domain.currentRecordIndex] = data.data.dmType;
                     } else {
-                        this.domain.dmTypeListGridData.push(data.data);
+                        this.domain.dmTypeListGridData.push(data.data.dmType);
                         this.domain.currentRecordIndex = this.domain.dmTypeListGridData.length - 1;
                     }
                     this.domain.createNewDisable = false;
@@ -151,7 +151,7 @@ class DMTypeController extends ComponentController {
         // this.ncscope.$broadcast('DELETE_NC_TYPE');
         let params =angular.copy(this.domain.dmType);
         this.dataService.deleteDmType(params).then(data => {
-            if (data.data.message) {
+            if (!data.data.success) {
                 if (data.data.message == "NC_TYPE_NOT_FOUND") {
 
 
@@ -249,7 +249,25 @@ class DMTypeController extends ComponentController {
 
     setHistoryToData() {
         this.useHistory = true;
-        this.saveData();
+        // this.saveData();
+        let params = {
+            businessUnit: this.domain.dmType.businessUnit,
+            dmType: this.domain.dmType.dmTypeCode,
+            getDmTypeFromHist:true
+        }
+        this.dataService.getDmTypeHistoryList(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.message
+                angular.element("#warningMess").modal("show");
+            } else {
+                this.domain.dmType = data.data.dmTypeHistList ? data.data.dmTypeHistList[0] : [];
+                this.domain.dmType.revision = this.domain.dmType.revision+1;
+                delete this.domain.dmType.dmTypeHistPk;
+                this.domain.createNewDisable = false;
+                this.domain.deleteDisable = false;
+                this.domain.saveDataDisable = true;
+            }
+        });
     }
 
     isDMTypeModuleViewOnly() {

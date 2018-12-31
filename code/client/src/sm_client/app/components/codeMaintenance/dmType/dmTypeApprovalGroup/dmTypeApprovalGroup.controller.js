@@ -38,21 +38,21 @@ class dmTypeApprovalGroupController extends dmTypeController {
             self.newRecIndex = 0;
             self.isGridDataModified = false;
             self.loadGridData(self.domain.dmType);
-        } );
+        });
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.selectedRelationIndex = 0;
             self.newRecIndex = 0;
             self.isGridDataModified = false;
             self.loadGridData(self.domain.dmType);
-        } );
+        });
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.selectedRelationIndex = 0;
             self.newRecIndex = 0;
             self.isGridDataModified = false;
             self.loadGridData(self.domain.dmType);
-        } );
+        });
         
 
         this.loadGridData();
@@ -436,13 +436,6 @@ class dmTypeApprovalGroupController extends dmTypeController {
          openLoginIdFindForm(this, false);
     }
 
-    // approvalGroupClickOk(apprGroup){
-    //     if(apprGroup){
-    //         this.gridDataKey.approvalGroup = apprGroup;
-    //         this.gridDataKey.isEdited = "T";
-    //         this.dataChangedInGrid()
-    //     }
-    // }
     
     loginIdFindFormGridClickOK(data) {
         let exist = false;

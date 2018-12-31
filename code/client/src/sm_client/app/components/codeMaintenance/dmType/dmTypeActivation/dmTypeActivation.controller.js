@@ -5,7 +5,7 @@ import DmTypeController from '../dmType.controller'
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class DmTypeActivationController extends DmTypeController {
-	constructor(dmTypeActivationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $location, $timeout){
+    constructor(dmTypeActivationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $location, $timeout) {
         super('dmTypeActivation', dataService, dmtypedomain, dmTypeActivationService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -16,40 +16,40 @@ class DmTypeActivationController extends DmTypeController {
         this.vari = this.dataService.returnLanguage();
         this.frequencyNumberStatus = true;
         //this.manageScreenAccess();
-        this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
+        this.frequencyTypeList = ["", "D", "W", "M", "Y"];
         let self = this;
 
-        $scope.$on( 'LANGUAGE_READY', function () {
+        $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-        } );
+        });
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on('RECORD_CHANGED', function (event, arg) {
             self.manageScreenAccess();
-        } );
+        });
 
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+        $scope.$on('CANCEL_DATA', function (event, arg) {
             self.manageScreenAccess();
-        } );
+        });
 
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        $scope.$on('SAVE_DATA', function (event, arg) {
             self.manageScreenAccess();
-        } );
+        });
 
-        $scope.$on( 'tip:logout', () => {
-            $log.info( "dmTypeIntegration tip:logout" );
-            self.removeOrAddListeners( false );
-            var doLogout = self.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
+        $scope.$on('tip:logout', () => {
+            $log.info("dmTypeIntegration tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
-            if ( doLogout ) {
-                self.logout( true );
+            if (doLogout) {
+                self.logout(true);
             } else {
                 self.springlogout();
             }
-        } );
+        });
 
-        this.loadData(); 
+        this.loadData();
     }
     lookupAssignedTo() {
         $log.info("lookupAssignedTo");
@@ -61,9 +61,9 @@ class DmTypeActivationController extends DmTypeController {
         this.domain.dmType.autoAssignDocOwner = rows[0].loginId;
     }
 
-    loadData(){
-        if(this.domain.ncType){
-            this.revDate = this.dateToFrmtDate(this.domain.ncType.revDate);
+    loadData() {
+        if (this.domain.dmType) {
+            this.domain.dmType.revisionDate = this.dateToFrmtDate(this.domain.dmType.revisionDate);
         }
     }
 
@@ -76,12 +76,14 @@ class DmTypeActivationController extends DmTypeController {
     }
 
 
-    // manageScreenAccess(){
-    //     this.screenIsViewOnly= false;
-    //     if(this.isNcTypeModuleViewOnly()){
-    //         this.screenIsViewOnly = true;
-    //     }
-    // }
+    manageScreenAccess() {
+        this.screenIsViewOnly = this.domain.screenIsViewOnly;
+        this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        if (this.userData.businessUnit != this.domain.dmType.businessUnit) {
+            this.screenIsViewOnly = true;
+            this.gridCanEdit = !this.screenIsViewOnly
+        }
+    }
 }
 
 

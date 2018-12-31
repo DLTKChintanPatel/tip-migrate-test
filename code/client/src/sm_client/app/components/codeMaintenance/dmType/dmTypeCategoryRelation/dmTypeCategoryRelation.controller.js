@@ -512,7 +512,7 @@ class dmCategoryController extends dmTypeController {
         if (!exist) {
             if (selectedRows != null && selectedRows[0] != null) {
                 this.categoryDmTypeList[this.selectedRelationIndex].dmCategory = selectedRows[0].dmCategory;
-                this.categoryDmTypeList[this.selectedRelationIndex].dmCategoryDesc = selectedRows[0].dmCategoryDesc;
+                this.categoryDmTypeList[this.selectedRelationIndex].categoryDesc = selectedRows[0].dmCategoryDesc;
             }
         }
         console.log(JSON.stringify(selectedRows));

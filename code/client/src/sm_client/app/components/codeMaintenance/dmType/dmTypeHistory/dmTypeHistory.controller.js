@@ -6,13 +6,13 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class ncTypeSetupHistoryController extends ncTypeSetupController {
-    constructor(dmTypeApprovalGroupService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout) {
-        super('ncTypeSetupHistory', dataService, dmtypedomain, dmTypeApprovalGroupService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dmTypeHistoryService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout) {
+        super('ncTypeSetupHistory', dataService, dmtypedomain, dmTypeHistoryService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = dmtypedomain;
-        this.dmTypeApprovalGroupService = dmTypeApprovalGroupService;
+        this.dmTypeHistoryService = dmTypeHistoryService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
@@ -79,7 +79,7 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
     getHistoryGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.dmTypeApprovalGroupService.getDMTypeHistoryListGridColumns(this.vari[0]);
+        gridConfig.columns = this.dmTypeHistoryService.getDMTypeHistoryListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

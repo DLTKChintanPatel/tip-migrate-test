@@ -4,15 +4,6 @@ import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
 
 class DmTypeIntegrationController extends DmTypeController {
-	// constructor(dataService, $state, dmtypedomain, $stateParams, $q, $scope, $location, $timeout) {
-    //     super("dmTypeIntegration", dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout);
-	// 	let self = this;
-    //     this.scope = $scope;
-    //     this.location = $location;
-    //     this.$state = $state;
-    //     this.domain = dmtypedomain;
-    //     this.parentScope = $scope.$parent.$parent;
-		//this.dmTypeService = dmTypeService;
     constructor(dmTypeIntegrationModuleService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout){
         super('dmTypeIntegrationModule', dataService, dmtypedomain, dmTypeIntegrationModuleService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
@@ -45,12 +36,14 @@ class DmTypeIntegrationController extends DmTypeController {
         } );
     }
 
-    // manageScreenAccess(){
-    //     this.screenIsViewOnly= false;
-    //     if(this.isNcTypeModuleViewOnly()){
-    //         this.screenIsViewOnly = true;
-    //     }
-    // }
+        manageScreenAccess(){
+            this.screenIsViewOnly = this.domain.screenIsViewOnly;
+            this.gridCanEdit = !this.isScreenReadOnlyGrid;
+            if(this.userData.businessUnit != this.domain.dmType.businessUnit){
+                this.screenIsViewOnly = true;
+                this.gridCanEdit = !this.screenIsViewOnly
+            }
+        }
 
     useSerialFromSnEdit(val){
         this.domain.setEditedNcType('useSerialFromSn', val);
@@ -58,7 +51,7 @@ class DmTypeIntegrationController extends DmTypeController {
             this.domain.setNcTypeAndEditedType('forceSerialUse', 'F');
         }
     }
-    allowConfigUpdateRrEdit(val){
+    allowConfigUpdateRrEdit(val) {
         this.domain.setEditedNcType('allowConfigUpdateRr', this.domain.ncType.allowConfigUpdateRR);
         if(val == 'F'){
             this.domain.setNcTypeAndEditedType('allowConfigUpdateNew', 'F');
@@ -77,9 +70,9 @@ class DmTypeIntegrationController extends DmTypeController {
         }
     }
 
-    enablePartCostEvaluationEdit(val){
+    enablePartCostEvaluationEdit(val) {
         this.domain.setEditedNcType('enablePartCostEvaluation', val);
-        if(val == 'F'){
+        if(val == 'F') {
             this.enablePartCostEvaluationFalseExtend();
         }
     }

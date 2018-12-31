@@ -34,13 +34,22 @@ class dmTypeValidationController extends dmTypeController {
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.manageScreenAccess();
-        } );
+        });
     }
 
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isDMTypeModuleViewOnly()){
+    // manageScreenAccess() {
+    //     this.screenIsViewOnly= false;
+    //     if(this.isDMTypeModuleViewOnly()){
+    //         this.screenIsViewOnly = true;
+    //     }
+    // }
+
+    manageScreenAccess() {
+        this.screenIsViewOnly = this.domain.screenIsViewOnly;
+        this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        if(this.userData.businessUnit != this.domain.dmType.businessUnit){
             this.screenIsViewOnly = true;
+            this.gridCanEdit = !this.screenIsViewOnly
         }
     }
 
@@ -69,6 +78,10 @@ class dmTypeValidationController extends dmTypeController {
                 break;
         }
         return doLogout;
+    }
+
+    activateSprEdit(val){
+        this.domain.setEditedNcType('activateSpr', val);
     }
 }
 

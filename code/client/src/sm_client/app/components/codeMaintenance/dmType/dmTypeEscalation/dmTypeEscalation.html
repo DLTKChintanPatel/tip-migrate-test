@@ -16,8 +16,8 @@
                                             <label>{{vm.vari[0].WE}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escNotifyWe" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" ng-change="vm.domain.setEditedDMType('escNotifyWe', vm.domain.dmType.escNotifyWe);" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escNotifyWe"  />
                                         </div>
                                     </div>
                                 </div>
@@ -29,8 +29,8 @@
                                             <label>{{vm.vari[0].WA}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escNotifyWa" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" ng-change="vm.domain.setEditedDMType('escNotifyWa', vm.domain.dmType.escNotifyWa);" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escNotifyWa"  />
                                         </div>
                                     </div>
                                 </div>
@@ -43,8 +43,8 @@
                                             <label>{{vm.vari[0].WR}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escNotifyWr" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" ng-change="vm.domain.setEditedDMType('escNotifyWr', vm.domain.dmType.escNotifyWr);" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escNotifyWr"  />
                                         </div>
                                     </div>
                                 </div>
@@ -56,8 +56,8 @@
                                             <label>{{vm.vari[0].REL}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escNotifyRel" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" ng-change="vm.domain.setEditedDMType('escNotifyRel', vm.domain.dmType.escNotifyRel);" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escNotifyRel"  />
                                         </div>
                                     </div>
                                 </div>
@@ -78,8 +78,8 @@
                                             <label>{{vm.vari[0].WE}} <span>*</span> </label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escOverdueWe" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" ng-change="vm.domain.setEditedDMType('escOverdueWe', vm.domain.dmType.escOverdueWe);" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escOverdueWe"  />
                                         </div>
                                     </div>
                                 </div>
@@ -91,8 +91,8 @@
                                             <label>{{vm.vari[0].WA}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escOverdueWa" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" ng-change="vm.domain.setEditedDMType('escOverdueWa', vm.domain.dmType.escOverdueWa);" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escOverdueWa"  />
                                         </div>
                                     </div>
                                 </div>
@@ -104,8 +104,8 @@
                                             <label>{{vm.vari[0].WR}} <span>*</span> </label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escOverdueWr" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" ng-change="vm.domain.setEditedDMType('escOverdueWr', vm.domain.dmType.escOverdueWr);" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escOverdueWr"  />
                                         </div>
                                     </div>
                                 </div>
@@ -117,8 +117,8 @@
                                             <label>{{vm.vari[0].REL}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                                <input type="number" class="form-control" min="1" max="3" onkeypress="return (event.charCode == 1 || event.charCode == 0 || event.charCode == 3) ? null : event.charCode > 1 && event.charCode <= 3" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escOverdueRel" ng-change="vm.dataModified()" />
+                                                <input type="number" class="form-control" ng-change="vm.domain.setEditedDMType('escOverdueRel', vm.domain.dmType.escOverdueRel);" ng-disabled="vm.screenIsViewOnly"
+                                                ng-model="vm.domain.dmType.escOverdueRel"  />
                                         </div>
                                     </div>
                                 </div>
@@ -141,9 +141,9 @@
                                 <label>{{vm.vari[0].REL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                    ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.activateApp == 'F'" ng-model="vm.domain.dmType.escNotifyWa"
-                                    ng-change="vm.dataModified()" />
+                                <input type="number" class="form-control" 
+                                    ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.activateApp == 'F'" ng-model="vm.domain.dmType.escNotifyWa" 
+                                    ng-change="vm.domain.setEditedDMType('escNotifyWa', vm.domain.dmType.escNotifyWa);" />
                             </div>
                         </div>
                     </div>
@@ -162,9 +162,9 @@
                                 <label>{{vm.vari[0].REL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
+                                <input type="number" class="form-control" min="1" 
                                     ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.activateApp == 'F'" ng-model="vm.domain.dmType.escOverdueWa"
-                                    ng-change="vm.dataModified()" />
+                                     ng-change="vm.domain.setEditedDMType('escOverdueWa', vm.domain.dmType.escOverdueWa);" />
                             </div>
                         </div>
                     </div>

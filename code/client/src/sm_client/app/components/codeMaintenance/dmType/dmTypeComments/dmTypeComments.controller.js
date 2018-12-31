@@ -45,10 +45,19 @@ class dmTypeCommentsController extends dmTypeController {
     }
 
     
+    // manageScreenAccess(){
+    //     this.screenIsViewOnly= false;
+    //     if(this.isDMTypeModuleViewOnly()){
+    //         this.screenIsViewOnly = true;
+    //     }
+    // }
+
     manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isDMTypeModuleViewOnly()){
+        this.screenIsViewOnly = this.domain.screenIsViewOnly;
+        this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        if(this.userData.businessUnit != this.domain.dmType.businessUnit){
             this.screenIsViewOnly = true;
+            this.gridCanEdit = !this.screenIsViewOnly
         }
     }
 
