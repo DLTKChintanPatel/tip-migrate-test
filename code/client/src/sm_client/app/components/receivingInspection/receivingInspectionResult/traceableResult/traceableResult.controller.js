@@ -1,4 +1,4 @@
-// LINT_TAG BAA1111F0FEEA84936002B034B5EB68FA503147246C01AA9B552CBDE6A7FB61E
+// LINT_TAG 7A3B663FF7D2348FA9B9571F5C161AB16D1C38A4E167AC10D627DCEC5FC97E10
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -35,13 +35,23 @@ class TraceableResultController extends RIResultController {
         
         let self = this;
         this.getAttachmentSettings();
-        $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', function (event, arg) {
+        $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
+            if (!this.isTraceControlled()) {
+                this.$state.go('app.receivinginspection.nontraceableresult');
+            }
             self.loadGridData(self);
         });
+
         this.loadGridData(this);
     }
 
+    cancelChanges() {
+        this.domain.currentRITraceableResultRecord = {};
+        this.domain.currentRITraceableResultIndex = 0;
+    }
+
     loadGridData(self) {
+        if(!self) self = this;
         self.domain.RITraceableResultData = self.domain.modifiedRiIdentRec ? self.domain.modifiedRiIdentRec.transactList : [];
         self.domain.RITraceableResultData = self.domain.RITraceableResultData ? self.domain.RITraceableResultData : [];
         self.mapSource = new DevExpress.data.DataSource({
@@ -340,18 +350,26 @@ class TraceableResultController extends RIResultController {
         let selectedRows = dataGrid.getSelectedRowsData();
         let qty = selectedRows[0].qtySn;
         this.decrementQtyBasedOnAction(selectedRows[0].action, qty);
-        selectedRows[0].action = 'O';
+        this.Timeout(() => {
+            selectedRows[0].action = 'O';
+            dataGrid.selectRows(selectedRows[0], false);
+        },0);
         this.domain.modifiedRiIdentRec.riRecord.qtyOpen += qty;
         this.domain.setFlagChange(true);
+        dataGrid.repaint();
     }
 
     actionOnTraceable(action, varName) {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         let qty = selectedRows[0].qtySn;
-        selectedRows[0].action = action;
+        this.Timeout(() => {
+            selectedRows[0].action = action;
+            dataGrid.selectRows(selectedRows[0], false);
+        },0);
         this.domain.modifiedRiIdentRec.riRecord[varName] += qty;
         this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= qty;
+        dataGrid.repaint();
         this.domain.setFlagChange(true);
     }
 

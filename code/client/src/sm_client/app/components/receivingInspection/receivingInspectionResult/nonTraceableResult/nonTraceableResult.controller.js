@@ -1,4 +1,4 @@
-// LINT_TAG 620C2A14D8240BA753A21451F99009B6D1106C4833286386E8DF8E9A2F2215D5
+// LINT_TAG 5600593D4C96E5DFBB47F5FAA042FB59CEDF2E285FD2EC28CFA749000581705B
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
@@ -29,13 +29,20 @@ class NonTraceableResultController extends RIResultController {
         this.getAttachmentSettings();
         this.quantities = {};
         this.previousQuantity = {};
-        $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', function (event, arg) {
+        $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
+            if (this.isTraceControlled()) {
+                this.$state.go('app.receivinginspection.traceableresult');
+            }
         });
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.RINonTraceableResultData.slice(),
             paginate: false
         });
         this.loadGridData();
+    }
+
+    cancelChanges() {
+        
     }
 
     loadGridData() {

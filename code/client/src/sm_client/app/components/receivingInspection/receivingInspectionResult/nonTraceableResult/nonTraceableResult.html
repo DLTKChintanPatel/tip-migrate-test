@@ -28,7 +28,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
-                            <textarea id="" name="" ng-model="vm.domain.modifiedRiIdentRec.riRecord.resultText" class="form-control" style="height:83px"  ng-disabled="vm.fieldReadOnly" ></textarea>
+                            <textarea id="lotResult" name="" ng-model="vm.domain.modifiedRiIdentRec.riRecord.resultText" class="form-control" style="height:83px"  ng-disabled="vm.fieldReadOnly" ></textarea>
                         </div>
                     </div>
                     <div class="row">
@@ -188,3 +188,44 @@
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 <rinchistorymodal pagescope='vm'></rinchistorymodal>
+
+<!-- validation -->
+<!-- Modal dialogs-->
+<div class="modal3 fade" id="riresultwarningmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal3 fade" id="riresultconfirmmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.confirmMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"
+                    ng-click="vm.confirmModalClickYes()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].YES }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"
+                    ng-click="vm.confirmModalClickNo()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].NO }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

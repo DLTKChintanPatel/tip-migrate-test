@@ -1,4 +1,4 @@
-// LINT_TAG 36A39E78AD03B5DFCC843593652E7BAD7D470BC04DD79B2DE770BD5437A76E86
+// LINT_TAG 22956A2D25F687D303136A7703B9100AB2628E3D7AD16D1F1C7DB23362392D9E
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -59,9 +59,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             paginate: false
         });
         this.fieldReadOnly = true;
+        this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
         this.getAttachmentSettings();
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria && !this.domain.initiationCriteria) {
-            this.fieldReadOnly = this.domain.currentSelectedRI.inspStatus == 'C';
+            this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup;
+            this.fieldReadOnly = this.fieldReadOnly || this.domain.currentSelectedRI.inspStatus == 'C';
             this.loadData();
         }
 

@@ -210,15 +210,15 @@
                         {{vm.vari[0].INSERT_COMMON }}
                     </button>
                     <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()"
-                        ng-hide="vm.domain.currentSelectedRICriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}" style="width: 150px">
+                        ng-hide="vm.domain.currentSelectedRICriteria.critType != 'X' && vm.domain.currentSelectedRICriteria.critType != 'I'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}" style="width: 150px">
                         {{vm.vari[0].DELETE_INSERTED }}
                     </button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
-                        <button type="button" class="btn btn-primary" ng-click="vm.editCriteria(true)" ng-hide="vm.domain.currentSelectedRICriteria.critType != 'X' && vm.insertCriteriaObj.insertBlank != true"
+                        <button type="button" class="btn btn-primary" ng-click="vm.editCriteria(true)" ng-hide="vm.domain.currentSelectedRICriteria.critType != 'X'"
                             ng-attr-title="{{vm.vari[0].EDIT_INSERTED }}" style="width: 150px">
                             {{vm.vari[0].EDIT_INSERTED }}
                         </button>
-                        <button type="button" class="btn btn-primary" ng-click="vm.editCriteria(false)" ng-hide="vm.domain.currentSelectedRICriteria.critType != 'X' && vm.insertCriteriaObj.insertBlank != true"
+                        <button type="button" class="btn btn-primary" ng-click="vm.editCriteria(false)" ng-hide="vm.domain.currentSelectedRICriteria.critType != 'X'"
                             ng-attr-title="{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}" style="width: 190px">
                             {{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}
                         </button>
