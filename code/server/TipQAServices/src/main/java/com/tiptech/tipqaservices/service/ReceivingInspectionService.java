@@ -1,4 +1,4 @@
-// LINT_TAG 22459FFFCA1D7CF0D54CE8F86AC42B28944A420231A66CEECC419658DDF6DA52
+// LINT_TAG 72DB17A4A7F369E831AF685A9A0F7B8828241A39EC263003408FC8ADC1A121A6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1545,8 +1545,7 @@ public class ReceivingInspectionService {
             riRecord.setDateInsp(now);
             riRecord.setInspBy(userInfo.getLoginId());
             riRecord.setWhoModified(userInfo.getLoginId());
-            riRecord.setDateModified(now);
-
+            
             receivingDAO.saveRiRecord(session, riRecord);
 
             for(RiTransact rt : req.getSerialList()) {
@@ -2365,8 +2364,7 @@ public class ReceivingInspectionService {
 
         if(message.length() == 0) {
             riRecord.setWhoModified(userInfo.getLoginId());
-            riRecord.setDateModified(dateUtils.getCurrentDBDate());
-
+            
             receivingDAO.saveRiRecord(session, riRecord);
 
             RIIdentificationRequestDTO req = new RIIdentificationRequestDTO();
@@ -3024,7 +3022,6 @@ public class ReceivingInspectionService {
         if(!isNull(record)) {
             record.setInspPriority(request.getInspPriority());
             record.setWhoModified(userInfo.getLoginId());
-            record.setDateModified(dateUtils.getCurrentDBDate());
             receivingDAO.saveRiRecord(record);
             RiPriorityByInspListRequestDTO listRequest = new RiPriorityByInspListRequestDTO();
             List<String> businessUnitList = new ArrayList<>();
@@ -3059,7 +3056,6 @@ public class ReceivingInspectionService {
             record.setLocation(request.getLocation());
             record.setWarehouse(request.getWarehouse());
             record.setWhoModified(userInfo.getLoginId());
-            record.setDateModified(dateUtils.getCurrentDBDate());
             receivingDAO.saveRiRecord(record);
             RiMaintainLocByInspListRequestDTO listRequest = new RiMaintainLocByInspListRequestDTO();
             List<String> businessUnitList = new ArrayList<>();
@@ -3668,6 +3664,19 @@ public class ReceivingInspectionService {
                 }
             }
         }
+        
+        // viewed purchasing details?
+        if(!"D".equals(riSetup.getActivatePurchDetail()) && !"T".equals(riRecord.getPurchDetailViewed())) {
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful(false);
+            if("R".equals(riSetup.getReqInspectorRemarks())) {
+                resultPair.setMessage("PURCHASING_DETAIL_ERR");
+                addThisFailure(fails, resultPair, ValidationType.Validation, "purchDetailViewed", acceptedWarnings);
+            } else {
+                resultPair.setMessage("PURCHASING_DETAIL_WARN");
+                addThisFailure(fails, resultPair, ValidationType.Lookup, "purchDetailViewed", acceptedWarnings);
+            }
+        }
 
         return fails;
     }
@@ -3719,11 +3728,13 @@ public class ReceivingInspectionService {
         }
 
         // validate
-        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, req);
-        if(fails.size() > 0) {
-            String tempMessage = new ObjectMapper().writeValueAsString(fails);
-            response.setMessage(tempMessage.trim());
-            return response;
+        if(req.isCompleteInspection()) {
+            Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, req);
+            if(fails.size() > 0) {
+                String tempMessage = new ObjectMapper().writeValueAsString(fails);
+                response.setMessage(tempMessage.trim());
+                return response;
+            }
         }
 
         //Save riRecord
@@ -3733,9 +3744,9 @@ public class ReceivingInspectionService {
             riRecord.setInspBy(userInfo.getLoginId());
             riRecord.setDateCompleted(now);
             riRecord.setInspStatus("C"); //Completed
-            riRecord.setWhoModified(userInfo.getLoginId());
             riRecord.setDateModified(now);
         }
+        riRecord.setWhoModified(userInfo.getLoginId());
         receivingDAO.saveRiRecord(session, riRecord);
         response.setRiRecord(riRecord);
 
@@ -3843,6 +3854,7 @@ public class ReceivingInspectionService {
                         riMaster.setManufacturer(riRecord.getManufacturer());
                         break;
                     default:
+                        // should never get here
                         break;
                 }
             }
@@ -3906,7 +3918,7 @@ public class ReceivingInspectionService {
     }
     
     @Transactional
-    public RIPurchaseDetailResponseDTO getPurchaseDetail(RICriteriaAuxRequestDTO req) {
+    public RIPurchaseDetailResponseDTO getPurchaseDetail(RICriteriaAuxRequestDTO req) throws Exception {
         RIPurchaseDetailResponseDTO response = new RIPurchaseDetailResponseDTO();
         
         Session session = sessionFactory.getCurrentSession();
@@ -3923,6 +3935,10 @@ public class ReceivingInspectionService {
         if(lineItem != null){
             response.setRiPoLineItem(lineItem);
         }
+        
+        riRecord.setPurchDetailViewed("T");
+        riRecord.setWhoModified(userInfo.getLoginId());
+        receivingDAO.saveRiRecord(session, riRecord);
         
         return response;
     }
