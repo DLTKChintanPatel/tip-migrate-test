@@ -7,7 +7,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GDmItemMasterDAO;
 import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
-import com.tiptech.tipqadatamodel.dto.GDmItemMasterRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GDmItemMasterRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ResultDTO;
