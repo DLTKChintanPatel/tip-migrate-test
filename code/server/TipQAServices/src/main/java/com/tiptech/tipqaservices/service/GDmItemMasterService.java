@@ -7,10 +7,8 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GDmItemMasterDAO;
 import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
-import com.tiptech.tipqadatamodel.dto.GDmItemMasterRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GDmItemMasterRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -36,7 +34,7 @@ public class GDmItemMasterService {
         String success = "";
         GDmItemMasterRel gDmItemMasterRel = null;
 
-        for (GDmItemMasterRel gDmItemMasterRelObj : req.getGDmItemMasterRelList()) {
+        for (GDmItemMasterRel gDmItemMasterRelObj : req.getDmItemMasterRelList()) {
             gDmItemMasterRel = gDmItemMasterDAO.getGDmItemMasterRel(req.getDmsn(), gDmItemMasterRelObj.getPartNumber(), gDmItemMasterRelObj.getBusinessUnit());
             if (gDmItemMasterRel != null && gDmItemMasterRelObj.getGDmItemMasterRelPk() == 0) {
                 response.setMessage("DUPLICATE_SUPPLIER");
@@ -52,12 +50,12 @@ public class GDmItemMasterService {
         return response;
     }
     
-    public ResultDTO deleteGDmItemMasterRel(GDmItemMasterRelResponseDTO req) throws Exception {
+    public ResultDTO deleteGDmItemMasterRel(GDmItemMasterRel req) throws Exception {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
-        GDmItemMasterRel gDmItemMasterRel = new GDmItemMasterRel();
-        PropertyHelper.copyProperties(req, gDmItemMasterRel); // todo need to remove few varibales for copying orginal bean
-        isDeleted = gDmItemMasterDAO.deleteGDmItemMasterRel(gDmItemMasterRel);
+        //GDmItemMasterRel gDmItemMasterRel = new GDmItemMasterRel();
+        //PropertyHelper.copyProperties(req, gDmItemMasterRel); // todo need to remove few varibales for copying orginal bean
+        isDeleted = gDmItemMasterDAO.deleteGDmItemMastersRel(req);
         if (isDeleted) {
             response.setSuccess(isDeleted);
             response.setMessage("RECORD_DELETED");

@@ -16,7 +16,7 @@ import java.util.Date;
 public class GtCustTransResDTO extends BaseDTO{
    
 
-private String toolNum;
+    private String toolNum;
      private String gtype;
      private String toolNumStatus;
      private String customerNumber;
@@ -1331,5 +1331,7 @@ private String toolNum;
         this.priority = priority;
     }
 
+
+  
     
 }

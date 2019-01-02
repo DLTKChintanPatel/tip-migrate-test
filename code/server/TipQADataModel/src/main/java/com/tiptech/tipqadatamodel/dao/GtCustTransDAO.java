@@ -310,8 +310,7 @@ public class GtCustTransDAO extends BaseDAO{
                 if(custTransList!=null  && custTransList.size() > 0){
                 for(Object[] ob:custTransList){
                    GtCustTransResDTO resDto=new GtCustTransResDTO(); 
-                      GtMaster master=(GtMaster)ob[0];
-                   GtCustTrans trans=(GtCustTrans)ob[1];
+ GtMaster master=(GtMaster)ob[0];                   GtCustTrans trans=(GtCustTrans)ob[1];
                     PropertyHelper.copyProperties(master, resDto);
                    PropertyHelper.copyProperties(trans, resDto);
                  responseList.add(resDto);

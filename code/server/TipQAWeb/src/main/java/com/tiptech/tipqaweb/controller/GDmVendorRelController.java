@@ -6,6 +6,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
+import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -51,7 +52,7 @@ public class GDmVendorRelController {
     }
 
     @RequestMapping(value = "dm/deleteGDmVendorRel", method = RequestMethod.PUT)
-    public ResultDTO deleteGDmVendorRel(@RequestBody GDmVendorRelationRequestDTO req) {
+    public ResultDTO deleteGDmVendorRel(@RequestBody GDmVendorRel req) {
         ResultDTO response = new ResultDTO();
 
         try {

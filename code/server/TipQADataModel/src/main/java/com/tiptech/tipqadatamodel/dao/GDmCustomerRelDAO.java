@@ -105,4 +105,18 @@ public class GDmCustomerRelDAO {
         }
         return result;
     }
+    
+     public Boolean deleteGDmCustomersRel(GDmCustomerRel req) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_DM_CUSTOMER_REL \n"
+                + "WHERE SITE_ID = :SITE_ID AND BUSINESS_UNIT = :BUSINESS_UNIT  AND DM_DOCUMENT_PK = :DM_DOCUMENT_PK ");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("SITE_ID", req.getSiteId());
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        query.setParameter("DM_DOCUMENT_PK", req.getDmDocumentPk());
+        query.executeUpdate();
+        return true;
+    }
 }

@@ -6,6 +6,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dao.GDmCustomerRelDAO;
+import com.tiptech.tipqadatamodel.domain.GDmCustomerRel;
 import com.tiptech.tipqadatamodel.domain.GDmCustomerRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GDmCustomerRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -52,7 +53,7 @@ public class GDmCustomerRelController {
     }
 
     @RequestMapping(value = "dm/deleteGDmCustomerRel", method = RequestMethod.PUT)
-    public ResultDTO deleteGDmCustomerRel(@RequestBody GDmCustomerRelResponseDTO req) {
+    public ResultDTO deleteGDmCustomerRel(@RequestBody GDmCustomerRel req) {
         ResultDTO response = new ResultDTO();
 
         try {

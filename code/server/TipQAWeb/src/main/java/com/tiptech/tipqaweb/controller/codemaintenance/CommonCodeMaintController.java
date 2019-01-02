@@ -97,6 +97,7 @@ import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
@@ -208,6 +209,8 @@ import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolFamilyResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolFamilyResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtToolUseResponseDTO;
+import com.tiptech.tipqaservices.dto.GtToolUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
@@ -2317,4 +2320,37 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+    
+        @RequestMapping(value = "/cm/getInTransactions", method = RequestMethod.PUT)
+         public GtToolUseResponseListDTO getInTransactions(@RequestBody GtToolUseRequestDTO req) {
+         GtToolUseResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getInTransactions(req);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtToolUseResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+         
+     @RequestMapping(value = "/cm/saveOrUpdateInTransactions", method = RequestMethod.PUT)
+    public GtToolUseResponseDTO saveOrUpdateInTransactions(@RequestBody GtToolUseRequestDTO request) {
+        GtToolUseResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateInTransactions(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtToolUseResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    
 }

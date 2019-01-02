@@ -16,7 +16,7 @@ public class GDmVendorRelRequestDTO {
     
     private long dmsn;
     private String businessUnit;
-    private List<GDmVendorRel> GDmVendorRelList;
+    private List<GDmVendorRel> dmVendorRelList;
 
     public long getDmsn() {
         return dmsn;
@@ -26,12 +26,12 @@ public class GDmVendorRelRequestDTO {
         this.dmsn = dmsn;
     }
 
-    public List<GDmVendorRel> getGDmVendorRelList() {
-        return GDmVendorRelList;
+    public List<GDmVendorRel> getDmVendorRelList() {
+        return dmVendorRelList;
     }
 
-    public void setGDmVendorRelList(List<GDmVendorRel> GDmVendorRelList) {
-        this.GDmVendorRelList = GDmVendorRelList;
+    public void setDmVendorRelList(List<GDmVendorRel> dmVendorRelList) {
+        this.dmVendorRelList = dmVendorRelList;
     }
 
     public String getBusinessUnit() {
