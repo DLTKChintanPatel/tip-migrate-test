@@ -7,9 +7,11 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -123,6 +125,8 @@ public class DmDocumentManagementRequestDTO {
     private Long releaseNum;
     private String detailTaskPlanReq;
     private String taskPlanReadyToExecute;
+    
+    private List<DmDocumentToKeyword> dmDocumentToKeywordList;
 
     public long getDmDocumentPk() {
         return dmDocumentPk;
@@ -763,6 +767,13 @@ public class DmDocumentManagementRequestDTO {
     public void setApprovalStringMtsn(String approvalStringMtsn) {
         this.approvalStringMtsn = approvalStringMtsn;
     }
-    
+
+    public List<DmDocumentToKeyword> getDmDocumentToKeywordList() {
+        return dmDocumentToKeywordList;
+    }
+
+    public void setDmDocumentToKeywordList(List<DmDocumentToKeyword> dmDocumentToKeywordList) {
+        this.dmDocumentToKeywordList = dmDocumentToKeywordList;
+    }
     
 }

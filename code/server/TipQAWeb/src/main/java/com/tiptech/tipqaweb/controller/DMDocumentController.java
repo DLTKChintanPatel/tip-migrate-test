@@ -9,6 +9,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
+import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
@@ -23,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
@@ -427,7 +429,7 @@ public class DMDocumentController {
         ResultDTO response = new ResultDTO();
         try {
              if (request != null) {
-            response = dmDocumentService.saveOrUpdateDmDocumentToKeyword(request);
+            //response = dmDocumentService.saveOrUpdateDmDocumentToKeyword(request);
              }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -526,5 +528,22 @@ public class DMDocumentController {
             response.setMessage(e.getMessage());
         }
         return dmChildDocs;
+    }
+    
+    @RequestMapping(value = "/dm/getDmDocumentHistoryList", method = RequestMethod.PUT)
+    public DmDocumentHistoryResponseDTO getDmDocumentHistoryList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
+        DmDocumentHistoryResponseDTO response = new DmDocumentHistoryResponseDTO();
+        List<DmDocumentHist> dmTypeHistList = new ArrayList<>();
+        try {
+            if (req != null) {
+                dmTypeHistList = dMDocumentDAO.getDmDocumentHistoryList(req.getBusinessUnit(), req.getDmsn());
+            }
+            
+        } catch (Exception e) { 
+            logger.error(e.getMessage(), e);
+            response = new DmDocumentHistoryResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
     }
 }
