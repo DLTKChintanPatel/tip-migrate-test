@@ -6749,3 +6749,6 @@ SEND_CLASS_ABSENCE_NOTIFICATIONS_TO = Send Class Absence Notifications To
 CLASS_REGISTRATION_NOTIFICATION_TO = Class (min.) Registration Notification To
 PURCHASING_DETAIL_WARN = You have not viewed the Purchasing Detail information. Do you wish to continue?
 PURCHASING_DETAIL_ERR = You are required to view the Purchasing Detail information prior to completing this inspection.
+REVERSE_STARTED_WARN = Do you wish to reverse this Inspection to a status of 'S' Started?
+REVERSE_WAITING_ERR = Quantity Open must be equal to the Quantity Received before it can be reversed to an Inspection Status of 'W' Waiting
+REVERSE_WAITING_WARN = Reversing an Inspection to an Inspection Status of 'W' Waiting, will clear all Inspection Results including Audit Trail. Do you wish to reverse this Inspection to a status of 'W' Waiting?
