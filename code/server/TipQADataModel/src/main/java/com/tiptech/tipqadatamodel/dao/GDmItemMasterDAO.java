@@ -6,7 +6,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.GDmItemMasterRelResponseDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -122,5 +124,16 @@ public class GDmItemMasterDAO {
         query.setParameter("DMSN", req.getDmsn());
         query.executeUpdate();
         return true;
+    }
+     
+     public GItemMaster getValidPartNumber(String partNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GItemMaster.class);
+        if (!StringHelper.isNullorEmpty(partNumber)) {
+            cr.add(Restrictions.eq("partNumber", partNumber));
+        }
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GItemMaster gContract = (GItemMaster) cr.uniqueResult();
+        return gContract;
     }
 }

@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GDmCustomerRelDAO;
+import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GDmCustomerRel;
 import com.tiptech.tipqadatamodel.domain.GDmCustomerRelRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -37,9 +38,16 @@ public class GDmCustomerRelService {
         for (GDmCustomerRel gDmCustomerRelObj : req.getDmCustomerRelList()) {
             gDmCustomerRel = gDmCustomerRelDAO.getGDmCustomerRel(req.getDmDocumentPk(), gDmCustomerRelObj.getSiteId(), gDmCustomerRelObj.getBusinessUnit());
             if (gDmCustomerRel != null && gDmCustomerRelObj.getGDmCustomerRelPk() == 0) {
-                response.setMessage("DUPLICATE_SUPPLIER");
+                response.setMessage("DUPLICATE_CUSTOMER");
                 return response;
             } else {
+                if(gDmCustomerRelObj.getSiteId()>0){
+                  GCustomerSites customer  = gDmCustomerRelDAO.getValidCustomer(gDmCustomerRelObj.getSiteId());
+                  if(customer == null){
+                   response.setMessage("CUSTOMER_IS_NOT_VALID");
+                   return response;
+                  }
+                }
                 gDmCustomerRelObj.setDmDocumentPk(req.getDmDocumentPk());
                 gDmCustomerRelDAO.saveGDmCustomerRel(gDmCustomerRelObj);
                 success = gDmCustomerRelObj.getGDmCustomerRelPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
