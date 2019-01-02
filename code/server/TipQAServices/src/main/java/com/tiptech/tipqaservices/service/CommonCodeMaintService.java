@@ -3190,7 +3190,8 @@ public class CommonCodeMaintService {
             response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
 
         } else {
-
+            
+            response.setBusinessUnit(gtMaster.getBusinessUnit());
             response.setCommRefNum(gtMaster.getCommRefNum());
             response.setCalIntOrExt(gtMaster.getCalIntOrExt());
             response.setFrequency(gtMaster.getFrequency());
