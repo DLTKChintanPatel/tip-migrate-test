@@ -1,4 +1,4 @@
-// LINT_TAG F7B96FD0FA4E913FB7F1419C9F3FC016A4F5FC7A12CD5EDDC57E65AE66E592EF
+// LINT_TAG D6E569AA5D1934BDB8905554E3117695A69E324FC3D3512441BEB7E664CFD85D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4053,6 +4053,25 @@ public class NonconformanceService {
 
     public NclineDListDTO saveNclineDForNc(NclineDListDTO req) throws Exception{
         NclineDListDTO response = new NclineDListDTO();
+        Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
+        NcType ncType = ncTypeDAO.getNcType(ncRecord.getNcType(), ncRecord.getNcTypeRev(), req.getBusinessUnit());
+        //Force to create child NC
+        if(("WPD".equals(ncRecord.getNcStatus()) && "F".equals(ncType.getActivateDis())) || ("WD".equals(ncRecord.getNcStatus()) && "T".equals(ncType.getActivateDis()))){
+            for(NclineD ncLine : req.getNcLineDList()){
+                GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(ncLine.getDisposition(), ncLine.getBusinessUnit());
+                if("T".equals(gDispositionCode.getForceFailChain()) && (null != ncLine.getChildDocNcsn() && ncLine.getChildDocNcsn() > 0)){
+                    List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
+                    NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
+                    if("F".equals(ncPwadmin.getAllowDocumentCreation())){
+                        response.setMessage("SELECTED_DISP_CODE_NC_CREATION_BUT_NOT_AUTH_TO_CREATE_NC");
+                    }else{
+                        response.setMessage("FORCE_TO_CREATE_CHILD_NC");
+                    }
+                    return response;
+                }  
+            }
+        }
+
         List<NclineD> nclineDListResponse = new ArrayList<>();
         List<NclineD> nclineDList = req.getNcLineDList();
         List<NclineD> nclineDListFromDb = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
@@ -4078,7 +4097,7 @@ public class NonconformanceService {
                     found = true;
                 }
             }
-             boolean isNew = isNull(fetchedNclineD);
+            boolean isNew = isNull(fetchedNclineD);
             boolean canSave = false;
 
             NclineD updatesNclineD = new NclineD();
