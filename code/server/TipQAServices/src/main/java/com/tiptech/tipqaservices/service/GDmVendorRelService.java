@@ -6,11 +6,14 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -30,6 +33,9 @@ public class GDmVendorRelService {
 
     @Autowired
     private GDmVendorRelDAO gDmVendorRelDAO;
+    
+    @Autowired
+    GVendorDAO gVendorDAO;
 
     public ResultDTO saveOrUpdateGDmVendorRel(GDmVendorRelRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
@@ -42,6 +48,13 @@ public class GDmVendorRelService {
                 response.setMessage("DUPLICATE_SUPPLIER");
                 return response;
             } else {
+                if(!StringHelper.isNullorEmpty(gDmVendorRelObj.getSupplier())){
+                  GVendor vednor  = gVendorDAO.getGVendor(gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getBusinessUnit());
+                  if(vednor == null){
+                   response.setMessage("SUPPLIER_IS_NOT_VALID");
+                   return response;
+                  }
+                }
                 gDmVendorRelObj.setDmsn(req.getDmsn());
                 gDmVendorRelDAO.saveGDmVendorRel(gDmVendorRelObj);
                 success = gDmVendorRelObj.getGDmVendorRelPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";

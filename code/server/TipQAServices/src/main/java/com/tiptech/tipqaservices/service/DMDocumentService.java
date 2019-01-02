@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -20,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.DmReleased;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
@@ -121,6 +123,9 @@ public class DMDocumentService {
     
     @Autowired
     DMCategoryDAO dMCategoryDAO;
+    
+    @Autowired
+    DmReleasedDAO dmReleasedDAO;
 
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -613,6 +618,7 @@ public class DMDocumentService {
                 PropertyHelper.copyProperties(req, dmDocument1);
                 dmDocument1.setDmsn(dmDocumentDAO.getNextDmsn(req.getBusinessUnit()));
                 dmDocument1.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(), new Long(0)));
+                dmDocument1.setRelMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getRelStringMtsn(), new Long(0)));
                dmDocument1 = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument1);
                if(req.getDmDocumentToKeywordList().size()>0){
                    req.setDmsn(dmDocument1.getDmsn());
@@ -625,6 +631,18 @@ public class DMDocumentService {
                  PropertyHelper.copyProperties(req, dmDocument2);
                   dmDocument2.setRevision(dmDocument.getRevision()+1);
                 dmDocument2.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(), dmDocument.getEvalMtsn()));
+                dmDocument1.setRelMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getRelStringMtsn(), dmDocument.getRelMtsn()));
+                if(req.isIsDeleted()){
+                dmDocument2.setFilenameSecondary(null);
+                dmDocument2.setDateCreateSecondary(null);
+                dmDocument2.setDateFileModifiedSecondary(null);
+                dmDocument2.setDmrsnSecondary(0);
+                }
+                if (req.getDmStatus().equals("REL")) { // TODO  here documentStoredAs and docRevIndex are unable to find ,currently we are seting null
+                    DmReleased dmReleased = new DmReleased(0, req.getDmsn(), req.getDocRev(), req.getDmrsn(), req.getFilename(), req.getDateReleased(), req.getDocSuperseded(), req.getRevSupersedesPreRev(), req.getBusinessUnit(), req.getFactoryCode(), req.getLocation(), req.getDmReferenceDoc(), req.getDocumentRevision(), null, req.getDocumentIdentifier(), req.getNcsn(), null);
+                    dmReleasedDAO.saveDmReleased(dmReleased);
+
+                }
                 dmDocument1 = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument2);
                  if(req.getDmDocumentToKeywordList().size()>0){
                    saveOrUpdateDmDocumentToKeyword(req);

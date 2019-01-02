@@ -125,6 +125,7 @@ public class DmDocumentManagementRequestDTO {
     private Long releaseNum;
     private String detailTaskPlanReq;
     private String taskPlanReadyToExecute;
+    private boolean isDeleted;
     
     private List<DmDocumentToKeyword> dmDocumentToKeywordList;
 
@@ -774,6 +775,14 @@ public class DmDocumentManagementRequestDTO {
 
     public void setDmDocumentToKeywordList(List<DmDocumentToKeyword> dmDocumentToKeywordList) {
         this.dmDocumentToKeywordList = dmDocumentToKeywordList;
+    }
+
+    public boolean isIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(boolean isDeleted) {
+        this.isDeleted = isDeleted;
     }
     
 }
