@@ -85,7 +85,9 @@ import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
 
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterPropertyRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
@@ -93,11 +95,15 @@ import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTstStationRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
@@ -190,7 +196,9 @@ import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtMasterCalibrationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterHistResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtMasterPropertyRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseDTO;
@@ -201,6 +209,7 @@ import com.tiptech.tipqaservices.dto.GtProgramToLoginResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairResponseDTO;
+import com.tiptech.tipqaservices.dto.GtStdUsedResponeListDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
@@ -211,6 +220,7 @@ import com.tiptech.tipqaservices.dto.GtToolFamilyResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolFamilyResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolUseResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtTstStationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
@@ -2352,5 +2362,119 @@ public class CommonCodeMaintController {
         return response;
     }
     
+     @RequestMapping(value = "/gt/getGtMasterCalibration", method = RequestMethod.PUT)
+    public GtMasterCalibrationResponseDTO getGtMasterCalibration(@RequestBody GtMasterCalibrationRequestDTO req) {
+        GtMasterCalibrationResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getGtMasterCalibration(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtMasterCalibrationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+
+    }
+
+    @RequestMapping(value = "/gt/saveorupdateGtMasterCalibration", method = RequestMethod.PUT)
+    public GtMasterCalibrationResponseDTO saveorupdateGtMasterCalibration(@RequestBody GtMasterCalibrationRequestDTO request) {
+        GtMasterCalibrationResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveorupdateGtMasterCalibration(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtMasterCalibrationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
     
+    return response;  
+}
+      @RequestMapping(value = "/gt/getGtMasterPropertyRecord", method = RequestMethod.PUT)
+    public GtMasterPropertyRecordResponseDTO getGtMasterPropertyRecord(@RequestBody GtMasterPropertyRecordRequestDTO req) {
+        GtMasterPropertyRecordResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getGtMasterPropertyRecord(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtMasterPropertyRecordResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/saveandupdateGtMasterPropertyRecord", method = RequestMethod.PUT)
+    public GtMasterPropertyRecordResponseDTO saveandupdateGtMasterPropertyRecord(@RequestBody GtMasterPropertyRecordRequestDTO req) {
+        GtMasterPropertyRecordResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveandupdateGtMasterPropertyRecord(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtMasterPropertyRecordResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getGtTstStation", method = RequestMethod.PUT)
+    public GtTstStationResponseListDTO getGtTstStation(@RequestBody GtTstStationRequestDTO req) {
+
+        GtTstStationResponseListDTO response = null;
+        try {
+            response = commonCodeMaintService.getGtTstStation(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtTstStationResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/saveandupdateGtTstStation", method = RequestMethod.PUT)
+    public GtTstStationResponseListDTO saveandupdateGtTstStation(@RequestBody GtTstStationRequestListDTO request) {
+        GtTstStationResponseListDTO response = null;
+        try {
+            response = commonCodeMaintService.saveandupdateGtTstStation(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtTstStationResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/gt/getGtStdUsed", method = RequestMethod.PUT)
+    public GtStdUsedResponeListDTO getGtStdUsed(@RequestBody GtStdUsedRequestDTO req) {
+        GtStdUsedResponeListDTO response = null;
+        try {
+            response = commonCodeMaintService.getGtStdUsed(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtStdUsedResponeListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/saveandupdareGtStdUsed", method = RequestMethod.PUT)
+    public GtStdUsedResponeListDTO saveandupdareGtStdUsed(@RequestBody GtStdUsedRequestListDTO request) {
+        GtStdUsedResponeListDTO response = null;
+        try {
+            response = commonCodeMaintService.saveandupdareGtStdUsed(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtStdUsedResponeListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+
+    }
 }
