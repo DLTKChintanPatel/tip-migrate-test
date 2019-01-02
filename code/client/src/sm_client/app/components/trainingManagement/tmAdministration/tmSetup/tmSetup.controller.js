@@ -133,6 +133,10 @@ class TmSetupController extends TrainingManagementController {
     //     return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     // }
 
+    navToValidationTab(){
+        this.$state.go('app.trainingmanagement.tmsetup.tmsetupvalidation');
+    }
+
 }
 
 export default TmSetupController;

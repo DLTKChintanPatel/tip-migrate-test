@@ -18,6 +18,9 @@ class TmSetupListController extends TmSetupController {
 
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs(this);
+        this.listGridData = [];
+
+        this.getSetupList();
 
         let self = this;
 
@@ -34,6 +37,23 @@ class TmSetupListController extends TmSetupController {
         } );
 
     } 
+
+    getSetupList(){
+        let params = {
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.getTmParametersList( params )
+            .then( data => {
+                $log.info( 'getTmParametersList: ', data );
+                if ( data.data.message ) {
+                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.listGridData = data.data.setupList;
+                }
+            } );
+    }
 
     updateGridRow(){
         let dataGrid = getGridInstance( this.gridListContainer );
@@ -71,7 +91,7 @@ class TmSetupListController extends TmSetupController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToValidationTab(); 
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;

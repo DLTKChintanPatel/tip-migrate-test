@@ -5151,6 +5151,10 @@ class DataService {
         return this.doPut('ri/getPurchasingDetail', params);
     }
 
+    getTmParametersList(params) {
+        return this.doPut('cm/tmParametersList', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
