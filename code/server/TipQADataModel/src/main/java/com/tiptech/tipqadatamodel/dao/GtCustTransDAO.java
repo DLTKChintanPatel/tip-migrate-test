@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtCustTransResDTO;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.dto.GtCustTransRequestDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +20,6 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -310,10 +310,10 @@ public class GtCustTransDAO extends BaseDAO{
                 if(custTransList!=null  && custTransList.size() > 0){
                 for(Object[] ob:custTransList){
                    GtCustTransResDTO resDto=new GtCustTransResDTO(); 
-                    GtMaster master=(GtMaster)ob[0];
+                      GtMaster master=(GtMaster)ob[0];
                    GtCustTrans trans=(GtCustTrans)ob[1];
-                   resDto.setGtMaster(master);
-                   resDto.setGtCustTrans(trans);
+                    PropertyHelper.copyProperties(master, resDto);
+                   PropertyHelper.copyProperties(trans, resDto);
                  responseList.add(resDto);
                 }
                 }

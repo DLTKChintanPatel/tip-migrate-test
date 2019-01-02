@@ -2288,7 +2288,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    @RequestMapping(value = "/gt/getGtPreventMaintenance", method = RequestMethod.PUT)
+    @RequestMapping(value = "/gt/getInventory", method = RequestMethod.PUT)
     public GtInventoryResponseDTO getInventory(@RequestBody GtInventoryRequestDTO req) {
         GtInventoryResponseDTO response = null;
         try {
@@ -2304,7 +2304,7 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "/gt/saveOrUpdateGtPreventMaintenance", method = RequestMethod.PUT)
+    @RequestMapping(value = "/gt/saveOrupdateInventory", method = RequestMethod.PUT)
     public GtInventoryResponseDTO saveOrupdateInventory(@RequestBody GtInventoryRequestDTO request) {
         GtInventoryResponseDTO response = null;
         try {
