@@ -1,9 +1,9 @@
-// LINT_TAG 23DAD9802048C6D836EF66379E467C786A0821D64C837898DD363FCACF3BED1C
+// LINT_TAG 985BE7F7ACC65EEC40E19E708DC4E580AA131E10B7B1C7E17395D23466F43BC1
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
-class SpcPastResultsCodeDomain {
+class SpcPastResultsDomain {
     constructor () {
         this.clear();
     }
@@ -27,18 +27,18 @@ class SpcPastResultsCodeDomain {
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.gridData.slice(),
+            store: this.gridData ? this.gridData.slice() : [],
             paginate: false
         });
     }
 
     dumpToLog () {
-        $log.info( 'spcPastResultsCodeDomain ', AP.get( this ) );
+        $log.info( 'spcPastResultsDomain ', AP.get( this ) );
     }   
 
     static factory () {
-        return new SpcPastResultsCodeDomain();
+        return new SpcPastResultsDomain();
     }
 }
 
-export default SpcPastResultsCodeDomain;
+export default SpcPastResultsDomain;
