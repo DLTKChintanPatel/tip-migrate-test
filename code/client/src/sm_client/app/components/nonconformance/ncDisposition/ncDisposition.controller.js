@@ -242,7 +242,7 @@ class ncDispositionController extends NonconformanceController {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCDispositionId .tipitem',
             'ui-floating': true,
-            "helper": 'clone'
+            "helper": 'clone',
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCDispositionId .tipitem',

@@ -1,4 +1,4 @@
-// LINT_TAG D43F51A19DCA7BD0865A5F34C8AB070B6953D02D6AC4FDC49D90402B17179D70
+// LINT_TAG 9E48FD2178EBE0F79C94DB8CC84C3DA1115D1EF3B55F07AF836CA3109A4843AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5107,6 +5107,10 @@ class DataService {
         return this.doPut("ri/saveRiFirstArticle", params);
     }
 
+    splitRiTransact(params) {
+        return this.doPut("ri/splitRiTransact", params);
+    }
+
     listSpcSubgroups(params) {
         return this.doPut('spc/listSubgroups', params);
     }
@@ -5125,6 +5129,30 @@ class DataService {
 
     saveRiResult(params) {
         return this.doPut('ri/saveRiResult', params);
+    }
+
+    getTmJobTypeList(params) {
+        return this.doPut('cm/getJobTypeList', params);
+    }
+
+    saveUpdateTmJobCode(params) {
+        return this.doPut('cm/updateSaveJobType', params);
+    }
+
+    getTmPersonnelClassList(params) {
+        return this.doPut('cm/getPersonnelClassList', params);
+    }
+
+    saveUpdateTmPersonnelClass(params) {
+        return this.doPut('cm/updateSavePersonnelClass', params);
+    }
+
+    riGetPurchasingDetail(params) {
+        return this.doPut('ri/getPurchasingDetail', params);
+    }
+
+    getTmParametersList(params) {
+        return this.doPut('cm/tmParametersList', params);
     }
 
     static factory($q, $http, restService) {

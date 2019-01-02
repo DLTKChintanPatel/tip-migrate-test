@@ -1,4 +1,4 @@
-// LINT_TAG F1453E78BF937FA525E289013C8EC525C3E7EB4B32F85029F29C183E38023584
+// LINT_TAG C3D2A5D514A84FCA8CA226EA8EA8B53DFD6BFFAB8C58BDA57B4C049A21A9CFB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2145,10 +2145,40 @@ class AppController extends ComponentController {
                         "menuName": lang.REPORTS
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                         "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMJobCode575'),
+                                        "name": lang.JOB_TYPE,
+                                        "url": "app.trainingmanagement.tmjobtype.tmjobtypequery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMJobCode575"] ? this.userData.menuAccessMap["TMfrmTMJobCode575"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMPersonnelClass575'),
+                                        "name": lang.PERSONNEL_CLASS,
+                                        "url": "app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMPersonnelClass575"] ? this.userData.menuAccessMap["TMfrmTMPersonnelClass575"].accessType : "N"
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMSetup577'),
+                                        "name": lang.TM_PARAMETERS,
+                                        "url": "app.trainingmanagement.tmsetup.tmsetuplist",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMSetup577"] ? this.userData.menuAccessMap["TMfrmTMSetup577"].accessType : "N"
+                                    },
+                                ]
+                            }
+                        ]
                     }
                 ]
             }

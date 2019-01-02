@@ -1,4 +1,4 @@
-// LINT_TAG 1A502A7F5617C20326C3D6CCEE0B88F0CE17BF3C29BEF48E2B4CA1BB77CAB444
+// LINT_TAG FA4B9D9FAB12A661E27B7192AE163E66353F3D9FAD110252178366A8739E78A3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -26,12 +26,19 @@ import {
 } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import {
     openPartFamilyFindForm
-} from '../common/partFamilyFindForm/partFamilyFindForm.controller';
+} from '../common/partFamilyFindForm/partFamilyFindForm.controller'; 
+import GridController from '../grid/grid.controller';
+import {
+    getGridInstance
+} from '../grid/grid.controller';
+
+
 class ReceivingInspectionStateController extends ReceivingInspectionController {
     constructor(dataService, receivingInspectionDomain, receivingInspectionService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('receivingInspection', receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.timeout = $timeout;
+        this.RIPurchasingDetailsGridContainer = this.enums.RI_PURCHASING_DETAILS_GRID_CONTAINER;
         this.inspectionTypeList = ['F', 'L', 'P', 'E'];
         this.activate();
     }
@@ -390,6 +397,125 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     partFamilyFindFormGridClickOK(data) {
         this.previewCriteriaFields.partFamily = data[0].partFamily;
         angular.element('#partFamilyQuery').modal('hide');
+    }
+
+    // Purchasing Details
+    
+    canViewPurchasingDetails() {
+        return this.domain.currentSelectedRI.inspStatus && this.domain.currentSelectedRI.inspStatus != 'W' && this.domain.riSetup.activatePurchDetail != 'D';
+    }
+
+    openPurchasingDetail() {
+        let params = {
+            risn: this.domain.currentSelectedRI.risn,
+            businessUnit: this.userData.businessUnit
+        };
+        this.receivingInspectionService.riGetPurchasingDetail(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.clauseList = data.clauseList ? data.clauseList : [];
+                this.riPoLineItem = data.riPoLineItem;
+                this.purchasingDetailsConfig = this.getPurchasingDetailGridConfig();
+                angular.element('#purchasingDetails').modal('show');
+                this.loadPoLineNotes();
+                this.loadPoHeaderNotes();
+                if (this.clauseList[0]) {
+                    this.loadClauseIdNotes(this.clauseList[0]);
+                }
+            }
+        });
+
+        this.disableAttachSettings = {
+            "isViewOnly": true,
+            "moduleType": "RI",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+        };
+    }
+
+    getPurchasingDetailGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.receivingInspectionService.getPurchasingDetailsColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.onContentReady = (e) => {
+            let dataGrid = getGridInstance(this.RIPurchasingDetailsGridContainer);
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        }
+        gridConfig.onRowClick = (e) => {
+            this.loadClauseIdNotes(e.data);
+        };
+        gridConfig.height = 250;
+        return gridConfig;
+    }
+
+    loadClauseIdNotes(clause) {
+        this.getMemoText(clause.clauseMtsn).then(data => {
+            this.timeout(() => {
+                this.clauseIdNotesText = data
+            }, 0);
+        }).catch(err => {
+            this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+        })
+    }
+
+    loadPoLineNotes() {
+        this.getMemoText(this.riPoLineItem.purchNotesMtsn).then(data => {
+            this.timeout(() => {
+                this.poLineText = data
+            }, 0);
+        }).catch(err => {
+            this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+        })
+    }
+
+    loadPoHeaderNotes() {
+        this.getMemoText(this.riPoLineItem.purchHeaderNotesMtsn).then(data => {
+            this.timeout(() => {
+                this.poLineHeaderText = data
+            }, 0);
+        }).catch(err => {
+            this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+        })
+    }
+
+    getMemoText(mtsn) {
+        if (!mtsn) {
+            return new Promise((resolve, reject) => {
+                resolve('');
+            });
+        }
+        return new Promise((res, rej) => {
+            if (this.userData) {
+                let riMemoTextRequestDTO = {
+                    "moduleType": "RI",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
+                    this.receivingInspectionService.getMemoText(riMemoTextRequestDTO).then(data => {
+                        if (data.message) {
+                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                        } else {
+                            res(data.memoHtml);
+                        }
+                    });
+                } else {
+                    res('');
+                }
+            } else {
+                res('');
+            }
+        });
     }
 
 }

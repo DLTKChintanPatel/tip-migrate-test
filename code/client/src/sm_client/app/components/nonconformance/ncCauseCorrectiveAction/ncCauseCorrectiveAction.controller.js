@@ -113,7 +113,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.sortableOptionsAdminDrawerView = {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone'
+            "helper": 'clone',
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCCauseParentId .tipitem',

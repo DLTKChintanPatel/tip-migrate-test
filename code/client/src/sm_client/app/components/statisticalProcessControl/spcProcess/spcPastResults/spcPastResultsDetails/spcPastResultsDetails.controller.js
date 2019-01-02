@@ -1,4 +1,4 @@
-// LINT_TAG A93FD5F83E2C31C924C68C76DA8E3593219E65BC6C8CBD7B53896B457B3D6FD0
+// LINT_TAG 5BC70F746F4051ECB6A7131A79451D600952D5AEFDF283A34D0D5687A03C1A6
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsNonStandaloneController from '../spcPastResults.controller'
@@ -15,6 +15,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
         }
         super(name, spcPastResultsService, dataService, $state, domain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
+        this.timeout = $timeout;
         this.location = $location;
         this.spcPastResultsDetailsService = spcPastResultsDetailsService;
         this.parentScope = $scope.$parent.$parent;
@@ -56,16 +57,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
         this.runChartIsExpanded = false;
         this.selectedSubgroupData = { employee: 'Travis' };
         this.selectedPointData = null;
-        for(let i = 0; i < this.domain.originalData.length; i++) {
-            if(this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn) {
-                this.subgroupData.push(this.domain.originalData[i]);
-            }
-        }
-        for(let i = 0; i < this.domain.points.length; i++) {
-            if(this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn) {
-                this.pointData.push(this.domain.points[i]);
-            }
-        }
+        this.loadChartData();
         this.getSetup().then(success => {
             if(success) {
                 if(!this.domain.standalone) {
@@ -75,12 +67,30 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                 console.log(`SETUP NOT AVAILABLE`);
             }
         });
-        $scope.$on('SPC_PAST_RESULTS_RECORD_CHANGED', () => { this.setupCharts(); })
+        $scope.$on('SPC_PAST_RESULTS_RECORD_CHANGED', () => {
+            this.loadChartData();
+            this.setupCharts();
+        })
         if(this.domain.standalone) {
             console.log('STANDALONE');
             standaloneController = this;
         } else {
             console.log('NOT STANDALONE');
+        }
+    }
+
+    loadChartData() {
+        this.subgroupData = [];
+        this.pointData = [];
+        for(let i = 0; i < this.domain.originalData.length; i++) {
+            if(this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn) {
+                this.subgroupData.push(this.domain.originalData[i]);
+            }
+        }
+        for(let i = 0; i < this.domain.points.length; i++) {
+            if(this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn) {
+                this.pointData.push(this.domain.points[i]);
+            }
         }
     }
 
@@ -117,8 +127,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
             this.xlcl = lastSubgroup.xlcl;
             this.rucl = lastSubgroup.rucl;
             this.rlcl = lastSubgroup.rlcl;
-            this.cp = lastSubgroup.cpClCalc;
-            this.cpk = lastSubgroup.cpkClCalc;
+            this.timeout(() => {
+                this.cp = lastSubgroup.cpClCalc;
+                this.cpk = lastSubgroup.cpkClCalc;
+            }, 0);
             this.xbarGraphMax = ((lastSubgroup.xucl - lastSubgroup.xbarBar) * 1.2) + lastSubgroup.xbarBar;
             this.xbarGraphMin = ((lastSubgroup.xlcl - lastSubgroup.xbarBar) * 1.2) + lastSubgroup.xbarBar;
             this.rangeGraphMax = ((lastSubgroup.rucl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
@@ -400,8 +412,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                 return { color: point.tag.xbarViolation ? '#ff0000' : '#00ced1' };
             },
             onPointClick: (e) => {
-                self.selectedSubgroupData = angular.copy(e.target.tag);
-                setTimeout(() => { angular.element('#xbarSubgroupInfo').modal('show') }, 0);
+                self.timeout(() => {
+                    self.selectedSubgroupData = angular.copy(e.target.tag);
+                    angular.element('#xbarSubgroupInfo').modal('show');
+                }, 0);
             },
             legend: {
                 verticalAlignment: "bottom",
@@ -687,8 +701,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                 return { color: point.tag.rangeViolation ? '#ff0000' : '#00ced1' };
             },
             onPointClick: (e) => {
-                self.selectedSubgroupData = angular.copy(e.target.tag);
-                setTimeout(() => { angular.element('#rangeSubgroupInfo').modal('show'); }, 0);
+                self.timeout(() => {
+                    self.selectedSubgroupData = angular.copy(e.target.tag);
+                    angular.element('#rangeSubgroupInfo').modal('show');
+                }, 0);
             },
             legend: {
                 verticalAlignment: "bottom",
@@ -790,8 +806,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                 return { color: point.value < specMin || point.value > specMax ? '#ff0000' : '#00ced1' };
             },
             onPointClick: (e) => {
-                self.selectedPointData = angular.copy(e.target.tag);
-                setTimeout(() => { angular.element('#pointInfo').modal('show'); }, 0);
+                self.timeout(() => {
+                    self.selectedPointData = angular.copy(e.target.tag);
+                    angular.element('#pointInfo').modal('show');
+                }, 0);
             },
             legend: {
                 verticalAlignment: "bottom",

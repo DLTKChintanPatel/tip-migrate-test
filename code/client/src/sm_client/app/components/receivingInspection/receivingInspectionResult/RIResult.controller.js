@@ -1,4 +1,4 @@
-// LINT_TAG 8F2606ACB5C8FF1C19BCA6806F3AF8BD9934938B3209E238309595CBFEC5CB2
+// LINT_TAG 958B63EB486FB93AA0F65FEE4B111DDDF696139596FDD95F2F9084FB358A995C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -22,6 +22,8 @@ class RIResultController extends ReceivingInspectionController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.isInspectionComplete = true;
+        this.resultAcceptedWarnings = [];
         this.faiPartTypes = [{
             "id": 'D',
             "name": this.vari[0].DETAIL
@@ -48,12 +50,14 @@ class RIResultController extends ReceivingInspectionController {
         });
 
         $scope.$on('SAVE_RECEIVING_INSPECTION_CHANGES', () => {
+            this.isInspectionComplete = false;
             this.saveRiResult();
         });
 
         $scope.$on('CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
             this.domain.setFlagChange(false);
             this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+            this.cancelChanges();
             this.loadUILayout();
             this.loadGridData();
             this.loadResultRemarks();
@@ -62,7 +66,8 @@ class RIResultController extends ReceivingInspectionController {
             }
         });
 
-        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI);
+        this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
+        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup;
         this.getAttachmentSettings();
         this.loadUILayout();
 
@@ -208,7 +213,8 @@ class RIResultController extends ReceivingInspectionController {
             } else {
                 this.riFirstArticle = data.riFirstArticle ? data.riFirstArticle : {};
                 this.riFaTrans = data.riFaTrans ? data.riFaTrans : [];
-                if(this.riFirstArticle.faiComplete == 'T') {
+                if (this.riFirstArticle.faiComplete == 'T') {
+                    this.isInspectionComplete = true;
                     this.saveRiResult();
                 } else {
                     this.initializeFaiCompletion();
@@ -218,11 +224,18 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     inspectionComplete() {
+        if(this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
+            let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME');
+            message.replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
+            this.showWarningMessages(message);
+            return;
+        }
         if (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F' &&
             "T" == this.domain.riSetup.activateFirstArticle) {
                 // TODO:
             this.openFaiCompletion();
         } else {
+            this.isInspectionComplete = true;
             this.saveRiResult();
         }
     }
@@ -247,13 +260,62 @@ class RIResultController extends ReceivingInspectionController {
         });
     }
 
+    validateRiResult(fai) {
+        let focusId = '';
+        let message = '';
+        let softUmMessage = '';
+        
+        if (this.domain.riSetup.reqInspectorRemarks == 'P' && (!this.domain.modifiedRiIdentRec.riRecord.resultText || this.domain.modifiedRiIdentRec.riRecord.resultText == '')) {
+            message += this.getVariMessage('INSPECT_REMARKS_HARD') + '\n';
+            focusId = 'lotResult';
+        }
+        
+        if (this.domain.riSetup.reqInspectorRemarks == 'M' && !this.resultAcceptedWarnings.includes('lotResult') && (!this.domain.modifiedRiIdentRec.riRecord.resultText || this.domain.modifiedRiIdentRec.riRecord.resultText == '')) {
+            softUmMessage += this.getVariMessage('INSPECT_REMARKS_SOFT') + '\n';
+            focusId = 'lotResult';
+        }
+
+        if (this.domain.riSetup.reqInspectorAttach == 'T' && !this.domain.modifiedRiIdentRec.riRecord.attachmentGrp) {
+            message += this.getVariMessage('REQ_ONE_ATTACHMENT') + '\n';
+            focusId = 'lotResult';
+        }
+
+        if (message) {
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                this.doFocus(focusId);
+            });
+        } else if (softUmMessage) {
+            this.messageDialogBoxService.show(softUmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.resultAcceptedWarnings.push('lotResult');
+                    saveRiResult(fai);
+                } else {
+                    this.doFocus(focusId);
+                }
+            });
+        }
+        return message == '' && softUmMessage == '';
+    }
+
     saveRiResult(fai) {
+        if (this.resultAcceptedWarnings.length == 0 && this.isInspectionComplete) {
+            this.resultAcceptedWarnings = [];
+            this.validateRiResult(fai);
+        }
+        this.faiSave = fai ? true : false;
         let params = {
             risn: this.domain.modifiedRiIdentRec.riRecord.risn,
             businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
             riRecord: this.domain.modifiedRiIdentRec.riRecord,
             inspectorMemoChanged: false,
+            transactList: this.domain.modifiedRiIdentRec.transactList,
+            userAcceptedWarnings: angular.copy(this.resultAcceptedWarnings),
         };
+        this.resultAcceptedWarnings = [];
+        if (this.isInspectionComplete || fai) {
+            params.completeInspection = true;
+        }
+
         if (this.name == "nonTraceableResultRI") {
             params.riRecord.qtyAccepted = this.quantities.qtyAcceptedNew;
             params.riRecord.qtyRejected = this.quantities.qtyRejectedNew;
@@ -274,11 +336,11 @@ class RIResultController extends ReceivingInspectionController {
                 params.faiScopeMemoText = this.scopeMemoText;
                 params.faiScopeMemoChanged = true;
             }
-            params.riFirstArticleTransact = this.riFaTrans;
+            params.faTransList = this.riFaTrans;
         }
         this.receivingInspectionService.saveRiResult(params).then(data=> {
             if(data.message) {
-                this.showWarningMessages(data.message);
+                this.handleValidationErrors(data.message,fai);
             } else {
                 this.domain.setFlagChange(false);
                 this.scope.$broadcast('RELOAD_RI_RESULT');
@@ -293,6 +355,109 @@ class RIResultController extends ReceivingInspectionController {
     showWarningMessages(message) {
         message = this.vari[0][message] ? this.vari[0][message] : message;
         return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    // RI Record validation
+    handleValidationErrors(message) {
+        let errors;
+        let isJson = true;
+        let self = this;
+        try {
+            errors = JSON.parse(message);
+        } catch (e) {
+            isJson = false;
+        }
+        if (message.indexOf("exception") >= 0 || !isJson) {
+            if (this.vari[0][message]) {
+                this.warningMessage = this.vari[0][message];
+            } else {
+                this.warningMessage = message;
+            }
+            angular.element('#riresultwarningmodal').modal('show');
+        } else {
+            this.domain.focusId = "";
+            let validData = true;
+            this.domain.savedDataConfirmMsgs = [];
+            this.resultAcceptedWarnings = [];
+
+            let str = "";
+            let errorMsg = "";
+            let ekey = "";
+            let dkey = "";
+
+            Object.keys(errors).forEach(key => {
+                let valType = errors[key][0];
+                if (valType == 'V' || valType == 'N') {
+                    validData = false;
+                    ekey = errors[key][1];
+                    str = self.vari[0][ekey];
+                    dkey = self.domain.displayLabelID[key];
+                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT") {
+                        errorMsg += (str.replace("%1%", key) + '\n');
+                    } else {
+                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                    }
+                    if (self.domain.focusId == "") {
+                        self.domain.focusId = key;
+                    }
+                } else {
+                    ekey = errors[key][1];
+                    let pair = [key, ekey];
+                    self.domain.savedDataConfirmMsgs.push(pair);
+                }
+            });
+
+            if (!validData) {
+                // If there are Errors, user cannot continue.
+                this.domain.savedDataConfirmMsgs = [];
+                this.warningMessage = errorMsg;
+                angular.element('#riresultwarningmodal').modal('show');
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.domain.savedDataConfirmMsgs != []) {
+                    this.showNextWarningMessage();
+                }
+            }
+            this.scope.$broadcast('RECEIVING_INSPECTION_INITIALIZE_LAYOUT');
+        }
+    }
+
+    showNextWarningMessage() {
+        if (this.domain.savedDataConfirmMsgs.length) {
+            let key = this.domain.savedDataConfirmMsgs[0][0];
+            let ekey = this.domain.savedDataConfirmMsgs[0][1];
+            let dkey = this.domain.displayLabelID[key];
+
+            this.domain.focusId = key;
+            let createWarningMessage = this.vari[0][ekey];
+            createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            this.confirmMessage = createWarningMessage;
+            angular.element('#riresultconfirmmodal').modal('show');
+        } else {
+            this.domain.focusId = "";
+            this.saveRiResult(this.faiSave);
+        }
+    }
+
+    confirmModalClickYes() {
+        var self = this;
+        let index = this.domain.savedDataConfirmMsgs.findIndex(function (element) {
+            return element[0] == self.domain.focusId;
+        });
+
+        if (index > -1) {
+            this.domain.savedDataConfirmMsgs.splice(index, 1);
+            this.resultAcceptedWarnings.push(this.domain.focusId);
+        }
+        this.showNextWarningMessage();
+    }
+
+    confirmModalClickNo() {
+        this.doFocus();
+    }
+
+    warningClickOk() {
+        this.doFocus();
     }
 
 }

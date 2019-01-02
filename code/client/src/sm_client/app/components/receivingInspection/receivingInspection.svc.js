@@ -1,4 +1,4 @@
-// LINT_TAG 141E56C06FAA56DA217B975BDA2860E3E7F3C96F737C8A5B80300A1E1963AF30
+// LINT_TAG D400D14EEB11C8EDFD86100712ED7B2A4BE6623A5341FFD40355747FE51B40A3
 'use strict';
 
 class ReceivingInspectionService {
@@ -36,6 +36,25 @@ class ReceivingInspectionService {
 
     saveRiResult(params) {
         return this.dataService.saveRiResult(params).then(result => result.data);
+    }
+
+    riGetPurchasingDetail(params) {
+        return this.dataService.riGetPurchasingDetail(params).then(result => result.data);
+    }
+
+    getPurchasingDetailsColumns(lang) {
+        let columns = [{
+                "alignment": 'center',
+                "dataField": 'clauseCode',
+                "caption": lang.CLAUSE_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'clauseDesc',
+                "caption": lang.DESCRIPTION
+            },
+        ];
+        return columns;
     }
 
     static factory ( dataService ) {

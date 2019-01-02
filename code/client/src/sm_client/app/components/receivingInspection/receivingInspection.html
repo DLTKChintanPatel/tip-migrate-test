@@ -28,7 +28,7 @@
     </div> -->
 
     <div id="purchasingDetail" style="margin-left:15px">
-        <button class="btn btn-primary" type="button" ng-click="vm.openPurchasingDetail()" ng-attr-title="{{vm.vari[0].PURCHASING_DETAIL}}" style="width: 140px;">{{vm.vari[0].PURCHASING_DETAIL}}</button>
+        <button class="btn btn-primary" type="button" ng-click="vm.openPurchasingDetail()" ng-attr-title="{{vm.vari[0].PURCHASING_DETAIL}}" ng-disabled="!vm.canViewPurchasingDetails()" style="width: 140px;">{{vm.vari[0].PURCHASING_DETAIL}}</button>
     </div>
     <div id="modifyKeyData">
         <button class="btn btn-primary" type="button" ng-click="vm.clickModifyKeyData()" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}" style="width: 140px;">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
@@ -267,7 +267,84 @@
     </div>
 </div>
 
-<!-- Modal dialogs-->
+
+
+<!-- Purchasing Details-->
+<div class="modal" id="purchasingDetails" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vm.vari[0].PURCHASING_DETAIL}}
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <tipgrid
+                            gridcontainer="vm.RIPurchasingDetailsGridContainer"
+                            gridconfig="vm.purchasingDetailsConfig"
+                            results="vm.clauseList">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label>{{ vm.vari[0].CLAUSE_ID_NOTES }}</label>
+                                <div id="clauseIdNotes" ng-disabled="true" contenteditable="false" class="form-control input-md" ng-model="vm.clauseIdNotesText"
+                                    style="overflow:auto;resize:both;height:83px"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12" style="height:24px;">
+                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"></attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label>{{ vm.vari[0].PURCHASE_ORDER_LINE_NOTES }}</label>
+                                <div id="poLineNotes" ng-disabled="true" contenteditable="false" class="form-control input-md" ng-model="vm.poLineText"
+                                    style="overflow:auto;resize:both;height:83px"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12" style="height:24px;">
+                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"></attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label>{{ vm.vari[0].PURCHASE_ORDER_HEADER_NOTES }}</label>
+                                <div id="poLineHeaderNotes" ng-disabled="true" contenteditable="false" class="form-control input-md" ng-model="vm.poLineHeaderText"
+                                    style="overflow:auto;resize:both;height:83px"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12" style="height:24px;">
+                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"></attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 <div class="modal3 fade" id="riinspwarningmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
