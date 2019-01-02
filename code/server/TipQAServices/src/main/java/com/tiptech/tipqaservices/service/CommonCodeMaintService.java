@@ -2898,12 +2898,13 @@ public class CommonCodeMaintService {
             response.setMessage("TOOL_NUM_NOT_FOUND");
             return response;
         }
-        // String[] excluded = {"gtTypePk", "businessUnit", "typeRev", "whoModified"};
-        PropertyHelper.copyProperties(req, newgtRepair);
-        //if (req.isIsNew()) {
-        //  newgtRepair.setBusinessUnit(req.getBusinessUnit());
-        //}
+         String[] excluded = {"gtRepairPk", "businessUnit", "RStatus"};
+        PropertyHelper.copyProperties(req, newgtRepair,excluded);
+        if (req.isIsNew()) {
+         newgtRepair.setBusinessUnit(req.getBusinessUnit());
+        }
         //newgtRepair.setTypeRev(newgtRepair.getTypeRev()+ 1);
+        newgtRepair.setRStatus("A");
         //newgtCalCriteria.setCritDate(UtilDAO.getDBCurrentDate());
         //newgtRepair.setWhoModified(userInfo.getLoginId());
         /*if(req.isCaTypeCommentsUpdated()) {
@@ -3078,9 +3079,7 @@ public class CommonCodeMaintService {
         List<GtInventory> inventoryList = new ArrayList<GtInventory>();
         for (GtInventory cc : inventory) {
             GtInventory gtInventory = new GtInventory();
-
             PropertyHelper.copyProperties(cc, gtInventory);
-
             inventoryList.add(gtInventory);
         }
         response.setGtInventoryList(inventoryList);

@@ -64,9 +64,9 @@ public class GtInventoryDAO extends BaseDAO {
                 cr.add(Restrictions.eq("location", req.getLocation()));
             }
         }
-        if (req.getReorder() != 0) {
+        /*if (req.getReorder() != 0) {
             cr.add(Restrictions.like("reorder", req.getReorder()));
-        }
+        }*/
 
         if (req.getQtyOnHand() != 0) {
             cr.add(Restrictions.like("qtyOnHand", req.getQtyOnHand()));
@@ -99,6 +99,7 @@ public class GtInventoryDAO extends BaseDAO {
             cr.add(Restrictions.like("cost", req.getCost()));
 
         }
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         if (req.getAttachmentGrp() != 0) {
             cr.add(Restrictions.like("attachmentGrp", req.getAttachmentGrp()));
         }

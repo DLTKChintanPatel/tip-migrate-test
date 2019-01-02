@@ -32,6 +32,7 @@ public class GtRepair  extends DomainBase {
      private String purchaseOrder;
      private String ncRequired;
      private String replaceAction;
+     private String RStatus;
 
     public GtRepair() {
     }
@@ -45,7 +46,7 @@ public class GtRepair  extends DomainBase {
         this.ncRequired = ncRequired;
         this.replaceAction = replaceAction;
     }
-    public GtRepair(long gtRepairPk, String toolNum, Date repairStartDate, String repairHrs, Date repairEndDate, BigDecimal repairCost, String repairCode, String loginid, Long repairMtsn, Long ncsn, String repairedBy, long repairSn, String businessUnit, String workOrder, long attachmentGrp, String gtype, String replaceByToolNum, String purchaseOrder, String ncRequired, String replaceAction) {
+    public GtRepair(long gtRepairPk, String toolNum, Date repairStartDate, String repairHrs, Date repairEndDate, BigDecimal repairCost, String repairCode, String loginid, Long repairMtsn, Long ncsn, String repairedBy, long repairSn, String businessUnit, String workOrder, long attachmentGrp, String gtype, String replaceByToolNum, String purchaseOrder, String ncRequired, String replaceAction,String RStatus) {
        this.gtRepairPk = gtRepairPk;
        this.toolNum = toolNum;
        this.repairStartDate = repairStartDate;
@@ -66,6 +67,7 @@ public class GtRepair  extends DomainBase {
        this.purchaseOrder = purchaseOrder;
        this.ncRequired = ncRequired;
        this.replaceAction = replaceAction;
+       this.RStatus = RStatus;
     }
    
     public long getGtRepairPk() {
@@ -209,7 +211,15 @@ public class GtRepair  extends DomainBase {
         this.replaceAction = replaceAction;
     }
 
+    public String getRStatus() {
+        return RStatus;
+    }
 
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
+
+    
 
 
 }
