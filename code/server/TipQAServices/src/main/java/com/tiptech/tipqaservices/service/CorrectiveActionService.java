@@ -1,4 +1,4 @@
-// LINT_TAG 5D077D255EF2229B0460B4B80E970E8244C57E439EA6C257C5370F0D1860B336
+// LINT_TAG 8C037BD58CC2272D26542EDD93CBC5FBC6264C56966E8B1693A488A2D249E0E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2026,6 +2026,22 @@ public class CorrectiveActionService {
             finalCaTypes = caListBySecurityGrp;
         }
         List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(finalCaTypes, buList, module);
+        response.setCaTypes(caTypes);
+        return response;
+    }
+    
+    public CaTypesResponseDTO getCATypesToGenerateCAFromSPC(BaseRequestDTO request) throws Exception{
+        CaTypesResponseDTO response = new CaTypesResponseDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> caListBySecurityGrp = securityDAO.getUserCATypesCreate(userInfo.getBusinessUnit(), buList, userInfo.getSecurityGroups());
+        
+        String module = "";
+        if (StringUtils.isNotEmpty(userInfo.getRestrictSupplier())) {
+            module = "PS";
+        }
+
+        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caListBySecurityGrp, buList, module);
         response.setCaTypes(caTypes);
         return response;
     }
