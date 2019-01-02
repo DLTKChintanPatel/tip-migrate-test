@@ -1,4 +1,4 @@
-// LINT_TAG 532C2429EB3C1335EAEB6D3BC3FE013B87F3109BCB1BB4A9DFD79B423EC083B9
+// LINT_TAG D0DB6ACC936DC5BD617512E5B63835B4422AC9C222686DB50CE7B06FE451CEC0
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -410,7 +410,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/modifyBlankCrit", method = RequestMethod.PUT)
     public RICriteriaListResponseDTO modifyBlankCriteria(@RequestBody RIBlankCritModRequestDTO req) {
         RICriteriaListResponseDTO response = null;
@@ -428,7 +428,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/addBlankCritToInspect", method = RequestMethod.PUT)
     public RICriteriaListResponseDTO addBlankCriteria(@RequestBody RIBlankCritInsertRequestDTO req) {
         RICriteriaListResponseDTO response = null;
@@ -464,7 +464,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/deleteCriteria", method = RequestMethod.PUT)
     public SuccessDTO deleteCriteriaRow(@RequestBody RIDeleteCriteriaRequestDTO req) {
         SuccessDTO response = new SuccessDTO();
@@ -481,7 +481,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/getRiFirstArticle", method = RequestMethod.PUT)
     public RIFirstArticleResponseDTO getRiFirstArticle(@RequestBody RICriteriaAuxRequestDTO req) {
         RIFirstArticleResponseDTO response = null;
@@ -499,7 +499,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/saveRiFirstArticle", method = RequestMethod.PUT)
     public RIFirstArticleResponseDTO saveRiFirstArticle(@RequestBody RIFirstArticleRequestDTO req) throws Throwable {
         RIFirstArticleResponseDTO response = null;
@@ -517,7 +517,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/getRiNcHistory", method = RequestMethod.PUT)
     public RiNcHistoryResponseDTO getRiNcHistory(@RequestBody RiNcHistoryRequestDTO req) {
         RiNcHistoryResponseDTO response = null;
@@ -535,7 +535,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/saveRiResult", method = RequestMethod.PUT)
     public RiResultSaveResponseDTO saveRiResult(@RequestBody RiResultSaveRequestDTO req) {
         RiResultSaveResponseDTO response = null;
@@ -553,7 +553,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/splitRiTransact", method = RequestMethod.PUT)
     public RITransactListResponseDTO splitRiTransact(@RequestBody RITransactSplitRequestDTO req) {
         RITransactListResponseDTO response = null;
@@ -571,7 +571,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/getPurchasingDetail", method = RequestMethod.PUT)
     public RIPurchaseDetailResponseDTO getPurchaseDetail(@RequestBody RICriteriaAuxRequestDTO req) {
         RIPurchaseDetailResponseDTO response = null;
@@ -584,6 +584,78 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RIPurchaseDetailResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/addCriteriaRow", method = RequestMethod.PUT)
+    public RICriteriaListResponseDTO addCriteriaRow(@RequestBody RIInspectSaveRequestDTO req) {
+        RICriteriaListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.addCriteriaRow(req);
+            } else if(req == null) {
+                response = new RICriteriaListResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RICriteriaListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/addRemainingCriteriaRows", method = RequestMethod.PUT)
+    public RICriteriaListResponseDTO addRemainingCriteriaRows(@RequestBody RIInspectSaveRequestDTO req) {
+        RICriteriaListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.addRemainingCriteriaRows(req);
+            } else if(req == null) {
+                response = new RICriteriaListResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RICriteriaListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/deleteCriteriaRow", method = RequestMethod.PUT)
+    public SuccessDTO deleteCriteriaRow(@RequestBody RIInspectSaveRequestDTO req) {
+        SuccessDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.deleteCriteriaRow(req);
+            } else if(req == null) {
+                response = new SuccessDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new SuccessDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/reverseRiRecord", method = RequestMethod.PUT)
+    public RIIdentificationRecordDTO reverseRiRecord(@RequestBody RIIdentificationRequestDTO req) {
+        RIIdentificationRecordDTO response = null;
+        try {
+            if(true || (req != null && req.validate())) {
+                response = receivingInspectionService.reverseRiRecord(req);
+            } else if(req == null) {
+                response = new RIIdentificationRecordDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RIIdentificationRecordDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

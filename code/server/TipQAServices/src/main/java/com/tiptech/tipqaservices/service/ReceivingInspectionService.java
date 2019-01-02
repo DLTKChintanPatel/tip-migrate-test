@@ -1,4 +1,4 @@
-// LINT_TAG 72DB17A4A7F369E831AF685A9A0F7B8828241A39EC263003408FC8ADC1A121A6
+// LINT_TAG 349573EEF2F783206FAA9909A63D230BB9A4A526DE50A0174F333FB1E74AC3E5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -243,7 +243,7 @@ public class ReceivingInspectionService {
 
     @Autowired
     private RiMasterDAO riMasterDAO;
-    
+
     @Autowired
     private RiPoLineItemDAO riPoLineItemDAO;
 
@@ -314,7 +314,7 @@ public class ReceivingInspectionService {
         session.save(riClause);
     }
 
-    private RiNumResult buildNumResult(Long risn, String busUnit, String piece, String critCode, Long critSn, String critType, String measureType, String serial) {
+    private RiNumResult buildNumResult(Long risn, String busUnit, String piece, String critCode, Long critSn, String critType, String measureType, String serial) throws Exception {
         RiNumResult nr = new RiNumResult();
         nr.setRisn(risn);
         nr.setBusinessUnit(busUnit);
@@ -325,6 +325,8 @@ public class ReceivingInspectionService {
         nr.setCritType(critType);
         nr.setMeasurementType(measureType);
         nr.setSerialNum(serial);
+        nr.setWhoModified(userInfo.getLoginId());
+        nr.setDateModified(dateUtils.getCurrentDBDate());
 
         return nr;
     }
@@ -1545,7 +1547,7 @@ public class ReceivingInspectionService {
             riRecord.setDateInsp(now);
             riRecord.setInspBy(userInfo.getLoginId());
             riRecord.setWhoModified(userInfo.getLoginId());
-            
+
             receivingDAO.saveRiRecord(session, riRecord);
 
             for(RiTransact rt : req.getSerialList()) {
@@ -1890,7 +1892,7 @@ public class ReceivingInspectionService {
         List<RICriteriaRecordDTO> result = req.getRiCriteriaRecords();
         response.setRiCriteriaRecords(result);
         List<RICriteriaRecordDTO> data = req.getRiCriteriaRecords();
-        
+
         Set<String> processed = new HashSet<>();
 
         // process list, criteria at a time, generally just one
@@ -2140,12 +2142,12 @@ public class ReceivingInspectionService {
                         riNumResult.setDateModified(now);
                         receivingDAO.saveRiNumResult(session, riNumResult);
                     }
-                    
+
                     rec.setRevisionDate(riResult.getRevisionDate());
                     rec.setLoginId(riResult.getLoginId());
                     rec.setResultMtsn(riResult.getResultMtsn());
                     rec.setResultAttachmentGrp(riResult.getResultAttachmentGrp());
-                    
+
                     rec.setRiNumResultPk(riNumResult.getRiNumResultPk());
                     rec.setNumCritType(riNumResult.getCritType());
                 }
@@ -2364,7 +2366,7 @@ public class ReceivingInspectionService {
 
         if(message.length() == 0) {
             riRecord.setWhoModified(userInfo.getLoginId());
-            
+
             receivingDAO.saveRiRecord(session, riRecord);
 
             RIIdentificationRequestDTO req = new RIIdentificationRequestDTO();
@@ -3664,7 +3666,7 @@ public class ReceivingInspectionService {
                 }
             }
         }
-        
+
         // viewed purchasing details?
         if(!"D".equals(riSetup.getActivatePurchDetail()) && !"T".equals(riRecord.getPurchDetailViewed())) {
             resultPair = new ResultAndMessage();
@@ -3886,13 +3888,13 @@ public class ReceivingInspectionService {
             response.setMessage("RI_TRANSACT_NOT_FOUND");
             return response;
         }
-        
+
         BigDecimal splitQty = req.getSplitAmount().setScale(4, RoundingMode.HALF_UP);
         if(splitQty.compareTo(sourceTransact.getQtySn()) >= 0) {
             response.setMessage("TRACEABLE_SPLIT_ERR");
             return response;
         }
-        
+
         BigDecimal newSourceValue = sourceTransact.getQtySn().subtract(splitQty);
 
         RiTransact newTransact = new RiTransact();
@@ -3916,29 +3918,113 @@ public class ReceivingInspectionService {
 
         return response;
     }
-    
+
     @Transactional
     public RIPurchaseDetailResponseDTO getPurchaseDetail(RICriteriaAuxRequestDTO req) throws Exception {
         RIPurchaseDetailResponseDTO response = new RIPurchaseDetailResponseDTO();
-        
+
         Session session = sessionFactory.getCurrentSession();
-        
+
         RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
-        
+
         List<RiClauseDTO> clauseList = receivingDAO.getClauseList(session, req.getRisn(), req.getBusinessUnit());
         response.setClauseList(clauseList);
-        
+
         RiPoLineItem lineItem = null;
         if(riRecord.getPoNumber() != null && riRecord.getLineNumber() != null && riRecord.getReleaseNum() != null) {
             lineItem = riPoLineItemDAO.getLineItem(session, riRecord.getReleaseNum(), riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getLineNumber());
         }
-        if(lineItem != null){
+        if(lineItem != null) {
             response.setRiPoLineItem(lineItem);
         }
+
+        if(!"T".equals(riRecord.getPurchDetailViewed()) && "S".equals(riRecord.getInspStatus())) {
+            riRecord.setPurchDetailViewed("T");
+            riRecord.setWhoModified(userInfo.getLoginId());
+            receivingDAO.saveRiRecord(session, riRecord);
+        }
+
+        return response;
+    }
+
+    @Transactional
+    public RICriteriaListResponseDTO addCriteriaRow(RIInspectSaveRequestDTO req) throws Exception {
+        RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
+
+        RICriteriaRecordDTO exist = req.getRiCriteriaRecords().get(0);
+        if("X".equals(exist.getCritType())) {
+            response.setMessage("BLANK_CRITERIA_NO_ADD");
+            return response;
+        }
         
-        riRecord.setPurchDetailViewed("T");
-        riRecord.setWhoModified(userInfo.getLoginId());
-        receivingDAO.saveRiRecord(session, riRecord);
+        Session session = sessionFactory.getCurrentSession();
+        
+        // create a new numResult
+        RiNumResult riNumResult = buildNumResult(req.getRisn(), req.getBusinessUnit(), exist.getPiece(), exist.getCritCode(), exist.getCritSn(), "I", exist.getMeasurementType(), exist.getSerialNum());
+        receivingDAO.saveRiNumResult(session, riNumResult);
+        
+        RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
+        String[] ignore = {"actionCode", "attribute", "numCritType", "findingCode", "measure", "riNumResultPk"};
+        PropertyHelper.copyProperties(exist, dto, ignore);
+        dto.setNumCritType(riNumResult.getCritType());
+        dto.setRiNumResultPk(riNumResult.getRiNumResultPk());
+        
+        List<RICriteriaRecordDTO> riCriteriaRecords = new ArrayList<>();
+        riCriteriaRecords.add(dto);
+        
+        response.setRiCriteriaRecords(riCriteriaRecords);
+        
+        return response;
+    }
+
+    @Transactional
+    public RICriteriaListResponseDTO addRemainingCriteriaRows(RIInspectSaveRequestDTO req) {
+        RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
+
+        RICriteriaRecordDTO exist = req.getRiCriteriaRecords().get(0);
+        if("X".equals(exist.getCritType())) {
+            response.setMessage("BLANK_CRITERIA_NO_ADD");
+            return response;
+        }
+        
+        //Session session = sessionFactory.getCurrentSession();
+        
+        //RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+        
+        //RiResult riResult = receivingDAO.getRiResult(session, exist.getRiResultPk());
+        
+        // get piece count
+        //TODO
+        
+        return response;
+    }
+
+    @Transactional
+    public SuccessDTO deleteCriteriaRow(RIInspectSaveRequestDTO req) throws Exception {
+        SuccessDTO response = new SuccessDTO();
+        
+        RICriteriaRecordDTO exist = req.getRiCriteriaRecords().get(0);
+        if("X".equals(exist.getCritType()) || !"I".equals(exist.getNumCritType())) {
+            response.setMessage("CRITERIA_ROW_NO_DELETE");
+            return response;
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        int cnt = receivingDAO.deleteNumResult(session, exist.getRiNumResultPk(), userInfo.getLoginId());
+        if (cnt > 0) {
+            response.setSuccess(true);
+        } else {
+            response.setSuccess(false);
+        }
+
+        return response;
+    }
+    
+    public RIIdentificationRecordDTO reverseRiRecord(RIIdentificationRequestDTO req) {
+        RIIdentificationRecordDTO response = new RIIdentificationRecordDTO();
+        
+        // TODO
         
         return response;
     }
