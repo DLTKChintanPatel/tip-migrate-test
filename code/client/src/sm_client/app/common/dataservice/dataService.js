@@ -1,4 +1,4 @@
-// LINT_TAG 9E48FD2178EBE0F79C94DB8CC84C3DA1115D1EF3B55F07AF836CA3109A4843AE
+// LINT_TAG 82DAE03DE085E1D4A99D088B529DD87843B970C5DE50F415893CC34FB126AD5E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1457,6 +1457,10 @@ class DataService {
 
     getCaTypesListForCaGeneration(params) {
         return this.doPut('ca/getCATypesToGenerateCAFromAM', params);
+    }
+
+    getCaTypesListForSpc(params) {
+        return this.doPut('ca/getCATypesToGenerateCAFromSPC', params);
     }
 
     deleteAudit(params) {

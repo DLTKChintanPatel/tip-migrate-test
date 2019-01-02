@@ -11,7 +11,7 @@
                 <div class="col-sm-2 text-right">
                     <label>{{vm.vari[0].MACHINE_CODE}}</label>
                 </div>
-                <div class="col-sm-2">
+                <div class="col-sm-1">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.machine" readonly>
                 </div>
                 <div class="col-sm-2 text-right">
@@ -19,6 +19,9 @@
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.critCode" readonly>
+                </div>
+                <div class="col-sm-1">
+                    <button class="btn" ng-click="vm.createCa()">{{vm.vari[0].CREATE_CA}}</i></button>
                 </div>
             </div>
             <div class="row" style="margin-top: 10px;">
@@ -103,5 +106,22 @@
             </li>
         </ul>
         <ui-view></ui-view>
+    </div>
+</div>
+
+<div class="modal" id="caTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" data-dismiss="modal" ng-click="vm.selectedCaType()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="close" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <h4 class="modal-title">{{vm.vari[0].CREATE_CA}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class='col-sm-12'>
+                    <tipgrid gridcontainer="vm.spcPartResultsCaTypeGridContainer" gridconfig="vm.caTypeListGridConfig" results="vm.caTypeListGridData"></tipgrid> 
+                </div>
+            </div>
+        </div>
     </div>
 </div>

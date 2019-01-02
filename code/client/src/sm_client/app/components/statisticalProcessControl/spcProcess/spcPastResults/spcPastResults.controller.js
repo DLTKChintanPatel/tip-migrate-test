@@ -1,7 +1,9 @@
-// LINT_TAG 733E280D3E6FA881D21DA9D2045BF30BB5E54503BA291A23F272B37556D09A70
+// LINT_TAG 9C9B6E70051586EEE914EBD10F9863D22C4BD88B7220F2620940DECFAA31543C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridScrollToRow, gridDoubleClick } from '../../../grid/grid.controller';
 
 class SpcPastResultsController extends ComponentController {
     constructor(name, spcPastResultsService, dataService, $state, spcPastResultsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -13,6 +15,7 @@ class SpcPastResultsController extends ComponentController {
         this.Scope = $scope;
         this.timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.spcPartResultsCaTypeGridContainer = "spcPartResultsCaTypeGridContainer";
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         if(!this.$state.previousState.name.includes("app.statisticalprocesscontrol.spcpastresults")){
@@ -23,6 +26,15 @@ class SpcPastResultsController extends ComponentController {
         $log.info("SpcPastResults:", this);
         if (!this.vari) {
             this.initLanguage(timeout);
+        }
+        
+        if (this.vari) {
+            this.caTypeListGridConfig = this.getCaTypeListGridConfigs(this.vari);
+        } else {
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                this.vari = this.dataService.returnLanguage();
+                this.caTypeListGridConfig = this.getCaTypeListGridConfigs(this.vari);
+            });
         }
 
         let self = this;
@@ -75,6 +87,62 @@ class SpcPastResultsController extends ComponentController {
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.Scope.$broadcast('SPC_PAST_RESULTS_RECORD_CHANGED');
+    }
+
+    createCa() {
+        this.spcPastResultsService.getCaTypesListForSpc().then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.caTypeListGridData = data.caTypes;
+                if (this.caTypeListGridData.length > 1) {
+                    angular.element('#caTypeModal').modal('show');
+
+                } else {
+                    this.messageDialogBoxService.show(this.vari[0].NO_TYPES_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        });
+    }
+
+    selectedCaType() {
+        let rows = getGridInstance(this.spcPartResultsCaTypeGridContainer).getSelectedRowsData();
+        if(rows.length > 0) {
+            createCaWithCaType(rows[0]);
+        }
+    }
+
+    createCaWithCaType() {
+        // ADD MORE HERE
+    }
+
+    getCaTypeListGridConfigs () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.spcPastResultsService.getCaTypeListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            e.component.selectRows(e.key, false);
+        };
+        return gridConfig;
     }
 }
 
