@@ -19,11 +19,11 @@ import FactoryFindForm from '../../../../common/factoryFindForm/factoryFindForm'
 import DepartmentFindForm from '../../../../common/departmentFindForm/departmentFindForm';
 import LoginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
 import opendmcategoryFindForm  from '../../../../common/dmCategoryFindForm/dmCategoryFindForm';
-import  ProductGroupFindForm  from '../../../../common/productGroupFindForm/productGroupFindForm';
-import  ProductSubGroupFindForm  from '../../../../common/productSubGroupFindForm/productSubGroupFindForm';
+import ProductGroupFindForm  from '../../../../common/productGroupFindForm/productGroupFindForm';
+import ProductSubGroupFindForm  from '../../../../common/productSubGroupFindForm/productSubGroupFindForm';
 let dmParentDocument = angular.module('dmparentdocument', [
     'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
-     'locationfindform','factoryfindform', 'departmentfindform', 'loginidfindform', opendmcategoryFindForm.name, 'ProductGroupFindForm', 'ProductSubGroupFindForm'
+     'locationfindform','factoryfindform', 'departmentfindform', 'loginidfindform', opendmcategoryFindForm.name, 'productgroupfindform', 'productsubgroupfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
