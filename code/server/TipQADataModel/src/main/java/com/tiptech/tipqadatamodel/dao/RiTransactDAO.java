@@ -1,4 +1,4 @@
-// LINT_TAG EEDDE73CA029513CC171953FA8F24C85DFCED54B1E9467D2FEF61A1A2BF9BB0E
+// LINT_TAG 9D878555BD378565625EF8514124EC35F1F9A3130D2C4C7210594F5C577BEC36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,9 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.util.List;
 import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -28,7 +31,6 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Dhaivat
  */
 @Repository(value = "RiTransactDAO")
-@Transactional
 public class RiTransactDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(RiTransactDAO.class);
@@ -36,6 +38,7 @@ public class RiTransactDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
+    @Transactional
     public RiTransact getRiTransactByReceiverAndSerialNum(String businessUnit, String receiverNum, String serialNumber){
       Session session = sessionFactory.getCurrentSession();
       Criteria cr = session.createCriteria(RiTransact.class);
@@ -47,6 +50,7 @@ public class RiTransactDAO extends BaseDAO{
       return riTransact;        
     }
     
+    @Transactional
     public List<RiTransact> getRiTransactByReceiver(String businessUnit, String receiverNum){
       Session session = sessionFactory.getCurrentSession();
       Criteria cr = session.createCriteria(RiTransact.class);
@@ -57,6 +61,7 @@ public class RiTransactDAO extends BaseDAO{
       return riTransactList;        
     }
     
+    @Transactional
     public boolean isRIHasDestroyedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiTransact.class);
@@ -71,6 +76,7 @@ public class RiTransactDAO extends BaseDAO{
         return (riTransactList.size() > 0);  
     }
     
+    @Transactional
     public boolean isRIHasScrappedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiTransact.class);
@@ -85,6 +91,7 @@ public class RiTransactDAO extends BaseDAO{
         return (riTransactList.size() > 0);  
     }
     
+    @Transactional
     public boolean isRIHasReturnedAndAcceptedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
         StringBuilder sb = new StringBuilder( 1048 );
         sb.append( "Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n" +
@@ -118,6 +125,19 @@ public class RiTransactDAO extends BaseDAO{
         }
     }
     
+    public RiTransact getRiTransact(Session session, long riTransactPk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
+        Root<RiTransact> root = criteria.from(RiTransact.class);
+        criteria.select(root).where(builder.equal(root.get("riTransactPk"), riTransactPk));
+        List<RiTransact> tlist = session.createQuery(criteria).getResultList();
+        if(tlist.isEmpty()) {
+            return null;
+        }
+        return tlist.get(0);
+    }
+    
+    @Transactional
     public RiTransact getLastRiTransact(List<String> buList, List<String> partList, String serialNum) {
         StringBuilder sb = new StringBuilder( 256 );
         
@@ -148,6 +168,7 @@ public class RiTransactDAO extends BaseDAO{
 
     }
     
+    @Transactional
     public RiTransact saveRiTransact(RiTransact riTransact) {
         Session session = sessionFactory.getCurrentSession();
         

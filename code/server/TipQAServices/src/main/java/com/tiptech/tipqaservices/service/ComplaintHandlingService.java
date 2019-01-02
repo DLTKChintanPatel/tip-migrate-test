@@ -1,4 +1,4 @@
-// LINT_TAG 308DFC4A01C582DB1484057DC37F46B590A3EF0239B3687A3965E47D227DA03F
+// LINT_TAG D01814F31D716032E021E09F25F429D13371BA26519D8E3C60BA7840985643C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,7 +52,9 @@ import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChBaseDTO;
+import com.tiptech.tipqaservices.dto.ChCcaListDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
@@ -582,7 +584,7 @@ public class ComplaintHandlingService {
                     canSave = true;
                     chComplaintUpdate = updatesNcline;
                     //SET DEFAULT PEOPERTIES    
-                // TODO:  setDeafultChComplaintFields(chComplaintUpdate);
+                    setDeafultChComplaintFields(chComplaintUpdate);
                 } else {
                     updatesNcline.setRevision(fetchedNcline.getRevision());
                     String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chComplaintPk"};
@@ -623,6 +625,213 @@ public class ComplaintHandlingService {
         chProduct.setIsTextRevised("F");
         chProduct.setIsAttachmentRevised("F");
         chProduct.setIsLetterDeleted("F");
-     }
+    }
+    
+    private void setDeafultChComplaintFields(ChComplaint chComplaint){
+        if(isNull(chComplaint.getAttachmentGrp())){
+            chComplaint.setAttachmentGrp(0);
+        }
+        chComplaint.setPopupComplete("F");
+        chComplaint.setIsPopupRevised("F");
+        chComplaint.setIsTextRevised("F");
+        chComplaint.setIsAttachmentRevised("F");
+        chComplaint.setIsLetterDeleted("F");
+    }
+            
+    private void setDeafultChCcaFields(ChCca chCca){
+        if(isNull(chCca.getAttachGrpCause())){
+            chCca.setAttachGrpCause(0);
+        }
+        if(isNull(chCca.getAttachGrpCorr())){
+            chCca.setAttachGrpCorr(0);
+        }
+        if(isNull(chCca.getAttachGrpPrev())){
+            chCca.setAttachGrpPrev(0);
+        }
+        chCca.setPopupComplete("F");
+        chCca.setIsPopupRevised("F");
+        chCca.setIsCaTextRevised("F");
+        chCca.setIsCauseTextRevised("F");
+        chCca.setIsPaTextRevised("F");
+        chCca.setIsCaAttachmentRevised("F");
+        chCca.setIsCauseAttachmentRevised("F");
+        chCca.setIsPaAttachmentRevised("F");
+        chCca.setIsLetterDeleted("F");
+    }
+    
+    private void setDeafultChEvaluationFields(ChEvaluation chEvaluation){
+        if(isNull(chEvaluation.getAttachmentGrp())){
+            chEvaluation.setAttachmentGrp(0);
+        }
+        chEvaluation.setComplaintValid("F");
+        chEvaluation.setPopupComplete("F");
+        chEvaluation.setIsPopupRevised("F");
+        chEvaluation.setIsTextRevised("F");
+        chEvaluation.setIsAttachmentRevised("F");
+        chEvaluation.setIsLetterDeleted("F");
+    }
+    
+    public ChEvaluationListDTO saveChEvaluation(ChEvaluationListDTO req) throws Exception {
+        Date now = dateUtils.getCurrentDBDate();
+        ChEvaluationListDTO response = new ChEvaluationListDTO();
+        List<ChEvaluation> chEvaluationResponse = new ArrayList<>();
+        List<ChEvaluation> chEvaluationList = req.getEvaluations();
+        List<ChEvaluation> chEvaluationListFromDb = complaintHandlingDAO.getChEvaluations(req.getChsn(), req.getBusinessUnit());
+        if(!isNull(chEvaluationListFromDb)){
+            chEvaluationListFromDb.forEach((chEvaluationsFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < chEvaluationList.size() && !found; i++) {
+                    found = chEvaluationList.get(i).getChLetter().equals(chEvaluationsFromDb.getChLetter());
+                }
+                if (!found) {
+                    complaintHandlingDAO.deleteObject(chEvaluationsFromDb);
+                }
+            });
+        }
+        this.saveEvaluation(chEvaluationList, chEvaluationListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit(), chEvaluationResponse);
+        response.setEvaluations(chEvaluationResponse);
+        return response;
+    }
+    
+    private void saveEvaluation(List<ChEvaluation> chEvaluationList, List<ChEvaluation> chEvaluationListFromDb, long chsn, Date now, String loginId, String businessUnit, List<ChEvaluation> chEvaluationResponse) throws IllegalAccessException, InvocationTargetException {
+       if(chEvaluationList != null){
+            for(ChEvaluation chEvaluation: chEvaluationList){
+                ChEvaluation chEvaluationUpdate = null;
+                ChEvaluation fetchedNcline = null;
+                chEvaluation.setChsn(chsn);
+                //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+                boolean found = false;
+                for(int i = 0; i < chEvaluationListFromDb.size() && !found; i++) {
+                    if (chEvaluationListFromDb.get(i).getChLetter().equals(chEvaluation.getChLetter())) {
+                        fetchedNcline = chEvaluationListFromDb.get(i);
+                        found = true;
+                    }
+                }
 
+                boolean isNew = isNull(fetchedNcline);
+                boolean canSave = false;
+
+                ChEvaluation updatesNcline = new ChEvaluation();
+                BeanUtils.copyProperties(chEvaluation, updatesNcline,PropertyHelper.getNullPropertyNames(chEvaluation));
+
+                if (isNew) {
+                    canSave = true;
+                    chEvaluationUpdate = updatesNcline;
+                    //SET DEFAULT PEOPERTIES
+                    setDeafultChEvaluationFields(chEvaluationUpdate);
+                } else {
+                    updatesNcline.setRevision(fetchedNcline.getRevision());
+                    String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chEvaluationPk"};
+                    canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
+                            ("T".equalsIgnoreCase(chEvaluation.getIsTextRevised()))  ||
+                            ("T".equalsIgnoreCase(chEvaluation.getIsAttachmentRevised())));
+                    chEvaluationUpdate = fetchedNcline;
+                }
+                if (!canSave) {
+                    chEvaluationResponse.add(chEvaluationUpdate);
+                }
+                if (!canSave) {
+                    continue;
+                }
+
+                chEvaluationUpdate.setDateModified(now);
+                chEvaluationUpdate.setWhoModified(loginId);
+                if (isNew) {
+                    chEvaluationUpdate.setRevision(1);
+                    chEvaluationUpdate.setBusinessUnit(businessUnit);
+                    complaintHandlingDAO.saveChEvaluation(chEvaluationUpdate, chEvaluationUpdate.getCommentsText());
+                } else {
+                    String[] excludedProperties = {"chEvaluationPk"};
+                    BeanUtils.copyProperties(updatesNcline, chEvaluationUpdate, excludedProperties);
+                    chEvaluationUpdate.setRevision(chEvaluationUpdate.getRevision() + 1);
+                    complaintHandlingDAO.updateChEvaluation(chEvaluationUpdate, chEvaluationUpdate.getCommentsText());
+                }
+                chEvaluationResponse.add(chEvaluationUpdate);
+            }
+        }
+   }
+    
+   public ChCcaListDTO saveChCca(ChCcaListDTO req) throws Exception {
+        Date now = dateUtils.getCurrentDBDate();
+        ChCcaListDTO response = new ChCcaListDTO();
+        List<ChCca> chCcaResponse = new ArrayList<>();
+        List<ChCca> chCcaList = req.getCauseCorrectiveActions();
+        List<ChCca> chCcaListFromDb = complaintHandlingDAO.getChCauseCorrectiveActions(req.getChsn(), req.getBusinessUnit());
+        if(!isNull(chCcaListFromDb)){
+            chCcaListFromDb.forEach((chCcasFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < chCcaList.size() && !found; i++) {
+                    found = chCcaList.get(i).getChLetter().equals(chCcasFromDb.getChLetter());
+                }
+                if (!found) {
+                    complaintHandlingDAO.deleteObject(chCcasFromDb);
+                }
+            });
+        }
+        this.saveCca(chCcaList, chCcaListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit(), chCcaResponse);
+        response.setCauseCorrectiveActions(chCcaResponse);
+        return response;
+    }
+    
+    private void saveCca(List<ChCca> chCcaList, List<ChCca> chCcaListFromDb, long chsn, Date now, String loginId, String businessUnit, List<ChCca> chCcaResponse) throws IllegalAccessException, InvocationTargetException {
+       if(chCcaList != null){
+            for(ChCca chCca: chCcaList){
+                ChCca chCcaUpdate = null;
+                ChCca fetchedNcline = null;
+                chCca.setChsn(chsn);
+                //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+                boolean found = false;
+                for(int i = 0; i < chCcaListFromDb.size() && !found; i++) {
+                    if (chCcaListFromDb.get(i).getChLetter().equals(chCca.getChLetter())) {
+                        fetchedNcline = chCcaListFromDb.get(i);
+                        found = true;
+                    }
+                }
+
+                boolean isNew = isNull(fetchedNcline);
+                boolean canSave = false;
+
+                ChCca updatesNcline = new ChCca();
+                BeanUtils.copyProperties(chCca, updatesNcline,PropertyHelper.getNullPropertyNames(chCca));
+
+                if (isNew) {
+                    canSave = true;
+                    chCcaUpdate = updatesNcline;
+                    //SET DEFAULT PEOPERTIES
+                    setDeafultChCcaFields(chCcaUpdate);
+                } else {
+                    updatesNcline.setRevision(fetchedNcline.getRevision());
+                    String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chCcaPk"};
+                    canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
+                            ("T".equalsIgnoreCase(chCca.getIsCauseTextRevised()))  ||
+                            ("T".equalsIgnoreCase(chCca.getIsCaTextRevised()))  ||
+                            ("T".equalsIgnoreCase(chCca.getIsPaTextRevised()))  ||
+                            ("T".equalsIgnoreCase(chCca.getIsCauseAttachmentRevised()))  ||
+                            ("T".equalsIgnoreCase(chCca.getIsPaAttachmentRevised()))  ||
+                            ("T".equalsIgnoreCase(chCca.getIsCaAttachmentRevised())));
+                    chCcaUpdate = fetchedNcline;
+                }
+                if (!canSave) {
+                    chCcaResponse.add(chCcaUpdate);
+                }
+                if (!canSave) {
+                    continue;
+                }
+
+                chCcaUpdate.setDateModified(now);
+                chCcaUpdate.setWhoModified(loginId);
+                if (isNew) {
+                    chCcaUpdate.setRevision(1);
+                    chCcaUpdate.setBusinessUnit(businessUnit);
+                    complaintHandlingDAO.saveChCca(chCcaUpdate, chCcaUpdate.getCauseDescription(), chCcaUpdate.getCorrectiveActionDescription(), chCcaUpdate.getPreventiveActionDescription());
+                } else {
+                    String[] excludedProperties = {"chCcaPk"};
+                    BeanUtils.copyProperties(updatesNcline, chCcaUpdate, excludedProperties);
+                    chCcaUpdate.setRevision(chCcaUpdate.getRevision() + 1);
+                    complaintHandlingDAO.updateChCca(chCcaUpdate, chCcaUpdate.getCauseDescription(), chCcaUpdate.getCorrectiveActionDescription(), chCcaUpdate.getPreventiveActionDescription());
+                }
+                chCcaResponse.add(chCcaUpdate);
+            }
+        }
+   } 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG D0A9AC383BE5D663D0C78FB443D23B7BD8B009C99ED3031B1BCA09CF8CA9E47A
+// LINT_TAG 2B27FD87625A8EBFE7AABC33CFCE03C484A2A9D054B78F89B1F22EBE19CB85BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -244,6 +244,25 @@ public class ValidationService {
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
+    public ValidationType convertNMPtoValidationType(String in) {
+        ValidationType validationType;
+        switch(in) {
+            case "N":
+                validationType = ValidationType.Off;
+                break;
+            case "M":
+                validationType = ValidationType.Lookup;
+                break;
+            case "P":
+                validationType = ValidationType.Validation;
+                break;
+            default:
+                validationType = ValidationType.Off;
+                break;
+        }
+        return validationType;
+    }
 
     private String constructFailMessage(ValidationType aValidationType, String aField, String aValue) {
         String result;
@@ -300,6 +319,7 @@ public class ValidationService {
     public ResultAndMessage validatePartRev(String aPartNumber, String aPartRev, List<String> businessUnits, ValidationType aValidationType) {
         return validatePartRev(null, aPartNumber, aPartRev, businessUnits, aValidationType);
     }
+    
     public ResultAndMessage validatePartRev(Session session, String aPartNumber, String aPartRev, List<String> businessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         
@@ -331,13 +351,21 @@ public class ValidationService {
     }
     
     public ResultAndMessage validatePartFamily(String aPartFamily, List<String> businessUnits, ValidationType aValidationType) {
+        return validatePartFamily(null, aPartFamily, businessUnits, aValidationType);
+    }
+    
+    public ResultAndMessage validatePartFamily(Session session, String aPartFamily, List<String> businessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if(commonValidate(aPartFamily, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-
-            List<String> pfList = itemDAO.getPartFamilies(businessUnits);
+            List<String> pfList;
+            if(session == null) {
+                pfList = itemDAO.getPartFamilies(businessUnits);
+            } else {
+                pfList = itemDAO.getPartFamilies(session, businessUnits);
+            }
             resultPair.isSuccessful = (!pfList.isEmpty() && pfList.contains(aPartFamily));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "part family", aPartFamily);
@@ -444,6 +472,10 @@ public class ValidationService {
 
     //mob 3/29/16 #32187
     public ResultAndMessage validateProgram(String aProgram, String aBusinessUnit, ValidationType aValidationType, String useContractToProgram, String contract, String useProjectToProgram, String project) {
+        return validateProgram(null, aProgram, aBusinessUnit, aValidationType, useContractToProgram, contract, useProjectToProgram, project);
+    }
+    
+    public ResultAndMessage validateProgram(Session session, String aProgram, String aBusinessUnit, ValidationType aValidationType, String useContractToProgram, String contract, String useProjectToProgram, String project) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if (commonValidate(aProgram, aValidationType)) {
@@ -451,7 +483,12 @@ public class ValidationService {
         } else if ( StringUtils.isEmpty( aProgram ) ) {
             resultPair.isSuccessful = false;
         } else {
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            List<String> businessUnits;
+            if(session == null) {
+                businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            } else {
+                businessUnits = businessUnitService.getBusinessUnitList(session, aBusinessUnit);
+            }
 
             FindFormProgramListRequestDTO req = new FindFormProgramListRequestDTO();
             req.setProgramCode(aProgram);
@@ -461,7 +498,13 @@ public class ValidationService {
             req.setProject(project);
             req.setBusinessUnit(aBusinessUnit);
 
-            List<GProgramCode> programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req);
+            List<GProgramCode> programCodes;
+            if(session == null) {
+                programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req);
+            } else {
+                programCodes = programDAO.getProgramCodesBasedOnModule(session, businessUnits, req);
+            }
+                  
             resultPair.isSuccessful = (!programCodes.isEmpty());
 
 //            GProgramCode aRecord = programDAO.getProgram(aProgram, businessUnits);
@@ -478,6 +521,10 @@ public class ValidationService {
 
 //resultPair = validationService.validateProject(aNonconformance.getNcProject(), aNonconformance.getBusinessUnit(), validation, aType.getUseProgramToProject(), aNonconformance.getNcProgramcode());
     public ResultAndMessage validateProject(String aProject, String aBusinessUnit, ValidationType aValidationType, String useProgramToProject, String programCode) {
+        return validateProject(null, aProject, aBusinessUnit, aValidationType, useProgramToProject, programCode);
+    }
+    
+    public ResultAndMessage validateProject(Session session, String aProject, String aBusinessUnit, ValidationType aValidationType, String useProgramToProject, String programCode) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if (commonValidate(aProject, aValidationType)) {
@@ -485,7 +532,12 @@ public class ValidationService {
         } else if ( StringUtils.isEmpty( aProject ) ) {
             resultPair.isSuccessful = false;
         } else {
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            List<String> businessUnits;
+            if(session == null) {
+                businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            } else {
+                businessUnits = businessUnitService.getBusinessUnitList(session, aBusinessUnit);
+            }
 
             FindFormProjectListRequestDTO req = new FindFormProjectListRequestDTO();
             req.setProject(aProject);
@@ -493,7 +545,12 @@ public class ValidationService {
             req.setProgramCode(programCode);
             req.setBusinessUnit(aBusinessUnit);
 
-            List<GContract> projects = contractDAO.getProjectCodesPerModule(businessUnits, req);
+            List<GContract> projects;
+            if(session == null) {
+                projects = contractDAO.getProjectCodesPerModule(businessUnits, req);
+            } else {
+                projects = contractDAO.getProjectCodesPerModule(session, businessUnits, req);
+            }
             resultPair.isSuccessful = (!projects.isEmpty());
 
         }
@@ -804,7 +861,7 @@ public class ValidationService {
     }
     
     public ResultAndMessage validateSupplier(String value, String aBusinessUnit, ValidationType aValidationType) {
-        return validateSupplier(null, aBusinessUnit, aValidationType);
+        return validateSupplier(null, value, aBusinessUnit, aValidationType);
     }
 
     public ResultAndMessage validateSupplier(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
@@ -871,12 +928,21 @@ public class ValidationService {
     }
 
     public ResultAndMessage validateContract(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+        return validateContract(null, value, aBusinessUnits, aValidationType);
+    }
+    
+    public ResultAndMessage validateContract(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if (commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GContract aRecord = contractDAO.getContract(value, aBusinessUnits);
+            GContract aRecord;
+            if(session == null) {
+                aRecord = contractDAO.getContract(value, aBusinessUnits);
+            } else {
+                aRecord = contractDAO.getContract(session, value, aBusinessUnits);
+            }
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getContract()) && "A".equals(aRecord.getRStatus()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Contract", value);
@@ -1040,6 +1106,10 @@ public class ValidationService {
     }
 
     public ResultAndMessage validatePO(String poNumber, Long poLine, Long releaseNum, String businessUnit, ValidationType aValidationType){
+        return validatePO(null, poNumber, poLine, releaseNum, businessUnit, aValidationType);
+    }
+    
+    public ResultAndMessage validatePO(Session session, String poNumber, Long poLine, Long releaseNum, String businessUnit, ValidationType aValidationType){
         ResultAndMessage resultPair = new ResultAndMessage();
         if (commonValidate(poNumber, aValidationType)) {
             resultPair.isSuccessful = true;
@@ -1047,7 +1117,12 @@ public class ValidationService {
             if (isNullorEmpty(poNumber) || poLine == null || releaseNum == null ) {
                 resultPair.isSuccessful = false;
             } else {
-                RiPoLineItem aRecord = riPoLineItemDAO.getSiRecordsForPO(businessUnit, poNumber, poLine, "T", releaseNum);
+                RiPoLineItem aRecord;
+                if(session == null) {
+                    aRecord = riPoLineItemDAO.getSiRecordsForPO(businessUnit, poNumber, poLine, "T", releaseNum);
+                } else {
+                    aRecord = riPoLineItemDAO.getSiRecordsForPO(session, businessUnit, poNumber, poLine, "T", releaseNum);
+                }
                 resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
 
                 if (resultPair.isSuccessful && userInfo.isSupplierLogin()){

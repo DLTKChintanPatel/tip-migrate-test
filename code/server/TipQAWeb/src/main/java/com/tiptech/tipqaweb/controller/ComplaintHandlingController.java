@@ -1,4 +1,4 @@
-// LINT_TAG ECCCA794FB47269435C94EEF3FB05BEE4B8A9C326464728718C1CBDA875A4B5F
+// LINT_TAG C90A12C74FBD6A3C1B299809425CD8F0CF952BBAC3EFB333D534FFD286C345CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,9 @@ import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChBaseDTO;
+import com.tiptech.tipqaservices.dto.ChCcaListDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
@@ -169,7 +171,7 @@ public class ComplaintHandlingController {
     
     @RequestMapping(value = "/ch/saveProductComplaint", method = RequestMethod.PUT)
     public @ResponseBody
-    ChProductComplaintListDTO saveDescripancyForNc(@RequestBody ChProductComplaintListDTO req) {
+    ChProductComplaintListDTO saveChProductComplaint(@RequestBody ChProductComplaintListDTO req) {
         ChProductComplaintListDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -182,4 +184,37 @@ public class ComplaintHandlingController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/ch/saveEvaluation", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChEvaluationListDTO saveEvaluation(@RequestBody ChEvaluationListDTO req) {
+        ChEvaluationListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.saveChEvaluation(req);
+            }
+        } catch (Exception e) {
+            response = new ChEvaluationListDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/saveChCca", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChCcaListDTO saveChCca(@RequestBody ChCcaListDTO req) {
+        ChCcaListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.saveChCca(req);
+            }
+        } catch (Exception e) {
+            response = new ChCcaListDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
 }

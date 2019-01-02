@@ -1,6 +1,9 @@
-// LINT_TAG 8DA470557370531B8476F199C5DCE3FC04F8E32E43A6980743ED2445E408C09E
+// LINT_TAG C926CB43DF868BF0D14A99483D80232288881AF5C9D34FBAF15EADD2E652DA5B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -14,6 +17,7 @@ public class GInspSkillClass  extends DomainBase {
      private String skillClass;
      private String skillClassDesc;
      private String businessUnit;
+     @JsonProperty("RStatus")
      private String RStatus;
 
     public GInspSkillClass() {

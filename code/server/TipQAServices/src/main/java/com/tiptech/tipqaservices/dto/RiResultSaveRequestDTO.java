@@ -1,4 +1,4 @@
-// LINT_TAG F25C488E57BF419EED82A1A2F5D7E5D2C03FD4010A0C4D57A576B5B6E949F5D5
+// LINT_TAG 283B1D15631F2D0AEB83519926BBABBE7FFA288976959401FC1CFE41BEA1E55E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticleTransact;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
 import java.util.List;
 import org.apache.commons.lang3.StringUtils;
@@ -21,7 +22,9 @@ public class RiResultSaveRequestDTO extends RequestDTO {
 
     private Long risn;
     private String businessUnit;
+    private boolean completeInspection;
     private RiRecord riRecord;
+    private List<RiTransact> transactList;
     private String inspectorMemoText;
     private boolean inspectorMemoChanged;
     private RiFirstArticle riFirstArticle;
@@ -50,12 +53,28 @@ public class RiResultSaveRequestDTO extends RequestDTO {
         this.businessUnit = businessUnit;
     }
 
+    public boolean isCompleteInspection() {
+        return completeInspection;
+    }
+
+    public void setCompleteInspection(boolean completeInspection) {
+        this.completeInspection = completeInspection;
+    }
+
     public RiRecord getRiRecord() {
         return riRecord;
     }
 
     public void setRiRecord(RiRecord riRecord) {
         this.riRecord = riRecord;
+    }
+
+    public List<RiTransact> getTransactList() {
+        return transactList;
+    }
+
+    public void setTransactList(List<RiTransact> transactList) {
+        this.transactList = transactList;
     }
 
     public String getInspectorMemoText() {

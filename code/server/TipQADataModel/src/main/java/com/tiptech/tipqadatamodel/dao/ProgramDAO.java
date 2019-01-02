@@ -1,4 +1,4 @@
-// LINT_TAG 15A1AFB5086F349CE21D497C66083BAF915F768AE4FC6ED391F3A125F6EA3F56
+// LINT_TAG B54856CAFCCA5C6215DC74D94D15CB43E3B2C8D3F723BBEB916CF8D0F4259807
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,9 +28,9 @@ import org.springframework.transaction.annotation.Transactional;
  */
 
 @Repository(value = "ProgramDAO")
-@Transactional
 public class ProgramDAO extends BaseDAO {
     
+    @Transactional
     public GProgramCode getProgram(String program, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -42,8 +42,14 @@ public class ProgramDAO extends BaseDAO {
         return (GProgramCode) cr.uniqueResult();
     }
     
+    @Transactional
     public List<GProgramCode> getProgramCodesBasedOnModule(List<String> businessUnits, FindFormProgramListRequestDTO req){
         Session session = sessionFactory.getCurrentSession();
+        return getProgramCodesBasedOnModule(session, businessUnits, req);
+    }
+    
+    public List<GProgramCode> getProgramCodesBasedOnModule(Session session, List<String> businessUnits, FindFormProgramListRequestDTO req){
+        
         
         Criteria cr = session.createCriteria(GProgramCode.class);
         
@@ -92,6 +98,8 @@ public class ProgramDAO extends BaseDAO {
         
         return programCodes;
     }
+    
+    @Transactional
     public GProgramCode getProgramRecord(String program, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -128,6 +136,7 @@ public class ProgramDAO extends BaseDAO {
         }
     }
     
+    @Transactional
     public List<GProgramCode> getProgramCodeList(String programCode, String programDesc, String appliesToFracas, String useAutogenTraceInRi, String useProgramMrbAppr, String rStatus, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         

@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.interfaces;
  *
  * @author Paul
  */
-public interface SampleKeySelectIF {
+public interface MasterKeySelectIF {
     
     public void setBusinessUnit(String businessUnit);
     
