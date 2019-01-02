@@ -1,4 +1,4 @@
-// LINT_TAG BFE0E730979DCE17E951FCDDCA68134BFC14C7370A72220CB5F261A276DAECBF
+// LINT_TAG ACD544DFCC83222C78DC53FFD70132246890E8EB0C4ECAD9BB57515B4FA90437
 'use strict';
 
 class Enums {
@@ -488,6 +488,7 @@ class Enums {
         this.RECEIVING_INSPECTION_CRITERIA_RECORD_TOOL_GRID_CONTAINER = "receivingInspectionCriteriaRecordToolGridContainer";
         this.RECEIVING_INSPECTION_CRITERIA_FAI_GRID_CONTAINER = "receivingInspectionCriteriaFaiDetailsGridContainer";
         this.RI_HISTORY_LIST_GRID_CONTAINER = "RIHistoryListGridContainer";
+        this.RI_PURCHASING_DETAILS_GRID_CONTAINER = "RiPurchasingDetailsListGridContainer";
         this.RI_NC_HISTORY_LIST_GRID_CONTAINER = "RiNcHistoryListGridContainer";
 
         // RI Paramaters

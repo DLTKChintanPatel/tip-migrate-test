@@ -1,4 +1,4 @@
-// LINT_TAG 5F1E1608E51360859D6F0C2F0919F59A9C914C9583052601D8382F49F716C66B
+// LINT_TAG 958B63EB486FB93AA0F65FEE4B111DDDF696139596FDD95F2F9084FB358A995C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -22,7 +22,7 @@ class RIResultController extends ReceivingInspectionController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.isInspectionComplete = false;
+        this.isInspectionComplete = true;
         this.resultAcceptedWarnings = [];
         this.faiPartTypes = [{
             "id": 'D',
@@ -50,6 +50,7 @@ class RIResultController extends ReceivingInspectionController {
         });
 
         $scope.$on('SAVE_RECEIVING_INSPECTION_CHANGES', () => {
+            this.isInspectionComplete = false;
             this.saveRiResult();
         });
 
@@ -297,7 +298,7 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     saveRiResult(fai) {
-        if (this.resultAcceptedWarnings.length == 0) {
+        if (this.resultAcceptedWarnings.length == 0 && this.isInspectionComplete) {
             this.resultAcceptedWarnings = [];
             this.validateRiResult(fai);
         }
@@ -314,7 +315,6 @@ class RIResultController extends ReceivingInspectionController {
         if (this.isInspectionComplete || fai) {
             params.completeInspection = true;
         }
-        this.isInspectionComplete = false;
 
         if (this.name == "nonTraceableResultRI") {
             params.riRecord.qtyAccepted = this.quantities.qtyAcceptedNew;
