@@ -29,7 +29,7 @@ public class GtInventoryDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GtInventory> getInventory(List<String> businessUnits, GtInventoryRequestDTO req) {
+    public List<GtInventory> getInventory(List<String> businessUnit, GtInventoryRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtInventory.class);
 
@@ -56,53 +56,7 @@ public class GtInventoryDAO extends BaseDAO {
                 cr.add(Restrictions.eq("gtype", req.getGtype()));
             }
         }
-
-        if (!StringHelper.isNullorEmpty(req.getLocation())) {
-            if (req.getLocation().contains("%") || req.getLocation().contains("_")) {
-                cr.add(Restrictions.like("location", req.getLocation()));
-            } else {
-                cr.add(Restrictions.eq("location", req.getLocation()));
-            }
-        }
-        if (req.getReorder() != 0) {
-            cr.add(Restrictions.like("reorder", req.getReorder()));
-        }
-
-        if (req.getQtyOnHand() != 0) {
-            cr.add(Restrictions.like("qtyOnHand", req.getQtyOnHand()));
-        }
-
-        if (req.getLastActivity() != null) {
-            cr.add(Restrictions.like("lastActivity", req.getLastActivity()));
-        }
-
-        if (req.getReorderQty() != 0) {
-            cr.add(Restrictions.like("reorderQty", req.getReorderQty()));
-        }
-        if (!StringHelper.isNullorEmpty(req.getUnitOfMeasure())) {
-            if (req.getUnitOfMeasure().contains("%") || req.getUnitOfMeasure().contains("_")) {
-                cr.add(Restrictions.like("unitOfMeasure", req.getUnitOfMeasure()));
-            } else {
-                cr.add(Restrictions.eq("unitOfMeasure", req.getUnitOfMeasure()));
-            }
-        }
-
-        if (req.getCommentsMtsn() != 0) {
-            cr.add(Restrictions.like("commentsMtsn", req.getCommentsMtsn()));
-        }
-
-        if (req.getDateModified() != null) {
-            cr.add(Restrictions.like("dateModified", req.getDateModified()));
-        }
-
-        if (req.getCost() != null) {
-            cr.add(Restrictions.like("cost", req.getCost()));
-
-        }
-        if (req.getAttachmentGrp() != 0) {
-            cr.add(Restrictions.like("attachmentGrp", req.getAttachmentGrp()));
-        }
-
+        cr.add(Restrictions.in("businessUnit", businessUnit));
         List<GtInventory> list = cr.list();
         return list;
     }
@@ -116,6 +70,7 @@ public class GtInventoryDAO extends BaseDAO {
         GtInventory response = (GtInventory) cr.uniqueResult();
         return response;
     }
+
     public void saveOrUpdateInventory(GtInventory gtInventory, boolean isNewRecord) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -127,7 +82,7 @@ public class GtInventoryDAO extends BaseDAO {
             } else {
                 session.update(gtInventory);
             }
-            
+
             tx.commit();
             session.close();
         } catch (Exception e) {

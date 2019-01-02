@@ -49,12 +49,14 @@ import com.tiptech.tipqadatamodel.dao.GtProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GtRepairCdDAO;
 import com.tiptech.tipqadatamodel.dao.GtRepairDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GtStdUsedDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolLimitationsDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
+import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.GtTypeHistDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -128,12 +130,14 @@ import com.tiptech.tipqadatamodel.domain.GtProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.GtRepair;
 import com.tiptech.tipqadatamodel.domain.GtRepairCd;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
+import com.tiptech.tipqadatamodel.domain.GtStdUsed;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolClass;
 import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.GtToolLimitations;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
+import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
@@ -213,7 +217,9 @@ import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
 
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterPropertyRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
@@ -221,11 +227,15 @@ import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTstStationRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
@@ -323,8 +333,10 @@ import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtMasterCalibrationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterHistResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterHistResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtMasterPropertyRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseDTO;
@@ -336,6 +348,8 @@ import com.tiptech.tipqaservices.dto.GtProgramToLoginResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairResponseDTO;
+import com.tiptech.tipqaservices.dto.GtStdUsedResponeDTO;
+import com.tiptech.tipqaservices.dto.GtStdUsedResponeListDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
@@ -346,6 +360,8 @@ import com.tiptech.tipqaservices.dto.GtToolFamilyResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolFamilyResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolUseResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtTstStationResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTstStationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
@@ -545,19 +561,24 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GtCustTransDAO gtCustTransDAO;
-    
+
     @Autowired
     private GtMasterUsageDAO gtMasterUsageDAO;
-    
+
     @Autowired
     private GtPreventMaintenanceDAO gtPreventMaintenanceDAO;
-            
+
     @Autowired
     private GtInventoryDAO gtInventoryDAO;
-    
+
     @Autowired
     private GtToolUseDAO gtToolUseDAO;
+
+    @Autowired
+    private GtTstStationDAO gtTstStationDAO;
     
+    @Autowired
+    private GtStdUsedDAO gtStdUsedDAO;
 
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -2839,7 +2860,7 @@ public class CommonCodeMaintService {
                 gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
             }
         }
-         //gtTypeDAO.saveOrUpdateGtType(newgtType, req.isIsNew());
+        //gtTypeDAO.saveOrUpdateGtType(newgtType, req.isIsNew());
         gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
         response.setGtMaster(gtMaster);
         return response;
@@ -2898,12 +2919,13 @@ public class CommonCodeMaintService {
             response.setMessage("TOOL_NUM_NOT_FOUND");
             return response;
         }
-        // String[] excluded = {"gtTypePk", "businessUnit", "typeRev", "whoModified"};
-        PropertyHelper.copyProperties(req, newgtRepair);
-        //if (req.isIsNew()) {
-        //  newgtRepair.setBusinessUnit(req.getBusinessUnit());
-        //}
+        String[] excluded = {"gtRepairPk", "businessUnit", "RStatus"};
+        PropertyHelper.copyProperties(req, newgtRepair, excluded);
+        if (req.isIsNew()) {
+            newgtRepair.setBusinessUnit(req.getBusinessUnit());
+        }
         //newgtRepair.setTypeRev(newgtRepair.getTypeRev()+ 1);
+        newgtRepair.setRStatus("A");
         //newgtCalCriteria.setCritDate(UtilDAO.getDBCurrentDate());
         //newgtRepair.setWhoModified(userInfo.getLoginId());
         /*if(req.isCaTypeCommentsUpdated()) {
@@ -2965,7 +2987,7 @@ public class CommonCodeMaintService {
         response.setGtCustTransResposesList(custtransList);
         return response;
     }
-    
+
     public GtMasterUsageResponseListDTO getGtMasterUsage(GtMasterUsageRequestDTO req) {
         GtMasterUsageResponseListDTO responselist = new GtMasterUsageResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -2979,8 +3001,8 @@ public class CommonCodeMaintService {
         responselist.setGtMasterUsageList(responseList);
         return responselist;
     }
-    
-     public GtMasterUsageResponseDTO saveOrUpdateGtMasterUsage(GtMasterUsageRequestDTO req) {
+
+    public GtMasterUsageResponseDTO saveOrUpdateGtMasterUsage(GtMasterUsageRequestDTO req) {
         GtMasterUsageResponseDTO response = new GtMasterUsageResponseDTO();
         GtMasterUsage gtMasterUsage = null;
         GtMasterUsage newGtMasterUsage = new GtMasterUsage();
@@ -3000,7 +3022,7 @@ public class CommonCodeMaintService {
             } else {
                 PropertyHelper.copyProperties(req, gtMasterUsage);
                 gtMasterUsageDAO.saveOrUpdate(gtMasterUsage, req.isIsNew());
-               PropertyHelper.copyProperties(gtMasterUsage, response);
+                PropertyHelper.copyProperties(gtMasterUsage, response);
             }
 
             gtMaster.setPartNumber(req.getPartNumber());
@@ -3008,13 +3030,13 @@ public class CommonCodeMaintService {
             gtMaster.setDeptNumber(req.getDeptNumber());
             gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
             gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
-            
+
         }
 
         return response;
     }
 
-     public GtPreventMaintenanceResponseListDTO getGtPreventMaintenance(GtPreventMaintenanceRequestDTO req) {
+    public GtPreventMaintenanceResponseListDTO getGtPreventMaintenance(GtPreventMaintenanceRequestDTO req) {
 
         GtPreventMaintenanceResponseListDTO responseList = new GtPreventMaintenanceResponseListDTO();
 
@@ -3031,9 +3053,8 @@ public class CommonCodeMaintService {
         return responseList;
 
     }
-	
-	
-	 public GtPreventMaintenanceResponseDTO saveOrUpdateGtPreventMaintenance(GtPreventMaintenanceRequestDTO req) {
+
+    public GtPreventMaintenanceResponseDTO saveOrUpdateGtPreventMaintenance(GtPreventMaintenanceRequestDTO req) {
         GtPreventMaintenanceResponseDTO response = new GtPreventMaintenanceResponseDTO();
         GtPreventMaintenance gtPreventMaintenance = null;
         GtPreventMaintenance newgtPreventMaintenance = new GtPreventMaintenance();
@@ -3071,16 +3092,14 @@ public class CommonCodeMaintService {
         return response;
     }
 
-     public GtInventoryResponseDTO getInventory(GtInventoryRequestDTO req) {
+    public GtInventoryResponseDTO getInventory(GtInventoryRequestDTO req) {
         GtInventoryResponseDTO response = new GtInventoryResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GtInventory> inventory = gtInventoryDAO.getInventory(businessUnits, req);
+        List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtInventory> inventory = gtInventoryDAO.getInventory(businessUnit, req);
         List<GtInventory> inventoryList = new ArrayList<GtInventory>();
         for (GtInventory cc : inventory) {
             GtInventory gtInventory = new GtInventory();
-
             PropertyHelper.copyProperties(cc, gtInventory);
-
             inventoryList.add(gtInventory);
         }
         response.setGtInventoryList(inventoryList);
@@ -3109,7 +3128,7 @@ public class CommonCodeMaintService {
         if (req.isIsNew()) {
             newgtInventory.setBusinessUnit(req.getBusinessUnit());
         }
-         newgtInventory.setRStatus("A");
+        newgtInventory.setRStatus("A");
         //newgtInventory.setCritRev(newgtInventory.getCritRev() + 1);
         //newGtCommCrit.setCritDate(UtilDAO.getDBCurrentDate());
         newgtInventory.setWhoModified(userInfo.getLoginId());
@@ -3122,12 +3141,12 @@ public class CommonCodeMaintService {
         return response;
 
     }
-    
-        public GtToolUseResponseListDTO getInTransactions(GtToolUseRequestDTO req) {
+
+    public GtToolUseResponseListDTO getInTransactions(GtToolUseRequestDTO req) {
         GtToolUseResponseListDTO response = new GtToolUseResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtToolUse> tooluse = gtToolUseDAO.getInTransactions(businessUnits, req);
-        List<GtToolUseResponseDTO>  tooluseList = new ArrayList<GtToolUseResponseDTO>();
+        List<GtToolUseResponseDTO> tooluseList = new ArrayList<GtToolUseResponseDTO>();
         for (GtToolUse tu : tooluse) {
             GtToolUseResponseDTO gtToolUseResponseDTO = new GtToolUseResponseDTO();
 
@@ -3138,32 +3157,386 @@ public class CommonCodeMaintService {
         response.setGtToolUseList(tooluseList);
         return response;
     }
-        
+
     public GtToolUseResponseDTO saveOrUpdateInTransactions(GtToolUseRequestDTO req) throws Exception {
-       GtToolUseResponseDTO response = new GtToolUseResponseDTO();
-       GtToolUse gtToolUse=new GtToolUse();
-       List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtToolUseResponseDTO response = new GtToolUseResponseDTO();
+        GtToolUse gtToolUse = new GtToolUse();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtToolUse = gtToolUseDAO.getInTransactions(req.getToolNum(), businessUnits);
-       if (gtToolUse != null && req.isIsNew()) {
+        if (gtToolUse != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_GT_TOOL_USE");
-        }    
-        else {
+        } else {
             PropertyHelper.copyProperties(req, gtToolUse);
-           if(req.isIsNew()){
-            
-                   
-                    gtToolUseDAO.saveOrUpdateInTransactions(gtToolUse, req.isIsNew());
-           }
-           else{
-               gtToolUseDAO.saveOrUpdateInTransactions(gtToolUse, req.isIsNew());
-           }
+            if (req.isIsNew()) {
+
+                gtToolUseDAO.saveOrUpdateInTransactions(gtToolUse, req.isIsNew());
+            } else {
+                gtToolUseDAO.saveOrUpdateInTransactions(gtToolUse, req.isIsNew());
+            }
         }
-                PropertyHelper.copyProperties(gtToolUse, response);
-            
+        PropertyHelper.copyProperties(gtToolUse, response);
+
         return response;
-        
-}
-    
-}
+
+    }
+
+    public GtMasterCalibrationResponseDTO getGtMasterCalibration(GtMasterCalibrationRequestDTO req) {
+        GtMasterCalibrationResponseDTO response = new GtMasterCalibrationResponseDTO();
+
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GtMaster gtMaster = null;
+        gtMaster = gtMasterDAO.getGtMaster(req.getToolNum());
+        if (gtMaster == null) {
+            response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
+
+        } else {
+            
+            response.setBusinessUnit(gtMaster.getBusinessUnit());
+            response.setCommRefNum(gtMaster.getCommRefNum());
+            response.setCalIntOrExt(gtMaster.getCalIntOrExt());
+            response.setFrequency(gtMaster.getFrequency());
+            response.setFrequencyType(gtMaster.getFrequencyType());
+            response.setOrigFrequency(gtMaster.getOrigFrequency());
+            response.setLastCalDate(gtMaster.getLastCalDate());
+            response.setCalDueDate(gtMaster.getCalDueDate());
+            response.setCalUses(gtMaster.getCalUses());
+            response.setTotalNumUses(gtMaster.getTotalNumUses());
+            response.setCertificateNum(gtMaster.getCertificateNum());
+            response.setFreqChangeDate(gtMaster.getFreqChangeDate());
+            response.setUseAsFreqAdj(gtMaster.getUseAsFreqAdj());
+            response.setVNumber(gtMaster.getVNumber());
+            response.setSiteCode(gtMaster.getSiteCode());
+            response.setCalibrationCost(gtMaster.getCalibrationCost());
+            response.setToolFamily(gtMaster.getToolFamily());
+            response.setPassFail(gtMaster.getPassFail());
+        }
+        return response;
+    }
+
+    public GtMasterCalibrationResponseDTO saveorupdateGtMasterCalibration(GtMasterCalibrationRequestDTO req) {
+        GtMasterCalibrationResponseDTO response = new GtMasterCalibrationResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GtMaster gtMaster = null;
+        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
+        if (gtMaster == null) {
+            response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
+
+        } else {
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+            gtMaster.setCalIntOrExt(req.getCalIntOrExt());
+            gtMaster.setFrequency(req.getFrequency());
+            gtMaster.setFrequencyType(req.getFrequencyType());
+            gtMaster.setOrigFrequency(req.getOrigFrequency());
+            gtMaster.setLastCalDate(req.getLastCalDate());
+            gtMaster.setCalDueDate(req.getCalDueDate());
+            gtMaster.setCalUses(req.getCalUses());
+            gtMaster.setTotalNumUses(req.getTotalNumUses());
+            gtMaster.setCertificateNum(req.getCertificateNum());
+            gtMaster.setFreqChangeDate(req.getFreqChangeDate());
+            gtMaster.setUseAsFreqAdj(req.getUseAsFreqAdj());
+            gtMaster.setVNumber(req.getVNumber());
+            gtMaster.setSiteCode(req.getSiteCode());
+            gtMaster.setCalibrationCost(req.getCalibrationCost());
+            gtMaster.setToolFamily(req.getToolFamily());
+            gtMaster.setPassFail(req.getPassFail());
+            gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+
+            PropertyHelper.copyProperties(req, response);
+
+        }
+
+        return response;
+
+    }
+
+    public GtMasterPropertyRecordResponseDTO getGtMasterPropertyRecord(GtMasterPropertyRecordRequestDTO req) {
+        GtMasterPropertyRecordResponseDTO response = new GtMasterPropertyRecordResponseDTO();
+
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GtMaster gtMaster = null;
+        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
+        if (gtMaster == null) {
+            response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
+
+        } else {
+            response.setOwningContract(gtMaster.getOwningContract());
+            response.setContractAuthDoc(gtMaster.getContractAuthDoc());
+            response.setContractAuthDate(gtMaster.getContractAuthDate());
+            response.setContractPostDate(gtMaster.getContractPostDate());
+            response.setOwningOrganization(gtMaster.getOwningOrganization());
+            response.setOwningDepartment(gtMaster.getOwningDepartment());
+            response.setUnitOfMeasure(gtMaster.getUnitOfMeasure());
+            response.setWeight(gtMaster.getWeight());
+            response.setToolClass(gtMaster.getToolClass());
+            response.setNatoStockroomNumber(gtMaster.getNatoStockroomNumber());
+            response.setLoantype(gtMaster.getLoantype());
+            response.setIndustrialSecClass(gtMaster.getIndustrialSecClass());
+            response.setCustodian(gtMaster.getCustodian());
+            response.setInvDate(gtMaster.getInvDate());
+            response.setInvRefDoc(gtMaster.getInvRefDoc());
+            response.setInvRefDocDate(gtMaster.getInvRefDocDate());
+            response.setInvPostDate(gtMaster.getInvPostDate());
+            response.setToolQuantity(gtMaster.getToolQuantity());
+            response.setCost(gtMaster.getCost());
+            response.setExtendedCost(gtMaster.getExtendedCost());
+            response.setFedSupplyCode(gtMaster.getFedSupplyCode());
+            response.setFedSupplyClass(gtMaster.getFedSupplyClass());
+
+        }
+
+        return response;
+    }
+
+    public GtMasterPropertyRecordResponseDTO saveandupdateGtMasterPropertyRecord(GtMasterPropertyRecordRequestDTO req) {
+        GtMasterPropertyRecordResponseDTO response = new GtMasterPropertyRecordResponseDTO();
+
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GtMaster gtMaster = null;
+        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
+        if (gtMaster == null) {
+            response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
+
+        } else {
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+            gtMaster.setOwningContract(req.getOwningContract());
+            gtMaster.setContractAuthDoc(req.getContractAuthDoc());
+            gtMaster.setContractAuthDate(req.getContractAuthDate());
+            gtMaster.setContractPostDate(req.getContractPostDate());
+            gtMaster.setOwningOrganization(req.getOwningOrganization());
+            gtMaster.setOwningDepartment(req.getOwningDepartment());
+            gtMaster.setUnitOfMeasure(req.getUnitOfMeasure());
+            gtMaster.setWeight(req.getWeight());
+            gtMaster.setToolClass(req.getToolClass());
+            gtMaster.setNatoStockroomNumber(req.getNatoStockroomNumber());
+            gtMaster.setLoantype(req.getLoantype());
+            gtMaster.setIndustrialSecClass(req.getIndustrialSecClass());
+            gtMaster.setCustodian(req.getCustodian());
+            gtMaster.setInvDate(req.getInvDate());
+            gtMaster.setInvRefDoc(req.getInvRefDoc());
+            gtMaster.setInvRefDocDate(req.getInvRefDocDate());
+            gtMaster.setInvPostDate(req.getInvPostDate());
+            gtMaster.setToolQuantity(req.getToolQuantity());
+            gtMaster.setCost(req.getCost());
+            gtMaster.setExtendedCost(req.getExtendedCost());
+            gtMaster.setFedSupplyCode(req.getFedSupplyCode());
+            gtMaster.setFedSupplyClass(req.getFedSupplyClass());
+            gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+
+            PropertyHelper.copyProperties(req, response);
+        }
+        return response;
+
+    }
+
+    public GtTstStationResponseListDTO getGtTstStation(GtTstStationRequestDTO req) {
+        GtTstStationResponseListDTO responseList = new GtTstStationResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtTstStation> gtTstStation = gtTstStationDAO.getGtTstStation(businessUnits, req);
+        List<GtTstStationResponseDTO> gTstStationlist = new ArrayList<GtTstStationResponseDTO>();
+        GtMaster gtMaster = null;
+        gtMaster = gtMasterDAO.getGtMaster(req.getToolNum());
+        for (GtTstStation gtTstStn : gtTstStation) {
+            GtTstStationResponseDTO response = new GtTstStationResponseDTO();
+            response.setToolNum(gtTstStn.getToolNum());
+            response.setSubToolNum(gtTstStn.getSubToolNum());
+            response.setBusinessUnit(gtTstStn.getBusinessUnit());
+            response.setLocation(gtMaster.getLocation());
+            response.setToolNumDesc(gtMaster.getToolNumDesc());
+            response.setGtStatusCode(gtMaster.getGtStatusCode());
+            response.setManufacturerSn(gtMaster.getManufacturerSn());
+            response.setPartNumber(gtMaster.getPartNumber());
+            response.setCalDueDate(gtMaster.getCalDueDate());
+            response.setGtype(gtMaster.getGtype());
+            response.setStockRoom(gtMaster.getStockRoom());
+            response.setLocationCode(gtMaster.getLocationCode());
+            response.setCustodian(gtMaster.getCustodian());
+            response.setOwningOrganization(gtMaster.getOwningOrganization());
+            response.setOwningDepartment(gtMaster.getOwningDepartment());
+            response.setLocationCmnts(gtMaster.getLocationCmnts());
+            response.setModelNum(gtMaster.getModelNum());
+            response.setRangeNum(gtMaster.getRangeNum());
+            response.setWhoModified(gtTstStn.getWhoModified());
+            gTstStationlist.add(response);
+        }
+        responseList.setGtTstStationList(gTstStationlist);
+        return responseList;
+    }
+
+    public GtTstStationResponseListDTO saveandupdateGtTstStation(GtTstStationRequestListDTO request) {
+        GtTstStationResponseListDTO responseList = new GtTstStationResponseListDTO();
+        GtTstStationResponseDTO response = new GtTstStationResponseDTO();
+
+        List<GtTstStationResponseDTO> gtTstStationList = new ArrayList<GtTstStationResponseDTO>();
+        for (GtTstStationRequestDTO req : request.getGtTstStationRequestList()) {
+            GtMaster gtMaster = null;
+            String toolNum = request.getToolNum();
+            String whoModified = userInfo.getLoginId();
+            gtMaster = gtMasterDAO.getGtMaster(request.getToolNum());
+
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+            GtTstStation gtTstStation = null;
+
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+            gtMaster.setToolNum(toolNum);
+            gtMaster.setBusinessUnit(req.getBusinessUnit());
+            gtMaster.setLocation(req.getLocation());
+            gtMaster.setToolNumDesc(req.getToolNumDesc());
+            gtMaster.setGtStatusCode(req.getGtStatusCode());
+            gtMaster.setManufacturerSn(req.getManufacturerSn());
+            gtMaster.setPartNumber(req.getPartNumber());
+            gtMaster.setCalDueDate(req.getCalDueDate());
+            gtMaster.setGtype(req.getGtype());
+            gtMaster.setStockRoom(req.getStockRoom());
+            gtMaster.setLocationCode(req.getLocationCode());
+            gtMaster.setCustodian(req.getCustodian());
+            gtMaster.setOwningOrganization(req.getOwningOrganization());
+            gtMaster.setOwningDepartment(req.getOwningDepartment());
+            gtMaster.setLocationCmnts(req.getLocationCmnts());
+            gtMaster.setModelNum(req.getModelNum());
+            gtMaster.setRangeNum(req.getRangeNum());
+            gtMaster.setWhoModified(whoModified);
+            if (req.isIsNew()) {
+                gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, null, null);
+                gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
+
+                //     gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
+            } else {
+
+                gtTstStation.setToolNum(toolNum);
+                gtTstStation.setSubToolNum(req.getSubToolNum());
+                gtTstStation.setBusinessUnit(req.getBusinessUnit());
+                gtTstStation.setWhoModified(whoModified);
+                gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
+                //         gtMasterDAO.saveOrUpdate(gtMaster, false);
+
+            }
+            PropertyHelper.copyProperties(req, response);
+            gtTstStationList.add(response);
+        }
+
+        responseList.setGtTstStationList(gtTstStationList);
+        return responseList;
+
+    }
+         public GtStdUsedResponeListDTO getGtStdUsed(GtStdUsedRequestDTO req) {
+        GtStdUsedResponeListDTO responseList = new GtStdUsedResponeListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtStdUsed> gtStdUsed = gtStdUsedDAO.getGtStdUsed(businessUnits, req);
+        List<GtStdUsedResponeDTO> gtStdUsedList = new ArrayList<GtStdUsedResponeDTO>();
+        GtMaster gtMaster = null;
+        gtMaster = gtMasterDAO.getGtMaster(req.getToolNum());
+        for (GtStdUsed gtstdused : gtStdUsed) {
+            GtStdUsedResponeDTO response = new GtStdUsedResponeDTO();
+            response.setToolNum(gtstdused.getToolNum());
+            response.setStdToolNum(gtstdused.getStdToolNum());
+            response.setAppliesToCalibration(gtstdused.getAppliesToCalibration());
+            response.setAppliesToPm(gtstdused.getAppliesToPm());
+            response.setBusinessUnit(gtstdused.getBusinessUnit());
+            response.setToolNumDesc(gtMaster.getToolNumDesc());
+            response.setGtype(gtMaster.getGtype());
+            response.setStockRoom(gtMaster.getStockRoom());
+            response.setLocation(gtMaster.getLocation());
+            response.setCalDueDate(gtMaster.getCalDueDate());
+            response.setGtStatusCode(gtMaster.getGtStatusCode());
+            response.setManufacturerSn(gtMaster.getManufacturerSn());
+            response.setPartNumber(gtMaster.getPartNumber());
+            response.setLocationCode(gtMaster.getLocationCode());
+            response.setCustodian(gtMaster.getCustodian());
+            response.setOwningOrganization(gtMaster.getOwningOrganization());
+            response.setOwningDepartment(gtMaster.getOwningDepartment());
+            response.setOwningContract(gtMaster.getOwningContract());
+            response.setLocationCmnts(gtMaster.getLocationCmnts());
+            response.setModelNum(gtMaster.getModelNum());
+            response.setRangeNum(gtMaster.getRangeNum());
+            response.setCategory(gtMaster.getCategory());
+            response.setCalUses(gtMaster.getCalUses());
+            response.setCalIntOrExt(gtMaster.getCalIntOrExt());
+            response.setRecalcCalStatusDate(gtMaster.getRecalcCalStatusDate());
+            response.setLastCalBy(gtMaster.getLastCalBy());
+            response.setFixedAssetNumber(gtMaster.getFixedAssetNumber());
+            response.setCalStatus(gtMaster.getCalStatus());
+            response.setUseAsTstStation(gtMaster.getUseAsTstStation());
+            response.setToolFamily(gtMaster.getToolFamily());
+            response.setSkillLevel(gtMaster.getSkillLevel());
+            response.setStatusCodeDate(gtMaster.getStatusCodeDate());
+            response.setLastCalBy(gtMaster.getLastCalBy());
+            response.setPartRevision(gtMaster.getPartRevision());
+            gtStdUsedList.add(response);
+
+        }
+        responseList.setGtStdUsedResponeList(gtStdUsedList);
+        return responseList;
+
+    }
+
+    public GtStdUsedResponeListDTO saveandupdareGtStdUsed(GtStdUsedRequestListDTO request) {
+        GtStdUsedResponeListDTO gtStdUsedList = new GtStdUsedResponeListDTO();
+        GtStdUsedResponeDTO response = new GtStdUsedResponeDTO();
+        String toolNum = request.getToolNum();
+        GtMaster gtMaster = null;
+        gtMaster = gtMasterDAO.getGtMaster(toolNum);
+        String whoModified = userInfo.getLoginId();
+        List<GtStdUsedResponeDTO> responseList = new ArrayList<GtStdUsedResponeDTO>();
+        for (GtStdUsedRequestDTO req : request.getGtStdUsedRequestList()) {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            GtStdUsed gtStdUsed = null;
+            gtStdUsed = gtStdUsedDAO.getGtStdUsed(businessUnits, toolNum);
+            if (gtStdUsed != null && req.isIsNew()) {
+                response.setMessage("DUPLICATE RECORD");
+            } else {
+                gtMaster.setToolNumDesc(req.getToolNumDesc());
+                gtMaster.setGtype(req.getGtype());
+                gtMaster.setStockRoom(req.getStockRoom());
+                gtMaster.setLocation(req.getLocation());
+                gtMaster.setCalDueDate(req.getCalDueDate());
+                gtMaster.setGtStatusCode(req.getGtStatusCode());
+                gtMaster.setManufacturerSn(req.getManufacturerSn());
+                gtMaster.setPartNumber(req.getPartNumber());
+                gtMaster.setLocationCode(req.getLocationCode());
+                gtMaster.setCustodian(req.getCustodian());
+                gtMaster.setOwningOrganization(req.getOwningOrganization());
+                gtMaster.setOwningDepartment(req.getOwningDepartment());
+                gtMaster.setOwningContract(req.getOwningContract());
+                gtMaster.setLocationCmnts(req.getLocationCmnts());
+                gtMaster.setModelNum(req.getModelNum());
+                gtMaster.setRangeNum(req.getRangeNum());
+                gtMaster.setCategory(req.getCategory());
+                gtMaster.setCalUses(req.getCalUses());
+                gtMaster.setCalIntOrExt(req.getCalIntOrExt());
+                gtMaster.setRecalcCalStatusDate(req.getRecalcCalStatusDate());
+                gtMaster.setLastCalBy(req.getLastCalBy());
+                gtMaster.setFixedAssetNumber(req.getFixedAssetNumber());
+                gtMaster.setCalStatus(req.getCalStatus());
+                gtMaster.setUseAsTstStation(req.getUseAsTstStation());
+                gtMaster.setToolFamily(req.getToolFamily());
+                gtMaster.setSkillLevel(req.getSkillLevel());
+                gtMaster.setStatusCodeDate(req.getStatusCodeDate());
+                gtMaster.setLastCalBy(req.getLastCalBy());
+                gtMaster.setPartRevision(req.getPartRevision());
+                if (req.isIsNew()) {
+                    gtStdUsed = new GtStdUsed(0, toolNum, req.getStdToolNum(), req.getAppliesToCalibration(), req.getAppliesToPm(), null, whoModified, null, req.getBusinessUnit());
+                    gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
+                    //    gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
+                } else {
+                    gtStdUsed.setToolNum(toolNum);
+                    gtStdUsed.setStdToolNum(req.getStdToolNum());
+                    gtStdUsed.setAppliesToCalibration(req.getAppliesToCalibration());
+                    gtStdUsed.setAppliesToPm(req.getAppliesToPm());
+                    gtStdUsed.setBusinessUnit(req.getBusinessUnit());
+                    gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
+                    //  gtMasterDAO.saveOrUpdate(gtMaster, false);
+                }
+
+            }
+            PropertyHelper.copyProperties(req, response);
+            responseList.add(response);
+
+        }
+        gtStdUsedList.setGtStdUsedResponeList(responseList);
+        return gtStdUsedList;
+
+    }
 
 
+}

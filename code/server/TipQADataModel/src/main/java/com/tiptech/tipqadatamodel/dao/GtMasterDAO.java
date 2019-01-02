@@ -274,6 +274,14 @@ public class GtMasterDAO extends BaseDAO {
         GtMaster gtMaster = (GtMaster) cr.uniqueResult();
         return gtMaster;
     }
+    
+     public GtMaster getGtMaster(String toolNum) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtMaster.class);
+        cr.add(Restrictions.like("toolNum", toolNum));
+        GtMaster gtMaster = (GtMaster) cr.uniqueResult();
+        return gtMaster;
+    }
 
     public void saveOrUpdateGtMaster(GtMaster gtMaster, boolean isNewRecord) {
         Transaction transaction = null;

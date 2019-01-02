@@ -34,6 +34,7 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
      private String purchaseOrder;
      private String ncRequired;
      private String replaceAction;
+     private String RStatus;
      private boolean isNew;
 
     
@@ -191,7 +192,16 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
     public void setReplaceAction(String replaceAction) {
         this.replaceAction = replaceAction;
     }
-     
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
+    
+    
     public boolean isIsNew() {
         return isNew;
     }
