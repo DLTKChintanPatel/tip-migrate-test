@@ -138,6 +138,25 @@ class ncClosureController extends NonconformanceController {
             "connectWith": '#NCClosureId .tipitem',
             'ui-floating': true,
             "helper": 'clone',
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.NCDrawerView.map(function (i) {
+                        if (i.validationType == 'L' || i.validationType == 'V') {
+                            i.validationType = 'O';
+                            self.updateNcType(self);
+                        }
+                        if(i.forceRequired) {
+                            i.forceRequired = false; 
+                            self.updateNcType(self); 
+                        }
+                        return i.id;
+                    })
+                    this.receiving = false;
+                }
+            }
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCClosureId .tipitem',
