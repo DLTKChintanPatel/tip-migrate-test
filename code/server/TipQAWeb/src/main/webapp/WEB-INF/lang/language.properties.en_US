@@ -6708,3 +6708,4 @@ SPC_RULE_VIOLATION_WITH_USER = One or more SPC Rules (%1%) have been violated, n
 SPC_RULE_VIOLATION_WITH_USER_AND_NAME = One or more SPC Rules (%1%) have been violated, notifying %2% (%3%) of the issue.
 DATA = Data
 START = Start
+SPC_NO_CRITERIA = No matching criteria exist.
