@@ -6753,3 +6753,5 @@ PURCHASING_DETAIL_ERR = You are required to view the Purchasing Detail informati
 REVERSE_STARTED_WARN = Do you wish to reverse this Inspection to a status of 'S' Started?
 REVERSE_WAITING_ERR = Quantity Open must be equal to the Quantity Received before it can be reversed to an Inspection Status of 'W' Waiting
 REVERSE_WAITING_WARN = Reversing an Inspection to an Inspection Status of 'W' Waiting, will clear all Inspection Results including Audit Trail. Do you wish to reverse this Inspection to a status of 'W' Waiting?
+CREATE_CA = Create CA
+NO_TYPES_AVAILABLE = No Types are available based on your Security Group
