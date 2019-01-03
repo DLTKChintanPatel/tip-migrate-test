@@ -458,5 +458,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/TmTrainingMethod.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TmRoomSetup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TmTrainingType.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TmSetup.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

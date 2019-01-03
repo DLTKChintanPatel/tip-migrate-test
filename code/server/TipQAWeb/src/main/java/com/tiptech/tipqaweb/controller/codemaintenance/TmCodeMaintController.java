@@ -1,4 +1,4 @@
-// LINT_TAG 41500387F91B591B3D033E9F493C42112CDD0166DD37B64DC0A301339FA71FB5
+// LINT_TAG 25273E97BF4DBF48CA6EAF1FA9A376A99DC481CC0CE4BD7FDF58655F2F0FD7D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,8 @@ import com.tiptech.tipqadatamodel.dto.SurveyFollowUpListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SurveyFollowUpListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SurveyFollowUpUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SurveyFollowUpUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingMethodListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingMethodListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingMethodUpdateRequestDTO;
@@ -309,6 +311,22 @@ public class TmCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TrainingTypeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/tmParametersList", method = RequestMethod.PUT)
+    public TmParametersListResponseDTO tmParametersList(@RequestBody TmParametersListRequestDTO request) {
+        TmParametersListResponseDTO response = null;
+        try {
+            if (request != null) {
+                response = tmCodeMaintService.tmParametersList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmParametersListResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

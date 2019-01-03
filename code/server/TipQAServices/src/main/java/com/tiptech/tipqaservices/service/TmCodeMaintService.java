@@ -1,4 +1,4 @@
-// LINT_TAG E41A29C7EF12000E2F0D2538D5C90A9562FB2C0D741095F4D7C60B2BD47072A8
+// LINT_TAG 370B60EA2F6FA7413D07001CA693B9D9F1F2A07D7B218C465397B8641BCC9E2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,8 @@ import com.tiptech.tipqadatamodel.dto.SurveyFollowUpListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SurveyFollowUpListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SurveyFollowUpUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SurveyFollowUpUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingMethodListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingMethodListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingMethodUpdateRequestDTO;
@@ -261,6 +263,12 @@ public class TmCodeMaintService {
             response.setTrainingTypeRecord(tmCodeMaintDAO.getTrainingType(request.getTrainingTypeRecord().getTrainingType(), businessUnits));
         }
 
+        return response;
+    }
+    
+    public TmParametersListResponseDTO tmParametersList(TmParametersListRequestDTO req) {
+        TmParametersListResponseDTO response = new TmParametersListResponseDTO();
+        response.setSetupList(tmCodeMaintDAO.getTmSetupList(req.getBusinessUnit()));
         return response;
     }
 }
