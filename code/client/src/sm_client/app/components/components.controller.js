@@ -447,6 +447,10 @@ class ComponentController {
                     i.forceRequired = false;  
                     updateType(self);
                 }
+                if(i.isLocked) {
+                    i.isLocked = false;  
+                    updateType(self);
+                }
             })
             receiving = false;
         }
