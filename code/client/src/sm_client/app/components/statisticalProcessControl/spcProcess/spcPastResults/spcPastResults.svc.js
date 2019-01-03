@@ -1,4 +1,4 @@
-// LINT_TAG 11EC17AD72BA7781F7E2706E85EDCA06FF34E6C00A2C50E62114633983EF0ABA
+// LINT_TAG 8DB693890CCB4143B1EBD63A228569245C73320F1B9D24D1381610E449D60A86
 'use strict';
 
 class SpcPastResultsService {
@@ -18,6 +18,10 @@ class SpcPastResultsService {
         this.dataService.getCaRecord(params).then(result => result.data);
     }
 
+    getCaPwAdmin(params) {
+        this.dataSErvice.getCaPwAdmin(params).then(result => ersult.data);
+    }
+
     getCaTypeListGridColumns ( lang ) {
         let columns = [
             {
@@ -29,16 +33,6 @@ class SpcPastResultsService {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
                 "caption":   lang.CA_TYPE_DESCRIPTION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeStyle',
-                "caption":   lang.TYPE_STYLE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'caTypeClass',
-                "caption":   lang.TYPE_CLASSIFICATION
             }
         ];
         return columns;

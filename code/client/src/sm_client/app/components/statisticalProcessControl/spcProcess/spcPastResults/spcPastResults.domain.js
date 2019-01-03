@@ -1,4 +1,4 @@
-// LINT_TAG 985BE7F7ACC65EEC40E19E708DC4E580AA131E10B7B1C7E17395D23466F43BC1
+// LINT_TAG C1950D70D9D7479E805C5C09EE9FBB9523A07FDBDABA49387812B274C9F489C0
 'use strict';
 import $log from 'hlog';
 
@@ -24,7 +24,7 @@ class SpcPastResultsDomain {
             active: true
         }
     }
-
+    
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
             store: this.gridData ? this.gridData.slice() : [],

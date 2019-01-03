@@ -1,4 +1,4 @@
-// LINT_TAG 8FCC79884E4274C4EC593A45F8F6D13D8B57E8F58D860C37D50E35B808EEFC1C
+// LINT_TAG FBE5A568A4A597EEA0442DE5B295FB0F9D64BB8C2BBC72F25A72494DE77559D4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -52,6 +52,22 @@ class SpcPastResultsController extends ComponentController {
                 this.logout(true);
             } else {
                 this.springlogout();
+            }
+        });
+    }
+
+    getPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.spcPastResultsService.getCaPwAdmin(params).then(data => {
+            $log.info('get pwadmin: ', data);
+            if (data.message) {
+                let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.caPwadmin = data.caPwadmin;
             }
         });
     }
@@ -150,7 +166,14 @@ class SpcPastResultsController extends ComponentController {
             businessUnit: this.userData.businessUnit
         };
         this.spcPastResultsService.getCaRecord(params).then(data => {
-            // ADD MORE HERE
+            if(data.message) {
+                let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.dataService.setCaData(data);
+                this.dataService.setCaReturnState(this.$state.current.name);
+                this.$state.go('app.correctiveaction.caidentification');
+            }
         });
     }
 

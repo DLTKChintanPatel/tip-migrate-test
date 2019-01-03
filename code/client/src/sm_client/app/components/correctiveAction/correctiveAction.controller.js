@@ -1,4 +1,4 @@
-// LINT_TAG 6A613A408ACCA42EAC2F99A1AC1C325E69EA4EF487FCCCB7084BFF07F7F8E8B1
+// LINT_TAG BFC264D61408345735B7E0D21E8F9FBB6FB2D490DF63E1FB377BD433EEC97BAD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -30,7 +30,14 @@ class CorrectiveActionController extends ComponentController {
         let self = this;
         $scope.$on( 'UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
-        } );        
+        } );
+
+        setTimeout(() => {
+            if(this.dataService.getStoredCaRecord()) {
+                this.updateDomainData(this.dataService.getStoredCaRecord(), this.parentScope);
+                this.dataService.setStoredCaRecord(null);
+            }
+        }, 0);
     }
 
     /**Load custom element in screen */
@@ -355,6 +362,10 @@ class CorrectiveActionController extends ComponentController {
                     this.scope.$broadcast( 'CA_RECORD_CHANGED' );
                 }
             } );
+    }
+
+    returnToParent() {
+
     }
 
     updateDomainData ( caData, scope ) {
@@ -826,6 +837,15 @@ class CorrectiveActionController extends ComponentController {
             elementToView.attachmentSaveEvent = ( ) => {
                 this[elementToView.ngChangeEventName]( );
             };
+        }
+    }
+
+    returnToParent() {
+        destination = this.dataService.getCaReturnState();
+        if(destination) {
+            this.dataService.setCaData(null);
+            this.dataService.setCaReturnState(null);
+            this.$state.go(destination);
         }
     }
 }

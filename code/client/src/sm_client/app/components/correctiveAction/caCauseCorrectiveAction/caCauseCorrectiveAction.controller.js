@@ -1,4 +1,4 @@
-// LINT_TAG B5AC12D1A9D18BADF9BAE168D7143F5AFFD6D3EAD050F3ED04DA50A78C1A5CAA
+// LINT_TAG F2C99137E5CE07280934D1026B0A1CBBBBEF94E2B6432C9FC54C4D1AA9B285E0
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1613,6 +1613,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
+                    this.dataService.setCaData(null);
+                    this.dataService.setCaReturnState(null);
                 } else {
                     this.updateMemosTextForLetter();
                 }
