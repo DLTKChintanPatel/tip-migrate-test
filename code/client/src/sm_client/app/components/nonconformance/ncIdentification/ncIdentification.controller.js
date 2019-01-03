@@ -1,4 +1,4 @@
-// LINT_TAG 8434C1A960053E09C26BDE83DF26414C8D4CBBE23AF75AF9BDD48A13D44265B
+// LINT_TAG DE900897C28C8D6152C5E69D6667A0CC5CCBB6C70FA89ACF6A37C61E8E5FA12D
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -241,6 +241,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.initUISortingOptions();
                         this.loadNcIdentificationData();
                         this.getWorkOrder();
+                        this.getAssociatedWo();
                     }
                 });
         } else {
@@ -3820,25 +3821,29 @@ class NcIdentificationController extends NonconformanceController {
                 this.currentAssocReceiver = {};
                 angular.element("#associatedReceiverModal").modal("show");
                 this.assocaitedReceiversGridConfig = this.getAssociatedReceiversGridConfig();
-                let params = {
-                    "ncsn": this.ncRecord.ncsn,
-                    "businessUnit": this.ncRecord.businessUnit
-                };
-                this.ncIdentificationService.getNcMutipleReceivers(params).then(data => {
-                    if (data.message) {
-                        angular.element("#associatedReceiverModal").modal("hide");
-                        this.warningMessage = data.message;
-                        angular.element("#warningMessNcIdent").modal("show");
-                    } else {
-                        if (data.ncMutipleReceiversList) {
-                            this.assocaitedReceiversGridData = data.ncMutipleReceiversList;
-                        } else {
-                            this.assocaitedReceiversGridData = [];
-                        }
-                    }
-                });
+                this.getAssociatedReceivers();
             }
         }
+    }
+
+    getAssociatedReceivers(){
+        let params = {
+            "ncsn": this.ncRecord.ncsn,
+            "businessUnit": this.ncRecord.businessUnit
+        };
+        this.ncIdentificationService.getNcMutipleReceivers(params).then(data => {
+            if (data.message) {
+                angular.element("#associatedReceiverModal").modal("hide");
+                this.warningMessage = data.message;
+                angular.element("#warningMessNcIdent").modal("show");
+            } else {
+                if (data.ncMutipleReceiversList) {
+                    this.assocaitedReceiversGridData = data.ncMutipleReceiversList;
+                } else {
+                    this.assocaitedReceiversGridData = [];
+                }
+            }
+        });
     }
 
     getAssociatedReceiversGridConfig() {
@@ -4311,27 +4316,31 @@ class NcIdentificationController extends NonconformanceController {
         if (!this.isNullOrEmpty(this.ncRecord.workOrder) && !this.domain.isNcCreating) {
             this.cleanupAssocWO();
             angular.element('#associatedWorkOrders').modal('show');
-            let params = {
-                "ncsn": this.ncRecord.ncsn,
-                "businessUnit": this.ncRecord.businessUnit
-            };
-
-            this.dataService.getAssociatedWorkOrders(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMessNcIdent').modal('show');
-                } else {
-                    var statusArr = ['NEW', 'SPR', 'WPD', 'WD', 'WCA'];
-                    this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
-                    this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
-                    this.addingAssociatedWO = true;
-                    this.associatedWoListGridData = data.data.workOrderList;
-                    this.assocWoCount = this.associatedWoListGridData.length;
-                    this.assocWoIndex = 0;
-                    self.repaintGrid = true;
-                }
-            });
+            this.getAssociatedWo();
         }
+    }
+
+    getAssociatedWo(){
+        let params = {
+            "ncsn": this.ncRecord.ncsn,
+            "businessUnit": this.ncRecord.businessUnit
+        };
+
+        this.dataService.getAssociatedWorkOrders(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMessNcIdent').modal('show');
+            } else {
+                var statusArr = ['NEW', 'SPR', 'WPD', 'WD', 'WCA'];
+                this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
+                this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
+                this.addingAssociatedWO = true;
+                this.associatedWoListGridData = data.data.workOrderList;
+                this.assocWoCount = this.associatedWoListGridData.length;
+                this.assocWoIndex = 0;
+                self.repaintGrid = true;
+            }
+        });
     }
 
     navigateAssocWo(indexMove) {
