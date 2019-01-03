@@ -1,12 +1,11 @@
-// LINT_TAG A6F8F6981689AA68BD28E50A7D36FBEED7523C5B41B46F19A38FBDCB485E65FA
+// LINT_TAG 1FD90F1EFDEE972384731DBADA1F4C66CD842776CF28A32C9A4CE794EA818566
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
-import GridController from '../../grid/grid.controller';
+import GridController, { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/NonconformanceGetRequestDto';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
 import NcDispositionManagerSaveRequestDto from '../../../common/dataservice/dataTransferObject/ncDispositionManagerSaveRequestDto';
-import { getGridInstance } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -160,7 +159,14 @@ class ncDispositionController extends NonconformanceController {
     loadData ( self ) {
         // No need to check where it came from, ncList always loads current record
         self.dataLoading = true;
-        this.ncData = this.domain.getNcData();
+        if(this.domain.childNcCreating){
+            this.ncType = this.domain.tempNcType;
+            this.domain.setNcType(this.ncType);
+            this.ncData = this.domain.tempNcData;
+            this.domain.childNcCreating = false;
+        }else{
+            this.ncData = this.domain.getNcData();
+        }
         this.ncRecord = this.ncData.ncRecord;
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwadmin();
@@ -1112,12 +1118,13 @@ class ncDispositionController extends NonconformanceController {
                     if ( message ) {
                         if ( message.indexOf( "exception" ) >= 0 ) {
                             this.warningMessage = message;
+                            angular.element( '#warningMessNcDisp' ).modal( 'show' );
                         }else if(message == "FORCE_TO_CREATE_CHILD_NC"){
                             this.processChildNc();
                         } else {
                             this.warningMessage = this.vari[0][message];
+                            angular.element( '#warningMessNcDisp' ).modal( 'show' );
                         }
-                        angular.element( '#warningMessNcDisp' ).modal( 'show' );
                     } else {
                         let self = this;
                         this.ncData.nclinesD = data.ncLineDList;
@@ -1160,6 +1167,7 @@ class ncDispositionController extends NonconformanceController {
                     this.domain.setNcType( ncType );
                     this.domain.tempNcType = this.ncType;
                     this.domain.tempNcData = this.ncData;
+                    this.domain.childNcCreating = true;
                     this.navigateToIdentification( null, true);
                 }
             } );
@@ -1199,7 +1207,7 @@ class ncDispositionController extends NonconformanceController {
 
     createChildNc () {
         $log.info( 'Submit NC type' );
-        let dataGrid = getGridInstance( this.ncTypeUpdateListGridContainer );
+        let dataGrid = getGridInstance( this.ncTypeListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
         let pass = true;
 
@@ -1225,6 +1233,7 @@ class ncDispositionController extends NonconformanceController {
                 this.domain.setNcType( ncType );
                 this.domain.tempNcType = this.ncType;
                 this.domain.tempNcData = this.ncData;
+                this.domain.childNcCreating = true;
                 this.navigateToIdentification( null, true);
             }
         }

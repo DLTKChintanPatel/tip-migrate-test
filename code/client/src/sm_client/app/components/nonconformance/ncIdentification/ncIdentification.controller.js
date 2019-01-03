@@ -1,4 +1,4 @@
-// LINT_TAG 84A294EDB6CDC7A488B1C0925FAB84645693914E39E573C5D57C94166C974138
+// LINT_TAG 8434C1A960053E09C26BDE83DF26414C8D4CBBE23AF75AF9BDD48A13D44265B
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -275,6 +275,11 @@ class NcIdentificationController extends NonconformanceController {
                 if (this.isSfeLinkedSerializedNc()) {
                     this.handleLinkedSerializedAssignment();
                 }
+            } else if(this.domain.childNcCreating){
+                // Creating new Child NC from Disposition and Discrepancy
+                this.ncRecord.modLinkFrom = 'NC';
+                this.ncRecord.modLinkTransactSn = 0;
+                this.ncRecord.modLinkSn = this.domain.tempNcData.ncRecord.ncsn;
             }
         }
     }

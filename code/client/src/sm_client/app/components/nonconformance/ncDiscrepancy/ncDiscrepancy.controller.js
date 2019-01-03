@@ -1,9 +1,8 @@
-// LINT_TAG 108ADB1029F42E56BBC9F33698A73E1F5669F588B7C4AA54971C7DCDFA2BE679
+// LINT_TAG F2AE4BC573522FB61F6AA15EE3EBA22AE4FC8586F8FE607EE10B5CEF788750A7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import GridController, { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
@@ -24,6 +23,7 @@ class ncDiscrepancyController extends NonconformanceController {
         }
 
         this.lookUp = {};
+        this.ncTypeListGridContainer = "ncTypeListGridContainer"
         this.standardDispoGridContainer = 'standardDispoGridContainer';
         this.serialAssignGridContainer = 'serialAssignGridContainer';
         this.traceGridContainer = 'traceGridContainer';
@@ -140,7 +140,14 @@ class ncDiscrepancyController extends NonconformanceController {
     loadData ( self ) {
         // No need to check where it came from, ncList always loads current record
         self.dataLoading = true;
-        this.ncData = this.domain.getNcData();
+        if(this.domain.childNcCreating){
+            this.ncType = this.domain.tempNcType;
+            this.domain.setNcType(this.ncType);
+            this.ncData = this.domain.tempNcData;
+            this.domain.childNcCreating = false;
+        }else{
+            this.ncData = this.domain.getNcData();
+        }
         this.ncRecord = this.ncData.ncRecord;
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwadmin();
@@ -1361,10 +1368,13 @@ class ncDiscrepancyController extends NonconformanceController {
                         if ( message ) {
                             if ( message.indexOf( "exception" ) >= 0 ) {
                                 this.warningMessage = message;
+                                angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                            }else if(message == "FORCE_TO_CREATE_CHILD_NC"){
+                                this.processChildNc();
                             } else {
                                 this.warningMessage = this.vari[0][message];
+                                angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                             }
-                            angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                         } else {
                             self.ncData.nclines = data.ncLineList;
                             self.ncLineItem = self.getNCLine( self.scope.currentNumber );
@@ -1416,6 +1426,95 @@ class ncDiscrepancyController extends NonconformanceController {
             deferred.resolve( [] );
         }
         return deferred.promise;
+    }
+
+    processChildNc(){
+        if(this.ncType.childDocType != null){
+            let params = {
+                "typeCode":                   this.ncType.childDocType,
+                "businessUnit":               this.userData.businessUnit,
+                "typeRev":                    0
+            };
+            this.dataService.nonconformanceGetNcType(params)
+            .then( data => {
+                $log.info( 'Received: ', data.data );
+                if ( data.data.message ) {
+                    this.$state.go( 'error', { "data": data.data.message } );
+                } else {
+                    let ncType = data.data;
+                    this.domain.setNcType( ncType );
+                    this.domain.tempNcType = this.ncType;
+                    this.domain.tempNcData = this.ncData;
+                    this.domain.childNcCreating = true;
+                    this.navigateToIdentification( null, true);
+                }
+            } );
+        }else{
+            this.openNcTypeModal();
+        }
+    }
+
+    openNcTypeModal() {
+        // let parentScope = this.$scope.$parent.$parent.vm;
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs( this.ncTypeListGridContainer );
+        this.ncTypeListGridConfig.onRowClick = ( e ) => {
+            if ( gridDoubleClick( e ) ) {
+                this.createChildNc();
+            }
+        };
+        let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
+        let modLinkFrom = ""; 
+
+        this.ncDiscrepancyService.getNcTypeList( modLinkFrom, typeSrClass )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.ncTypeListGridData = data.ncTypeList;
+                    for(let i = 0; i < this.ncTypeListGridData.length; i++) {
+                        if(this.ncTypeListGridData[i].typeCode == this.ncRecord.ncType) {
+                            this.ncTypeListGridData.splice(i, 1);
+                            break;
+                        }
+                    }
+                    angular.element( '#NcTypeList' ).modal( 'show' );
+                }
+            } );
+    }
+
+    createChildNc () {
+        $log.info( 'Submit NC type' );
+        let dataGrid = getGridInstance( this.ncTypeListGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        let pass = true;
+
+        if ( selectedRows.length > 0 ) {
+            if ( this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn ) {
+                this.unlockNc( this.domain.getNcData().ncRecord.ncsn );
+            }
+            let ncType = selectedRows[0];
+            this.domain.setSelectedListRow( null );
+            this.domain.clear();
+            angular.element( '#NcTypeList' ).modal( 'hide' );
+
+            // WR-II-35481-0174.04, WR-II-35481-0174.05
+            if ( this.domain.isShopFloorNc ) {
+                if ( ncType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0 ) {
+                    pass = false;
+                    this.domain.isNcCreating = false;
+                    this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
+                    angular.element ( '#warningMessNc' ).modal ( 'show' );
+                }
+            }
+            if ( pass ) {
+                this.domain.setNcType( ncType );
+                this.domain.tempNcType = this.ncType;
+                this.domain.tempNcData = this.ncData;
+                this.domain.childNcCreating = true;
+                this.navigateToIdentification( null, true);
+            }
+        }
     }
 
     checkFromState () {

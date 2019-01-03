@@ -1,4 +1,4 @@
-// LINT_TAG 64A04DDADCB55076DD6C4F5B03F3A2ECA2F6DD061F0494F59D6B5BAA5E29A3DD
+// LINT_TAG 8485073E6BC93D0FFC73C5CA4C8AE37C650499568C89AEA23476C1E8B49A861B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -488,6 +488,10 @@ class NonconformanceController extends ComponentController {
 
     process () {
         this.scope.$broadcast( 'NC_RECORD_PROCESS' );
+    }
+
+    childNcCreationDone () {
+        this.$state.go( this.$state.previousState.name );
     }
 
     setRecord ( record, scope ) {
