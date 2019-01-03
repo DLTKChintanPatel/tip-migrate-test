@@ -1,4 +1,4 @@
-// LINT_TAG 598DA2E8F23E7050C8CE06E35BFE51010F70FCEFB7425E4B8D80BF8F639D70FA
+// LINT_TAG 3B07F11EDF07E47884FE037C21292D00D83185A8D54EE46F107560AFF1C475B1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -154,7 +154,6 @@ import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.io.IOException;
-import java.math.BigInteger;
 import java.security.InvalidParameterException;
 import java.util.HashSet;
 import java.util.List;
@@ -2467,7 +2466,7 @@ public class InspectionService {
             
             inspectionDAO.saveIpRecord( ipRecord );
             logger.debug( "IPRecord saved successfully :" + ipRecord );
-            BigDecimal inspectionQtyToAddOrRemove = new BigDecimal( BigInteger.ZERO );
+            BigDecimal inspectionQtyToAddOrRemove = BigDecimal.ZERO;
             if ( isSerializedInspection ) {
                 for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
                     //     BigDecimal acceptedQty = new BigDecimal(BigInteger.ZERO);
