@@ -1,4 +1,4 @@
-// LINT_TAG 82DAE03DE085E1D4A99D088B529DD87843B970C5DE50F415893CC34FB126AD5E
+// LINT_TAG DE377EC80EC6F6EBDC3D9ED19548946088F44D542BA0F7FEFF1B8CC2EDF418F3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5157,6 +5157,10 @@ class DataService {
 
     getTmParametersList(params) {
         return this.doPut('cm/tmParametersList', params);
+    }
+
+    riReverseRiRecord(params) {
+        return this.doPut('ri/reverseRiRecord', params);
     }
 
     static factory($q, $http, restService) {

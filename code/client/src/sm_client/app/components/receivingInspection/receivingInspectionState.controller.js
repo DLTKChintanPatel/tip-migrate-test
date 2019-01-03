@@ -1,4 +1,4 @@
-// LINT_TAG F16F1ED881193187EF8921A521E60A835D8B16A1B38382613AA4A481044A2F4C
+// LINT_TAG 6D457AABE97B389647C0F48900F43B71E0D1F2025BB700A751A9A6D054F1637F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -562,6 +562,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             } else {
                 this.keyDataOriginalData = data.transactList;
                 this.cancelKeyDataChanges();
+                this.scope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
             }
         });
     }
@@ -773,6 +774,46 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 }
             } else {
                 res('');
+            }
+        });
+    }
+
+    // Reverse Function
+
+    canReverse() {
+        return !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn;
+    }
+
+    clickReverseButton() {
+        if (this.domain.currentSelectedRI.inspStatus == 'C') {
+            this.messageDialogBoxService.show(this.getVariMessage('REVERSE_STARTED_WARN'),this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if(this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reverseInspection();
+                }
+            });
+        } else if (this.domain.currentSelectedRI.inspStatus == 'S') {
+            if (this.domain.currentSelectedRI.qtyOpen != this.domain.currentSelectedRI.lotQty) {
+                this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                    if(this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.reverseInspection();
+                    }
+                });
+            }
+        }
+    }
+
+    reverseInspection() {
+        let params = {
+            risn: this.domain.currentSelectedRI.risn,
+            businessUnit: this.userData.businessUnit
+        };
+        this.receivingInspectionService.riReverseRiRecord(params).then(data => {
+            if(data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message),this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.scope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
             }
         });
     }

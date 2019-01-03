@@ -1,4 +1,4 @@
-// LINT_TAG C6706171CE14D4921D91BC4669BA82555D360BDA31A5F24F1E4EBF14067D748D
+// LINT_TAG 234F00981A6956309374378E7234F1523800D76DB79F512B90CD92B7AD667DC1
 'use strict';
 
 class ReceivingInspectionService {
@@ -40,6 +40,10 @@ class ReceivingInspectionService {
 
     riGetPurchasingDetail(params) {
         return this.dataService.riGetPurchasingDetail(params).then(result => result.data);
+    }
+
+    riReverseRiRecord(params) {
+        return this.dataService.riReverseRiRecord(params).then(result => result.data);
     }
 
     getPurchasingDetailsColumns(lang) {
