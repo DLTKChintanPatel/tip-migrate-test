@@ -7,15 +7,18 @@ package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.DMDocumentDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
-import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
+import com.tiptech.tipqadatamodel.domain.DmNotificationsHist;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -47,7 +50,18 @@ public class DmNotificationDAO extends BaseDAO{
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(dmNotifications);
+            
+            //Persist Code for DmNotificationsHist
+            
+           
+            DmNotificationsHist dmNotificationsHist = new DmNotificationsHist();           
+            copyProperties(dmNotifications, dmNotificationsHist);
+            session.save(dmNotificationsHist);
+            
             tx.commit();
+            session.close();
+            
+            
         } catch (Throwable e) {
             if (tx != null) {
                 tx.rollback();
