@@ -1,3 +1,4 @@
+// LINT_TAG 27AB5A3C9E441715245DFDA774FE40AE78397F82C277D16BCBBC98FCF736723D
 'use strict';
 import $log from 'hlog';
 
@@ -8,27 +9,16 @@ class TmSetupDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
+        this.isEditing = false;
         this.originalGridData = [];
     }
 
-    createRecord(){
-        this.recordEdited = true;
-        this.newRecord = true;
-        this.saveDataDisable = false;
-    }
-
-    recordIsEdited(){
-        this.recordEdited = true;
-        this.saveDataDisable = false;
+    modifyRecord(){
+        this.isEditing = true;
     }
 
     saveCancel(){
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
+        this.isEditing = false;
     }
 
     clear () {
