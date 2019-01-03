@@ -1,4 +1,4 @@
-// LINT_TAG 6D457AABE97B389647C0F48900F43B71E0D1F2025BB700A751A9A6D054F1637F
+// LINT_TAG 5F3A2C7CCD82AC6495BBCF67DA3F0363FFF74C81F8CE994A6CCE4330FAFDCCA1
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -781,7 +781,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     // Reverse Function
 
     canReverse() {
-        return !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn;
+        return !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.currentSelectedRI.inspStatus != 'W';
     }
 
     clickReverseButton() {
