@@ -1,8 +1,12 @@
-// LINT_TAG 1831357595ABF6F7EDBE16E479A0166F868BBB8D3070FB36C93BA5F7DFBBEFC0
+// LINT_TAG 8C7DEDD210B3737EFBC2EDAC2206B9BE19044468A5DE5E4696D5E1248BD9C8E0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -20,6 +24,8 @@ public class TmSetup  extends DomainBase {
      private Integer escNotify;
      private Integer escOverdue;
      private String escSentTo;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date revisionDate;
      private String revisedBy;
      private Long commentsMtsn;

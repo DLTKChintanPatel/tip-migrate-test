@@ -1,4 +1,4 @@
-// LINT_TAG 2222ED7422EAB78CED75DDA09623698FED631F020844E4FFC45A67A0850C3CBB
+// LINT_TAG 318C1CCBA45EC993301263D2C9C19445B6E3032ED3AC006DDF52C1810360044F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelType;
 import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
+import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
@@ -19,6 +20,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -362,5 +364,14 @@ public class TmCodeMaintDAO extends BaseDAO{
         
         return list;
     } 
+    
+    public List<TmSetup> getTmSetupList (String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmSetup.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder((Order.desc("tmsetupSn")));
+        List<TmSetup> trainingType = cr.list();   
+        return trainingType;        
+    }
     
 }
