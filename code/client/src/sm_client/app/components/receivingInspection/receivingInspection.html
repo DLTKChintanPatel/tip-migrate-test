@@ -31,7 +31,7 @@
         <button class="btn btn-primary" type="button" ng-click="vm.openPurchasingDetail()" ng-attr-title="{{vm.vari[0].PURCHASING_DETAIL}}" ng-disabled="!vm.canViewPurchasingDetails()" style="width: 140px;">{{vm.vari[0].PURCHASING_DETAIL}}</button>
     </div>
     <div id="modifyKeyData">
-        <button class="btn btn-primary" type="button" ng-click="vm.clickModifyKeyData()" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}" style="width: 140px;">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
+        <button class="btn btn-primary" type="button" ng-click="vm.showModifyKeyData()" ng-disabled="vm.domain.recordIsEdited || !vm.domain.currentSelectedRI.risn || vm.domain.riPwAdmin.allowEditKeyData != 'T'" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}" style="width: 140px;">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
     </div>
     <div id="reverseButton">
         <button class="btn btn-primary" type="button" ng-click="vm.clickReverseButton()" ng-attr-title="{{vm.vari[0].REVERSE}}" style="width: 80px;">{{vm.vari[0].REVERSE}}</button>
@@ -379,6 +379,40 @@
                     ng-click="vm.confirmModalClickNo()">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].NO }}</div>
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modify key data -->
+<div class="modal" id="modifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].MODIFY_KEY_DATA}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-bottom: 15px;">
+                    <div class="pull-right">
+                        <button type="button" class="btn" title="Beginning" ng-disabled="!vm.allowKeyDataFirst()" ng-click="vm.firstKeyData()"><i
+                                class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button type="button" class="btn" title="Back" ng-disabled="!vm.allowKeyDataPrev()" ng-click="vm.prevKeyData()"><i
+                                class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button type="button" class="btn" title="Forward" ng-disabled="!vm.allowKeyDataNext()" ng-click="vm.nextKeyData()"><i
+                                class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button type="button" class="btn" title="End" ng-disabled="!vm.allowKeyDataLast()" ng-click="vm.lastKeyData()"><i
+                                class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    </div>
+                </div>
+                <div class="row">
+                    <tipgrid gridcontainer="vm.keyDataGridContainer" gridconfig="vm.keyDataGridConfig" results="vm.keyDataCurrentData"
+                        gridcanedit="true">
+                    </tipgrid>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.modifyKeyDataClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

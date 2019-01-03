@@ -1,4 +1,4 @@
-// LINT_TAG 7A3B663FF7D2348FA9B9571F5C161AB16D1C38A4E167AC10D627DCEC5FC97E10
+// LINT_TAG BF2A85770364E40A6FA7FC4B8176628F9E7B1AF49DE3553C7006F33987BC6F46
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -217,7 +217,7 @@ class TraceableResultController extends RIResultController {
         this.changeSelectedRow();
     }
     lastTraceRecord() {
-        this.domain.currentRITraceableResultIndex = this.domain.currentRITraceableResultResults.length;
+        this.domain.currentRITraceableResultIndex = this.domain.currentRITraceableResultResults.length - 1;
         this.domain.currentRITraceableResultRecord = this.domain.currentRITraceableResultResults[this.domain.currentRITraceableResultIndex];
         this.changeSelectedRow();
     }
