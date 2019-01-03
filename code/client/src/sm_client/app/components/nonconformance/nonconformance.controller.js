@@ -1,4 +1,4 @@
-// LINT_TAG 2E0E04BEAB3C020EFE9D33388435140A077EDA9C6244F69D8BA07CE7CB1C594
+// LINT_TAG 8485073E6BC93D0FFC73C5CA4C8AE37C650499568C89AEA23476C1E8B49A861B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -490,6 +490,10 @@ class NonconformanceController extends ComponentController {
         this.scope.$broadcast( 'NC_RECORD_PROCESS' );
     }
 
+    childNcCreationDone () {
+        this.$state.go( this.$state.previousState.name );
+    }
+
     setRecord ( record, scope ) {
         if ( record ) {
             this.domain.setSelectedListRow( record );
@@ -888,6 +892,7 @@ class NonconformanceController extends ComponentController {
     ncDataWasSaved () {
         this.domain.isNcCreating = false;
         this.domain.isNcUpdating = false;
+        this.domain.ncTypeModified = false;
         if ( this.domain.externalDomain ) {
             this.domain.externalDomain.refreshData = true;
         }

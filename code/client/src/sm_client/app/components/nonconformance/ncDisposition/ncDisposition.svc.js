@@ -1,4 +1,4 @@
-// LINT_TAG FF3D6567E7EE169534220B3D1604933F8D098643E9CFA0964BC8FF82F75BD72F
+// LINT_TAG 19458B6C1EB8C3D251D9DAAECB0E21D32C32948681C297FFB7ADFBB6A83E36AC
 'use strict';
 import $log from 'hlog';
 
@@ -480,6 +480,16 @@ class ncDispositionService {
             }
             return result.data
         });
+    }
+
+    getNcTypeList ( modLinkFrom, typeSrClass ) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "businessUnit": userData.businessUnit,
+            "modLinkFrom":  modLinkFrom,
+            "typeSrClass":  typeSrClass ? typeSrClass : "",
+        };
+        return this.dataService.getNcTypeList( request ).then( result => result.data );
     }
     
     getNcDispositionManagerColumns (lang) {

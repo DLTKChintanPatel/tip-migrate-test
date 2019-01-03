@@ -435,6 +435,28 @@ class ComponentController {
         }
     }
 
+    /** Check if UI item is required before sending it to drawer */
+    checkValidationType(view, receiving, updateType, self) {
+        if (receiving) {
+            view.map(function (i) {
+                if (i.validationType == 'L' || i.validationType == 'V') {
+                    i.validationType = 'O';
+                    updateType(self);
+                }
+                if(i.forceRequired) {
+                    i.forceRequired = false;  
+                    updateType(self);
+                }
+                if(i.isLocked) {
+                    i.isLocked = false;  
+                    updateType(self);
+                }
+            })
+            receiving = false;
+        }
+        return receiving;
+    }
+
     /** Set the typeCodeChage event*/
     assignTypeCodeChangeEvent(combinedArrayOfAllSection, typeCodeValueChangeEvent) {
         let tempLayoutArray = combinedArrayOfAllSection;

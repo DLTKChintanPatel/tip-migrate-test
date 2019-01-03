@@ -1,4 +1,4 @@
-// LINT_TAG 8FBEFA615DA1645F5AA9DAFBE2BC8798B1739B4042FEA6110E20FF089F2BBB89
+// LINT_TAG 517D28B02FC1F685B816937FB8C4C15AD299ED5DE4AEFB9A72F4A76DF9D70797
 'use strict';
 import $log from 'hlog';
 
@@ -79,6 +79,16 @@ class ncDiscrepancyService {
         return this.dataService.checkModifyNcline(request).then(result => result.data);
     }
 
+    getNcTypeList ( modLinkFrom, typeSrClass ) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "businessUnit": userData.businessUnit,
+            "modLinkFrom":  modLinkFrom,
+            "typeSrClass":  typeSrClass ? typeSrClass : "",
+        };
+        return this.dataService.getNcTypeList( request ).then( result => result.data );
+    }
+    
     getSerialAssignGridColumns(lang){
         let columns = [
           {
