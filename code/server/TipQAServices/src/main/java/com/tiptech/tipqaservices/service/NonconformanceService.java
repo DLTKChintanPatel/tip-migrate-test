@@ -1,4 +1,4 @@
-// LINT_TAG D9CEC685A6CAF66103D167C287790AD77E3C5070E30F98DEA07BF6A963DF7534
+// LINT_TAG 2861A6EA396905FAFAB078A0D446C497E5A8E71D7FC14DE250695F4AE6ED4363
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4077,7 +4077,7 @@ public class NonconformanceService {
         if(("WD".equals(ncRecord.getNcStatus()) && "T".equals(ncType.getActivateDis()))){
             for(NclineD ncLine : req.getNcLineDList()){
                 GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(ncLine.getDisposition(), ncLine.getBusinessUnit());
-                if("T".equals(gDispositionCode.getForceFailChain()) && (null != ncLine.getChildDocNcsn() && ncLine.getChildDocNcsn() == 0)){
+                if(gDispositionCode != null && "T".equals(gDispositionCode.getForceFailChain()) && (null != ncLine.getChildDocNcsn() && ncLine.getChildDocNcsn() == 0)){
                     List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
                     NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
                     if("F".equals(ncPwadmin.getAllowDocumentCreation())){
