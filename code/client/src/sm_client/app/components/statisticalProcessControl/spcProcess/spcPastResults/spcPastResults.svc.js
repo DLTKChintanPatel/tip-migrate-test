@@ -1,4 +1,4 @@
-// LINT_TAG 11EC17AD72BA7781F7E2706E85EDCA06FF34E6C00A2C50E62114633983EF0ABA
+// LINT_TAG C235D932F8B51435ACBA51C3ADE5DD5A4E092C76FA4D96C2F809B5DCD789027F
 'use strict';
 
 class SpcPastResultsService {
@@ -7,15 +7,15 @@ class SpcPastResultsService {
     }
 
     getCaTypesListForSpc(params) {
-        this.dataService.getCaTypesListForSpc(params).then(result => result.data);
+        return this.dataService.getCaTypesListForSpc(params).then(result => result.data);
     }
 
     saveCaIdentification(params) {
-        this.dataService.saveCaIdentification(params).then(result => result.data);
+        return this.dataService.saveCaIdentification(params).then(result => result.data);
     }
 
     getCaRecord(params) {
-        this.dataService.getCaRecord(params).then(result => result.data);
+        return this.dataService.getCaRecord(params).then(result => result.data);
     }
 
     getCaTypeListGridColumns ( lang ) {
