@@ -1,4 +1,4 @@
-// LINT_TAG FCD006FBF8C54D270F01A6E44546B5930A72EF9191605EF4C160B309DEC4D055
+// LINT_TAG 3E2C3ECC96367139E48E4EBDC9270FF0371521334E112DC85B2299E64109F617
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -486,10 +486,10 @@ public class SpcService {
             if("FROMIP".equals(session.getMachine()) && "T".equals(setup.getSendIpViolationEmail())) {
                 sendEmail(setup.getIpEmailRecipient(), events, session, criterion);
             }
-            if("FROMSHOP".equals(session.getMachine()) && "T".equals(setup.getSendShopViolationEmail())) {
+            if("FRSHOP".equals(session.getMachine()) && "T".equals(setup.getSendShopViolationEmail())) {
                 sendEmail(setup.getShopEmailRecipient(), events, session, criterion);
+            }
         }
-    }
     }
     
     private void executeWecoTests(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, SpcSetupDTO setup, List<SpcWecoResult> wecoResults, boolean forRange) {

@@ -1,4 +1,4 @@
-// LINT_TAG 35C7CF290FE2A0AC9CB884E8063CE56A89F3014E9512D595DA92A3A27945DE83
+// LINT_TAG 504F572DC28C36F682D2D12EC135E87E3188D2B1EEA8F833BB06820086380801
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -398,11 +398,11 @@ public class SpcDAO extends BaseDAO {
             }
         }
         if (isNull(count)) {
-            criteria.orderBy(builder.asc(root.get("displayOrder")), builder.asc(root.get("critDev")));
+            criteria.orderBy(builder.asc(root.get("displayOrder")), builder.asc(root.get("critRev")));
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
             return session.createQuery(criteria).getResultList();
         } else {
-            criteria.orderBy(builder.desc(root.get("displayOrder")), builder.desc(root.get("critDev")));
+            criteria.orderBy(builder.desc(root.get("displayOrder")), builder.desc(root.get("critRev")));
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
             Query query = session.createQuery(criteria);
             query.setMaxResults(count);
@@ -952,6 +952,9 @@ public class SpcDAO extends BaseDAO {
             for (Object[] result : results) {
                 SpcSubgroupDTO dto = new SpcSubgroupDTO();
                 dto.setSessionSn(Long.parseLong(((Number) result[0]).toString()));
+                if(isNull(result[1])) {
+                    continue;
+                }
                 dto.setCritSn(Long.parseLong(((Number) result[1]).toString()));
                 dto.setWorkOrder((String) result[2]);
                 dto.setOperationCode((String) result[3]);
@@ -1201,7 +1204,7 @@ public class SpcDAO extends BaseDAO {
         try {
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
-            session.saveOrUpdate(session);
+            session.saveOrUpdate(spcSession);
             transaction.commit();
         } catch (Exception e) {
             if (transaction != null) {

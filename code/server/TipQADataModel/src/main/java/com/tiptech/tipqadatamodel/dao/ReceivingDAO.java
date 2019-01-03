@@ -1,4 +1,4 @@
-// LINT_TAG 9FC50A0FCDED2210593CBE9CEB6C04A66FD4396C582B88403ACE86CE959533D
+// LINT_TAG 40853D8DB5D89B6228374A0B83410FDBE789013961448BAF122DAAD19C51CEFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -524,9 +524,13 @@ public class ReceivingDAO extends BaseDAO {
 
     @Transactional
     public RiNumResult getRiNumResult(long riNumResultPk) {
+         Session session = sessionFactory.getCurrentSession();
+         return getRiNumResult(session, riNumResultPk);
+    }
+    
+    public RiNumResult getRiNumResult(Session session, long riNumResultPk) {
         List<RiNumResult> inter = new ArrayList<>();
-        Session session = sessionFactory.getCurrentSession();
-
+       
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiNumResult> criteria = builder.createQuery(RiNumResult.class);
         Root<RiNumResult> root = criteria.from(RiNumResult.class);
@@ -548,14 +552,14 @@ public class ReceivingDAO extends BaseDAO {
 
     public void saveRiNumResult(Session session, RiNumResult riNumResult) throws Exception {
         ZNextId riNumResultNext = null;
-        boolean newIpNumResult = riNumResult.getNumResultSn() == 0;
+        boolean newNumResult = riNumResult.getNumResultSn() == 0;
         if(riNumResult.getNumResultSn() == 0) {
             riNumResultNext = getNext("RI_NUM_RESULT", riNumResult.getBusinessUnit(), "NUM_RESULT_SN");
             riNumResult.setNumResultSn(riNumResultNext.getNextId());
             logger.info("NEXT ID=" + riNumResultNext.getNextId() + " PIECE=" + riNumResult.getPiece());
         }
 
-        if(newIpNumResult) {
+        if(newNumResult) {
             session.save(riNumResult);
 //            RiNumResult saved = getRiNumResult(riNumResult.getBusinessUnit(), riNumResult.getNumResultSn());
 //            riNumResult.setRiNumResultPk(saved.getRiNumResultPk());
@@ -2463,6 +2467,21 @@ public class ReceivingDAO extends BaseDAO {
 
         int result = query.executeUpdate();
         return result;
+    }
+    
+    public int deleteNumResult(Session session, Long riNumResultPk, String loginId) throws Exception {
+        int res = 0;
+        RiNumResult riNumResult = getRiNumResult(session, riNumResultPk);
+        
+        if(riNumResult != null) {
+            riNumResult.setRStatus("I");
+            riNumResult.setWhoModified(loginId);
+            riNumResult.setDateModified(dateUtils.getCurrentDBDate());
+            session.save(riNumResult);
+            res = 1;
+        }
+        
+        return res;
     }
 
     @Transactional
