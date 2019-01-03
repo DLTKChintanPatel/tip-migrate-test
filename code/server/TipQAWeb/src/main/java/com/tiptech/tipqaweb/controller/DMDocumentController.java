@@ -8,9 +8,13 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+import com.tiptech.tipqadatamodel.dao.DmApprDAO;
+import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
+import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
+import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
@@ -22,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentHistoryResponseDTO;
@@ -29,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentToKeywordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
@@ -45,7 +51,10 @@ import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.DmApprResponseDTO;
+import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -78,6 +87,10 @@ public class DMDocumentController {
     
      @Autowired
     private DMDocumentDAO dMDocumentDAO;
+     @Autowired
+    private  DmApprDAO dmApprDAO;
+    @Autowired
+    private DmNotificationDAO dmNotificationsDAO;
     
     @RequestMapping(value = "/dv/dmDocumentList", method = RequestMethod.PUT)
     public @ResponseBody
@@ -546,4 +559,109 @@ public class DMDocumentController {
         }
         return response;
     }
+	
+	 @RequestMapping(value = "/dm/getDmNotifications", method = RequestMethod.PUT)
+    public DmNotificationsListResponseDTO getDmNotifications(@RequestBody DmNotificationsRequestDTO req) {
+         DmNotificationsListResponseDTO response = null;
+        try {
+           if (req != null) {
+            response = dmDocumentService.getDmNotifications(req);
+           }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new DmNotificationsListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/saveOrUpdateDmNotifications", method = RequestMethod.PUT)
+    public ResultDTO saveOrUpdateDmNotifications(@RequestBody DmNotificationsRequestDTO request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        try {
+             if (request != null) {
+            response = dmDocumentService.saveOrUpdateDmNotifications(request);
+             }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/deleteDmNotifications", method = RequestMethod.PUT)
+    public ResultDTO deleteDmNotications(@RequestBody DmNotifications request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        boolean isDeleted = false;
+        try {
+            isDeleted = dmNotificationsDAO.deleteDmNotifications(request.getDmsn(),request.getApprovalGroup(),request.getBusinessUnit());
+            if (isDeleted) {
+                response.setSuccess(isDeleted);
+                response.setMessage("RECORD_DELETED");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+	
+	//Approvals
+   
+         @RequestMapping(value = "/dm/getDmAppr", method = RequestMethod.PUT)
+    public DmApprResponseListDTO getDmAppr(@RequestBody DmApprRequestDTO req) {
+         DmApprResponseListDTO response = null;
+        try {
+           if (req != null) {
+            response = dmDocumentService.getDmAppr(req);
+           }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new DmApprResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }  
+      
+     @RequestMapping(value = "/dm/saveOrUpdateDmAppr", method = RequestMethod.PUT)
+    public DmApprResponseDTO saveOrUpdateDmAppr(@RequestBody DmApprRequestDTO request) throws Throwable {
+        DmApprResponseDTO response = new DmApprResponseDTO();
+        try {
+            response = dmDocumentService.saveOrUpdateDmAppr(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DmApprResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/deleteAppr", method = RequestMethod.PUT)
+    public ResultDTO deleteDmAppr(@RequestBody DmAppr request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        boolean isDeleted = false;
+        try {
+            isDeleted = dmApprDAO.deleteDmAppr(request.getDmsn(),request.getPresp(),request.getBusinessUnit());
+            if (isDeleted) {
+                response.setSuccess(isDeleted);
+                response.setMessage("RECORD_DELETED");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
 }

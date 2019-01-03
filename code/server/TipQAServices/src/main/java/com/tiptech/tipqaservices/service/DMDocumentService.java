@@ -11,15 +11,19 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+import com.tiptech.tipqadatamodel.dao.DmApprDAO;
+import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
 import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
+import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
 import com.tiptech.tipqadatamodel.domain.DmType;
@@ -42,8 +46,10 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
@@ -58,7 +64,10 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.DmApprResponseDTO;
+import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -126,6 +135,10 @@ public class DMDocumentService {
     
     @Autowired
     DmReleasedDAO dmReleasedDAO;
+    @Autowired
+    private DmApprDAO dmApprDAO;
+    @Autowired
+    private DmNotificationDAO dmNotificationsDAO;
 
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -710,6 +723,77 @@ public class DMDocumentService {
         }
         return dmDocument;
 
+    }
+	
+	 public ResultDTO saveOrUpdateDmNotifications(DmNotificationsRequestDTO req) throws Exception, Throwable {
+        ResultDTO response = new ResultDTO();
+        String success = "";
+        DmNotifications dmNotifications =null;
+       
+        for(DmNotifications dmNotification:req.getDmNotificationsList()){
+             dmNotifications = dmNotificationsDAO.getDmNotifications(req.getDmsn(),dmNotification.getApprovalGroup());
+            if (dmNotifications != null && dmNotification.getDmNotificationsPk() == 0) {
+            response.setMessage("DUPLICATE_APPROVAL_GROUP");
+            return response;
+        } else {
+            dmNotification.setDmsn(req.getDmsn());
+            dmNotificationsDAO.saveOrUpdateDmNotifications(dmNotification);
+            response.setMessage(success);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        }
+        return response;
+    }
+      
+      public DmNotificationsListResponseDTO getDmNotifications(DmNotificationsRequestDTO req) {
+        
+          DmNotificationsListResponseDTO response = new DmNotificationsListResponseDTO();        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<DmNotifications> notificationsList = dmNotificationsDAO.getDmNotifications(businessUnitList, req.getDmsn());
+       
+        response.setDmNotificationsList(notificationsList);
+        return response;
+    }
+	
+	 // Approvals      
+      
+       
+       public DmApprResponseListDTO getDmAppr(DmApprRequestDTO req) {
+          DmApprResponseListDTO response = new DmApprResponseListDTO();        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<DmAppr> apprList = dmApprDAO.getDmAppr(businessUnitList, req.getDmsn());
+       
+        response.setDmApprList(apprList);
+        return response;
+        
+       }
+    
+      
+      public DmApprResponseDTO saveOrUpdateDmAppr(DmApprRequestDTO req) throws Exception, Throwable {
+        DmApprResponseDTO response = new DmApprResponseDTO();
+        String success = "";
+        DmAppr dmAppr =null;
+       List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+       dmAppr=dmApprDAO.getDmAppr(req.getDmsn(), businessUnits);
+       if(dmAppr !=null && req.isIsNew()){
+       response.setMessage("DUPLICATE_DMSN_NUMBER");
+       
+       
+       }else{
+           if(req.isIsNew()){
+               dmAppr=new DmAppr();
+               PropertyHelper.copyProperties(req, dmAppr);
+               dmApprDAO.saveOrUpdate(dmAppr, req.isIsNew());
+               success = dmAppr.getDmApprPk()!= 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
+               response.setMessage(success);
+               response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+           }else{
+           
+           
+           }
+        }
+        
+        return response;
     }
 
 }
