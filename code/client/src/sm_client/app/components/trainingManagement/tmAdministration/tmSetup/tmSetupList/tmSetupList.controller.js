@@ -1,3 +1,4 @@
+// LINT_TAG ECEB32299C8DFA0E615600CCB15C0B6C4EDDAB2AD8C67D298C195C1362DC6BC7
 'use strict';
 import $log from 'hlog';
 import TmSetupController from '../tmSetup.controller'
@@ -20,13 +21,14 @@ class TmSetupListController extends TmSetupController {
         this.gridListConfig = this.getListGridConfigs(this);
         this.listGridData = [];
 
-        this.getSetupList();
 
         let self = this;
 
         this.routingListGridData = []
         if(this.domain.originalGridData){
-            this.routingListGridData = this.domain.originalGridData;
+            this.listGridData = this.domain.originalGridData;
+        } else {
+            this.getSetupList();
         }
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
@@ -51,6 +53,7 @@ class TmSetupListController extends TmSetupController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.listGridData = data.data.setupList;
+                    this.domain.originalGridData = data.data.setupList;
                 }
             } );
     }

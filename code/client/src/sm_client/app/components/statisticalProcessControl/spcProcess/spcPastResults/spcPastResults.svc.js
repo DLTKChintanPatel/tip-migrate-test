@@ -1,4 +1,4 @@
-// LINT_TAG 8DB693890CCB4143B1EBD63A228569245C73320F1B9D24D1381610E449D60A86
+// LINT_TAG C235D932F8B51435ACBA51C3ADE5DD5A4E092C76FA4D96C2F809B5DCD789027F
 'use strict';
 
 class SpcPastResultsService {
@@ -7,15 +7,15 @@ class SpcPastResultsService {
     }
 
     getCaTypesListForSpc(params) {
-        this.dataService.getCaTypesListForSpc(params).then(result => result.data);
+        return this.dataService.getCaTypesListForSpc(params).then(result => result.data);
     }
 
     saveCaIdentification(params) {
-        this.dataService.saveCaIdentification(params).then(result => result.data);
+        return this.dataService.saveCaIdentification(params).then(result => result.data);
     }
 
     getCaRecord(params) {
-        this.dataService.getCaRecord(params).then(result => result.data);
+        return this.dataService.getCaRecord(params).then(result => result.data);
     }
 
     getCaPwAdmin(params) {

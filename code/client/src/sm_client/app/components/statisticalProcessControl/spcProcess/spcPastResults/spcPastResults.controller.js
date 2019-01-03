@@ -1,4 +1,4 @@
-// LINT_TAG FBE5A568A4A597EEA0442DE5B295FB0F9D64BB8C2BBC72F25A72494DE77559D4
+// LINT_TAG 233B81D681BA9FA6DA32C2C657411ADCA98E09EFEB2A1BD6765B6A6A218E34E2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -106,7 +106,10 @@ class SpcPastResultsController extends ComponentController {
     }
 
     createCa() {
-        this.spcPastResultsService.getCaTypesListForSpc().then(data => {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+        }
+        this.spcPastResultsService.getCaTypesListForSpc(params).then(data => {
             $log.info('Received: ', data);
             if (data.message) {
                 let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
@@ -116,7 +119,7 @@ class SpcPastResultsController extends ComponentController {
                 if (this.caTypeListGridData.length > 1) {
                     angular.element('#caTypeModal').modal('show');
                 } else if (this.caTypeListGridData.length == 1) {
-                    createCaWithCaType(this.caTypeListGridData[0].type)
+                    this.createCaWithCaType(this.caTypeListGridData[0].type)
                 } else {
                     this.messageDialogBoxService.show(this.vari[0].NO_TYPES_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -127,7 +130,7 @@ class SpcPastResultsController extends ComponentController {
     selectedCaType() {
         let rows = getGridInstance(this.spcPartResultsCaTypeGridContainer).getSelectedRowsData();
         if(rows.length > 0) {
-            createCaWithCaType(rows[0].type);
+            this.createCaWithCaType(rows[0].type);
         }
     }
 
@@ -145,7 +148,8 @@ class SpcPastResultsController extends ComponentController {
                 caPn: this.domain.currentSelectedRecord.partNumber,
                 caPnRev: this.domain.currentSelectedRecord.partRevision,
                 workOrder: this.domain.currentSelectedRecord.workOrder,
-                businessUnit: this.userData.businessUnit
+                businessUnit: this.userData.businessUnit,
+                typeRev: 1
             },
             followupText: '',
             effectivenessText: '',

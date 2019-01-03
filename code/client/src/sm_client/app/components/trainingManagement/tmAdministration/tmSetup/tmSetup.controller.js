@@ -1,3 +1,4 @@
+// LINT_TAG 40E214ED0FFC08E62AD45DB3BA505F50E665D14E1ECCF49A16F4CACDC6C41CF9
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../trainingManagement.controller';
@@ -50,7 +51,6 @@ class TmSetupController extends TrainingManagementController {
     saveData(record){
 
         // let params = {
-        //     isNew: this.domain.newRecord,
         //     jobTypeRecord: record,
         //     businessUnit: this.userData.businessUnit
         // }
@@ -87,9 +87,8 @@ class TmSetupController extends TrainingManagementController {
     }
 
     createNewSegment(){
-        this.domain.createRecord();
-        // this.navToFormViewTab();
-        // this.segmentScope.$broadcast('CREATE_DATA');
+        this.domain.modifyRecord();
+        this.segmentScope.$broadcast('CREATE_DATA');
     }
 
     // prevRecord() {
@@ -125,13 +124,13 @@ class TmSetupController extends TrainingManagementController {
     //     this.segmentScope.$broadcast('RECORD_CHANGED');
     // }
 
-    // allowPrev () {
-    //     return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
-    // }
+    allowPrev () {
+        return ( this.domain.originalGridData && this.domain.currentRecordIndex > 0 ) ? true : false;
+    }
 
-    // allowNext () {
-    //     return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
-    // }
+    allowNext () {
+        return ( this.domain.originalGridData && this.domain.isEditing && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+    }
 
     navToValidationTab(){
         this.$state.go('app.trainingmanagement.tmsetup.tmsetupvalidation');
