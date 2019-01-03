@@ -1,4 +1,4 @@
-// LINT_TAG DE900897C28C8D6152C5E69D6667A0CC5CCBB6C70FA89ACF6A37C61E8E5FA12D
+// LINT_TAG FE8B45334502313CDF438E3AA3714A06A0BE8B7C4A27E16796B4C0B3863D80CB
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1576,6 +1576,46 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
+    receiverModified(){
+        this.dataModified();
+        let params1 = {
+            partNumber: this.ncRecord.ncPn,
+            businessUnit: this.userData.businessUnit,
+            RStatus: 'A'
+        };
+        this.ncIdentificationService.getItemMasterList(params1).then(data1 => {
+            if (data1.message) {
+                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                angular.element('#warningMessNcIdent').modal('show');
+            } else {
+                if (data1.itemMasterList.length > 0) {
+                    let itemMaster = data1.itemMasterList[0];
+                    this.ncRecord.ncPnDesc = itemMaster.partDesc;
+                    this.ncRecord.ncPnRev = itemMaster.partRevision;
+                    this.ncRecord.ncCommodity = itemMaster.commRefNum;
+                    this.ncRecord.ncModelNumber = itemMaster.modelNumber;
+                    this.ncRecord.ncPartCriticality = itemMaster.partCriticalityCode;
+                    this.ncRecord.partFamily = itemMaster.partFamily;
+                    this.ncRecord.mslLevel = itemMaster.mslLevel;
+                    this.ncRecord.unitOfMeasure = itemMaster.unitOfMeasure;
+                    this.ncRecord.productGroup = itemMaster.prodGroup;
+                    this.ncRecord.productSubgroup = itemMaster.productSubgroup;
+                    this.ncRecord.ncEndItemSn = itemMaster.endingSerialNumber;
+                    if (this.ncRecord.ncLotQty == 1) {
+                        this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+                    } else {
+                        this.ncRecord.ncQtyNc = null;
+                    }
+                    // this.ncRecord.ncBuyer = itemMaster.partBuyer;
+                    // this.ncRecord.planner = itemMaster.partPlanner;
+                    // this.ncRecord.ncDrawNum = itemMaster.drawingNumber;
+                    // this.ncRecord.ncLocation = itemMaster.primaryLocation;
+                    // this.ncRecord.ncFactoryCode = itemMaster.factoryCode;
+                }
+            }
+        });
+    }
+
     workOrderModified() {
         if (!this.dataLoading) {
             this.dataModified();
@@ -1619,6 +1659,11 @@ class NcIdentificationController extends NonconformanceController {
                                     this.ncRecord.productGroup = itemMaster.prodGroup;
                                     this.ncRecord.productSubgroup = itemMaster.productSubgroup;
                                     this.ncRecord.ncEndItemSn = itemMaster.endingSerialNumber;
+                                    if (this.ncRecord.ncLotQty == 1) {
+                                        this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+                                    } else {
+                                        this.ncRecord.ncQtyNc = null;
+                                    }
                                     // this.ncRecord.ncBuyer = itemMaster.partBuyer;
                                     // this.ncRecord.planner = itemMaster.partPlanner;
                                     // this.ncRecord.ncDrawNum = itemMaster.drawingNumber;
@@ -1641,9 +1686,13 @@ class NcIdentificationController extends NonconformanceController {
             }
             if (this.ncRecord.ncLotQty == 1) {
                 this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+            }else{
+                this.ncRecord.ncQtyNc = null;
             }
             if (this.ncRecord.ncRecNum == 1) {
                 this.ncRecord.ncQtyNc = this.ncRecord.ncRecNum;
+            }else{
+                this.ncRecord.ncQtyNc = null;
             }
             // keep from being bigger than WO OrderQty
             if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty > this.workOrder.orderQty) {
@@ -1746,7 +1795,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly": false,
             "dataSourceName": "ncRecord",
             "bindValue": "ncRecNum",
-            "ngChangeEventName": "dataModified",
+            "ngChangeEventName": "receiverModified",
             "ngClickEventName": "openNcReceiverFindForm",
             "ngClickEvent2Name": "openAssociatedReceiverModal",
             "isAddButtonEnable": false,
@@ -3634,6 +3683,11 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.ncPriority = selectedRow.priorityRating;
             this.ncRecord.ncContract = selectedRow.contract;
             this.ncRecord.ncDrawNum = selectedRow.drawingNumber;
+            if (this.ncRecord.ncLotQty == 1) {
+                this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+            } else {
+                this.ncRecord.ncQtyNc = null;
+            }
             /**
              * TODO - Discuss with Niraj why these values are not showing up on the screen
              * even though the bindValue matches and dataModified is triggered.
