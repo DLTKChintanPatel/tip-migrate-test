@@ -1,4 +1,4 @@
-// LINT_TAG F4039C6AC4CA19F4CCB0CEC9128DFC4FD330C2D094353019F53467B1ACCBD599
+// LINT_TAG 9F68FD2867BD1A5C0BE8ADF96C6588DF6401C0909EBBCC3901B48BBE6B4F7B97
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1350,7 +1350,7 @@ class AppController extends ComponentController {
             name: clickedItem.name,
             imageUri: angular.copy(this.clickedItemIconUri)
         }
-        let isAlreadyExist = this.openItemsArray.find( x => x.id === clickedItem.id );
+        let isAlreadyExist = this.openItemsArray.find( x => x.id === clickedItem.url );
         if( !isAlreadyExist ) {
             this.openItemsArray.unshift(recentlyUsed);
             if(this.openItemsArray.length > 5) {
