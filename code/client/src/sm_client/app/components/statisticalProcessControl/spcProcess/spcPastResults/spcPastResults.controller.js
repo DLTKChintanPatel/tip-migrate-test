@@ -1,4 +1,4 @@
-// LINT_TAG 9C9B6E70051586EEE914EBD10F9863D22C4BD88B7220F2620940DECFAA31543C
+// LINT_TAG 8FCC79884E4274C4EC593A45F8F6D13D8B57E8F58D860C37D50E35B808EEFC1C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -99,7 +99,8 @@ class SpcPastResultsController extends ComponentController {
                 this.caTypeListGridData = data.caTypes;
                 if (this.caTypeListGridData.length > 1) {
                     angular.element('#caTypeModal').modal('show');
-
+                } else if (this.caTypeListGridData.length == 1) {
+                    createCaWithCaType(this.caTypeListGridData[0].type)
                 } else {
                     this.messageDialogBoxService.show(this.vari[0].NO_TYPES_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -110,12 +111,47 @@ class SpcPastResultsController extends ComponentController {
     selectedCaType() {
         let rows = getGridInstance(this.spcPartResultsCaTypeGridContainer).getSelectedRowsData();
         if(rows.length > 0) {
-            createCaWithCaType(rows[0]);
+            createCaWithCaType(rows[0].type);
         }
     }
 
-    createCaWithCaType() {
-        // ADD MORE HERE
+    createCaWithCaType(caType) {
+        let params = {
+            loginId: this.userData.loginId,
+            isCaCreating: true,
+            isCaUpdating: false,
+            isCaDeleting: false,
+            userAcceptedAllWarnings : true,
+            businessUnit: this.userData.businessUnit,
+            correct: {
+                caType: caType,
+                caStatus: 'NEW',
+                caPn: this.domain.currentSelectedRecord.partNumber,
+                caPnRev: this.domain.currentSelectedRecord.partRevision,
+                workOrder: this.domain.currentSelectedRecord.workOrder,
+                businessUnit: this.userData.businessUnit
+            },
+            followupText: '',
+            effectivenessText: '',
+            dateExtendedComments: ''
+        };
+        this.spcPastResultsService.saveCaIdentification(params).then(data => {
+            if(data.isSuccess) {
+                this.handleCreatedCaRecord(data.caRecord);
+            } else {
+                this.messageDialogBoxService.show('Unable to create CA! This should never happen!', this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    handleCreatedCaRecord(caRecord) {
+        let params = {
+            casn: caRecord.casn,
+            businessUnit: this.userData.businessUnit
+        };
+        this.spcPastResultsService.getCaRecord(params).then(data => {
+            // ADD MORE HERE
+        });
     }
 
     getCaTypeListGridConfigs () {

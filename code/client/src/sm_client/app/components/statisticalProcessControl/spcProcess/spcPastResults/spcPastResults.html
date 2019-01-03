@@ -21,7 +21,7 @@
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.critCode" readonly>
                 </div>
                 <div class="col-sm-1">
-                    <button class="btn" ng-click="vm.createCa()">{{vm.vari[0].CREATE_CA}}</i></button>
+                    <button class="btn" ng-click="vm.createCa()" ng-disabled="!vm.domain.currentSelectedRecord">{{vm.vari[0].CREATE_CA}}</i></button>
                 </div>
             </div>
             <div class="row" style="margin-top: 10px;">
