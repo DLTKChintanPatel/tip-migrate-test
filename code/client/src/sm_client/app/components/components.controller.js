@@ -1,4 +1,4 @@
-// LINT_TAG F91D01670C464C21D03FF27217AACAAF79C92A8421527D8501B86FFA08FDBA0E
+// LINT_TAG 9358CD91788CEC6B84D6F8B4589FB12CA3042BD91FE932473B57C7D9C790FD57
 /**
  * Base controller class
  */
@@ -586,6 +586,11 @@ class ComponentController {
                 if (element.removeEventName) {
                     element.removeEvent = (id) => {
                         this[element.removeEventName](id);
+                    };
+                }
+                if (element.startSessionEventName) {
+                    element.startSessionEvent = (id) => {
+                        this[element.startSessionEventName](id);
                     };
                 }
                 if (element.submitDataEventName) {

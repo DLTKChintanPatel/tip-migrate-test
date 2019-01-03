@@ -1,4 +1,4 @@
-// LINT_TAG D400D14EEB11C8EDFD86100712ED7B2A4BE6623A5341FFD40355747FE51B40A3
+// LINT_TAG 234F00981A6956309374378E7234F1523800D76DB79F512B90CD92B7AD667DC1
 'use strict';
 
 class ReceivingInspectionService {
@@ -42,6 +42,10 @@ class ReceivingInspectionService {
         return this.dataService.riGetPurchasingDetail(params).then(result => result.data);
     }
 
+    riReverseRiRecord(params) {
+        return this.dataService.riReverseRiRecord(params).then(result => result.data);
+    }
+
     getPurchasingDetailsColumns(lang) {
         let columns = [{
                 "alignment": 'center',
@@ -55,6 +59,55 @@ class ReceivingInspectionService {
             },
         ];
         return columns;
+    }
+
+   getModifyKeyDataColumns(lang, $compile, $scope) {
+        return [{
+                "alignment": "center",
+                "dataField": "beginningSn",
+                "caption": lang.SERIAL_NUMBER,
+                "allowEditing": true
+            }, 
+            {
+                "alignment": "center",
+                "dataField": "dateCode",
+                "caption": lang.DATE_CODE,
+                "allowEditing": true,
+                "customizeText": function (cell) {
+                    return cell.valueText.toUpperCase();
+                }
+            },
+            {
+                "alignment": "center",
+                "dataField": "lotCode",
+                "caption": lang.LOT_CODE,
+                "allowEditing": true,
+                "customizeText": function (cell) {
+                    return cell.valueText.toUpperCase();
+                }
+            },
+            {
+                "alignment": "center",
+                "dataField": "heatCode",
+                "caption": lang.HEAT_CODE,
+                "allowEditing": true,
+                "customizeText": function (cell) {
+                    return cell.valueText.toUpperCase();
+                }
+            },
+            {
+                "alignment": "center",
+                "dataField": "manufacturer",
+                "caption": lang.MANUFACTURER,
+                "allowEditing": true
+            },
+            {
+                "alignment": "center",
+                "dataField": "manufacturerDesc",
+                "caption": lang.MANUFACTURER_DESCRIPTION,
+                "allowEditing": false
+            },
+        ];
     }
 
     static factory ( dataService ) {

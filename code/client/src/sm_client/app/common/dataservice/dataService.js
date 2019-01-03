@@ -1,4 +1,4 @@
-// LINT_TAG 9E48FD2178EBE0F79C94DB8CC84C3DA1115D1EF3B55F07AF836CA3109A4843AE
+// LINT_TAG DE377EC80EC6F6EBDC3D9ED19548946088F44D542BA0F7FEFF1B8CC2EDF418F3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1457,6 +1457,10 @@ class DataService {
 
     getCaTypesListForCaGeneration(params) {
         return this.doPut('ca/getCATypesToGenerateCAFromAM', params);
+    }
+
+    getCaTypesListForSpc(params) {
+        return this.doPut('ca/getCATypesToGenerateCAFromSPC', params);
     }
 
     deleteAudit(params) {
@@ -5153,6 +5157,10 @@ class DataService {
 
     getTmParametersList(params) {
         return this.doPut('cm/tmParametersList', params);
+    }
+
+    riReverseRiRecord(params) {
+        return this.doPut('ri/reverseRiRecord', params);
     }
 
     static factory($q, $http, restService) {

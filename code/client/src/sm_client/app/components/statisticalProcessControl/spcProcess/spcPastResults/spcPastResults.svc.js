@@ -1,9 +1,47 @@
-// LINT_TAG DCDBA6A86691F846B2CE9F7CA63745CF0C29E1E86CDB05AFEE1C2BF6F2B2BF24
+// LINT_TAG C235D932F8B51435ACBA51C3ADE5DD5A4E092C76FA4D96C2F809B5DCD789027F
 'use strict';
 
 class SpcPastResultsService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    getCaTypesListForSpc(params) {
+        return this.dataService.getCaTypesListForSpc(params).then(result => result.data);
+    }
+
+    saveCaIdentification(params) {
+        return this.dataService.saveCaIdentification(params).then(result => result.data);
+    }
+
+    getCaRecord(params) {
+        return this.dataService.getCaRecord(params).then(result => result.data);
+    }
+
+    getCaTypeListGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'type',
+                "caption":   lang.CA_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.CA_TYPE_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeStyle',
+                "caption":   lang.TYPE_STYLE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caTypeClass',
+                "caption":   lang.TYPE_CLASSIFICATION
+            }
+        ];
+        return columns;
     }
 
     static factory ( dataService ) {
