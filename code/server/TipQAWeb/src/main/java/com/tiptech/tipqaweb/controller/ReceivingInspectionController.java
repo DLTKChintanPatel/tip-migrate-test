@@ -1,4 +1,4 @@
-// LINT_TAG 4AB9B9FF63D858D25AB47C87B4011F12F5286E097041AF33838ED7D5BB09C0EF
+// LINT_TAG D0DB6ACC936DC5BD617512E5B63835B4422AC9C222686DB50CE7B06FE451CEC0
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -18,6 +18,8 @@ import com.tiptech.tipqaservices.dto.RICriteriaInsertRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.RIDeleteCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.RIFirstArticleRequestDTO;
+import com.tiptech.tipqaservices.dto.RIFirstArticleResponseDTO;
 import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.RIInspectSaveRequestDTO;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -26,13 +28,17 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
 import com.tiptech.tipqaservices.dto.RINonTraceableResultsResponseDTO;
+import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
 import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMaintainLocByInspListResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
+import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiNcHistoryRequestDTO;
+import com.tiptech.tipqaservices.dto.RiNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityListResponseDTO;
@@ -42,6 +48,8 @@ import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RiToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
@@ -402,7 +410,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/modifyBlankCrit", method = RequestMethod.PUT)
     public RICriteriaListResponseDTO modifyBlankCriteria(@RequestBody RIBlankCritModRequestDTO req) {
         RICriteriaListResponseDTO response = null;
@@ -420,7 +428,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/addBlankCritToInspect", method = RequestMethod.PUT)
     public RICriteriaListResponseDTO addBlankCriteria(@RequestBody RIBlankCritInsertRequestDTO req) {
         RICriteriaListResponseDTO response = null;
@@ -456,7 +464,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/deleteCriteria", method = RequestMethod.PUT)
     public SuccessDTO deleteCriteriaRow(@RequestBody RIDeleteCriteriaRequestDTO req) {
         SuccessDTO response = new SuccessDTO();
@@ -468,6 +476,186 @@ public class ReceivingInspectionController {
                 response.setMessage("REQUEST_PARAMS_MISSING");
             }
         } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/getRiFirstArticle", method = RequestMethod.PUT)
+    public RIFirstArticleResponseDTO getRiFirstArticle(@RequestBody RICriteriaAuxRequestDTO req) {
+        RIFirstArticleResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getRiFirstArticle(req);
+            } else if(req == null) {
+                response = new RIFirstArticleResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RIFirstArticleResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/saveRiFirstArticle", method = RequestMethod.PUT)
+    public RIFirstArticleResponseDTO saveRiFirstArticle(@RequestBody RIFirstArticleRequestDTO req) throws Throwable {
+        RIFirstArticleResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.saveRiFirstArticle(req);
+            } else if(req == null) {
+                response = new RIFirstArticleResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RIFirstArticleResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/getRiNcHistory", method = RequestMethod.PUT)
+    public RiNcHistoryResponseDTO getRiNcHistory(@RequestBody RiNcHistoryRequestDTO req) {
+        RiNcHistoryResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getRiNcHistory(req);
+            } else if(req == null) {
+                response = new RiNcHistoryResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RiNcHistoryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/saveRiResult", method = RequestMethod.PUT)
+    public RiResultSaveResponseDTO saveRiResult(@RequestBody RiResultSaveRequestDTO req) {
+        RiResultSaveResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.saveRiResult(req);
+            } else if(req == null) {
+                response = new RiResultSaveResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RiResultSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/splitRiTransact", method = RequestMethod.PUT)
+    public RITransactListResponseDTO splitRiTransact(@RequestBody RITransactSplitRequestDTO req) {
+        RITransactListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.splitRiTransact(req);
+            } else if(req == null) {
+                response = new RITransactListResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RITransactListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/getPurchasingDetail", method = RequestMethod.PUT)
+    public RIPurchaseDetailResponseDTO getPurchaseDetail(@RequestBody RICriteriaAuxRequestDTO req) {
+        RIPurchaseDetailResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getPurchaseDetail(req);
+            } else if(req == null) {
+                response = new RIPurchaseDetailResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RIPurchaseDetailResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/addCriteriaRow", method = RequestMethod.PUT)
+    public RICriteriaListResponseDTO addCriteriaRow(@RequestBody RIInspectSaveRequestDTO req) {
+        RICriteriaListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.addCriteriaRow(req);
+            } else if(req == null) {
+                response = new RICriteriaListResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RICriteriaListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/addRemainingCriteriaRows", method = RequestMethod.PUT)
+    public RICriteriaListResponseDTO addRemainingCriteriaRows(@RequestBody RIInspectSaveRequestDTO req) {
+        RICriteriaListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.addRemainingCriteriaRows(req);
+            } else if(req == null) {
+                response = new RICriteriaListResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RICriteriaListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/deleteCriteriaRow", method = RequestMethod.PUT)
+    public SuccessDTO deleteCriteriaRow(@RequestBody RIInspectSaveRequestDTO req) {
+        SuccessDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.deleteCriteriaRow(req);
+            } else if(req == null) {
+                response = new SuccessDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new SuccessDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/reverseRiRecord", method = RequestMethod.PUT)
+    public RIIdentificationRecordDTO reverseRiRecord(@RequestBody RIIdentificationRequestDTO req) {
+        RIIdentificationRecordDTO response = null;
+        try {
+            if(true || (req != null && req.validate())) {
+                response = receivingInspectionService.reverseRiRecord(req);
+            } else if(req == null) {
+                response = new RIIdentificationRecordDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RIIdentificationRecordDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

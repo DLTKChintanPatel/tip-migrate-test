@@ -16,6 +16,9 @@ public class GtFedSupplyCodeResponseDTO extends BaseDTO{
     
      private String fedSupplyCode;
      private String fedSupplyCodeDesc;
+     private String businessUnit;
+     private String status;
+     
 
     public String getFedSupplyCode() {
         return fedSupplyCode;
@@ -31,6 +34,22 @@ public class GtFedSupplyCodeResponseDTO extends BaseDTO{
 
     public void setFedSupplyCodeDesc(String fedSupplyCodeDesc) {
         this.fedSupplyCodeDesc = fedSupplyCodeDesc;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
      
      

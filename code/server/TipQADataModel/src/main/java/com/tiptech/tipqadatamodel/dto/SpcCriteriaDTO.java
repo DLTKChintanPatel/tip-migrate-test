@@ -1,4 +1,4 @@
-// LINT_TAG 1B0A46B9D9920F972D9EAE03C94AF3CC4084C99175C4F4B35C50A14AD865FA64
+// LINT_TAG 5E39B5A65608979F8A63E708059CC1FC3AC07DD3F401EC44206C44021829C58A
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -41,6 +41,7 @@ public class SpcCriteriaDTO {
     private Long subStepOrder;
     private long spcCriteriaPk;
     private long spcCriteriaExtPk;
+    private String critType; // "S" for specific criteria, "C" for common criteria
 
     public long getSpcCriteriaPk() {
         return spcCriteriaPk;
@@ -320,6 +321,14 @@ public class SpcCriteriaDTO {
 
     public void setSubStepOrder(Long subStepOrder) {
         this.subStepOrder = subStepOrder;
+    }
+
+    public String getCritType() {
+        return critType;
+    }
+
+    public void setCritType(String critType) {
+        this.critType = critType;
     }
 
 }

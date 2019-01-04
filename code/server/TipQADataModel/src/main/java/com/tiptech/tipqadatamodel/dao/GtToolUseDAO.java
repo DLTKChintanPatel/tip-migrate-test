@@ -1,0 +1,242 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GtToolUse;
+import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author CSD5595
+ */
+@Repository(value = "GtToolUseDAO")
+@Transactional
+public class GtToolUseDAO extends BaseDAO{
+    
+       public List<GtToolUse> getInTransactions (List<String> businessUnits, GtToolUseRequestDTO req) {
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtToolUse.class);
+        
+        if (!StringHelper.isNullorEmpty(req.getToolNum())) {
+            if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
+                cr.add(Restrictions.like("toolNum", req.getToolNum()));
+            } else {
+                cr.add(Restrictions.eq("toolNum", req.getToolNum()));
+            }
+        }
+          
+       if (!StringHelper.isNullorEmpty(req.getGtype())) {
+            if (req.getGtype().contains("%") || req.getGtype().contains("_")) {
+                cr.add(Restrictions.like("gtype", req.getGtype()));
+            } else {
+                cr.add(Restrictions.eq("gtype", req.getGtype()));
+            }
+        }
+        
+        if (!StringHelper.isNullorEmpty(req.getToolNumStatus())) {
+            if (req.getToolNumStatus().contains("%") || req.getToolNumStatus().contains("_")) {
+                cr.add(Restrictions.like("toolNumStatus", req.getToolNumStatus()));
+            } else {
+                cr.add(Restrictions.eq("toolNumStatus", req.getToolNumStatus()));
+            }
+        }
+         
+        if (!StringHelper.isNullorEmpty(req.getOutEmployee())) {
+            if (req.getOutEmployee().contains("%") || req.getOutEmployee().contains("_")) {
+                cr.add(Restrictions.like("outEmployee", req.getOutEmployee()));
+            } else {
+                cr.add(Restrictions.eq("outEmployee", req.getOutEmployee()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getInEmployee())) {
+            if (req.getInEmployee().contains("%") || req.getInEmployee().contains("_")) {
+                cr.add(Restrictions.like("inEmployee", req.getInEmployee()));
+            } else {
+                cr.add(Restrictions.eq("inEmployee", req.getInEmployee()));
+            }
+        }
+        if (req.getOutDate()!=null) {
+                cr.add(Restrictions.like("outDate", req.getOutDate()));
+            }
+         if (req.getInDate()!=null) {
+                cr.add(Restrictions.like("inDate", req.getInDate()));
+            }
+         if (req.getDueDate()!=null) {
+                cr.add(Restrictions.like("dueDate", req.getDueDate()));
+            }
+         if (req.getToolUseInMtsn()!=null) {
+                cr.add(Restrictions.like("toolUseInMtsn", req.getToolUseInMtsn()));
+            } 
+         if (req.getToolUseOutMtsn()!=null) {
+                cr.add(Restrictions.like("toolUseOutMtsn", req.getToolUseOutMtsn()));
+            } 
+         if (!StringHelper.isNullorEmpty(req.getWorkOrder())) {
+            if (req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_")) {
+                cr.add(Restrictions.like("workOrder", req.getWorkOrder()));
+            } else {
+                cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
+            }
+        }
+        if (req.getOutQty()!=null) {
+                cr.add(Restrictions.like("outQty", req.getOutQty()));
+            } 
+         if (!StringHelper.isNullorEmpty(req.getOutLocation())) {
+            if (req.getOutLocation().contains("%") || req.getOutLocation().contains("_")) {
+                cr.add(Restrictions.like("outLocation", req.getOutLocation()));
+            } else {
+                cr.add(Restrictions.eq("outLocation", req.getOutLocation()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getInLocation())) {
+            if (req.getInLocation().contains("%") || req.getInLocation().contains("_")) {
+                cr.add(Restrictions.like("inLocation", req.getInLocation()));
+            } else {
+                cr.add(Restrictions.eq("inLocation", req.getInLocation()));
+            }
+        }
+         if (!StringHelper.isNullorEmpty(req.getOutStockRoom())) {
+            if (req.getOutStockRoom().contains("%") || req.getOutStockRoom().contains("_")) {
+                cr.add(Restrictions.like("outStockRoom", req.getOutStockRoom()));
+            } else {
+                cr.add(Restrictions.eq("outStockRoom", req.getOutStockRoom()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getInStockRoom())) {
+            if (req.getInStockRoom().contains("%") || req.getInStockRoom().contains("_")) {
+                cr.add(Restrictions.like("inStockRoom", req.getInStockRoom()));
+            } else {
+                cr.add(Restrictions.eq("inStockRoom", req.getInStockRoom()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getProject())) {
+            if (req.getProject().contains("%") || req.getProject().contains("_")) {
+                cr.add(Restrictions.like("project", req.getProject()));
+            } else {
+                cr.add(Restrictions.eq("project", req.getProject()));
+            }
+        }
+         if (!StringHelper.isNullorEmpty(req.getDeptNum())) {
+            if (req.getDeptNum().contains("%") || req.getDeptNum().contains("_")) {
+                cr.add(Restrictions.like("deptNum", req.getDeptNum()));
+            } else {
+                cr.add(Restrictions.eq("deptNum", req.getDeptNum()));
+            }
+        }
+        if (req.getToolUseSn()!=0) {
+                cr.add(Restrictions.like("toolUseSn", req.getToolUseSn()));
+            }
+        
+          if (!StringHelper.isNullorEmpty(req.getIssuedToLocation())) {
+            if (req.getIssuedToLocation().contains("%") || req.getIssuedToLocation().contains("_")) {
+                cr.add(Restrictions.like("issuedToLocation", req.getIssuedToLocation()));
+            } else {
+                cr.add(Restrictions.eq("issuedToLocation", req.getIssuedToLocation()));
+            }
+        }
+         if (req.getToolUseGroup()!=0) {
+                cr.add(Restrictions.like("toolUseGroup", req.getToolUseGroup()));
+            }
+         
+          if (!StringHelper.isNullorEmpty(req.getParentToolNum())) {
+            if (req.getParentToolNum().contains("%") || req.getParentToolNum().contains("_")) {
+                cr.add(Restrictions.like("parentToolNum", req.getParentToolNum()));
+            } else {
+                cr.add(Restrictions.eq("parentToolNum", req.getParentToolNum()));
+            }
+        }
+         if (!StringHelper.isNullorEmpty(req.getFactoryCode())) {
+            if (req.getFactoryCode().contains("%") || req.getFactoryCode().contains("_")) {
+                cr.add(Restrictions.like("factoryCode", req.getFactoryCode()));
+            } else {
+                cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
+            }
+        }
+         if (!StringHelper.isNullorEmpty(req.getWorkCenter())) {
+            if (req.getWorkCenter().contains("%") || req.getWorkCenter().contains("_")) {
+                cr.add(Restrictions.like("workCenter", req.getWorkCenter()));
+            } else {
+                cr.add(Restrictions.eq("workCenter", req.getWorkCenter()));
+            }
+        }
+          if (!StringHelper.isNullorEmpty(req.getProgramCode())) {
+            if (req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
+                cr.add(Restrictions.like("programCode", req.getProgramCode()));
+            } else {
+                cr.add(Restrictions.eq("programCode", req.getProgramCode()));
+            }
+        }
+         if (!StringHelper.isNullorEmpty(req.getContract())) {
+            if (req.getContract().contains("%") || req.getContract().contains("_")) {
+                cr.add(Restrictions.like("contract", req.getContract()));
+            } else {
+                cr.add(Restrictions.eq("contract", req.getContract()));
+            }
+        }
+          if (!StringHelper.isNullorEmpty(req.getGtStatusCode())) {
+            if (req.getGtStatusCode().contains("%") || req.getGtStatusCode().contains("_")) {
+                cr.add(Restrictions.like("gtStatusCode", req.getGtStatusCode()));
+            } else {
+                cr.add(Restrictions.eq("gtStatusCode", req.getGtStatusCode()));
+            }
+        }
+        
+        
+           cr.add(Restrictions.in("businessUnit", businessUnits));
+        
+        //cr.add(Restrictions.eq("RStatus", "A"))
+        List<GtToolUse> list =cr.list();
+          System.out.println("list is geteting from db"+list);
+        return list;
+    
+}
+       public GtToolUse getInTransactions(String ToolNum,List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtToolUse.class);
+        cr.add(Restrictions.eq("toolNum", ToolNum));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        //cr.add(Restrictions.eq("RStatus", "A"));
+        GtToolUse response = (GtToolUse) cr.uniqueResult();
+        return response;
+    }
+         
+    public void saveOrUpdateInTransactions(GtToolUse gtToolUse, boolean isNewRecord) throws Exception {
+        
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (isNewRecord) {
+                // set RStatus?
+                session.save(gtToolUse);
+            } else {
+                session.update(gtToolUse);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            e.printStackTrace();
+            throw e;
+        }
+    }
+         
+   
+}
+

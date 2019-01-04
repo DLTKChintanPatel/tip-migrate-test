@@ -1,6 +1,9 @@
-// LINT_TAG 3B48B11BF5707B7C4F2D5E804404DC54D9DB305EA11DB654FED3EA088788E7D2
+// LINT_TAG E4585C68D8F900B4421FC7F7C7BC61F018B2FAC80CDB9C1219DB545926B22C13
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -14,6 +17,7 @@ public class TmSurveyFreq  extends DomainBase {
      private String surveyFreq;
      private String surveyFreqDesc;
      private String businessUnit;
+     @JsonProperty("RStatus")
      private String RStatus;
 
     public TmSurveyFreq() {

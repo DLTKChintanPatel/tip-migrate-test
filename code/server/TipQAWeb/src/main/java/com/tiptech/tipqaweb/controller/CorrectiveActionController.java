@@ -1,4 +1,4 @@
-// LINT_TAG 98A257E86D339374A95C16A60FA130BC9C2C60AEBB6AB4DF2A7320FDC7590678
+// LINT_TAG 3A851FF2344A7971FF629DEBE84692EB23B51BE7F4D59D56E7C486D92009D734
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -240,6 +240,23 @@ public class CorrectiveActionController {
         try {
             if (req != null && req.validate()) {
                 response = correctiveActionService.getCATypesToGenerateCAFromAM(req);
+            }
+        } catch (Exception e) {
+            response = new CaTypesResponseDTO();
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/getCATypesToGenerateCAFromSPC", method = RequestMethod.PUT)
+    public @ResponseBody
+    CaTypesResponseDTO getCATypesToGenerateCAFromAM(@RequestBody BaseRequestDTO req) {
+        CaTypesResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCATypesToGenerateCAFromSPC(req);
             }
         } catch (Exception e) {
             response = new CaTypesResponseDTO();

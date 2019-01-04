@@ -1,8 +1,11 @@
-// LINT_TAG 6EE645876ED4A999FF47CAFB0D6811BFB814DF732F890660A297E4E5553C4A75
+// LINT_TAG 2CFB8C72C2329D62E4D723FACA2B2464AE7DBE65C3D67B200766588706A0060A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageDTO;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
@@ -421,6 +424,67 @@ public class RiCriteriaDAO extends BaseDAO{
         sql.append("  BUSINESS_UNIT = :businessUnit  \n");
         
         return sql;
+    }
+    
+    public RiSetup getRiSetup ( String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM RI_SETUP A" );
+        sb.append( " WHERE A.RISETUP_SN = " );
+        sb.append( " (SELECT MAX(B.RISETUP_SN) " );
+        sb.append( "  FROM RI_SETUP B" );
+        sb.append( "  WHERE (B.BUSINESS_UNIT =:BUSINESS_UNIT)) " );
+        sb.append( " and a.business_unit = :BUSINESS_UNIT " );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( RiSetup.class );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+
+        RiSetup ipSetup = (RiSetup) query.uniqueResult();
+        return ipSetup;
+    }
+    
+    public RiCriteriaUsageListResponseDTO getRiCriteriaUsage(List<String> businessUnitList, String critCode, long critSn){
+        StringBuilder sb = new StringBuilder( 256 );
+
+        sb.append( "SELECT DISTINCT ri_record.RISN,\n" +
+        "                ri_record.RECEIVER_NUM,\n" +
+        "                ri_record.INSP_STATUS,\n" +
+        "                ri_record.DATE_INSP,\n" +
+        "                ri_record.DATE_REC,\n" +
+        "                ri_record.DATE_COMPLETED,\n" +
+        "                ri_record.WHO_RESP,\n" +
+        "                ri_record.SUPPLIER,\n" +
+        "                ri_record.SITE_CODE,\n" +
+        "                ri_record.PART_NUMBER,\n" +
+        "                ri_record.BUSINESS_UNIT,\n" +
+        "                ri_result.CRIT_CODE,\n" +
+        "                ri_result.CRIT_REV\n" +
+        "  FROM ri_record, RI_RESULT\n" +
+        " WHERE     ri_record.RISN = RI_RESULT.RISN\n" +
+        "       AND ri_record.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT\n" +
+        "       AND RI_RESULT.crit_code = :critCode \n" +
+        "       AND RI_RESULT.crit_sn = :critSn \n" +
+        "       AND (RI_RESULT.BUSINESS_UNIT IN (:businessUnitList))" );
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+
+        query.setParameterList( "businessUnitList", businessUnitList );
+        query.setParameter( "critCode", critCode );
+        query.setParameter( "critSn", critSn );
+
+        List<Object[]> queryList = query.list();
+        RiCriteriaUsageListResponseDTO response = new RiCriteriaUsageListResponseDTO();
+        List<RiCriteriaUsageDTO> critUsageList = new ArrayList<>();
+        for(Object[] element: queryList){
+            RiCriteriaUsageDTO record = new RiCriteriaUsageDTO(element);
+            critUsageList.add(record);
+        }
+        response.setCriteriaUsageList(critUsageList);
+        return response;
     }
     
 }

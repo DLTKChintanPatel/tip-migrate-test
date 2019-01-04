@@ -1,3 +1,4 @@
+// LINT_TAG E7593F97EC623FB4CFFB7B2468D7DA7312AA05DCD08457AD8AD5B4E0490C20DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,25 +20,27 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author Dhaivat
  */
-
 @Repository(value = "GSamplePlanDAO")
-@Transactional
 public class GSamplePlanDAO {
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
-     public List<GSamplePlans> getSamplePlanList (String businessUnit, String module){
+
+    @Transactional
+    public List<GSamplePlans> getSamplePlanList(String businessUnit, String module) {
         Session session = sessionFactory.getCurrentSession();
+        return getSamplePlanList(session, businessUnit, module);
+    }
+
+    public List<GSamplePlans> getSamplePlanList(Session session, String businessUnit, String module) {
         Criteria ca = session.createCriteria(GSamplePlans.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
-        if(module.equals("IP")){
+        if("IP".equals(module)) {
             ca.add(Restrictions.eq("samplForIpTrace", "T"));
-        }
-        else if(module.equals("RI")){
+        } else if("RI".equals(module)) {
             ca.add(Restrictions.eq("samplForRiTrace", "T"));
         }
-        List<GSamplePlans> repsonse = ca.list(); 
+        List<GSamplePlans> repsonse = ca.list();
         return repsonse;
-     }
+    }
 }

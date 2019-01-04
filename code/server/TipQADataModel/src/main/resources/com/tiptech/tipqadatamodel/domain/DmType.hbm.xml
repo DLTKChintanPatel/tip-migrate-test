@@ -53,6 +53,9 @@
     <property name="reassignResetEscalation" type="string">
       <column length="1" name="REASSIGN_RESET_ESCALATION" not-null="true"/>
     </property>
+    <property name="activeViewReleasedNoti" type="string">
+      <column length="1" name="ACTIVATE_VIEW_RELEASED_NOTI" not-null="true"/>
+    </property>
     <property name="escNotifyWe" type="java.lang.Integer">
       <column name="ESC_NOTIFY_WE" precision="5" scale="0">
         <comment>Warn User: For the status of WE, input the desired number of days (either number of work days or calendar days, depending on how your administrator set up

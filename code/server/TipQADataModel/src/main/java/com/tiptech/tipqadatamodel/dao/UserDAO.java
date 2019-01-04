@@ -1,4 +1,4 @@
-// LINT_TAG F865881E39DA7A7CEDB1E382071E600C798D4ADB6895510A246575016C5F95F
+// LINT_TAG 7B840CCC2B8BE3272D2755B15AC4879CAA4C1A270AB3595AAFD44A7AAF114BE6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.chilkatsoft.CkGlobal;
@@ -400,17 +400,19 @@ public class UserDAO extends BaseDAO {
         List<FindFormLoginIdDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT " +
-                   " ac.loginid,"+
-                   " ac.firstname,"+
-                   " ac.lastname,"+
-                   " ab.DEPT_NUM,"+
-                   " ac.INSP_STAMP_ID,"+
-                   " ac.phone,"+
-                   " ac.PHONE_EXTENSION,"+
-                   " ac.email,"+
-                   " ac.PART_BUYER,"+
-                   " ac.PART_PLANNER"+
-                   " FROM AC_IDS AC, AC_IDS_BUM AB, AC_ID_COUNTRY_CODE_REL CC, AC_ID_SECGRP_REL SG"+
+                   " AC.loginid,"+
+                   " AC.firstname,"+
+                   " AC.lastname,"+
+                   " AB.DEPT_NUM,"+
+                   " AC.INSP_STAMP_ID,"+
+                   " AC.phone,"+
+                   " AC.PHONE_EXTENSION,"+
+                   " AC.email,"+
+                   " AC.PART_BUYER,"+
+                   " AC.PART_PLANNER"+
+                   " FROM AC_IDS AC LEFT JOIN AC_IDS_BUM AB ON (AB.LOGINID = AC.LOGINID)\n" +
+                   " LEFT JOIN AC_ID_COUNTRY_CODE_REL CC ON (CC.LOGINID = AC.LOGINID)\n" +
+                   " LEFT JOIN AC_ID_SECGRP_REL SG ON (SG.BUSINESS_UNIT = AB.BUSINESS_UNIT)"+
                    " WHERE (AB.LOGINID = AC.LOGINID) "+
                    " AND (AC.LOGINID IS NOT NULL)"+
                    " AND (AB.BUSINESS_UNIT in (:businessUnits))"+

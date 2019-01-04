@@ -16,6 +16,8 @@ public class GtIndustrialSecClassResponseDTO extends BaseDTO{
     
      private String industrialSecClass;
      private String industrialSecClassDesc;
+     private String businessUnit;
+     private String status;
 
     public String getIndustrialSecClass() {
         return industrialSecClass;
@@ -31,6 +33,22 @@ public class GtIndustrialSecClassResponseDTO extends BaseDTO{
 
     public void setIndustrialSecClassDesc(String industrialSecClassDesc) {
         this.industrialSecClassDesc = industrialSecClassDesc;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
      
      
