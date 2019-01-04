@@ -7,16 +7,6 @@ var concat = require('gulp-concat');
 var ngAnnotate = require('gulp-ng-annotate');
 var uglify = require('gulp-uglify');
 var gulp = require('gulp');
-var runSequence = require('run-sequence');
-
-//import config
-var config = require('./gulp.config')();
-
-
-
-var colors = $.util.colors;
-var envenv = $.util.env;
-var port = process.env.PORT || config.defaultPort;
 
 /**
 *	This task builds the javascript files 
@@ -34,9 +24,6 @@ var $ = require('gulp-load-plugins')({DEBUG:false});
 /**
  * List the available gulp tasks to help the confused mind - New Engineer.
  */
-gulp.task('browserSyncReload', function() {
-	runSequence(['optimize'], browserSync.reload);
-});
 gulp.task('help', $.taskListing);
 gulp.task('default', ['help']);
 
@@ -122,16 +109,6 @@ function startBrowserSync() {
     log('Starting BrowserSync on port ' + port);
     gulp.watch([config.less], ['styles']).on('change', changeEvent);
 
-    // If build: watches the files, builds, and restarts browser-sync.
-    // If dev: watches less, compiles it to css, browser-sync handles reload
-    if (isDev) {
-        gulp.watch([config.less], ['styles'])
-            .on('change', changeEvent);
-    } else {
-        gulp.watch(
-		runSequence([config.less, config.js, config.html], ['browserSyncReload']))
-            .on('change', changeEvent);
-    }
 
     var options = {
         proxy: 'localhost:' + port,
