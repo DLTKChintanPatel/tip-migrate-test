@@ -31,7 +31,6 @@ class FactoryCodeFormViewController extends FactoryCodeController {
                 appliesToDm: 'T'
             }
         }
-
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {

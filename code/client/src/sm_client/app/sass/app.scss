@@ -4231,3 +4231,15 @@ input[type=checkbox], input[type=radio] {
 // }
 // .pl128{padding-left: 128px;}
 // .mt50{margin-top:50px;}
+
+.active-box, .flex-box{
+  display: flex;
+  flex-flow: row;
+  align-items: center;
+}
+.active-box .dx-checkbox{
+  margin-right: 5px;
+}
+.active-box label{
+  margin-bottom: 0px;
+}

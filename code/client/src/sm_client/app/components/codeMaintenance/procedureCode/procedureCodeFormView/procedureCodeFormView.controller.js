@@ -18,17 +18,36 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
+            this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;
+            this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;
+            // if(this.domain.currentSelectedRecord.appliesToCalibration==true && this.domain.currentSelectedRecord.appliesToPm==true)
+            // {
+            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;    
+            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;    
+            // }
+            // else if(this.domain.currentSelectedRecord.appliesToCalibration==true && this.domain.currentSelectedRecord.appliesToPm==false)
+            // {
+            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;    
+            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;    
+            // }
+            // else if(this.domain.currentSelectedRecord.appliesToCalibration==false && this.domain.currentSelectedRecord.appliesToPm==true)
+            // {
+            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;    
+            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;    
+            // }
+            // else
+            // {
+            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration=== "T" ? true : false;
+            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm== "T" ? true : false;
+            // }
+            
         }
 
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+                appliesToCalibration: this.domain.queryData.appliesToCalibration,
+                appliesToPm: this.domain.queryData.appliesToPm               
             }
         }
 
@@ -38,12 +57,12 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.procedureCode && self.record.procedureCode != ""){
+            if(self.record.commRefNum && self.record.commRefNum != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].PROCEDURE_CODE;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#procedureCode').focus(); }, 500);
+                    setTimeout(() => { $('#commRefNum').focus(); }, 500);
                 }
                 angular.element('#warningMessProcedureCodeFormView').modal('show');
             }
@@ -55,12 +74,9 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+                appliesToCalibration: 'F',
+                appliesToPm: 'F'
+                
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -71,7 +87,7 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#warningMessProcedureCodeFormView').modal('show');
+                angular.element('#warningMessprocedureCodeFormView').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error

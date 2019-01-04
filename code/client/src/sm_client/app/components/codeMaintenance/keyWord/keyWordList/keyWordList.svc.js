@@ -12,19 +12,20 @@ class KeywordListService {
                 dataField: 'keyword',
                 caption: lang.KEYWORD_CODE
             },
+            
             {
                 alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                dataField: 'appliesToDmViewer',
+                caption: lang.ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToDm',
-                caption: lang.DEPARTMENT_NAME
+                caption: lang.APPLIES_TO_DM
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToDmViewer',
+                dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             },
             // {

@@ -6,6 +6,7 @@ import 'angular-sanitize';
 import industrialSecurityClassificationFormViewComponent from './industrialSecurityClassificationFormView.component';
 import industrialSecurityClassificationFormViewService from './industrialSecurityClassificationFormView.svc';
 
+
 let industrialSecurityClassificationFormView = angular.module('industrialSecurityClassificationFormView', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])

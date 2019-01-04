@@ -56,25 +56,31 @@ class AssetClassificationController extends CodeMaintenanceController {
             toolClassDesc : record.toolClassDesc,
             status : "A",
         }
-        this.saveUpdateAssetClassification( params )
-            .then( data => {
-                $log.info( 'saveUpdateAssetClassification: ', data );
-                if ( data.message ) {
+        
+            this.saveUpdateAssetClassification(params)
+            .then(data => {
+                $log.info('saveUpdateAssetClassification: ', data);
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetClassification').modal('show');
+                    angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.classificationRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.classificationRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    if (this.domain.newRecord == true) {
+                        this.domain.originalGridData.push(data.classificationRecord);
+                        this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.classificationRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].toolClass   = data.toolClass;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].toolClassDesc   = data.toolClassDesc;
                     }
+                    this.domain.currentSelectedRecord.toolClass = data.toolClass;
+                    this.domain.currentSelectedRecord.toolClassDesc = data.toolClassDesc;
+                     //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-            } );
-        
+
+            });
+
+                 
     }
 
     cancelData(){
@@ -109,8 +115,8 @@ class AssetClassificationController extends CodeMaintenanceController {
         let params = {
             isNew: false,
             businessUnit: this.userData.businessUnit,
-            toolClass : record.toolClass,
-            toolClassDesc : record.toolClassDesc,
+            toolClass : this.domain.currentSelectedRecord.toolClass,
+            toolClassDesc : this.domain.currentSelectedRecord.toolClassDesc,
             status : "I",
         }
       //  params.classificationRecord.RStatus = "I";
@@ -120,7 +126,7 @@ class AssetClassificationController extends CodeMaintenanceController {
                 $log.info( 'deleteAssetClassification: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetClassification').modal('show');
+                    angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -145,17 +151,18 @@ class AssetClassificationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            currentSelectedRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            toolClass : this.domain.currentSelectedRecord.toolClass,
+            toolClassDesc : this.domain.currentSelectedRecord.toolClassDesc,
+            businessUnit: this.userData.businessUnit,
+            status : "A",
         }
-        params.classificationRecord.RStatus = "A";
 
-        this.saveUpdateAssetClassification( params )
+        this.deleteAssetClassification( params )
             .then( data => {
-                $log.info( 'saveUpdateAssetClassification: ', data );
-                if ( data.data.message ) {
+                $log.info( 'deleteAssetClassification: ', data );
+                if ( 1 === 0 ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetClassification').modal('show');
+                    angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){

@@ -28,17 +28,18 @@ class IndustrialSecurityClassificationQueryController extends IndustrialSecurity
         let params = {
             industrialSecClass: this.domain.queryData.industrialSecClass,
             industrialSecClassDesc: this.domain.queryData.industrialSecClassDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit           
+            status: this.domain.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit,
+           
         };
         this.listIndustrialSecurityClassification( params )
             .then( data => {
                 $log.info( 'listIndustrialSecurityClassification: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMesslistIndustrialSecurityClassificationQuery').modal('show');
+                    angular.element('#warningMessIndustrialSecurityClassificationQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gIndustrialSecurityClassificationList;
+                    this.domain.originalGridData = data.gtIndustrialSecClassList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

@@ -18,17 +18,15 @@ class IntervalTypeFormViewController extends IntervalTypeController {
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
+            
+            this.record.alwInterQtyCheckInUpdate = this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate;
+            this.record.alwInterQtyPmUpdate = this.domain.currentSelectedRecord.alwInterQtyPmUpdate;
         }
 
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+               
             }
         }
 
@@ -41,7 +39,7 @@ class IntervalTypeFormViewController extends IntervalTypeController {
             if(self.record.intervalType && self.record.intervalType != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].ENTER_INT_TYPE;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#intervalType').focus(); }, 500);
                 }
@@ -55,12 +53,8 @@ class IntervalTypeFormViewController extends IntervalTypeController {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+                 alwInterQtyCheckInUpdate : "F",
+                 alwInterQtyPmUpdate : "F"
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -73,8 +67,6 @@ class IntervalTypeFormViewController extends IntervalTypeController {
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessIntervalTypeFormView').modal('show');
             }
-            // transitionTo() promise will be rejected with
-            // a 'transition prevented' error
         } );
     }
 

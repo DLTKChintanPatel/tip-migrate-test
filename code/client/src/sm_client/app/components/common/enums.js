@@ -408,8 +408,6 @@ class Enums {
         this.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "partGroupClauseCodeRelationListGenericName";
         this.LOCATION_CODE_BIN_LOCATION_GRID_CONTAINER = "locationCodeBinLocationGridContainer";
         this.LOCATION_CODE_BIN_LOCATION_GENERIC_NAME = "locationCodeBinLocationGenericName";
-        this.KEYWORD_LIST_GRID_CONTAINER = "CodeMaintenanceKeywordListGridContainer";
-        this.KEYWORD_LIST_GENERIC_NAME = "CodeMaintenanceKeywordList";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
@@ -525,6 +523,10 @@ class Enums {
         this.ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName";
         this.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer";
 
+         // asset classification action
+         this.ASSET_CRITICALITY_LIST_GENERIC_NAME = "assetCriticalityListGenericName";
+         this.ASSET_ASSET_CRITICALITY_LIST_GRID_CONTAINER = "assetCriticalityGridContainer";
+        
         
         // asset limitation action
         this.ASSET_LIMITATION_LIST_GENERIC_NAME = "assetLimitationListGenericName";
@@ -561,6 +563,58 @@ class Enums {
         //Machine Code
         this.MACHINE_CODE_GRID_CONTAINER = "machineCodeGridContainer";
         this.MACHINE_CODE_GRID_GENERIC_NAME = "machineCodeGridGenericName";
+
+        // asset Classification action
+        this.ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName";
+        this.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer";
+
+        // federal Supply Classification action
+        this.FEDERAL_SUPPLY_CLASSIFICATION_LIST_GENERIC_NAME = "federalSupplyClassificationListGenericName";
+        this.FEDERAL_SUPPY_CLASSIFICATION_LIST_GRID_CONTAINER = "federalSupplyClassificationGridContainer";
+
+        // federal Supply action
+        this.FEDERAL_SUPPLY_CODE_LIST_GENERIC_NAME = "federalSupplyCodeListGenericName";
+        this.FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER = "federalSupplyCodeGridContainer";
+
+        // industrial Security action
+        this.INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GENERIC_NAME = "industrialSecurityListGenericName";
+        this.INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GRID_CONTAINER = "industrialSecurityGridContainer";
+
+        // interval type action
+        this.INTERVAL_TYPE_LIST_GENERIC_NAME = "intervalTypeListGenericName";
+        this.INTERVAL_TYPE_LIST_GRID_CONTAINER = "intervalTypeGridContainer";
+
+        // procedure Code action
+        this.PROCEDURE_CODE_LIST_GENERIC_NAME = "procedureCodeListGenericName";
+        this.PROCEDURE_CODE_LIST_GRID_CONTAINER = "procedureCodeGridContainer";
+
+        // DM TYPE
+
+        this.DM_TYPE_LIST_GRID_CONTAINER = "dmTypeListGridContainer";
+        this.DM_TYPE_LIST_GRID_GENERIC_NAME = "dmTypeList";
+        this.APPROVAL_GROUP_DM_TYPE_LIST_GRID_CONTAINER = "approvalGroupDMTypeListGridContainer";
+        this.APPROVAL_GROUP_DM_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupDMTypeListGeneraicName";
+        this.DM_TYPE_HISTORY_LIST_GRID_CONTAINER = "dmTypeHistoryListGridContainer";
+        this.DM_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "dmTypeHistoryListGeneraicName";
+        this.CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer";
+        this.CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName";
+        // repair action
+        this.REPAIR_LIST_GENERIC_NAME = "repairListGenericName";
+        this.REPAIR_LIST_GRID_CONTAINER = "repairGridContainer";
+        
+         // stock Room action
+         this.STOCK_ROOM_LIST_GENERIC_NAME = "stockRoomListGenericName";
+         this.STOCK_ROOM_LIST_GRID_CONTAINER = "stockRoomGridContainer";
+
+          // stock Room Location action
+          this.STOCK_ROOM_LOCATION_LIST_GENERIC_NAME = "stockRoomLocationListGenericName";
+          this.STOCK_ROOM_LOCATION_LIST_GRID_CONTAINER = "stockRoomLocationGridContainer";
+
+          // DM KEYWORD
+
+          this.KEYWORD_LIST_GENERIC_NAME = "keywordListGridGenericName";
+          this.KEYWORD_LIST_GRID_CONTAINER = "keywordListGridContainer";
+
     }
 }
 

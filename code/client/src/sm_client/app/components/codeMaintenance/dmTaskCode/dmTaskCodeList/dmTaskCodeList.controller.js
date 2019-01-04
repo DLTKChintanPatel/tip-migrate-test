@@ -85,7 +85,7 @@ class DMTaskCodeListController extends DMTaskCodeController {
         let columns = [
             {            
                 alignment: 'center',
-                dataField: 'dmTaskCode',
+                dataField: 'taskCode',
                 caption: lang.TASK_CODE
             },
             {            
@@ -95,8 +95,13 @@ class DMTaskCodeListController extends DMTaskCodeController {
             },
             {            
                 alignment: 'center',
-                dataField: 'skillLevel',
-                caption: lang.SKILL_LEVEL
+                dataField: 'appliesToDM',
+                caption: lang.APPLIES_TO_DM
+            },
+            {            
+                alignment: 'center',
+                dataField: 'taskPlanCompletion',
+                caption: lang.TASK_COMPLETION
             },
             {            
                 alignment: 'center',

@@ -102,50 +102,65 @@ class AssetStatusListController extends AssetStatusController {
            {            
             alignment: 'center',
             dataField: 'preventModUsage',
-            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
+            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION,
+            calculateCellValue: function (data) {
+                let cellvalue = (data.preventModUsage == 'T' || data.preventModUsage == true) ? true : false;
+                return cellvalue;
+            },
 
             },
             {            
                 alignment: 'center',
                 dataField: 'preventTransChkOut',
-                caption: lang.PREVENT_TRANSACTION_CHECKOUT
+                caption: lang.PREVENT_TRANSACTION_CHECKOUT,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.preventTransChkOut == 'T' || data.preventTransChkOut == true) ? true : false;
+                    return cellvalue;
+                },
 
            },
            {            
             alignment: 'center',
             dataField: 'recalcCalDueChkOutEmp',
-            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
+            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS,
+            calculateCellValue: function (data) {
+                let cellvalue = (data.recalcCalDueChkOutEmp == 'T' || data.recalcCalDueChkOutEmp == true) ? true : false;
+                return cellvalue;
+            },
 
             },
             {            
                 alignment: 'center',
                 dataField: 'recalcCalDueChkOutSup',
-                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
+                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.recalcCalDueChkOutSup == 'T' || data.recalcCalDueChkOutSup == true) ? true : false;
+                    return cellvalue;
+                },
 
             },
             {            
                 alignment: 'center',
                 dataField: 'recalcCalDueTransOut',
-                caption: lang.TRANSFER_OUT_TRANSACTION
+                caption: lang.TRANSFER_OUT_TRANSACTION,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.recalcCalDueTransOut == 'T' || data.recalcCalDueTransOut == true) ? true : false;
+                    return cellvalue;
+                },
 
             },
             {           
                 alignment: 'center',
                 dataField: 'preventToolsFromReport',
-                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
+                caption: lang.FILTER_ASSET_WITH_THIS_STATUS ,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.preventToolsFromReport == 'T' || data.preventToolsFromReport == true) ? true : false;
+                    return cellvalue;
+                },
 
             }
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'appliesToAm',
-            //     caption: lang.APPLIES_TO_AM,
-            //     calculateCellValue: function (data) {
-            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-            //         return cellvalue;
-            //     },
-            // },
            
+            
             
         ]
         return columns;

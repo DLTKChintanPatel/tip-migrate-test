@@ -28,15 +28,16 @@ class AssetLimitationQueryController extends AssetLimitationController {
         let params = {
             toolLimitationCode: this.domain.queryData.toolLimitationCode,
             toolLimitationDesc: this.domain.queryData.toolLimitationDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            status: this.domain.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit,
+           
         };
         this.listAssetLimitation( params )
             .then( data => {
                 $log.info( 'listAssetLimitation: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMesslistAssetLimitationQuery').modal('show');
+                    angular.element('#warningMessAssetLimitationQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.gtToolLimitationsList;
                     this.domain.currentRecordIndex = null;

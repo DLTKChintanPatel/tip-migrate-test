@@ -52,27 +52,35 @@ class StockRoomController extends CodeMaintenanceController {
 
         let params = {
             isNew: this.domain.newRecord,
-            assetRecord: record,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            stockRoom: record.stockRoom,
+            stockRoomDesc: record.stockRoomDesc,
+            status: "A",
+            empNumScanOnly: "F"
         }
-
         this.saveUpdateStockRoom( params )
             .then( data => {
                 $log.info( 'saveUpdateStockRoom: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessStockRoom').modal('show');
+                    angular.element('#warningMessStockRoomFormView').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.assetRecord );
+                        //this.domain.originalGridData.push(data.assetRecord);
+                        this.domain.originalGridData.push(data.stockRoom);
+                        this.domain.originalGridData.push(data.stockRoomDesc);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].stockRoom   = data.stockRoom;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].stockRoomDesc   = data.stockRoomDesc;
                     }
+                    this.domain.currentSelectedRecord.stockRoom = data.stockRoom;
+                    this.domain.currentSelectedRecord.stockRoomDesc = data.stockRoomDesc;
+                     //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
+
             } );
         
     }
@@ -108,17 +116,19 @@ class StockRoomController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            stockRoom: this.domain.currentSelectedRecord.stockRoom,
+            stockRoomDesc: this.domain.currentSelectedRecord.stockRoomDesc,
+            status: "I",
+            empNumScanOnly: "F"
         }
-        params.assetRecord.RStatus = "I";
 
-        this.saveUpdateStockRoom( params )
+        this.deleteStockRoom(params)
             .then( data => {
-                $log.info( 'saveUpdateStockRoom: ', data );
+                $log.info('deleteStockRoom: ', data);
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessStockRoom').modal('show');
+                    angular.element('#warningMessStockRoomFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -143,17 +153,18 @@ class StockRoomController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            stockRoom: this.domain.currentSelectedRecord.stockRoom,
+            stockRoomDesc: this.domain.currentSelectedRecord.stockRoomDesc,
+            status: "A",
+            empNumScanOnly: "F"
         }
-        params.assetRecord.RStatus = "A";
-
-        this.saveUpdateStockRoom( params )
+        this.deleteStockRoom(params)
             .then( data => {
-                $log.info( 'saveUpdateStockRoom: ', data );
-                if ( data.data.message ) {
+                $log.info('deleteStockRoom: ', data);
+                if (1 === 0) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessStockRoom').modal('show');
+                    angular.element('#warningMessStockRoomFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -216,15 +227,15 @@ class StockRoomController extends CodeMaintenanceController {
     }
 
     navToListTab(){
-        this.$state.go('app.codemaintenance.stockroomlist');
+        this.$state.go('app.codemaintenance.stockroom.stockroomlist');
     }
 
     navToQueryTab(){
-        this.$state.go('app.codemaintenance.stockroomquery');
+        this.$state.go('app.codemaintenance.stockroom.stockroomquery');
     }
 
     navToFormViewTab(){
-        this.$state.go('app.codemaintenance.stockroomformview');
+        this.$state.go('app.codemaintenance.stockroom.stockroomformview');
     }
 
     convertCheckbox(value) {
@@ -240,6 +251,10 @@ class StockRoomController extends CodeMaintenanceController {
     saveUpdateStockRoom(params) {
         return this.dataService.saveUpdateStockRoom(params).then(result => result.data);
     }
+
+    deleteStockRoom(params) {
+        return this.dataService.deleteStockRoom(params).then(result => result.data);
+}
 }
 
 export default StockRoomController;

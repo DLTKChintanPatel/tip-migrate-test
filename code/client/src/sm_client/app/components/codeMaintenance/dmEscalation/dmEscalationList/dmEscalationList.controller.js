@@ -8,7 +8,7 @@ import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller'
 class dmEscalationListController extends dmEscalationController {
     constructor(dmEscalationListService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout) {
         super('dmEscalationList', dataService, dmescalationdomain, dmEscalationListService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
+        this.activate();
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = dmescalationdomain;
@@ -92,7 +92,7 @@ class dmEscalationListController extends dmEscalationController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                this.$state.go('app.dmescalationlist.dmescalationlistresult');
+                this.$state.go('app.dmescalation.dmescalationresult');
             } else {
                 self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
                 self.domain.selectedEscalation = e.data;
@@ -105,13 +105,13 @@ class dmEscalationListController extends dmEscalationController {
         let columns = [
             {
                 "alignment":    'center',
-                "dataField":    'ncnumber',
-                "caption":      lang.NCNUMBER,
+                "dataField":    'dmsn',
+                "caption":      lang.DM_NUMBER,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'ncStatus',
+                "dataField":    'dmStatus',
                 "caption":      lang.STATUS,
                 "cssClass":     'readonly'
             },
@@ -130,8 +130,8 @@ class dmEscalationListController extends dmEscalationController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'ncProject',
-                "caption":      lang.PROJECT,
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "cssClass":     'readonly'
             },
         ];

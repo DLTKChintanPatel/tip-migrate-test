@@ -13,6 +13,7 @@ class KeywordFormViewController extends KeywordController {
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.keywordFormViewService = keywordFormViewService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.keywordService = keywordService;
         this.domain = keywordDomain;
@@ -47,14 +48,19 @@ class KeywordFormViewController extends KeywordController {
             self.domain.recordEdited = true;
             self.domain.saveDataDisable = false;
              self.changeRecordTo(newKeywordRecord);
-        } );
+        });
 
         $scope.$on('DELETE_DEPARTMENT_RECORD', function (event, arg) {
             self.changeRecordTo(self.domain.currentSelectedRecord);
-        } );
+        });
         
         $scope.$on('SAVE_CHANGES', (event) => {
-            self.saveData();
+            if (!this.record.keyword) {
+                let warningMessage = "Please Enter a Keyword Code before continuing.";
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.saveData();
+            }
         });
     }
 
@@ -91,6 +97,7 @@ class KeywordFormViewController extends KeywordController {
             businessUnit: this.userData.businessUnit,
             appliesToDmViewer: "T",
             rstatus: "A",
+            isDeleted : false
         };
 
         // if(this.domain.newRecord) {
@@ -105,7 +112,7 @@ class KeywordFormViewController extends KeywordController {
                 let message = data.message;
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.data.success){
+            } else {
                 // if(!params.isNew) {
                 //     let keywordRecord = angular.copy(data.keywordRecord);
                 //     keywordRecord.appliesToDmViewer = (keywordRecord.appliesToDmViewer == 'T') ? true :false;
@@ -125,7 +132,16 @@ class KeywordFormViewController extends KeywordController {
                 //     this.domain.currentSelectedRecord = angular.copy(this.record);
                 //     this.domain.currentRecordIndex = this.domain.currentKeywordGridResults.length - 1;
                 // }
-                this.clearDomainFlags();
+                let warningMessage = this.getVariMessage(data.data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            .then(response => {
+                if (response === "Ok") {
+                    // if (this.domain.newRecord) {
+                        
+                    // })
+                    this.clearDomainFlags();
+                }
+            });  
             }
         })
     }

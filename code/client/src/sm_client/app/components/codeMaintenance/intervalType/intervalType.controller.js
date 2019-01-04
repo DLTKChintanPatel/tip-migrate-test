@@ -52,27 +52,37 @@ class IntervalTypeController extends CodeMaintenanceController {
 
         let params = {
             isNew: this.domain.newRecord,
-            assetRecord: record,
-            businessUnit: this.userData.businessUnit
-        }
+            businessUnit: this.userData.businessUnit,
+            intervalType: record.intervalType,
+            intervalDesc: record.intervalDesc,
+            status: "A",
+            alwInterQtyCheckInUpdate : record.alwInterQtyCheckInUpdate,
+            alwInterQtyPmUpdate : record.alwInterQtyPmUpdate
 
+            
+        }
         this.saveUpdateIntervalType( params )
             .then( data => {
                 $log.info( 'saveUpdateIntervalType: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIntervalType').modal('show');
+                    angular.element('#warningMessIntervalTypeFormView').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.assetRecord );
+                        this.domain.originalGridData.push(params);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].intervalDesc   = data.intervalDesc;
                     }
+                    this.domain.currentSelectedRecord.intervalType = data.intervalType;
+                    this.domain.currentSelectedRecord.intervalDesc = data.intervalDesc;
+                    
+                    this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate = data.alwInterQtyCheckInUpdate == "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord.alwInterQtyPmUpdate = data.alwInterQtyPmUpdate == "T" ? "T" : "F";
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
+
             } );
         
     }
@@ -108,17 +118,20 @@ class IntervalTypeController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            intervalType: this.domain.currentSelectedRecord.intervalType,
+            intervalDesc: this.domain.currentSelectedRecord.intervalDesc,
+            status: "I",
+            alwInterQtyCheckInUpdate : this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
+            alwInterQtyPmUpdate : this.domain.currentSelectedRecord.alwInterQtyPmUpdate
         }
-        params.assetRecord.RStatus = "I";
 
-        this.saveUpdateIntervalType( params )
+        this.deleteIntervalType(params)
             .then( data => {
-                $log.info( 'saveUpdateIntervalType: ', data );
+                $log.info('deleteIntervalType: ', data);
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIntervalType').modal('show');
+                    angular.element('#warningMessIntervalTypeFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -143,15 +156,17 @@ class IntervalTypeController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            intervalType: this.domain.currentSelectedRecord.intervalType,
+            intervalDesc: this.domain.currentSelectedRecord.intervalDesc,
+            status: "A",
+            alwInterQtyCheckInUpdate : this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
+            alwInterQtyPmUpdate : this.domain.currentSelectedRecord.alwInterQtyPmUpdate
         }
-        params.assetRecord.RStatus = "A";
-
-        this.saveUpdateIntervalType( params )
+        this.deleteIntervalType(params)
             .then( data => {
-                $log.info( 'saveUpdateIntervalType: ', data );
-                if ( data.data.message ) {
+                $log.info('deleteIntervalType: ', data);
+                if (1 === 0) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIntervalType').modal('show');
                 } else {
@@ -216,15 +231,15 @@ class IntervalTypeController extends CodeMaintenanceController {
     }
 
     navToListTab(){
-        this.$state.go('app.codemaintenance.intervaltypelist');
+        this.$state.go('app.codemaintenance.intervaltype.intervaltypelist');
     }
 
     navToQueryTab(){
-        this.$state.go('app.codemaintenance.intervaltypequery');
+        this.$state.go('app.codemaintenance.intervaltype.intervaltypequery');
     }
 
     navToFormViewTab(){
-        this.$state.go('app.codemaintenance.intervaltypeformview');
+        this.$state.go('app.codemaintenance.intervaltype.intervaltypeformview');
     }
 
     convertCheckbox(value) {
@@ -240,6 +255,10 @@ class IntervalTypeController extends CodeMaintenanceController {
     saveUpdateIntervalType(params) {
         return this.dataService.saveUpdateIntervalType(params).then(result => result.data);
     }
+
+    deleteIntervalType(params) {
+        return this.dataService.deleteIntervalType(params).then(result => result.data);
+}
 }
 
 export default IntervalTypeController;
