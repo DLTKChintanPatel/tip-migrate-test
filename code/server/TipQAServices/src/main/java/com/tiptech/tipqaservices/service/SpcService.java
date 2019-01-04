@@ -1,4 +1,4 @@
-// LINT_TAG 3E2C3ECC96367139E48E4EBDC9270FF0371521334E112DC85B2299E64109F617
+// LINT_TAG 649D9F13D4CE19CBBFB66849DA7A62DD011695F69152BEF9249362E916BF9ECD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -270,11 +270,11 @@ public class SpcService {
         List<SpcCriteria> criteria = spcDAO.listCriteria(businessUnits, null, session.getPartNumber(), session.getPartRevision(), session.getOperationCode(), null, null);
         List<SpcSetupDTO> setups = spcSetupDAO.listSpcSetups(businessUnits, null);
         SpcSetupDTO setup = setups.get(0);
-        if(!"T".equals(setup.getRecordIpMeasure()) && "FROMIP".equals(session.getMachine())) {
-            return response;
-        } else if(!"T".equals(setup.getRecordRiMeasure()) && "FROMRI".equals(session.getMachine())) {
-            return response;
-        }
+//        if(!"T".equals(setup.getRecordIpMeasure()) && "FROMIP".equals(session.getMachine())) {
+//            return response;
+//        } else if(!"T".equals(setup.getRecordRiMeasure()) && "FROMRI".equals(session.getMachine())) {
+//            return response;
+//        }
         for(SpcCriteria criterion : criteria) {
             long critSn = criterion.getCritSn();
             long sampleSize = 1;
@@ -285,7 +285,22 @@ public class SpcService {
                 List<SpcSession> allSessions = spcDAO.listSessions(businessUnits, null, criterion.getPartNumber(), criterion.getPartRevision(), criterion.getOperationCode(), 25);
             List<List<SpcNumResult>> numResultSubgroups = new ArrayList<>();
             for (SpcSession aSession : allSessions) {
-                numResultSubgroups.add(spcDAO.listNumResults(businessUnit, aSession.getSessionSn(), critSn, null));
+                if("T".equals(setup.getSkipObviousOut()) && !isNull(setup.getMaxMinFactor()) && sessionSn == aSession.getSessionSn()) {
+                    List<SpcNumResult> numResults = spcDAO.listNumResults(businessUnit, aSession.getSessionSn(), critSn, null);
+                    if(numResults.size() > 0) {
+                        BigDecimal minMax = criterion.getSpecMax().subtract(criterion.getSpecMin()).multiply(new BigDecimal(setup.getMaxMinFactor()));
+                        SpcNumResult lastResult = numResults.get(numResults.size() - 1);
+                        if (lastResult.getMeasure().compareTo(minMax.subtract(criterion.getTarget())) > 0
+                                || lastResult.getMeasure().compareTo(criterion.getTarget().subtract(minMax)) < 0) {
+                            numResults.remove(numResults.size() - 1);
+                        }
+                    }
+                    if(numResults.size() > 0) {
+                        numResultSubgroups.add(numResults);
+                    }
+                } else {
+                    numResultSubgroups.add(spcDAO.listNumResults(businessUnit, aSession.getSessionSn(), critSn, null));
+                }
             }
             long pointCount = nestedCount(numResultSubgroups);
             List<BigDecimal> pointMeasures = new ArrayList<>((int) pointCount);
