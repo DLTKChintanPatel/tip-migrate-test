@@ -1,4 +1,4 @@
-// LINT_TAG FE8B45334502313CDF438E3AA3714A06A0BE8B7C4A27E16796B4C0B3863D80CB
+// LINT_TAG E97FFA1054D55E0F9712E938534AB6CD1A8DDA4ECAC36944F8C7B08DE69B9B90
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -276,11 +276,11 @@ class NcIdentificationController extends NonconformanceController {
                 if (this.isSfeLinkedSerializedNc()) {
                     this.handleLinkedSerializedAssignment();
                 }
-            } else if(this.domain.childNcCreating){
+            } else if(this.dataService.childNcCreating){
                 // Creating new Child NC from Disposition and Discrepancy
                 this.ncRecord.modLinkFrom = 'NC';
                 this.ncRecord.modLinkTransactSn = 0;
-                this.ncRecord.modLinkSn = this.domain.tempNcData.ncRecord.ncsn;
+                this.ncRecord.modLinkSn = this.dataService.tempNcData.ncRecord.ncsn;
             }
         }
     }
@@ -558,7 +558,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveNcDataToDb(cleanup) {
-        if (this.domain.isNcCreating || this.domain.isNcUpdating || cleanup) {
+        if (this.domain.isNcCreating || this.domain.isNcUpdating || cleanup || this.dataService.childNcCreating) {
             if (this.ncRecord.ncPo) {
                 this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
             }
@@ -1601,8 +1601,8 @@ class NcIdentificationController extends NonconformanceController {
                     this.ncRecord.productGroup = itemMaster.prodGroup;
                     this.ncRecord.productSubgroup = itemMaster.productSubgroup;
                     this.ncRecord.ncEndItemSn = itemMaster.endingSerialNumber;
-                    if (this.ncRecord.ncLotQty == 1) {
-                        this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+                    if (this.ncRecord.ncRecNum == 1) {
+                        this.ncRecord.ncQtyNc = this.ncRecord.ncRecNum;
                     } else {
                         this.ncRecord.ncQtyNc = null;
                     }
@@ -1686,13 +1686,9 @@ class NcIdentificationController extends NonconformanceController {
             }
             if (this.ncRecord.ncLotQty == 1) {
                 this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
-            }else{
-                this.ncRecord.ncQtyNc = null;
             }
             if (this.ncRecord.ncRecNum == 1) {
                 this.ncRecord.ncQtyNc = this.ncRecord.ncRecNum;
-            }else{
-                this.ncRecord.ncQtyNc = null;
             }
             // keep from being bigger than WO OrderQty
             if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty > this.workOrder.orderQty) {

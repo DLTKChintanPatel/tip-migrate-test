@@ -1,4 +1,4 @@
-// LINT_TAG F2AE4BC573522FB61F6AA15EE3EBA22AE4FC8586F8FE607EE10B5CEF788750A7
+// LINT_TAG BB608E198655F33FCE1382A131C34571BD47BF52E650577D19DC1E4A4E54F816
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -140,11 +140,10 @@ class ncDiscrepancyController extends NonconformanceController {
     loadData ( self ) {
         // No need to check where it came from, ncList always loads current record
         self.dataLoading = true;
-        if(this.domain.childNcCreating){
-            this.ncType = this.domain.tempNcType;
+        if(this.dataService.childNcCreating != undefined && !this.dataService.childNcCreating){
+            this.ncType = this.dataService.tempNcType;
             this.domain.setNcType(this.ncType);
-            this.ncData = this.domain.tempNcData;
-            this.domain.childNcCreating = false;
+            this.ncData = this.dataService.tempNcData;
         }else{
             this.ncData = this.domain.getNcData();
         }
@@ -1443,9 +1442,10 @@ class ncDiscrepancyController extends NonconformanceController {
                 } else {
                     let ncType = data.data;
                     this.domain.setNcType( ncType );
-                    this.domain.tempNcType = this.ncType;
-                    this.domain.tempNcData = this.ncData;
-                    this.domain.childNcCreating = true;
+                    this.dataService.tempNcType = this.ncType;
+                    this.dataService.tempNcData = this.ncData;
+                    this.dataService.childNcCreating = true;
+                    this.dataService.priviousState = this.$state.current.name;
                     this.navigateToIdentification( null, true);
                 }
             } );
@@ -1502,16 +1502,16 @@ class ncDiscrepancyController extends NonconformanceController {
             if ( this.domain.isShopFloorNc ) {
                 if ( ncType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0 ) {
                     pass = false;
-                    this.domain.isNcCreating = false;
                     this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
                     angular.element ( '#warningMessNc' ).modal ( 'show' );
                 }
             }
             if ( pass ) {
                 this.domain.setNcType( ncType );
-                this.domain.tempNcType = this.ncType;
-                this.domain.tempNcData = this.ncData;
-                this.domain.childNcCreating = true;
+                this.dataService.tempNcType = this.ncType;
+                this.dataService.tempNcData = this.ncData;
+                this.dataService.childNcCreating = true;
+                this.dataService.priviousState = this.$state.current.name;
                 this.navigateToIdentification( null, true);
             }
         }
