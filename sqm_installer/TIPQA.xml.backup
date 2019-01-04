@@ -1,12 +1,12 @@
 <project>
-    <shortName>TIPSQM</shortName>
-    <fullName>TIP Supplier Quality Management</fullName>
-    <version>10.0.0-SQM.01</version>
+    <shortName>TIPWEB</shortName>
+    <fullName>TIPWEB</fullName>
+    <version>10.0.0-TIPWEB.01</version>
     <splashImage>sm_installation_root/tiplogomain.png</splashImage>
     <componentList>
         <component>
-            <name>TIPQA</name>
-            <description>TIPQA</description>
+            <name>TIPWeb</name>
+            <description>TIPWeb</description>
             <canBeEdited>1</canBeEdited>
             <selected>1</selected>
             <show>1</show>
@@ -14,11 +14,11 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TIPSQM Launcher</name>
+                    <name>TIPWEB Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
-                    <url>https://localhost:${sslPort}/TipQAWebSQM/sqm/home.html</url>
+                    <url>https://localhost:${sslPort}/TipQAWeb/views/home.html</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <compareText>
@@ -35,11 +35,32 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TIPSQM Launcher</name>
+                    <name>TIPSFE Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
-                    <url>https://localhost/TipQAWebSQM/sqm/home.html</url>
+                    <url>https://localhost:${sslPort}/TipQAWeb/sfe/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <text>443</text>
+                            <value>${sslPort}</value>
+                        </compareText>
+                        <isTrue>
+                            <value>${useHttps}</value>
+                        </isTrue>
+                    </ruleList>
+                </linkShortcut>
+                <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>TIPWEB Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>https://localhost/TipQAWeb/views/home.html</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <compareText>
@@ -55,11 +76,31 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TIPSQM Launcher</name>
+                    <name>TIPSFE Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
-                    <url>http://localhost/TipQAWebSQM/sqm/home.html</url>
+                    <url>https://localhost/TipQAWeb/sfe/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <text>443</text>
+                            <value>${sslPort}</value>
+                        </compareText>
+                        <isTrue>
+                            <value>${useHttps}</value>
+                        </isTrue>
+                    </ruleList>
+                </linkShortcut>
+                <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>TIPWEB Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>http://localhost/TipQAWeb/views/home.html</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <compareText>
@@ -75,11 +116,62 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TIPSQM Launcher</name>
+                    <name>TIPSFE Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
-                    <url>http://localhost:${tomcatPort}/TipQAWebSQM/sqm/home.html</url>
+                    <url>http://localhost/TipQAWeb/sfe/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <text>80</text>
+                            <value>${tomcatPort}</value>
+                        </compareText>
+                        <isFalse>
+                            <value>${useHttps}</value>
+                        </isFalse>
+                    </ruleList>
+                </linkShortcut>
+                <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>TIPWEB Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>http://localhost:${tomcatPort}/TipQAWeb/views/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <ruleGroup>
+                            <ruleList>
+                                <compareText>
+                                    <logic>contains</logic>
+                                    <negate>1</negate>
+                                    <text>Unknown variable</text>
+                                    <value>${tomcatPort}</value>
+                                </compareText>
+                                <compareText>
+                                    <logic>equals</logic>
+                                    <negate>1</negate>
+                                    <text>80</text>
+                                    <value>${tomcatPort}</value>
+                                </compareText>
+                                <isFalse>
+                                    <value>${useHttps}</value>
+                                </isFalse>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
+                </linkShortcut>
+                <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>TIPSFE Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <ruleGroup>
@@ -143,10 +235,10 @@
                             <origin>sm_installation_root/apache-tomcat-8.0.26-windows-x64.zip</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/TipQAWebSQM.war</origin>
+                            <origin>sm_installation_root/TipQAWeb.war</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/TIPSQMInstallationGuide.pdf</origin>
+                            <origin>sm_installation_root/TIPWEBInstallationGuide.pdf</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/weblogic_users_READ_ME.rtf</origin>
@@ -155,7 +247,7 @@
                             <origin>sm_installation_root/wildfly_users_READ_ME.rtf</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/security.properties.READ_ME.rtf</origin>
+                            <origin>sm_installation_root/system.properties.READ_ME.rtf</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/oracle_database_users_READ_ME.rtf</origin>
@@ -194,13 +286,13 @@
     </initializationActionList>
     <preInstallationActionList>
         <autodetectJava>
-            <explanation>Java 8 Update 60 or higher is required to be installed.</explanation>
+            <explanation>Java 8 Update 181 or higher is required to be installed.</explanation>
             <promptUser>0</promptUser>
             <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
-                    <text>Java is required to run TIPSQM.  An existing installation of Java cannot be found on this system.
-The application supports Java Runtime Environment (JRE) Version 1.8 [Update 60 or higher] only. Please install the supported version.
+                    <text>Java is required to run TIPWEB.  An existing installation of Java cannot be found on this system.
+The application supports Java Runtime Environment (JRE) Version 1.8 [Update 181 or higher] only. Please install the supported version.
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
                 <exit>
@@ -210,8 +302,15 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <validVersionList>
                 <validVersion>
                     <bitness>64</bitness>
+                    <maxVersion>10.0</maxVersion>
+                    <minVersion>1.8.0_192</minVersion>
+                    <requireJDK>1</requireJDK>
+                    <vendor>openjdk</vendor>
+                </validVersion>
+                <validVersion>
+                    <bitness>64</bitness>
                     <maxVersion>1.8</maxVersion>
-                    <minVersion>1.8.0_60</minVersion>
+                    <minVersion>1.8.0_181</minVersion>
                     <requireJDK>0</requireJDK>
                     <vendor>sun</vendor>
                 </validVersion>
@@ -240,7 +339,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariable>
         <showQuestion>
             <default>yes</default>
-            <text>A previous installation of TIPSQM has been detected.  It will be uninstalled before installing this version of TIPSQM.  Do you wish to continue?  No will abort this installation process.</text>
+            <text>A previous installation of TIPWEB has been detected.  It will be uninstalled before installing this version of TIPWEB.  Do you wish to continue?  No will abort this installation process.</text>
             <variable>uninstallPreviousVersion</variable>
             <ruleList>
                 <isTrue>
@@ -375,6 +474,17 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </compareText>
             </ruleList>
         </setInstallerVariable>
+        <setInstallerVariable>
+            <name>metadataUrl</name>
+            <value>https://tiptech.oktapreview.com/app/exk8d0s6n2AApW4jC0h7/sso/saml/metadata</value>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <text>${metadataUrl}</text>
+                    <value></value>
+                </compareText>
+            </ruleList>
+        </setInstallerVariable>
     </readyToInstallActionList>
     <postInstallationActionList>
         <addEnvironmentVariable>
@@ -447,8 +557,10 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             </ruleList>
         </createDirectory>
         <writeFile>
-            <path>${securityConfigLocation}\security.properties</path>
+            <path>${securityConfigLocation}\system.properties</path>
             <text>
+LOGIN_ID_PREFIX_TO_SKIP = 0
+WORKORDER_ID_PREFIX_TO_SKIP = 0
 #Set authentication provider
 #set 'TRUE' to enable
 #set 'FALSE' to disable
@@ -456,10 +568,19 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
 TIP_AUTHENTICATION = FALSE
 THIRD_PARTY_AUTHENTICATION = TRUE
 SAML_AUTHENTICATION = FALSE
-
-#Uncomment below line and enter URL if third party authentication is enabled
 THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
-</text>
+saml.metadata.url = ${metadataUrl}
+#SMTP configuration for email notification
+SMTP_HOST = ${smtpHost}
+SMTP_PORT = ${smtpPort}
+SMTP_USERNAME = ${smtpUsername}
+SMTP_PASSWORD = ${smtpPassword}
+#SMPP configuration for text notification
+SMPP_HOST = ${smppHost}
+SMPP_PORT = ${smppPort}
+SMPP_USERNAME = ${smppUsername}
+SMPP_PASSWORD = ${smppPassword}
+			</text>
             <ruleList>
                 <ruleGroup>
                     <ruleList>
@@ -478,8 +599,10 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${securityConfigLocation}\security.properties</path>
+            <path>${securityConfigLocation}\system.properties</path>
             <text>
+LOGIN_ID_PREFIX_TO_SKIP = 0
+WORKORDER_ID_PREFIX_TO_SKIP = 0
 #Set authentication provider
 #set 'TRUE' to enable
 #set 'FALSE' to disable
@@ -487,10 +610,20 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
 TIP_AUTHENTICATION = FALSE
 THIRD_PARTY_AUTHENTICATION = FALSE
 SAML_AUTHENTICATION = TRUE
-
 #Uncomment below line and enter URL if third party authentication is enabled
 #THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
-</text>
+saml.metadata.url = ${metadataUrl}
+#SMTP configuration for email notification
+SMTP_HOST = ${smtpHost}
+SMTP_PORT = ${smtpPort}
+SMTP_USERNAME = ${smtpUsername}
+SMTP_PASSWORD = ${smtpPassword}
+#SMPP configuration for text notification
+SMPP_HOST = ${smppHost}
+SMPP_PORT = ${smppPort}
+SMPP_USERNAME = ${smppUsername}
+SMPP_PASSWORD = ${smppPassword}
+			</text>
             <ruleList>
                 <ruleGroup>
                     <ruleList>
@@ -508,9 +641,52 @@ SAML_AUTHENTICATION = TRUE
                 </ruleGroup>
             </ruleList>
         </writeFile>
+        <writeFile>
+            <path>${securityConfigLocation}\system.properties</path>
+            <text>
+LOGIN_ID_PREFIX_TO_SKIP = 0
+WORKORDER_ID_PREFIX_TO_SKIP = 0
+#Set authentication provider
+#set 'TRUE' to enable
+#set 'FALSE' to disable
+#Use of only one authentication provider is allowed.
+TIP_AUTHENTICATION = TRUE
+THIRD_PARTY_AUTHENTICATION = FALSE
+SAML_AUTHENTICATION = FALSE
+#Uncomment below line and enter URL if third party authentication is enabled
+#THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
+saml.metadata.url = ${metadataUrl}
+#SMTP configuration for email notification
+SMTP_HOST = ${smtpHost}
+SMTP_PORT = ${smtpPort}
+SMTP_USERNAME = ${smtpUsername}
+SMTP_PASSWORD = ${smtpPassword}
+#SMPP configuration for text notification
+SMPP_HOST = ${smppHost}
+SMPP_PORT = ${smppPort}
+SMPP_USERNAME = ${smppUsername}
+SMPP_PASSWORD = ${smppPassword}
+			</text>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tip</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </writeFile>
         <copyFile>
             <destination>${securityConfigTomcatLocation}\</destination>
-            <origin>${installdir}\security.properties.READ_ME.rtf</origin>
+            <origin>${installdir}\system.properties.READ_ME.rtf</origin>
             <ruleList>
                 <ruleGroup>
                     <ruleList>
@@ -530,8 +706,10 @@ SAML_AUTHENTICATION = TRUE
             </ruleList>
         </copyFile>
         <writeFile>
-            <path>${securityConfigTomcatLocation}\security.properties</path>
+            <path>${securityConfigTomcatLocation}\system.properties</path>
             <text>
+LOGIN_ID_PREFIX_TO_SKIP = 0
+WORKORDER_ID_PREFIX_TO_SKIP = 0
 #Set authentication provider
 #set 'TRUE' to enable
 #set 'FALSE' to disable
@@ -539,10 +717,20 @@ SAML_AUTHENTICATION = TRUE
 TIP_AUTHENTICATION = FALSE
 THIRD_PARTY_AUTHENTICATION = FALSE
 SAML_AUTHENTICATION = TRUE
-
 #Uncomment below line and enter URL if third party authentication is enabled
 #THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
-</text>
+saml.metadata.url = ${metadataUrl}
+#SMTP configuration for email notification
+SMTP_HOST = ${smtpHost}
+SMTP_PORT = ${smtpPort}
+SMTP_USERNAME = ${smtpUsername}
+SMTP_PASSWORD = ${smtpPassword}
+#SMPP configuration for text notification
+SMPP_HOST = ${smppHost}
+SMPP_PORT = ${smppPort}
+SMPP_USERNAME = ${smppUsername}
+SMPP_PASSWORD = ${smppPassword}
+			</text>
             <ruleList>
                 <ruleGroup>
                     <ruleList>
@@ -561,8 +749,10 @@ SAML_AUTHENTICATION = TRUE
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${securityConfigTomcatLocation}\security.properties</path>
+            <path>${securityConfigTomcatLocation}\system.properties</path>
             <text>
+LOGIN_ID_PREFIX_TO_SKIP = 0
+WORKORDER_ID_PREFIX_TO_SKIP = 0
 #Set authentication provider
 #set 'TRUE' to enable
 #set 'FALSE' to disable
@@ -570,10 +760,19 @@ SAML_AUTHENTICATION = TRUE
 TIP_AUTHENTICATION = FALSE
 THIRD_PARTY_AUTHENTICATION = TRUE
 SAML_AUTHENTICATION = FALSE
-
-#Uncomment below line and enter URL if third party authentication is enabled
 THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
-</text>
+saml.metadata.url = ${metadataUrl}
+#SMTP configuration for email notification
+SMTP_HOST = ${smtpHost}
+SMTP_PORT = ${smtpPort}
+SMTP_USERNAME = ${smtpUsername}
+SMTP_PASSWORD = ${smtpPassword}
+#SMPP configuration for text notification
+SMPP_HOST = ${smppHost}
+SMPP_PORT = ${smppPort}
+SMPP_USERNAME = ${smppUsername}
+SMPP_PASSWORD = ${smppPassword}
+			</text>
             <ruleList>
                 <ruleGroup>
                     <ruleList>
@@ -592,8 +791,52 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${warFileAndInstructionDumpPath}\security.properties</path>
+            <path>${securityConfigTomcatLocation}\system.properties</path>
             <text>
+LOGIN_ID_PREFIX_TO_SKIP = 0
+WORKORDER_ID_PREFIX_TO_SKIP = 0
+#Set authentication provider
+#set 'TRUE' to enable
+#set 'FALSE' to disable
+#Use of only one authentication provider is allowed.
+TIP_AUTHENTICATION = TRUE
+THIRD_PARTY_AUTHENTICATION = FALSE
+SAML_AUTHENTICATION = FALSE
+#THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
+saml.metadata.url = ${metadataUrl}
+#SMTP configuration for email notification
+SMTP_HOST = ${smtpHost}
+SMTP_PORT = ${smtpPort}
+SMTP_USERNAME = ${smtpUsername}
+SMTP_PASSWORD = ${smtpPassword}
+#SMPP configuration for text notification
+SMPP_HOST = ${smppHost}
+SMPP_PORT = ${smppPort}
+SMPP_USERNAME = ${smppUsername}
+SMPP_PASSWORD = ${smppPassword}
+			</text>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tip</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </writeFile>
+        <writeFile>
+            <path>${warFileAndInstructionDumpPath}\system.properties</path>
+            <text>
+LOGIN_ID_PREFIX_TO_SKIP = 0
+WORKORDER_ID_PREFIX_TO_SKIP = 0
 #Set authentication provider
 #set 'TRUE' to enable
 #set 'FALSE' to disable
@@ -601,10 +844,19 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
 TIP_AUTHENTICATION = FALSE
 THIRD_PARTY_AUTHENTICATION = TRUE
 SAML_AUTHENTICATION = FALSE
-
-#Uncomment below line and enter URL if third party authentication is enabled
 THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
-</text>
+saml.metadata.url = https://tiptech.oktapreview.com/app/exk8d0s6n2AApW4jC0h7/sso/saml/metadata
+#SMTP configuration for email notification
+SMTP_HOST = ${smtpHost}
+SMTP_PORT = ${smtpPort}
+SMTP_USERNAME = ${smtpUsername}
+SMTP_PASSWORD = ${smtpPassword}
+#SMPP configuration for text notification
+SMPP_HOST = ${smppHost}
+SMPP_PORT = ${smppPort}
+SMPP_USERNAME = ${smppUsername}
+SMPP_PASSWORD = ${smppPassword}
+			</text>
             <ruleList>
                 <ruleGroup>
                     <ruleList>
@@ -636,8 +888,10 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${warFileAndInstructionDumpPath}\security.properties</path>
+            <path>${warFileAndInstructionDumpPath}\system.properties</path>
             <text>
+LOGIN_ID_PREFIX_TO_SKIP = 0
+WORKORDER_ID_PREFIX_TO_SKIP = 0
 #Set authentication provider
 #set 'TRUE' to enable
 #set 'FALSE' to disable
@@ -645,10 +899,20 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
 TIP_AUTHENTICATION = FALSE
 THIRD_PARTY_AUTHENTICATION = FALSE
 SAML_AUTHENTICATION = TRUE
-
 #Uncomment below line and enter URL if third party authentication is enabled
-#THIRD_PARTY_AUTHENTICATION_URL = http://example.com/
-</text>
+#THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
+saml.metadata.url = ${metadataUrl}
+#SMTP configuration for email notification
+SMTP_HOST = ${smtpHost}
+SMTP_PORT = ${smtpPort}
+SMTP_USERNAME = ${smtpUsername}
+SMTP_PASSWORD = ${smtpPassword}
+#SMPP configuration for text notification
+SMPP_HOST = ${smppHost}
+SMPP_PORT = ${smppPort}
+SMPP_USERNAME = ${smppUsername}
+SMPP_PASSWORD = ${smppPassword}
+			</text>
             <ruleList>
                 <ruleGroup>
                     <ruleList>
@@ -680,8 +944,66 @@ SAML_AUTHENTICATION = TRUE
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${warFileDumpPath}\security.properties</path>
+            <path>${warFileAndInstructionDumpPath}\system.properties</path>
             <text>
+LOGIN_ID_PREFIX_TO_SKIP = 0
+WORKORDER_ID_PREFIX_TO_SKIP = 0
+#Set authentication provider
+#set 'TRUE' to enable
+#set 'FALSE' to disable
+#Use of only one authentication provider is allowed.
+TIP_AUTHENTICATION = TRUE
+THIRD_PARTY_AUTHENTICATION = FALSE
+SAML_AUTHENTICATION = FALSE
+#Uncomment below line and enter URL if third party authentication is enabled
+#THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
+saml.metadata.url = ${metadataUrl}
+#SMTP configuration for email notification
+SMTP_HOST = ${smtpHost}
+SMTP_PORT = ${smtpPort}
+SMTP_USERNAME = ${smtpUsername}
+SMTP_PASSWORD = ${smtpPassword}
+#SMPP configuration for text notification
+SMPP_HOST = ${smppHost}
+SMPP_PORT = ${smppPort}
+SMPP_USERNAME = ${smppUsername}
+SMPP_PASSWORD = ${smppPassword}
+			</text>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tip</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </writeFile>
+        <writeFile>
+            <path>${warFileDumpPath}\system.properties</path>
+            <text>
+LOGIN_ID_PREFIX_TO_SKIP = 0
+WORKORDER_ID_PREFIX_TO_SKIP = 0
 #Set authentication provider
 #set 'TRUE' to enable
 #set 'FALSE' to disable
@@ -689,10 +1011,20 @@ SAML_AUTHENTICATION = TRUE
 TIP_AUTHENTICATION = FALSE
 THIRD_PARTY_AUTHENTICATION = FALSE
 SAML_AUTHENTICATION = TRUE
-
 #Uncomment below line and enter URL if third party authentication is enabled
-#THIRD_PARTY_AUTHENTICATION_URL = http://example.com/
-</text>
+#THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
+saml.metadata.url = ${metadataUrl}
+#SMTP configuration for email notification
+SMTP_HOST = ${smtpHost}
+SMTP_PORT = ${smtpPort}
+SMTP_USERNAME = ${smtpUsername}
+SMTP_PASSWORD = ${smtpPassword}
+#SMPP configuration for text notification
+SMPP_HOST = ${smppHost}
+SMPP_PORT = ${smppPort}
+SMPP_USERNAME = ${smppUsername}
+SMPP_PASSWORD = ${smppPassword}
+			</text>
             <ruleList>
                 <ruleGroup>
                     <ruleList>
@@ -711,8 +1043,10 @@ SAML_AUTHENTICATION = TRUE
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${warFileDumpPath}\security.properties</path>
+            <path>${warFileDumpPath}\system.properties</path>
             <text>
+LOGIN_ID_PREFIX_TO_SKIP = 0
+WORKORDER_ID_PREFIX_TO_SKIP = 0
 #Set authentication provider
 #set 'TRUE' to enable
 #set 'FALSE' to disable
@@ -720,16 +1054,67 @@ SAML_AUTHENTICATION = TRUE
 TIP_AUTHENTICATION = FALSE
 THIRD_PARTY_AUTHENTICATION = TRUE
 SAML_AUTHENTICATION = FALSE
-
-#Uncomment below line and enter URL if third party authentication is enabled
 THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
-</text>
+saml.metadata.url = ${metadataUrl}
+#SMTP configuration for email notification
+SMTP_HOST = ${smtpHost}
+SMTP_PORT = ${smtpPort}
+SMTP_USERNAME = ${smtpUsername}
+SMTP_PASSWORD = ${smtpPassword}
+#SMPP configuration for text notification
+SMPP_HOST = ${smppHost}
+SMPP_PORT = ${smppPort}
+SMPP_USERNAME = ${smppUsername}
+SMPP_PASSWORD = ${smppPassword}
+			</text>
             <ruleList>
                 <ruleGroup>
                     <ruleList>
                         <compareValues>
                             <logic>equals</logic>
                             <value1>thirdparty</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </writeFile>
+        <writeFile>
+            <path>${warFileDumpPath}\system.properties</path>
+            <text>
+LOGIN_ID_PREFIX_TO_SKIP = 0
+WORKORDER_ID_PREFIX_TO_SKIP = 0
+#Set authentication provider
+#set 'TRUE' to enable
+#set 'FALSE' to disable
+#Use of only one authentication provider is allowed.
+TIP_AUTHENTICATION = TRUE
+THIRD_PARTY_AUTHENTICATION = FALSE
+SAML_AUTHENTICATION = FALSE
+#THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
+saml.metadata.url = ${metadataUrl}
+#SMTP configuration for email notification
+SMTP_HOST = ${smtpHost}
+SMTP_PORT = ${smtpPort}
+SMTP_USERNAME = ${smtpUsername}
+SMTP_PASSWORD = ${smtpPassword}
+#SMPP configuration for text notification
+SMPP_HOST = ${smppHost}
+SMPP_PORT = ${smppPort}
+SMPP_USERNAME = ${smppUsername}
+SMPP_PASSWORD = ${smppPassword}
+			</text>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tip</value1>
                             <value2>${authenticationProvider}</value2>
                         </compareValues>
                         <compareValues>
@@ -762,7 +1147,7 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
             </ruleList>
         </createDirectory>
         <deleteFile>
-            <path>${catalinaDir}\TipQAWebSQM.xml</path>
+            <path>${catalinaDir}\TipQAWeb.xml</path>
             <ruleList>
                 <ruleGroup>
                     <ruleEvaluationLogic>or</ruleEvaluationLogic>
@@ -817,10 +1202,10 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
             <text>${dbPassword}</text>
         </setInstallerVariableFromRegEx>
         <addTextToFile>
-            <file>${catalinaDir}\TipQAWebSQM.xml</file>
+            <file>${catalinaDir}\TipQAWeb.xml</file>
             <insertAt>beginning</insertAt>
             <text>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;Context docBase="${installdir}\TipQAWebSQM" path="/TipQAWebSQM"&gt;
+&lt;Context docBase="${installdir}\TipQAWeb" path="/TipQAWeb"&gt;
 	&lt;Resource name="jdbc/tipqa"
 		auth="Container"
 		factory="com.tiptech.tipqadatamodel.util.EncryptedDataSourceFactory"
@@ -861,10 +1246,10 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
             </ruleList>
         </addTextToFile>
         <addTextToFile>
-            <file>${catalinaDir}\TipQAWebSQM.xml</file>
+            <file>${catalinaDir}\TipQAWeb.xml</file>
             <insertAt>beginning</insertAt>
             <text>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;Context docBase="${installdir}\TipQAWebSQM" reloadable="true" path="/TipQAWebSQM"&gt;
+&lt;Context docBase="${installdir}\TipQAWeb" reloadable="true" path="/TipQAWeb"&gt;
 	&lt;Resource name="jdbc/tipqa"
 		auth="Container"
 		factory="com.tiptech.tipqadatamodel.util.EncryptedDataSourceFactory"
@@ -930,18 +1315,8 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
                 </compareValues>
             </ruleList>
         </deleteFile>
-        <deleteFile>
-            <path>${installdir}\security.properties.READ_ME.rtf</path>
-            <ruleList>
-                <compareValues>
-                    <logic>equals</logic>
-                    <value1>tip</value1>
-                    <value2>${authenticationProvider}</value2>
-                </compareValues>
-            </ruleList>
-        </deleteFile>
         <showInfo>
-            <text>The security.properties and instruction file has been placed in the ${installdir} folder.</text>
+            <text>The system.properties and instruction file has been placed in the ${installdir} folder.</text>
             <ruleList>
                 <ruleGroup>
                     <ruleList>
@@ -961,7 +1336,7 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
             </ruleList>
         </showInfo>
         <showInfo>
-            <text>The security.properties and instruction file has been placed in the ${tomcatDir}\TipQA folder.</text>
+            <text>The system.properties and instruction file has been placed in the ${tomcatDir}\TipQA folder.</text>
             <ruleList>
                 <compareValues>
                     <logic>equals</logic>
@@ -1134,7 +1509,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
         </substitute>
         <runProgram>
             <program>${tomcatDir}\bin\service.bat</program>
-            <programArguments>install TIPSQMAppServer</programArguments>
+            <programArguments>install TIPWEBAppServer</programArguments>
             <runAs>administrator</runAs>
             <ruleList>
                 <compareValues>
@@ -1147,10 +1522,10 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
         <startWindowsService>
             <delay>15000</delay>
             <displayName></displayName>
-            <serviceName>TIPSQMAppServer</serviceName>
+            <serviceName>TIPWEBAppServer</serviceName>
             <onErrorActionList>
                 <showWarning>
-                    <text>The TIPSQM windows service could not start.   Please verify the Java 8 installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
+                    <text>The TIPWEB windows service could not start.   Please verify the Java 8 installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
 
 Environment Variable JRE_HOME = ${env(JRE_HOME)}
 Environment Variable JAVA_HOME = ${env(JAVA_HOME)}
@@ -1173,7 +1548,7 @@ The installer found Java at = ${javaw_executable}</text>
             <actionList>
                 <copyFile>
                     <destination>${warFileDumpPath}\</destination>
-                    <origin>${installdir}\TipQAWebSQM.war</origin>
+                    <origin>${installdir}\TipQAWeb.war</origin>
                     <ruleList>
                         <compareValues>
                             <logic>equals</logic>
@@ -1184,7 +1559,7 @@ The installer found Java at = ${javaw_executable}</text>
                 </copyFile>
                 <copyFile>
                     <destination>${warFileAndInstructionDumpPath}\</destination>
-                    <origin>${installdir}\TipQAWebSQM.war</origin>
+                    <origin>${installdir}\TipQAWeb.war</origin>
                     <ruleList>
                         <ruleGroup>
                             <ruleEvaluationLogic>or</ruleEvaluationLogic>
@@ -1205,7 +1580,7 @@ The installer found Java at = ${javaw_executable}</text>
                 </copyFile>
                 <copyFile>
                     <destination>${warFileDumpPath}\</destination>
-                    <origin>${installdir}\security.properties.READ_ME.rtf</origin>
+                    <origin>${installdir}\system.properties.READ_ME.rtf</origin>
                     <ruleList>
                         <ruleGroup>
                             <ruleList>
@@ -1226,7 +1601,7 @@ The installer found Java at = ${javaw_executable}</text>
                 </copyFile>
                 <copyFile>
                     <destination>${warFileAndInstructionDumpPath}\</destination>
-                    <origin>${installdir}\security.properties.READ_ME.rtf</origin>
+                    <origin>${installdir}\system.properties.READ_ME.rtf</origin>
                     <ruleList>
                         <compareText>
                             <logic>equals</logic>
@@ -1270,11 +1645,43 @@ The installer found Java at = ${javaw_executable}</text>
                         </compareValues>
                     </ruleList>
                 </copyFile>
+                <copyFile>
+                    <destination>${warFileAndInstructionDumpPath}\</destination>
+                    <origin>${installdir}\TIPEncryptor.class</origin>
+                    <ruleList>
+                        <ruleGroup>
+                            <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                            <ruleList>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>wildfly</value1>
+                                    <value2>${autoInstall}</value2>
+                                </compareValues>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>weblogic</value1>
+                                    <value2>${autoInstall}</value2>
+                                </compareValues>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\TIPEncryptor.class</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
                 <deleteFile>
                     <path>${installDir}</path>
                 </deleteFile>
                 <showInfo>
-                    <text>The TipQAWebSQM.war file has been placed in the ${warFileDumpPath} folder.</text>
+                    <text>The TipQAWeb.war file has been placed in the ${warFileDumpPath} folder.</text>
                     <ruleList>
                         <compareValues>
                             <logic>equals</logic>
@@ -1284,7 +1691,7 @@ The installer found Java at = ${javaw_executable}</text>
                     </ruleList>
                 </showInfo>
                 <showInfo>
-                    <text>The TipQAWebSQM.war file and custom installation instructions have been placed in the ${warFileAndInstructionDumpPath} folder.</text>
+                    <text>The TipQAWeb.war file and custom installation instructions have been placed in the ${warFileAndInstructionDumpPath} folder.</text>
                     <ruleList>
                         <ruleGroup>
                             <ruleEvaluationLogic>or</ruleEvaluationLogic>
@@ -1324,22 +1731,22 @@ The installer found Java at = ${javaw_executable}</text>
     <preUninstallationActionList>
         <stopWindowsService>
             <delay>15000</delay>
-            <displayName>TIPSQMAppServer</displayName>
-            <serviceName>TIPSQMAppServer</serviceName>
+            <displayName>TIPWEBAppServer</displayName>
+            <serviceName>TIPWEBAppServer</serviceName>
             <ruleList>
                 <windowsServiceTest>
                     <condition>exists</condition>
-                    <service>TIPSQMAppServer</service>
+                    <service>TIPWEBAppServer</service>
                 </windowsServiceTest>
             </ruleList>
         </stopWindowsService>
         <deleteWindowsService>
-            <displayName>TIPSQMAppServer</displayName>
-            <serviceName>TIPSQMAppServer</serviceName>
+            <displayName>TIPWEBAppServer</displayName>
+            <serviceName>TIPWEBAppServer</serviceName>
             <ruleList>
                 <windowsServiceTest>
                     <condition>exists</condition>
-                    <service>TIPSQMAppServer</service>
+                    <service>TIPWEBAppServer</service>
                 </windowsServiceTest>
             </ruleList>
         </deleteWindowsService>
@@ -1349,16 +1756,16 @@ The installer found Java at = ${javaw_executable}</text>
             <path>${catalinaDir}\TIPEncryptor.class</path>
         </deleteFile>
         <deleteFile>
-            <path>${catalinaDir}\TipQAWebSQM.xml</path>
+            <path>${catalinaDir}\TipQAWeb.xml</path>
         </deleteFile>
         <deleteFile>
-            <path>${tomcatDir}\webapps\TipQAWebSQM</path>
+            <path>${tomcatDir}\webapps\TipQAWeb</path>
         </deleteFile>
         <deleteFile>
-            <path>${tomcatDir}\TipQA\security.properties.READ_ME.rtf</path>
+            <path>${tomcatDir}\TipQA\system.properties.READ_ME.rtf</path>
         </deleteFile>
         <deleteFile>
-            <path>${tomcatDir}\TipQA\security.properties</path>
+            <path>${tomcatDir}\TipQA\system.properties</path>
         </deleteFile>
         <deleteFile>
             <path>${installDir}</path>
@@ -1376,9 +1783,9 @@ The installer found Java at = ${javaw_executable}</text>
     <windowsUninstallerExecutableIcon>sm_installation_root/icon/TIPQA.ico</windowsUninstallerExecutableIcon>
     <finalPageActionList>
         <showText>
-            <progressText>How to Launch TIPSQM</progressText>
-            <text>TIPSQM has been installed.  To start TIPSQM on this computer use this URL:  https://localhost:${sslPort}/TipQAWebSQM/sqm/home.html</text>
-            <title>Run TIPSQM</title>
+            <progressText>How to Launch TIPWEB</progressText>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/views/home.html or https://localhost:${sslPort}/TipQAWeb/sfe/home.html</text>
+            <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -1392,9 +1799,9 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPSQM</progressText>
-            <text>TIPQA Web has been installed.  To start TIPQA Web on this computer use this URL:  https://localhost/TipQAWebSQM/sqm/home.html</text>
-            <title>Run TIPSQM</title>
+            <progressText>How to Launch TIPWEB</progressText>
+            <text>TIPQA Web has been installed.  To start TIPWEB on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html</text>
+            <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -1407,9 +1814,9 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPSQM</progressText>
-            <text>TIPSQM has been installed.  To start TIPSQM on this computer use this URL:  http://localhost/TipQAWebSQM/sqm/home.html</text>
-            <title>Run TIPSQM</title>
+            <progressText>How to Launch TIPWEB</progressText>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost/TipQAWeb/views/home.html or http://localhost/TipQAWeb/sfe/home.html</text>
+            <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -1422,9 +1829,9 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPSQM</progressText>
-            <text>TIPSQM has been installed.  To start TIPSQM on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWebSQM/sqm/home.html</text>
-            <title>Run TIPSQM</title>
+            <progressText>How to Launch TIPWEB</progressText>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html</text>
+            <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -1507,7 +1914,7 @@ The installer found Java at = ${javaw_executable}</text>
             <name>warFileAndInstructionDumpPath</name>
             <title>Select a folder</title>
             <description></description>
-            <explanation>Choose a folder to save the WAR file and TIPSQM installation instruction for existing web server</explanation>
+            <explanation>Choose a folder to save the WAR file and TIPWEB installation instruction for existing web server</explanation>
             <value></value>
             <default>${windows_folder_desktopdirectory}</default>
             <allowEmptyValue>0</allowEmptyValue>
@@ -1725,7 +2132,7 @@ The installer found Java at = ${javaw_executable}</text>
                     <name>sslKeyStorePath</name>
                     <title>Certification Key Store</title>
                     <description>Location of the Certification Key Store</description>
-                    <explanation>The Key Store is used by Tomcat to setup SSL (HTTPS) Certificates for TIPSQM</explanation>
+                    <explanation>The Key Store is used by Tomcat to setup SSL (HTTPS) Certificates for TIPWEB</explanation>
                     <value></value>
                     <default></default>
                     <allowEmptyValue>0</allowEmptyValue>
@@ -1895,6 +2302,172 @@ The installer found Java at = ${javaw_executable}</text>
                 </compareValues>
             </ruleList>
         </stringParameter>
+        <stringParameter>
+            <name>metadataUrl</name>
+            <title>Enter Saml Metadata URL</title>
+            <description></description>
+            <explanation>Example: http://youridp.com/saml/metadata</explanation>
+            <value></value>
+            <default></default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <insertAfter>authenticationProvider</insertAfter>
+            <width>40</width>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>saml</value1>
+                    <value2>${authenticationProvider}</value2>
+                </compareValues>
+            </ruleList>
+        </stringParameter>
+        <parameterGroup>
+            <name>smtpConfig</name>
+            <title>SMTP Configuration</title>
+            <explanation>Please enter the following details if you want to use email notification.</explanation>
+            <value></value>
+            <default></default>
+            <parameterList>
+                <stringParameter>
+                    <name>smtpHost</name>
+                    <description>SMTP Host</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+                <stringParameter>
+                    <name>smtpPort</name>
+                    <description>SMTP Port</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+                <stringParameter>
+                    <name>smtpUsername</name>
+                    <description>SMTP Username</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+                <passwordParameter>
+                    <name>smtpPassword</name>
+                    <description>SMTP Password</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <askForConfirmation>0</askForConfirmation>
+                    <descriptionRetype></descriptionRetype>
+                    <width>20</width>
+                </passwordParameter>
+            </parameterList>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tip</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>saml</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>thirdparty</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </parameterGroup>
+        <parameterGroup>
+            <name>smppConfig</name>
+            <title>SMPP Configuration</title>
+            <explanation>Please enter the following details if you want to use text message notification.</explanation>
+            <value></value>
+            <default></default>
+            <parameterList>
+                <stringParameter>
+                    <name>smppHost</name>
+                    <description>SMPP Host</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+                <stringParameter>
+                    <name>smppPort</name>
+                    <description>SMPP Port</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+                <stringParameter>
+                    <name>smppUsername</name>
+                    <description>SMPP Username</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+                <passwordParameter>
+                    <name>smppPassword</name>
+                    <description>SMPP Password</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <askForConfirmation>0</askForConfirmation>
+                    <descriptionRetype></descriptionRetype>
+                    <width>20</width>
+                </passwordParameter>
+            </parameterList>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tip</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>saml</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>thirdparty</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </parameterGroup>
     </parameterList>
 </project>
 

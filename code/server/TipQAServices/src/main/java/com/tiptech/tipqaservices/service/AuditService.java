@@ -463,7 +463,7 @@ public class AuditService {
                 }
             }
         }else{
-            req.setMessage(PropertyUtil.getString("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK"));
+            req.setMessage(PropertyUtil.getString("AM_TYPE_CAN_NOT_BE_LEFT_BLANK"));
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } 
         
