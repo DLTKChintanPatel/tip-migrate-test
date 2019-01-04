@@ -1,4 +1,4 @@
-// LINT_TAG F2506C863F4CA7CFD83AB84390D63A63F87189AA8BAE7810C50CB45B446306B8
+// LINT_TAG 3B766F524011F7F8A0B561A086808010C00C702AF919244214BDA7CBF4530C65
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2320,6 +2320,28 @@ public class NonconformanceService {
 //                            return aRequest;
 //                        }
 //                    }
+
+                    //Save childNcsn in ncLine/ncLineD items on creation of child NC
+                    if(req.isCreateFromDiscrepancy()){
+                        Ncline ncLine = nonconformanceDAO.getNcline(req.getParentNcsn(), req.getParentNcLetter(), req.getBusinessUnit());
+                        if(ncLine != null){
+                            Ncline updatesNcline = new Ncline();
+                            BeanUtils.copyProperties(ncLine, updatesNcline,PropertyHelper.getNullPropertyNames(ncLine));
+                            updatesNcline.setChildDocNcsn(req.getParentNcsn());
+                            updatesNcline.setRevision(ncLine.getRevision() + 1);
+                            nonconformanceDAO.updateNcLine(updatesNcline, updatesNcline.getNcDesc(), updatesNcline.getNcInvestigation());
+                        }
+                    }else if(req.isCreateFromDisposition()){
+                        NclineD oldNclineD = nonconformanceDAO.getNclineD(req.getParentNcsn(), req.getBusinessUnit(), req.getParentNcLetter(), req.getParentLineNumber());
+                        if(oldNclineD != null){
+                            NclineD updatesNclineD = new NclineD();
+                            BeanUtils.copyProperties(oldNclineD, updatesNclineD,PropertyHelper.getNullPropertyNames(oldNclineD));
+                            updatesNclineD.setChildDocNcsn(req.getParentNcsn());
+                            updatesNclineD.setRevision(updatesNclineD.getRevision() + 1);
+                            nonconformanceDAO.updateNcLineD(updatesNclineD);
+                        }
+                    }
+                    
                     ncRecord.setNcDateCreat(dateUtils.getCurrentDBDate());
 
                     nonconformanceDAO.saveNonconformance(ncRecord);
