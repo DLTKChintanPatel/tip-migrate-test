@@ -1,4 +1,4 @@
-// LINT_TAG 9F68FD2867BD1A5C0BE8ADF96C6588DF6401C0909EBBCC3901B48BBE6B4F7B97
+// LINT_TAG 6248A58710E915958C52B7E2942708C73DD86BF3E17C96A78CAFA090F32DEE40
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1338,8 +1338,8 @@ class AppController extends ComponentController {
         }
     }
 
-    navigateTo(stateUri) {
-        this.$state.go( stateUri );
+    navigateTo(stateUri, accessType) {
+        this.$state.go( stateUri, { accessType: accessType } );
     }
 
     updateOpenItems(clickedItem) {
@@ -1348,7 +1348,8 @@ class AppController extends ComponentController {
             id: clickedItem.url,    //Unchangeable
             url: clickedItem.url,   //It changes when we go to different tab in same screen
             name: clickedItem.name,
-            imageUri: angular.copy(this.clickedItemIconUri)
+            imageUri: angular.copy(this.clickedItemIconUri),
+            accessType: clickedItem.accessType
         }
         let isAlreadyExist = this.openItemsArray.find( x => x.id === clickedItem.url );
         if( !isAlreadyExist ) {
