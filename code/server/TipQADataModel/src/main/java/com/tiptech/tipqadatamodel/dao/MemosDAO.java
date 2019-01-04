@@ -1,4 +1,4 @@
-// LINT_TAG C020D2B4C7583B85C5C6B38684D37BD27A50E6232E38A776A69FEDA002999AFC
+// LINT_TAG 99591E02DCFFBAA04A04699722CF45300E507EEE1041B829FD2C37CFBA3193E5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -149,6 +149,20 @@ public class MemosDAO extends BaseDAO {
         query.setParameter("MTSN", mtsn);
 
         query.executeUpdate();
+    }
+    
+    public int deleteHardMemo(Session session, String moduleType, String businessUnit, long mtsn) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("DELETE FROM ").append(moduleType).append("_MEMO_TEXT  \n");
+        sql.append("WHERE MTSN = :mtsn \n");
+        sql.append("AND BUSINESS_UNIT = :bu ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("mtsn", mtsn);
+        query.setParameter("bu", businessUnit);
+
+        int cnt = query.executeUpdate();
+        return cnt;
     }
 
     @Transactional

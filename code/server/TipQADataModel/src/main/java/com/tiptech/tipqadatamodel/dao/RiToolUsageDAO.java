@@ -1,4 +1,4 @@
-// LINT_TAG 1F2B47F5BFAFAEA224D5CC971A14820132598BA96203826EB67005FEBFEC376C
+// LINT_TAG 68072962978AEF001C09D7D05EC868917A12472B171F303E3C3874496042C559
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
@@ -132,5 +132,34 @@ public class RiToolUsageDAO extends BaseDAO {
             }
         }
     }
+    
+    public int deleteHardRiResultToolUsage(Session session, Long risn, String businessUnit ) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("DELETE FROM RI_RESULT_TOOL_USAGE \n");
+        sql.append("WHERE RISN = :rn \n");
+        sql.append("AND BUSINESS_UNIT = :bu ");
 
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("rn", risn);
+        query.setParameter("bu", businessUnit);
+
+        int cnt = query.executeUpdate();
+
+        return cnt;
+    }
+
+    public int deleteHardRiResultToolUsageHist(Session session, Long risn, String businessUnit ) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("DELETE FROM RI_RESULT_TOOL_USAGE_HIST \n");
+        sql.append("WHERE RISN = :rn \n");
+        sql.append("AND BUSINESS_UNIT = :bu ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("rn", risn);
+        query.setParameter("bu", businessUnit);
+
+        int cnt = query.executeUpdate();
+
+        return cnt;
+    }
 }
