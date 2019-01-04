@@ -1,4 +1,4 @@
-// LINT_TAG DE377EC80EC6F6EBDC3D9ED19548946088F44D542BA0F7FEFF1B8CC2EDF418F3
+// LINT_TAG E640404EF6BE0B0FEDD6016F54E90FB5D4CC1EB2D5DF3FF88174E75D12F2B5E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5161,6 +5161,14 @@ class DataService {
 
     riReverseRiRecord(params) {
         return this.doPut('ri/reverseRiRecord', params);
+    }
+
+    getRiDefaultCriteria(params) {
+        return this.doPut('ri/getDefaultCriteria', params);
+    }
+
+    updateRiDefaultCriteriaRecord(params) {
+        return this.doPut('ri/updateRiDefaultCriteria', params);
     }
 
     static factory($q, $http, restService) {
