@@ -581,7 +581,7 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GtTstStationDAO gtTstStationDAO;
-    
+
     @Autowired
     private GtStdUsedDAO gtStdUsedDAO;
     
@@ -3198,7 +3198,7 @@ public class CommonCodeMaintService {
             response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
 
         } else {
-            
+
             response.setBusinessUnit(gtMaster.getBusinessUnit());
             response.setCommRefNum(gtMaster.getCommRefNum());
             response.setCalIntOrExt(gtMaster.getCalIntOrExt());
@@ -3427,7 +3427,8 @@ public class CommonCodeMaintService {
         return responseList;
 
     }
-         public GtStdUsedResponeListDTO getGtStdUsed(GtStdUsedRequestDTO req) {
+
+    public GtStdUsedResponeListDTO getGtStdUsed(GtStdUsedRequestDTO req) {
         GtStdUsedResponeListDTO responseList = new GtStdUsedResponeListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtStdUsed> gtStdUsed = gtStdUsedDAO.getGtStdUsed(businessUnits, req);
@@ -3546,14 +3547,25 @@ public class CommonCodeMaintService {
 
     }
 
-       public GtVendUseResponseListDTO getVendUse(GtVendUseRequestDTO req) {
+   public GtCommCritResponseDTO deleteGtCommCrit(GtCommCritRequestDTO req) {
+        GtCommCritResponseDTO response = new GtCommCritResponseDTO();
+        List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GtCommCrit gtCommCrit = null;
+        gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnit);
+        if (gtCommCrit == null) {
+            response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
+        }
+        gtCommCritDAO.deleteCommonCalibration(gtCommCrit);
+        PropertyHelper.copyProperties(req, response);
+        return response;
+    }
+    public GtVendUseResponseListDTO getVendUse(GtVendUseRequestDTO req) {
         GtVendUseResponseListDTO response = new GtVendUseResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtVendUse> venduse = gtVendUseDAO.getVendUse(businessUnits, req);
         List<GtVendUseResponseDTO> venduseList = new ArrayList<GtVendUseResponseDTO>();
         for (GtVendUse vu : venduse) {
             GtVendUseResponseDTO gtVendUseResponseDTO = new GtVendUseResponseDTO();
-
             PropertyHelper.copyProperties(vu, gtVendUseResponseDTO);
 
             venduseList.add(gtVendUseResponseDTO);

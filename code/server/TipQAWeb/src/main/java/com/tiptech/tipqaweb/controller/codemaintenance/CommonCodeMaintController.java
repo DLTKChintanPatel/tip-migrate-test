@@ -1301,7 +1301,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/deleteAssetStatusQueryScreen", method = RequestMethod.PUT)
     public AssetStatusResponseDTO deleteAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO request) {
         AssetStatusResponseDTO response = null;
@@ -1360,7 +1360,6 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    
     @RequestMapping(value = "/cm/assetCriticality", method = RequestMethod.PUT)
     public GtToolCriticalityResponseListDTO getAssetCriticalityCode(@RequestBody GtToolCriticalityRequestDTO req) {
         GtToolCriticalityResponseListDTO response = null;
@@ -1412,8 +1411,7 @@ public class CommonCodeMaintController {
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getAssetCategory(req);
-                
-                
+
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -1495,9 +1493,10 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/getStockRoomLocation", method = RequestMethod.PUT)
     public GtLocationResponseListDTO getStockRoomLocation(@RequestBody GtLocationRequestDTO req) {
-         GtLocationResponseListDTO response = null;
+        GtLocationResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getStockRoomLocation(req);
@@ -1510,8 +1509,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/saveOrUpdateStockRoomLocation", method = RequestMethod.PUT)
-    public GtLocationResponseDTO  saveOrUpdateStockRoomLocation(@RequestBody GtLocationRequestDTO request) {
+    public GtLocationResponseDTO saveOrUpdateStockRoomLocation(@RequestBody GtLocationRequestDTO request) {
         GtLocationResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateStockRoomLocation(request);
@@ -1523,24 +1523,24 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/deleteStockRoomLocation", method = RequestMethod.PUT)
-    public  GtLocationResponseDTO deleteStockRoomLocation(@RequestBody GtLocationRequestDTO request) {
-         GtLocationResponseDTO response = null;
+    public GtLocationResponseDTO deleteStockRoomLocation(@RequestBody GtLocationRequestDTO request) {
+        GtLocationResponseDTO response = null;
         try {
             response = commonCodeMaintService.deleteStockRoomLocation(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new  GtLocationResponseDTO();
+            response = new GtLocationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/getAssetClassification", method = RequestMethod.PUT)
     public GtToolClassResponseListDTO getAssetClassification(@RequestBody GtToolClassRequestDTO req) {
-         GtToolClassResponseListDTO response = null;
+        GtToolClassResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getAssetClassification(req);
@@ -1553,8 +1553,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/saveOrUpdateAssetClassification", method = RequestMethod.PUT)
-    public GtToolClassResponseDTO  saveOrUpdateAssetClassification(@RequestBody GtToolClassRequestDTO request) {
+    public GtToolClassResponseDTO saveOrUpdateAssetClassification(@RequestBody GtToolClassRequestDTO request) {
         GtToolClassResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateAssetClassification(request);
@@ -1566,24 +1567,24 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/deleteAssetClassification", method = RequestMethod.PUT)
-    public  GtToolClassResponseDTO deleteAssetClassification(@RequestBody GtToolClassRequestDTO request) {
-         GtToolClassResponseDTO response = null;
+    public GtToolClassResponseDTO deleteAssetClassification(@RequestBody GtToolClassRequestDTO request) {
+        GtToolClassResponseDTO response = null;
         try {
             response = commonCodeMaintService.deleteAssetClassification(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new  GtToolClassResponseDTO();
+            response = new GtToolClassResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/getRepair", method = RequestMethod.PUT)
     public GtRepairCdResponseListDTO getRepair(@RequestBody GtRepairCdRequestDTO req) {
-         GtRepairCdResponseListDTO response = null;
+        GtRepairCdResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getRepair(req);
@@ -1596,8 +1597,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/saveOrUpdateRepair", method = RequestMethod.PUT)
-    public GtRepairCdResponseDTO  saveOrUpdateRepair(@RequestBody GtRepairCdRequestDTO request) {
+    public GtRepairCdResponseDTO saveOrUpdateRepair(@RequestBody GtRepairCdRequestDTO request) {
         GtRepairCdResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateRepair(request);
@@ -1609,24 +1611,24 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/deleteRepair", method = RequestMethod.PUT)
-    public  GtRepairCdResponseDTO deleteRepair(@RequestBody GtRepairCdRequestDTO request) {
-         GtRepairCdResponseDTO response = null;
+    public GtRepairCdResponseDTO deleteRepair(@RequestBody GtRepairCdRequestDTO request) {
+        GtRepairCdResponseDTO response = null;
         try {
             response = commonCodeMaintService.deleteRepair(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new  GtRepairCdResponseDTO();
+            response = new GtRepairCdResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/getProcedureCode", method = RequestMethod.PUT)
     public GtCommCodeReponseListDTO getProcedureCode(@RequestBody GtCommCodeRequestDTO req) {
-         GtCommCodeReponseListDTO response = null;
+        GtCommCodeReponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getProcedureCode(req);
@@ -1639,8 +1641,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/saveOrUpdateProcedureCode", method = RequestMethod.PUT)
-    public GtCommCodeReponseDTO  saveOrUpdateProcedureCode(@RequestBody GtCommCodeRequestDTO request) {
+    public GtCommCodeReponseDTO saveOrUpdateProcedureCode(@RequestBody GtCommCodeRequestDTO request) {
         GtCommCodeReponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateProcedureCode(request);
@@ -1652,24 +1655,24 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/deleteProcedureCode", method = RequestMethod.PUT)
-    public  GtCommCodeReponseDTO deleteProcedureCode(@RequestBody GtCommCodeRequestDTO request) {
-         GtCommCodeReponseDTO response = null;
+    public GtCommCodeReponseDTO deleteProcedureCode(@RequestBody GtCommCodeRequestDTO request) {
+        GtCommCodeReponseDTO response = null;
         try {
             response = commonCodeMaintService.deleteProcedureCode(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new  GtCommCodeReponseDTO();
+            response = new GtCommCodeReponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
-   @RequestMapping(value = "/cm/getIntervalType", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "/cm/getIntervalType", method = RequestMethod.PUT)
     public GtIntervalResponseListDTO getIntervalType(@RequestBody GtIntervalRequestDTO req) {
-         GtIntervalResponseListDTO response = null;
+        GtIntervalResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getIntervalType(req);
@@ -1682,8 +1685,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/saveOrUpdateIntervalType", method = RequestMethod.PUT)
-    public GtIntervalResponseDTO  saveOrUpdateIntervalType(@RequestBody GtIntervalRequestDTO request) {
+    public GtIntervalResponseDTO saveOrUpdateIntervalType(@RequestBody GtIntervalRequestDTO request) {
         GtIntervalResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateIntervalType(request);
@@ -1695,24 +1699,24 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/deleteIntervalType", method = RequestMethod.PUT)
-    public  GtIntervalResponseDTO deleteIntervalType(@RequestBody GtIntervalRequestDTO request) {
-         GtIntervalResponseDTO response = null;
+    public GtIntervalResponseDTO deleteIntervalType(@RequestBody GtIntervalRequestDTO request) {
+        GtIntervalResponseDTO response = null;
         try {
             response = commonCodeMaintService.deleteIntervalType(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new  GtIntervalResponseDTO();
+            response = new GtIntervalResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/getFederalSupplyClassification", method = RequestMethod.PUT)
     public GtFedSupplyClassResponseListDTO getFederalSupplyClassification(@RequestBody GtFedSupplyClassRequestDTO req) {
-         GtFedSupplyClassResponseListDTO response = null;
+        GtFedSupplyClassResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getFederalSupplyClassification(req);
@@ -1725,8 +1729,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/saveOrUpdateFederalSupplyClassification", method = RequestMethod.PUT)
-    public GtFedSupplyClassResponseDTO  saveOrUpdateFederalSupplyClassification(@RequestBody GtFedSupplyClassRequestDTO request) {
+    public GtFedSupplyClassResponseDTO saveOrUpdateFederalSupplyClassification(@RequestBody GtFedSupplyClassRequestDTO request) {
         GtFedSupplyClassResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateFederalSupplyClassification(request);
@@ -1738,24 +1743,24 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/deleteFederalSupplyClassification", method = RequestMethod.PUT)
-    public  GtFedSupplyClassResponseDTO deleteFederalSupplyClassification(@RequestBody GtFedSupplyClassRequestDTO request) {
-         GtFedSupplyClassResponseDTO response = null;
+    public GtFedSupplyClassResponseDTO deleteFederalSupplyClassification(@RequestBody GtFedSupplyClassRequestDTO request) {
+        GtFedSupplyClassResponseDTO response = null;
         try {
             response = commonCodeMaintService.deleteFederalSupplyClassification(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new  GtFedSupplyClassResponseDTO();
+            response = new GtFedSupplyClassResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/getFederalSupplyCode", method = RequestMethod.PUT)
     public GtFedSupplyCodeResponseListDTO getFederalSupplyCode(@RequestBody GtFedSupplyCodeRequestDTO req) {
-         GtFedSupplyCodeResponseListDTO response = null;
+        GtFedSupplyCodeResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getFederalSupplyCode(req);
@@ -1768,8 +1773,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/saveOrUpdateFederalSupplyCode", method = RequestMethod.PUT)
-    public GtFedSupplyCodeResponseDTO  saveOrUpdateFederalSupplyCode(@RequestBody GtFedSupplyCodeRequestDTO request) {
+    public GtFedSupplyCodeResponseDTO saveOrUpdateFederalSupplyCode(@RequestBody GtFedSupplyCodeRequestDTO request) {
         GtFedSupplyCodeResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateFederalSupplyCode(request);
@@ -1781,24 +1787,24 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/deleteFederalSupplyCode", method = RequestMethod.PUT)
-    public  GtFedSupplyCodeResponseDTO deleteFederalSupplyCode(@RequestBody GtFedSupplyCodeRequestDTO request) {
-         GtFedSupplyCodeResponseDTO response = null;
+    public GtFedSupplyCodeResponseDTO deleteFederalSupplyCode(@RequestBody GtFedSupplyCodeRequestDTO request) {
+        GtFedSupplyCodeResponseDTO response = null;
         try {
             response = commonCodeMaintService.deleteFederalSupplyCode(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new  GtFedSupplyCodeResponseDTO();
+            response = new GtFedSupplyCodeResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/getIndustrialSecurityClassification", method = RequestMethod.PUT)
     public GtIndustrialSecClassResponseListDTO getIndustrialSecurityClassification(@RequestBody GtIndustrialSecClassRequestDTO req) {
-         GtIndustrialSecClassResponseListDTO response = null;
+        GtIndustrialSecClassResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getIndustrialSecurityClassification(req);
@@ -1811,8 +1817,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/saveOrUpdateIndustrialSecurityClassification", method = RequestMethod.PUT)
-    public GtIndustrialSecClassResponseDTO  saveOrUpdateIndustrialSecurityClassification(@RequestBody GtIndustrialSecClassRequestDTO request) {
+    public GtIndustrialSecClassResponseDTO saveOrUpdateIndustrialSecurityClassification(@RequestBody GtIndustrialSecClassRequestDTO request) {
         GtIndustrialSecClassResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateIndustrialSecurityClassification(request);
@@ -1824,24 +1831,24 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/deleteIndustrialSecurityClassification", method = RequestMethod.PUT)
-    public  GtIndustrialSecClassResponseDTO deleteIndustrialSecurityClassification(@RequestBody GtIndustrialSecClassRequestDTO request) {
-         GtIndustrialSecClassResponseDTO response = null;
+    public GtIndustrialSecClassResponseDTO deleteIndustrialSecurityClassification(@RequestBody GtIndustrialSecClassRequestDTO request) {
+        GtIndustrialSecClassResponseDTO response = null;
         try {
             response = commonCodeMaintService.deleteIndustrialSecurityClassification(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new  GtIndustrialSecClassResponseDTO();
+            response = new GtIndustrialSecClassResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/getCommonCalibration", method = RequestMethod.PUT)
     public GtCommCritResponseDTO getCommonCalibration(@RequestBody GtCommCritRequestDTO req) {
-         GtCommCritResponseDTO response = null;
+        GtCommCritResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getCommonCalibration(req);
@@ -1854,8 +1861,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/saveOrUpdateCommonCalibration", method = RequestMethod.PUT)
-    public GtCommCritResponseDTO  saveOrUpdateCommonCalibration(@RequestBody GtCommCritRequestDTO request) {
+    public GtCommCritResponseDTO saveOrUpdateCommonCalibration(@RequestBody GtCommCritRequestDTO request) {
         GtCommCritResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateCommonCalibration(request);
@@ -1870,9 +1878,9 @@ public class CommonCodeMaintController {
 
     @RequestMapping(value = "/cm/getCommonRelation", method = RequestMethod.PUT)
     public GtCommToCritResponseListDTO getCommonRelation(@RequestBody GtCommToCritRequestDTO req) {
-           GtCommToCritResponseListDTO response = null;
+        GtCommToCritResponseListDTO response = null;
         try {
-           if (req != null && req.validate()) {
+            if (req != null && req.validate()) {
                 response = commonCodeMaintService.getCommonRelation(req);
             }
         } catch (Exception e) {
@@ -1883,7 +1891,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-   
+
     /*@RequestMapping(value = "/cm/saveOrUpdateCommonRelation", method = RequestMethod.PUT)
     public GtCommToCritResponseDTO  saveOrUpdateCommonRelation(@RequestBody GtCommToCritRequestDTO request) {
         GtCommToCritResponseDTO response = null;
@@ -1897,10 +1905,10 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    */
+     */
     @RequestMapping(value = "/cm/getSpecificCalibration", method = RequestMethod.PUT)
     public GtCalCriteriaSpecificCalibrationResponseDTO getSpecificCalibration(@RequestBody GtCalCriteriaSpecificCalibrationRequestDTO req) {
-         GtCalCriteriaSpecificCalibrationResponseDTO response = null;
+        GtCalCriteriaSpecificCalibrationResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getSpecificCalibration(req);
@@ -1913,63 +1921,68 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/saveOrUpdateSpecificCalibration", method = RequestMethod.PUT)
-    public GtCalCriteriaSpecificCalibrationResponseDTO  saveOrUpdateSpecificCalibration(@RequestBody GtCalCriteriaSpecificCalibrationRequestDTO request) {
-       GtCalCriteriaSpecificCalibrationResponseDTO  response = null;
+    public GtCalCriteriaSpecificCalibrationResponseDTO saveOrUpdateSpecificCalibration(@RequestBody GtCalCriteriaSpecificCalibrationRequestDTO request) {
+        GtCalCriteriaSpecificCalibrationResponseDTO response = null;
         try {
-           response = commonCodeMaintService.saveorUpdateSpecificCalibration(request);
+            response = commonCodeMaintService.saveorUpdateSpecificCalibration(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-          response = new GtCalCriteriaSpecificCalibrationResponseDTO ();
+            response = new GtCalCriteriaSpecificCalibrationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/getProgramToLogin", method = RequestMethod.PUT)
-    public GtProgramToLoginResponseListDTO getProgramToLogin(@RequestBody GtProgramToLoginRequestDTO req){
+    public GtProgramToLoginResponseListDTO getProgramToLogin(@RequestBody GtProgramToLoginRequestDTO req) {
         GtProgramToLoginResponseListDTO responseDTO = null;
-        try{
+        try {
             if (req != null && req.validate()) {
-            responseDTO = commonCodeMaintService.getProgramToLogin(req);
-            }  
-        }catch(Exception e){
+                responseDTO = commonCodeMaintService.getProgramToLogin(req);
+            }
+        } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             responseDTO.setMessage(e.getMessage());
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            
+
         }
-        
+
         return responseDTO;
-        
+
     }
+
     @RequestMapping(value = "/cm/saveorUpdateProgramToLoginRelation", method = RequestMethod.PUT)
-    public GtProgramToLoginResponseListDTO saveorUpdateProgramToLoginRelation(@RequestBody GtProgramToLoginRequestListDTO req){
+    public GtProgramToLoginResponseListDTO saveorUpdateProgramToLoginRelation(@RequestBody GtProgramToLoginRequestListDTO req) {
         GtProgramToLoginResponseListDTO response = null;
-        try{
-            response =commonCodeMaintService.saveOrUpdateProgramToLogin(req);
-        }catch(Exception e){
+        try {
+            response = commonCodeMaintService.saveOrUpdateProgramToLogin(req);
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             //response = new GProjectProgramRelResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-             }
-                
-        return response ;
+        }
+
+        return response;
     }
-     @RequestMapping(value = "/cm/saveOrUpdateProceduretoCommonRelation", method = RequestMethod.PUT)
-    public GtCommToCritResponseListDTO saveOrUpdateProceduretoCommonRelation(@RequestBody GtCommToCritRequestListDTO req){
+
+    @RequestMapping(value = "/cm/saveOrUpdateProceduretoCommonRelation", method = RequestMethod.PUT)
+    public GtCommToCritResponseListDTO saveOrUpdateProceduretoCommonRelation(@RequestBody GtCommToCritRequestListDTO req) {
         GtCommToCritResponseListDTO response = null;
-        try{
-          response =   commonCodeMaintService.saveAndUpdateProceduretoCommonRelation(req);
-        }catch(Exception e){
+        try {
+            response = commonCodeMaintService.saveAndUpdateProceduretoCommonRelation(req);
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
         return response;
-        
+
     }
+
     @RequestMapping(value = "/cm/getToolFamilyList", method = RequestMethod.PUT)
     public GtToolFamilyResponseListDTO getGtToolFamily(@RequestBody GtToolFamilyRequestDTO req) {
         GtToolFamilyResponseListDTO response = null;
@@ -2003,21 +2016,22 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/deleteGtToolFamily", method = RequestMethod.PUT)
-    public  GtToolFamilyResponseDTO deleteGtToolFamily(@RequestBody GtToolFamilyRequestDTO request) {
-         GtToolFamilyResponseDTO response = null;
+    public GtToolFamilyResponseDTO deleteGtToolFamily(@RequestBody GtToolFamilyRequestDTO request) {
+        GtToolFamilyResponseDTO response = null;
         try {
             response = commonCodeMaintService.deleteGtToolFamily(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new  GtToolFamilyResponseDTO();
+            response = new GtToolFamilyResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-@RequestMapping(value = "/cm/getGtType", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "/cm/getGtType", method = RequestMethod.PUT)
     public GtTypeResponseDTO getGtType(@RequestBody GtTypeRequestDTO req) {
         GtTypeResponseDTO response = null;
         try {
@@ -2033,7 +2047,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/getGtTypeHist", method = RequestMethod.PUT)
     public GtTypeResponseDTO getGtTypeHist(@RequestBody GtTypeRequestDTO req) {
         GtTypeResponseDTO response = null;
@@ -2050,7 +2064,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
- @RequestMapping(value = "/cm/getSpecificCalibrationHist", method = RequestMethod.PUT) public GtCalCriteriahstResponseListDTO getGtCalCriteriahst(@RequestBody GtCalCriteriahstRequestDTO req) {
+
+    @RequestMapping(value = "/cm/getSpecificCalibrationHist", method = RequestMethod.PUT)
+    public GtCalCriteriahstResponseListDTO getGtCalCriteriahst(@RequestBody GtCalCriteriahstRequestDTO req) {
         GtCalCriteriahstResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -2064,10 +2080,10 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
-        @RequestMapping(value = "/cm/saveOrUpdateGtCalCriteriahst", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "/cm/saveOrUpdateGtCalCriteriahst", method = RequestMethod.PUT)
     public GtCalCriteriahstResponseDTO saveorUpdateGtCalCriteriahst(@RequestBody GtCalCriteriahstRequestDTO req) {
-            GtCalCriteriahstResponseDTO response = null;
+        GtCalCriteriahstResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveorUpdateGtCalCriteriahst(req);
         } catch (Exception e) {
@@ -2078,6 +2094,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/updateSaveGtType", method = RequestMethod.PUT)
     public GtTypeResponseDTO saveOrUpdateGtType(@RequestBody GtTypeRequestDTO request) {
         GtTypeResponseDTO response = null;
@@ -2097,7 +2114,7 @@ public class CommonCodeMaintController {
 
     @RequestMapping(value = "/cm/getCommonCalibrationHist", method = RequestMethod.PUT)
     public GtCommCritHistResponseListDTO getCommonCalibrationHist(@RequestBody GtCommCritHistRequestDTO req) {
-         GtCommCritHistResponseListDTO response = null;
+        GtCommCritHistResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getCommonCalibrationHist(req);
@@ -2110,8 +2127,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/cm/saveOrUpdateCommonCalibrationHist", method = RequestMethod.PUT)
-    public GtCommCritHistResponseDTO  saveOrUpdateCommonCalibrationHist(@RequestBody GtCommCritHistRequestDTO request) {
+    public GtCommCritHistResponseDTO saveOrUpdateCommonCalibrationHist(@RequestBody GtCommCritHistRequestDTO request) {
         GtCommCritHistResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateCommonCalibrationHist(request);
@@ -2123,6 +2141,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/gt/getGtMaster", method = RequestMethod.PUT)
     public GtMasterResponseListDTO getGtMaster(@RequestBody GtMasterRequestDTO req) {
         GtMasterResponseListDTO response = null;
@@ -2138,8 +2157,8 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
-     @RequestMapping(value = "/gt/saveOrUpdateGtmaster", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "/gt/saveOrUpdateGtmaster", method = RequestMethod.PUT)
     public GtMasterResponseDTO saveOrupdateGtmaster(@RequestBody GtMasterRequestDTO request) {
         GtMasterResponseDTO response = null;
         try {
@@ -2152,6 +2171,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/gt/getGtMasterHist", method = RequestMethod.PUT)
     public GtMasterHistResponseListDTO getGtMasterHist(@RequestBody GtMasterHistRequestDTO req) {
         GtMasterHistResponseListDTO response = null;
@@ -2167,8 +2187,8 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
-     @RequestMapping(value = "/gt/getToolRepair", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "/gt/getToolRepair", method = RequestMethod.PUT)
     public GtRepairResponseDTO getToolRepair(@RequestBody GtRepairRequestDTO req) {
         GtRepairResponseDTO response = null;
         try {
@@ -2183,6 +2203,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/gt/saveOrUpdateToolRepair", method = RequestMethod.PUT)
     public GtRepairResponseDTO saveOrUpdateToolRepair(@RequestBody GtRepairRequestDTO request) {
         GtRepairResponseDTO response = null;
@@ -2196,10 +2217,10 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/cm/getOutTransactions", method = RequestMethod.PUT)
     public GtCustTransResponseListDTO getOutTransactions(@RequestBody GtCustTransRequestDTO req) {
-         GtCustTransResponseListDTO response = null;
+        GtCustTransResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getOutTransactions(req);
@@ -2213,10 +2234,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-	
-	
- @RequestMapping(value = "/cm/saveOrUpdateOutTransactions", method = RequestMethod.PUT)
-    public GtCustTransResponseDTO  saveOrUpdateOutTransactions(@RequestBody GtCustTransRequestDTO request) {
+
+    @RequestMapping(value = "/cm/saveOrUpdateOutTransactions", method = RequestMethod.PUT)
+    public GtCustTransResponseDTO saveOrUpdateOutTransactions(@RequestBody GtCustTransRequestDTO request) {
         GtCustTransResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateOutTransactions(request);
@@ -2234,7 +2254,7 @@ public class CommonCodeMaintController {
         GtCustTransResposesListDTO response = null;
         try {
             if (req != null && req.validate()) {
-            response = commonCodeMaintService.getGtCustTransList(req);
+                response = commonCodeMaintService.getGtCustTransList(req);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -2243,8 +2263,8 @@ public class CommonCodeMaintController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
-    }  
-    
+    }
+
     @RequestMapping(value = "/gt/getGtMasterUsage", method = RequestMethod.PUT)
     public GtMasterUsageResponseListDTO getGtMasterUsage(@RequestBody GtMasterUsageRequestDTO req) {
         GtMasterUsageResponseListDTO response = null;
@@ -2260,10 +2280,10 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-	
-	 @RequestMapping(value = "/gt/saveOrUpdateGtMasterUsage", method = RequestMethod.PUT)
-    public GtMasterUsageResponseDTO saveOrupdateGtMasterUsage(@RequestBody GtMasterUsageRequestDTO request){
-        GtMasterUsageResponseDTO response =null;
+
+    @RequestMapping(value = "/gt/saveOrUpdateGtMasterUsage", method = RequestMethod.PUT)
+    public GtMasterUsageResponseDTO saveOrupdateGtMasterUsage(@RequestBody GtMasterUsageRequestDTO request) {
+        GtMasterUsageResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateGtMasterUsage(request);
         } catch (Exception e) {
@@ -2274,7 +2294,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/gt/getGtPreventMaintenance", method = RequestMethod.PUT)
     public GtPreventMaintenanceResponseListDTO getGtPreventMaintenance(@RequestBody GtPreventMaintenanceRequestDTO req) {
         GtPreventMaintenanceResponseListDTO response = null;
@@ -2304,6 +2324,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/gt/getInventory", method = RequestMethod.PUT)
     public GtInventoryResponseDTO getInventory(@RequestBody GtInventoryRequestDTO req) {
         GtInventoryResponseDTO response = null;
@@ -2333,10 +2354,10 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
-        @RequestMapping(value = "/cm/getInTransactions", method = RequestMethod.PUT)
-         public GtToolUseResponseListDTO getInTransactions(@RequestBody GtToolUseRequestDTO req) {
-         GtToolUseResponseListDTO response = null;
+
+    @RequestMapping(value = "/cm/getInTransactions", method = RequestMethod.PUT)
+    public GtToolUseResponseListDTO getInTransactions(@RequestBody GtToolUseRequestDTO req) {
+        GtToolUseResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getInTransactions(req);
@@ -2350,8 +2371,8 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-         
-     @RequestMapping(value = "/cm/saveOrUpdateInTransactions", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "/cm/saveOrUpdateInTransactions", method = RequestMethod.PUT)
     public GtToolUseResponseDTO saveOrUpdateInTransactions(@RequestBody GtToolUseRequestDTO request) {
         GtToolUseResponseDTO response = null;
         try {
@@ -2364,8 +2385,8 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
-     @RequestMapping(value = "/gt/getGtMasterCalibration", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "/gt/getGtMasterCalibration", method = RequestMethod.PUT)
     public GtMasterCalibrationResponseDTO getGtMasterCalibration(@RequestBody GtMasterCalibrationRequestDTO req) {
         GtMasterCalibrationResponseDTO response = null;
         try {
@@ -2393,10 +2414,11 @@ public class CommonCodeMaintController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-    
-    return response;  
-}
-      @RequestMapping(value = "/gt/getGtMasterPropertyRecord", method = RequestMethod.PUT)
+
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/getGtMasterPropertyRecord", method = RequestMethod.PUT)
     public GtMasterPropertyRecordResponseDTO getGtMasterPropertyRecord(@RequestBody GtMasterPropertyRecordRequestDTO req) {
         GtMasterPropertyRecordResponseDTO response = null;
         try {
@@ -2423,7 +2445,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/gt/getGtTstStation", method = RequestMethod.PUT)
     public GtTstStationResponseListDTO getGtTstStation(@RequestBody GtTstStationRequestDTO req) {
 
@@ -2452,6 +2474,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
     @RequestMapping(value = "/gt/getGtStdUsed", method = RequestMethod.PUT)
     public GtStdUsedResponeListDTO getGtStdUsed(@RequestBody GtStdUsedRequestDTO req) {
         GtStdUsedResponeListDTO response = null;
@@ -2480,7 +2503,23 @@ public class CommonCodeMaintController {
         return response;
 
     }
-    
+    @RequestMapping(value = "/cm/deleteGtCommCrit", method = RequestMethod.PUT)
+    public GtCommCritResponseDTO deleteGtCommCrit(@RequestBody GtCommCritRequestDTO req) {
+        GtCommCritResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteGtCommCrit(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCommCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+
+    }
+
+
+
      @RequestMapping(value = "/cm/getVendUse", method = RequestMethod.PUT)
     public GtVendUseResponseListDTO getVendUse(@RequestBody GtVendUseRequestDTO req) {
         GtVendUseResponseListDTO response = null;
@@ -2508,6 +2547,4 @@ public class CommonCodeMaintController {
         }
         return response;
 
-    }
-    
 }

@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -12,124 +14,139 @@ import java.util.Date;
  *
  * @author SriHarsha
  */
-public class GtMasterRequestDTO extends BaseDTO{
+public class GtMasterRequestDTO extends BaseDTO {
+
     private String toolNum;
-     private String stockRoom;
-     private String gtype;
-     private String category;
-     private String certificateNum;
-     private Date lastActivityDate;
-     private String gaugeIdentity;
-     private String location;
-     private String toolNumDesc;
-     private String manufacturer;
-     private String manufacturerSn;
-     private Long frequency;
-     private String frequencyType;
-     private String associatedTo;
-     private String commRefNum;
-     private Date lastCalDate;
-     private Date calDueDate;
-     private Long totalNumUses;
-     private Long calUses;
-     private String calIntOrExt;
-     private Long gtMasterMtsn;
-     private String calStandard;
-     private String gtStatusCode;
-     private String statusCodeLogin;
-     private String cmsNumber;
-     private String locationCmnts;
-     private String environmentNum;
-     private BigDecimal toolNumCost;
-     private String lastCalBy;
-     private String delinqNoticeSent;
-     private Date statusCodeDate;
-     private Date delinqNoticeDate;
-     private Date purchaseDate;
-     private String modelNum;
-     private String rangeNum;
-     private String accuracy;
-     private String subdivided;
-     private String wearTolerrance;
-     private String partNumber;
-     private String partRevision;
-     private String fixedAssetNumber;
-     private String poNumber;
-     private Long lineNumber;
-     private Long catalogMtsn;
-     private String deptNumber;
-     private String calStatus;
-     private String useAsTstStation;
-     private Date dateModified;
-     private String whoModified;
-     private Long toolNumRev;
-     private String RStatus;
-     private Long origFrequency;
-     private String useAsFreqAdj;
-     private Date freqChangeDate;
-     private Date escCalibDate;
-     private String escCalibLoginid;
-     private Date escTransDate;
-     private String escTransLoginid;
-     private long attachmentGrp;
-     private String businessUnit;
-     private String fedSupplyCode;
-     private String fedSupplyClass;
-     private String owningContract;
-     private String contractAuthDoc;
-     private Date contractAuthDate;
-     private Date contractPostDate;
-     private Date invDate;
-     private String invRefDoc;
-     private Date invRefDocDate;
-     private Date invPostDate;
-     private String toolClass;
-     private String unitOfMeasure;
-     private Long toolQuantity;
-     private String testStationNum;
-     private String isTextRevised;
-     private String owningOrganization;
-     private String weight;
-     private String owningDepartment;
-     private String firmwareRevision;
-     private String natoStockroomNumber;
-     private String loantype;
-     private String toolLimitationCode;
-     private Long toolLimitationMtsn;
-     private long toolLimitationAttachGrp;
-     private String lastPmBy;
-     private Long calGtsn;
-     private Long pmGtsn;
-     private String pmStatus;
-     private String locationCode;
-     private Date dateService;
-     private String VNumber;
-     private BigDecimal cost;
-     private BigDecimal extendedCost;
-     private String toolFamily;
-     private String industrialSecClass;
-     private String custodian;
-     private BigDecimal calibrationCost;
-     private String invLastAccounted;
-     private String technician;
-     private String transOutDisplayMessage;
-     private Date dueDate;
-     private String skillLevel;
-     private String recalcCalDue;
-     private String siteCode;
-     private Date recalcCalStatusDate;
-     private String passFail;
-     private String nationalStockroomNumber;
-     private String otherStockroomNumber;
-     private String storedUid;
-     private String rawUid;
-     private String concatenatedUid;
-     private String uidConfirmed;
-     private Date dateConfirmed;
-     private String whoConfirmed;
-     private String toolCriticalityCode;
-     private Long priority;
-     private boolean isNew;
+    private String stockRoom;
+    private String gtype;
+    private String category;
+    private String certificateNum;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    private Date lastActivityDate;
+    private String gaugeIdentity;
+    private String location;
+    private String toolNumDesc;
+    private String manufacturer;
+    private String manufacturerSn;
+    private Long frequency;
+    private String frequencyType;
+    private String associatedTo;
+    private String commRefNum;
+    private Date lastCalDate;
+    private Date calDueDate;
+    private Long totalNumUses;
+    private Long calUses;
+    private String calIntOrExt;
+    private Long gtMasterMtsn;
+    private String calStandard;
+    private String gtStatusCode;
+    private String statusCodeLogin;
+    private String cmsNumber;
+    private String locationCmnts;
+    private String environmentNum;
+    private BigDecimal toolNumCost;
+    private String lastCalBy;
+    private String delinqNoticeSent;
+    private Date statusCodeDate;
+    private Date delinqNoticeDate;
+    private Date purchaseDate;
+    private String modelNum;
+    private String rangeNum;
+    private String accuracy;
+    private String subdivided;
+    private String wearTolerrance;
+    private String partNumber;
+    private String partRevision;
+    private String fixedAssetNumber;
+    private String poNumber;
+    private Long lineNumber;
+    private Long catalogMtsn;
+    private String deptNumber;
+    private String calStatus;
+    private String useAsTstStation;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    private Date dateModified;
+    private String whoModified;
+    private Long toolNumRev;
+    private String RStatus;
+    private Long origFrequency;
+    private String useAsFreqAdj;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    private Date freqChangeDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    private Date escCalibDate;
+    private String escCalibLoginid;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    private Date escTransDate;
+    private String escTransLoginid;
+    private long attachmentGrp;
+    private String businessUnit;
+    private String fedSupplyCode;
+    private String fedSupplyClass;
+    private String owningContract;
+    private String contractAuthDoc;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    private Date contractAuthDate;
+    @JsonSerialize
+    private Date contractPostDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    private Date invDate;
+    private String invRefDoc;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    private Date invRefDocDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    private Date invPostDate;
+    private String toolClass;
+    private String unitOfMeasure;
+    private Long toolQuantity;
+    private String testStationNum;
+    private String isTextRevised;
+    private String owningOrganization;
+    private String weight;
+    private String owningDepartment;
+    private String firmwareRevision;
+    private String natoStockroomNumber;
+    private String loantype;
+    private String toolLimitationCode;
+    private Long toolLimitationMtsn;
+    private long toolLimitationAttachGrp;
+    private String lastPmBy;
+    private Long calGtsn;
+    private Long pmGtsn;
+    private String pmStatus;
+    private String locationCode;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    private Date dateService;
+    private String VNumber;
+    private BigDecimal cost;
+    private BigDecimal extendedCost;
+    private String toolFamily;
+    private String industrialSecClass;
+    private String custodian;
+    private BigDecimal calibrationCost;
+    private String invLastAccounted;
+    private String technician;
+    private String transOutDisplayMessage;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    private Date dueDate;
+    private String skillLevel;
+    private String recalcCalDue;
+    private String siteCode;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    private Date recalcCalStatusDate;
+    private String passFail;
+    private String nationalStockroomNumber;
+    private String otherStockroomNumber;
+    private String storedUid;
+    private String rawUid;
+    private String concatenatedUid;
+    private String uidConfirmed;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    private Date dateConfirmed;
+    private String whoConfirmed;
+    private String toolCriticalityCode;
+    private Long priority;
+    private boolean isNew;
 
     /**
      * @return the toolNum
@@ -1768,7 +1785,5 @@ public class GtMasterRequestDTO extends BaseDTO{
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
-     
-     
-    
+
 }
