@@ -1,4 +1,4 @@
-// LINT_TAG BB608E198655F33FCE1382A131C34571BD47BF52E650577D19DC1E4A4E54F816
+// LINT_TAG E6177C63AAE2677E8E0D64BE536C5EAC87A6E14E9A0D5AC841532040405F3BB7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1444,6 +1444,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.domain.setNcType( ncType );
                     this.dataService.tempNcType = this.ncType;
                     this.dataService.tempNcData = this.ncData;
+                    this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                    this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                     this.dataService.childNcCreating = true;
                     this.dataService.priviousState = this.$state.current.name;
                     this.navigateToIdentification( null, true);
@@ -1510,6 +1512,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.domain.setNcType( ncType );
                 this.dataService.tempNcType = this.ncType;
                 this.dataService.tempNcData = this.ncData;
+                this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                 this.dataService.childNcCreating = true;
                 this.dataService.priviousState = this.$state.current.name;
                 this.navigateToIdentification( null, true);
