@@ -1,0 +1,100 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import static com.tiptech.tipqadatamodel.dao.DMDocumentDAO.logger;
+import com.tiptech.tipqadatamodel.domain.DmNotifications;
+import com.tiptech.tipqadatamodel.domain.DmNotificationsHist;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
+import java.util.List;
+import static java.util.Objects.isNull;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import static org.springframework.beans.BeanUtils.copyProperties;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Pankaj
+ */
+@Repository(value="DmNotificationDAO")
+@Transactional
+public class DmNotificationDAO extends BaseDAO{
+    
+   @Autowired
+   private SessionFactory sessionFactory;
+   
+   public List<DmNotifications> getDmNotifications(List<String> businessUnits, long dmsn){
+       
+       Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmNotifications.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.in("dmsn", dmsn));
+       List<DmNotifications> list = cr.list();
+        return list;
+   }
+   
+   public boolean saveOrUpdateDmNotifications(DmNotifications dmNotifications) throws Throwable {
+        Transaction  tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmNotifications);
+            
+            //Persist Code for DmNotificationsHist
+            
+           
+            DmNotificationsHist dmNotificationsHist = new DmNotificationsHist();           
+            copyProperties(dmNotifications, dmNotificationsHist);
+            session.save(dmNotificationsHist);
+            
+            tx.commit();
+            session.close();
+            
+            
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+
+    public DmNotifications getDmNotifications(long dmsn,String approvalGroup) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmNotifications.class);
+        ca.add(Restrictions.eq("dmsn", dmsn));
+        if (!StringHelper.isNullorEmpty(approvalGroup)) {
+            ca.add(Restrictions.eq("approvalGroup", approvalGroup));
+        }
+        DmNotifications dmNotifications = (DmNotifications) ca.uniqueResult();
+        return dmNotifications;
+    }
+
+    public Boolean deleteDmNotifications(long dmsn,String approvalGroup,String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_NOTIFICATIONS \n"
+                + "WHERE   DMSN =:DMSN AND  APPROVAL_GROUP = :APPROVALGROUP AND BUSINESS_UNIT=:BUSINESSUNIT");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("DMSN", dmsn);
+        query.setParameter("APPROVALGROUP", approvalGroup);
+        query.setParameter("BUSINESSUNIT", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+
+}

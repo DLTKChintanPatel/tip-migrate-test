@@ -419,7 +419,7 @@ public class CustomElementDAO extends BaseDAO {
         return success;
     }
     
-    public List<GUiElements> findCustomElements(String label, String elementType, String businessUnit, String appliesToOperation, String appliesToNc, String appliesToRi) {
+    public List<GUiElements> findCustomElements(String label, String elementType, String businessUnit, String appliesToOperation, String appliesToNc, String appliesToRi, String appliesToIp) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -437,6 +437,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if( !StringHelper.isNullorEmpty(appliesToRi) ) {
             sql.append( " AND APPLIES_TO_RI = :appliesToRi \n");
+        }
+        if( !StringHelper.isNullorEmpty(appliesToRi) ) {
+            sql.append( " AND APPLIES_TO_IP = :appliesToIp \n");
         }
         if(!StringHelper.isNullorEmpty(label)){            
             if(label.contains("%") || label.contains("_")){
@@ -475,6 +478,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(appliesToRi)){          
             query.setParameter("appliesToRi", appliesToRi);
+        }
+        if(!StringHelper.isNullorEmpty(appliesToIp)){          
+            query.setParameter("appliesToIp", appliesToIp);
         }
         List<GUiElements> result = query.list();
         return result;

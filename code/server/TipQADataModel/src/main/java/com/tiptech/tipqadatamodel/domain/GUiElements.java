@@ -31,6 +31,7 @@ public class GUiElements  extends DomainBase {
      private String appliesToOperation;
      private String appliesToNc;
      private String appliesToRi;
+     private String appliesToIp;
 
     public GUiElements() {
     }
@@ -172,6 +173,15 @@ public class GUiElements  extends DomainBase {
         this.appliesToRi = appliesToRi;
     }
 
+    public String getAppliesToIp() {
+        return appliesToIp;
+    }
+
+    public void setAppliesToIp(String appliesToIp) {
+        this.appliesToIp = appliesToIp;
+    }
+
+    
 }
 
 

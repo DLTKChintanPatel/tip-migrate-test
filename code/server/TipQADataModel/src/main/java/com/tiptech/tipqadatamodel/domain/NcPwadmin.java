@@ -1,4 +1,4 @@
-// LINT_TAG A8F0C743559E9FD976A4380CC5048B1FCB9B3351F06AF048F23BF37596560874
+// LINT_TAG EFE9EF33A15FADB1032BFF6CFD699F3441C141C2E9F4C7E86F2E3AD7DF65E0C0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -65,6 +65,7 @@ public class NcPwadmin  extends DomainBase {
      private String allowLinkIpToNc;
      private String alwEditWoRevCls;
      private String allowMarkDispActionComp;
+     private String allowUserHoldNc;
      private String allowMarkDispInspectComp;
      private String allowViewPurchDetailsBtn;
      
@@ -72,7 +73,7 @@ public class NcPwadmin  extends DomainBase {
         super();
     }
 
-    public void update(long ncPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String sprvsrApprReq, String modSpecificMotd, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String allowProcPre, String allowProcWca, String allowProcDis, String allowProcWcl, String alwClearIfRvrs, String allowMultipleNc, String allowMassProcess, String allowMassReverse, String allowMassComments, String allowMassEmail, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowFracasReporting, String allowMaintainPriority, String useTemplates, String allowEditKeyData, String allowConfigUpdate, String alwProcessRptPrint, String alwProcessGridExport, String allowEditTaskPlanReq, String allowRemoveTaskComplete, String allowMarkTaskComplete, String allowMarkInspectComplete, String allowCopyNc, String allowEarlyEditWclComments, String allowTaskPlanSequence, String allowTaskPlanWoSkill, String allowTaskEditOutOfSeq, String allowViewWdPriorToWcl, String allowEditInvestigation, String allowEditDescTaskPlan, String allowEditDescTaskPlanTemp, String allowEarlyEditWcaComments, String allowCompleteBesidesAssign, String allowEditAssignedTo, String allowEditKeyTaskData, String allowSplitNcFromCreate, String allowSplitNcFromDisp, String allowPhysicalAccountProcess, String allowLinkIpToNc, String alwEditWoRevCls, String allowMarkDispActionComp, String allowMarkDispInspectComp, String allowViewPurchDetailsBtn) {
+    public void update(long ncPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String sprvsrApprReq, String modSpecificMotd, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String allowProcPre, String allowProcWca, String allowProcDis, String allowProcWcl, String alwClearIfRvrs, String allowMultipleNc, String allowMassProcess, String allowMassReverse, String allowMassComments, String allowMassEmail, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowFracasReporting, String allowMaintainPriority, String useTemplates, String allowEditKeyData, String allowConfigUpdate, String alwProcessRptPrint, String alwProcessGridExport, String allowEditTaskPlanReq, String allowRemoveTaskComplete, String allowMarkTaskComplete, String allowMarkInspectComplete, String allowCopyNc, String allowEarlyEditWclComments, String allowTaskPlanSequence, String allowTaskPlanWoSkill, String allowTaskEditOutOfSeq, String allowViewWdPriorToWcl, String allowEditInvestigation, String allowEditDescTaskPlan, String allowEditDescTaskPlanTemp, String allowEarlyEditWcaComments, String allowCompleteBesidesAssign, String allowEditAssignedTo, String allowEditKeyTaskData, String allowSplitNcFromCreate, String allowSplitNcFromDisp, String allowPhysicalAccountProcess, String allowLinkIpToNc, String alwEditWoRevCls, String allowMarkDispActionComp, String allowUserHoldNc, String allowMarkDispInspectComp, String allowViewPurchDetailsBtn) {
         this.ncPwadminPk = ncPwadminPk;
         this.securityGroup = securityGroup;
         this.apprOverride = apprOverride;
@@ -128,6 +129,7 @@ public class NcPwadmin  extends DomainBase {
         this.allowLinkIpToNc = allowLinkIpToNc;
         this.alwEditWoRevCls = alwEditWoRevCls;
         this.allowMarkDispActionComp = allowMarkDispActionComp;
+        this.allowUserHoldNc = allowUserHoldNc;
         this.allowMarkDispInspectComp = allowMarkDispInspectComp;
         this.allowViewPurchDetailsBtn = allowViewPurchDetailsBtn;
     }
@@ -517,6 +519,14 @@ public class NcPwadmin  extends DomainBase {
 
     public void setAllowMarkDispActionComp(String allowMarkDispActionComp) {
         this.allowMarkDispActionComp = allowMarkDispActionComp;
+    }
+
+    public String getAllowUserHoldNc() {
+        return allowUserHoldNc;
+    }
+
+    public void setAllowUserHoldNc(String allowUserHoldNc) {
+        this.allowUserHoldNc = allowUserHoldNc;
     }
 
     public String getAllowMarkDispInspectComp() {

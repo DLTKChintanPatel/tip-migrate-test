@@ -1,4 +1,4 @@
-// LINT_TAG 40853D8DB5D89B6228374A0B83410FDBE789013961448BAF122DAAD19C51CEFB
+// LINT_TAG 726C5AF02D7799689CBBFDF21AAB7D028A99BE8F8AC84E659EFFF4F6C22948A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -541,6 +541,31 @@ public class ReceivingDAO extends BaseDAO {
             return inter.get(0);
         }
         return null;
+    }
+    
+    public List<RiNumResult> getRiNumResults(Session session, Long risn, String businessUnit, String critCode, Long critSn) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiNumResult> criteria = builder.createQuery(RiNumResult.class);
+        Root<RiNumResult> root = criteria.from(RiNumResult.class);
+        
+        final List<Predicate> predicates = new ArrayList<>(5);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("risn"), risn));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        if(critSn == null) {
+            predicates.add(builder.isNull(root.get("critSn")));
+        } else {
+            predicates.add(builder.equal(root.get("critSn"), critSn));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.orderBy(builder.asc(root.get("piece")), builder.asc(root.get("serialNum")));
+
+        List<RiNumResult> response = session.createQuery(criteria).getResultList();
+        
+        return response;
     }
 
     @Transactional

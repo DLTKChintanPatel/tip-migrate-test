@@ -1,4 +1,4 @@
-// LINT_TAG 2C186839C4E7779A92B9C70455333E4E9854C2E969FB3F3F61485252BE734494
+// LINT_TAG A9D5A6398AC3CDE0F940D496A3C0C15608EE05CE5FCD535A2F2503617566CCA7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -410,7 +411,11 @@ public class NcTypeDAO extends BaseDAO {
             }else{
                 saveNcType = getNcType(nctype.getTypeCode(), 0, nctype.getBusinessUnit());
                 typeRev = saveNcType.getTypeRev();
-                BeanUtils.copyProperties(nctype, saveNcType,PropertyHelper.getNullPropertyNames(nctype));
+                String[] nullProps = PropertyHelper.getNullPropertyNames(nctype);
+                String[] propertiesToIgnore = new String[nullProps.length + 1];
+                propertiesToIgnore = Arrays.copyOf(nullProps, propertiesToIgnore.length);
+                propertiesToIgnore[propertiesToIgnore.length - 1] = "ncTypePk"; //Do not copy Pk, Pk from client may not be an accurate 
+                BeanUtils.copyProperties(nctype, saveNcType, propertiesToIgnore);
             }
 
             saveNcType.setRevDate(dateUtils.getCurrentDBDate());

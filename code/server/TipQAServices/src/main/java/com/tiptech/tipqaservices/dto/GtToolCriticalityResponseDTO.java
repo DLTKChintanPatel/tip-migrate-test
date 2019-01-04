@@ -19,6 +19,7 @@ public class GtToolCriticalityResponseDTO extends BaseDTO {
     private long priority;
     private String isDefault;
     private String businessUnit;
+    private String status;
     
     public String getToolCriticalityCode() {
         return toolCriticalityCode;
@@ -59,4 +60,14 @@ public class GtToolCriticalityResponseDTO extends BaseDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+    
+    
 }

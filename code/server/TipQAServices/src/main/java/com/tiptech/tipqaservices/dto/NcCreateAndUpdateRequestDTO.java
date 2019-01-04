@@ -1,3 +1,4 @@
+// LINT_TAG 1CE2B37565F15F849D0606B6F61E7A2F68E22AC2F672F34DAB875FDDA1DC1681
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,11 +6,9 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import java.math.BigDecimal;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -20,6 +19,8 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
 
     private boolean isNcCreating;
     private boolean isNcUpdating;
+    private boolean isNcTypeModified;
+    private boolean isNcHoldOrRelUpdating;
     private boolean isNcDeleting;
     private boolean isPaCommentsUpdating;
     private boolean isSerialized;
@@ -27,6 +28,7 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     private boolean createFromSi;
     private boolean createFromSFE;
     private Nonconform nonconformance;
+    private NcHoldRel ncHoldRel;
     private boolean userAcceptedAllWarnings;
     private List<Ncline> ncLineList;
     private List<TraceableElementDTO> serialMaster;
@@ -51,6 +53,22 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
         this.isNcUpdating = isNcUpdating;
     }
 
+    public boolean isIsNcTypeModified() {
+        return isNcTypeModified;
+    }
+
+    public void setIsNcTypeModified(boolean isNcTypeModified) {
+        this.isNcTypeModified = isNcTypeModified;
+    }
+
+    public boolean isIsNcHoldOrRelUpdating() {
+        return isNcHoldOrRelUpdating;
+    }
+
+    public void setIsNcHoldOrRelUpdating(boolean isNcHoldOrRelUpdating) {
+        this.isNcHoldOrRelUpdating = isNcHoldOrRelUpdating;
+    }
+    
     public boolean isIsNcDeleting() {
         return isNcDeleting;
     }
@@ -107,6 +125,14 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
         this.nonconformance = nonconformance;
     }
 
+    public NcHoldRel getNcHoldRel() {
+        return ncHoldRel;
+    }
+
+    public void setNcHoldRel(NcHoldRel ncHoldRel) {
+        this.ncHoldRel = ncHoldRel;
+    }
+    
     public List<Ncline> getNcLineList() {
         return ncLineList;
     }

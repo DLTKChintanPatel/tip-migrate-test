@@ -1,4 +1,4 @@
-// LINT_TAG 2B27FD87625A8EBFE7AABC33CFCE03C484A2A9D054B78F89B1F22EBE19CB85BE
+// LINT_TAG 8BC2771B7B0E6346C1DFF28DD0E7AC438048DD579832B22D9E8FE1DA1D538DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,6 +117,7 @@ import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -124,6 +125,7 @@ import org.springframework.stereotype.Service;
  */
 @Service(value = "ValidationService")
 @Scope("singleton")
+@Transactional
 public class ValidationService {
 
     final static Logger logger = LogManager.getLogger(ValidationService.class);

@@ -96,5 +96,8 @@
     <property name="replaceAction" type="string">
       <column length="1" name="REPLACE_ACTION" not-null="true"/>
     </property>
+    <property name="RStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>

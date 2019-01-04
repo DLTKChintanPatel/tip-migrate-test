@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -22,25 +23,28 @@ public class GTaskPlanTemplateUpper extends DomainBase {
      private String businessUnit;
      private String appliesToDM;
      private Date dateModified;
+     private String whoModified;
+     private List<GTaskPlanTemplateLower> gtaskPlanTemplateLower;
 
     public GTaskPlanTemplateUpper() {
     }
 
 	
-    public GTaskPlanTemplateUpper(long templateULSN, String templateName, String rStatus, String businessUnit, String appliesToDM) {
+    public GTaskPlanTemplateUpper(long templateULSN, String templateName, String RStatus, String businessUnit, String appliesToDM) {
         this.templateULSN = templateULSN;
         this.templateName = templateName;
-        this.RStatus = rStatus;
+        this.RStatus = RStatus;
         this.businessUnit = businessUnit;
         this.appliesToDM = appliesToDM;
     }
-    public GTaskPlanTemplateUpper(long templateULSN, String templateName, String templateDesc, String RStatus, String businessUnit, String appliesToDM) {
+    public GTaskPlanTemplateUpper(long templateULSN, String templateName, String templateDesc, String RStatus, String businessUnit, String appliesToDM,List<GTaskPlanTemplateLower> gtaskPlanTemplateLower) {
        this.templateULSN = templateULSN;
        this.templateName = templateName;
        this.templateDesc = templateDesc;
        this.RStatus = RStatus;
        this.businessUnit = businessUnit;
        this.appliesToDM = appliesToDM;
+       this.gtaskPlanTemplateLower = gtaskPlanTemplateLower;
     }
 
     public long getTemplateULSN() {
@@ -97,6 +101,24 @@ public class GTaskPlanTemplateUpper extends DomainBase {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public List<GTaskPlanTemplateLower> getGtaskPlanTemplateLower() {
+        return gtaskPlanTemplateLower;
+    }
+
+    public void setGtaskPlanTemplateLower(List<GTaskPlanTemplateLower> gtaskPlanTemplateLower) {
+        this.gtaskPlanTemplateLower = gtaskPlanTemplateLower;
+    }
+
+    
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
     }
     
 }

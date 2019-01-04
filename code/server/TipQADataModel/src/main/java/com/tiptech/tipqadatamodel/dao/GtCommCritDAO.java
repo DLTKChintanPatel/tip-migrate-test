@@ -6,15 +6,22 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
+import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,328 +32,341 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GtCommCritDAO")
 @Transactional
-public class GtCommCritDAO extends BaseDAO{
+public class GtCommCritDAO extends BaseDAO {
 
-@Autowired
+    @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GtCommCrit> getCommonCalibration (List<String> businessUnits, GtCommCritRequestDTO req) {
+    public List<GtCommCrit> getCommonCalibration(List<String> businessUnits, GtCommCritRequestDTO req) {
 
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCommCrit.class);
-      
-            if (req.getCritSn() != 0) {
-                cr.add(Restrictions.like("CritSn", req.getCritSn()));
-            }
-    
+
+        if (req.getCritSn() != 0) {
+            cr.add(Restrictions.like("critSn", req.getCritSn()));
+        }
+
         if (!StringHelper.isNullorEmpty(req.getCritCode())) {
             if (req.getCritCode().contains("%") || req.getCritCode().contains("_")) {
-                cr.add(Restrictions.like("CritCode", req.getCritCode()));
+                cr.add(Restrictions.like("critCode", req.getCritCode()));
             } else {
-                cr.add(Restrictions.eq("CritCode", req.getCritCode()));
+                cr.add(Restrictions.eq("critCode", req.getCritCode()));
             }
         }
-        
-         
-            if (req.getCritRev()!=0) {
-                cr.add(Restrictions.like("CritRev", req.getCritRev()));
-            } 
-         
-          if (!StringHelper.isNullorEmpty(req.getCritDesc())) {
+
+        if (req.getCritRev() != 0) {
+            cr.add(Restrictions.like("critRev", req.getCritRev()));
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getCritDesc())) {
             if (req.getCritDesc().contains("%") || req.getCritDesc().contains("_")) {
-                cr.add(Restrictions.like("CritDesc", req.getCritDesc()));
+                cr.add(Restrictions.like("critDesc", req.getCritDesc()));
             } else {
-                cr.add(Restrictions.eq("CritDesc", req.getCritDesc()));
+                cr.add(Restrictions.eq("critDesc", req.getCritDesc()));
             }
         }
-          
-           if (!StringHelper.isNullorEmpty(req.getMeasurementReq())) {
+
+        if (!StringHelper.isNullorEmpty(req.getMeasurementReq())) {
             if (req.getMeasurementReq().contains("%") || req.getMeasurementReq().contains("_")) {
-                cr.add(Restrictions.like("MeasurementReq", req.getMeasurementReq()));
+                cr.add(Restrictions.like("measurementReq", req.getMeasurementReq()));
             } else {
-                cr.add(Restrictions.eq("MeasurementReq", req.getMeasurementReq()));
+                cr.add(Restrictions.eq("measurementReq", req.getMeasurementReq()));
             }
         }
-           
-            if (!StringHelper.isNullorEmpty(req.getAlwNumValues())) {
+
+        if (!StringHelper.isNullorEmpty(req.getAlwNumValues())) {
             if (req.getAlwNumValues().contains("%") || req.getAlwNumValues().contains("_")) {
-                cr.add(Restrictions.like("AlwNumValues", req.getAlwNumValues()));
+                cr.add(Restrictions.like("alwNumValues", req.getAlwNumValues()));
             } else {
-                cr.add(Restrictions.eq("AlwNumValues", req.getAlwNumValues()));
+                cr.add(Restrictions.eq("alwNumValues", req.getAlwNumValues()));
             }
         }
-             
-            if (req.getCritDate()!=null) {
-                cr.add(Restrictions.like("CritDate", req.getCritDate()));
-            } 
-              if (!StringHelper.isNullorEmpty(req.getWhoModified())) {
+
+        if (req.getCritDate() != null) {
+            cr.add(Restrictions.like("CritDate", req.getCritDate()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getWhoModified())) {
             if (req.getWhoModified().contains("%") || req.getWhoModified().contains("_")) {
-                cr.add(Restrictions.like("WhoModified", req.getWhoModified()));
+                cr.add(Restrictions.like("whoModified", req.getWhoModified()));
             } else {
-                cr.add(Restrictions.eq("WhoModified", req.getWhoModified()));
+                cr.add(Restrictions.eq("whoModified", req.getWhoModified()));
             }
         }
-              
-       
-            if (req.getSpecMin()!=null) {
-                cr.add(Restrictions.like("SpecMin", req.getSpecMin()));
-            } 
-        
-        
-            if (req.getSpecMax()!=null) {
-                cr.add(Restrictions.like("SpecMax", req.getSpecMax()));
-            } 
-        
-        
-            if (req.getTarget()!=null) {
-                cr.add(Restrictions.like("Target", req.getTarget()));
-            } 
-        
+
+        if (req.getSpecMin() != null) {
+            cr.add(Restrictions.like("specMin", req.getSpecMin()));
+        }
+
+        if (req.getSpecMax() != null) {
+            cr.add(Restrictions.like("specMax", req.getSpecMax()));
+        }
+
+        if (req.getTarget() != null) {
+            cr.add(Restrictions.like("target", req.getTarget()));
+        }
+
         if (!StringHelper.isNullorEmpty(req.getNewArticle())) {
             if (req.getNewArticle().contains("%") || req.getNewArticle().contains("_")) {
-                cr.add(Restrictions.like("NewArticle", req.getNewArticle()));
+                cr.add(Restrictions.like("newArticle", req.getNewArticle()));
             } else {
-                cr.add(Restrictions.eq("NewArticle", req.getNewArticle()));
+                cr.add(Restrictions.eq("newArticle", req.getNewArticle()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getCalArticle())) {
             if (req.getCalArticle().contains("%") || req.getCalArticle().contains("_")) {
-                cr.add(Restrictions.like("CalArticle", req.getCalArticle()));
+                cr.add(Restrictions.like("calArticle", req.getCalArticle()));
             } else {
-                cr.add(Restrictions.eq("CalArticle", req.getCalArticle()));
+                cr.add(Restrictions.eq("calArticle", req.getCalArticle()));
             }
         }
-        
-       
-            if (req.getInstMtsn()!=0) {
-                cr.add(Restrictions.like("InstMtsn", req.getInstMtsn()));
-            }
-        
+
+        if (req.getInstMtsn() != null) {
+            cr.add(Restrictions.like("instMtsn", req.getInstMtsn()));
+        }
+
         if (!StringHelper.isNullorEmpty(req.getSkillLevel())) {
             if (req.getSkillLevel().contains("%") || req.getSkillLevel().contains("_")) {
-                cr.add(Restrictions.like("SkillLevel", req.getSkillLevel()));
+                cr.add(Restrictions.like("skillLevel", req.getSkillLevel()));
             } else {
-                cr.add(Restrictions.eq("SkillLevel", req.getSkillLevel()));
+                cr.add(Restrictions.eq("skillLevel", req.getSkillLevel()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getClassification())) {
             if (req.getClassification().contains("%") || req.getClassification().contains("_")) {
-                cr.add(Restrictions.like("Classification", req.getClassification()));
+                cr.add(Restrictions.like("classification", req.getClassification()));
             } else {
-                cr.add(Restrictions.eq("Classification", req.getClassification()));
+                cr.add(Restrictions.eq("classification", req.getClassification()));
             }
         }
-        
-       
-            if (req.getAttachmentGrp()!=0) {
-                cr.add(Restrictions.like("AttachmentGrp", req.getAttachmentGrp()));
-            } 
-        
+
+        if (req.getAttachmentGrp() != 0) {
+            cr.add(Restrictions.like("attachmentGrp", req.getAttachmentGrp()));
+        }
+
         if (!StringHelper.isNullorEmpty(req.getPassFailRequired())) {
             if (req.getPassFailRequired().contains("%") || req.getPassFailRequired().contains("_")) {
-                cr.add(Restrictions.like("PassFailRequired", req.getPassFailRequired()));
+                cr.add(Restrictions.like("passFailRequired", req.getPassFailRequired()));
             } else {
-                cr.add(Restrictions.eq("PassFailRequired", req.getPassFailRequired()));
+                cr.add(Restrictions.eq("passFailRequired", req.getPassFailRequired()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getUnits2())) {
             if (req.getUnits2().contains("%") || req.getUnits2().contains("_")) {
-                cr.add(Restrictions.like("Units2", req.getUnits2()));
+                cr.add(Restrictions.like("units2", req.getUnits2()));
             } else {
-                cr.add(Restrictions.eq("Units2", req.getUnits2()));
+                cr.add(Restrictions.eq("units2", req.getUnits2()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmNewArticle())) {
             if (req.getAppliesToPmNewArticle().contains("%") || req.getAppliesToPmNewArticle().contains("_")) {
-                cr.add(Restrictions.like("AppliesToPmNewArticle", req.getAppliesToPmNewArticle()));
+                cr.add(Restrictions.like("appliesToPmNewArticle", req.getAppliesToPmNewArticle()));
             } else {
-                cr.add(Restrictions.eq("AppliesToPmNewArticle", req.getAppliesToPmNewArticle()));
+                cr.add(Restrictions.eq("appliesToPmNewArticle", req.getAppliesToPmNewArticle()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmMonthly())) {
             if (req.getAppliesToPmMonthly().contains("%") || req.getAppliesToPmMonthly().contains("_")) {
-                cr.add(Restrictions.like("AppliesToPmMonthly", req.getAppliesToPmMonthly()));
+                cr.add(Restrictions.like("appliesToPmMonthly", req.getAppliesToPmMonthly()));
             } else {
-                cr.add(Restrictions.eq("AppliesToPmMonthly", req.getAppliesToPmMonthly()));
+                cr.add(Restrictions.eq("appliesToPmMonthly", req.getAppliesToPmMonthly()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmQuarterly())) {
             if (req.getAppliesToPmQuarterly().contains("%") || req.getAppliesToPmQuarterly().contains("_")) {
-                cr.add(Restrictions.like("AppliesToPmQuarterly", req.getAppliesToPmQuarterly()));
+                cr.add(Restrictions.like("appliesToPmQuarterly", req.getAppliesToPmQuarterly()));
             } else {
-                cr.add(Restrictions.eq("AppliesToPmQuarterly", req.getAppliesToPmQuarterly()));
+                cr.add(Restrictions.eq("appliesToPmQuarterly", req.getAppliesToPmQuarterly()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmSemiAnnual())) {
             if (req.getAppliesToPmSemiAnnual().contains("%") || req.getAppliesToPmSemiAnnual().contains("_")) {
-                cr.add(Restrictions.like("AppliesToPmSemiAnnual", req.getAppliesToPmSemiAnnual()));
+                cr.add(Restrictions.like("appliesToPmSemiAnnual", req.getAppliesToPmSemiAnnual()));
             } else {
-                cr.add(Restrictions.eq("AppliesToPmSemiAnnual", req.getAppliesToPmSemiAnnual()));
+                cr.add(Restrictions.eq("appliesToPmSemiAnnual", req.getAppliesToPmSemiAnnual()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmAnnual())) {
             if (req.getAppliesToPmAnnual().contains("%") || req.getAppliesToPmAnnual().contains("_")) {
-                cr.add(Restrictions.like("AppliesToPmAnnual", req.getAppliesToPmAnnual()));
+                cr.add(Restrictions.like("appliesToPmAnnual", req.getAppliesToPmAnnual()));
             } else {
-                cr.add(Restrictions.eq("AppliesToPmAnnual", req.getAppliesToPmAnnual()));
+                cr.add(Restrictions.eq("appliesToPmAnnual", req.getAppliesToPmAnnual()));
             }
         }
-        
-        
-            if (req.getAttachmentGrpTemplate()!=0) {
-                cr.add(Restrictions.like("AttachmentGrpTemplate", req.getAttachmentGrpTemplate()));
-            }
-        
+
+        if (req.getAttachmentGrpTemplate() != 0) {
+            cr.add(Restrictions.like("attachmentGrpTemplate", req.getAttachmentGrpTemplate()));
+        }
+
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmWeekly())) {
             if (req.getAppliesToPmWeekly().contains("%") || req.getAppliesToPmWeekly().contains("_")) {
-                cr.add(Restrictions.like("AppliesToPmWeekly", req.getAppliesToPmWeekly()));
+                cr.add(Restrictions.like("appliesToPmWeekly", req.getAppliesToPmWeekly()));
             } else {
-                cr.add(Restrictions.eq("AppliesToPmWeekly", req.getAppliesToPmWeekly()));
+                cr.add(Restrictions.eq("appliesToPmWeekly", req.getAppliesToPmWeekly()));
             }
         }
-        
-        
-            if (req.getNegativeTolerance()!=null) {
-                cr.add(Restrictions.like("NegativeTolerance", req.getNegativeTolerance()));
-            }
-        
-        
-            if (req.getBilateralTolerance()!=null) {
-                cr.add(Restrictions.like("BilateralTolerance", req.getBilateralTolerance()));
-            } 
-        
-        
-            if (req.getPositiveTolerance()!=null) {
-                cr.add(Restrictions.like("PositiveTolerance", req.getPositiveTolerance()));
-            } 
-        
+
+        if (req.getNegativeTolerance() != null) {
+            cr.add(Restrictions.like("negativeTolerance", req.getNegativeTolerance()));
+        }
+
+        if (req.getBilateralTolerance() != null) {
+            cr.add(Restrictions.like("bilateralTolerance", req.getBilateralTolerance()));
+        }
+
+        if (req.getPositiveTolerance() != null) {
+            cr.add(Restrictions.like("positiveTolerance", req.getPositiveTolerance()));
+        }
+
         if (!StringHelper.isNullorEmpty(req.getMeasurementType())) {
             if (req.getMeasurementType().contains("%") || req.getMeasurementType().contains("_")) {
-                cr.add(Restrictions.like("MeasurementType", req.getMeasurementType()));
+                cr.add(Restrictions.like("measurementType", req.getMeasurementType()));
             } else {
-                cr.add(Restrictions.eq("MeasurementType", req.getMeasurementType()));
+                cr.add(Restrictions.eq("measurementType", req.getMeasurementType()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getToleranceType())) {
             if (req.getToleranceType().contains("%") || req.getToleranceType().contains("_")) {
-                cr.add(Restrictions.like("ToleranceType", req.getToleranceType()));
+                cr.add(Restrictions.like("toleranceType", req.getToleranceType()));
             } else {
-                cr.add(Restrictions.eq("ToleranceType", req.getToleranceType()));
+                cr.add(Restrictions.eq("toleranceType", req.getToleranceType()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getPreloadQtyType())) {
             if (req.getPreloadQtyType().contains("%") || req.getPreloadQtyType().contains("_")) {
-                cr.add(Restrictions.like("PreloadQtyType", req.getPreloadQtyType()));
+                cr.add(Restrictions.like("preloadQtyType", req.getPreloadQtyType()));
             } else {
-                cr.add(Restrictions.eq("PreloadQtyType", req.getPreloadQtyType()));
+                cr.add(Restrictions.eq("preloadQtyType", req.getPreloadQtyType()));
             }
         }
-        
-        
-            if (req.getNumberRowsPerPiece()!=0) {
-                cr.add(Restrictions.like("NumberRowsPerPiece", req.getNumberRowsPerPiece()));
-            } 
-            
-        
-            if (req.getAttachmentGrpViewable()!=0) {
-                cr.add(Restrictions.like("AttachmentGrpViewable", req.getAttachmentGrpViewable()));
-            } 
-        
+
+        if (req.getNumberRowsPerPiece() != null) {
+            cr.add(Restrictions.like("numberRowsPerPiece", req.getNumberRowsPerPiece()));
+        }
+
+        if (req.getAttachmentGrpViewable() != 0) {
+            cr.add(Restrictions.like("attachmentGrpViewable", req.getAttachmentGrpViewable()));
+        }
+
         if (!StringHelper.isNullorEmpty(req.getGdtPrimary())) {
             if (req.getGdtPrimary().contains("%") || req.getGdtPrimary().contains("_")) {
-                cr.add(Restrictions.like("GdtPrimary", req.getGdtPrimary()));
+                cr.add(Restrictions.like("gdtPrimary", req.getGdtPrimary()));
             } else {
-                cr.add(Restrictions.eq("GdtPrimary", req.getGdtPrimary()));
+                cr.add(Restrictions.eq("gdtPrimary", req.getGdtPrimary()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getGdtDescription())) {
             if (req.getGdtDescription().contains("%") || req.getGdtDescription().contains("_")) {
-                cr.add(Restrictions.like("GdtDescription", req.getGdtDescription()));
+                cr.add(Restrictions.like("gdtDescription", req.getGdtDescription()));
             } else {
-                cr.add(Restrictions.eq("GdtDescription", req.getGdtDescription()));
+                cr.add(Restrictions.eq("gdtDescription", req.getGdtDescription()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getToolNumbersRequired())) {
             if (req.getToolNumbersRequired().contains("%") || req.getToolNumbersRequired().contains("_")) {
-                cr.add(Restrictions.like("ToolNumbersRequired", req.getToolNumbersRequired()));
+                cr.add(Restrictions.like("toolNumbersRequired", req.getToolNumbersRequired()));
             } else {
-                cr.add(Restrictions.eq("ToolNumbersRequired", req.getToolNumbersRequired()));
+                cr.add(Restrictions.eq("toolNumbersRequired", req.getToolNumbersRequired()));
             }
         }
-        
-        
-            if (req.getMinimumNumberToolsRequired()!=0) {
-                cr.add(Restrictions.like("MinimumNumberToolsRequired", req.getMinimumNumberToolsRequired()));
-            } 
-        
+
+        if (req.getMinimumNumberToolsRequired() != null) {
+            cr.add(Restrictions.like("minimumNumberToolsRequired", req.getMinimumNumberToolsRequired()));
+        }
+
         if (!StringHelper.isNullorEmpty(req.getAllowAttributeSpecs())) {
             if (req.getAllowAttributeSpecs().contains("%") || req.getAllowAttributeSpecs().contains("_")) {
-                cr.add(Restrictions.like("AllowAttributeSpecs", req.getAllowAttributeSpecs()));
+                cr.add(Restrictions.like("allowAttributeSpecs", req.getAllowAttributeSpecs()));
             } else {
-                cr.add(Restrictions.eq("AllowAttributeSpecs", req.getAllowAttributeSpecs()));
+                cr.add(Restrictions.eq("allowAttributeSpecs", req.getAllowAttributeSpecs()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmUses())) {
             if (req.getAppliesToPmUses().contains("%") || req.getAppliesToPmUses().contains("_")) {
-                cr.add(Restrictions.like("AppliesToPmUses", req.getAppliesToPmUses()));
+                cr.add(Restrictions.like("appliesToPmUses", req.getAppliesToPmUses()));
             } else {
-                cr.add(Restrictions.eq("AppliesToPmUses", req.getAppliesToPmUses()));
+                cr.add(Restrictions.eq("appliesToPmUses", req.getAppliesToPmUses()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmIntervals())) {
             if (req.getAppliesToPmIntervals().contains("%") || req.getAppliesToPmIntervals().contains("_")) {
-                cr.add(Restrictions.like("AppliesToPmIntervals", req.getAppliesToPmIntervals()));
+                cr.add(Restrictions.like("appliesToPmIntervals", req.getAppliesToPmIntervals()));
             } else {
-                cr.add(Restrictions.eq("AppliesToPmIntervals", req.getAppliesToPmIntervals()));
+                cr.add(Restrictions.eq("appliesToPmIntervals", req.getAppliesToPmIntervals()));
             }
         }
-        
+
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
+        cr.addOrder(Order.desc("critRev"));
+
+        //cr.add(Restrictions.eq("RStatus", "A"));
         List<GtCommCrit> list = cr.list();
         return list;
 
     }
 
-    public GtCommCrit getCommonCalibration(String CritCode, List<String> businessUnits) {
+    public GtCommCritHist getCommonCalibration(List<String> businessUnitList, long critRev, String critCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCommCritHist.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("critRev", critRev));
+        cr.add(Restrictions.eq("critCode", critCode));
+        //snippet to get the latest revision from history table
+        /*List<GtCommCritHist> gtCommCritHist = (List<GtCommCritHist>) cr.list();
+        if (gtCommCritHist != null && !gtCommCritHist.isEmpty()) {
+            return gtCommCritHist.get(0);
+        } else {
+            return null;
+
+        }*/
+        GtCommCritHist commCrit = (GtCommCritHist) cr.uniqueResult();
+        return commCrit;
+    }
+
+    public GtCommCrit getCommonCalibration(String critCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCommCrit.class);
-        cr.add(Restrictions.eq("CritCode", CritCode));
+        cr.add(Restrictions.eq("critCode", critCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", "A"));
         GtCommCrit response = (GtCommCrit) cr.uniqueResult();
         return response;
     }
 
-    public void saveOrUpdateCommonCalibration(GtCommCrit gtCommCrit, Boolean isNewRecord) throws Exception {
+    public void saveOrUpdateCommonCalibration(GtCommCrit gtCommCrit, boolean isNewRecord) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (isNewRecord) {
-                // set RStatus?
                 session.save(gtCommCrit);
             } else {
                 session.update(gtCommCrit);
             }
-
+            List<String> businessUnits = new ArrayList<>();
+            businessUnits.add(gtCommCrit.getBusinessUnit());
+            GtCommCrit gtCommCritnew = getCommonCalibration(gtCommCrit.getCritCode(), businessUnits);
+            if (isNull(gtCommCritnew)) {
+                gtCommCritnew = new GtCommCrit();
+            }
+            String[] excluded = {"gtCommCritPk"};
+            GtCommCritHist gtCommCritHist = new GtCommCritHist();
+            copyProperties(gtCommCrit, gtCommCritHist, excluded);
+            session.save(gtCommCritHist);
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -358,12 +378,17 @@ public class GtCommCritDAO extends BaseDAO{
         }
     }
 
-    public void deleteCommonCalibration(GtCommCrit commcrit) {
+    public void deleteCommonCalibration(GtCommCrit gtCommCrit) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
         try {
-            session.delete(commcrit);
+            session.delete(gtCommCrit);
+            String[] excluded = {"gtCommCritPk",};
+            GtCommCritHist gtCommCritHist = new GtCommCritHist();
+            copyProperties(gtCommCrit, gtCommCritHist, excluded);
+            gtCommCritHist.setCritRev(gtCommCrit.getCritRev() + 1);
+            session.save(gtCommCritHist);
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -372,7 +397,5 @@ public class GtCommCritDAO extends BaseDAO{
             throw e;
         }
     }
-    
-    
-}
 
+}

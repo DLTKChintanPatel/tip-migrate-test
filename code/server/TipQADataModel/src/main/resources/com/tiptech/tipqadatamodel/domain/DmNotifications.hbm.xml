@@ -27,5 +27,33 @@
                 system.</comment>
       </column>
     </property>
+    <property name="revision" type="long">
+            <column name="REVISION" not-null="true" precision="10" scale="0">
+                <comment>Revision: Numerical revision of the document.</comment>
+            </column>
+        </property>
+		 <property name="nextEscDate" type="timestamp">
+            <column length="7" name="NEXT_ESC_DATE">
+                <comment>Date Next Escalation: The next date the system will send either a Warn the User email or a Supervisory Overdue Action email.</comment>
+            </column>
+        </property>
+        <property name="lastEscLoginid" type="string">
+            <column length="8" name="LAST_ESC_LOGINID">
+                <comment>The last Login ID that was sent an escalation message on this document. This field will be null until the first escalation occurs.</comment>
+            </column>
+        </property>
+		<property name="docReviewDate" type="timestamp">
+            <column length="7" name="DOC_VIEWED_DATE"/>
+        </property>      
+		
+	     <property name="docRev" type="string">
+            <column length="5" name="DOC_REV" not-null="true"/>
+        </property>
+		<property name="status" type="string">
+            <column length="3" name="STATUS"/>
+        </property>
+		<property name="isVerified" type="string">
+            <column length="1" name="DOC_VIEWED" not-null="true"/>
+        </property>
   </class>
 </hibernate-mapping>

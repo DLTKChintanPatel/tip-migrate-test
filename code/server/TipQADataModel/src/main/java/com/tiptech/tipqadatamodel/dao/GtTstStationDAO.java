@@ -1,0 +1,91 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GtTstStation;
+import com.tiptech.tipqadatamodel.domain.GtTstStationHst;
+import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author SriHarsha
+ */
+@Repository("GtTstStationDAO")
+@Transactional
+public class GtTstStationDAO extends BaseDAO{
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    public List<GtTstStation> getGtTstStation(List<String> businessUnits, GtTstStationRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtTstStation.class);
+
+        if (!StringHelper.isNullorEmpty(req.getToolNum())) {
+            if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
+                cr.add(Restrictions.like("toolNum", req.getToolNum()));
+            } else {
+                cr.add(Restrictions.eq("toolNum", req.getToolNum()));
+            }
+
+            cr.add(Restrictions.in("businessUnit", businessUnits));
+
+        }
+        List<GtTstStation> list = cr.list();
+        return list;
+
+    }
+    
+    public GtTstStation getGtTstStation(List<String> businessUnits, String toolNum) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtTstStation.class);
+       
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.like("toolNum", toolNum));
+
+    
+        GtTstStation gtTstStation = (GtTstStation) cr.uniqueResult();
+        return gtTstStation;
+    }
+    
+    public void saveOrUpdateGtTstStation(GtTstStation gtTstStation, boolean isNewRecord) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+
+            if (isNewRecord) {
+                session.save(gtTstStation);
+            } else {
+                 session.update(gtTstStation);
+            }
+            String[] excluded = {"gtTstStationHstPk"};
+            GtTstStationHst gtTstStationHst = new GtTstStationHst();
+            PropertyHelper.copyProperties(gtTstStation, gtTstStationHst);
+            session.save(gtTstStationHst);
+            
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+}

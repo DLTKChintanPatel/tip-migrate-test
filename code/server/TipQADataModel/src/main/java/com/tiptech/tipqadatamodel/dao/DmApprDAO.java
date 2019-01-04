@@ -1,0 +1,90 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import static com.tiptech.tipqadatamodel.dao.UtilDAO.logger;
+import com.tiptech.tipqadatamodel.domain.DmAppr;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Pankaj
+ */
+@Repository(value="DmApprDAO")
+@Transactional
+public class DmApprDAO extends BaseDAO{
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    
+    public List<DmAppr> getDmAppr(List<String> businessUnits, long dmsn){
+       
+       Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmAppr.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.in("dmsn", dmsn));
+       List<DmAppr> list = cr.list();
+        return list;
+   }
+    
+    public DmAppr getDmAppr(long dmsn, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmAppr.class);
+        cr.add(Restrictions.eq("dmsn", dmsn));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        //cr.add(Restrictions.eq("RStatus", "A"));
+        DmAppr response = (DmAppr) cr.uniqueResult();
+        return response;
+    }
+    public DmAppr saveOrUpdate(DmAppr dmAppr,boolean isNew) throws Throwable{
+        
+                Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (isNew) {
+                session.save(dmAppr);
+//                for(DmCatToAprovals dmCatToAprovals: dmCatToAprovalsList){
+//                   session.save(dmCatToAprovals);
+//                }
+            } else {
+                session.update(dmAppr);
+            }
+            tx.commit();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return dmAppr;
+    }
+    
+     public Boolean deleteDmAppr(long dmsn,String presp,String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_APPR \n"
+                + "WHERE   DMSN =:DMSN AND  PRESP = :PRESP AND BUSINESS_UNIT=:BUSINESSUNIT");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("DMSN", dmsn);
+        query.setParameter("PRESP", presp);
+        query.setParameter("BUSINESSUNIT", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+}
