@@ -1,4 +1,4 @@
-// LINT_TAG DE377EC80EC6F6EBDC3D9ED19548946088F44D542BA0F7FEFF1B8CC2EDF418F3
+// LINT_TAG D08803B9C129DDCD0C7A87071FF542E95D486D361C5A850A7D42FA8D18FA7700
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,6 +27,7 @@ class DataService {
         this.ncData = {};
         this.caData = {};
         this.caReturnState = null;
+        this.caReturning = false;
         this.hasLangObj = false;
 
         this.systemDelimiter = '';
@@ -192,6 +193,14 @@ class DataService {
 
     getCaReturnState() {
         return this.caReturnState;
+    }
+
+    setCaReturning(caReturning) {
+        this.caReturning = caReturning;
+    }
+
+    getCaReturning() {
+        return this.caReturning;
     }
 
     getLanguageListFromServer() {

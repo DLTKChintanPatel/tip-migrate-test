@@ -1,3 +1,4 @@
+// LINT_TAG D17FEE099EF6532B9206E13EB7244370530E30C74F93243C22E81DA10393F94
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +18,7 @@ class CorrectiveActionDomain {
         this.isCAFromAM = false;
         this.processEnabled = false;
         this.reassignEnabled = false;
+        this.readyToUpdateHeader = false;
     }
 
     clear () {
@@ -143,6 +145,14 @@ class CorrectiveActionDomain {
 
     setReassignEnabled ( reassignEnabled ) {
         this.reassignEnabled = reassignEnabled;
+    }
+
+    getReadyToUpdateHeader () {
+        return this.readyToUpdateHeader;
+    }
+
+    setReadyToUpdateHeader ( readyToUpdateHeader ) {
+        this.readyToUpdateHeader = readyToUpdateHeader;
     }
 
     static factory () {

@@ -1,4 +1,4 @@
-// LINT_TAG 61A7AC798B9065235AD2CCD188E7A6C837901AE00A5325A00E513B0C4DB37707
+// LINT_TAG 954984FB54B533C54132DD1C14E4DBE4818B644FADBCCEB5DF2BF7D42C957FE4
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -696,10 +696,10 @@ class caDiscrepancyController extends CorrectiveActionController {
                 let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
-                this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
-                this.quantityView = this.quantityView.filter(function (el) { return el.id != element; });
-                this.standardView = this.standardView.filter(function (el) { return el.id != element; });
-                this.partView = this.partView.filter(function (el) { return el.id != element; });
+                this.generalView = this.generalView.filter(function (el) { return el.id != element; });
+                this.responseActionView = this.responseActionView.filter(function (el) { return el.id != element; });
+                this.containmentActionView = this.containmentActionView.filter(function (el) { return el.id != element; });
+                this.riskAssessmentView = this.riskAssessmentView.filter(function (el) { return el.id != element; });
                 this.adminDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }

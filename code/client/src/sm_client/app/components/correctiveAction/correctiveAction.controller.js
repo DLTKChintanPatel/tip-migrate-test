@@ -1,4 +1,4 @@
-// LINT_TAG BFC264D61408345735B7E0D21E8F9FBB6FB2D490DF63E1FB377BD433EEC97BAD
+// LINT_TAG 6DFC79D0313AB62FA7D70FD1BFA3EECBCFE7AFD6A0F501D2914D5DC1933F7901
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -20,6 +20,15 @@ class CorrectiveActionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.correctiveactionservice = correctiveactionservice;
         this.vari = this.dataService.returnLanguage();
+        let caData = this.dataService.getCaData();
+        if(caData) {
+            this.formatDatesUX(caData);
+            this.domain.setCaData(caData);
+            this.domain.setReadyToUpdateHeader(true);
+        } else {
+            this.domain.setReadyToUpdateHeader(false);
+        }
+        this.dataService.setCaData(null);
         this.getPwadmin();
         this.setReassignButton();
 
@@ -31,13 +40,6 @@ class CorrectiveActionController extends ComponentController {
         $scope.$on( 'UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-
-        setTimeout(() => {
-            if(this.dataService.getStoredCaRecord()) {
-                this.updateDomainData(this.dataService.getStoredCaRecord(), this.parentScope);
-                this.dataService.setStoredCaRecord(null);
-            }
-        }, 0);
     }
 
     /**Load custom element in screen */
@@ -841,10 +843,11 @@ class CorrectiveActionController extends ComponentController {
     }
 
     returnToParent() {
-        destination = this.dataService.getCaReturnState();
+        let destination = this.dataService.getCaReturnState();
         if(destination) {
             this.dataService.setCaData(null);
             this.dataService.setCaReturnState(null);
+            this.dataService.setCaReturning(true);
             this.$state.go(destination);
         }
     }

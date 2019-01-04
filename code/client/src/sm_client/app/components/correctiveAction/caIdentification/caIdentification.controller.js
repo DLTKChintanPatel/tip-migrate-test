@@ -1,4 +1,4 @@
-// LINT_TAG 92BCA077549175730A08437D932DB2D56AC472711E38D4081CA15697EFF23E2A
+// LINT_TAG F77850F9B8E234A1E5C27619A7A7228C1BB980366950921A4F7E676EA459B14
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -91,6 +91,22 @@ class CaIdentificationController extends CorrectiveActionController {
             self.initUISortingOptions();
             self.loadCAIdentificationData();
         });
+
+        // if(this.dataService.getCaData()) {
+        //     this.dataService.setCaData(null);
+        //     this.caData = this.domain.getCaData();
+        //     this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
+        //     this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+        //     this.initUISortingOptions();
+        //     this.loadCAIdentificationData();
+        // }
+
+        setTimeout(() => {
+            if(this.domain.getReadyToUpdateHeader()) {
+                this.setHeaderInfo( this.domain.getCaData(), this.parentScope );
+                this.domain.setReadyToUpdateHeader(false);
+            }
+        }, 0);
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CAIdentificationParentId", displayAdminPane);
@@ -1824,7 +1840,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     /** Disable and enable field based on CA type */
     setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
-                if(readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
+        if(readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));

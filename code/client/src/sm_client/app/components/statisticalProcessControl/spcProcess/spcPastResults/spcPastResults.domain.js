@@ -1,4 +1,4 @@
-// LINT_TAG C1950D70D9D7479E805C5C09EE9FBB9523A07FDBDABA49387812B274C9F489C0
+// LINT_TAG D07FA564657CD3EDD72EF2D676C42ED09D56BD2F7D334030D6362F6AE0EE4583
 'use strict';
 import $log from 'hlog';
 
@@ -20,6 +20,7 @@ class SpcPastResultsDomain {
         this.mapSource = {};
         this.standalone = false;
         this.readOnly = false;
+        this.caPwadmin = {};
         this.query = {
             active: true
         }
