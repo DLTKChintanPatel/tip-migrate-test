@@ -32,6 +32,10 @@
             <div class="div-display-inline">
                 <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig" ng-click="vm.inpspectionIdentProcessCodeModal()">{{vm.vari[0].PROCESS_CODES}}</button>
             </div>
+            <div class="div-display-inline">
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-show="vm.isFromIpUiConfig && vm.userData.isWebAdmin"
+                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+            </div>
         </div>
         <div id="ipInspectIdentParentId" class="white-bk">
             <tipadminuidrawer ng-show="vm.isFromIpUiConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]"  is-visible="true"></tipadminuidrawer>
@@ -185,3 +189,7 @@
         </div>
     </div>
 </div>
+
+
+<!-- Data segment find form -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
