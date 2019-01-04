@@ -5,9 +5,13 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import assetRepairFormViewComponent from './assetRepairFormView.component';
 import assetRepairFormViewService from './assetRepairFormView.svc';
+import loginIdFindFormModule from '../../../common/loginIdFindForm/loginIdFindForm';
+import workOrderFindFormModule from '../../../common/workOrderFindForm/workOrderFindForm';
+import caCategoryFindFormModule from '../../../common/caCategoryFindForm/caCategoryFindForm';
 
 let assetRepairFormView = angular.module('assetRepairFormView', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router','dx','ngSanitize','app.common', 'grid',
+    loginIdFindFormModule.name,workOrderFindFormModule.name,caCategoryFindFormModule.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

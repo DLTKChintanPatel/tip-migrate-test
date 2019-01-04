@@ -3335,11 +3335,11 @@ class DataService {
             return this.doPut('Inspection/Unlock', params);
         }
     }
-    getCommonRelationList(params){
-        return this.doPut('cm/getCommonRelation',params);
+    getCommonRelationList(params) {
+        return this.doPut('cm/getCommonRelation', params);
     }
-    saveOrUpdateProceduretoCommonRel(params){
-        return this.doPut('cm/saveOrUpdateProceduretoCommonRelation',params);
+    saveOrUpdateProceduretoCommonRel(params) {
+        return this.doPut('cm/saveOrUpdateProceduretoCommonRelation', params);
     }
     findCommonCriteriaIpList(params) {
         return this.doPut('find/getIpCommonCriteriaList', params);
@@ -4694,7 +4694,7 @@ class DataService {
         return this.doPut('audit/getAmCommonCriteriaHist', params);
     }
 
-   saveDmCategoryData(params) {
+    saveDmCategoryData(params) {
         return this.doPut('dm/updateDMCategory', params);
     }
     saveKeywodFormView(params) {
@@ -4705,16 +4705,16 @@ class DataService {
         return this.doPut("dm/updateKeyword", params);
     }
 
-    saveUpdateDMTaskCode( params ){
-        return this.doPut( 'cm/updateDMTaskCode', params );
-    }
-    
-    getDmCategoryList( params ){
-        return this.doPut( 'dm/getDMCategory', params );
+    saveUpdateDMTaskCode(params) {
+        return this.doPut('cm/updateDMTaskCode', params);
     }
 
-    getKeywordList( params ){
-        return this.doPut( 'dm/getGKeyword', params );
+    getDmCategoryList(params) {
+        return this.doPut('dm/getDMCategory', params);
+    }
+
+    getKeywordList(params) {
+        return this.doPut('dm/getGKeyword', params);
     }
     queryAmSpecificCriteria(params) {
         return this.doPut('audit/getAmSpecificCriteriaList', params);
@@ -4749,7 +4749,7 @@ class DataService {
     }
 
     getRiSetup(params) {
-        return this.doPut('ri/getRiSetup',params);
+        return this.doPut('ri/getRiSetup', params);
     }
 
     saveRiSetup(params) {
@@ -4775,13 +4775,13 @@ class DataService {
     listAssetCategory(params) {
         return this.doPut("cm/assetCategory", params);
     }
-   
+
     deleteAssetCategory(params) {
         return this.doPut("cm/deleteOrReActivateAssetCategory", params)
 
     }
-	
-	
+
+
     listAssetClassification(params) {
         return this.doPut("cm/getAssetClassification", params);
     }
@@ -4990,7 +4990,7 @@ class DataService {
         return this.doPut("cm/saveOrUpdateCommonCalibration", params);
     }
 
-    
+
     getDmTypeDocumentList(params) {
         return this.doPut("dm/getDmTypeDocumentList", params);
     }
@@ -5030,28 +5030,84 @@ class DataService {
     getSpecificCalibrationList(params) {
         return this.doPut("cm/getSpecificCalibration", params);
     }
-    SaveOrUpdateDefaultCalibration(params){
+    SaveOrUpdateDefaultCalibration(params) {
         return this.doPut("cm/saveOrUpdateSpecificCalibration", params);
     }
     SaveOrUpdateSpecificCalibration(params) {
         return this.doPut("cm/saveOrUpdateSpecificCalibration", params);
     }
 
-    getData(params){
-        return this.doPut("cm/getCommonRelation",params)
+    getData(params) {
+        return this.doPut("cm/getCommonRelation", params)
     }
-    getGTTypeList(params){
-        return this.doPut('cm/getGtType',params);
+    getGTTypeList(params) {
+        return this.doPut('cm/getGtType', params);
     }
     getLoginIdList(params) {
         return this.doPut('find/getLoginIdList', params);
     }
-    gtTypeHistoryList(params){
-        return this.doPut('cm/getGtTypeHist',params);
+    gtTypeHistoryList(params) {
+        return this.doPut('cm/getGtTypeHist', params);
     }
     saveOrUpdateDmDocument(params) {
         return this.doPut("dm/saveOrUpdateDmDocument", params);
     }
+    getData(params) {
+        return this.doPut("cm/getCommonRelation", params)
+    }
+    listGTMaster(params) {
+        return this.doPut("gt/getGtMaster", params);
+    }
+    getgtMasterRevisiomHistory(params) {
+        return this.doPut("gt/getGtMasterHist", params);
+    }
+
+    getgtMasterToolUsage(params) {
+        return this.doPut("gt/getGtMasterUsage", params);
+    }
+    getgtMasterPreventiveMaintenance(params) {
+        return this.doPut("gt/getGtPreventMaintenance", params);
+    }
+    getgtMasterStnRelation(params) {
+        return this.doPut("gt/getGtStnRelation", params);
+    }
+    getgtMasterTestStation(params) {
+        return this.doPut("gt/getGtTestStation", params);
+    }
+    listTransactionOut(params) {
+        return this.doPut("cm/getOutTransactions", params);
+    }
+    getgtTransSupplierData(params) {
+        return this.doPut("cm/getGtCustTransList", params);
+    }
+    listAssetRepair(params) {
+        return this.doPut("gt/getToolRepair", params);
+    }
+    TransactionInListData(params) {
+        return this.doPut("cm/getInTransactions", params);
+    }
+    saveUpdateAssetRepair(params) {
+        return this.doPut("gt/saveOrUpdateToolRepair", params);
+    }
+    listAssetInventory(params) {
+        return this.doPut("gt/getInventory", params);
+    }
+    listAssetTransaction(params) {
+        return this.doPut("cm/getGtCustTransList", params);
+    }
+    SaveOrUpdateIssuetoUpdate(params) {
+        return this.doPut("cm/saveOrUpdateInTransactions", params);
+    }
+    listissuetoUpdate(params) {
+        return this.doPut("cm/getInTransactions", params);
+    }
+    getGtEscalationResultList2(params) {
+        return this.doPut("gt/getGtPreventMaintenance", params);
+    }
+    updateGtEscalationVoidDocument(params) {
+        return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

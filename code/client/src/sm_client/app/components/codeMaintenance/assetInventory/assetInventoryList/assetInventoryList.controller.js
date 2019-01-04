@@ -91,19 +91,48 @@ class AssetInventoryListController extends AssetInventoryController {
            {            
                alignment: 'center',
                dataField: 'toolClass',
-               caption: lang.ASSET_CLASSIFICATION
+               caption: lang.TOOL_NUMBER
            }, 
            {            
                 alignment: 'center',
                 dataField: 'toolClassDesc',
-                caption: lang.DESCRIPTION
+                caption: lang.TOOL_STATUS
 
            },
            {            
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-
+                caption: lang.LOCATION_CODE
+           },
+           {            
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.REQUESTING_EMPLOYEE
+           },
+           {            
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.AUTHORIZING_DOCUMENT_NUMBER
+           },
+           {            
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.DATE_OF_AUTHORIZING_DOCUMENT
+           },
+           {            
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.TEST_STATION_NUMBER
+           },
+           {            
+                alignment: 'center',
+                dataField: 'description',
+                caption: lang.DESCRIPTION
+           },
+           {            
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.STOCK_ROOM_LOCATION
            }
 
         ]

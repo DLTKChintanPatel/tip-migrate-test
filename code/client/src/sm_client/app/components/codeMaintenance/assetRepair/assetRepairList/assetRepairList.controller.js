@@ -90,20 +90,81 @@ class AssetRepairListController extends AssetRepairController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'toolClass',
-               caption: lang.ASSET_CLASSIFICATION
+               dataField: 'toolNum',
+               caption: lang.TOOL_NUMBER
            }, 
            {            
                 alignment: 'center',
-                dataField: 'toolClassDesc',
-                caption: lang.DESCRIPTION
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER
 
            },
            {            
                 alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-
+                dataField: 'repairStartDate',
+                caption: lang.DATE_REPAIR_STARTED
+           },
+           {            
+                alignment: 'center',
+                dataField: 'repairHrs',
+                caption: lang.REPAIR_HOURS
+           },
+           {            
+                alignment: 'center',
+                dataField: 'repairCost',
+                caption: lang.REPAIR_COST
+           },
+           {            
+                alignment: 'center',
+                dataField: 'repairCode',
+                caption: lang.REPAIR_CODE
+           },
+           {            
+                alignment: 'center',
+                dataField: 'loginid',
+                caption: lang.LOGIN_ID
+           },
+           {            
+                alignment: 'center',
+                dataField: 'repairedBy',
+                caption: lang.REPAIRED_BY
+           },
+           {            
+                alignment: 'center',
+                dataField: 'ncsn',
+                caption: lang.NC_SEQUENCE_NUMBER
+           },
+           {            
+                alignment: 'center',
+                dataField: 'businessUnit1',
+                caption: lang.CATEGORY_CODE
+           },
+           {            
+                alignment: 'center',
+                dataField: 'purchaseOrder',
+                caption: lang.PURCHASE_ORDER
+           },
+           {            
+                alignment: 'center',
+                dataField: 'replaceByToolNum',
+                caption: lang.REPLACED_BY_TOOL_NUMBER
+           },
+           {            
+                alignment: 'center',
+                dataField: 'gtype',
+                caption: lang.TOOL_TYPE
+           }
+           ,
+           {            
+                alignment: 'center',
+                dataField: 'ncRequired',
+                caption: lang.NON_CONFERENCE_REQUIRED
+           }
+           ,
+           {            
+                alignment: 'center',
+                dataField: 'replaceAction',
+                caption: lang.REPLACEMENT_ACTION
            }
 
         ]

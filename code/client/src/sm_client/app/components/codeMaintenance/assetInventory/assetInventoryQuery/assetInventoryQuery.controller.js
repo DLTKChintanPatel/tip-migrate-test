@@ -26,19 +26,20 @@ class AssetInventoryQueryController extends AssetInventoryController {
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            toolClass: this.domain.queryData.toolClass,
-            toolClassDesc: this.domain.queryData.toolClassDesc,
-            status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            //toolClass: this.domain.queryData.toolClass,
+            //toolClassDesc: this.domain.queryData.toolClassDesc,
+            //status: this.domain.active == true ? "A" : "I",
+            //businessUnit: this.userData.businessUnit,
+            businessUnit: "ORA",
         };
         this.dataService.listAssetInventory( params )
             .then( data => {
                 $log.info( 'listAssetInventory: ', data );
-                if ( data.message ) {
+                if ( data.data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistAssetInventoryQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gtToolClassList;
+                    this.domain.originalGridData = data.data.gtInventoryList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

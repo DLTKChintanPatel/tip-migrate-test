@@ -106,6 +106,14 @@ import keyword from './codeMaintenance/keyword/keyword';
 import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
 import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
+import  './codeMaintenance/gtMaster/gtMaster';
+import './codeMaintenance/assetInventory/assetInventory';
+import './codeMaintenance/assetRepair/assetRepair';
+import './codeMaintenance/gtTransaction/gtTransaction';
+import './codeMaintenance/gtInTransaction/gtInTransaction';
+import './codeMaintenance/assetTransaction/assetTransaction';
+import './codeMaintenance/gtEscalation/gtEscalation';
+import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -205,6 +213,14 @@ export default angular.module( 'app.components', [
     'app.defaultcalibration',
     'app.gttype',
     'app.documentmanagement',
+    'app.gtmaster',
+    'app.assetrepair',
+    'app.assetinventory',
+    'app.gttransaction',
+    'app.gtintransaction',
+    'app.assettransaction',
+    'app.gtescalation',
+    'app.issuetoupdate'
     ] )
     .controller( 'ComponentController', ComponentController );
 

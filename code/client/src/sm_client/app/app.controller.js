@@ -2865,6 +2865,12 @@ class AppController extends ComponentController {
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
+                                        "name": lang.GT_MASTER,
+                                        "url": "app.gtmaster.gtmasterquery",// app.gageandtool.gtprocess
+                                        //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
                                         "name": lang.GT_PROCESS,
                                         "url": "app.accesscontrol.loginid.loginidquery",// app.gageandtool.gtprocess
                                         "accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
@@ -2883,29 +2889,59 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": true,
-                                        "name": lang.CALIBRATION_SCHEDULE,
-                                        "url": "app.codemaintenance.gtcalibrationschedule",// app.gageandtool.gtprocess
-                                        //'"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": true,
-                                        "name": lang.PM_SCHEDULE,
-                                        "url": "app.codemaintenance.gtpmschedule",// app.gageandtool.gtprocess
+                                        "name": lang.ISSUE_TO_UPDATE,
+                                        "url": "app.codemaintenance.issuetoupdate",// app.gageandtool.gtprocess
                                         //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     },
                                     {
                                         "isVisible": true,
-                                        "name": lang.CALIBRATION_CERTIFICATION_LETTER,
-                                        "url": "app.codemaintenance.gtcertificationletter",// app.gageandtool.gtprocess
+                                        "name": lang.TRANSACTION_OUT,
+                                        "url": "app.gttransaction.gttransactiontransferout",// app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                        //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.TRANSACTION_IN,
+                                        "url": "app.gtintransaction.gtintransactiontransferin",// app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                        //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.ASSET_TRANSACTION,
+                                        "url": "app.assettransaction.assettransactionquery",// app.gageandtool.gtprocess app.gageandtool.gtprocess
                                         //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     }
                                 ]
                             }
                         ]
                     },
-                    // {
-                    //     "menuName": lang.REPORTS
-                    // },
+                    {
+                       "menuName": lang.REPORTS,
+                    "ul": [
+                        {
+                            "li": [
+                                {
+                                    "isVisible": true,
+                                    "name": lang.CALIBRATION_SCHEDULE,
+                                    "url": "app.codemaintenance.gtcalibrationschedule",// app.gageandtool.gtprocess
+                                    //'"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                },
+                                {
+                                    "isVisible": true,
+                                    "name": lang.PM_SCHEDULE,
+                                    "url": "app.codemaintenance.gtpmschedule",// app.gageandtool.gtprocess
+                                    //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                },
+                                {
+                                    "isVisible": true,
+                                    "name": lang.CALIBRATION_CERTIFICATION_LETTER,
+                                    "url": "app.codemaintenance.gtcertificationletter",// app.gageandtool.gtprocess
+                                    //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                }
+                            ]
+                        }
+                    ]
+                    },
                     {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
@@ -2942,6 +2978,12 @@ class AppController extends ComponentController {
                                         "name": lang.PROGRAM_TO_NOTIFICATION_RELATION,
                                         "url": "app.programtonotificationrelation.programtonotificationrelationquery",
                                         //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.ESCALATION,
+                                        "url": "app.gtescalation.gtescalationquery",
+
                                     },
                                 ]
                             },

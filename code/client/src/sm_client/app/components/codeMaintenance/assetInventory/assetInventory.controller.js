@@ -225,15 +225,15 @@ class AssetInventoryController extends CodeMaintenanceController {
     }
 
     navToListTab(){
-        this.$state.go('app.codemaintenance.assetinventory.assetinventorylist');
+        this.$state.go('app.assetinventory.assetinventorylist');
     }
 
     navToQueryTab(){
-        this.$state.go('app.codemaintenance.assetinventory.assetinventoryquery');
+        this.$state.go('app.assetinventory.assetinventoryquery');
     }
 
     navToFormViewTab(){
-        this.$state.go('app.codemaintenance.assetinventory.assetinventoryformview');
+        this.$state.go('app.assetinventory.assetinventoryquery');
     }
 
     convertCheckbox(value) {

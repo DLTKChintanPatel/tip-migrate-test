@@ -1,0 +1,103 @@
+// LINT_TAG B351B496A137A39EFADEA5A41DE442862C04933CF218773C78887B492325FCBF
+'use strict';
+import $log from 'hlog';
+import GTMasterController from '../gtMaster.controller'
+
+class GTMasterCalibrationController extends GTMasterController {
+    constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice) {
+        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope);
+        this.scope = $scope;
+        this.location = $location;
+        this.$state = $state;
+        this.fromState = $stateParams.fromState;
+        this.gtMasterCalibrationService = gtMasterCalibrationService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.gtMasterService = gtmasterservice;
+        this.domain = gtmasterdomain;
+
+        this.record = {};
+        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+            this.record = angular.copy(this.domain.currentSelectedRecord);
+        }
+
+        if(this.domain.recordEdited){
+            this.record = {
+                businessUnit: this.userData.businessUnit,
+            }
+        }
+        let self = this;
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
+            self.record = angular.copy(self.domain.currentSelectedRecord);
+        } );
+        $scope.$on( 'SAVE_DATA', function ( ) {
+            if(self.record.category && self.record.category != ""){
+                self.saveData(self.record);
+            }else{
+                self.warningMessage = self.vari[0].ENTER_CATEGORY_CODE;
+                this.warningMessOkClickAction = () => {
+                    setTimeout(() => { $('#category').focus(); }, 500);
+                }
+                angular.element('#warningMessGTMasterIdentification').modal('show');
+            }
+        } );
+        $scope.$on( 'CANCEL_DATA', function ( ) {
+            self.record = angular.copy(self.domain.currentSelectedRecord);
+        });
+        $scope.$on( 'CREATE_DATA', function ( ) {
+            self.record = [];
+             self.record = {
+                 businessUnit: self.userData.businessUnit,
+             }
+        } );
+        $scope.$on( 'DELETE_DATA', function ( ) {
+            self.record = angular.copy(self.domain.currentSelectedRecord);
+        } );
+        
+        $scope.$on( '$stateChangeStart', function ( event ) {
+            if ( self.domain.recordEdited ) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#warningMessGTMasterIdentification').modal('show');
+            }
+            // transitionTo() promise will be rejected with
+            // a 'transition prevented' error
+        } );
+        // $scope.$on( 'RECORD_CHANGED', function ( ) {
+        //     $log.info( 'recordChanged' );
+        // } );
+    } 
+    clearQuery(){
+        $log.info( 'clearQuery' );
+        this.domain.queryData = [];
+    }
+
+    queryData(){
+        $log.info( 'queryData' );
+        let params = {
+            category: this.domain.queryData.category,
+            categoryDesc: this.domain.queryData.categoryDesc,
+            status: this.domain.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit,
+           
+        };
+        this.listGTMaster( params )
+            .then( data => {
+                $log.info( 'listGTMaster: ', data );
+                if ( data.message ) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessGTMasterCalibration').modal('show');
+                } else {
+                    this.domain.originalGridData = data.gtCategoryList;
+                    this.domain.currentRecordIndex = null;
+                    this.domain.currentSelectedRecord = null;
+                    this.navToListTab();
+                }
+            } );
+    }
+
+    listGTMaster( params ) {
+        return this.dataService.listGTMaster(params).then(result => result.data);
+    }
+}
+
+export default GTMasterCalibrationController;

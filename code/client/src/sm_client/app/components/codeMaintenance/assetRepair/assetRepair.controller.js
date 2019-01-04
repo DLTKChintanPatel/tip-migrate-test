@@ -50,11 +50,29 @@ class AssetRepairController extends CodeMaintenanceController {
 
     saveData(record){
         let params = {
-            isNew: this.domain.newRecord,
+            //isNew: this.domain.newRecord,
+            isNew: false,
             businessUnit: this.userData.businessUnit,
-            toolClass : record.toolClass,
-            toolClassDesc : record.toolClassDesc,
-            status : "A",
+            toolNum: this.record.toolNum,
+            repairStartDate: this.record.repairStartDate,
+            repairHrs: this.record.repairHrs,
+            repairEndDate: this.record.repairEndDate,
+            repairCost:this.record.repairCost,
+            repairCode:this.record.repairCode,
+            loginid:this.record.loginid,
+            repairMtsn:this.record.repairMtsn,
+            ncsn:this.record.ncsn,
+            repairedBy:this.record.repairedBy,
+            repairSn:this.record.repairSn,
+            businessUnit :this.record.businessUnit,
+            workOrder: this.record.workOrder,
+            attachmentGrp:this.record.attachmentGrp,
+            gtype:this.record.gtype,
+            replaceByToolNum: this.record.replaceByToolNum,
+            purchaseOrder:this.record.purchaseOrder,
+            ncRequired:this.record.ncRequired,
+            replaceAction:this.record.replaceAction,
+
         }
         
             this.saveUpdateAssetRepair(params)
@@ -225,15 +243,15 @@ class AssetRepairController extends CodeMaintenanceController {
     }
 
     navToListTab(){
-        this.$state.go('app.codemaintenance.assetrepair.assetrepairlist');
+        this.$state.go('app.assetrepair.assetrepairlist');
     }
 
     navToQueryTab(){
-        this.$state.go('app.codemaintenance.assetrepair.assetrepairquery');
+        this.$state.go('app.assetrepair.assetrepairquery');
     }
 
     navToFormViewTab(){
-        this.$state.go('app.codemaintenance.assetrepair.assetrepairformview');
+        this.$state.go('app.assetrepair.assetrepairformview');
     }
 
     convertCheckbox(value) {
