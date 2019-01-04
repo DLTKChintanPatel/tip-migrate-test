@@ -1,4 +1,4 @@
-// LINT_TAG 64F9DA1B6A8B42F02D085988304610B6CDB31D5633A3EAB602D03B0DED330CA2
+// LINT_TAG 15825E4354F97F15C40C554F9EF368D490449AB3A3DD420046D3D94747463FD7
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -212,7 +212,7 @@ class NcIdentificationController extends NonconformanceController {
                             this.ncHoldRel.dateModified = null;
                             this.ncHoldRel.isOnHold == 'F'
                         }else{
-                            this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.frmtDateToDate(this.ncHoldRel.dateModified) : null;
+                            this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.dateToFrmtDateDetailed(this.ncHoldRel.dateModified) : null;
                         }
                         //super.setHeaderInfo( this.ncRecord, this.parentScope );
                         // let row = {
@@ -662,7 +662,7 @@ class NcIdentificationController extends NonconformanceController {
                             this.ncHoldRel.dateModified = null;
                             this.ncHoldRel.isOnHold == 'F'
                         }else{
-                            this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.frmtDateToDate(this.ncHoldRel.dateModified) : null;
+                            this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.dateToFrmtDateDetailed(this.ncHoldRel.dateModified) : null;
                         }
                         this.updateWithNcRecord(this.ncRecord);
                         this.formatDate();
@@ -3682,7 +3682,7 @@ class NcIdentificationController extends NonconformanceController {
             if (this.ncRecord.ncLotQty == 1) {
                 this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
             }
-            
+
             /**
              * TODO - Discuss with Niraj why these values are not showing up on the screen
              * even though the bindValue matches and dataModified is triggered.
@@ -4696,7 +4696,7 @@ class NcIdentificationController extends NonconformanceController {
                                 this.ncHoldRel.dateModified = null;
                                 this.ncHoldRel.isOnHold == 'F';
                             }else{
-                                this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.frmtDateToDate(this.ncHoldRel.dateModified) : null;
+                                this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.dateToFrmtDateDetailed(this.ncHoldRel.dateModified) : null;
                             }
                             this.updateWithNcRecord(this.ncRecord);
                             this.updateViews();
@@ -4866,6 +4866,10 @@ class NcIdentificationController extends NonconformanceController {
                 this.saveNcDataToDb();
             }
         });
+    }
+
+    isNCOnHold() {
+        return ((this.ncHoldRel && this.ncHoldRel.isOnHold == 'T')? true : false);
     }
 
 }
