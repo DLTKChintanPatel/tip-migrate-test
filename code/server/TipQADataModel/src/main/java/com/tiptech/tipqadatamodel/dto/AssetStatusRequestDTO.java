@@ -11,7 +11,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class AssetStatusRequestDTO extends BaseRequestDTO {
 
-    private long gtStatusPk;
+    //private long gtStatusPk;
     private String gtStatusCode;
     private String statusDesc;
     private String preventModUsage;
@@ -20,7 +20,7 @@ public class AssetStatusRequestDTO extends BaseRequestDTO {
     private String recalcCalDueChkOutEmp;
     private String recalcCalDueChkOutSup;
     private String recalcCalDueTransOut;
-    private String RStatus;
+    private String status;
     private String preventToolsFromReport;
     private boolean isNew;
 
@@ -32,13 +32,13 @@ public class AssetStatusRequestDTO extends BaseRequestDTO {
         this.isNew = isNew;
     }
 
-    public long getGtStatusPk() {
+    /*public long getGtStatusPk() {
         return this.gtStatusPk;
     }
 
     public void setGtStatusPk(long gtStatusPk) {
         this.gtStatusPk = gtStatusPk;
-    }
+    }*/
 
     public String getGtStatusCode() {
         return this.gtStatusCode;
@@ -104,12 +104,12 @@ public class AssetStatusRequestDTO extends BaseRequestDTO {
         this.recalcCalDueTransOut = recalcCalDueTransOut;
     }
 
-    public String getRStatus() {
-        return this.RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public String getPreventToolsFromReport() {

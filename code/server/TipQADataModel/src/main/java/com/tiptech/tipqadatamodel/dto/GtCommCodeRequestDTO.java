@@ -12,22 +12,22 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class GtCommCodeRequestDTO extends BaseRequestDTO{
     
-     private long gtCommCodePk;
+    // private long gtCommCodePk;
      private String commRefNum;
      private String commDesc;
      private String businessUnit;
      private String appliesToCalibration;
      private String appliesToPm;
-     private String RStatus;
+     private String status;
      private boolean isNew;
 
-    public long getGtCommCodePk() {
+   /* public long getGtCommCodePk() {
         return gtCommCodePk;
     }
 
     public void setGtCommCodePk(long gtCommCodePk) {
         this.gtCommCodePk = gtCommCodePk;
-    }
+    }*/
 
     public String getCommRefNum() {
         return commRefNum;
@@ -69,13 +69,15 @@ public class GtCommCodeRequestDTO extends BaseRequestDTO{
         this.appliesToPm = appliesToPm;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
+
+    
 
     public boolean isIsNew() {
         return isNew;

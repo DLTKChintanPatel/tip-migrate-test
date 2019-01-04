@@ -14,7 +14,9 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  */
 public class GtToolClassResponseDTO  extends BaseDTO {
    private String toolClass;
-     private String toolClassDesc;
+   private String toolClassDesc;
+   private String status;
+    private String businessUnit;
 
     public String getToolClass() {
         return toolClass;
@@ -30,6 +32,22 @@ public class GtToolClassResponseDTO  extends BaseDTO {
 
     public void setToolClassDesc(String toolClassDesc) {
         this.toolClassDesc = toolClassDesc;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
      
     

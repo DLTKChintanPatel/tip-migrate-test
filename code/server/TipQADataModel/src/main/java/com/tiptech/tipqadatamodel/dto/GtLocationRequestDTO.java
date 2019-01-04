@@ -17,7 +17,7 @@ public class GtLocationRequestDTO extends BaseRequestDTO {
     private String stockRoom;
     private String gtype;
     private String businessUnit;
-    private String RStatus;
+    private String status;
     private String primaryGtLocationContact;
     private String secondaryGtLocationContact;
     private String alternateGtLocationContact;
@@ -71,13 +71,15 @@ public class GtLocationRequestDTO extends BaseRequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
+
+    
 
     public String getPrimaryGtLocationContact() {
         return primaryGtLocationContact;

@@ -14,21 +14,24 @@ import org.apache.commons.lang3.StringUtils;
  * @author Ryali
  */
 public class KeywordRequestDTO extends RequestDTO {
+
+    private long gkeywordPk;
+    private String keyword;
+    private String appliesToDm;
+    private String businessUnit;
+    private String appliesToDmViewer;
+    private String rstatus;
+    private boolean isDeleted;
+
+    public long getGkeywordPk() {
+        return gkeywordPk;
+    }
+
+    public void setGkeywordPk(long gkeywordPk) {
+        this.gkeywordPk = gkeywordPk;
+    }
+
     
-     private long gKeywordPk;
-     private String keyword;
-     private String appliesToDm;
-     private String businessUnit;
-     private String appliesToDmViewer;
-     private String RStatus;
-
-    public long getgKeywordPk() {
-        return gKeywordPk;
-    }
-
-    public void setgKeywordPk(long gKeywordPk) {
-        this.gKeywordPk = gKeywordPk;
-    }
 
     public String getKeyword() {
         return keyword;
@@ -62,27 +65,34 @@ public class KeywordRequestDTO extends RequestDTO {
         this.appliesToDmViewer = appliesToDmViewer;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getRstatus() {
+        return rstatus;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setRstatus(String rstatus) {
+        this.rstatus = rstatus;
     }
+
+    public boolean isIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(boolean isDeleted) {
+        this.isDeleted = isDeleted;
+    }
+
     
     
     
-    
-    
-    
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
-        if(StringUtils.isEmpty(businessUnit)) {
+        if (StringUtils.isEmpty(businessUnit)) {
             message = addMessage(message, "\nBusiness Unit : ");
             message.append(businessUnit);
         }
         return message;
     }
-    
+
 }

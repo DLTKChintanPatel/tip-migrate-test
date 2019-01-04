@@ -1,0 +1,27 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
+import java.util.List;
+
+/**
+ *
+ * @author CSD5597
+ */
+public class DmDocumentHistoryResponseDTO extends BaseDTO{
+    
+    private List<DmDocumentHist> dmDocumentHist;
+
+    public List<DmDocumentHist> getDmDocumentHist() {
+        return dmDocumentHist;
+    }
+
+    public void setDmDocumentHist(List<DmDocumentHist> dmDocumentHist) {
+        this.dmDocumentHist = dmDocumentHist;
+    }
+    
+}

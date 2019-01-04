@@ -2,6 +2,10 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.ArrayList;
+import java.util.List;
+
+
 
 
 /**
@@ -9,27 +13,41 @@ package com.tiptech.tipqadatamodel.domain;
  */
 public class GDepartments  extends DomainBase {
 
-
-     private long GDepartmentsPk;
+     private long gdepartmentsPk;
      private String deptCode;
      private String deptNumber;
      private String deptName;
      private String businessUnit;
      private String appliesToDmViewer;
      private String RStatus;
-
+     
+     private List<GDepartmentToAprovals> gDepartmentToAprovalsList = new ArrayList<GDepartmentToAprovals>();
+     
+     
+     
     public GDepartments() {
         super();
     }
 
-    public long getGDepartmentsPk() {
-        return GDepartmentsPk;
+    
+    public GDepartments(long gdepartmentsPk, String deptCode, String deptNumber, String deptName, String businessUnit, String appliesToDmViewer, String RStatus, List<GDepartmentToAprovals> gDepartmentToAprovalsList) {
+       this.gdepartmentsPk = gdepartmentsPk;
+       this.deptCode = deptCode;
+       this.deptNumber = deptNumber;
+       this.deptName = deptName;
+       this.businessUnit = businessUnit;
+       this.appliesToDmViewer = appliesToDmViewer;
+       this.RStatus = RStatus;
+       this.gDepartmentToAprovalsList = gDepartmentToAprovalsList;
     }
 
-    public void setGDepartmentsPk(long GDepartmentsPk) {
-        this.GDepartmentsPk = GDepartmentsPk;
+    public long getGdepartmentsPk() {
+        return gdepartmentsPk;
     }
 
+    public void setGdepartmentsPk(long gdepartmentsPk) {
+        this.gdepartmentsPk = gdepartmentsPk;
+    }
     
     public String getDeptCode() {
         return this.deptCode;
@@ -66,15 +84,23 @@ public class GDepartments  extends DomainBase {
     public void setAppliesToDmViewer(String appliesToDmViewer) {
         this.appliesToDmViewer = appliesToDmViewer;
     }
+
     public String getRStatus() {
-        return this.RStatus;
+        return RStatus;
     }
-    
+
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
     }
 
 
+    public List<GDepartmentToAprovals> getgDepartmentToAprovalsList() {
+        return gDepartmentToAprovalsList;
+    }
+
+    public void setgDepartmentToAprovalsList(List<GDepartmentToAprovals> gDepartmentToAprovalsList) {
+        this.gDepartmentToAprovalsList = gDepartmentToAprovalsList;
+    }
 
 
 }

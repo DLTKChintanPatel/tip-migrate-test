@@ -62,7 +62,7 @@ public class GtStockRoomDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
          if (!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("status", req.getStatus()));
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
 
 
@@ -72,17 +72,26 @@ public class GtStockRoomDAO extends BaseDAO {
 
     }
 
-    public GtStockRoom getStockRoom(String stockRoom, List<String> businessUnits) {
+    public GtStockRoom getStockRoom(String stockRoom, String rstatus,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStockRoom.class);
         cr.add(Restrictions.eq("stockRoom", stockRoom));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rstatus));
+        GtStockRoom response = (GtStockRoom) cr.uniqueResult();
+        return response;
+    }
+    
+    public GtStockRoom duplicateStockRoom(String stockRoom, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtStockRoom.class);
+        cr.add(Restrictions.eq("stockRoom", stockRoom));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         GtStockRoom response = (GtStockRoom) cr.uniqueResult();
         return response;
     }
 
-    public void saveOrUpdateStockRoom(GtStockRoom gtStockRoom, Boolean isNewRecord) throws Exception {
+    public void saveOrUpdateStockRoom(GtStockRoom stockRoom, Boolean isNewRecord) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -90,9 +99,9 @@ public class GtStockRoomDAO extends BaseDAO {
             tx.setTimeout(1000);
             if (isNewRecord) {
                 // set RStatus?
-                session.save(gtStockRoom);
+                session.save(stockRoom);
             } else {
-                session.update(gtStockRoom);
+                session.update(stockRoom);
             }
 
             tx.commit();

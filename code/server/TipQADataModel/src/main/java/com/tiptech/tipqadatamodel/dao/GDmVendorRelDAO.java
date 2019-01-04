@@ -6,17 +6,15 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
-import com.tiptech.tipqadatamodel.dto.GDmVendorRelResultDTO;
+import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
+import java.util.ArrayList;
+import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,14 +23,13 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author jmc
  */
-
 @Repository(value = "GDmVendorRelDAO")
 @Transactional
 public class GDmVendorRelDAO {
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-      
+
     public GDmVendorRel getGDmVendorRel(long dmsn, String supplier, String siteCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDmVendorRel.class);
@@ -41,57 +38,91 @@ public class GDmVendorRelDAO {
         cr.add(Restrictions.eq("siteCode", siteCode));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         GDmVendorRel vendor = (GDmVendorRel) cr.uniqueResult();
-          
+
         return vendor;
     }
-    
-    public Boolean deleteGDmVendorRel(GDmVendorRel gDmVendorRel) throws Exception{
+
+    public Boolean deleteGDmVendorRel(GDmVendorRel gDmVendorRel) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             session.delete(gDmVendorRel);
-            tx.commit(); 
-            session.close(); 
+            tx.commit();
+            session.close();
             isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
             isSuccess = false;
-            throw e; 
-        } 
+            throw e;
+        }
         return isSuccess;
-    } 
-    
-    public Boolean saveGDmVendorRel( GDmVendorRel smRecord, Session session ) throws Exception{
+    }
+
+    public Boolean saveGDmVendorRel(GDmVendorRel smRecord, Session session) throws Exception {
         session.saveOrUpdate(smRecord);
-        
+
         return true;
     }
-    
-    public Boolean saveGDmVendorRel(GDmVendorRel smRecord) throws Exception{
+
+    public Boolean saveGDmVendorRel(GDmVendorRel smRecord) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
-            session.saveOrUpdate(smRecord); 
-            tx.commit(); 
-            session.close(); 
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(smRecord);
+            tx.commit();
+            session.close();
             isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
             isSuccess = false;
-            throw e; 
-        } 
+            throw e;
+        }
         return isSuccess;
-    }      
+    }
+    
+    public List<GDmVendorRelationRequestDTO> getGDmVendorRelList(String businessUnit, long dmsn) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DISTINCT GDMV.G_DM_VENDOR_REL_PK,GDMV.DMSN,GDMV.SUPPLIER,GDMV.SITE_CODE ,GDMV.BUSINESS_UNIT,GDMV.WHO_MODIFIED,GDMV.DATE_MODIFIED,GDMV.DMSN_BUSINESS_UNIT,GV.V_NAME,GV.SR_CATEGORY,GV.V_TYPE  FROM G_DM_VENDOR_REL GDMV,G_VENDOR GV WHERE GDMV.SUPPLIER=GV.V_NUMBER AND GDMV.DMSN=:DMSN AND GDMV.DMSN_BUSINESS_UNIT=:DMSN_BUSINESS_UNIT ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        List<GDmVendorRelationRequestDTO> result = new ArrayList<>();
+        query.setParameter("DMSN", dmsn);
+        query.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            GDmVendorRelationRequestDTO record = new GDmVendorRelationRequestDTO(element);
+            result.add(record);
+        }
+        return result;
+    }
+    
+    
+    public Boolean deleteGDmVendorsRel(GDmVendorRel req) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_DM_VENDOR_REL \n"
+                + "WHERE SUPPLIER = :SUPPLIER AND SITE_CODE = :SITE_CODE AND BUSINESS_UNIT = :BUSINESS_UNIT  AND DMSN = :DMSN ");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("SUPPLIER", req.getSupplier());
+        query.setParameter("SITE_CODE", req.getSiteCode());
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        query.setParameter("DMSN", req.getDmsn());
+        query.executeUpdate();
+        return true;
+    }
 }

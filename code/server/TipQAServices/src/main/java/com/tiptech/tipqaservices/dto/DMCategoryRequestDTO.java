@@ -5,7 +5,9 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
+import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
+import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 /**
  *
@@ -19,7 +21,9 @@ public class DMCategoryRequestDTO extends RequestDTO {
     private String dmCategoryDesc;
     private String forceLoginidUse;
     private String appliesToDmViewer;
-    private String RStatus;
+    private String rstatus;
+    private boolean isDeleted;
+    private List<DmCatToAprovals> dmCatToAprovalsList;
 
     public long getDmCategoryPk() {
         return dmCategoryPk;
@@ -69,13 +73,31 @@ public class DMCategoryRequestDTO extends RequestDTO {
         this.appliesToDmViewer = appliesToDmViewer;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getRstatus() {
+        return rstatus;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setRstatus(String rstatus) {
+        this.rstatus = rstatus;
     }
+
+    public boolean isIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(boolean isDeleted) {
+        this.isDeleted = isDeleted;
+    }
+
+    public List<DmCatToAprovals> getDmCatToAprovalsList() {
+        return dmCatToAprovalsList;
+    }
+
+    public void setDmCatToAprovalsList(List<DmCatToAprovals> dmCatToAprovalsList) {
+        this.dmCatToAprovalsList = dmCatToAprovalsList;
+    }
+
+ 
     
     
     @Override
@@ -87,7 +109,5 @@ public class DMCategoryRequestDTO extends RequestDTO {
         }
         return message;
     }
-    
-    
     
 }
