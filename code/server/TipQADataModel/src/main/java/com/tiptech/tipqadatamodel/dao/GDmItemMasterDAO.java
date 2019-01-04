@@ -135,5 +135,5 @@ public class GDmItemMasterDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         GItemMaster gContract = (GItemMaster) cr.uniqueResult();
         return gContract;
-    }
+}
 }

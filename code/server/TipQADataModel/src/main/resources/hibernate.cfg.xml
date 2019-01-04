@@ -448,15 +448,11 @@
    <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalCriteriahst.hbm.xml"/>
    <mapping resource="com/tiptech/tipqadatamodel/domain/GtRepair.hbm.xml"/>
    <mapping resource="com/tiptech/tipqadatamodel/domain/GtInventory.hbm.xml"/>
-   <mapping resource="com/tiptech/tipqadatamodel/domain/GtTstStation.hbm.xml"/>
-   <mapping resource="com/tiptech/tipqadatamodel/domain/GtTstStationHst.hbm.xml"/>
+   <mapping resource="com/tiptech/tipqadatamodel/domain/DmNotifications.hbm.xml"/>
+   <mapping resource="com/tiptech/tipqadatamodel/domain/DmAppr.hbm.xml"/>
+   <mapping resource="com/tiptech/tipqadatamodel/domain/DmNotificationsHist.hbm.xml"/>
+   <mapping resource="com/tiptech/tipqadatamodel/domain/GtTstStation.hbm.xml"/>   <mapping resource="com/tiptech/tipqadatamodel/domain/GtTstStationHst.hbm.xml"/>
    <mapping resource="com/tiptech/tipqadatamodel/domain/GtStdUsed.hbm.xml"/>
    <mapping resource="com/tiptech/tipqadatamodel/domain/GtStdUsedHist.hbm.xml"/>
-   
-   
-   
-   
-
-    
   </session-factory>
 </hibernate-configuration>

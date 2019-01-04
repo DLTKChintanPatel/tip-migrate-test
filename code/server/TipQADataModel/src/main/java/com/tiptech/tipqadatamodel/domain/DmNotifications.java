@@ -2,6 +2,13 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
+
 
 
 /**
@@ -14,6 +21,16 @@ public class DmNotifications  extends DomainBase {
      private long dmsn;
      private String approvalGroup;
      private String businessUnit;
+     private long revision;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date nextEscDate;
+     private String lastEscLoginid;
+     private Date docReviewDate;
+     private String docRev;
+     private String Status;
+     private String isVerified;
+     
 
     public DmNotifications() {
     }
@@ -24,6 +41,22 @@ public class DmNotifications  extends DomainBase {
        this.approvalGroup = approvalGroup;
        this.businessUnit = businessUnit;
     }
+    
+   //ADD 
+    public DmNotifications(long dmNotificationsPk, long dmsn, String approvalGroup, String businessUnit, long revision, Date nextEscDate, String lastEscLoginid, Date docReviewDate, String docRev, String Status, String isVerified) {
+        this.dmNotificationsPk = dmNotificationsPk;
+        this.dmsn = dmsn;
+        this.approvalGroup = approvalGroup;
+        this.businessUnit = businessUnit;
+        this.revision = revision;
+        this.nextEscDate = nextEscDate;
+        this.lastEscLoginid = lastEscLoginid;
+        this.docReviewDate = docReviewDate;
+        this.docRev = docRev;
+        this.Status = Status;
+        this.isVerified = isVerified;
+    }
+    
    
     public long getDmNotificationsPk() {
         return this.dmNotificationsPk;
@@ -54,8 +87,64 @@ public class DmNotifications  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
+
+    public Date getNextEscDate() {
+        return nextEscDate;
+    }
+
+    public void setNextEscDate(Date nextEscDate) {
+        this.nextEscDate = nextEscDate;
+    }
+
+    public String getLastEscLoginid() {
+        return lastEscLoginid;
+    }
+
+    public void setLastEscLoginid(String lastEscLoginid) {
+        this.lastEscLoginid = lastEscLoginid;
+    }
+
+    public Date getDocReviewDate() {
+        return docReviewDate;
+    }
+
+    public void setDocReviewDate(Date docReviewDate) {
+        this.docReviewDate = docReviewDate;
+    }
+
+    public String getDocRev() {
+        return docRev;
+    }
+
+    public void setDocRev(String docRev) {
+        this.docRev = docRev;
+    }
+
+    public String getStatus() {
+        return Status;
+    }
+
+    public void setStatus(String Status) {
+        this.Status = Status;
+    }
+
+    public String getIsVerified() {
+        return isVerified;
+    }
+
+    public void setIsVerified(String isVerified) {
+        this.isVerified = isVerified;
+    }
 
 
+   
 
 }
 
