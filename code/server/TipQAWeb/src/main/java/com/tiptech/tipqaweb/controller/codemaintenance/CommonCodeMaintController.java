@@ -105,6 +105,7 @@ import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtVendUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
@@ -222,6 +223,8 @@ import com.tiptech.tipqaservices.dto.GtToolUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTstStationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.GtVendUseResponseDTO;
+import com.tiptech.tipqaservices.dto.GtVendUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
@@ -2477,4 +2480,34 @@ public class CommonCodeMaintController {
         return response;
 
     }
+    
+     @RequestMapping(value = "/cm/getVendUse", method = RequestMethod.PUT)
+    public GtVendUseResponseListDTO getVendUse(@RequestBody GtVendUseRequestDTO req) {
+        GtVendUseResponseListDTO response = null;
+        try {
+            response = commonCodeMaintService.getVendUse(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtVendUseResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+      @RequestMapping(value = "/cm/saveOrUpdateVendUse", method = RequestMethod.PUT)
+    public GtVendUseResponseDTO saveOrUpdateVendUse(@RequestBody GtVendUseRequestDTO req) {
+        GtVendUseResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateVendUse(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtVendUseResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+
+    }
+    
 }
