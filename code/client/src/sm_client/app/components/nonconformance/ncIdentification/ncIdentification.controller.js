@@ -1,4 +1,4 @@
-// LINT_TAG E97FFA1054D55E0F9712E938534AB6CD1A8DDA4ECAC36944F8C7B08DE69B9B90
+// LINT_TAG 64F9DA1B6A8B42F02D085988304610B6CDB31D5633A3EAB602D03B0DED330CA2
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -3605,7 +3605,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.ncPn = selectedRow.partNumber;
             this.ncRecord.ncPnRev = selectedRow.partRevision;
             this.ncRecord.ncLn = selectedRow.lineNumber;
-            this.ncRecord.ncPo = selectedRow.poNumber.toUpperCase();
+            this.ncRecord.ncPo = selectedRow.poNumber ? selectedRow.poNumber.toUpperCase() : selectedRow.poNumber;
             this.ncRecord.releaseNum = selectedRow.releaseNum;
             this.ncRecord.ncProject = selectedRow.wdsProject;
             this.ncRecord.ncCommodity = selectedRow.commRefNum;
@@ -3681,9 +3681,8 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.ncDrawNum = selectedRow.drawingNumber;
             if (this.ncRecord.ncLotQty == 1) {
                 this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
-            } else {
-                this.ncRecord.ncQtyNc = null;
             }
+            
             /**
              * TODO - Discuss with Niraj why these values are not showing up on the screen
              * even though the bindValue matches and dataModified is triggered.
