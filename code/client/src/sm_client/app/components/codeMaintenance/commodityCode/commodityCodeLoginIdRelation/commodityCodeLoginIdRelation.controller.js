@@ -1,4 +1,4 @@
-// LINT_TAG 388F742CF9AF75A372526A64F3F55F66C08941A08424AAE06F1DA12C1C6DF05F
+// LINT_TAG DC967F85276B442C9D3EA38D092C272F0517664D096E091AF09249AD1D6E7F23
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -115,7 +115,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                             container.append(` `);
                         }
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited && ${options.rowIndex} != ${selectedRelationIndex})" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.$scope));
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited && ${options.rowIndex} != ${selectedRelationIndex})" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.$scope));
                     };
                 }
             } );

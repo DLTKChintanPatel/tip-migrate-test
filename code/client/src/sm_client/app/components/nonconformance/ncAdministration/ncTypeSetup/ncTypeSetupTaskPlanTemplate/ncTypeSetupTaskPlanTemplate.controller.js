@@ -182,7 +182,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                     //         container.append(`${""} `);
                     //     }
                     //     // if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
-                    //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
+                    //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
                     //     // }
                     // };
                     if(this.domain.dispositionCodeList && this.domain.dispositionCodeList.length > 0) {
@@ -205,7 +205,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                             container.append(` `);
                         }
                         if (this.domain.ncType.businessUnit === this.userData.businessUnit) {
-                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openTaskPlanTemplatesGrid(${options.rowIndex})"></i>`)(this.scope));
+                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openTaskPlanTemplatesGrid(${options.rowIndex})"></i>`)(this.scope));
                         }
                     };
                 }

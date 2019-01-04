@@ -1,4 +1,4 @@
-// LINT_TAG F25DDA12A7F10D3E675BF3795F9E723BBF30B201B72902572432BC290A94C1E7
+// LINT_TAG 99035E06A3EEE1C1A61AD07FBC3715C353EEB1F7DB6CB0A4D28517EEEA7D3EA1
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -273,7 +273,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridProgramFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridProgramFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [

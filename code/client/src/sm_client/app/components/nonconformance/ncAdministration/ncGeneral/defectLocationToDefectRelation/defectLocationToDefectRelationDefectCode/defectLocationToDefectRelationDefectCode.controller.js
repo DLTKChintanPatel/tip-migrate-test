@@ -1,4 +1,4 @@
-// LINT_TAG 90E2A0DD123D3281D8486A76EBB2DEF95032AE58C9992308F6F56872251810FE
+// LINT_TAG 1A9A762F968CD1093F0EA6A45FE6B19640294AA8289E35A14B85DC245DD78E9E
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -274,7 +274,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridDefectCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridDefectCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [

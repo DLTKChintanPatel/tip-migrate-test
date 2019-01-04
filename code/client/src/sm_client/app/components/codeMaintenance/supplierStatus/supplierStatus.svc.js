@@ -1,3 +1,4 @@
+// LINT_TAG 6FF4849342763AC8E6F31807C36AD209D0DFFA9B47CA9FADF24C73D2007347B3
 'use strict';
 import $log from 'hlog';
 
@@ -100,7 +101,7 @@ class SupplierStatusService
                 cellTemplate: (container, options) => {
                     if(options.data.revisedBy) {
                         container.append(`${options.data.revisedBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             }, 

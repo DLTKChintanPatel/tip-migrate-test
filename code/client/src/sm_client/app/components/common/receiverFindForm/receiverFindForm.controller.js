@@ -1,4 +1,4 @@
-// LINT_TAG 7DB53E36B22D1EC6A542EBBB0479936D39F8AA9F5C96CBA790485FE4039A3BC9
+// LINT_TAG 852F9143CA5F6F37F5088BE395647473132E85566F971A90F3188A049618A8D9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -182,7 +182,7 @@ class ReceiverFindFormController {
                 "cellTemplate": ( container, options ) => {
                     if ( options.data.inspBy ) {
                         container.append( `${options.data.inspBy} ` );
-                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownInspectedBy(${options.rowIndex})"></i>` )( this.$scope ) );
+                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownInspectedBy(${options.rowIndex})"></i>` )( this.$scope ) );
                     }
                 }
             },

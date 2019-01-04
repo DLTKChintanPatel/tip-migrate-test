@@ -1518,7 +1518,7 @@ class AppController extends ComponentController {
             name: clickedItem.name,
             imageUri: angular.copy(this.clickedItemIconUri)
         }
-        let isAlreadyExist = this.openItemsArray.find( x => x.id === clickedItem.id );
+        let isAlreadyExist = this.openItemsArray.find( x => x.id === clickedItem.url );
         if( !isAlreadyExist ) {
             this.openItemsArray.unshift(recentlyUsed);
             if(this.openItemsArray.length > 5) {

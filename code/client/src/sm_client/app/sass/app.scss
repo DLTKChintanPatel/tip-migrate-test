@@ -4075,6 +4075,19 @@ input:checked + .slider:before {
   transform: translateX(16px);
 }
 
+/**Find form icon*/
+.cell-findform {
+    margin: -0.5em -0.5em -0.5em -0.5em;
+    padding: 0.5em 1.0em 0.5em 0.5em;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.show-pointer {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
 /* Rounded sliders */
 .slider.round {
   border-radius: 14px;

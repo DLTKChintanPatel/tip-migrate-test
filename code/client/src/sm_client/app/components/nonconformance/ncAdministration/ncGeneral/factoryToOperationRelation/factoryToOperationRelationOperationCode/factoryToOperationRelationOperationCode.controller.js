@@ -1,4 +1,4 @@
-// LINT_TAG 7011E463820E45674AB32D709EFA17E7D354FE41C6272A6B66F15F5E81633ADA
+// LINT_TAG BE67C472C822643BABA05518DD0A7274A60F11902EA19D5E31AFE61E1F5C39F2
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -273,7 +273,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [

@@ -1,4 +1,4 @@
-// LINT_TAG 9D653E99A4538505D19318FE27382BF97AFE2E3181F351072F1E7717FC7AF02C
+// LINT_TAG 63F3FE76BC775F19AAFFAB0D607D4931D8EE7723ACB614ACFFFDAD87A7AC7431
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -264,7 +264,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openDisCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDisCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [

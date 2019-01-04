@@ -1,4 +1,4 @@
-// LINT_TAG CFBB86A1554431011F67E8C288DC591659EB9E82EB76B528471DEDFF69FADCF8
+// LINT_TAG 3B8E3E08940FFD5140F1682260C29BDA3B1C4269BE029CE024E43B93B022DBE8
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -291,7 +291,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridStandardDispositionFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridStandardDispositionFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [

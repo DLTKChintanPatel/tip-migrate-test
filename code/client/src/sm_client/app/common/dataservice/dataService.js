@@ -2120,6 +2120,10 @@ class DataService {
         return this.doPut('nc/createOrUpdate', params);
     }
 
+    holdOrRelNc ( params ) {
+        return this.doPut( 'nc/holdOrRelease', params );
+    }
+
     reverseNc(params) {
         return this.doPut('nc/reverse', params);
     }
