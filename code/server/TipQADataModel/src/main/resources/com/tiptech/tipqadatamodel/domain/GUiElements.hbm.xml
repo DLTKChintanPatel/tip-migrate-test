@@ -52,5 +52,8 @@
         <property name="appliesToRi" type="string">
             <column name="APPLIES_TO_RI" length="1" not-null="true" />
         </property>
+        <property name="appliesToIp" type="string">
+            <column name="APPLIES_TO_IP" length="1"  />
+        </property>
     </class>
 </hibernate-mapping>

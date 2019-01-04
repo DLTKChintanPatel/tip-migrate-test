@@ -34,6 +34,7 @@ public class CustomElementDTO extends BaseDTO{
     private String appliesToOperation;
     private String appliesToNc;
     private String appliesToRi;
+    private String appliesToIp;
 
     public long getElementId() {
         return elementId;
@@ -162,5 +163,13 @@ public class CustomElementDTO extends BaseDTO{
     public void setScreenName(String screenName) {
         this.screenName = screenName;
     }
+
+    public String getAppliesToIp() {
+        return appliesToIp;
+    }
+
+    public void setAppliesToIp(String appliesToIp) {
+        this.appliesToIp = appliesToIp;
+    } 
     
 }
