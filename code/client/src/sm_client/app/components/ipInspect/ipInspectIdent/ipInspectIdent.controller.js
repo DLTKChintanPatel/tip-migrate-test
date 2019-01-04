@@ -15,12 +15,14 @@ import { openContractFindForm } from '../../common/contractFindForm/contractFind
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import GridController from '../../grid/grid.controller';
+import openDataSegmentFindForm from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../grid/grid.controller';
 
 class IpInspectIdentController extends IpInspectController {
     constructor ( ipInspectIdentService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, iptypeparamsdomain) {
         super( 'ipInspectIdent', dataService, ipinspectdomain, ipInspectIdentService, $state, $stateParams, $q, $scope, $timeout );
-
+        this.name = "ipInspectIdent";
         this.domain = ipinspectdomain;
         this.ipIdentService = ipInspectIdentService;
         $log.info( "ipInspectController-state: ", $state );
@@ -219,48 +221,53 @@ class IpInspectIdentController extends IpInspectController {
         }
         let tcode = self.myType.typeCode;
         let typeRev = self.myType.typeRev;
-        let params = {
-            "loginId":      self.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     tcode,
-            "typeRev": 		   typeRev,
-            "businessUnit": self.userData.businessUnit
-        };
-        //var self = this;
-        super.loadUILayout( params ).then( result =>{
-            if ( result && angular.isString( result.layoutObject ) ) {
-                let uiLayoutObj = angular.fromJson( result.layoutObject );
-                if ( uiLayoutObj ) {
-                    $log.info( "Loading custom layout from server" );
-                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView,  uiLayoutObj.adminDrawerView]);
-                    let allDefaultElements = super.createAndLoadLookUpMap([self.criticalView,  self.adminDrawerView]);
-                    if (uiLayoutObj.criticalView) {
-                        self.criticalView = self.mergeUiLayout(uiLayoutObj.criticalView, self.criticalView, allSavedElements, allDefaultElements);
+        
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all([loadCustomElementPromise]).then(() => {
+                let params = {
+                    "loginId":      self.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     tcode,
+                    "typeRev": 		   typeRev,
+                    "businessUnit": self.userData.businessUnit
+                };
+            //var self = this;
+            
+            super.loadUILayout( params ).then( result =>{
+                if ( result && angular.isString( result.layoutObject ) ) {
+                    let uiLayoutObj = angular.fromJson( result.layoutObject );
+                    if ( uiLayoutObj ) {
+                        $log.info( "Loading custom layout from server" );
+                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView,  uiLayoutObj.adminDrawerView]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([self.criticalView,  self.adminDrawerView]);
+                        if (uiLayoutObj.criticalView) {
+                            self.criticalView = self.mergeUiLayout(uiLayoutObj.criticalView, self.criticalView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.adminDrawerView) {
+                            self.adminDrawerView = self.mergeUiLayout(uiLayoutObj.adminDrawerView, self.adminDrawerView, allSavedElements, allDefaultElements);
+                        }
+                    } 
+                    // else {
+                    //     self.defaultUiFields();
+                    // }
+                } else {
+                    // self.defaultUiFields();
+                    $log.info( "using default UI Layout for screen:" + params.screenName );
+                    if ( result && result.message ) {
+                        $log.warn( "Error from server on uiLoad: ", result.message );
                     }
-                    if (uiLayoutObj.adminDrawerView) {
-                        self.adminDrawerView = self.mergeUiLayout(uiLayoutObj.adminDrawerView, self.adminDrawerView, allSavedElements, allDefaultElements);
-                    }
-                } 
-                // else {
-                //     self.defaultUiFields();
-                // }
-            } else {
-                // self.defaultUiFields();
-                $log.info( "using default UI Layout for screen:" + params.screenName );
-                if ( result && result.message ) {
-                    $log.warn( "Error from server on uiLoad: ", result.message );
                 }
-            }
 
-            self.initUISortingOptions();
-            let combinedArrayOfAllSection = [ self.criticalView, self.adminDrawerView ];
-            self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
-            self.enableDisableShowHideFields( self );
-            self.assignViewDataSources( self.criticalView, self.adminDrawerView );
-            if (this.isFromIpUiConfig && this.userData.isWebAdmin) {
-                this.uiConfigSetup(); //Only for IpType maintenance
-            }
-        } );
+                self.initUISortingOptions();
+                let combinedArrayOfAllSection = [ self.criticalView, self.adminDrawerView ];
+                self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+                self.enableDisableShowHideFields( self );
+                self.assignViewDataSources( self.criticalView, self.adminDrawerView );
+                if (this.isFromIpUiConfig && this.userData.isWebAdmin) {
+                    this.uiConfigSetup(); //Only for IpType maintenance
+                }
+            } );
+        });
     }
 
     //**Draw red borders around required fields. */
@@ -1530,6 +1537,124 @@ class IpInspectIdentController extends IpInspectController {
                 "caption":   lang.BUSINESS_UNIT,
             },
         ];
+    }
+
+     /**Called when user click on Add Data segment from IP Type setup */
+     addDataSegment() {
+        let findFormParams = {
+            appliesTo: "IP"
+        }
+        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+    }
+
+    /**Called when user click on Ok button in data segment find form*/
+    dataSegmentFindFormGridClickOK (selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if( selectedElements ) {
+            for(let i=0; i < selectedElements.length; i++){
+                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                if ( duplicateElement ) {
+                    this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    let newElementToAdd = angular.copy( selectedElements[i] );
+                    // newElementToAdd.isRequired = 'T';
+                    this.prepareElementToDisplay( newElementToAdd );
+                    this.adminDrawerView.push( newElementToAdd );
+                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                }
+            }
+        }
+    }
+
+    /**Call this function for each custom element */
+    prepareElementToDisplay( elementToView ) {
+        elementToView.id = elementToView.elementId;
+        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        elementToView.isReadOnly = false;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        }
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (var key in lData) {
+                elementToView[key] = lData[key];
+            }
+        }
+        elementToView.dataSourceName = 'customElementData';
+        elementToView.ngChangeEventName = "dataModified";
+        elementToView.bindValue = elementToView.elementId;
+        elementToView.bindValue2 = elementToView.elementId + 'ev2';
+        elementToView.bindValue3 = elementToView.elementId + 'ev3';
+        if ( elementToView.defaultSelectedOption ) {
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        }
+        if ( elementToView.maxLimitTc ) {
+            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+            //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSaveEvent = ( ) => {
+                this[elementToView.ngChangeEventName]( );
+            };
+        }
+    }
+
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          false,
+            "moduleType":          "IP",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting
+    }
+
+    /**Load custom element in screen */
+    loadCustomElements ( ) {
+        let params = {
+            "moduleFk":  this.myType.ipTypePk,
+            "moduleRev": this.myType.typeRev,
+            "moduleSn": this.domain.inspectDetails.ipRec? this.domain.inspectDetails.ipRec.ipsn : "",
+            "businessUnit": this.myType? this.myType.businessUnit : "",
+            "moduleName": "IP",
+            "screenName": this.name
+        };
+        // this.customDataCaptureView = [];
+        this.customElementData = {};
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.dataService.getAllCustomElements(params).then(data => {
+                let message = data.data.message;
+                if (message) {
+                    this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    if (data.data.elements && data.data.elements.length > 0) {
+                        this.hasCustomElement = true;
+                        this.isCustomElementUpdated = false;
+                        for(let i = 0; i < data.data.elements.length; i++) {
+                            data.data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.data.elements[i]);
+                            this.adminDrawerView.push(data.data.elements[i]);
+                        }
+                    }
+                }
+            });
+        }
     }
 }
 

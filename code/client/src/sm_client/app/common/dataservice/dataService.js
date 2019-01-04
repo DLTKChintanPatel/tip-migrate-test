@@ -5390,6 +5390,14 @@ class DataService {
         return this.doPut('ri/reverseRiRecord', params);
     }
 
+    getRiDefaultCriteria(params) {
+        return this.doPut('ri/getDefaultCriteria', params);
+    }
+
+    updateRiDefaultCriteriaRecord(params) {
+        return this.doPut('ri/updateRiDefaultCriteria', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
