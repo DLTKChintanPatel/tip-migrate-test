@@ -56,7 +56,7 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
             fedSupplyClass : record.fedSupplyClass,
             fedSupplyClassDesc: record.fedSupplyClassDesc,
             businessUnit: this.userData.businessUnit,
-            RStatus : 'A'
+            status : 'A'
         }
 
         this.saveUpdateFederalSupplyClassification( params )
@@ -64,15 +64,20 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
                 $log.info( 'saveUpdateFederalSupplyClassification: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessFederalSupplyClassification').modal('show');
+                    angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.federalSupplyClassificationRecord;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.federalSupplyClassificationRecord );
+                        this.domain.originalGridData.push( params );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.currentSelectedRecord.fedSupplyClass = data.fedSupplyClass;
+                        this.domain.currentSelectedRecord.fedSupplyClassDesc = data.fedSupplyClassDesc;
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.federalSupplyClassificationRecord;
+                       // this.domain.originalGridData[this.domain.currentRecordIndex].fedSupplyClass   = data.fedSupplyClass;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].fedSupplyClassDesc   = data.fedSupplyClassDesc;
                     }
+
+                  
+                    // this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -106,25 +111,22 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
-
     deleteSegment(){
 
         let params = {
             isNew: false,
-            fedSupplyClass : record.fedSupplyClass,
-            fedSupplyClassDesc: record.fedSupplyClassDesc,
+            fedSupplyClass : this.domain.currentSelectedRecord.fedSupplyClass,
+            fedSupplyClassDesc: this.domain.currentSelectedRecord.fedSupplyClassDesc,
             businessUnit: this.userData.businessUnit,
-            RStatus : 'I'
+            status : 'I'
         }
-        params.federalSupplyClassificationRecord.RStatus = "I";
         
-
-        this.saveUpdateFederalSupplyClassification( params )
+        this.deleteFederalSupplyClassification( params )
             .then( data => {
-                $log.info( 'saveUpdateFederalSupplyClassification: ', data );
+                $log.info( 'deleteFederalSupplyClassification: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessFederalSupplyClassification').modal('show');
+                    angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -149,18 +151,19 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            federalSupplyClassificationRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            fedSupplyClass : this.domain.currentSelectedRecord.fedSupplyClass,
+            fedSupplyClassDesc: this.domain.currentSelectedRecord.fedSupplyClassDesc,
+            businessUnit: this.userData.businessUnit,
+            status : "A"
            
         }
-        params.federalSupplyClassificationRecord.RStatus = "A";
 
-        this.saveUpdateFederalSupplyClassification( params )
+        this.deleteFederalSupplyClassification( params )
             .then( data => {
-                $log.info( 'saveUpdateFederalSupplyClassification: ', data );
-                if ( data.data.message ) {
+                $log.info( 'deleteFederalSupplyClassification: ', data );
+                if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessFederalSupplyClassification').modal('show');
+                    angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -247,6 +250,12 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
     saveUpdateFederalSupplyClassification(params) {
         return this.dataService.saveUpdateFederalSupplyClassification(params).then(result => result.data);
     }
+
+    deleteFederalSupplyClassification(params) {
+        return this.dataService.deleteFederalSupplyClassification(params).then(result => result.data);
+}
+
+    
 }
 
 export default FederalSupplyClassificationController;

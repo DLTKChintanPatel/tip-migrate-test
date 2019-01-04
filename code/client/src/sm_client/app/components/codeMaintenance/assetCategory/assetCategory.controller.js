@@ -14,25 +14,25 @@ class AssetCategoryController extends CodeMaintenanceController {
         this.assetCategoryService = assetcategoryservice;
         this.vari = this.dataService.returnLanguage();
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
+        if (!this.vari) {
+            this.initLanguage($timeout);
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
-        $scope.$on('UPDATE_LANG', function ( ) {
+        $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
         });
-        $scope.$on('tip:logout', ( ) => {
+        $scope.$on('tip:logout', () => {
             $log.info("OperationCodeController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -44,140 +44,142 @@ class AssetCategoryController extends CodeMaintenanceController {
 
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
+    saveData(record) {
 
-         let params = {
-             isNew: this.domain.newRecord,
-             businessUnit: this.userData.businessUnit,
-             category : record.category,
-             categoryDesc : record.categoryDesc,
-             status : "A",
-         }
-
-        this.saveUpdateAssetCategory( params )
-            .then( data => {
-                $log.info( 'saveUpdateAssetCategory: ', data );
-                if ( data.message ) {
+        let params = {
+            isNew: this.domain.newRecord,
+            businessUnit: this.userData.businessUnit,
+            category: record.category,
+            categoryDesc: record.categoryDesc,
+            status: "A"
+        }
+            this.saveUpdateAssetCategory(params)
+            .then(data => {
+                $log.info('saveUpdateAssetCategory: ', data);
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetCategory').modal('show');
+                    angular.element('#warningMessAssetCategoryFormView').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.assetRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    if (this.domain.newRecord == true) {
+                        //this.domain.originalGridData.push(data.assetRecord);
+                        this.domain.originalGridData.push(data.category);
+                        this.domain.originalGridData.push(data.categoryDesc);
+                        this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].category   = data.category;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].categoryDesc   = data.categoryDesc;
                     }
+                    this.domain.currentSelectedRecord.category = data.category;
+                    this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
+                     //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-            } );
-        
+
+            });
+
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
+
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
+    deleteSegment() {
 
         let params = {
             isNew: false,
             businessUnit: this.userData.businessUnit,
-            category : this.domain.currentSelectedRecord.category,
-            categoryDesc : this.domain.currentSelectedRecord.categoryDesc,
-            status : "I",
-        }        
-
-        this.deleteAssetCategory( params )
-            .then( data => {
-                $log.info( 'deleteAssetCategory: ', data );
-                if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetCategory').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            } );
-    }
-
-    reactivateSegment(){
-
-        let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            category : this.domain.currentSelectedRecord.category,
-            categoryDesc : this.domain.currentSelectedRecord.categoryDesc            
+            category: this.domain.currentSelectedRecord.category,
+            categoryDesc: this.domain.currentSelectedRecord.categoryDesc,
+            status: "I"
         }
 
-        
-        params.assetRecord.status = "A";
-
-        this.saveUpdateAssetCategory( params )
-            .then( data => {
-                $log.info( 'saveUpdateAssetCategory: ', data );
-                if ( data.data.message ) {
+        this.deleteAssetCategory(params)
+            .then(data => {
+                $log.info('deleteAssetCategory: ', data);
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetCategory').modal('show');
+                    angular.element('#warningMessAssetCategoryFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
                 }
-            } );
+            });
+    }
+
+    reactivateSegment() {
+
+        let params = {
+            isNew: false,
+            businessUnit: this.userData.businessUnit,
+            category: this.domain.currentSelectedRecord.category,
+            categoryDesc: this.domain.currentSelectedRecord.categoryDesc,
+            status: "A"
+        }
+        this.deleteAssetCategory(params)
+            .then(data => {
+                $log.info('deleteAssetCategory: ', data);
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessAssetCategory').modal('show');
+                } else {
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        } else {
+                            this.domain.currentRecordIndex--;
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        }
+                        this.domain.saveCancel();
+                        this.segmentScope.$broadcast('DELETE_DATA');
+                    } else {
+                        this.domain.currentSelectedRecord = null;
+                        this.domain.saveCancel();
+                        this.navToQueryTab();
+                    }
+                }
+            });
     }
 
     prevRecord() {
@@ -213,23 +215,23 @@ class AssetCategoryController extends CodeMaintenanceController {
         this.segmentScope.$broadcast('RECORD_CHANGED');
     }
 
-    allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    allowPrev() {
+        return (this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true : false;
     }
 
-    allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+    allowNext() {
+        return (this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.originalGridData.length - 1)) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.codemaintenance.assetcategory.assetcategorylist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.codemaintenance.assetcategory.assetcategoryquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.codemaintenance.assetcategory.assetcategoryformview');
     }
 

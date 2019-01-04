@@ -6,11 +6,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import dmTaskPlanTemplateResultComponent from './dmTaskPlanTemplateResult.component';
 import dmTaskPlanTemplateResultService from './dmTaskPlanTemplateResult.svc';
-//import ncTaskCodeFindForm from '../../../common/ncTaskCodeFindForm/ncTaskCodeFindForm';
+import dmtaskplanfindform from '../../../common/dmTaskCodeFindForm/dmTaskCodeFindForm';
 
 let dmtaskplantemplateresult = angular.module( 'dmtaskplantemplateresult', [
     'ui.router',
-    'ui.bootstrap','nctaskcodefindform'
+    'ui.bootstrap',
+    dmtaskplanfindform.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

@@ -1,3 +1,4 @@
+// LINT_TAG D8EA55842A9A63201C7C2A0FC345F04B0EC02B71854BDF6E724AFC78953E184E
 'use strict';
 import $log from 'hlog';
 
@@ -60,7 +61,7 @@ class SupplierApprovalService
                 cellTemplate: (container, options) => {
                     if(options.data.revisedBy) {
                         container.append(`${options.data.revisedBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             }

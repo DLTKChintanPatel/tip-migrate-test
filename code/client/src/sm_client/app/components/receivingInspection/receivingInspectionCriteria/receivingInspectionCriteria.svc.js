@@ -1,4 +1,4 @@
-// LINT_TAG 99EB70ED73A74C52B35692363D4552DEAF22454676716BC323EF622653E2D863
+// LINT_TAG B4F7FB834DDD80AA8A176CF5C80902242515BA2AC7E9A3A36E5DD16FABF59D79
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -67,6 +67,10 @@ class ReceivingInspectionCriteriaService {
 
     modifyBlankCriteria(params) {
         return this.dataService.modifyBlankCriteria(params).then(result =>  result.data);
+    }
+
+    riGetRiFirstArticle(params) {
+        return this.dataService.riGetRiFirstArticle(params).then(result => result.data);
     }
 
     getIpFaiDetailList(params){ // TODO:
@@ -334,7 +338,7 @@ class ReceivingInspectionCriteriaService {
                     if ( options.data.measurementType == 'A' ) {
                         container.addClass( 'readonly' );
                     } else if(options.data.measurementType == 'V') {
-                        container.css('background-color', 'cyan');
+                        container.css('background-color', 'yellow');
                     }
                 }
             },
@@ -385,11 +389,11 @@ class ReceivingInspectionCriteriaService {
                 dataField: 'attribute',
                 caption: lang.ATTRIBUTE,
                 cellTemplate: function ( container, options ) {
-                    container[0].innerText = options.data.measure;
+                    container[0].innerText = options.data.attribute;
                     if ( options.data.measurementType == 'V' ) {
                         container.addClass('readonly');
                     } else if (options.data.measurementType == 'A') {
-                        container.css('background-color', 'cyan');
+                        container.css('background-color', 'yellow');
                     }
                 }
             },

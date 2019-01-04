@@ -178,7 +178,7 @@ class ReassigneeFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.loginId) {
                         container.append(`${options.data.loginId} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
@@ -194,7 +194,7 @@ class ReassigneeFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.apprGrp) {
                         container.append(`${options.data.apprGrp} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownApprovalGroup(${options.rowIndex})"></i>`)(this.$scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownApprovalGroup(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },

@@ -9,7 +9,7 @@
             </span>
         </div>
         <div class="col-md-5 col-sm-6 text-right">
-            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn"  title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
@@ -20,9 +20,7 @@
         </div>
         
     </div>
-    <div class="row margin-btn-rows">
-        
-        
+    <div class="row margin-btn-rows">  
     </div>
 </div>
 <div id="print-view-container">
@@ -41,9 +39,9 @@
                 </a>
             </li>
             <li id="caList" role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].FORM_VIEW}}" class="inner_tab wrap-lablel" ui-sref="app.dmcategory.dmcategoryformview" aria-controls="tab_disposition"
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].DM_CATEGORY}}" class="inner_tab wrap-lablel" ui-sref="app.dmcategory.dmcategoryformview" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].FORM_VIEW}}
+                    {{vm.vari[0].DM_CATEGORY}}
                 </a>
             </li>
         </ul>
@@ -63,3 +61,18 @@
         </div>
     </div>
 </div>
+
+<!-- CM Delete Warning -->
+<div class="modal" id="dmWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-body">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSegment()">{{vm.vari[0].YES}}</button>
+                </div>
+            </div>
+        </div>
+    </div>

@@ -8,11 +8,12 @@ import dmEscalationResultComponent from './dmEscalationResult.component';
 import dmEscalationResultService from './dmEscalationResult.svc';
 import Loginidfindform from '../../../common/loginIdFindForm/loginIdFindForm';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
+import dmTypeFindForm from '../../../common/dmTypeFindForm/dmTypeFindForm';
 
 let dmescalationresult = angular.module( 'dmescalationresult', [
     'ui.router',
     'ui.bootstrap',
-    'infodrilldownform'
+    'infodrilldownform', dmTypeFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

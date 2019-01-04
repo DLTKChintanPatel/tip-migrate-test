@@ -1,0 +1,41 @@
+'use strict';
+var testId = 'AUTO-PMR-092';
+var dataSet = 'PMR001';
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
+var TipGrid = requirePO('TipGrid');
+
+try {
+    var data = require(datapath + dataSet + '.module');
+    module.exports = {
+        //This test reads the "Lot Quantity" column values from the Receiving Delivery grid and adds them up, then checks the "Received Pieces" field to ensure it got the same value.
+        id: testId,
+        title: 'The Application shall count received pieces/lots as QtyTotal.',
+        dataSet: dataSet,
+        input: data.input,
+        requirements: ['SM-REQ-306'],
+        runTest: function() {
+            this.testFunction();
+        },
+        testFunction: function() {
+            go.to(processMonthlyResults);
+            var sum = 0;
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click();
+            // go.to(receivingDelivery);
+            receivingDelivery.receivedPiecesField.getAttribute('value').then(function(value) {
+                var tipGrid = new TipGrid(receivingDelivery.receivingDeliveryGrid);
+                tipGrid.mapColumns(["Lot Quantity"]).then(function(rows) {
+                    rows.forEach(function(row) {
+                        sum += parseFloat(row["Lot Quantity"]);
+                    });
+                }).then(function() {
+                    since('The sum of the Lot Quantity column is #{expected}, but the Received Pieces field shows #{actual}.').expect(parseFloat(value)).toEqual(sum);
+                });
+            });
+        }
+    }
+} catch(e) {
+    console.log('Unable to run ' + testId + '. Data set ' + dataSet + ' does not exist for database: ' + browser.params.database.user + '@' + browser.params.database.server);
+}

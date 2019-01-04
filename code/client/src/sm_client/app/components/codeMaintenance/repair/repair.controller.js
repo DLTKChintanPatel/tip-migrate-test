@@ -52,27 +52,33 @@ class RepairController extends CodeMaintenanceController {
 
         let params = {
             isNew: this.domain.newRecord,
-            assetRecord: record,
-            businessUnit: this.userData.businessUnit
+            repairCode : record.repairCode,
+            repairDesc  : record.repairDesc,
+            businessUnit: this.userData.businessUnit,
+            status : "A"
         }
 
         this.saveUpdateRepair( params )
-            .then( data => {
-                $log.info( 'saveUpdateRepair: ', data );
-                if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessRepair').modal('show');
+        .then(data => {
+            $log.info('saveUpdateRepair: ', data);
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessrepairFormView').modal('show');
+            } else {
+                if (this.domain.newRecord == true) {
+                    this.domain.originalGridData.push(data.repairCode);
+                    this.domain.originalGridData.push(data.repairDesc);
+                    this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.assetRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
-                    }
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                    this.domain.originalGridData[this.domain.currentRecordIndex].repairCode   = data.repairCode;
+                    this.domain.originalGridData[this.domain.currentRecordIndex].repairDesc   = data.repairDesc;
                 }
+                this.domain.currentSelectedRecord.repairCode = data.repairCode;
+                this.domain.currentSelectedRecord.repairDesc = data.repairDesc;
+                 //this.domain.viewOnly = true;
+                this.domain.saveCancel();
+                this.segmentScope.$broadcast('RECORD_CHANGED');
+            }
             } );
         
     }
@@ -108,17 +114,18 @@ class RepairController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            repairCode: this.domain.currentSelectedRecord.repairCode,
+            repairDesc: this.domain.currentSelectedRecord.repairDesc,
+            businessUnit: this.userData.businessUnit,
+            status : "I"
         }
-        params.assetRecord.RStatus = "I";
 
-        this.saveUpdateRepair( params )
+        this.deleteRepair( params )
             .then( data => {
-                $log.info( 'saveUpdateRepair: ', data );
+                $log.info( 'deleteRepair: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessRepair').modal('show');
+                    angular.element('#warningMessrepairFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -143,17 +150,19 @@ class RepairController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            repairCode: this.domain.currentSelectedRecord.repairCode,
+            repairDesc: this.domain.currentSelectedRecord.repairDesc,
+            businessUnit: this.userData.businessUnit,
+            status : "A"
         }
-        params.assetRecord.RStatus = "A";
+       
 
-        this.saveUpdateRepair( params )
+        this.deleteRepair( params )
             .then( data => {
-                $log.info( 'saveUpdateRepair: ', data );
-                if ( data.data.message ) {
+                $log.info( 'deleteRepair: ', data );
+                if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessRepair').modal('show');
+                    angular.element('#warningMessrepairFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -216,15 +225,15 @@ class RepairController extends CodeMaintenanceController {
     }
 
     navToListTab(){
-        this.$state.go('app.codemaintenance.repairlist');
+        this.$state.go('app.codemaintenance.repair.repairlist');
     }
 
     navToQueryTab(){
-        this.$state.go('app.codemaintenance.repairquery');
+        this.$state.go('app.codemaintenance.repair.repairquery');
     }
 
     navToFormViewTab(){
-        this.$state.go('app.codemaintenance.repairformview');
+        this.$state.go('app.codemaintenance.repair.repairformview');
     }
 
     convertCheckbox(value) {
@@ -239,6 +248,9 @@ class RepairController extends CodeMaintenanceController {
 
     saveUpdateRepair(params) {
         return this.dataService.saveUpdateRepair(params).then(result => result.data);
+    }
+    deleteRepair(params) {
+        return this.dataService.deleteRepair(params).then(result => result.data);
     }
 }
 

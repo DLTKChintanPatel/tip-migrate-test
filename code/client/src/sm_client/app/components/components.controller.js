@@ -1,4 +1,4 @@
-// LINT_TAG 6214D5B3DB9CC4ABF383037132096CEA626EBD7B85ADA89C1D21BC94C4091D28
+// LINT_TAG 9358CD91788CEC6B84D6F8B4589FB12CA3042BD91FE932473B57C7D9C790FD57
 /**
  * Base controller class
  */
@@ -435,6 +435,28 @@ class ComponentController {
         }
     }
 
+    /** Check if UI item is required before sending it to drawer */
+    checkValidationType(view, receiving, updateType, self) {
+        if (receiving) {
+            view.map(function (i) {
+                if (i.validationType == 'L' || i.validationType == 'V') {
+                    i.validationType = 'O';
+                    updateType(self);
+                }
+                if(i.forceRequired) {
+                    i.forceRequired = false;  
+                    updateType(self);
+                }
+                if(i.isLocked) {
+                    i.isLocked = false;  
+                    updateType(self);
+                }
+            })
+            receiving = false;
+        }
+        return receiving;
+    }
+
     /** Set the typeCodeChage event*/
     assignTypeCodeChangeEvent(combinedArrayOfAllSection, typeCodeValueChangeEvent) {
         let tempLayoutArray = combinedArrayOfAllSection;
@@ -503,7 +525,7 @@ class ComponentController {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
         /* eslint-disable */
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, ngEnterEvent, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }
@@ -586,6 +608,16 @@ class ComponentController {
                 if (element.removeEventName) {
                     element.removeEvent = (id) => {
                         this[element.removeEventName](id);
+                    };
+                }
+                if (element.startSessionEventName) {
+                    element.startSessionEvent = (id) => {
+                        this[element.startSessionEventName](id);
+                    };
+                }
+                if (element.submitDataEventName) {
+                    element.submitDataEvent = (id) => {
+                        this[element.submitDataEventName](id);
                     };
                 }
             });
@@ -1225,56 +1257,6 @@ class ComponentController {
             warning = message;
         }
         return warning;
-    }
-
-    getDefaultHtmlEditorConfig() {
-        let editorConfig = {
-            height: 500,
-            valueType: 'html',
-            toolbar: {
-                items: [
-                    "undo", 
-                    "redo", 
-                    "separator",
-                    {
-                        formatName: "size",
-                        formatValues: ["8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt"] },
-                    {
-                        formatName: "font",
-                        formatValues: ["Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana"]
-                    },
-                    "separator", 
-                    "bold", 
-                    "italic", 
-                    "strike", 
-                    "underline", 
-                    "separator",
-                    "alignLeft", 
-                    "alignCenter", 
-                    "alignRight", 
-                    "alignJustify", 
-                    "separator",
-                    {
-                        formatName: "header",
-                        formatValues: [1, 2, 3, 4, 5, false]
-                    }, 
-                    "separator",
-                    "orderedList", 
-                    "bulletList", 
-                    "separator",
-                    "color", 
-                    // "background", 
-                    "separator",
-                    // "link", 
-                    // "image", 
-                    "separator",
-                    "clear", 
-                    // "codeBlock", 
-                    // "blockquote"
-                ]
-            }
-        }
-        return editorConfig;
     }
 
     getSplitterSettings(splitterGenericName) {

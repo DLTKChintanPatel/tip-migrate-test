@@ -1,4 +1,4 @@
-// LINT_TAG A8196FEBA7F45BAFB26C653B8C067522B152A557BBC1CB07F75FA23CB312F78A
+// LINT_TAG FE7EA4D7DC26F9B6EC08388E6EAF2D0594C3BADD2C3483A70350F5AE98F23286
 'use strict';
 import $log from 'hlog';
 
@@ -48,7 +48,8 @@ class ReceivingInspectionDomain {
             contract: 'CONTRACT',
             poNumber: 'PO_NUMBER',
             partFamily: 'PART_FAMILY',
-            partRevision: 'PART_REVISION'
+            partRevision: 'PART_REVISION',
+            lotResult: 'INSPECTORS_REMARKS'
         };
         this.savedDataConfirmMsgs = [];
         this.suffixFocusId = '';

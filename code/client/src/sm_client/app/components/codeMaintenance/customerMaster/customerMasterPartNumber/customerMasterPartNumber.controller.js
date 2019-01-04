@@ -289,7 +289,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.lookupPartNumber(${options.rowIndex})"></i>`)(self.scope));
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.lookupPartNumber(${options.rowIndex})"></i>`)(self.scope));
                     };
                     col.validationRules = [
                         {

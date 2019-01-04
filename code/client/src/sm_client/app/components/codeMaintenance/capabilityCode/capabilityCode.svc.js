@@ -1,4 +1,4 @@
-// LINT_TAG C0D8521CA00637063052657748B291048C02B6319279618BC5637C260800B1F4
+// LINT_TAG 968E26EB2B88DC0EE68F8F50CC4A2D8146455AF9B5FE59A1DBECF91B00E8BE07
 'use strict';
 import $log from 'hlog';
 
@@ -61,7 +61,7 @@ class CapabilityCodeService
                 cellTemplate: (container, options) => {
                     if(options.data.revisedBy) {
                         container.append(`${options.data.revisedBy} `);
-                        container.append(thisCompile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(thisScope));
+                        container.append(thisCompile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(thisScope));
                     }
                 }
             },

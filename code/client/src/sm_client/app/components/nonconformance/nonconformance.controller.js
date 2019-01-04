@@ -490,6 +490,11 @@ class NonconformanceController extends ComponentController {
         this.scope.$broadcast( 'NC_RECORD_PROCESS' );
     }
 
+    childNcCreationDone () {
+        this.dataService.childNcCreating = false;
+        this.$state.go( this.dataService.priviousState );
+    }
+
     setRecord ( record, scope ) {
         if ( record ) {
             this.domain.setSelectedListRow( record );
@@ -520,7 +525,7 @@ class NonconformanceController extends ComponentController {
         if ( this.domain.isShopFloorNc ) {
             this.checkClockOn();
         } else {
-            this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
+            this.ncTypeListGridConfig = this.getNcTypeListGridConfigs( this.ncTypeListGridContainer );
             let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
             let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating NC from RI should assign RI, NC from IP = IP, etc. Only use NC when we're doing a failchaing (creating child NC from existing NC)
 
@@ -711,10 +716,10 @@ class NonconformanceController extends ComponentController {
         }
     }
 
-    getNcTypeListGridConfigs () {
+    getNcTypeListGridConfigs ( containerName) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.nonconformanceservice.getNcTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getNcTypeListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -724,7 +729,7 @@ class NonconformanceController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( self.ncTypeListGridContainer );
+            var dataGrid = getGridInstance( containerName );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
@@ -739,7 +744,7 @@ class NonconformanceController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             if ( gridDoubleClick( e ) ) {
-                self.ncTypeSelectOkClick();
+                self.ncTypeSelectOkClick( containerName );
             }
         };
         gridConfig.onKeyDown = ( e ) => {
@@ -747,7 +752,7 @@ class NonconformanceController extends ComponentController {
             switch ( e.jQueryEvent.key ) {
                 case "Enter":
                     e.handled = true;
-                    self.ncTypeSelectOkClick();
+                    self.ncTypeSelectOkClick( containerName );
                     break;
                 case "Escape":
                     e.handled = true;
@@ -755,13 +760,34 @@ class NonconformanceController extends ComponentController {
                     break;
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.ncTypeListGridContainer, self.ncTypeListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, containerName, self.ncTypeListGenericName);
         return gridConfig;
     }
 
-    ncTypeSelectOkClick () {
+    getNcTypeListGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'typeCode',
+                "caption":   lang.NC_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.NC_TYPE_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeSrClass',
+                "caption":   lang.TYPE_CLASSIFICATION
+            }
+        ];
+        return columns;
+    }
+
+    ncTypeSelectOkClick ( containerName ) {
         $log.info( 'Submit NC type' );
-        let dataGrid = getGridInstance( this.ncTypeListGridContainer );
+        let dataGrid = getGridInstance( containerName );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
         let pass = true;
 
@@ -867,6 +893,7 @@ class NonconformanceController extends ComponentController {
     ncDataWasSaved () {
         this.domain.isNcCreating = false;
         this.domain.isNcUpdating = false;
+        this.domain.ncTypeModified = false;
         if ( this.domain.externalDomain ) {
             this.domain.externalDomain.refreshData = true;
         }
@@ -891,7 +918,7 @@ class NonconformanceController extends ComponentController {
     }
 
     ncTypeSelectCreate () {
-        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs( this.ncTypeListGridContainer );
         let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
         let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating NC from RI should assign RI, NC from IP = IP, etc. Only use NC when we're doing a failchaing (creating child NC from existing NC)
 
@@ -1070,7 +1097,7 @@ class NonconformanceController extends ComponentController {
                             } else {
                                 container.append(`${""} `);
                             }
-                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(this.ncscope));
+                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(this.ncscope));
                         };
                     }
                 } else if (col.dataField === 'subscriptionIdent') {

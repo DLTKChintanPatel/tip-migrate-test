@@ -1,4 +1,4 @@
-// LINT_TAG 45D6FAA34D8AC37704C0765DB2D480BBA2120F457148DE4E7161B2C0068457DE
+// LINT_TAG B7E18CDE664759E2165EFE6B1639CE40AF8BCFBF290CC6808BABCC178E698152
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -107,7 +107,7 @@ class LoginIdFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.loginId) {
                         container.append(`${options.data.loginId} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             }, 
@@ -148,7 +148,7 @@ class LoginIdFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.partBuyer) {
                         container.append(`${options.data.partBuyer} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownBuyer(${options.rowIndex})"></i>`)(this.$scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownBuyer(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
@@ -159,7 +159,7 @@ class LoginIdFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.partPlanner) {
                         container.append(`${options.data.partPlanner} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)(this.$scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },

@@ -52,28 +52,34 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
 
         let params = {
             isNew: this.domain.newRecord,
-            industrialSecClass: this.userData.industrialSecClass,
-            industrialSecClassDesc: this.userData.industrialSecClassDesc,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            industrialSecClass: record.industrialSecClass,
+            industrialSecClassDesc: record.industrialSecClassDesc,
+            status: "A"
         }
-
         this.saveUpdateIndustrialSecurityClassification( params )
             .then( data => {
                 $log.info( 'saveUpdateIndustrialSecurityClassification: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIndustrialSecurityClassification').modal('show');
+                    angular.element('#warningMessIndustrialSecurityClassificationFormView').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.assetRecord );
+                        //this.domain.originalGridData.push(data.assetRecord);
+                        this.domain.originalGridData.push(data.industrialSecClass);
+                        this.domain.originalGridData.push(data.industrialSecClassDesc);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].industrialSecClass   = data.industrialSecClass;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].industrialSecClassDesc   = data.industrialSecClassDesc;
                     }
+                    this.domain.currentSelectedRecord.industrialSecClass = data.industrialSecClass;
+                    this.domain.currentSelectedRecord.industrialSecClassDesc = data.industrialSecClassDesc;
+                     //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
+
             } );
         
     }
@@ -109,17 +115,18 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            industrialSecClass: this.domain.currentSelectedRecord.industrialSecClass,
+            industrialSecClassDesc: this.domain.currentSelectedRecord.industrialSecClassDesc,
+            status: "I"
         }
-        params.assetRecord.RStatus = "I";
 
-        this.saveUpdateIndustrialSecurityClassification( params )
+        this.deleteIndustrialSecurityClassification(params)
             .then( data => {
-                $log.info( 'saveUpdateIndustrialSecurityClassification: ', data );
+                $log.info('deleteIndustrialSecurityClassification: ', data);
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIndustrialSecurityClassification').modal('show');
+                    angular.element('#warningMessIndustrialSecurityClassificationFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -144,15 +151,15 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            industrialSecClass: this.domain.currentSelectedRecord.industrialSecClass,
+            industrialSecClassDesc: this.domain.currentSelectedRecord.industrialSecClassDesc,
+            status: "A"
         }
-        params.assetRecord.RStatus = "A";
-
-        this.saveUpdateIndustrialSecurityClassification( params )
+        this.deleteIndustrialSecurityClassification(params)
             .then( data => {
-                $log.info( 'saveUpdateIndustrialSecurityClassification: ', data );
-                if ( data.data.message ) {
+                $log.info('deleteIndustrialSecurityClassification: ', data);
+                if (1 === 0) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIndustrialSecurityClassification').modal('show');
                 } else {
@@ -241,6 +248,10 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
     saveUpdateIndustrialSecurityClassification(params) {
         return this.dataService.saveUpdateIndustrialSecurityClassification(params).then(result => result.data);
     }
+
+    deleteIndustrialSecurityClassification(params) {
+        return this.dataService.deleteIndustrialSecurityClassification(params).then(result => result.data);
+}
 }
 
 export default IndustrialSecurityClassificationController;

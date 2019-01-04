@@ -1,112 +1,91 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row">   
         <div class="col-md-4 col-sm-4">
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.rispecificcriteriadomain.queryObject.critCode" maxlength="15">
-            </div>
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                <input type="text" class="form-control" ng-model="vm.rispecificcriteriadomain.queryObject.operationCode"  ng-change="vm.updateField()"><span ng-click="vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-            </div>
-            <div class=" equal-margin ">
-                <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].SUB_STEP_ORDER }}</label>
-                <input type="number" ng-model="vm.rispecificcriteriadomain.queryObject.stepOrderSub" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
-            </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].PART_NUMBER }}</label>
-                <input type="text" ng-model="vm.rispecificcriteriadomain.queryObject.partNumber" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                <!-- <select ng-model="vm.rispecificcriteriadomain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.rispecificcriteriadomain.queryObject.operationMethodSet()"></select> -->
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].DEFECT_LOCATION }}</label>
-                <input type="text" ng-model="vm.rispecificcriteriadomain.queryObject.defectLocation" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
-            </div>
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].CUSTOMER }}</label>
-                <input type="text" ng-model="vm.rispecificcriteriadomain.queryObject.customer" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].REVISED_BY }}</label>
-                <input type="text" ng-model="vm.rispecificcriteriadomain.queryObject.revisedBy" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
-            </div>
-        </div>
-        <div class="col-md-4 col-sm-4">  
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.rispecificcriteriadomain.queryObject.skillLevel" maxlength="15">
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
-                <input type="number" class="form-control" ng-model="vm.rispecificcriteriadomain.queryObject.stepOrder" ng-readonly="vm.rispecificcriteriadomain.queryObject.isSrSetupReadOnly" ng-change="vm.updateField()">
-            </div>
-            <div class=" equal-margin has-feedback">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE }}</label>
-                <input type="text" ng-model="vm.rispecificcriteriadomain.queryObject.processCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" ng-model="vm.domain.queryObject.partNumber" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <!-- <select ng-model="vm.domain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.domain.queryObject.operationMethodSet()"></select> -->
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION }}</label>
-                <input type="text" ng-model="vm.rispecificcriteriadomain.queryObject.partRevision" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
-                <!-- <select ng-model="vm.rispecificcriteriadomain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.rispecificcriteriadomain.queryObject.element.isReadOnly" ng-change="vm.rispecificcriteriadomain.queryObject.operationMethodSet()"></select> -->
+                <input type="text" ng-model="vm.domain.queryObject.partRevision" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <!-- <select ng-model="vm.domain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.domain.queryObject.element.isReadOnly" ng-change="vm.domain.queryObject.operationMethodSet()"></select> -->
+            </div>
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.queryObject.supplierNumber">
+                <span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:180px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
-                <input type="text" ng-model="vm.rispecificcriteriadomain.queryObject.refrenceLocation" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <label style="width:170px;">{{vm.vari[0].SITE_CODE}}</label>
+                <input type="text" class="form-control input-sm " list="siteCodeMRUList" ng-model="vm.domain.queryObject.siteCode" />
+            </div>
+            <div class=" equal-margin ">
+                <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].MANUFACTURER }}</label>
+                <input type="number" ng-model="vm.domain.queryObject.manufacturer" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+            </div>
+            <div class=" equal-margin ">
+                <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].PO_NUMBER }}</label>
+                <input type="number" ng-model="vm.domain.queryObject.poNumber" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+            </div>
+            <div class=" equal-margin ">
+                <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].PO_LINE_NUMBER }}</label>
+                <input type="number" ng-model="vm.domain.queryObject.poLine" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].CUSTOMER }}</label>
+                <input type="text" ng-model="vm.domain.queryObject.customer" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}">{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
+                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryObject.critCode" maxlength="15">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED }}</label>
-                <input type="date" ng-model="vm.rispecificcriteriadomain.queryObject.dateRevised" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <input type="date" ng-model="vm.domain.queryObject.dateRevised" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
             </div>
-            <div>
-                <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.rispecificcriteriadomain.queryObject.revisionRequired" ></div><label> {{vm.vari[0].REVISION_REQUIRED}}</label>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].REVISED_BY }}</label>
+                <input type="text" ng-model="vm.domain.queryObject.revisedBy" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
             </div>
-            <!-- <div class="equal-margin">
-                <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}">{{vm.vari[0].DATA_CAPTURE}}</label>
-                <hr class="sqm-hr">
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
+                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryObject.skillLevel" maxlength="15">
             </div>
-            <div>
-                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].CUSTOM_DATA_CAPTURE}}</label>
-            </div> -->
+            <div class="equal-margin">
+                <label class="fixed-length" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE }}</label>
+                <select class="form-control" ng-model="vm.domain.queryObject.accountabilityType" ng-disabled="vm.isScreenReadOnly">
+                    <option ng-repeat="select in vm.accountabilityArray" value="{{select}}">{{select}}</option>
+                </select>             
+            </div>
         </div>
+        <!-- <div class="col-md-4 col-sm-4">  
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORDER_BY}}">{{vm.vari[0].ORDER_BY}}</legend>
+                <div class="row">
+                    <div class="col-md-4">
+                        <input type="radio" ng-model="vm.domain.queryObject.typeCostPopup" value="N" ng-change="vm.dataChanged()"/>
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="radio" ng-model="vm.domain.queryObject.typeCostPopup" value="A" ng-change="vm.dataChanged()"/>
+                        <label>{{vm.vari[0].SUPPLIER}}</label>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="radio" ng-model="vm.domain.queryObject.typeCostPopup" value="M" ng-change="vm.dataChanged()"/>
+                        <label>{{vm.vari[0].MANUFACTURER}}</label>
+                    </div>
+                </div>
+            </fieldset>
+        </div> -->
 
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <!-- <div dx-check-box='{value: true}' ng-model="vm.activeDeactive" ></div><label>{{vm.vari[0].ACTIVE}}</label> -->
                 <button class="btn btn-md  btn-default" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
-            </div>
-        </div>
-    </div>
-    <div class="tipitem margin-betn-divs">
-        <div class="row">
-            <div class="col-sm-4">
-                <div class="equal-margin" style="padding-bottom: 12px">
-                    <h3>{{vm.vari[0].CRITERIA_APPROVAL }}</h3>
-                </div>
-                <div class="equal-margin">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_APPROVED}}">{{vm.vari[0].DATE_APPROVED }}</label>
-                    <input type="date" ng-model="vm.rispecificcriteriadomain.queryObject.dateApproved" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
-                </div>
-                <div class="equal-margin">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}">{{vm.vari[0].DATE_COMPLETED }}</label>
-                    <input type="date" ng-model="vm.rispecificcriteriadomain.queryObject.dateCompleted" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
-                </div>
-            </div>
-            <div class="col-sm-4">
-                <div class="equal-margin">
-                    <label>{{vm.vari[0].CRITERIA_STATUS }}</label>
-                    <select class="form-control" ng-model="vm.rispecificcriteriadomain.queryObject.critStatus">
-                        <option ng-repeat="select in vm.critStatusArray"value="{{select}}">{{select}}</option>
-                    </select>                
-                </div>
-                <div class="equal-margin">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].APPROVED_BY}}">{{vm.vari[0].APPROVED_BY }}</label>
-                    <input type="text" ng-model="vm.rispecificcriteriadomain.queryObject.approvedBy" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
-                </div>
-                <div class="equal-margin">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].COMPLETED_BY}}">{{vm.vari[0].COMPLETED_BY }}</label>
-                    <input type="text" ng-model="vm.rispecificcriteriadomain.queryObject.completedBy" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
-                </div>
             </div>
         </div>
     </div>

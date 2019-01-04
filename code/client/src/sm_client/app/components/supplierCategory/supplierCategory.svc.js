@@ -1,3 +1,4 @@
+// LINT_TAG 3D98B8C18AAE98A4FFD7F05B03C113BCAF2245DCCAFD4B603B0DE13938A616BC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -173,7 +174,7 @@ class SupplierCategoryService {
                 cellTemplate: (container, options) => {
                     if(options.data.revisedBy) {
                         container.append(`${options.data.revisedBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownHistoryRevisedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownHistoryRevisedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },
@@ -565,7 +566,7 @@ class SupplierCategoryService {
                 cellTemplate: (container, options) => {
                     if(options.data.ratingAlertUser) {
                         container.append(`${options.data.ratingAlertUser} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownEmailRecipientLoginId(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownEmailRecipientLoginId(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },
@@ -831,7 +832,7 @@ class SupplierCategoryService {
                 cellTemplate: (container, options) => {
                     if(options.data.defaultInternalContact1) {
                         container.append(`${options.data.defaultInternalContact1} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownInternalContact1(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownInternalContact1(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },
@@ -842,7 +843,7 @@ class SupplierCategoryService {
                 cellTemplate: (container, options) => {
                     if(options.data.defaultInternalContact2) {
                         container.append(`${options.data.defaultInternalContact2} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownInternalContact2(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownInternalContact2(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             }

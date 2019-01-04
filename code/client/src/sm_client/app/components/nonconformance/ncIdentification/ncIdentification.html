@@ -1,11 +1,17 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="NCIdentificationParentId" class="white-bk">
         <div class="row" style="margin-left: 0px;margin-right: 0px">
-            <div class="col-sm-4">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].SERIAL_NUMBERS}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].TRACEABILITY}}</button>
-            </div>
             <div class="col-sm-8">
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].TRACEABILITY}}</button> 
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.isFromNcUIConfig || vm.ncRecord.ncRev != 'A' || !vm.canEditThisStatus || vm.assocWoCount > 1 || vm.assocaitedReceiversGridData.length > 1 " ng-click="vm.openNcTypeChangeModal()">{{vm.vari[0].CHANGE_TYPE}}</button>
+                <button class="btn btn-sm" ng-click="vm.releaseHoldNc()"  ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (( vm.ncHoldRel && vm.ncHoldRel.isOnHold == 'T' ? true : false) || (vm.ncHoldRel == null ? false : true) )">{{vm.vari[0].RELEASE_HOLD}}</button>
+                <button class="btn btn-sm" ng-click="vm.holdNc()" ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && ((vm.ncHoldRel && vm.ncHoldRel.isOnHold == 'F' ? true : false) || ( vm.ncHoldRel == null ? true : false ))">{{vm.vari[0].HOLD_NC}}</button>
+                <label ng-attr-title="{{vm.vari[0].ON_HOLD}}">{{vm.vari[0].ON_HOLD}}</label> <input type="checkbox" class="sqm-checkbox" ng-model="(vm.ncHoldRel && vm.ncHoldRel.isOnHold == 'T') ? true : false" ng-hide="vm.ncPwAdmin.allowUserHoldNc == 'F' ? true : false" ng-disabled="true">
+                <label ng-attr-title="{{vm.vari[0].HELD_BY}}">{{vm.vari[0].HELD_BY}}</label> <input class="input-sm" type="text" ng-model="vm.ncHoldRel.whoModified" ng-hide="vm.ncPwAdmin.allowUserHoldNc == 'F' ? true : false" ng-disabled="true" />
+                <label ng-attr-title="{{vm.vari[0].DATE_HELD}}">{{vm.vari[0].DATE_HELD}}</label> <input class="input-sm" type="date" ng-model="vm.ncHoldRel.dateModified" ng-hide="vm.ncPwAdmin.allowUserHoldNc == 'F' ? true : false" ng-disabled="true" />
+            </div>
+            <div class="col-sm-4">
                 <div class="pull-right">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig"
                         ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
@@ -925,6 +931,99 @@
     </div>
 </div>
 
+<!-- Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoNcTypeChangeWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.changeDocumentType(true)">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" >
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Nc Hold Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoNcHoldWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.yesHoldNc()">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" >
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Release Nc hold  Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoReleaseNcHoldWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.yesReleaseHoldNc()">
+                        <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                    </button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" >
+                        <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- NC Type Select -->
+<div class="modal" id="NcTypeChange" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_ANOTHER_NC_TYPE_TO_APPLY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid 
+                                    gridcontainer="vm.ncTypeUpdateListGridContainer" 
+                                    gridconfig="vm.ncTypeListGridConfig" 
+                                    results="vm.ncTypeListGridData"
+                                    stategenericname="vm.ncTypeListGenericName"
+                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncTypeUpdateListGridContainer]"
+                                    lang="vm.vari[0]"
+                                    securitygroups= "vm.securityGroups"
+                                    savestate="vm.saveGridConfigOkClick"
+                                    deletestate="vm.onGridConfigDeleteClick"
+                                    pagescope="vm">
+                                </tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.ncTypeSelectCancelClick()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.changeDocumentType()">{{vm.vari[0].APPLY}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 

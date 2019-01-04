@@ -1,4 +1,4 @@
-// LINT_TAG BEA446735339CB6C7C0A60574274191632184C5C36960836FD606840DE0D49B4
+// LINT_TAG 8ADC2978761EA1B8FDE835D941E233FED4FF293712803F315B2562AB260EBB80
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -194,7 +194,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                             container.append(`${""} `);
                         }
                         if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridProcessCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridProcessCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
@@ -206,7 +206,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                             container.append(`${""} `);
                         }
                         if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridOperationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridOperationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
@@ -218,7 +218,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                             container.append(`${""} `);
                         }
                         if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }

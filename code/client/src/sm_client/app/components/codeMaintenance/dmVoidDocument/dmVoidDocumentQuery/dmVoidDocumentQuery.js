@@ -7,10 +7,11 @@ import 'angular-sanitize';
 import dmVoidDocumentQueryComponent from './dmVoidDocumentQuery.component';
 import dmVoidDocumentQueryService from './dmVoidDocumentQuery.svc';
 import  openNcNumberFindForm  from '../../../common/nonconformanceFindForm/nonconformanceFindForm';
-
+import  openDMCategoryFindForm  from '../../../common/dmCategoryFindForm/dmCategoryFindForm';
+import  dmNumberFindForm  from '../../../common/dmNumberFindForm/dmNumberFindForm';
 let dmvoiddocumentquery = angular.module( 'dmvoiddocumentquery', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap', openDMCategoryFindForm.name, dmNumberFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

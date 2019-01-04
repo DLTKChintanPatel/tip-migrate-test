@@ -1,4 +1,4 @@
-// LINT_TAG 75ADA7C836A689FFADAE7629BE1F8592F528EA59932365F5959EDD29434EEA51
+// LINT_TAG ECC0B47FA8A0596491EEB5E2E12E3FA1224B431816AB22B69E8802F066067501
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -784,306 +784,316 @@ class RiSpecificCriteriaController extends ComponentController {
                 caption: lang.ERROR,
                 visible: errorVisible ? true: false
             },
-           {
-               alignment: 'center',
-               dataField: 'operationCode',
-               caption: lang.OPERATION_CODE
-           },
-           {
-               alignment: 'center',
-               dataField: 'skillLevel',
-               caption: lang.SKILL_LEVEL
-           },
-           {
-               alignment: 'center',
-               dataField: 'referenceLocation',
-               caption: lang.REFERENCE_LOCATION
-           },
-           {
-               alignment: 'center',
-               dataField: 'completedBy',
-               caption: lang.COMPLETED_BY
-           },
-           {
-               alignment: 'center',
-               dataField: 'dateApproved',
-               dataType: "date",
-               caption: lang.DATE_APPROVED
-           },
-           {
-               alignment: 'center',
-               dataField: 'critRev',
-               caption: lang.CRITERIA_REVISION
-           },
-           {
-               alignment: 'center',
-               dataField: 'dateCompleted',
-               dataType: "date",
-               caption: lang.DATE_COMPLETED
-           },
-           {            
-               alignment: 'center',
-               dataField: 'stepOrder',
-               caption: lang.STEP_ORDER
-           },
-           {
-               alignment: 'center',
-               dataField: 'approvedBy',
-               caption: lang.APPROVED_BY
-           },
-           {
-               alignment: 'center',
-               dataField: 'defectLocation',
-               caption: lang.DEFECT_LOCATION
-           },
-           {
-               alignment: 'center',
-               dataField: 'processCode',
-               caption: lang.PROCESS_CODE
-           },
-           {
-               alignment: 'center',
-               dataField: 'customer',
-               caption: lang.CUSTOMER
-           },
-           {
-               alignment: 'center',
-               dataField: 'partRevision',
-               caption: lang.PART_REVISION
-           },
-           {
-               alignment: 'center',
-               dataField: 'stepOrderSub',
-               caption: lang.SUB_STEP_ORDER,
-               visible: false,
-           },
-           {
-               alignment: 'center',
-               dataField: 'partNumber',
-               caption: lang.PART_NUMBER,
-               visible: false,
-           },
-           {
-               alignment: 'center',
-               dataField: 'critCode',
-               caption: lang.CRITERIA_CODE,
-               visible: false,
-           },
-           {
-               alignment: 'center',
-               dataField: 'critDesc',
-               caption: lang.CRITERIA_DESC,
-               visible: false,
-           },
-           {
-               alignment: 'center',
-               dataField: 'aql',
-               caption: lang.AQL,
-               visible: false,
-           },
-           {
-               alignment: 'center',
-               dataField: 'measurementReq',
-               caption: lang.MEASUREMENT_REQURED,
-               visible: false,
-           },
-           {
-               alignment: 'center',
-               dataField: 'critDate',
-               caption: lang.DATE_REVISED,
-               visible: false,
-           },
-           {            
-               alignment: 'center',
-               dataField: 'whoModified',
-               caption: lang.REVISED_BY
-           },
-           {            
-               alignment: 'center',
-               dataField: 'minimumDecimalPrecision',
-               caption: lang.MINIMUM_DECIMAL_PRECISION
-           },
-           {            
-               alignment: 'center',
-               dataField: 'specMin',
-               caption: lang.MINIMUM
-           },
-           {            
-               alignment: 'center',
-               dataField: 'specMax',
-               caption: lang.MAXIMUM
-           },
-           {            
-               alignment: 'center',
-               dataField: 'target',
-               caption: lang.TARGET
-           },
-           {            
-               alignment: 'center',
-               dataField: 'negativeTolerance',
-               caption: lang.NEGATIVE_TOLERANCE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'positiveTolerance',
-               caption: lang.POSITIVE_TOLERANCE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'bileteralTolerance',
-               caption: lang.BILETERAL_TOLERANCE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'firstarticle',
-               caption: lang.FIRST_ARTICLE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'lotByLot',
-               caption: lang.STANDARD_LOT
-           },
-           {            
-               alignment: 'center',
-               dataField: 'rework',
-               caption: lang.REWORK
-           },
-           {            
-               alignment: 'center',
-               dataField: 'engineering',
-               caption: lang.ENGINEERING
-           },
-           {            
-               alignment: 'center',
-               dataField: 'classification',
-               caption: lang.CLASSIFICATION_CODE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'inspectionLevel',
-               caption: lang.INSPECTION_LEVEL
-           },
-           {            
-               alignment: 'center',
-               dataField: 'displayOrder',
-               caption: lang.DISPLAY_ORDER
-           },
-           {            
+            {
+                alignment: 'center',
+                dataField: 'critCode',
+                caption: lang.SPECIFIC_CRITERIA_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'critDesc',
+                caption: lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'critRev',
+                caption: lang.CRITERIA_REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'partRevision',
+                caption: lang.PART_REVISION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'manufacturer',
+                caption: lang.MANUFACTURER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'poNumber',
+                caption: lang.PO_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'poLine',
+                caption: lang.PO_LINE_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'aql',
+                caption: lang.AQL
+            },
+            {
+                alignment: 'center',
+                dataField: 'measurementReq',
+                caption: lang.MEASUREMENT_REQUIRED
+            },
+            {
+                alignment: 'center',
+                dataField: 'critDate',
+                caption: lang.DATE_REVISED,
+                visible: false,
+            },
+            {            
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'minimumDecimalPrecision',
+                caption: lang.MINIMUM_DECIMAL_PRECISION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'specMin',
+                caption: lang.MINIMUM
+            },
+            {            
+                alignment: 'center',
+                dataField: 'specMax',
+                caption: lang.MAXIMUM
+            },
+            {            
+                alignment: 'center',
+                dataField: 'target',
+                caption: lang.TARGET
+            },
+            {            
+                alignment: 'center',
+                dataField: 'negativeTolerance',
+                caption: lang.NEGATIVE_TOLERANCE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'bilateralTolerance',
+                caption: lang.BILETERAL_TOLERANCE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'positiveTolerance',
+                caption: lang.POSITIVE_TOLERANCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'attrVar',
+                caption: lang.ATTRIBUTE_VARIABLE
+            },
+            {
+                alignment: 'center',
+                dataField: 'toleranceControl',
+                caption: lang.TOLERANCE_CONTROL
+            },
+            {
+                alignment: 'center',
+                dataField: 'units2',
+                caption: lang.UNIT_OF_MEASURE,
+                visible: false,
+            },
+            {            
+                alignment: 'center',
+                dataField: 'firstarticle',
+                caption: lang.FIRST_ARTICLE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'engineering',
+                caption: lang.ENGINEERING
+            },
+            {            
+                alignment: 'center',
+                dataField: 'lotByLot',
+                caption: lang.STANDARD_LOT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'classification',
+                caption: lang.CLASSIFICATION_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'inspectionLevel',
+                caption: lang.INSPECTION_LEVEL
+            },
+            {            
+                alignment: 'center',
+                dataField: 'displayOrder',
+                caption: lang.DISPLAY_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'periodicInspection',
+                caption: lang.PERIODIC_INSPECTION,
+                visible: false,
+            },
+            {
+                alignment: 'center',
+                dataField: 'skillLevel',
+                caption: lang.SKILL_LEVEL
+            },
+            {            
                 alignment: 'center',
                 dataField: 'critSn',
                 caption: lang.SEQUENCE_NUMBER
             },
-           {            
-               alignment: 'center',
-               dataField: 'spcCritSn',
-               caption: lang.SPC_CRITERIA_SN
-           },
-           {            
-               alignment: 'center',
-               dataField: 'periodType',
-               caption: lang.SCHEDULE_TYPE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'frequencyType',
-               caption: lang.FREQUENCY_TYPE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'frequency',
-               caption: lang.FREQUENCY
-           },
-           {            
-               alignment: 'center',
-               dataField: 'quantityType',
-               caption: lang.PEICES_AND_LOTS
-           },
-           {            
-               alignment: 'center',
-               dataField: 'quantity',
-               caption: lang.QUANTITY
-           },
-           {            
-               alignment: 'center',
-               dataField: 'dateExpires',
-               dataType: "date",
-               caption: lang.DATE_EXPIRES
-           },
-           {            
-               alignment: 'center',
-               dataField: 'accountability',
-               caption: lang.ACCOUNTABILITY_TYPE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'critStatus',
-               caption: lang.CRITERIA_STATUS
-           },
-           {            
-               alignment: 'center',
-               dataField: 'numberRowsPerPiece',
-               caption: lang.NUMBER_OF_ROWS_PER_PIECE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'gdtPrimary',
-               caption: lang.GDT
-           },
-           {            
-               alignment: 'center',
-               dataField: 'gdtDescription',
-               caption: lang.GDT_DESC
-           },
-           {            
-               alignment: 'center',
-               dataField: 'toolNumbersRequired',
-               caption: lang.REQUIRE_TOOL_NUMBER_ENTRY
-           },
-           {            
-               alignment: 'center',
-               dataField: 'minimumNumberToolsRequired',
-               caption: lang.MINIMUM_NUM_OF_TOOL_REQUIRED
-           },
-           {            
-               alignment: 'center',
-               dataField: 'componentPartNumber',
-               caption: lang.COMPONENT_PART_NUMBER
-           },
-           {            
-               alignment: 'center',
-               dataField: 'requireRevision',
-               caption: lang.REVISION_REQUIRED
-           },
-           {            
+            {            
                 alignment: 'center',
-                dataField: 'isReviewTextRevised',
-                caption: lang.REVISION_APPR_COMMENT_REVISED
+                dataField: 'quantity',
+                caption: lang.QUANTITY_OR_PERCENTAGE
             },
             {            
                 alignment: 'center',
-                dataField: 'forceCompReplacementCount',
-                caption: lang.FORCE_COMPONENT_REPLACEMENT_VALUE
+                dataField: 'method',
+                caption: lang.METHOD
             },
             {            
                 alignment: 'center',
-                dataField: 'prvntIfPriorCritIncmp',
-                caption: lang.PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP
+                dataField: 'critSn',
+                caption: lang.CERTIFIED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'method',
+                caption: lang.METHOD
+            },
+            {            
+                alignment: 'center',
+                dataField: 'sourceInsp',
+                caption: lang.SOURCE_INSPECTION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'spcCritSn',
+                caption: lang.SPC_CRITERIA_SN
+            },
+            {            
+                alignment: 'center',
+                dataField: 'periodType',
+                caption: lang.SCHEDULE_TYPE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'frequencyType',
+                caption: lang.FREQUENCY_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'frequency',
+                caption: lang.FREQUENCY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'quantityType',
+                caption: lang.PEICES_AND_LOTS
+            },
+            {            
+                alignment: 'center',
+                dataField: 'quantity',
+                caption: lang.QUANTITY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateExpires',
+                dataType: "date",
+                caption: lang.DATE_EXPIRES
+            },
+            {            
+                alignment: 'center',
+                dataField: 'critStatus',
+                caption: lang.CRITERIA_STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'approvedBy',
+                caption: lang.APPROVED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateApproved',
+                dataType: "date",
+                caption: lang.DATE_APPROVED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'accountability',
+                caption: lang.ACCOUNTABILITY_TYPE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'referenceLocation',
+                caption: lang.REFERENCE_LOCATION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'preloadDataCaptureGrid',
+                caption: lang.PRELOAD_DATA_CAPTURE_GRID
+            },
+            {            
+                alignment: 'center',
+                dataField: 'numberRowsPerPiece',
+                caption: lang.NUMBER_OF_ROWS_PER_PIECE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'gdtPrimary',
+                caption: lang.GDT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'gdtDescription',
+                caption: lang.GDT_DESC
+            },
+            {            
+                alignment: 'center',
+                dataField: 'toolNumbersRequired',
+                caption: lang.REQUIRE_TOOL_NUMBER_ENTRY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'minimumNumberToolsRequired',
+                caption: lang.MINIMUM_NUM_OF_TOOL_REQUIRED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'componentPartNumber',
+                caption: lang.COMPONENT_PART_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'showMeasurementLimits',
+                caption: lang.SHOW_MEASUREMENT_LIMITS
+            },
+            {
+                alignment: 'center',
+                dataField: 'customer',
+                caption: lang.CUSTOMER
+            },
+            {
+                alignment: 'center',
+                dataField: 'defectLocation',
+                caption: lang.DEFECT_LOCATION
             },
             {            
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
-            },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'requireRevision',
-            //     caption: lang.CUSTOMER_NC_NUMBER
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'requireRevision',
-            //     caption: lang.CUSTOMER_NC_NUMBER
-            // },
+            }
        ];
        return columns;
    }

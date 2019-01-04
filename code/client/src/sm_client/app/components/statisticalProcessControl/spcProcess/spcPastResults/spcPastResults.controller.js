@@ -1,7 +1,9 @@
-// LINT_TAG 733E280D3E6FA881D21DA9D2045BF30BB5E54503BA291A23F272B37556D09A70
+// LINT_TAG 8BCC223E11A93844E78F3093B257E8338D5A279E7F72CC4FFF41619E444E4E56
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridScrollToRow, gridDoubleClick } from '../../../grid/grid.controller';
 
 class SpcPastResultsController extends ComponentController {
     constructor(name, spcPastResultsService, dataService, $state, spcPastResultsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -13,16 +15,28 @@ class SpcPastResultsController extends ComponentController {
         this.Scope = $scope;
         this.timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.spcPartResultsCaTypeGridContainer = "spcPartResultsCaTypeGridContainer";
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        if(!this.$state.previousState.name.includes("app.statisticalprocesscontrol.spcpastresults")){
+        if(!this.dataService.getCaReturning() && !this.$state.previousState.name.includes("app.statisticalprocesscontrol.spcpastresults")){
             this.domain.clear();
         }
         
+        setTimeout(() => { this.dataService.setCaReturning(false); }, 0);
+
         this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcPastResults302 || this.userData.menuAccessMap.SPCfrmSpcPastResults302 !== 'E' || this.userData.businessUnitObj.buIsMasterBu !== 'F';
         $log.info("SpcPastResults:", this);
         if (!this.vari) {
             this.initLanguage(timeout);
+        }
+        
+        if (this.vari) {
+            this.caTypeListGridConfig = this.getCaTypeListGridConfigs(this.vari);
+        } else {
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                this.vari = this.dataService.returnLanguage();
+                this.caTypeListGridConfig = this.getCaTypeListGridConfigs(this.vari);
+            });
         }
 
         let self = this;
@@ -40,6 +54,24 @@ class SpcPastResultsController extends ComponentController {
                 this.logout(true);
             } else {
                 this.springlogout();
+            }
+        });
+
+        this.getPwadmin();
+    }
+
+    getPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.spcPastResultsService.getCaPwAdmin(params).then(data => {
+            $log.info('get pwadmin: ', data);
+            if (data.message) {
+                let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.caPwadmin = data.caPwadmin;
             }
         });
     }
@@ -75,6 +107,112 @@ class SpcPastResultsController extends ComponentController {
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.Scope.$broadcast('SPC_PAST_RESULTS_RECORD_CHANGED');
+    }
+
+    createCa() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+        }
+        this.spcPastResultsService.getCaTypesListForSpc(params).then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.caTypeListGridData = data.caTypes;
+                if (this.caTypeListGridData.length > 1) {
+                    angular.element('#caTypeModal').modal('show');
+                } else if (this.caTypeListGridData.length == 1) {
+                    this.createCaWithCaType(this.caTypeListGridData[0].type)
+                } else {
+                    this.messageDialogBoxService.show(this.vari[0].NO_TYPES_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        });
+    }
+
+    selectedCaType() {
+        let rows = getGridInstance(this.spcPartResultsCaTypeGridContainer).getSelectedRowsData();
+        if(rows.length > 0) {
+            this.createCaWithCaType(rows[0]);
+        }
+    }
+
+    createCaWithCaType(caType) {
+        let params = {
+            loginId: this.userData.loginId,
+            isCaCreating: true,
+            isCaUpdating: false,
+            isCaDeleting: false,
+            userAcceptedAllWarnings : true,
+            businessUnit: this.userData.businessUnit,
+            correct: {
+                caType: caType.type,
+                caStatus: 'NEW',
+                caPn: this.domain.currentSelectedRecord.partNumber,
+                caPnRev: this.domain.currentSelectedRecord.partRevision,
+                workOrder: this.domain.currentSelectedRecord.workOrder,
+                businessUnit: this.userData.businessUnit,
+                typeRev: 1
+            },
+            followupText: '',
+            effectivenessText: '',
+            dateExtendedComments: ''
+        };
+        this.spcPastResultsService.saveCaIdentification(params).then(data => {
+            if(data.isSuccess) {
+                this.handleCreatedCaRecord(data.caRecord, caType);
+            } else {
+                this.messageDialogBoxService.show('Unable to create CA! This should never happen!', this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    handleCreatedCaRecord(caRecord, caType) {
+        let params = {
+            casn: caRecord.casn,
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            isCaViewOnly: false
+        };
+        this.spcPastResultsService.getCaRecord(params).then(data => {
+            if(data.message) {
+                let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                $log.info('getCaRecord', data);
+                this.dataService.setCaData(data);
+                this.dataService.setCaReturnState(this.$state.current.name);
+                this.$state.go('app.correctiveaction.caidentification');
+            }
+        });
+    }
+
+    getCaTypeListGridConfigs () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.spcPastResultsService.getCaTypeListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            e.component.selectRows(e.key, false);
+        };
+        return gridConfig;
     }
 }
 

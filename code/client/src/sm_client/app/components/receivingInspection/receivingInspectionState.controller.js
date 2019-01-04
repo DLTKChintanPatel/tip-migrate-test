@@ -1,4 +1,4 @@
-// LINT_TAG 1A502A7F5617C20326C3D6CCEE0B88F0CE17BF3C29BEF48E2B4CA1BB77CAB444
+// LINT_TAG CB7BDD07C6AAB6809AB371FDE22846E6C35EFC19112E8BB2C36D4763F17A18C5
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -26,13 +26,27 @@ import {
 } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import {
     openPartFamilyFindForm
-} from '../common/partFamilyFindForm/partFamilyFindForm.controller';
+} from '../common/partFamilyFindForm/partFamilyFindForm.controller'; 
+import GridController from '../grid/grid.controller';
+import {
+    getGridInstance
+} from '../grid/grid.controller';
+
+
 class ReceivingInspectionStateController extends ReceivingInspectionController {
-    constructor(dataService, receivingInspectionDomain, receivingInspectionService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(dataService, receivingInspectionDomain, receivingInspectionService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
         super('receivingInspection', receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.timeout = $timeout;
+        this.$compile = $compile;
+        this.RIPurchasingDetailsGridContainer = this.enums.RI_PURCHASING_DETAILS_GRID_CONTAINER;
         this.inspectionTypeList = ['F', 'L', 'P', 'E'];
+        this.keyDataGridContainer = this.enums.RI_MODIFY_KEY_DATA_GRID_CONTAINER;
+        
+        this.currentKeyDataResults = [];
+        this.currentSelectedKeyDataIndex = 0;
+        this.currentSelectedKeyData = 0;
+
         this.activate();
     }
 
@@ -316,6 +330,243 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         });
     }
 
+    // Modify key Data
+    showModifyKeyData() {
+        this.keyDataGridData = [];
+        this.keyDataModified = false;
+        this.keyDataModifiedRow = null;
+        this.keyDataSavedRow = null;
+        this.currentSelectedKeyData = {};
+        this.currentSelectedKeyDataIndex = 0;
+        if (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.riRecord.risn == this.domain.currentSelectedRI.risn) {
+            this.keyDataOriginalData = angular.copy(this.domain.modifiedRiIdentRec.transactList);
+            this.loadKeyDataGrid();
+        } else {
+            let params = {
+                risn: this.domain.currentSelectedRI.risn,
+                businessUnit: this.userData.businessUnit
+            };
+            this.receivingInspectionService.getRIIdent(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.keyDataOriginalData = data.transactList ? data.transactList : [];
+                    this.loadKeyDataGrid();
+                }
+            });
+        }
+    }
+
+    loadKeyDataGrid() {
+        let self = this;
+        let data = this.keyDataOriginalData;
+        this.keyDataCurrentData = angular.copy(data);
+        this.keyDataModified = false;
+        this.keyDataGridData = data;
+        this.keyDataMapSource = new DevExpress.data.DataSource({
+            store: self.keyDataGridData.slice(),
+            paginate: false
+        });
+        this.keyDataGridConfig = this.getKeyDataGridConfig();
+        angular.element('#modifyKeyDataModal').modal('show');
+    }
+
+    modifyKeyDataClickOk() {
+        let fromHost = false;
+        for (let row of this.keyDataCurrentData) {
+            if (row.fromHost) {
+                fromHost = true;
+            }
+        }
+        if(fromHost) {
+            this.warningMessage = this.vari[0].FROM_HOST_WARNING;
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res2 => {
+                        if(res2 == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                            this.saveKeyDataToDb();
+                            angular.element('#modifyKeyDataModal').modal('hide');
+                        }
+                    });
+                }
+            });
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    this.saveKeyDataToDb();
+                    angular.element('#modifyKeyDataModal').modal('hide');
+                }
+            });
+        }
+    }
+
+    getKeyDataGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let self = this;
+        gridConfig.columns = this.receivingInspectionService.getModifyKeyDataColumns(this.vari[0],this.$compile,this.scope);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            mode: 'cell',
+            allowUpdating: true
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.keyDataGridContainer);
+
+            if (this.keyDataCurrentData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource().sort();
+
+                let lastSelectedRow = self.currentSelectedKeyData;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    self.receivingInspectionModifyKeyResultRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.receivingInspectionModifyKeyResultRowData) {
+                        this.currentSelectedKeyData = self.receivingInspectionModifyKeyResultRowData
+                    }
+                } else if (lastSelectedRow) {
+                    this.changeSelectedKeyData();
+                }
+
+                self.keyDataMapSource.filter(filter ? filter : null);
+                self.keyDataMapSource.sort(sortOptions ? sortOptions : null);
+
+                self.currentKeyDataResults = self.keyDataMapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.keyDataMapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.currentKeyDataResults = items;
+                            if (!self.firstRITraceableResultLoad) {
+                                self.currentSelectedKeyDataIndex = 0;
+                                self.currentSelectedKeyData = self.currentKeyDataResults[self.currentSelectedKeyDataIndex];
+                                self.changeSelectedKeyData();
+                            } else {
+                                self.firstRITraceableResultLoad = false;
+                            }
+                        });
+                }
+            }
+        };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'manufacturer') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.manufacturer) {
+                            container.append(`${options.data.manufacturer} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openKeyDataManufacturerFindForm(${options.rowIndex})"></i>`)(self.scope));
+                    };
+                }
+            });
+        };
+        gridConfig.onRowClick = (e) => {
+            this.currentSelectedKeyData = e.data
+            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
+            this.changeSelectedKeyData();
+        };
+        gridConfig.onRowUpdated = (e) => {
+            this.keyDataModified = true;
+        };
+        gridConfig.onEditorPreparing = (e) => {
+            this.currentSelectedKeyData = e.row.data
+            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.row.data.riTransactPk);
+            this.changeSelectedKeyData();
+        };
+        return gridConfig;
+    }
+
+    changeSelectedKeyData() {
+        let dataGrid = getGridInstance(this.keyDataGridContainer);
+        dataGrid.selectRows(this.currentSelectedKeyData, false);
+    }
+
+    allowKeyDataFirst() {
+        return this.currentSelectedKeyDataIndex != 0 && this.currentKeyDataResults.length;
+    }
+
+    allowKeyDataPrev() {
+        return this.currentSelectedKeyDataIndex != 0 && this.currentKeyDataResults.length;
+    }
+
+    allowKeyDataNext() {
+        return this.currentSelectedKeyDataIndex != this.currentKeyDataResults.length-1 && this.currentKeyDataResults.length;
+    }
+
+    allowKeyDataLast() {
+        return this.currentSelectedKeyDataIndex != this.currentKeyDataResults.length-1 && this.currentKeyDataResults.length;
+    }
+
+    canSaveKeyData() {
+        return this.keyDataModified;
+    }
+
+    canCancelKeyData() {
+        return this.keyDataModified;
+    }
+
+    firstKeyData() {
+        this.currentSelectedKeyDataIndex = 0;
+        this.currentSelectedKeyData = this.currentKeyDataResults[this.currentSelectedKeyDataIndex];
+        this.changeSelectedKeyData();
+    }
+
+    prevKeyData() {
+        this.currentSelectedKeyDataIndex--;
+        this.currentSelectedKeyData = this.currentKeyDataResults[this.currentSelectedKeyDataIndex];
+        this.changeSelectedKeyData();
+    }
+
+    nextKeyData() {
+        this.currentSelectedKeyDataIndex++;
+        this.currentSelectedKeyData = this.currentKeyDataResults[this.currentSelectedKeyDataIndex];
+        this.changeSelectedKeyData();
+    }
+
+    lastKeyData() {
+        this.currentSelectedKeyDataIndex = this.currentKeyDataResults.length - 1;
+        this.currentSelectedKeyData = this.currentKeyDataResults[this.currentSelectedKeyDataIndex];
+        this.changeSelectedKeyData();
+    }
+
+    cancelKeyDataChanges() {
+        if (this.canCancelKeyData()) {
+            this.currentSelectedKeyData = {};
+            this.currentSelectedKeyDataIndex = 0;
+            this.loadKeyDataGrid();
+        }
+    }
+
+    saveKeyDataToDb() {
+        let params = {
+            risn: this.domain.currentSelectedRI.risn,
+            businessUnit: this.userData.businessUnit,
+            transactList: this.keyDataCurrentData,
+            serialOnly: false
+        };
+        this.receivingInspectionService.saveRITransactList(params).then(data => {
+            if(data.message) {
+            } else {
+                this.keyDataOriginalData = data.transactList;
+                this.cancelKeyDataChanges();
+                this.scope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
+            }
+        });
+    }
+
     // find forms
 
     openPartNumberFindForm() {
@@ -357,11 +608,17 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openManufacturerFindForm() {
+        this.fromKeyData = false;
         angular.element('#manufacturerQuery').modal('show');
         openManufacturerFindForm(this);
     }
     manufacturerFindFormGridClickOK(data) {
-        this.previewCriteriaFields.manufacturer = data[0].manufacturer;
+        if (this.fromKeyData == true) {
+            this.currentSelectedKeyData.manufacturer = data[0].manufacturer;
+            this.currentSelectedKeyData.manufacturerDesc = data[0].manufacturerDesc;
+        } else {
+            this.previewCriteriaFields.manufacturer = data[0].manufacturer;
+        }
         angular.element('#manufacturerQuery').modal('hide');
     }
 
@@ -390,6 +647,175 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     partFamilyFindFormGridClickOK(data) {
         this.previewCriteriaFields.partFamily = data[0].partFamily;
         angular.element('#partFamilyQuery').modal('hide');
+    }
+
+    openKeyDataManufacturerFindForm(index) {
+        let data = this.currentKeyDataResults[index];
+        this.fromKeyData = true;
+        this.currentSelectedKeyData = data;
+        this.currentSelectedKeyDataIndex = index;
+        this.changeSelectedKeyData();
+        openManufacturerFindForm(this);
+        angular.element('#manufacturerQuery').modal('show');
+    }
+
+    // Purchasing Details
+    
+    canViewPurchasingDetails() {
+        return this.domain.currentSelectedRI.inspStatus && this.domain.currentSelectedRI.inspStatus != 'W' && this.domain.riSetup.activatePurchDetail != 'D';
+    }
+
+    openPurchasingDetail() {
+        let params = {
+            risn: this.domain.currentSelectedRI.risn,
+            businessUnit: this.userData.businessUnit
+        };
+        this.receivingInspectionService.riGetPurchasingDetail(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.clauseList = data.clauseList ? data.clauseList : [];
+                this.riPoLineItem = data.riPoLineItem;
+                this.purchasingDetailsConfig = this.getPurchasingDetailGridConfig();
+                angular.element('#purchasingDetails').modal('show');
+                this.loadPoLineNotes();
+                this.loadPoHeaderNotes();
+                if (this.clauseList[0]) {
+                    this.loadClauseIdNotes(this.clauseList[0]);
+                }
+            }
+        });
+
+        this.disableAttachSettings = {
+            "isViewOnly": true,
+            "moduleType": "RI",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+        };
+    }
+
+    getPurchasingDetailGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.receivingInspectionService.getPurchasingDetailsColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.onContentReady = (e) => {
+            let dataGrid = getGridInstance(this.RIPurchasingDetailsGridContainer);
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        }
+        gridConfig.onRowClick = (e) => {
+            this.loadClauseIdNotes(e.data);
+        };
+        gridConfig.height = 250;
+        return gridConfig;
+    }
+
+    loadClauseIdNotes(clause) {
+        this.getMemoText(clause.clauseMtsn).then(data => {
+            this.timeout(() => {
+                this.clauseIdNotesText = data
+            }, 0);
+        }).catch(err => {
+            this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+        })
+    }
+
+    loadPoLineNotes() {
+        this.getMemoText(this.riPoLineItem.purchNotesMtsn).then(data => {
+            this.timeout(() => {
+                this.poLineText = data
+            }, 0);
+        }).catch(err => {
+            this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+        })
+    }
+
+    loadPoHeaderNotes() {
+        this.getMemoText(this.riPoLineItem.purchHeaderNotesMtsn).then(data => {
+            this.timeout(() => {
+                this.poLineHeaderText = data
+            }, 0);
+        }).catch(err => {
+            this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+        })
+    }
+
+    getMemoText(mtsn) {
+        if (!mtsn) {
+            return new Promise((resolve, reject) => {
+                resolve('');
+            });
+        }
+        return new Promise((res, rej) => {
+            if (this.userData) {
+                let riMemoTextRequestDTO = {
+                    "moduleType": "RI",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
+                    this.receivingInspectionService.getMemoText(riMemoTextRequestDTO).then(data => {
+                        if (data.message) {
+                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                        } else {
+                            res(data.memoHtml);
+                        }
+                    });
+                } else {
+                    res('');
+                }
+            } else {
+                res('');
+            }
+        });
+    }
+
+    // Reverse Function
+
+    canReverse() {
+        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.currentSelectedRI.inspStatus != 'W';
+    }
+
+    clickReverseButton() {
+        if (this.domain.currentSelectedRI.inspStatus == 'C') {
+            this.messageDialogBoxService.show(this.getVariMessage('REVERSE_STARTED_WARN'),this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if(this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reverseInspection();
+                }
+            });
+        } else if (this.domain.currentSelectedRI.inspStatus == 'S') {
+            if (this.domain.currentSelectedRI.qtyOpen != this.domain.currentSelectedRI.lotQty) {
+                this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                    if(this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.reverseInspection();
+                    }
+                });
+            }
+        }
+    }
+
+    reverseInspection() {
+        let params = {
+            risn: this.domain.currentSelectedRI.risn,
+            businessUnit: this.userData.businessUnit
+        };
+        this.receivingInspectionService.riReverseRiRecord(params).then(data => {
+            if(data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message),this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.scope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
+            }
+        });
     }
 
 }

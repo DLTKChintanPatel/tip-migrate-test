@@ -36,22 +36,21 @@ class dmTaskPlanTemplateQueryController extends dmTaskPlanTemplateController {
     }
 
     queryTemplateName() {
-        this.domain.lastQueried.templateName = this.queryData.templateName ? this.queryData.templateName.toUpperCase() : "";
-        this.domain.lastQueried.templateDesc = this.queryData.templateDesc ? this.queryData.templateDesc : "";
         let params = {
             businessUnit: this.userData.businessUnit,
-            templateName: this.queryData.templateName ? this.queryData.templateName.toUpperCase() : "",
-            templateDesc: this.queryData.templateDesc ? this.queryData.templateDesc : "",
+            rstatus: this.domain.active === true ? "A":"I",
+            templateName: this.queryData.templateName,
+            templateDesc: this.queryData.templateDesc,
         }
-        this.dataService.getTemplateNameList(params)
+        this.dataService.getGTaskPlanTemplate(params)
             .then(data => {
-                $log.info('TemplateNameList: ', data);
+                $log.info('getGTaskPlanTemplate: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalTemplateNameWarningModal').modal('show');
                 }
                 else {
-                    this.domain.templateNameList = data.data.templateNameList;
+                    this.domain.templateNameList = data.data.gtaskPlanTemplateUpper;
                     this.domain.selectedTemplateName = null;
                     this.navigateToListTab();
                 }

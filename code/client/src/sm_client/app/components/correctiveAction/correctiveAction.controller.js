@@ -1,4 +1,4 @@
-// LINT_TAG 6A613A408ACCA42EAC2F99A1AC1C325E69EA4EF487FCCCB7084BFF07F7F8E8B1
+// LINT_TAG 6DFC79D0313AB62FA7D70FD1BFA3EECBCFE7AFD6A0F501D2914D5DC1933F7901
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -20,6 +20,15 @@ class CorrectiveActionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.correctiveactionservice = correctiveactionservice;
         this.vari = this.dataService.returnLanguage();
+        let caData = this.dataService.getCaData();
+        if(caData) {
+            this.formatDatesUX(caData);
+            this.domain.setCaData(caData);
+            this.domain.setReadyToUpdateHeader(true);
+        } else {
+            this.domain.setReadyToUpdateHeader(false);
+        }
+        this.dataService.setCaData(null);
         this.getPwadmin();
         this.setReassignButton();
 
@@ -30,7 +39,7 @@ class CorrectiveActionController extends ComponentController {
         let self = this;
         $scope.$on( 'UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
-        } );        
+        } );
     }
 
     /**Load custom element in screen */
@@ -355,6 +364,10 @@ class CorrectiveActionController extends ComponentController {
                     this.scope.$broadcast( 'CA_RECORD_CHANGED' );
                 }
             } );
+    }
+
+    returnToParent() {
+
     }
 
     updateDomainData ( caData, scope ) {
@@ -826,6 +839,16 @@ class CorrectiveActionController extends ComponentController {
             elementToView.attachmentSaveEvent = ( ) => {
                 this[elementToView.ngChangeEventName]( );
             };
+        }
+    }
+
+    returnToParent() {
+        let destination = this.dataService.getCaReturnState();
+        if(destination) {
+            this.dataService.setCaData(null);
+            this.dataService.setCaReturnState(null);
+            this.dataService.setCaReturning(true);
+            this.$state.go(destination);
         }
     }
 }

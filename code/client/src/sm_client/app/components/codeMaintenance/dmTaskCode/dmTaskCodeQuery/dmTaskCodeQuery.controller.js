@@ -10,6 +10,7 @@ class DMTaskCodeQueryController extends DMTaskCodeController {
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.dataService = dataService;
         this.fromState = $stateParams.fromState;
         this.dmTaskCodeQueryService = dmTaskCodeQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -19,7 +20,6 @@ class DMTaskCodeQueryController extends DMTaskCodeController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-
     } 
 
     clearQuery(){
@@ -32,18 +32,19 @@ class DMTaskCodeQueryController extends DMTaskCodeController {
         let params = {
             dmTaskCode: this.domain.queryData.dmTaskCode,
             taskDesc: this.domain.queryData.taskDesc,
-            skillLevel: this.domain.queryData.skillLevel,
+            appliesToDM: this.domain.queryData.appliesToDM,
             rStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            taskPlanCompletion: this.domain.queryData.appliesToDM
         };
-        this.dataService.getTaskCodeList( params )
+        this.dataService.getDMTaskCode( params )
             .then( data => {
                 $log.info( 'getTaskCodeList: ', data );
                 if ( data.data.message ) {
                     this.scope.$emit("SET_WARNING_MESS",data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData = data.data.taskRecordList;
+                    this.domain.originalGridData = data.data.dmTaskCodeList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.$state.go('app.dmtaskcode.dmtaskcodelist');

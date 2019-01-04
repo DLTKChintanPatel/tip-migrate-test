@@ -22,18 +22,20 @@ class DMTaskPlanTemplateController extends ComponentController {
 
     getTemplateNameData(templateNameData, onClick) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            templateUlsn: templateNameData.templateUlsn
+            businessUnit: this.domain.selectedTemplateName.businessUnit,
+            templateULSN: this.domain.selectedTemplateName.templateULSN,
+            rstatus: "A",
+            templateName: this.domain.selectedTemplateName.templateName
         }
-        this.dataService.getDMTaskPlanTemplateNameData(params)
+        this.dataService.getGTaskPlanTemplate(params)
             .then(data => {
-                $log.info('getDMTaskPlanTemplateNameData: ', data);
+                $log.info('getGTaskPlanTemplate: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalTaskPlanWarningModal').modal('show');
                 }
                 else {
-                    this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
+                    this.domain.taskPlanTemplateNameData = data.data.gtaskPlanTemplateUpper[0].gtaskPlanTemplateLower;
                     if (onClick) {
                         this.navigateToResultTab();
                     } else {

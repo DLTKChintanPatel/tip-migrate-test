@@ -1,3 +1,4 @@
+// LINT_TAG B95C549FD035A900B4C0C15FFBD73AACCC2BC10C3689D49CD967F76222DDFD1A
 'use strict';
 import $log from 'hlog';
 
@@ -72,7 +73,7 @@ class AuditIdentificationService
                 cellTemplate: (container, options) => {
                     if(options.data.whoModified) {
                         container.append(`${options.data.whoModified} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownProcessCodeRevisedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownProcessCodeRevisedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             }, {
@@ -109,7 +110,7 @@ class AuditIdentificationService
                 cellTemplate: (container, options) => {
                     if(options.data.whoModified) {
                         container.append(`${options.data.whoModified} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCommodityCodeRevisedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownCommodityCodeRevisedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             }, {
@@ -146,7 +147,7 @@ class AuditIdentificationService
                 cellTemplate: (container, options) => {
                     if(options.data.whoModified) {
                         container.append(`${options.data.whoModified} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPartGroupRevisedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownPartGroupRevisedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             }, {
@@ -183,7 +184,7 @@ class AuditIdentificationService
                 cellTemplate: (container, options) => {
                     if(options.data.whoModified) {
                         container.append(`${options.data.whoModified} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPartNumberRevisedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownPartNumberRevisedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             }, {

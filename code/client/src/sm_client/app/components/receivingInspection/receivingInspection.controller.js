@@ -1,4 +1,4 @@
-// LINT_TAG EE1C262CE98D085C48B689E20B2B13AEAE128992AAE1511ECD5AEA9830CA3EB6
+// LINT_TAG 9FF192193268EE2E4AC791FA40A40DC7549B1147528CE3ED644F268C5785FE72
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -89,7 +89,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     checkNavigationValidity() {
-        let tabs = ["receivingInspectionIdentification", "receivingInspectionCriteria", "nonTraceableResult", "traceableResult"];
+        let tabs = ["receivingInspectionIdentification", "receivingInspectionCriteria", "nonTraceableResultRI", "traceableResultRI"];
         if (tabs.indexOf(this.name) > -1) {
             return this.domain.recordIsEdited;
         }
@@ -272,6 +272,11 @@ class ReceivingInspectionController extends ComponentController {
               this.saveFunction(serialOnly).then(res => resolve(res).catch(err => reject(err)));
           }
         });
+    }
+
+    isTraceControlled() {
+        if(!this.domain.currentSelectedRI) return false;
+        return this.domain.currentSelectedRI.isSerialized == 'T' || this.domain.currentSelectedRI.isLotControlled == 'T';
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 8F29F87FF11DC9B19BC2B876C3F88F099D943D61957A4F4FEDEBE75841F8EF87
+// LINT_TAG 9BD345F616D8FAEE399C1C75E5E319CB1943AC5B9B75232AD3F001D3887B84FC
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -66,15 +66,22 @@ import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
+import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskCode/dmTaskCode';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
 import './codeMaintenance/dmEscalation/dmEscalation';
 import './codeMaintenance/dmVoidDocument/dmVoidDocument';
 import './codeMaintenance/approvalGroup/approvalGroup';
+import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
+//import './dmType/dmTypeList/dmTypeList';
+import './codeMaintenance/dmType/dmType';
+import './trainingManagement/trainingManagement';
 
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
+import './codeMaintenance/specificCalibration/specificCalibration';
+import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
 import './receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection';
 import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
@@ -85,14 +92,36 @@ import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
-
+import './codeMaintenance/commonCalibration/commonCalibration';
+import './codeMaintenance/defaultCalibration/defaultCalibration';
+import './codeMaintenance/sessionVariables/sessionVariables';
+import './codeMaintenance/procedureToCommonRelation/procedureToCommonRelation';
+import './codeMaintenance/programToNotificationRelation/programToNotificationRelation';
+import './codeMaintenance/assetInventory/assetInventory';
+import './codeMaintenance/assetRepair/assetRepair';
+import './codeMaintenance/gtPMSchedule/gtPMSchedule';
+import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
+import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
+//import './codeMaintenance/assetFamily/assetFamily';
+//import './codeMaintenance/sessionVariables/sessionVariables';
+import './codeMaintenance/gtType/gtType';
+//import './codeMaintenance/assetStatus/assetStatus';
+//import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
-
+import './codeMaintenance/documentManagement/documentManagement';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 import keyword from './codeMaintenance/keyword/keyword';
+import  './codeMaintenance/gtMaster/gtMaster';
+import './codeMaintenance/assetInventory/assetInventory';
+import './codeMaintenance/assetRepair/assetRepair';
+import './codeMaintenance/gtTransaction/gtTransaction';
+import './codeMaintenance/gtInTransaction/gtInTransaction';
+import './codeMaintenance/assetTransaction/assetTransaction';
+import './codeMaintenance/gtEscalation/gtEscalation';
+import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -167,6 +196,7 @@ export default angular.module( 'app.components', [
     'app.amspecificcriteria',
     'app.riparameters',
     'app.ricommoncriteria',
+    'app.rispecificcriteria',
     'app.rimaintainlocbyinspection',
     'app.riprioritybyinspection',
      riPriorityByPartNumber.name,
@@ -180,7 +210,34 @@ export default angular.module( 'app.components', [
     riClause.name,
     'app.ipglobalparams',
     'app.iptypeparams',
-    'app.statisticalprocesscontrol'
+    'app.statisticalprocesscontrol',
+    'app.trainingmanagement',
+    'app.approvalgroup',
+    'app.dmdepartmenttoapprovalrelation',
+    'app.dmtype',
+    'app.specificcalibration',
+    'app.commoncalibration',
+    'app.proceduretocommonrelation',
+    'app.programtonotificationrelation',
+    //'app.assetfamily',
+    //'app.dmtypeescalation'
+    'app.sessionvariables',
+    'app.assetinventory',
+    'app.assetrepair',
+    'app.gtpmschedule',
+    'app.gtcertificationletter',
+    'app.gtcalibrationschedule',
+    'app.defaultcalibration',
+    'app.gttype',
+    'app.documentmanagement',
+    'app.gtmaster',
+    'app.assetrepair',
+    'app.assetinventory',
+    'app.gttransaction',
+    'app.gtintransaction',
+    'app.assettransaction',
+    'app.gtescalation',
+    'app.issuetoupdate'
 ] )
     .controller( 'ComponentController', ComponentController );
 

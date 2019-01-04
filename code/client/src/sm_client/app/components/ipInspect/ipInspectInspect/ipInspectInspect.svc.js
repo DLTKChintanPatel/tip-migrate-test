@@ -1,4 +1,4 @@
-// LINT_TAG F186E4FCB1027E8FFE41B2A57577C0DA6CDBBD4073D314CBDF676D5E56A5FC8E
+// LINT_TAG 64100D05EA09E76306398044E79B2CA70187CC85DB200CA20BD59DB589EA2BC4
 'use strict';
 import $log from 'hlog';
 
@@ -176,7 +176,7 @@ class ipInspectInspectService {
                 "cellTemplate": ( container, options ) => {
                     if ( options.data.whoModified ) {
                         container.append( `${options.data.whoModified} ` );
-                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>` )( this.$scope ) );
+                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>` )( this.$scope ) );
                     }
                 }
             },
@@ -207,7 +207,7 @@ class ipInspectInspectService {
                 "cellTemplate": ( container, options ) => {
                     if ( options.data.reviewedBy ) {
                         container.append( `${options.data.reviewedBy} ` );
-                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownReviewedBy(${options.rowIndex})"></i>` )( this.$scope ) );
+                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownReviewedBy(${options.rowIndex})"></i>` )( this.$scope ) );
                     }
                 }
             },
@@ -243,7 +243,7 @@ class ipInspectInspectService {
                 "cellTemplate": ( container, options ) => {
                     if ( options.data.completedBy ) {
                         container.append( `${options.data.completedBy} ` );
-                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>` )( this.$scope ) );
+                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>` )( this.$scope ) );
                     }
                 }
             },

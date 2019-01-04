@@ -7,7 +7,7 @@ class KeywordFormViewService {
     }
 
     saveOrUpdateRecord(params) {
-        return this.dataService.saveOrUpdateKeywordListForCodeMaintenance(params).then(result => result.data);
+        return this.dataService.saveKeywodFormView(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

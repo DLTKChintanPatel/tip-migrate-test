@@ -22,9 +22,7 @@ class IndustrialSecurityClassificationFormViewController extends IndustrialSecur
 
         if(this.domain.recordEdited){
             this.record = {
-                industrialSecClass: this.userData.industrialSecClass,
-                industrialSecClassDesc: this.userData.industrialSecClassDesc,
-                businessUnit: this.userData.businessUnit
+                businessUnit: this.userData.businessUnit,
             }
         }
 
@@ -37,7 +35,7 @@ class IndustrialSecurityClassificationFormViewController extends IndustrialSecur
             if(self.record.industrialSecClass && self.record.industrialSecClass != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
+                self.warningMessage = self.vari[0].ENTER_INDUSTRIAL_SEC_CODE;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#industrialSecClass').focus(); }, 500);
                 }
@@ -49,15 +47,9 @@ class IndustrialSecurityClassificationFormViewController extends IndustrialSecur
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
-            // self.record = {
-            //     businessUnit: self.userData.businessUnit,
-            //     appliesToAm: 'T',
-            //     appliesToIp: 'T',
-            //     appliesToRi: 'T',
-            //     appliesToNc: 'T',
-            //     appliesToCa: 'T',
-            //     appliesToDm: 'T'
-            // }
+             self.record = {
+                 businessUnit: self.userData.businessUnit,
+             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);

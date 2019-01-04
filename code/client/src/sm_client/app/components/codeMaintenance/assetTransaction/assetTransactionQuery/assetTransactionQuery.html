@@ -1,0 +1,443 @@
+<div class="white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="pull-right">
+                    <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                    <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <!-- Left col-->
+            <div class="col-md-6">
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
+                        <input type="text" maxlength="" class="form-control" ng-model="vm.domain.queryData.toolNum"
+                            capitalize="true" id="toolNum">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
+                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANSACTION_STATUS}}">{{vm.vari[0].TRANSACTION_STATUS}}</label>
+                        <!-- <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.priority" id="priority"> -->
+                        <select class="form-control" ng-model="vm.domain.queryData.priority" id="priority" ng-change="vm.domain.recordIsEdited()"
+                            ng-options="item for item in vm.validationTypes">
+                            <option value="{{item}}">{{item}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IN_EMP}}">{{vm.vari[0].IN_EMP}}</label>
+                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_EMP}}">{{vm.vari[0].OUT_EMP}}</label>
+                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_EMP_SUPERVISOR}}">{{vm.vari[0].OUT_EMP_SUPERVISOR}}</label>
+                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_OUT_STOCK_ROOM}}">{{vm.vari[0].CHECK_OUT_STOCK_ROOM}}</label>
+                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_IN_STOCK_ROOM}}">{{vm.vari[0].CHECK_IN_STOCK_ROOM}}</label>
+                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.category" id="category"
+                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTODIAN}}">{{vm.vari[0].CUSTODIAN}}</label>
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.manufacturerSn"
+                            id="manufacturerSn">
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border form-group">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EMP_CHECK_OUT_IN}}">{{vm.vari[0].EMP_CHECK_OUT_IN}}</legend>
+    
+                        <div class="col-md-6">
+    
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}">{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                                <input type="Date" maxlength="20" class="form-control" ng-model="vm.domain.queryData.modelNum"
+                                    id="modelNum">
+                            </div>
+    
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                                    ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                                    ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                                    ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.gtStatusCode"
+                                    id="gtStatusCode" ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.toolCriticalityCode"
+                                    id="toolCriticalityCode" ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                                    ng-disabled="vm.domain.location"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                    class="form-control-feedback" length="25">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_LOCATION_CONTACT}}">{{vm.vari[0].PRIMARY_LOCATION_CONTACT}}</label>
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                                    ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+    
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_LOCATION_CONTACT}}">{{vm.vari[0].SECONDARY_LOCATION_CONTACT}}</label>
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                                    ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+    
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTER_LOCATION_CONTACT}}">{{vm.vari[0].ALTER_LOCATION_CONTACT}}</label>
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                                    ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+    
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.owningContract"
+                                    id="owningContract" ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PARENT_TOOL_NUMBER}}">{{vm.vari[0].PARENT_TOOL_NUMBER}}</label>
+                                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.useAsTstStation"
+                                    id="useAsTstStation">
+                            </div>
+                        </div>
+                </div>
+                </fieldset>
+            </div>
+            <!-- Right col-->
+            <div class="col-md-6">
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CHECKED_OUT}}">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.toolNum" capitalize="true" id="toolNum">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CHECKED_IN}}">{{vm.vari[0].DATE_CHECKED_IN}}</label>
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.toolNum" capitalize="true" id="toolNum">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}">{{vm.vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}</label>
+                        <input type="date" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}">{{vm.vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}</label>
+                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_STOCK_ROOM_LOCATION_CONTACT}}">{{vm.vari[0].PRIMARY_STOCK_ROOM_LOCATION_CONTACT}}</label>
+                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_STOCK_ROOM_LOCATION_CONTACT}}">{{vm.vari[0].SECONDARY_STOCK_ROOM_LOCATION_CONTACT}}</label>
+                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_STOCK_ROOM_LOCATION_CONTACT}}">{{vm.vari[0].ALTERNATE_STOCK_ROOM_LOCATION_CONTACT}}</label>
+                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+    
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label>
+                        <!-- <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.priority" id="priority"> -->
+                        <select class="form-control" ng-model="vm.domain.queryData.priority" id="priority" ng-change="vm.domain.recordIsEdited()"
+                            ng-options="item for item in vm.validationTypes">
+                            <option value="{{item}}">{{item}}</option>
+                        </select>
+                    </div>
+                </div>
+    
+                <fieldset class="scheduler-border form-group">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INCLUDE_TRANSACTION}}">{{vm.vari[0].INCLUDE_TRANSACTION}}</legend>
+                    <div class="col-md-12">
+                        <div class="equal-margin has-feedback form-group">
+                            <label><input type="checkbox" ng-model="vm.record.appliesToCalibration" id="appliesToCalibration"
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()">
+                                {{vm.vari[0].EMP_CHECK_OUT_IN_TRANSACTIONS}}</label>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="equal-margin has-feedback form-group">
+                            <label><input type="checkbox" ng-model="vm.record.appliesToCalibration" id="appliesToCalibration"
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()">
+                                {{vm.vari[0].SUPPLIER_CHECK_OUT_IN_TRANSACTIONS}}</label>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="equal-margin has-feedback form-group">
+                            <label><input type="checkbox" ng-model="vm.record.appliesToCalibration" id="appliesToCalibration"
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()">
+                                {{vm.vari[0].TRANSFERS}}</label>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="equal-margin has-feedback form-group">
+                            <label><input type="checkbox" ng-model="vm.record.appliesToCalibration" id="appliesToCalibration"
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()">
+                                {{vm.vari[0].CUSTOMER_CHECK_OUT_IN_TRANSACTIONS}}</label>
+                        </div>
+                    </div>
+                </fieldset>
+    
+                <fieldset class="scheduler-border form-group">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SUPPLIER_CHECK_OUT_IN_TRANSACTIONS}}">{{vm.vari[0].SUPPLIER_CHECK_OUT_IN_TRANSACTIONS}}</legend>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
+                            <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                                ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                </fieldset>
+    
+                <fieldset class="scheduler-border form-group">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRANSFERS}}">{{vm.vari[0].TRANSFERS}}</legend>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IN_TOOL_TYPE}}">{{vm.vari[0].IN_TOOL_TYPE}}</label>
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.useAsTstStation"
+                                id="useAsTstStation">
+    
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TOOL_TYPE}}">{{vm.vari[0].OUT_TOOL_TYPE}}</label>
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.useAsTstStation"
+                                id="useAsTstStation">
+    
+                        </div>
+                    </div>
+                </fieldset>
+    
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <fieldset class="scheduler-border form-group">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER_CHECK_OUT_IN_TRANSACTIONS}}</legend>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
+                            <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                                ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OWNING_CONTRACT}}">{{vm.vari[0].OWNING_CONTRACT}}</label>
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.useAsTstStation"
+                                id="useAsTstStation">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECEIVING_DOCUMENT}}">{{vm.vari[0].RECEIVING_DOCUMENT}}</label>
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.useAsTstStation"
+                                id="useAsTstStation">
+    
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}">{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}</label>
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.useAsTstStation"
+                                id="useAsTstStation">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UID_HEADER_SERIAL_NO}}">{{vm.vari[0].UID_HEADER_SERIAL_NO}}</label>
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.useAsTstStation"
+                                id="useAsTstStation">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}">{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
+                            <input type="date" maxlength="20" class="form-control" ng-model="vm.domain.queryData.useAsTstStation"
+                                id="useAsTstStation">
+    
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CONTRACT_POSTED}}">{{vm.vari[0].DATE_CONTRACT_POSTED}}</label>
+                            <input type="date" maxlength="20" class="form-control" ng-model="vm.domain.queryData.useAsTstStation"
+                                id="useAsTstStation">
+    
+                        </div>
+                    </div>
+    
+                </fieldset>
+            </div>
+        </div>
+    </div>
+    </div>
+    <div class="modal" id="warningMessAssetTransactionQuery" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-body">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>

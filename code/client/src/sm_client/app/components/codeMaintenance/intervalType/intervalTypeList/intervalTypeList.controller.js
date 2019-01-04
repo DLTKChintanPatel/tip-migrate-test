@@ -17,8 +17,9 @@ class IntervalTypeListController extends IntervalTypeController {
         this.intervalTypeService = intervaltypeservice;
         this.domain = intervaltypedomain;
 
-        this.gridListContainer = this.enums.ASSET_STATUS_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.ASSET_STATUS_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.INTERVAL_TYPE_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.INTERVAL_TYPE_LIST_GENERIC_NAME;
+
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -90,63 +91,43 @@ class IntervalTypeListController extends IntervalTypeController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'intervaltype',
-               caption: lang.ASSET_ASTATUS
+                dataField: 'intervalType',
+                caption: lang.INTERVAL_TYPE
            }, 
            {            
                 alignment: 'center',
-                dataField: 'intervaltypeDesc',
+                dataField: 'intervalDesc',
                 caption: lang.DESCRIPTION
 
            },
+
            {            
             alignment: 'center',
-            dataField: 'Use/StandardToolonInspections',
-            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
-
+                dataField: 'alwInterQtyCheckInUpdate',
+                caption: lang.ALW_CUR_INTR_CHK_SCR,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.alwInterQtyCheckInUpdate == 'T' || data.alwInterQtyCheckInUpdate == true) ? true : false;
+                    return cellvalue;
             },
-            {            
-                alignment: 'center',
-                dataField: 'PreventTransactionCheckout',
-                caption: lang.PREVENT_TRANSACTION_CHECKOUT
 
            },
-           {            
-            alignment: 'center',
-            dataField: 'outbyEmployeeTransactions',
-            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
+
+            {            
+                alignment: 'center',
+                dataField: 'alwInterQtyPmUpdate',
+                caption: lang.ALW_CUR_INTR_PM_SCR ,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.alwInterQtyPmUpdate == 'T' || data.alwInterQtyPmUpdate == true) ? true : false;
+                    return cellvalue;
+            },
 
             },
             {            
                 alignment: 'center',
-                dataField: 'outtoSupplierTransactions',
-                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'transferOutTransactions',
-                caption: lang.TRANSFER_OUT_TRANSACTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'filterAssetpopulatingonsystemReports',
-                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
 
             }
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'appliesToAm',
-            //     caption: lang.APPLIES_TO_AM,
-            //     calculateCellValue: function (data) {
-            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-            //         return cellvalue;
-            //     },
-            // },
-           
-            
         ]
         return columns;
     }

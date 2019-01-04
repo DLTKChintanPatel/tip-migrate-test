@@ -52,8 +52,16 @@ class AssetStatusController extends CodeMaintenanceController {
 
         let params = {
             isNew: this.domain.newRecord,
-            assetRecord: record,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            gtStatusCode: record.gtStatusCode,
+            statusDesc: record.statusDesc,
+            status: "A",
+            preventModUsage : record.preventModUsage,
+            preventTransChkOut : record.preventTransChkOut,
+            recalcCalDueChkOutEmp : record.recalcCalDueChkOutEmp,
+            recalcCalDueChkOutSup : record.recalcCalDueChkOutSup,
+            recalcCalDueTransOut : record.recalcCalDueTransOut,
+            preventToolsFromReport : record.preventToolsFromReport
         }
 
         this.saveUpdateAssetStatus( params )
@@ -61,15 +69,24 @@ class AssetStatusController extends CodeMaintenanceController {
                 $log.info( 'saveUpdateAssetStatus: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetStatus').modal('show');
+                    angular.element('#warningMessassetStatusFormView').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.assetRecord );
+                        this.domain.originalGridData.push(params);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].statusDesc   = data.statusDesc;
                     }
+                    this.domain.currentSelectedRecord.gtStatusCode = data.gtStatusCode;
+                    this.domain.currentSelectedRecord.statusDesc = data.statusDesc;
+                    
+                    this.domain.currentSelectedRecord.preventModUsage = data.preventModUsage == "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord.preventTransChkOut = data.preventTransChkOut == "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord.recalcCalDueChkOutEmp = data.recalcCalDueChkOutEmp  == "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord.recalcCalDueChkOutSup = data.recalcCalDueChkOutSup  == "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord.recalcCalDueTransOut = data.recalcCalDueTransOut == "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord.preventToolsFromReport = data.preventToolsFromReport == "T" ? "T" : "F";
+
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -88,7 +105,7 @@ class AssetStatusController extends CodeMaintenanceController {
             }
         }else{
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            // this.segmentScope.$broadcast('CANCEL_DATA');
         }
         
     }
@@ -108,17 +125,23 @@ class AssetStatusController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            gtStatusCode: this.domain.currentSelectedRecord.gtStatusCode,
+            statusDesc: this.domain.currentSelectedRecord.statusDesc,
+            status: "I",
+            preventModUsage : this.domain.currentSelectedRecord.preventModUsage,
+            preventTransChkOut : this.domain.currentSelectedRecord.preventTransChkOut,
+            recalcCalDueChkOutEmp : this.domain.currentSelectedRecord.recalcCalDueChkOutEmp,
+            recalcCalDueChkOutSup : this.domain.currentSelectedRecord.recalcCalDueChkOutSup,
+            recalcCalDueTransOut : this.domain.currentSelectedRecord.recalcCalDueTransOut,
+            preventToolsFromReport : this.domain.currentSelectedRecord.preventToolsFromReport
         }
-        params.assetRecord.RStatus = "I";
-
-        this.saveUpdateAssetStatus( params )
+        this.deleteAssetStatusQueryScreen( params )
             .then( data => {
-                $log.info( 'saveUpdateAssetStatus: ', data );
+                $log.info( 'deleteAssetStatusQueryScreen: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetStatus').modal('show');
+                    angular.element('#warningMessassetStatusFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -143,17 +166,23 @@ class AssetStatusController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            gtStatusCode: this.domain.currentSelectedRecord.gtStatusCode,
+            statusDesc: this.domain.currentSelectedRecord.statusDesc,
+            status: "A",
+            preventModUsage : this.domain.currentSelectedRecord.preventModUsage,
+            preventTransChkOut : this.domain.currentSelectedRecord.preventTransChkOut,
+            recalcCalDueChkOutEmp : this.domain.currentSelectedRecord.recalcCalDueChkOutEmp,
+            recalcCalDueChkOutSup : this.domain.currentSelectedRecord.recalcCalDueChkOutSup,
+            recalcCalDueTransOut : this.domain.currentSelectedRecord.recalcCalDueTransOut,
+            preventToolsFromReport : this.domain.currentSelectedRecord.preventToolsFromReport
         }
-        params.assetRecord.RStatus = "A";
-
-        this.saveUpdateAssetStatus( params )
+        this.deleteAssetStatusQueryScreen( params )
             .then( data => {
-                $log.info( 'saveUpdateAssetStatus: ', data );
+                $log.info( 'deleteAssetStatusQueryScreen: ', data );
                 if ( data.data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetStatus').modal('show');
+                    angular.element('#warningMessassetStatusFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){

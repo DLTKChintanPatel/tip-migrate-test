@@ -1,3 +1,4 @@
+// LINT_TAG F4D782BA550C3EFDF9A3B534BDC027F9295651F9B9357C752AC1AE9594FBB463
 'use strict';
 class caTaskPlanService {
     constructor ( dataService ) {
@@ -66,7 +67,7 @@ class caTaskPlanService {
                 cellTemplate: (container, options) => {
                     if (options.data.assignTo) {
                         container.append(`${options.data.assignTo} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },
@@ -103,7 +104,7 @@ class caTaskPlanService {
                 cellTemplate: (container, options) => {
                     if (options.data.verifiedBy) {
                         container.append(`${options.data.verifiedBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             }

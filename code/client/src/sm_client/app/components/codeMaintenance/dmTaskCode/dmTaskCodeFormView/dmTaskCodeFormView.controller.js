@@ -20,7 +20,7 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
         this.memoTextEdited = false;
         this.dmTaskCodeAttachSettings = {
             "isViewOnly": false,
-            "moduleType": "NC",
+            "moduleType": "G",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
@@ -57,13 +57,19 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
             self.recordChange();
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.domain.queryData.dmTaskCode && self.domain.queryData.dmTaskCode != ""){
-               self.saveData(self.domain.queryData, self.memoText, self.memoTextEdited);
-            }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_TASK_CODE_VALID);
-                angular.element('#warningMess').modal('show');
-            }
+            // if(self.domain.queryData.dmTaskCode && self.domain.queryData.dmTaskCode != ""){
+            //    self.saveData(self.domain.queryData, self.memoText, self.memoTextEdited);
+            // }else{
+            //     self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_TASK_CODE_VALID);
+            //     angular.element('#warningMess').modal('show');
+            // }
+            // this.createRecord();
+            self.saveData(self.domain.queryData);
         } );
+        // $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        //     self.saveFormData();
+        //     console.log('save: ' + 'dmTaskCodeFormView');
+        // } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.recordChange();
         } );
@@ -87,21 +93,35 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
             // a 'transition prevented' error
         } );
     }
+    saveFormData() {
+        if (!this.record.taskCode) {
+        } else {
+            this.saveRecord(this.segmentRecord).then( () => {
+                this.loadData();
+                this.setUserAccess();
+            });
     
+        }
+    }
     createRecord() {
         this.record = [];
         this.record = {
             businessUnit: this.userData.businessUnit,
-            taskPlanMtsn: 0,
-            attachGrpTaskPlan: 0,
-            taskPlanType: "B",
+            appliesToDM: this.record.appliesToDM,
+            taskPlanMtsn:561,
+            attachGrpTaskPlan:585,
             preventPriorTaskEditSeq: "N",
+            taskCode: this.record.taskCode,
+            taskDesc: this.record.taskDesc,
+            isDeleted:false,
+            rstatus:"A",
+            taskPlanCompletion:this.record.taskPlanCompletion,
         }
-        $("#dmTaskCodeMemo").prop('contenteditable', true);
-        this.memoTextEdited = false;
-        this.memoText = "";
-        this.dmTaskCodeAttachSettings.attachmentGrp = 0;
-        this.domain.currentSelectedRecord = this.record;
+        // $("#dmTaskCodeMemo").prop('contenteditable', true);
+        // this.memoTextEdited = false;
+        // this.memoText = "";
+        // this.dmTaskCodeAttachSettings.attachmentGrp = 0;
+        // this.domain.currentSelectedRecord = this.record;
     }
 
     recordChange(){
@@ -117,7 +137,7 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
             let params = {
                 rStatus: "A",
                 mtsn: this.record.taskPlanMtsn,
-                moduleType: "NC",
+                moduleType: "G",
                 businessUnit: this.userData.businessUnit
             };
             this.dataService.getMemo( params )

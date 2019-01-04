@@ -1,9 +1,13 @@
-// LINT_TAG EE4AB80EDBABC044E9A9DC9103A881DE3CBE6C591AC8681AFD8CA91E047429BC
+// LINT_TAG 941A7757BEF61A900248CE42610A003BB61FA9DC1047CBBE91AD6CF80FD012D9
 'use strict';
 
 class TraceableResultService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    splitRiTransact(params) {
+        return this.dataService.splitRiTransact(params).then(result => result.data);
     }
 
     getListGridColumns(lang) {
@@ -19,6 +23,11 @@ class TraceableResultService {
                 caption: lang.SERIAL_NUMBER
             },
             {
+                name: 'qtySn',
+                alignment: 'center',
+                dataField: 'qtySn',
+                caption: lang.QUANTITY
+            },{
                 alignment: 'center',
                 dataField: 'lotCode',
                 caption: lang.LOT_CODE
@@ -115,6 +124,87 @@ class TraceableResultService {
                 alignment: 'center',
                 dataField: 'uidConfirmed',
                 caption: lang.UID_CONFIRMED
+            },
+        ];
+        return columns;
+    }
+
+    getFaiCompleteGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'serialNum',
+                caption: lang.SERIAL_NUMBER
+            },{
+                alignment: 'center',
+                dataField: 'qtySn',
+                caption: lang.QUANTITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'traceCode',
+                caption: lang.TRACE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'storedUid',
+                caption: lang.STORED_UID
+            },
+            {
+                alignment: 'center',
+                dataField: 'concatenatedUid',
+                caption: lang.CONCATENATED_UID
+            },
+        ];
+        return columns;
+    }
+
+    getTraceAssignedGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'qtySn',
+                caption: lang.QUANTITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'serialNum',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'traceCode',
+                caption: lang.TRACE_CODE
             },
         ];
         return columns;

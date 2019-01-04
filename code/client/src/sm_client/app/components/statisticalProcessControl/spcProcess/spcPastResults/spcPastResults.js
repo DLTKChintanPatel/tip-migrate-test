@@ -1,4 +1,4 @@
-// LINT_TAG B8699C3F962C4F8CE3C86E26E23E6E06CA38B8835F8FF9E999D60438BFE35165
+// LINT_TAG 78C2E21058A1C2D119FBCA6300FFDDE92DCC3D0492E4D3E278F1AE69CBD71685
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,6 +19,7 @@ import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 let spcPastResults = angular.module('app.statisticalprocesscontrol.spcpastresults', [
     'ui.router',
     'ui.bootstrap',
+    'dx',
     spcPastResultsDetails.name,
     spcPastResultsQuery.name,
     spcPastResultsList.name,

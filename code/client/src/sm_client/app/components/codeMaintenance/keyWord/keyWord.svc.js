@@ -6,9 +6,9 @@ class KeywordService {
         this.dataService = dataService;
     }
 
-    deleteOrReactivateKeywordRecord(params) {
-        return this.dataService.saveOrUpdateKeywordListForCodeMaintenance(params).then(result => result.data);
-    }
+     deleteOrReactivateKeywordRecord(params) {
+         return this.dataService.saveKeywodFormView(params).then(result => result.data);
+     }
     
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -1,4 +1,4 @@
-// LINT_TAG D4029328108762D8766EB054FEA5F9970C57BEF098283F08ECCA1EFD586A8B3B
+// LINT_TAG CC8C4B2FFB89AFD95F948695B6707C3E744B6A4DC72B1C792ACDC7A627906666
 'use strict';
 
 class Enums {
@@ -261,6 +261,13 @@ class Enums {
         this.SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "specificCriteriaUsageListGridContainer";
         this.SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "specificCriteriaUsageList";
 
+        // RI Specific Criteria
+        this.RI_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "riSpecificCriteriaListGridContainer";
+        this.RI_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "riSpecificCriteriaList";
+        this.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riSpecificCriteriaHistoryListGridContainer";
+        this.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riSpecificCriteriaHistoryList";
+        this.RI_SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "riSpecificCriteriaUsageListContainer";
+        this.RI_SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "riSpecificCriteriaUsageList";
 
         //Specific Instruction
         this.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";
@@ -401,8 +408,6 @@ class Enums {
         this.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "partGroupClauseCodeRelationListGenericName";
         this.LOCATION_CODE_BIN_LOCATION_GRID_CONTAINER = "locationCodeBinLocationGridContainer";
         this.LOCATION_CODE_BIN_LOCATION_GENERIC_NAME = "locationCodeBinLocationGenericName";
-        this.KEYWORD_LIST_GRID_CONTAINER = "CodeMaintenanceKeywordListGridContainer";
-        this.KEYWORD_LIST_GENERIC_NAME = "CodeMaintenanceKeywordList";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
@@ -463,6 +468,9 @@ class Enums {
         this.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME = "RINonTraceableResultListGridGenericName";
         this.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER = "RITraceableResultListGridContainer";
         this.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME = "RITraceableResultListGridGenericName";
+        this.RI_FAI_COMPLETE_SERIAL_GRID_CONTAINER = "RIFAICompleteSerialListGridContrainer";
+        this.RI_FAI_COMP_TRACE_GRID_CONTAINER = "RIFAICompTraceGridContainer"
+        this.RI_FAI_COMP_ASSIGNED__GRID_CONTAINER = "RIFAICompAssignedGridContainer"
         this.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER = "RIAddRemoveSerialNumberGridContainer";
         this.RI_COMMON_CRIT_LIST_GRID_CONTAINER = "riCommonCriteriaListGridContainer";
         this.RI_COMMON_CRIT_LIST_GENERIC_NAME = "riCommonCriteriaListGenericName";
@@ -477,6 +485,10 @@ class Enums {
         this.RI_ADD_REMOVE_TRACEABILITY_GRID_CONTAINER = 'RIAddRemoveTraceabilityGridContainer';
         this.RECEIVING_INSPECTION_CRITERIA_RECORD_TOOL_GRID_CONTAINER = "receivingInspectionCriteriaRecordToolGridContainer";
         this.RECEIVING_INSPECTION_CRITERIA_FAI_GRID_CONTAINER = "receivingInspectionCriteriaFaiDetailsGridContainer";
+        this.RI_HISTORY_LIST_GRID_CONTAINER = "RIHistoryListGridContainer";
+        this.RI_PURCHASING_DETAILS_GRID_CONTAINER = "RiPurchasingDetailsListGridContainer";
+        this.RI_NC_HISTORY_LIST_GRID_CONTAINER = "RiNcHistoryListGridContainer";
+        this.RI_MODIFY_KEY_DATA_GRID_CONTAINER = "RiModifyKeyDataListGridContainer";
 
         // RI Paramaters
         this.RI_PARAMS_REVISION_HISTORY_GRID_CONTAINER = "RIParamasRevisionHistoryGridContainer";
@@ -511,6 +523,10 @@ class Enums {
         this.ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName";
         this.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer";
 
+         // asset classification action
+         this.ASSET_CRITICALITY_LIST_GENERIC_NAME = "assetCriticalityListGenericName";
+         this.ASSET_ASSET_CRITICALITY_LIST_GRID_CONTAINER = "assetCriticalityGridContainer";
+        
         
         // asset limitation action
         this.ASSET_LIMITATION_LIST_GENERIC_NAME = "assetLimitationListGenericName";
@@ -547,6 +563,58 @@ class Enums {
         //Machine Code
         this.MACHINE_CODE_GRID_CONTAINER = "machineCodeGridContainer";
         this.MACHINE_CODE_GRID_GENERIC_NAME = "machineCodeGridGenericName";
+
+        // asset Classification action
+        this.ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName";
+        this.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer";
+
+        // federal Supply Classification action
+        this.FEDERAL_SUPPLY_CLASSIFICATION_LIST_GENERIC_NAME = "federalSupplyClassificationListGenericName";
+        this.FEDERAL_SUPPY_CLASSIFICATION_LIST_GRID_CONTAINER = "federalSupplyClassificationGridContainer";
+
+        // federal Supply action
+        this.FEDERAL_SUPPLY_CODE_LIST_GENERIC_NAME = "federalSupplyCodeListGenericName";
+        this.FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER = "federalSupplyCodeGridContainer";
+
+        // industrial Security action
+        this.INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GENERIC_NAME = "industrialSecurityListGenericName";
+        this.INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GRID_CONTAINER = "industrialSecurityGridContainer";
+
+        // interval type action
+        this.INTERVAL_TYPE_LIST_GENERIC_NAME = "intervalTypeListGenericName";
+        this.INTERVAL_TYPE_LIST_GRID_CONTAINER = "intervalTypeGridContainer";
+
+        // procedure Code action
+        this.PROCEDURE_CODE_LIST_GENERIC_NAME = "procedureCodeListGenericName";
+        this.PROCEDURE_CODE_LIST_GRID_CONTAINER = "procedureCodeGridContainer";
+
+        // DM TYPE
+
+        this.DM_TYPE_LIST_GRID_CONTAINER = "dmTypeListGridContainer";
+        this.DM_TYPE_LIST_GRID_GENERIC_NAME = "dmTypeList";
+        this.APPROVAL_GROUP_DM_TYPE_LIST_GRID_CONTAINER = "approvalGroupDMTypeListGridContainer";
+        this.APPROVAL_GROUP_DM_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupDMTypeListGeneraicName";
+        this.DM_TYPE_HISTORY_LIST_GRID_CONTAINER = "dmTypeHistoryListGridContainer";
+        this.DM_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "dmTypeHistoryListGeneraicName";
+        this.CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer";
+        this.CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName";
+        // repair action
+        this.REPAIR_LIST_GENERIC_NAME = "repairListGenericName";
+        this.REPAIR_LIST_GRID_CONTAINER = "repairGridContainer";
+        
+         // stock Room action
+         this.STOCK_ROOM_LIST_GENERIC_NAME = "stockRoomListGenericName";
+         this.STOCK_ROOM_LIST_GRID_CONTAINER = "stockRoomGridContainer";
+
+          // stock Room Location action
+          this.STOCK_ROOM_LOCATION_LIST_GENERIC_NAME = "stockRoomLocationListGenericName";
+          this.STOCK_ROOM_LOCATION_LIST_GRID_CONTAINER = "stockRoomLocationGridContainer";
+
+          // DM KEYWORD
+
+          this.KEYWORD_LIST_GENERIC_NAME = "keywordListGridGenericName";
+          this.KEYWORD_LIST_GRID_CONTAINER = "keywordListGridContainer";
+
     }
 }
 

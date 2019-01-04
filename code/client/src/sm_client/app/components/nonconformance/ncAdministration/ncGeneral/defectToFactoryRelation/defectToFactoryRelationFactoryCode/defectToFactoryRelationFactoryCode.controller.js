@@ -1,4 +1,4 @@
-// LINT_TAG 36FFD98E36C0C337C187D64CC97BB9F301E31846A0EDDD004CCDE3897BC9FE47
+// LINT_TAG 86E4B3E4706F70299B3663BC87E77E9D707C9F4979CEF3D42C68852D13D43D8B
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -273,7 +273,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridFactoryFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridFactoryFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [

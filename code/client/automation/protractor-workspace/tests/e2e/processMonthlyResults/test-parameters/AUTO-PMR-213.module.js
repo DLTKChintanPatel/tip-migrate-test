@@ -1,0 +1,70 @@
+'use strict';
+var testId = 'AUTO-PMR-213';
+var dataSet = 'PMR001';
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var supplierCategory = requirePO('SupplierCategory');
+var list = requirePO('SupplierCategory/List');
+var blendedRating = requirePO('SupplierCategory/BlendedRating');
+
+try {
+    var data = require(datapath + dataSet + '.module');
+module.exports = {
+    id: testId,
+    title: 'The Application shall ensure that all weights defined add up to 100 for computing blended ratings.',
+    dataSet: dataSet,
+    input: data.input,
+    requirements: ['SM-REQ-127'],
+    runTest: function() {
+        this.testFunction();
+        // this.reset();
+    },
+    testFunction: function() {
+		go.to(supplierCategory);
+        browser.wait(supplierCategory.scope.isPresent(), 5000);
+		list.selectSupplierCategory(data.expected.supplier.category);
+		go.to(blendedRating);
+
+		var deliveryFieldsToSum = ['deliveryReceivingWeightField','deliveryPoLineWeightField'];
+		var qualityFieldsToSum = ['qualityQualitativeWeightField','qualityRiQualityRatingWeightField','qualityFinalNcRatingWeightField','qualityFinalCaRatingWeightField','qualityDpmoRatingWeightField'];
+		var overallFieldsToSum = ['overallReceivingWeightField','overallPoLineWeightField','overallQualitativeWeightField','overallRiQualityRatingWeightField','overallFinalNcRatingWeightField','overallFinalCaRatingWeightField','overallDpmoRatingWeightField'];
+		var expectedSum = 100;
+
+		var sections = ['delivery','quality','overall'];
+		var tabStr = 'blendedRating.'
+
+		sections.forEach(function(section) {
+			var sectionSum = 0;
+			var sectionStr = section + 'FieldsToSum';
+			var fieldsToSum = eval(sectionStr);
+			var totalStr = tabStr + section + 'TotalWeightField';
+			var totalField = eval(totalStr);
+			since(totalStr + ': #{message}').expect(totalField.getAttribute('value')).toBe(expectedSum.toString());
+			fieldsToSum.forEach(function(field, fieldIndex) {
+				var fieldStr = tabStr + field;
+				var elem = eval(fieldStr);
+				elem.getAttribute('value').then(function(value) {  
+					sectionSum += parseInt(value);
+				}).then(function() {
+					if(fieldIndex == (fieldsToSum.length-1)) {
+                        since('Sum of ' + section + ' fields: #{message}').expect(sectionSum).toBe(expectedSum);
+                        since('Sum of ' + section + ' was greater than ' + expectedSum).expect(sectionSum > expectedSum).toBe(false);
+					}
+				});
+			});
+		});
+    },
+    reset: function() {
+        go.to(processMonthlyResults);
+        browser.wait(supplierCategory.unsavedChangesModal.isPresent(), 5000).then(function() {
+            supplierCategory.unsavedChangesModalNoButton.click();
+        }).then(function() {
+            browser.wait(processMonthlyResults.scope.isPresent(), 5000).then(function() {
+                processMonthlyResults.enterData(data.input);
+                processMonthlyResults.calculateButton.click();
+            });
+        });
+    }
+}
+} catch(e) {
+    console.log('Unable to run ' + testId + '. Data set ' + dataSet + ' does not exist for database: ' + browser.params.database.user + '@' + browser.params.database.server);
+}

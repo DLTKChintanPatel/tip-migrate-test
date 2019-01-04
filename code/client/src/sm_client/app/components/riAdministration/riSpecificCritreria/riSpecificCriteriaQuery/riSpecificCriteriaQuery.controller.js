@@ -1,4 +1,4 @@
-// LINT_TAG 6D8667EF038D32664D08B6E1457252C5598EE0E501924A00362202C7F8DDBF5E
+// LINT_TAG C2E78C4B13D95632ADED79587A158BA01434F28E406EA9B4073762E47FC435FF
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -114,7 +114,7 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
             }
             else{
                 this.domain.clear();
-                this.domain.criteriaGridData = data.ipCriteriaList;
+                this.domain.criteriaGridData = data.riSpecCritList;
                 this.domain.newQueryExecuted = true
                 this.domain.modifiedCritRecord = null;
                 // this.domain.clear();
