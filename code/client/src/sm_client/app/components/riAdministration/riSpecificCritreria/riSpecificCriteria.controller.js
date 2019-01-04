@@ -1,4 +1,4 @@
-// LINT_TAG ECC0B47FA8A0596491EEB5E2E12E3FA1224B431816AB22B69E8802F066067501
+// LINT_TAG D8E9183471A650EF536488A296C2B19F80DA7898B52E13D8A051B9EA08895B57
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -773,6 +773,10 @@ class RiSpecificCriteriaController extends ComponentController {
         if(backToTabName == "critQueryResultTab"){
             this.initializeWizardObjs();
         }
+    }
+
+    navigateToDetailPage(){
+        this.$state.go( "app.rispecificcriteria.rispecificcriteriadetail" );
     }
 
 

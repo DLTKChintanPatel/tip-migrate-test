@@ -1,4 +1,4 @@
-// LINT_TAG 9358CD91788CEC6B84D6F8B4589FB12CA3042BD91FE932473B57C7D9C790FD57
+// LINT_TAG 504B211141C84FD85A313677D0917886C7C50F5F53BEF1EBABF2D7124CD01518
 /**
  * Base controller class
  */
@@ -325,7 +325,10 @@ class ComponentController {
         settings.maxAttachmentSize = userData.setupObj.maxAttachmentSize;
         settings.allowProprietary = (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
         settings.canShowProprietary = (userData.businessUnitObj.proprietaryAttachments == "T");
-        settings.businessUnit = userData.businessUnit;
+        if(!settings.businessUnit){
+            settings.businessUnit = userData.businessUnit;
+        }
+        
     }
     /**
      * Simple getter method for the USER instance
