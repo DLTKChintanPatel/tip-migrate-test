@@ -47,7 +47,7 @@
     </div>
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.returnToParent()" ng-if="vm.dataService.getCaReturnState()">{{vm.vari[0].DONE}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.returnToParent()" ng-if="vm.domain.getCaReturnState()">{{vm.vari[0].DONE}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignCaPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
         </div>
