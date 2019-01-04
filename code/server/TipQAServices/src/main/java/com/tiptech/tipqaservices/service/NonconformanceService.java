@@ -1,4 +1,4 @@
-// LINT_TAG 2861A6EA396905FAFAB078A0D446C497E5A8E71D7FC14DE250695F4AE6ED4363
+// LINT_TAG F2506C863F4CA7CFD83AB84390D63A63F87189AA8BAE7810C50CB45B446306B8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2256,7 +2256,7 @@ public class NonconformanceService {
             if(req.isIsNcUpdating()){
                 ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(),req.getBusinessUnit());
                 if(ncRecord == null){
-                    req.setMessage("NONCONFORMANCE_NOT_FOUND");
+                    req.setMessage(PropertyUtil.getString("NONCONFORMANCE_NOT_FOUND"));
                     req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return req;
                 }else{
@@ -2303,6 +2303,7 @@ public class NonconformanceService {
                     //Update Nc_Rev
                     String newNcRev = StringHelper.IncRevLetter(req.getNonconformance().getNcRev());
                     req.getNonconformance().setNcRev(newNcRev);
+                    ncRecord.setNcRev(newNcRev);
                 }
                 
                 this.initializeOrUpdateNc(req, ncRecord);
@@ -2452,7 +2453,7 @@ public class NonconformanceService {
         String businessUnit = req.getBusinessUnit();
         Nonconform fetched = nonconformanceDAO.getNonconformance(req.getNcsn(), businessUnit);
         if(fetched == null) {
-            response.setMessage("NONCONFORMANCE_NOT_FOUND");
+            response.setMessage(PropertyUtil.getString("NONCONFORMANCE_NOT_FOUND"));
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
@@ -4449,7 +4450,7 @@ public class NonconformanceService {
             if(req.isIsNcUpdating()){
                 ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(),req.getBusinessUnit());
                 if(ncRecord == null){
-                    req.setMessage("NONCONFORMANCE_NOT_FOUND");
+                    req.setMessage(PropertyUtil.getString("NONCONFORMANCE_NOT_FOUND"));
                     req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return req;
                 }else{
