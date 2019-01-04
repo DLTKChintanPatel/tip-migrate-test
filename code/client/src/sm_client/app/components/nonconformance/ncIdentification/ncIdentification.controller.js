@@ -4617,7 +4617,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.productSubgroup =  this.partNumberQueryData.productSubgroup;
                 this.ncRecord.ncEndItemSn =  this.partNumberQueryData.endingSerialNumber;
 
-}
+            }
         } );
     }
 }

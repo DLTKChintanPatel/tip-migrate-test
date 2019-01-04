@@ -15,6 +15,7 @@ import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
 import { openProcessCodeFindForm } from '../common/processCodeFindForm/processCodeFindForm.controller';
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
+import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 // import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
@@ -23,12 +24,13 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDele
 class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
-    constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope ) {
+    constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout ) {
         super( name, dataService, $state, $q, $scope );
         this.name = "ipInspect";
         this.dataService = dataService;
         this.domain = ipinspectdomain;
         this.ipInspectService = ipinspectservice;
+        this.timeout = $timeout;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.performNextOperation = null;
@@ -2565,6 +2567,7 @@ class IpInspectController extends ComponentController {
             }
         })
     }
+    
 }
 
 export default IpInspectController;
