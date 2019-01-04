@@ -174,7 +174,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridUpperPartFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridUpperPartFieldModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
@@ -653,7 +653,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridLowerPartFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridLowerPartFieldModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }

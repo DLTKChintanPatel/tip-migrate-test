@@ -43,7 +43,8 @@ class DataSegmentFindFormController{
             businessUnit: this.userData.businessUnit,
             appliesToNc: lookupParams.appliesTo == 'NC' ? "T" : null,
             appliesToRi: lookupParams.appliesTo == 'RI' ? "T" : null,
-            appliesToOperation: lookupParams.appliesTo == 'OPERATION' ? 'T' : null
+            appliesToOperation: lookupParams.appliesTo == 'OPERATION' ? 'T' : null,
+            appliesToIp: lookupParams.appliesTo == 'IP' ? 'T' : null
         };
         this.dataService.findCustomElement(params).then(data =>{
             if(data.data.message){
@@ -136,6 +137,15 @@ class DataSegmentFindFormController{
                 caption: lang.APPLIES_TO_RI,
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToIp',
+                caption: lang.APPLIES_TO_IP,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
                     return cellvalue;
                 }
             }

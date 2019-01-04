@@ -1,4 +1,4 @@
-// LINT_TAG A802952FFBC36C3D2204B71B018287A67F7D916E084100083A0C57EBAC19725D
+// LINT_TAG 19F6214EEBF51843CC2433B780CB107FE3A193B3971C807D81C790464F572D7D
 'use strict';
 
 class ncIdentificationService {
@@ -8,6 +8,10 @@ class ncIdentificationService {
 
     saveNcIdentification ( request ) {
         return this.dataService.saveNcIdentification( request ).then( result => result.data );
+    }
+
+    holdOrRelNc ( request ) {
+        return this.dataService.holdOrRelNc( request ).then( result => result.data );
     }
 
     reassignNc ( request ) {
@@ -40,6 +44,16 @@ class ncIdentificationService {
 
     getWoSerialNumbers ( params ) {
         return this.dataService.getWoSerialNumbers( params ).then( result => result.data );
+    }
+
+    getNcTypeList ( modLinkFrom, typeSrClass ) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "businessUnit": userData.businessUnit,
+            "modLinkFrom":  modLinkFrom,
+            "typeSrClass":  typeSrClass ? typeSrClass : "",
+        };
+        return this.dataService.getNcTypeList( request ).then( result => result.data );
     }
 
     getAssociatedReceiversGridColumns ( lang, $scope, $compile ) {

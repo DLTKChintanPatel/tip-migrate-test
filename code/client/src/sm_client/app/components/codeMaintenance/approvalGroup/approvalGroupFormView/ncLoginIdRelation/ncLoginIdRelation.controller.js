@@ -1,4 +1,4 @@
-// LINT_TAG 85CA622F4C66D12DBAB11182CDFF015D7A063E0ED005C73C7E4A48153B2A9E67
+// LINT_TAG 1DFDD6338B95608C6F2309C630EAE13C7A27733D1AC6F679846C16B61E485432
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -336,7 +336,7 @@ class NcLoginIdRelationController extends ApprovalGroupController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i><i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i><i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }

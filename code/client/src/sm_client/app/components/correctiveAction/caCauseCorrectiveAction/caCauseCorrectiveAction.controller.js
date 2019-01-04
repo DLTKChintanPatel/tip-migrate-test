@@ -1,4 +1,4 @@
-// LINT_TAG B5AC12D1A9D18BADF9BAE168D7143F5AFFD6D3EAD050F3ED04DA50A78C1A5CAA
+// LINT_TAG 121A51326F55CBEA72FD4B2999222E2A458D2DAFAD0983334D8CE74BB3F20C58
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -750,10 +750,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
-                this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
-                this.quantityView = this.quantityView.filter(function (el) { return el.id != element; });
-                this.standardView = this.standardView.filter(function (el) { return el.id != element; });
-                this.partView = this.partView.filter(function (el) { return el.id != element; });
+                this.generalView = this.generalView.filter(function (el) { return el.id != element; });
+                this.subTierSupplierView = this.subTierSupplierView.filter(function (el) { return el.id != element; });
+                this.causeDescriptionView = this.causeDescriptionView.filter(function (el) { return el.id != element; });
+                this.correctiveActionDescView = this.correctiveActionDescView.filter(function (el) { return el.id != element; });
+                this.preventiveActionDescView = this.preventiveActionDescView.filter(function (el) { return el.id != element; });
+                this.rootCauseView = this.rootCauseView.filter(function (el) { return el.id != element; });
+                this.humanFactorView = this.humanFactorView.filter(function (el) { return el.id != element; });
+                this.permanentView = this.permanentView.filter(function (el) { return el.id != element; });
                 this.adminDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
@@ -810,46 +814,52 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     saveData ( cleanup ) {
-        if ( this.validateRequiredFields() ) {
-            let caLineList = angular.copy( this.caData.calineCaCo );
-            for ( var i = 0; i < caLineList.length; i++ ) {
-                caLineList[i].actionDueDate = this.dateToFrmtDate( caLineList[i].actionDueDate );
-            }
-            let params = {
-                "calineCaCoList": caLineList,
-                "casn":           this.caRecord.casn,
-                "businessUnit":   this.userData.businessUnit,
-                "loginId":        this.userData.loginId
-            };
+        return new Promise((resolve, reject) => {
+            if (this.validateRequiredFields()) {
+                let caLineList = angular.copy(this.caData.calineCaCo);
+                for (var i = 0; i < caLineList.length; i++) {
+                    caLineList[i].actionDueDate = this.dateToFrmtDate(caLineList[i].actionDueDate);
+                }
+                let params = {
+                    "calineCaCoList": caLineList,
+                    "casn": this.caRecord.casn,
+                    "businessUnit": this.userData.businessUnit,
+                    "loginId": this.userData.loginId
+                };
 
-            this.domain.clearMemoText();
+                this.domain.clearMemoText();
 
-            if ( cleanup ) {
-                super.saveAndCleanup( params, cleanup );
-            } else {
-                return this.caCauseCorrectiveActionService.saveCaDiscrepancy( params )
-                    .then( data => {
-                        $log.info( 'Received: ', data );
-                        let message = data.message;
-                        if ( message ) {
-                            if ( message.indexOf( "exception" ) >= 0 ) {
-                                this.warningMessage = message;
+                if (cleanup) {
+                    super.saveAndCleanup(params, cleanup);
+                } else {
+                    return this.caCauseCorrectiveActionService.saveCaDiscrepancy(params)
+                        .then(data => {
+                            $log.info('Received: ', data);
+                            let message = data.message;
+                            if (message) {
+                                if (message.indexOf("exception") >= 0) {
+                                    this.warningMessage = message;
+                                } else {
+                                    this.warningMessage = this.vari[0][message];
+                                }
+                                angular.element('#warningMessCaCause').modal('show');
+                                reject('unable to save CA discrepancy');
                             } else {
-                                this.warningMessage = this.vari[0][message];
+                                this.domain.setIsCaCreating(false);
+                                this.domain.setIsCaUpdating(false);
+                                this.caData.calineCaCo = data.calineCaCoList;
+                                this.caLineItem = this.getCALine(this.caData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
+                                this.updateViews();
+                                // this.formatDate();
+                                // this.domain.setCAList(this.caListGridData);
+                                resolve([]);
                             }
-                            angular.element( '#warningMessCaCause' ).modal( 'show' );
-                        } else {
-                            this.domain.setIsCaCreating( false );
-                            this.domain.setIsCaUpdating( false );
-                            this.caData.calineCaCo = data.calineCaCoList;
-                            this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
-                            this.updateViews();
-                            // this.formatDate();
-                            // this.domain.setCAList(this.caListGridData);
-                        }
-                    } );
+                        });
+                }
+            } else {
+                reject('validation failed');
             }
-        }
+        });
     }
 
     clickPrevious () {
@@ -1613,6 +1623,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
+                    this.dataService.setCaData(null);
+                    this.dataService.setCaReturnState(null);
                 } else {
                     this.updateMemosTextForLetter();
                 }

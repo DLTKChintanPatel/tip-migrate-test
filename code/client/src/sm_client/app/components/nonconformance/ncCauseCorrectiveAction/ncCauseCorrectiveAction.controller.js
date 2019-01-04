@@ -114,6 +114,12 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
             "helper": 'clone',
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                super.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType, this);
+            }
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCCauseParentId .tipitem',

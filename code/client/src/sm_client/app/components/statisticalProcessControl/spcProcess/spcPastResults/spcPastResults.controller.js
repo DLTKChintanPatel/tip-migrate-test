@@ -1,4 +1,4 @@
-// LINT_TAG 233B81D681BA9FA6DA32C2C657411ADCA98E09EFEB2A1BD6765B6A6A218E34E2
+// LINT_TAG 8BCC223E11A93844E78F3093B257E8338D5A279E7F72CC4FFF41619E444E4E56
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -18,10 +18,12 @@ class SpcPastResultsController extends ComponentController {
         this.spcPartResultsCaTypeGridContainer = "spcPartResultsCaTypeGridContainer";
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        if(!this.$state.previousState.name.includes("app.statisticalprocesscontrol.spcpastresults")){
+        if(!this.dataService.getCaReturning() && !this.$state.previousState.name.includes("app.statisticalprocesscontrol.spcpastresults")){
             this.domain.clear();
         }
         
+        setTimeout(() => { this.dataService.setCaReturning(false); }, 0);
+
         this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcPastResults302 || this.userData.menuAccessMap.SPCfrmSpcPastResults302 !== 'E' || this.userData.businessUnitObj.buIsMasterBu !== 'F';
         $log.info("SpcPastResults:", this);
         if (!this.vari) {
@@ -52,6 +54,24 @@ class SpcPastResultsController extends ComponentController {
                 this.logout(true);
             } else {
                 this.springlogout();
+            }
+        });
+
+        this.getPwadmin();
+    }
+
+    getPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.spcPastResultsService.getCaPwAdmin(params).then(data => {
+            $log.info('get pwadmin: ', data);
+            if (data.message) {
+                let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.caPwadmin = data.caPwadmin;
             }
         });
     }
@@ -114,7 +134,7 @@ class SpcPastResultsController extends ComponentController {
     selectedCaType() {
         let rows = getGridInstance(this.spcPartResultsCaTypeGridContainer).getSelectedRowsData();
         if(rows.length > 0) {
-            this.createCaWithCaType(rows[0].type);
+            this.createCaWithCaType(rows[0]);
         }
     }
 
@@ -127,7 +147,7 @@ class SpcPastResultsController extends ComponentController {
             userAcceptedAllWarnings : true,
             businessUnit: this.userData.businessUnit,
             correct: {
-                caType: caType,
+                caType: caType.type,
                 caStatus: 'NEW',
                 caPn: this.domain.currentSelectedRecord.partNumber,
                 caPnRev: this.domain.currentSelectedRecord.partRevision,
@@ -141,20 +161,30 @@ class SpcPastResultsController extends ComponentController {
         };
         this.spcPastResultsService.saveCaIdentification(params).then(data => {
             if(data.isSuccess) {
-                this.handleCreatedCaRecord(data.caRecord);
+                this.handleCreatedCaRecord(data.caRecord, caType);
             } else {
                 this.messageDialogBoxService.show('Unable to create CA! This should never happen!', this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
 
-    handleCreatedCaRecord(caRecord) {
+    handleCreatedCaRecord(caRecord, caType) {
         let params = {
             casn: caRecord.casn,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            isCaViewOnly: false
         };
         this.spcPastResultsService.getCaRecord(params).then(data => {
-            // ADD MORE HERE
+            if(data.message) {
+                let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                $log.info('getCaRecord', data);
+                this.dataService.setCaData(data);
+                this.dataService.setCaReturnState(this.$state.current.name);
+                this.$state.go('app.correctiveaction.caidentification');
+            }
         });
     }
 

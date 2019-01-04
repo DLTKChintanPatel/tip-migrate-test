@@ -9,6 +9,8 @@ class IntervalTypeService {
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new IntervalTypeService( dataService );
+    
+    
         }
     
 }

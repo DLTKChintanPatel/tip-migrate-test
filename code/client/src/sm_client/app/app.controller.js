@@ -1327,6 +1327,76 @@ class AppController extends ComponentController {
         return this.buildFavoritesMenu(menu);
     }
 
+    getDMMenu(lang) {
+        return [{
+            "keyId": 1,
+            "menuHeading": lang.PROCESS,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 2,
+            "menuHeading": lang.DOCUMENT_MANAGEMENT,
+            "markedFavorite": false,
+            "url": "app.documentmanagement.dmlist",//TODO: need to update
+            "isAMIAccess": true,//TODO: need to update
+            "parentID": 1,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 3,
+            "menuHeading": lang.REPORTS,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 4,
+            "menuHeading": lang.ADMINISTRATION,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 5,
+            "menuHeading": lang.CODE_MAINTENANCE,
+            "markedFavorite": false,
+            "parentID": 4,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 6,
+            "menuHeading": lang.TASK_CODE,
+            "markedFavorite": false,
+            "url": "#",//TODO: need to update
+            "isAMIAccess": true,//TODO: need to update
+            "parentID": 5,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 7,
+            "menuHeading": lang.GENERAL,
+            "markedFavorite": false,
+            "parentID": 4,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 8,
+            "menuHeading": lang.TASK_PLAN_TEMPLATE,
+            "markedFavorite": false,
+            "url": "#",//TODO: need to update
+            "isAMIAccess": true,//TODO: need to update
+            "parentID": 7,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 9,
+            "menuHeading": lang.SET_UP,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        },
+        {
+            "keyId": 11,
+            "menuHeading": lang.TEST,
+            "markedFavorite": false,
+            "parentID": 4,
+            "checkBoxVisible": false
+        },];
+    }
     getNCMenu() {
         let menu = this.getNonconformance(this.vari[0]).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu);
@@ -1448,7 +1518,7 @@ class AppController extends ComponentController {
             name: clickedItem.name,
             imageUri: angular.copy(this.clickedItemIconUri)
         }
-        let isAlreadyExist = this.openItemsArray.find( x => x.id === clickedItem.id );
+        let isAlreadyExist = this.openItemsArray.find( x => x.id === clickedItem.url );
         if( !isAlreadyExist ) {
             this.openItemsArray.unshift(recentlyUsed);
             if(this.openItemsArray.length > 5) {
@@ -2008,8 +2078,19 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": false,//TODO: need to update
                                         "name": lang.DOCUMENT_MANAGEMENT,
-                                        "url": "#"//TODO: need to update
-                                    }
+                                        "url": "app.documentmanagement.dmlist"//TODO: need to update
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.SESSION_VARIABLES,
+                                        "url": "app.sessionvariables",
+                                        //"accessType": this.userData.menuAccessMap["CAfrmCaLetter416"] ? this.userData.menuAccessMap["CAfrmCaLetter416"].accessType : "N"
+                                    },
+                                    // {
+                                    //     "isVisible": true,//TODO: need to update
+                                    //     "name": lang.SESSION_VARIABLES,
+                                    //     "url": "app.sessionvariables"//TODO: need to update
+                                    // }
                                 ]
                             }
                         ]
@@ -2074,13 +2155,37 @@ class AppController extends ComponentController {
                                         //"isVisible": this.userCanViewPage('DMfrmNcVoid199'),
                                         "name": lang.DM_VOID_DOCUMENT,
                                         "url": "app.dmvoiddocument.dmvoiddocumentquery"//TODO: need to update
+                                    },
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        //"isVisible": this.userCanViewPage('DMfrmNcVoid199'),
+                                        "name": lang.DEPARTMENT_TO_APPROVAL_RELATION,
+                                        "url": "app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationquery"//TODO: need to update
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [
+                            {
+                                //"name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.DM_TYPE,
+                                        "url": "app.dmtype.dmtypelist"//TODO: need to update
+                                    },
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.HEADER_PAGE_SETUP,
+                                        "url": ""//TODO: need to update
+                    }
+                ]
+            }
+                        ]
+
                     }
                 ]
             }
@@ -2526,8 +2631,14 @@ class AppController extends ComponentController {
                                         "url": "app.caprocessreporttype.caprocessreporttypelist",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
                                     },
+                                    // {
+                                    //     "isVisible": this.userCanViewPage('CAfrmCaLetter416'),
+                                    //     "name": lang.CA_LETTER,
+                                    //     "url": "app.caletter",
+                                    //     "accessType": this.userData.menuAccessMap["CAfrmCaLetter416"] ? this.userData.menuAccessMap["CAfrmCaLetter416"].accessType : "N"
+                                    // },
                                     {
-                                        "isVisible": this.userCanViewPage('CAfrmCaLetter416'),
+                                        "isVisible": true,
                                         "name": lang.CA_LETTER,
                                         "url": "app.caletter",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaLetter416 ? this.userData.menuAccessMap.CAfrmCaLetter416.accessType : "N"
@@ -2565,26 +2676,157 @@ class AppController extends ComponentController {
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
+                                        "name": lang.GT_MASTER,
+                                        "url": "app.gtmaster.gtmasterquery",// app.gageandtool.gtprocess
+                                        //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
                                         "name": lang.GT_PROCESS,
                                         "url": "app.accesscontrol.loginid.loginidquery",// app.gageandtool.gtprocess
                                         "accessType": this.userData.menuAccessMap.ACfrmLoginIdSetup318 ? this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.ASSET_INVENTORY,
+                                        "url": "app.assetinventory.assetinventoryquery",// app.gageandtool.gtprocess
+                                        //'"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.ASSET_REPAIR,
+                                        "url": "app.assetrepair.assetrepairquery",// app.gageandtool.gtprocess
+                                        //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.ISSUE_TO_UPDATE,
+                                        "url": "app.codemaintenance.issuetoupdate",// app.gageandtool.gtprocess
+                                        //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.TRANSACTION_OUT,
+                                        "url": "app.gttransaction.gttransactiontransferout",// app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                        //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.TRANSACTION_IN,
+                                        "url": "app.gtintransaction.gtintransactiontransferin",// app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                        //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.ASSET_TRANSACTION,
+                                        "url": "app.assettransaction.assettransactionquery",// app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                        //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     }
                                 ]
                             }
                         ]
                     },
-                    // {
-                    //     "menuName": lang.REPORTS
-                    // },
+                    {
+                       "menuName": lang.REPORTS,
+                    "ul": [
+                        {
+                            "li": [
+                                {
+                                    "isVisible": true,
+                                    "name": lang.CALIBRATION_SCHEDULE,
+                                    "url": "app.codemaintenance.gtcalibrationschedule",// app.gageandtool.gtprocess
+                                    //'"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                },
+                                {
+                                    "isVisible": true,
+                                    "name": lang.PM_SCHEDULE,
+                                    "url": "app.codemaintenance.gtpmschedule",// app.gageandtool.gtprocess
+                                    //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                },
+                                {
+                                    "isVisible": true,
+                                    "name": lang.CALIBRATION_CERTIFICATION_LETTER,
+                                    "url": "app.codemaintenance.gtcertificationletter",// app.gageandtool.gtprocess
+                                    //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                }
+                            ]
+                        }
+                    ]
+                    },
                     {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
+                            {
+                                "name": lang.GENERAL,
+                                "li": [
                             
                             {
-                            "name": lang.CODE_MAINTENANCE,
+                                        "isVisible": true,
+                                        "name": lang.COMMON_CALIBRATION_PM_CRITERIA,
+                                        "url": "app.commoncalibration.commoncalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.DEFAULT_CALIBRATION_PM_CRITERIA,
+                                        "url": "app.defaultcalibration.defaultcalibrationdetail",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.PROCEDURE_TO_COMMON_RELATION,
+                                        "url": "app.proceduretocommonrelation.proceduretocommonrelationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.SPECIFIC_CALIBRATION_PM_CRITERIA,
+                                        "url": "app.specificcalibration.specificcalibrationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.PROGRAM_TO_NOTIFICATION_RELATION,
+                                        "url": "app.programtonotificationrelation.programtonotificationrelationquery",
+                                        //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.ESCALATION,
+                                        "url": "app.gtescalation.gtescalationquery",
+
+                                    },
+                                ]
+                            },
+
+                                    {
+                                        "name": lang.SETUP,
                             "li": [
+                                            {
+                                                "isVisible": true,
+                                                "name": lang.GT_SETUP_ASSET_FAMILY,
+                                                "url": "app.programtonotificationrelation.programtonotificationrelationquery",
+                                                //"accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                            },
+                                            {
+                                                "isVisible": true,
+                                                "name": lang.GT_TYPE,
+                                                "url": "app.gttype.gttypelist",
+                                                "accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                            }
+                                        ]
+                                    },
                                 
                                 {
+                                        "name": lang.CODE_MAINTENANCE,
+                                        "li": [
+                                            {
+                                                "isVisible": true,
+                                                "name": lang.ASSET_STATUS,
+                                                "url": "app.codemaintenance.assetstatus.assetstatusquery",
+                                               // "accessType": this.userData.menuAccessMap["GTtsToolStatus262"] ? this.userData.menuAccessMap["GTtsToolStatus262"].accessType : "N"
+                                            },
+                                            {
                                     "isVisible": this.userCanViewPage('GTfrmGtCategoryCodes262'),
                                     "name": lang.ASSET_CATEGORY, 
                                     "url": "app.codemaintenance.assetcategory.assetcategoryquery",
@@ -2641,7 +2883,7 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtCommCode262'),
                                     "name": lang.PROCEDURE_CODE,
-                                    "url": "app.codemaintenance.programcode.programcodequery",
+                                                "url": "app.codemaintenance.procedurecode.procedurecodequery",
                                     "accessType": this.userData.menuAccessMap.GTfrmGtCommCode262 ? this.userData.menuAccessMap.GTfrmGtCommCode262.accessType : "N"
                                 } ,                                
                                 {
@@ -2689,6 +2931,7 @@ class AppController extends ComponentController {
 
             }
         };
+
         return megaMenu;
     }
 

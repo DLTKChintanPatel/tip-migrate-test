@@ -22,7 +22,7 @@ del /Q .\product\*
 echo %time%
 call node-sass --output-style compressed ./src/sm_client/app/sass/app.scss > ./src/sm_client/app/app.css
 call jspm bundle-sfx src/sm_client/bootstrap product/app.js --skip-source-maps
-call gulp js
+call gulp js --max_old_space_size:2000
 echo %time%
 
 REM Copy artifacts to product folder.

@@ -52,28 +52,34 @@ class AssetLimitationController extends CodeMaintenanceController {
 
         let params = {
             isNew: this.domain.newRecord,
-            toolLimitationCode: this.domain.toolLimitationCode,
-            toolLimitationDesc: this.domain.toolLimitationDesc,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            toolLimitationCode: record.toolLimitationCode,
+            toolLimitationDesc: record.toolLimitationDesc,
+            status: "A"
         }
-
         this.saveUpdateAssetLimitation( params )
             .then( data => {
                 $log.info( 'saveUpdateAssetLimitation: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetLimitation').modal('show');
+                    angular.element('#warningMessAssetLimitationFormView').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.assetRecord );
+                        //this.domain.originalGridData.push(data.assetRecord);
+                        this.domain.originalGridData.push(params);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.currentSelectedRecord.toolLimitationCode = data.toolLimitationCode;
+                        this.domain.currentSelectedRecord.toolLimitationDesc = data.toolLimitationDesc;
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].toolLimitationDesc   = data.toolLimitationDesc;
                     }
+                    // this.domain.currentSelectedRecord.toolLimitationCode = data.toolLimitationCode;
+                    // this.domain.currentSelectedRecord.toolLimitationDesc = data.toolLimitationDesc;
+                    // this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
+
             } );
         
     }
@@ -109,19 +115,18 @@ class AssetLimitationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            toolLimitationCode: this.domain.toolLimitationCode,
-            toolLimitationDesc: this.domain.toolLimitationDesc,
             businessUnit: this.userData.businessUnit,
-            statuts : "I"
+            toolLimitationCode: this.domain.currentSelectedRecord.toolLimitationCode,
+            toolLimitationDesc: this.domain.currentSelectedRecord.toolLimitationDesc,
+            status: "I"
         }
-        //params.assetRecord.RStatus = "I";
 
-        this.saveUpdateAssetLimitation( params )
+        this.deleteAssetLimitation(params)
             .then( data => {
-                $log.info( 'saveUpdateAssetLimitation: ', data );
+                $log.info('deleteAssetLimitation: ', data);
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetLimitation').modal('show');
+                    angular.element('#warningMessAssetLimitationFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -146,17 +151,15 @@ class AssetLimitationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            toolLimitationCode: this.domain.toolLimitationCode,
-            toolLimitationDesc: this.domain.toolLimitationDesc,
             businessUnit: this.userData.businessUnit,
+            toolLimitationCode: this.domain.currentSelectedRecord.toolLimitationCode,
+            toolLimitationDesc: this.domain.currentSelectedRecord.toolLimitationDesc,
             status : "A"
         }
-        //params.assetRecord.RStatus = "A";
-
-        this.saveUpdateAssetLimitation( params )
+        this.deleteAssetLimitation(params)
             .then( data => {
-                $log.info( 'saveUpdateAssetLimitation: ', data );
-                if ( data.data.message ) {
+                $log.info('deleteAssetLimitation: ', data);
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetLimitation').modal('show');
                 } else {
@@ -245,6 +248,10 @@ class AssetLimitationController extends CodeMaintenanceController {
     saveUpdateAssetLimitation(params) {
         return this.dataService.saveUpdateAssetLimitation(params).then(result => result.data);
     }
+
+    deleteAssetLimitation(params) {
+        return this.dataService.deleteAssetLimitation(params).then(result => result.data);
+}
 }
 
 export default AssetLimitationController;

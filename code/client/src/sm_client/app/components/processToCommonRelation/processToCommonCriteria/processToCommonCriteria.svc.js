@@ -1,3 +1,4 @@
+// LINT_TAG F377BAD1FA11887AA0A66298E53F694870ED8A81BD1F934E8F7CF228E06C8D1D
 'use strict';
 import $log from 'hlog';
 
@@ -36,7 +37,7 @@ class ProcessToCommonCriteriaService {
                 // "cellTemplate":   ( container, options ) => { // NOT WORKING, when you click edit you completely lose the button to open the findform
                 //     if ( options.data.criteriaCode ) {
                 //         container.append( `${options.data.criteriaCode} ` );
-                //         container.append( $compile( `<i class="fa fa-ellipsis-v" ng-click="vm.openCriteriaFindForm(${options.rowIndex})"></i>` )( $scope ) );
+                //         container.append( $compile( `<i class="fa fa-ellipsis-v cell-findform" ng-click="vm.openCriteriaFindForm(${options.rowIndex})"></i>` )( $scope ) );
                 //     }
                 // }
             },

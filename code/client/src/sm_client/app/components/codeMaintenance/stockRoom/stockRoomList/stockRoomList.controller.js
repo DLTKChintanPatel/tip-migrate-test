@@ -17,8 +17,8 @@ class StockRoomListController extends StockRoomController {
         this.stockRoomService = stockroomservice;
         this.domain = stockroomdomain;
 
-        this.gridListContainer = this.enums.ASSET_STATUS_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.ASSET_STATUS_LIST_GENERIC_NAME;
+        this.STOCK_ROOM_LIST_GENERIC_NAME = "stockRoomListGenericName";
+        this.STOCK_ROOM_LIST_GRID_CONTAINER = "stockRoomGridContainer";
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -90,63 +90,20 @@ class StockRoomListController extends StockRoomController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'stockroom',
-               caption: lang.ASSET_ASTATUS
+               dataField: 'stockRoom',
+               caption: lang.STOCK_ROOM
            }, 
            {            
                 alignment: 'center',
-                dataField: 'stockroomDesc',
+                dataField: 'stockRoomDesc',
                 caption: lang.DESCRIPTION
-
            },
            {            
             alignment: 'center',
-            dataField: 'Use/StandardToolonInspections',
-            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'PreventTransactionCheckout',
-                caption: lang.PREVENT_TRANSACTION_CHECKOUT
-
-           },
-           {            
-            alignment: 'center',
-            dataField: 'outbyEmployeeTransactions',
-            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'outtoSupplierTransactions',
-                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'transferOutTransactions',
-                caption: lang.TRANSFER_OUT_TRANSACTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'filterAssetpopulatingonsystemReports',
-                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
 
             }
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'appliesToAm',
-            //     caption: lang.APPLIES_TO_AM,
-            //     calculateCellValue: function (data) {
-            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-            //         return cellvalue;
-            //     },
-            // },
-           
-            
         ]
         return columns;
     }

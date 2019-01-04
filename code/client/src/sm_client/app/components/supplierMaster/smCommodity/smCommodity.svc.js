@@ -1,3 +1,4 @@
+// LINT_TAG F81B0CF64C0043C22736A6AD6BCB7AD599A4B77A51C1BA502DC178BAB819C905
 'use strict';
 import $log from 'hlog';
 
@@ -75,7 +76,7 @@ class smCommodityService {
                 cellTemplate: (container, options) => {
                     if(options.data.whoModified) {
                         container.append(`${options.data.whoModified} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },

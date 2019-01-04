@@ -13,6 +13,7 @@ class AssetCategoryDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentSelectedRecord = [];
     }
 
     createRecord(){
@@ -24,6 +25,7 @@ class AssetCategoryDomain {
     recordIsEdited(){
         this.recordEdited = true;
         this.saveDataDisable = false;
+        
     }
 
     saveCancel(){

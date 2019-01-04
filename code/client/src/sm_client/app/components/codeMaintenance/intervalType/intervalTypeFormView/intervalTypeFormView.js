@@ -6,6 +6,7 @@ import 'angular-sanitize';
 import intervalTypeFormViewComponent from './intervalTypeFormView.component';
 import intervalTypeFormViewService from './intervalTypeFormView.svc';
 
+
 let intervalTypeFormView = angular.module('intervalTypeFormView', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])

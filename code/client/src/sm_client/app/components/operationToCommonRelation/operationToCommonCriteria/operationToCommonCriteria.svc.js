@@ -1,4 +1,4 @@
-// LINT_TAG FB3935C2137A17B1F5E087ACB00978D1062758E77B4D9BA6E4D8804317E8AC27
+// LINT_TAG 1DB4C5F9F74DA4FFD98C5C63D7C9464CADFFDF7085F7F2737248B8FA28A04581
 'use strict';
 import $log from 'hlog';
 
@@ -41,7 +41,7 @@ class OperationToCommonCriteriaService {
                     } else {
                         container.append(`${""} `);
                     }
-                   container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
+                   container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
                     
                 },
                 validationRules = [

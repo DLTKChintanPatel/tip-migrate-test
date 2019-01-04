@@ -8,7 +8,7 @@ import 'angular-sanitize';
 import assetCategoryService from './assetCategory.svc';
 import assetCategoryQuery from './assetCategoryQuery/assetCategoryQuery';
 import assetCategoryList from './assetCategoryList/assetCategoryList';
-import assetCategoryFormView from './assetCategoryFormView/assetStatusFormView';
+import assetCategoryFormView from './assetCategoryFormView/assetCategoryFormView';
 import assetCategoryDomain from './assetCategory.domain';
 import 'angular-ui-sortable';
 

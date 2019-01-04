@@ -6,6 +6,7 @@ import 'angular-sanitize';
 import stockRoomFormViewComponent from './stockRoomFormView.component';
 import stockRoomFormViewService from './stockRoomFormView.svc';
 
+
 let stockRoomFormView = angular.module('stockRoomFormView', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])

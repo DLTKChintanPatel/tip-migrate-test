@@ -17,8 +17,8 @@ class RepairListController extends RepairController {
         this.repairService = repairservice;
         this.domain = repairdomain;
 
-        this.gridListContainer = this.enums.ASSET_STATUS_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.ASSET_STATUS_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.REPAIR_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.REPAIR_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -90,8 +90,8 @@ class RepairListController extends RepairController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'repair',
-               caption: lang.ASSET_ASTATUS
+               dataField: 'repairCode',
+               caption: lang.REPAIR
            }, 
            {            
                 alignment: 'center',
@@ -100,51 +100,11 @@ class RepairListController extends RepairController {
 
            },
            {            
-            alignment: 'center',
-            dataField: 'Use/StandardToolonInspections',
-            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
-
-            },
-            {            
                 alignment: 'center',
-                dataField: 'PreventTransactionCheckout',
-                caption: lang.PREVENT_TRANSACTION_CHECKOUT
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
 
-           },
-           {            
-            alignment: 'center',
-            dataField: 'outbyEmployeeTransactions',
-            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'outtoSupplierTransactions',
-                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'transferOutTransactions',
-                caption: lang.TRANSFER_OUT_TRANSACTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'filterAssetpopulatingonsystemReports',
-                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
-
-            }
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'appliesToAm',
-            //     caption: lang.APPLIES_TO_AM,
-            //     calculateCellValue: function (data) {
-            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-            //         return cellvalue;
-            //     },
-            // },
+           }
            
             
         ]

@@ -1,4 +1,4 @@
-// LINT_TAG FBA73A1DABC7BA765074E12537CDD802047A0EA8B4E11E43F2D35813129518DE
+// LINT_TAG 8B6E4C1BC0E9CCD283FC342A1CA8ECEA113A1567015E62D9B36F5E10317F3D1B
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -63,7 +63,7 @@ class ncTypeSetupDomain{
             "priorityValidate": "O",
             "snValidate": "O",
             "wcValidate": "O",
-            "woValidate": "V",
+            "woValidate": "O",
             "lockProjectFld": "F",
             "lockContractFld": "F",
             "lockPriorityFld": "F",
@@ -390,7 +390,7 @@ class ncTypeSetupDomain{
             "binLocationValidate": "O",
             "suppressMrpDispUpdates": "F",
             "validateOnSubassyAppliesTo": "B",
-            "rNmbrValidate": "V",
+            "rNmbrValidate": "O",
             "isCommentRevised": "F",
             "isAttachmentModified":"F",
             "commentText":""

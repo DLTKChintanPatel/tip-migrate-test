@@ -4,16 +4,16 @@ import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller'
 
 class IntervalTypeQueryController extends IntervalTypeController {
-    constructor(intervalTypeQueryService, dataService, $state, Intervaltypedomain, $stateParams, $q, $scope, $location, $timeout, Intervaltypeservice) {
-        super(intervalTypeQueryService, dataService, $state, Intervaltypedomain, $stateParams, $q, $scope);
+    constructor(intervalTypeQueryService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, $location, $timeout, intervaltypeservice) {
+        super(intervalTypeQueryService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.intervalTypeQueryService = intervalTypeQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.intervalTypeService = Intervaltypeservice;
-        this.domain = Intervaltypedomain;
+        this.intervalTypeService = intervaltypeservice;
+        this.domain = intervaltypedomain;
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
@@ -26,35 +26,29 @@ class IntervalTypeQueryController extends IntervalTypeController {
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            assetCode: this.domain.queryData.assetCode,
-            assetDesc: this.domain.queryData.assetDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
+            intervalType: this.domain.queryData.intervalType,
+            intervalDesc: this.domain.queryData.intervalDesc,
+            status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            appliesToAm: this.convertCheckbox(this.domain.queryData.appliesToAm),
-            appliesToIp: this.convertCheckbox(this.domain.queryData.appliesToIp),
-            appliesToRi: this.convertCheckbox(this.domain.queryData.appliesToRi),
-            appliesToNc: this.convertCheckbox(this.domain.queryData.appliesToNc),
-            appliesToCa: this.convertCheckbox(this.domain.queryData.appliesToCa),
-            appliesToDm: this.convertCheckbox(this.domain.queryData.appliesToDm)
+            alwInterQtyCheckInUpdate : this.domain.queryData.alwInterQtyCheckInUpdate,
+            alwInterQtyPmUpdate : this.domain.queryData.alwInterQtyPmUpdate,
         };
         this.listIntervalType( params )
             .then( data => {
                 $log.info( 'listIntervalType: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMesslistIntervalTypeQuery').modal('show');
+                    angular.element('#warningMessIntervalTypeQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gIntervalTypeList;
+                    this.domain.originalGridData = data.gtIntervalList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
                 }
             } );
     }
-
     listIntervalType( params ) {
         return this.dataService.listIntervalType(params).then(result => result.data);
     }
 }
-
 export default IntervalTypeQueryController;

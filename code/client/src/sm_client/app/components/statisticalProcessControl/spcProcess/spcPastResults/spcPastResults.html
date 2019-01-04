@@ -11,7 +11,7 @@
                 <div class="col-sm-2 text-right">
                     <label>{{vm.vari[0].MACHINE_CODE}}</label>
                 </div>
-                <div class="col-sm-1">
+                <div class="col-sm-2">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.machine" readonly>
                 </div>
                 <div class="col-sm-2 text-right">
@@ -19,9 +19,6 @@
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.critCode" readonly>
-                </div>
-                <div class="col-sm-1">
-                    <button class="btn" ng-click="vm.createCa()" ng-disabled="!vm.domain.currentSelectedRecord">{{vm.vari[0].CREATE_CA}}</i></button>
                 </div>
             </div>
             <div class="row" style="margin-top: 10px;">
@@ -74,11 +71,22 @@
             </div>
         </div>
         <div class="col-md-3 col-sm-3">
-            <div class="pull-right">
-                <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="pull-right">
+                        <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="margin-top: 5px;">
+                <div class="col-sm-12">
+                    <div class="pull-right">
+                        <button class="btn btn-md btn-primary" ng-click="vm.createCa()" ng-disabled="vm.domain.caPwadmin.allowDocumentCreation != 'T' || !vm.domain.currentSelectedRecord || (Object.keys(vm.domain.currentSelectedRecord).length === 0 && vm.domain.currentSelectedRecord.constructor === Object)">{{vm.vari[0].CREATE_CA}}</i></button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -113,9 +121,15 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" data-dismiss="modal" ng-click="vm.selectedCaType()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="close" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <h4 class="modal-title">{{vm.vari[0].CREATE_CA}}</h4>
+                <div class="col-sm-6">
+                    <h4 class="modal-title">{{vm.vari[0].CREATE_CA}}</h4>
+                </div>
+                <div class="col-sm-6">
+                    <div class="pull-right">
+                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.selectedCaType()">{{vm.vari[0].OK}}</button>
+                    </div>
+                </div>
             </div>
             <div class="modal-body">
                 <div class='col-sm-12'>

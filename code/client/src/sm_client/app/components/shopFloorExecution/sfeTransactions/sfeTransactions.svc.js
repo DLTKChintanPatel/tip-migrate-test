@@ -1,4 +1,4 @@
-// LINT_TAG 8E148F931485D51DD129CF07F35745B260801C45443F0122FFD5DCD7981145C7
+// LINT_TAG 7965FF330BD41B398131367C9AFE488ACD350A0F575168C2C63A81623E6F159C
 'use strict';
 import $log from 'hlog';
 
@@ -60,7 +60,7 @@ class sfeTransactionsService {
                 cellTemplate: (container, options) => {
                     if(options.data.operator) {
                         container.append(`${options.data.operator} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownOperator(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownOperator(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },
@@ -86,7 +86,7 @@ class sfeTransactionsService {
                 cellTemplate: (container, options) => {
                     if(options.data.whoModified) {
                         container.append(`${options.data.whoModified} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },
@@ -122,7 +122,7 @@ class sfeTransactionsService {
                 cellTemplate: (container, options) => {
                     if(options.data.operresp) {
                         container.append(`${options.data.operresp} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownOperatorResponsible(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownOperatorResponsible(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },

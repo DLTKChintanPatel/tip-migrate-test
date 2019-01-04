@@ -4,6 +4,7 @@ import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
 import GridController from '../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openDMCategoryFindForm } from '../../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class dmVoidDocumentFormViewController extends dmVoidDocumentController {
@@ -18,6 +19,7 @@ class dmVoidDocumentFormViewController extends dmVoidDocumentController {
         this.userData = this.dataService.getUser().getUserData();
         this.domain.voiddocumentDataEdited = false;
         this.domain.disabledNavigationBar = false;
+        this.queryData = null;
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -114,7 +116,57 @@ class dmVoidDocumentFormViewController extends dmVoidDocumentController {
         })
     }
 
-    
+    confirmVoid() {
+        if (this.copySelectedVoidDocument) {
+            this.warningMessage = this.vari[0].CONFIRM_VOID_NC;
+            angular.element('#warningVoidYesNo').modal('show');
+        }
+    }
+
+    clickWarningYes() {
+        angular.element('#warningVoidYesNo').modal('hide');
+        //TODO 
+        angular.element('#voidCommentModal').modal('show');
+    }
+
+    clickWarningNo() {
+        angular.element('#warningVoidYesNo').modal('hide');
+    }
+
+    voidCommentCancel() {
+        angular.element('#voidCommentModal').modal('hide');
+        this.queryData = "";
+        this.doVoid();
+    }
+
+    voidCommentOK() {
+        angular.element('#voidCommentModal').modal('hide');
+        this.doVoid()
+    }
+
+    doVoid() {
+        $log.info("doVoid", this.queryData);
+        let params = angular.copy(this.copySelectedVoidDocument);
+        params.dmStatus = "VD";
+        var self = this;
+        this.dataService.updateDmVoidDocument(params).then( data=>{
+            $log.info("updateDmVoidDocument - doVoid", data);
+            if ( data.message ) {
+                self.warningMessage = self.getVariMessage(data.message);
+                angular.element('#warningMessNcVoidForm').modal('show');
+            } else {
+                if ( data.success ) {
+                    // self.removeCurrentRecord();
+                    // if (self.domain.currentVoidIndex > -1) {
+                    //     this.navigateToPage("ncvoidlist", null, true);
+                    // } else {
+                    //     this.navigateToPage("ncvoidquery", null, true);
+                    // }
+                    this.$state.go('app.dmvoiddocument.dmvoiddocumentquery');
+                }
+            }
+        });
+    }
     //Find Form Start
     openLoginIdFindForm() {
 

@@ -4075,6 +4075,19 @@ input:checked + .slider:before {
   transform: translateX(16px);
 }
 
+/**Find form icon*/
+.cell-findform {
+    margin: -0.5em -0.5em -0.5em -0.5em;
+    padding: 0.5em 1.0em 0.5em 0.5em;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.show-pointer {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
 /* Rounded sliders */
 .slider.round {
   border-radius: 14px;
@@ -4231,3 +4244,15 @@ input[type=checkbox], input[type=radio] {
 // }
 // .pl128{padding-left: 128px;}
 // .mt50{margin-top:50px;}
+
+.active-box, .flex-box{
+  display: flex;
+  flex-flow: row;
+  align-items: center;
+}
+.active-box .dx-checkbox{
+  margin-right: 5px;
+}
+.active-box label{
+  margin-bottom: 0px;
+}

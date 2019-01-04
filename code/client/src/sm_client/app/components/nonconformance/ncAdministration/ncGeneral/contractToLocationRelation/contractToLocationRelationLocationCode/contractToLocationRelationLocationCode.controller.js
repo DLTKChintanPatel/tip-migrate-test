@@ -1,4 +1,4 @@
-// LINT_TAG 6B9FC07E7D109850664899540730B3F0DF93A4CCF4668D64EC250FE63CF744DF
+// LINT_TAG 676226C40B27CA39A552CC2318A16CE13D15FFB99DE9418BDDBD6116A62C55F0
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -273,7 +273,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridLocationFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridLocationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [

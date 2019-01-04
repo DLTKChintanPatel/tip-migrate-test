@@ -98,6 +98,12 @@ class AssetClassificationListController extends AssetClassificationController {
                 dataField: 'toolClassDesc',
                 caption: lang.DESCRIPTION
 
+           },
+           {            
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+
            }
 
         ]

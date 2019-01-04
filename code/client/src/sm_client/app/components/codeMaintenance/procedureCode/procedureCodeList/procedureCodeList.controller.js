@@ -17,8 +17,8 @@ class ProcedureCodeListController extends ProcedureCodeController {
         this.procedureCodeService = procedurecodeservice;
         this.domain = procedurecodedomain;
 
-        this.gridListContainer = this.enums.ASSET_STATUS_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.ASSET_STATUS_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.PROCEDURE_CODE_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.PROCEDURE_CODE_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -90,63 +90,36 @@ class ProcedureCodeListController extends ProcedureCodeController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'procedurecode',
-               caption: lang.ASSET_ASTATUS
+               dataField: 'commRefNum',
+               caption: lang.PROCEDURE_CODE
            }, 
            {            
                 alignment: 'center',
-                dataField: 'procedurecodeDesc',
+                dataField: 'commDesc',
                 caption: lang.DESCRIPTION
 
            },
            {            
             alignment: 'center',
-            dataField: 'Use/StandardToolonInspections',
-            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
-
+            dataField: 'appliesToCalibration',
+            caption: lang.CALIBRATION,
+            calculateCellValue: function (data) {
+                let cellvalue = (data.appliesToCalibration == 'T' || data.appliesToCalibration == true) ? true : false;
+                return cellvalue;
             },
-            {            
-                alignment: 'center',
-                dataField: 'PreventTransactionCheckout',
-                caption: lang.PREVENT_TRANSACTION_CHECKOUT
 
            },
            {            
             alignment: 'center',
-            dataField: 'outbyEmployeeTransactions',
-            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
-
+                dataField: 'appliesToPm',
+                caption: lang.PREVENTIVE_MAINTENANCE,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToPm == 'T' || data.appliesToPm == true) ? true : false;
+                    return cellvalue;
             },
-            {            
-                alignment: 'center',
-                dataField: 'outtoSupplierTransactions',
-                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'transferOutTransactions',
-                caption: lang.TRANSFER_OUT_TRANSACTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'filterAssetpopulatingonsystemReports',
-                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
 
             }
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'appliesToAm',
-            //     caption: lang.APPLIES_TO_AM,
-            //     calculateCellValue: function (data) {
-            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-            //         return cellvalue;
-            //     },
-            // },
            
-            
         ]
         return columns;
     }

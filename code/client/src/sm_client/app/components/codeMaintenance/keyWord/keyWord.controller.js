@@ -47,14 +47,14 @@ class KeywordController extends ComponentController {
                 this.domain.createNewDisable = false;
             }
         }
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
+        if (!this.vari) {
+            this.initLanguage($timeout);
         }
     }
 
     prevRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentKeywordGridResults && this.domain.currentKeywordGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentKeywordGridResults[this.domain.currentRecordIndex]);
@@ -63,7 +63,7 @@ class KeywordController extends ComponentController {
 
     nextRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentKeywordGridResults && this.domain.currentKeywordGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentKeywordGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentKeywordGridResults[this.domain.currentRecordIndex]);
@@ -72,7 +72,7 @@ class KeywordController extends ComponentController {
 
     firstRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentKeywordGridResults && this.domain.currentKeywordGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentKeywordGridResults[this.domain.currentRecordIndex]);
@@ -81,7 +81,7 @@ class KeywordController extends ComponentController {
 
     lastRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentKeywordGridResults && this.domain.currentKeywordGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentKeywordGridResults.length - 1;
             this.setRecord(this.domain.currentKeywordGridResults[this.domain.currentRecordIndex]);
@@ -97,50 +97,52 @@ class KeywordController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
     }
 
     reactivateSelectedRecord() {
-        let params = {
-            keywordRecord: {
-                ...this.domain.currentSelectedRecord,
-                appliesToDmViewer: this.domain.currentSelectedRecord.appliesToDmViewer ? 'T' : 'F',
-                rstatus: 'A'
-            },
-            isNew: false
-        };
+        let params = angular.copy(this.domain.currentSelectedRecord);
+        params.rstatus = "I";
+        params.isDeleted = true;
 
-        this.keywordService.deleteOrReactivateKeywordRecord(params).then(data => {
+        this.dataService.saveKeywodFormView(params).then(data => {
             if (data.message) {
                 let message = data.message;
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.removeFromGrid();
+                let warningMessage = this.getVariMessage(data.data.message);;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            .then(response => {
+                if (response === "Ok") {
+                    this.removeFromGrid();
+                }
+            });  
             }
         });
     }
 
     deleteSelectedRecord() {
-        let params = {
-            keywordRecord: {
-                ...this.domain.currentSelectedRecord,
-                appliesToDmViewer: this.domain.currentSelectedRecord.appliesToDmViewer ? 'T' : 'F',
-                rstatus: 'I'
-            },
-            isNew: false
-        };
+        let params = angular.copy(this.domain.currentSelectedRecord);
+        params.rstatus = "A";
+        params.isDeleted = true;
 
-        this.keywordService.deleteOrReactivateKeywordRecord(params).then(data => {
+        this.dataService.saveKeywodFormView(params).then(data => {
             if (data.message) {
                 let message = data.message;
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
+            } else { 
+               let warningMessage = this.getVariMessage(data.data.message);;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            .then(response => {
+                if (response === "Ok") {
+                    this.removeFromGrid();
+                }
+            });
             }
         });
     }
@@ -179,7 +181,7 @@ class KeywordController extends ComponentController {
 
     saveChanges() {
         this.segmentScope.$broadcast('SAVE_CHANGES');
-    }
+    } 
 
     recordIsEdited() {
         this.domain.recordEdited = true;
