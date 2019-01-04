@@ -1,4 +1,4 @@
-// LINT_TAG 64F9DA1B6A8B42F02D085988304610B6CDB31D5633A3EAB602D03B0DED330CA2
+// LINT_TAG 27190766C90DC17F87CA52D0649246F99685CE54E2E2A29D836E8A0F9A2273D3
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -603,7 +603,16 @@ class NcIdentificationController extends NonconformanceController {
             }
             ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             ncRecordParams.serialMaster = this.serialMasterList;
-
+            if(this.dataService.childNcCreating){
+                if(this.dataService.priviousState == "app.nonconformance.ncdisposition"){
+                    ncRecordParams.createFromDisposition = true;
+                }else if(this.dataService.priviousState == "app.nonconformance.ncdiscrepancy"){
+                    ncRecordParams.createFromDiscrepancy = true;
+                }
+                ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn;
+                ncRecordParams.parentNcLetter = this.dataService.tempNcData.ncLetter;
+                ncRecordParams.parentLineNumber = this.dataService.tempNcData.lineNumber;
+            }
             if (cleanup) {
                 if (!ncRecordParams.isNcCreating) {
                     super.saveAndCleanup(ncRecordParams, cleanup);
