@@ -17,6 +17,8 @@ public class GtStockRoomResponseDTO  extends BaseDTO{
     private String stockRoom;
      private String stockRoomDesc;
      private String empNumScanOnly;
+     private String businessUnit;
+     private String status;
 
     public String getStockRoom() {
         return stockRoom;
@@ -41,7 +43,24 @@ public class GtStockRoomResponseDTO  extends BaseDTO{
     public void setEmpNumScanOnly(String empNumScanOnly) {
         this.empNumScanOnly = empNumScanOnly;
     }
-     
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+    
+    
      
     
 }

@@ -64,6 +64,20 @@ public class KeywordDAO extends BaseDAO{
     
     
     
+    public GKeyword dmGKeywordCheck(String gKeyword) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GKeyword.class);
+        cr.add(Restrictions.eq("keyword", gKeyword));
+        
+        GKeyword gKeywordRecord = (GKeyword) cr.uniqueResult();
+        if (isNull(gKeywordRecord)) {
+            return null;
+        }
+        return gKeywordRecord;
+    }
+    
+    
+    
     public GKeyword getGKeyword(List<String> businessUnitList, long gKeywordPk, String rstatus) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GKeyword.class);
@@ -79,38 +93,27 @@ public class KeywordDAO extends BaseDAO{
         return gKeywordRecord;
     }
     
-    public List<DmCategory> getDMCategory(
+    public List<GKeyword> getGKeyword(
             List<String> businessUnitList, 
-            String dmCategory,
-            String dmCategoryDesc,
-            String appliesToDmViewer,
+            String keyword,
             String rStatus) {
 
-        List<DmCategory> dmCategoryList = null;
+        List<GKeyword> gKeywordList = null;
         try {
             Session session = sessionFactory.getCurrentSession();
             CriteriaBuilder builder = session.getCriteriaBuilder();
-            CriteriaQuery<DmCategory> criteria = builder.createQuery(DmCategory.class);
-            Root<DmCategory> root = criteria.from(DmCategory.class);
+            CriteriaQuery<GKeyword> criteria = builder.createQuery(GKeyword.class);
+            Root<GKeyword> root = criteria.from(GKeyword.class);
 
             /** Build Predicate List Begins */
             final List<Predicate> predicates = new ArrayList<>(6);
-            if (!StringHelper.isNullorEmpty(dmCategory)) {
-                if (dmCategory.contains("%") || dmCategory.contains("_")) {
-                    predicates.add(builder.like(root.<String>get("dmCategory"), dmCategory));
+            if (!StringHelper.isNullorEmpty(keyword)) {
+                if (keyword.contains("%") || keyword.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("keyword"), keyword));
                 } else {
-                    predicates.add(builder.equal(root.get("dmCategory"), dmCategory));
+                    predicates.add(builder.equal(root.get("keyword"), keyword));
                 }
             }
-
-            if (!StringHelper.isNullorEmpty(dmCategoryDesc)) {
-                if (dmCategoryDesc.contains("%") || dmCategoryDesc.contains("_")) {
-                    predicates.add(builder.like(root.<String>get("dmCategoryDesc"), dmCategoryDesc));
-                } else {
-                    predicates.add(builder.equal(root.get("dmCategoryDesc"), dmCategoryDesc));
-                }
-            }
-
             
             if (!StringHelper.isNullorEmpty(rStatus)) {
                 predicates.add(builder.equal(root.get("RStatus"), rStatus));
@@ -121,12 +124,12 @@ public class KeywordDAO extends BaseDAO{
             }
             /** Build Predicate List Ends */
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-            dmCategoryList = session.createQuery(criteria).getResultList();
+            gKeywordList = session.createQuery(criteria).getResultList();
         } catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
         }
 
-        return dmCategoryList;
+        return gKeywordList;
     }
     
     public List<GKeyword> getGKeywordList() {

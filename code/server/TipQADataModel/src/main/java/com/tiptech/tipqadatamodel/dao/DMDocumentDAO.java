@@ -11,10 +11,13 @@ import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
+import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -22,6 +25,8 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -47,12 +52,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 public class DMDocumentDAO extends BaseDAO {
 
+     final static Logger logger = LogManager.getLogger(DMDocumentDAO.class);
+     
     @Autowired
     private AgingDAO agingDAO;
 
     @Autowired
     private SessionFactory sessionFactory;
-
+    
     public List<DmDocumentResultDTO> getDmDocumentList ( String businessUnit, String supplier, String siteCode ) {
         StringBuilder sql = new StringBuilder( 1024 );
         sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
@@ -705,5 +712,192 @@ public class DMDocumentDAO extends BaseDAO {
                 aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin(), session );
         }
     }
+    
+    public boolean saveOrUpdateDmDocumentToKeyword(DmDocumentToKeyword dmDocumentToKeyword) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmDocumentToKeyword);
+            tx.commit();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
 
+    public DmDocumentToKeyword getDmDocumentToKeyword(long dmsn, String keyword) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmDocumentToKeyword.class);
+        ca.add(Restrictions.eq("dmsn", dmsn));
+        if (!StringHelper.isNullorEmpty(keyword)) {
+            ca.add(Restrictions.eq("keyword", keyword));
+        }
+        DmDocumentToKeyword dmDocumentToKeyword = (DmDocumentToKeyword) ca.uniqueResult();
+        return dmDocumentToKeyword;
+    }
+
+    public Boolean deleteDmDocumentToKeyword(String keyword,long dmsn) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_DOCUMENT_TO_KEYWORD \n"
+                + "WHERE KEYWORD = :KEYWORD");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("KEYWORD", keyword);
+         query.setParameter("DMSN", dmsn);
+        query.executeUpdate();
+        return true;
+    }
+
+    public DmDocument saveOrUpdateDmDocument(DmDocument dmDocument) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmDocument);
+            DmDocumentHist docHist = new DmDocumentHist();
+            org.apache.commons.beanutils.BeanUtils.copyProperties(docHist, dmDocument);
+            session.save(docHist);
+            tx.commit();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return dmDocument;
+    }
+    
+    
+     public DmDocument getDmDocument(String businessUnit, long dmsn,long dmDocumentPk ,String dmType,String fileNme ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmDocument.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        if (dmsn > 0) {
+            ca.add(Restrictions.eq("dmsn", dmsn));
+        }
+        if (dmDocumentPk > 0) {
+           ca.add(Restrictions.eq("dmDocumentPk", dmDocumentPk));
+        }
+         if (!StringHelper.isNullorEmpty(dmType)) {
+            ca.add(Restrictions.eq("dmTypeCode", dmType));
+        }
+          if (!StringHelper.isNullorEmpty(fileNme)) {
+            ca.add(Restrictions.eq("filename", fileNme));
+        }
+        DmDocument dmDocument = (DmDocument) ca.uniqueResult();
+        return dmDocument;
+    }
+     
+     public boolean saveOrUpdateDmChildDocument(DmChildDocs dmChildDocs) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmChildDocs);
+            tx.commit();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+
+    public DmChildDocs getDmChildDocument(long dmsn, long chilDmsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmChildDocs.class);
+        if(dmsn>0){
+            ca.add(Restrictions.eq("dmsn", dmsn));
+        }
+        if (chilDmsn>0) {
+            ca.add(Restrictions.eq("childDmsn", chilDmsn));
+        }
+        DmChildDocs dmChildDocs = (DmChildDocs) ca.uniqueResult();
+        return dmChildDocs;
+    }
+
+    public Boolean deleteDmChildDocument(long dmsn,long chilDmsn) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_CHILD_DOCS \n"
+                + "WHERE CHILD_DMSN = :CHILD_DMSN AND DMSN =:DMSN ");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("CHILD_DMSN", chilDmsn);
+         query.setParameter("DMSN", dmsn);
+        query.executeUpdate();
+        return true;
+    }
+    
+    
+     public List<DmChildDocsResponseDTO> getDmChildDocsList(long dmsn, String BusinessUnit) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT chd.DM_CHILD_DOCS_PK,Chd.DMSN, CHD.CHILD_DMSN, CHD.OWNED_BY_PARENT, CHD.BUSINESS_UNIT,chd.Child_use_group,\n"
+                + "chd.DATE_MODIFIED, chd.WHO_MODIFIED, doc.doc_title AS PARENTTITLE, doc.doc_rev, doc.dm_status, \n"
+                + "d2.doc_rev as child_doc_rev, D2.doc_title AS CHILDTITLE ,D2.dm_status AS CHILDdmstatus, d2.Filename, d2.dmrsn,CHD.REASON_MODIFIED\n"
+                + "FROM DM_CHILD_DOCS chd, dm_document doc, dm_document d2\n"
+                + "WHERE chd.Dmsn = doc.Dmsn \n"
+                + "and chd.Business_unit = doc.Business_unit\n"
+                + "and chd.DMSN = :DMSN\n"
+                + "and d2.Dmsn = chd.child_Dmsn \n"
+                + "and d2.Business_unit = chd.Business_unit\n"
+                + "and (chd.BUSINESS_UNIT=:BU)\n"
+                + "and chd.child_use_group = \n"
+                + "  (select max(child_use_group) \n"
+                + "  from DM_CHILD_DOCS x \n"
+                + "  where x.dmsn = doc.dmsn\n"
+                + "  and x.business_unit = doc.business_unit)\n"
+                + "ORDER BY chd.DMSN");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        List<DmChildDocsResponseDTO> result = new ArrayList<>();
+        query.setParameter("DMSN", dmsn);
+        query.setParameter("BU", BusinessUnit);
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            DmChildDocsResponseDTO record = new DmChildDocsResponseDTO(element);
+            result.add(record);
+        }
+        return result;
+    }
+     
+    public GContract getContract(String aContract, String project, String priortyRating) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GContract.class);
+        if (!StringHelper.isNullorEmpty(aContract)) {
+            cr.add(Restrictions.eq("contract", aContract));
+        }
+        if (!StringHelper.isNullorEmpty(project)) {
+            cr.add(Restrictions.eq("project", project));
+        }
+        if (!StringHelper.isNullorEmpty(priortyRating)) {
+            cr.add(Restrictions.eq("priorityRating", priortyRating));
+        }
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GContract gContract = (GContract) cr.uniqueResult();
+        return gContract;
+    }
+    
+    public List<DmDocumentHist> getDmDocumentHistoryList ( String businessUnit, long dmsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmDocumentHist.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmsn", dmsn ) );
+        List<DmDocumentHist> resList = (List<DmDocumentHist>) ca.list();
+        if ( resList == null ) {
+            resList = new ArrayList<>();
+        }
+        return resList;
+    }
 }

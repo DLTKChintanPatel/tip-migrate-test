@@ -6,9 +6,11 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -16,7 +18,28 @@ import java.util.Date;
  */
 public class GtCommCritResponseDTO extends BaseDTO {
     
-    private long critSn;
+    private GtCommCrit commCrit;
+    List<GtCommCrit> gtCommCritList;
+
+    public List<GtCommCrit> getGtCommCritList() {
+        return gtCommCritList;
+    }
+
+    public void setGtCommCritList(List<GtCommCrit> gtCommCritList) {
+        this.gtCommCritList = gtCommCritList;
+    }
+    
+    
+        public GtCommCrit getCommCrit() {
+        return commCrit;
+    }
+
+    public void setCommCrit(GtCommCrit commCrit) {
+        this.commCrit = commCrit;
+    }
+    
+    
+    /*private long critSn;
      private String critCode;
      private long critRev;
      private String critDesc;
@@ -396,5 +419,7 @@ public class GtCommCritResponseDTO extends BaseDTO {
     }
      
      
-    
+*/    
+
+
 }

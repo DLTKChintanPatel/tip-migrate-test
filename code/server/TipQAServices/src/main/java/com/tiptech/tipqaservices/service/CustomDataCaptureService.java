@@ -335,7 +335,7 @@ public class CustomDataCaptureService {
     
     public void saveElement(CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException {
         if(request.getGUiElementsPk() == 0){//Create
-            List<GUiElements> customElements = customElementDao.findCustomElements(request.getLabel(), request.getElementType(), request.getBusinessUnit(), request.getAppliesToOperation(), request.getAppliesToNc(), request.getAppliesToOperation());
+            List<GUiElements> customElements = customElementDao.findCustomElements(request.getLabel(), request.getElementType(), request.getBusinessUnit(), request.getAppliesToOperation(), request.getAppliesToNc(), request.getAppliesToRi(), request.getAppliesToIp());
             if(!customElements.isEmpty()) {
                 response.setMessage("DUPLICATE_DATA_SEGMENT_ALREADY_EXIST");
             } else {
@@ -863,7 +863,7 @@ public class CustomDataCaptureService {
     
     public FindCustomElementsResponseDTO findCutomElements(FindCustomElementsRequestDTO request) throws SQLException {
         FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
-        List<GUiElements> customElements = customElementDao.findCustomElements(request.getLabel(), request.getElementType(), request.getBusinessUnit(), request.getAppliesToOperation(), request.getAppliesToNc(), request.getAppliesToRi());
+        List<GUiElements> customElements = customElementDao.findCustomElements(request.getLabel(), request.getElementType(), request.getBusinessUnit(), request.getAppliesToOperation(), request.getAppliesToNc(), request.getAppliesToRi(), request.getAppliesToIp());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();

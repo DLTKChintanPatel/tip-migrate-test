@@ -38,33 +38,44 @@ public class GtIndustrialSecClassDAO {
         Criteria cr = session.createCriteria(GtIndustrialSecClass.class);
         if (!StringHelper.isNullorEmpty(req.getIndustrialSecClass())) {
             if (req.getIndustrialSecClass().contains("%") || req.getIndustrialSecClass().contains("_")) {
-                cr.add(Restrictions.like("IndustrialSecClass", req.getIndustrialSecClass()));
+                cr.add(Restrictions.like("industrialSecClass", req.getIndustrialSecClass()));
             } else {
-                cr.add(Restrictions.eq("IndustrialSecClass", req.getIndustrialSecClass()));
+                cr.add(Restrictions.eq("industrialSecClass", req.getIndustrialSecClass()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getIndustrialSecClassDesc())) {
             if (req.getIndustrialSecClassDesc().contains("%") || req.getIndustrialSecClassDesc().contains("_")) {
-                cr.add(Restrictions.like("IndustrialSecClassDesc", req.getIndustrialSecClassDesc()));
+                cr.add(Restrictions.like("industrialSecClassDesc", req.getIndustrialSecClassDesc()));
             } else {
-                cr.add(Restrictions.eq("IndustrialSecClassDesc", req.getIndustrialSecClassDesc()));
+                cr.add(Restrictions.eq("industrialSecClassDesc", req.getIndustrialSecClassDesc()));
             }
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        cr.add(Restrictions.eq("RStatus", "A"));
+         if(!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        }
         
         List<GtIndustrialSecClass> list = cr.list();
         return list;
 
     }
-
-    public GtIndustrialSecClass getIndustrialSecurityClassification(String industrialSecClass, List<String> businessUnits) {
+    
+    public GtIndustrialSecClass getIndustrialSecurityClassification(String industrialSecClass,String rstatus, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtIndustrialSecClass.class);
         cr.add(Restrictions.eq("industrialSecClass", industrialSecClass));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rstatus));
+        GtIndustrialSecClass response = (GtIndustrialSecClass) cr.uniqueResult();
+        return response;
+    }
+    
+    public GtIndustrialSecClass duplicateIndustrialSecurityClassification(String industrialSecClass,List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtIndustrialSecClass.class);
+        cr.add(Restrictions.eq("industrialSecClass", industrialSecClass));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         GtIndustrialSecClass response = (GtIndustrialSecClass) cr.uniqueResult();
         return response;
     }

@@ -50,19 +50,30 @@ public class GtToolClassDAO {
             }
         }      
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        if (!StringHelper.isNullorEmpty(req.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+       
+        if (!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
         List<GtToolClass> list = cr.list();
         return list;
 
     }
 
-    public GtToolClass getAssetClassification(String toolClass, List<String> businessUnits) {
+    public GtToolClass getAssetClassification(String toolClass, String rstatus, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtToolClass.class);
         cr.add(Restrictions.eq("toolClass", toolClass));
         cr.add(Restrictions.in("businessUnit", businessUnits));
+         cr.add(Restrictions.eq("RStatus", rstatus));
+        GtToolClass response = (GtToolClass) cr.uniqueResult();
+        return response;
+    }
+    public GtToolClass duplicateAssetClassification(String toolClass, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtToolClass.class);
+        cr.add(Restrictions.eq("toolClass", toolClass));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        
         GtToolClass response = (GtToolClass) cr.uniqueResult();
         return response;
     }

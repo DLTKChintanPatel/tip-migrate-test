@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
+import com.tiptech.tipqadatamodel.domain.NcHoldRel;
+import com.tiptech.tipqadatamodel.domain.NcHoldRelHist;
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcProLog;
@@ -79,6 +81,7 @@ import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.LogicalExpression;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -3156,6 +3159,53 @@ public class NonconformanceDAO extends BaseDAO {
             }
         }
         return sb;
+    }
+
+    public void saveUpdateNcHoldRel(NcHoldRel ncHoldRel) throws IllegalAccessException, InvocationTargetException {
+        
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            NcHoldRelHist ncHoldRelHist = new NcHoldRelHist();
+            NcHoldRel maxNcHoldRel= getHoldRelNc(ncHoldRel.getNcsn(), ncHoldRel.getBusinessUnit());
+            if(maxNcHoldRel == null){
+                ncHoldRel.setRevision(1);
+            }else{
+                ncHoldRel.setRevision((maxNcHoldRel.getRevision()) + 1);
+}
+            
+            BeanUtils.copyProperties(ncHoldRel, ncHoldRelHist);
+            session.saveOrUpdate(ncHoldRel);
+
+            session.save(ncHoldRelHist);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public NcHoldRel getHoldRelNc(long ncsn, String businessUnit) {
+       Session session = sessionFactory.getCurrentSession();
+       
+       DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(NcHoldRel.class);
+       Projection proj = Projections.max("revision");
+       maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit)); 
+       maxRevisionQuery.add(Restrictions.eq("ncsn", ncsn));
+       maxRevisionQuery.setProjection(proj); 
+       
+       Criteria cr = session.createCriteria(NcHoldRel.class);
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
+       cr.add(Restrictions.eq("ncsn", ncsn));
+       cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+       NcHoldRel ncHoldRel = (NcHoldRel) cr.uniqueResult();
+       return ncHoldRel;
     }
 
 }

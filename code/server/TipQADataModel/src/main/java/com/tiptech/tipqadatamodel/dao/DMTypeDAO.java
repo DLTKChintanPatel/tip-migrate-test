@@ -6,13 +6,26 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
+import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
+import com.tiptech.tipqadatamodel.dto.DmTypeToCategoryRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.SQLQuery;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +40,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class DMTypeDAO {
 
+    
+    final static Logger logger = LogManager.getLogger(DMTypeDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -62,5 +78,300 @@ public class DMTypeDAO {
         }
         return resList;
     }
+    
+    public DmType saveOrUpdateDmType(DmType dmType) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmType);
+            DmTypeHist dmTypeHist=new DmTypeHist();
+            org.apache.commons.beanutils.BeanUtils.copyProperties(dmTypeHist, dmType);
+            session.save(dmTypeHist);
+            tx.commit();
+        } catch (Throwable e) { 
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return dmType;
+    }
 
+    
+    public List<DmDocument> getDmVoidDocumentList(List<String> businessUnit, GEscalationDocumentQueryRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmDocument.class);
+        if (req.getDmsn() > 0) {
+            cr.add(Restrictions.eq("dmsn", req.getDmsn()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDocTitle())) {
+            cr.add(Restrictions.eq("docTitle", req.getDocTitle()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDmReferenceDoc())) {
+            cr.add(Restrictions.eq("dmReferenceDoc", req.getDmReferenceDoc()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDmCategory())) {
+            cr.add(Restrictions.eq("dmCategory", req.getDmCategory()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDeptNumber())) {
+            cr.add(Restrictions.eq("deptNumber", req.getDeptNumber()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDeptNumber())) {
+            cr.add(Restrictions.eq("docAuthor", req.getDocAuthor()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getOwner())) {
+            cr.add(Restrictions.eq("owner", req.getOwner()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getWhoResp())) {
+            cr.add(Restrictions.eq("whoResp", req.getWhoResp()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDocumentIdentifier())) {
+            cr.add(Restrictions.eq("documentIdentifier", req.getDocumentIdentifier()));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        if (req.getDmStatusList().size() > 0) {
+            cr.add(Restrictions.in("dmStatus", req.getDmStatusList()));
+        }
+        if (req.getDmTypeList().size() > 0) {  // this should be multiple
+            cr.add(Restrictions.in("dmTypeCode", req.getDmTypeList()));
+        }
+
+        if (req.getNextEscDate() != null) {
+            cr.add(Restrictions.eq("nextEscDate", req.getNextEscDate()));
+        }
+        List<DmDocument> dmVoidDocumentList = cr.list();
+        return dmVoidDocumentList;
+    }
+
+    public List<DmDocument> getDmNumberVoidDocumentList(List<String> businessUnit, GEscalationDocumentQueryRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmDocument.class);
+        if (req.getDmsn() > 0) {
+            cr.add(Restrictions.eq("dmsn", req.getDmsn()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDocTitle())) {
+            cr.add(Restrictions.eq("docTitle", req.getDocTitle()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDmReferenceDoc())) {
+            cr.add(Restrictions.eq("dmReferenceDoc", req.getDmReferenceDoc()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDmTypeCode())) {  // this should be multiple
+            cr.add(Restrictions.eq("dmTypeCode", req.getDmTypeCode()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getDmCategory())) {
+            cr.add(Restrictions.eq("dmCategory", req.getDmCategory()));
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getFactoryCode())) {
+            cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getLocation())) {
+            cr.add(Restrictions.eq("location", req.getLocation()));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+
+        List<DmDocument> dmVoidDocumentList = cr.list();
+        return dmVoidDocumentList;
+    }
+
+    public List<DmType> getDmTypeDocumentList(List<String> businessUnit, String dmTypeCode, String typeDesc) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmType.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        if (!StringHelper.isNullorEmpty(typeDesc)) {
+            cr.add(Restrictions.eq("dmTypeCode", dmTypeCode));
+        }
+
+        if (!StringHelper.isNullorEmpty(typeDesc)) {
+            cr.add(Restrictions.eq("typeDesc", typeDesc));
+        }
+        List<DmType> dmTypeList = (List<DmType>) cr.list();
+        return dmTypeList;
+    }
+
+    public boolean updateVoidDocument(DmDocument dmDocument) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            DmDocumentHist docHist = new DmDocumentHist();
+            org.apache.commons.beanutils.BeanUtils.copyProperties(docHist, dmDocument);
+            session.update(dmDocument);
+            session.save(docHist);
+            tx.commit();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+
+    public DmDocument getDmDocument(List<String> businessUnitList, GEscalationDocumentQueryRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmDocument.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        if (req.getDmsn() > 0) {
+            ca.add(Restrictions.eq("dmsn", req.getDmsn()));
+        }
+        if (req.getDmDocumentPk() > 0) {
+           ca.add(Restrictions.eq("dmDocumentPk", req.getDmDocumentPk()));
+        }
+        DmDocument dmDocument = (DmDocument) ca.uniqueResult();
+        return dmDocument;
+    }
+    
+    public Boolean deleteDmType(DmTypePageHeaderRequestDTO req) throws Throwable {
+         Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_TYPE \n"
+                + "WHERE DM_TYPE_PK = :DM_TYPE_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("DM_TYPE_PK", req.getDmTypePk());
+        query.executeUpdate();
+        saveDmtypeHist(req);
+        return true;
+    }
+    
+     public boolean saveOrUpdateDmTypeToApprovals(DmTypeToAprovals dmTypeToAprovals) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmTypeToAprovals);
+            tx.commit();
+        } catch (Throwable e) { 
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+     
+     public DmTypeToAprovals getDmTypeToAprovals(String dmTypeCode,String approvalGroup) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmTypeToAprovals.class);
+        ca.add(Restrictions.in("dmTypeCode", dmTypeCode));
+        if (!StringHelper.isNullorEmpty(approvalGroup)) {
+           ca.add(Restrictions.eq("approvalGroup", approvalGroup));
+        }
+        DmTypeToAprovals dmDocument = (DmTypeToAprovals) ca.uniqueResult();
+        return dmDocument;
+    }
+     
+     public Boolean deleteDmTypeToApprovals(String approvalGroup) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_TYPE_TO_APROVALS \n"
+                + "WHERE APPROVAL_GROUP = :APPROVAL_GROUP");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("APPROVAL_GROUP", approvalGroup);
+        query.executeUpdate();
+        return true;
+    }
+     
+     public DmTypeHist getDmTypeHist ( List<String> businessUnitList, String type ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmTypeHist.class );
+        ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        ca.add( Restrictions.eq( "dmTypeCode", type ) );
+        ca.addOrder(Order.desc("dmTypeHistPk"));
+        //ca.setMaxResults(1);
+        List<DmTypeHist> dmTypeHistList = (List<DmTypeHist>) ca.list();
+       // DmTypeHist dmTypesHist = (DmTypeHist) ca.uniqueResult();
+       if (dmTypeHistList.size()==0) {
+            return null;
+        }
+        return dmTypeHistList.get(0);
+    }
+     
+      public boolean saveOrUpdateDmTypeToCatRel(DmTypeToCatRel dmTypeToCatRel) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmTypeToCatRel);
+            tx.commit();
+        } catch (Throwable e) { 
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+     
+     public DmTypeToCatRel getDmTypeToCatRel(String dmTypeCode,String dmCategory) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmTypeToCatRel.class);
+        ca.add(Restrictions.in("dmTypeCode", dmTypeCode));
+        if (!StringHelper.isNullorEmpty(dmCategory)) {
+           ca.add(Restrictions.eq("dmCategory", dmCategory));
+        }
+        DmTypeToCatRel dmTypeToCatRel = (DmTypeToCatRel) ca.uniqueResult();
+        return dmTypeToCatRel;
+    }
+     
+     public Boolean deleteDmTypeToCatRel(String dmCategory) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_TYPE_TO_CAT_REL \n"
+                + "WHERE DM_CATEGORY = :DM_CATEGORY");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("DM_CATEGORY", dmCategory);
+        query.executeUpdate();
+        return true;
+    }
+     
+     public List<DmTypeToCategoryRelRequestDTO> getDmTypeToCatRelList(String businessUnit, String typeCode) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DMTC.DM_TYPE_TO_CAT_REL_PK,DMTC.DM_TYPE_CODE,DM.DM_CATEGORY,DMTC.BUSINESS_UNIT ,DM.DM_CATEGORY_DESC  FROM DM_TYPE_TO_CAT_REL DMTC,DM_CATEGORY DM WHERE DMTC.DM_CATEGORY=DM.DM_CATEGORY AND DMTC.DM_TYPE_CODE=:DM_TYPE_CODE");
+         
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+         List<DmTypeToCategoryRelRequestDTO> result = new ArrayList<>();
+        query.setParameter("DM_TYPE_CODE", typeCode);
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            DmTypeToCategoryRelRequestDTO record = new DmTypeToCategoryRelRequestDTO(element);
+            result.add(record);
+        }
+        return result;
+    }
+     
+     public List<DmTypeHist> getDmTypeHistoryList ( String businessUnit, String typeCode ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmTypeHist.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmTypeCode", typeCode ) );
+        ca.addOrder(Order.desc("dmTypeHistPk"));
+        List<DmTypeHist> resList = (List<DmTypeHist>) ca.list();
+        if ( resList == null ) {
+            resList = new ArrayList<>();
+        }
+        return resList;
+    }
+     
+     private void saveDmtypeHist(DmTypePageHeaderRequestDTO req){
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+         tx = session.beginTransaction();
+       tx.setTimeout(1000);
+       DmTypeHist dmTypeHist=new DmTypeHist();
+       
+        PropertyHelper.copyProperties(req, dmTypeHist);
+        dmTypeHist.setRevision(req.getRevision()+1);
+        session.save(dmTypeHist);
+        tx.commit();
+     }
 }

@@ -18,6 +18,8 @@ public class GtIntervalResponseDTO extends BaseDTO {
      private String intervalDesc;
      private String alwInterQtyCheckInUpdate;
      private String alwInterQtyPmUpdate;
+     private String status;
+    private String businessUnit;
 
     public String getIntervalType() {
         return intervalType;
@@ -50,7 +52,24 @@ public class GtIntervalResponseDTO extends BaseDTO {
     public void setAlwInterQtyPmUpdate(String alwInterQtyPmUpdate) {
         this.alwInterQtyPmUpdate = alwInterQtyPmUpdate;
     }
-     
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+    
+    
      
     
 }

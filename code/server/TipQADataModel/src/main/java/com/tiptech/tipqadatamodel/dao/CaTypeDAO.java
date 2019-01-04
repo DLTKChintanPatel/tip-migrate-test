@@ -194,7 +194,7 @@ public class CaTypeDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-
+        
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("caType", caType);
 

@@ -18,6 +18,8 @@ public class GtLocationResponseDTO extends BaseDTO {
     private String locationDesc;
     private String stockRoom;
     private String gtype;
+    private String businessUnit;
+    private String status;
     private String primaryGtLocationContact;
     private String secondaryGtLocationContact;
     private String alternateGtLocationContact;
@@ -54,6 +56,23 @@ public class GtLocationResponseDTO extends BaseDTO {
         this.gtype = gtype;
     }
 
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+    
+    
     public String getPrimaryGtLocationContact() {
         return primaryGtLocationContact;
     }

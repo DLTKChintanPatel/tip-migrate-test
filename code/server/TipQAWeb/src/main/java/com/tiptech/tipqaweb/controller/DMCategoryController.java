@@ -6,9 +6,11 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
+import com.tiptech.tipqaservices.dto.DmCatToApprovalsRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.DMCategoryService;
 import org.apache.logging.log4j.LogManager;
@@ -26,26 +28,21 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController(value = "DMCategoryController")
 public class DMCategoryController {
-    
-   
 
     final static Logger logger = LogManager.getLogger(DMCategoryController.class);
 
-//    @Autowired
-//    private ApprovalGroupService approvalGroupService;
-    
     @Autowired
     private DMCategoryService dmCategoryService;
     
-    
+    @Autowired
+    private DMCategoryDAO dmCategoryDAO;
 
     @RequestMapping(value = "dm/getDMCategory", method = RequestMethod.PUT)
     public DMCategoryListResponseDTO getDmCategory(@RequestBody DMCategoryRequestDTO req) {
         DMCategoryListResponseDTO response = null;
         try {
-            if(req != null && req.validate()) {
+            if (req != null && req.validate()) {
                 response = dmCategoryService.getDmCategory(req);
-                //test
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -55,15 +52,15 @@ public class DMCategoryController {
         }
         return response;
     }
-    
-    
+
     @RequestMapping(value = "dm/getDMCategoryQueryResults", method = RequestMethod.PUT)
-    public @ResponseBody DMCategoryListResponseDTO getDMCategoryQueryResults(@RequestBody DMCategoryRequestDTO req) {
+    public @ResponseBody
+    DMCategoryListResponseDTO getDMCategoryQueryResults(@RequestBody DMCategoryRequestDTO req) {
         DMCategoryListResponseDTO response = null;
         try {
-            if(req != null && req.validate()) {
+            if (req != null && req.validate()) {
                 response = dmCategoryService.getDmCategory(req);
-                //test
+
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -73,31 +70,23 @@ public class DMCategoryController {
         }
         return response;
     }
-    
-    
-
-//    @RequestMapping(value = "ac/getApprGroupsRelationList1223", method = RequestMethod.PUT)
-//    public ApprGroupsLoginRelationResponseDTO getApprovalGroupsToLoginRelList(@RequestBody ApprGroupsRequestDTO req) {
-//        ApprGroupsLoginRelationResponseDTO response = null;
-//        try {
-//            if(req != null && req.validate()) {
-//                response = approvalGroupService.getApprovalGroupsToLoginRelList(req);
-//            }
-//        } catch (Throwable e) {
-//            logger.error(e.getMessage(), e);
-//            response = new ApprGroupsLoginRelationResponseDTO();
-//            response.setMessage(e.getMessage());
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//        }
-//        return response;
-//    }
 
     @RequestMapping(value = "dm/updateDMCategory", method = RequestMethod.PUT)
     public ResultDTO updateDMCategory(@RequestBody DMCategoryRequestDTO req) {
-        ResultDTO response = null;
+        ResultDTO response = new ResultDTO();
         try {
-            if(req != null && req.validate()) {
-                response = dmCategoryService.updateDMCategory(req);
+
+            if (req != null && req.validate()) {
+                if (req.getDmCategoryPk() == 0) {
+                    if (dmCategoryDAO.dmCategoryCheck(req.getDmCategory())!=null) {
+                            response.setMessage("DUPLICATE");
+                            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                    }else {
+                    response = dmCategoryService.updateDMCategory(req);
+                } 
+                }else {
+                    response = dmCategoryService.updateDMCategory(req);
+                } 
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -107,9 +96,10 @@ public class DMCategoryController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "dm/getDmCategoryList", method = RequestMethod.PUT)
-    public @ResponseBody DMCategoryListResponseDTO getDmCategoryList(){
+    public @ResponseBody
+    DMCategoryListResponseDTO getDmCategoryList() {
         DMCategoryListResponseDTO response = null;
         try {
             response = dmCategoryService.getDmCategoryList();
@@ -119,72 +109,28 @@ public class DMCategoryController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
+
         return response;
     }
-    
-    @RequestMapping(value = "dm/deleteDMCategoryRecord", method = RequestMethod.PUT)
-    public @ResponseBody DMCategoryListResponseDTO deleteDMCategoryRecord(@RequestBody DMCategoryRequestDTO request){
-        DMCategoryListResponseDTO response = null;
+
+    @RequestMapping(value = "dm/deleteDMCatToApprovalRecord", method = RequestMethod.PUT)
+    public ResultDTO deleteDMCatToApprovalRecord(@RequestBody DmCatToApprovalsRequestDTO request) {
+        ResultDTO response = new ResultDTO();
+        boolean deleteResponse = false;
         try {
-            response = dmCategoryService.deleteDMCategoryRecord(request);
+            deleteResponse = dmCategoryService.deleteDmCatToApproval(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new DMCategoryListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         
+        if(deleteResponse){
+            response.setSuccess(deleteResponse);
+            response.setMessage("RECORD_DELETED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        
         return response;
     }
-
-//    @RequestMapping(value = "ac/removeApprovalGroupRel122", method = RequestMethod.PUT)
-//    public ResultDTO removeGApprGroupsToLoginRel(@RequestBody removeApprGroupRelRequestDTO req) {
-//        ResultDTO response = null;
-//        try {
-//            if(req != null && req.validate()) {
-//                response = approvalGroupService.removeGApprGroupsToLoginRel(req);
-//            }
-//        } catch (Throwable e) {
-//            logger.error(e.getMessage(), e);
-//            response = new ResultDTO();
-//            response.setMessage(e.getMessage());
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//        }
-//        return response;
-//    }
-
-//    @RequestMapping(value = "ac/updateApprovalGroupRel2123", method = RequestMethod.PUT)
-//    public ApprGroupsLoginRelationResponseDTO updateGApprGroupsToLoginRel(@RequestBody ApprGroupsRelUpdateRequestDTO req) {
-//        ApprGroupsLoginRelationResponseDTO response = null;
-//        try {
-//            if(req != null && req.validate()) {
-//                response = approvalGroupService.updateGApprGroupsToLoginRel(req);
-//            }
-//        } catch (Throwable e) {
-//            logger.error(e.getMessage(), e);
-//            response = new ApprGroupsLoginRelationResponseDTO();
-//            response.setMessage(e.getMessage());
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//        }
-//        return response;
-//    }
-    
-//    @RequestMapping(value = "ac/getApprGrpRelationOverview244", method = RequestMethod.PUT)
-//    public ApprGroupsOverviewResponseDTO getApprGroupsOverview(@RequestBody ApprGroupsRequestDTO req) {
-//        ApprGroupsOverviewResponseDTO response = null;
-//        try {
-//            if(req != null && req.validate()) {
-//                response = approvalGroupService.getApprGroupsOverview(req);
-//            }
-//        } catch (Throwable e) {
-//            logger.error(e.getMessage(), e);
-//            response = new ApprGroupsOverviewResponseDTO();
-//            response.setMessage(e.getMessage());
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//        }
-//        return response;
-//    }
 }
-
-

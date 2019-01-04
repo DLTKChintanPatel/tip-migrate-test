@@ -73,8 +73,8 @@ public class GtStatusDAO extends BaseDAO {
         } else if ("F".equals(req.getRecalcCalDueTransOut())) {
             cr.add(Restrictions.eq("recalcCalDueTransOut", "F"));
         }
-        if (!StringHelper.isNullorEmpty(req.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+        if (!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
         if ("T".equals(req.getPreventToolsFromReport())) {
             cr.add(Restrictions.eq("preventToolsFromReport", "T"));
@@ -87,7 +87,17 @@ public class GtStatusDAO extends BaseDAO {
 
     }
 
-    public GtStatus getAssetStatus(String gtStatusCode, List<String> businessUnits) {
+    public GtStatus getAssetStatus(String gtStatusCode,String rstatus, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtStatus.class);
+        cr.add(Restrictions.eq("gtStatusCode", gtStatusCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.in("RStatus", rstatus));
+        GtStatus response = (GtStatus) cr.uniqueResult();
+        return response;
+    }
+    
+    public GtStatus duplicateAssetStatus(String gtStatusCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStatus.class);
         cr.add(Restrictions.eq("gtStatusCode", gtStatusCode));
@@ -96,16 +106,16 @@ public class GtStatusDAO extends BaseDAO {
         return response;
     }
 
-    public void saveOrUpdateAssetStatus(AssetStatusRequestDTO req, Boolean isNewRecord) throws Exception {
+    public void saveOrUpdateAssetStatus(GtStatus gtStatus, Boolean isIsNew) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            if (isNewRecord) {
-                session.save(req);
+            if (isIsNew) {
+                session.save(gtStatus);
             } else {
-                session.update(req);
+                session.update(gtStatus);
             }
 
             tx.commit();

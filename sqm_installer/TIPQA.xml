@@ -32,7 +32,7 @@
                         </isTrue>
                     </ruleList>
                 </linkShortcut>
-				<linkShortcut>
+                <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
                     <name>TIPSFE Launcher</name>
@@ -73,7 +73,7 @@
                         </isTrue>
                     </ruleList>
                 </linkShortcut>
-				<linkShortcut>
+                <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
                     <name>TIPSFE Launcher</name>
@@ -113,7 +113,7 @@
                         </isFalse>
                     </ruleList>
                 </linkShortcut>
-				<linkShortcut>
+                <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
                     <name>TIPSFE Launcher</name>
@@ -164,7 +164,7 @@
                         </ruleGroup>
                     </ruleList>
                 </linkShortcut>
-				<linkShortcut>
+                <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
                     <name>TIPSFE Launcher</name>
@@ -286,13 +286,13 @@
     </initializationActionList>
     <preInstallationActionList>
         <autodetectJava>
-            <explanation>Java 8 Update 181 or higher is required to be installed.</explanation>
+            <explanation>Oracle Java Runtime Environment (JRE) 8 update 181(or higher) or OpenJDK 8, update 192(or higher) is required to be installed.</explanation>
             <promptUser>0</promptUser>
             <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
                     <text>Java is required to run TIPWEB.  An existing installation of Java cannot be found on this system.
-The application supports Java Runtime Environment (JRE) Version 1.8 [Update 181 or higher] only. Please install the supported version.
+The application supports Oracle Java Runtime Environment (JRE) Version 1.8 [Update 181 or higher] or OpenJDK 1.8 [Update 192 or higher]. Please install the supported version.
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
                 <exit>
@@ -300,6 +300,13 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </exit>
             </onErrorActionList>
             <validVersionList>
+                <validVersion>
+                    <bitness>64</bitness>
+                    <maxVersion>10.0</maxVersion>
+                    <minVersion>1.8.0_192</minVersion>
+                    <requireJDK>0</requireJDK>
+                    <vendor>openjdk</vendor>
+                </validVersion>
                 <validVersion>
                     <bitness>64</bitness>
                     <maxVersion>1.8</maxVersion>
@@ -1518,7 +1525,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <serviceName>TIPWEBAppServer</serviceName>
             <onErrorActionList>
                 <showWarning>
-                    <text>The TIPWEB windows service could not start.   Please verify the Java 8 installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
+                    <text>The TIPWEB windows service could not start.   Please verify the Java installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
 
 Environment Variable JRE_HOME = ${env(JRE_HOME)}
 Environment Variable JAVA_HOME = ${env(JAVA_HOME)}
