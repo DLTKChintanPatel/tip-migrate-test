@@ -25,7 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository("GtMasterDAO")
 @Transactional
 public class GtMasterDAO extends BaseDAO {
-
+   
     public List<GtMaster> getGtMaster(List<String> businessUnits, GtMasterRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtMaster.class);

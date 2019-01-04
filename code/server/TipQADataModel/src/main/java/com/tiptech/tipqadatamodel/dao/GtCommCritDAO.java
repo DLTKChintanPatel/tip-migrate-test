@@ -378,12 +378,17 @@ public class GtCommCritDAO extends BaseDAO {
         }
     }
 
-    public void deleteCommonCalibration(GtCommCrit commcrit) {
+    public void deleteCommonCalibration(GtCommCrit gtCommCrit) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
         try {
-            session.delete(commcrit);
+            session.delete(gtCommCrit);
+            String[] excluded = {"gtCommCritPk",};
+            GtCommCritHist gtCommCritHist = new GtCommCritHist();
+            copyProperties(gtCommCrit, gtCommCritHist, excluded);
+            gtCommCritHist.setCritRev(gtCommCrit.getCritRev() + 1);
+            session.save(gtCommCritHist);
             tx.commit();
             session.close();
         } catch (Exception e) {
