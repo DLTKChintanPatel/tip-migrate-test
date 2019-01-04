@@ -6757,3 +6757,4 @@ BLANK_CRITERIA_NO_ADD = You cannot add rows to a blank criteria.
 CRITERIA_ROW_NO_DELETE = Row is not of a type that can be deleted.
 CREATE_CA = Create CA
 NO_TYPES_AVAILABLE = No Types are available based on your Security Group
+ROW_ADD_FOR_VARIABLE = Rows may only be added for variable criteria
