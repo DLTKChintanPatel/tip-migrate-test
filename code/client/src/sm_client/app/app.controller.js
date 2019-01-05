@@ -1950,6 +1950,12 @@ class AppController extends ComponentController {
                                 "name": lang.CLAUSE,
                                 "url": "app.riclause.riclausequery",
                                 "accessType": this.userData.menuAccessMap.RIfrmGClauseCode92 ? this.userData.menuAccessMap.RIfrmGClauseCode92.accessType : "N"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRiMaster70'),
+                                "name": lang.RI_MASTER_RELATION,
+                                "url": "app.rimasterrelation",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
                             }
                         ]
                     }]
