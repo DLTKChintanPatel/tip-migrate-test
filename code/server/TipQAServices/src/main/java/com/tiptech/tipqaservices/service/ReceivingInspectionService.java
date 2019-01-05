@@ -1,4 +1,4 @@
-// LINT_TAG D2D6934EAC1F5905165D70110A6101F899DA1F713A705FFEA9F7B64C24BBF6BA
+// LINT_TAG 1E8F761E63E8E03E107FBDBE6B76B26134E6A832A6C7AF1CB386A60227C431BD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.RiResultDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
+import com.tiptech.tipqadatamodel.dao.RiSkipLotTmplDAO;
 import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
@@ -53,6 +54,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
+import com.tiptech.tipqadatamodel.domain.RiSkipLotTmpl;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
@@ -161,6 +163,8 @@ import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
@@ -256,6 +260,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private RiSetupDAO riSetupDAO;
+    
+    @Autowired
+    private RiSkipLotTmplDAO riSkipLotTmplDAO;
 
     @Autowired
     private RiToolUsageDAO riToolUsageDAO;
@@ -1136,10 +1143,90 @@ public class ReceivingInspectionService {
                 break;
         }
     }
+    
+    @Transactional
+    public RiMasterResponseDTO getRiMaster(RiMasterRequestDTO req) throws Exception {
+        RiMasterResponseDTO response = new RiMasterResponseDTO();
+        
+        Long risn = req.getRisn();
+        String businessUnit = req.getBusinessUnit();
+        String use = req.getUse();
+                
+        Session session = sessionFactory.getCurrentSession();
+        
+        RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, risn, null);
+        RiSetup riSetup = riSetupDAO.getSiConfig(session, businessUnit);
+        
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
+        
+        String busUnit;
+        if("T".equals(gBusinessUnit.getControlInspectionsAtMbu()) && gBusinessUnit.getParentBu() != null) {
+            busUnit = gBusinessUnit.getParentBu();
+        } else {
+            busUnit = gBusinessUnit.getBusinessUnit();
+        }
+        
+        RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), use);
+        if(riMaster != null) {
+            response.setRiMaster(riMaster);
+            return response;
+        }
+        
+        // does not exist
+        if("S".equals(use) && StringUtils.isNotEmpty(riRecord.getPartGroup())) {
+            
+            // get template.
+            RiSkipLotTmpl template = riSkipLotTmplDAO.getRiSkipLotTmpl(session, businessUnit, riRecord.getPartGroup());
+            if(template == null) {
+                return response;
+            }
+            
+            String keyRel = null;
+            switch(use) {
+                case "A":
+                    keyRel = riSetup.getAutoSampKeyRel();
+                    break;
+                case "F":
+                    keyRel = riSetup.getFirstRcptKeyRel();
+                    break;
+                case "S":
+                    keyRel = riSetup.getSkipLotKeyRel();
+                    break;
+                default:
+                    break;
+            }
+
+            RIMasterRequestDTO rimastRequest = new RIMasterRequestDTO();
+            setMasterKeyDefault(riSetup, rimastRequest);
+            setMasterKeyRequest(riRecord, keyRel, riSetup.getIgnorePartRev(), busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), rimastRequest);
+
+            riMaster = new RiMaster();
+            riMaster.setAllowSkipLotTmpl("F");
+            riMaster.setForceFOnNextR("F");
+            riMaster.setRStatus("A");
+            riMaster.setPartNumber(rimastRequest.getPartNumber());
+            riMaster.setBusinessUnit(rimastRequest.getBusinessUnit());
+            riMaster.setPartRevision(rimastRequest.getPartRevision());
+            riMaster.setPartFamily(rimastRequest.getPartFamily());
+            riMaster.setManufacturer(rimastRequest.getManufacturer());
+            riMaster.setSupplier(rimastRequest.getSupplier());
+            riMaster.setSiteCode(rimastRequest.getSiteCode());
+            riMaster.setUseAsSkipLot("T");
+            riMaster.setUseAsFirstRcpt("F");
+            riMaster.setSkipFrequency(template.getSkipFrequency());
+            riMaster.setOverrideDays(template.getOverrideDays());
+            riMaster.setQualLotsReq(template.getQualLotsReq());
+            riMaster.setOverrideDays(template.getOverrideDays());
+            
+            riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
+            
+            response.setRiMaster(riMaster);
+        }
+        
+        return response;
+    }
 
     private RiMaster getRiMaster(Session session, RiRecord riRecord, RiSetup riSetup, String busUnit, String activateBySiteCode, String use) {
-        RiMaster riMaster = null;
-
         String keyRel = null;
         switch(use) {
             case "A":
@@ -1159,36 +1246,8 @@ public class ReceivingInspectionService {
         setMasterKeyDefault(riSetup, rimastRequest);
         setMasterKeyRequest(riRecord, keyRel, riSetup.getIgnorePartRev(), busUnit, activateBySiteCode, rimastRequest);
 
-        List<RiMaster> riMasterLst = riMasterDAO.getRiMaster(session, rimastRequest);
+        RiMaster riMaster = riMasterDAO.getRiMaster(session, rimastRequest);
 
-        if(!riMasterLst.isEmpty()) {
-            // build with master
-            switch(use) {
-                case "F":
-                    for(RiMaster m : riMasterLst) {
-                        if("T".equals(m.getUseAsFirstRcpt())) {
-                            riMaster = m;
-                            break;
-                        }
-                    }
-                    break;
-                case "A":
-                case "S":
-                    for(RiMaster m : riMasterLst) {
-                        if("T".equals(m.getUseAsSkipLot())) {
-                            riMaster = m;
-                            break;
-                        }
-                    }
-                    break;
-                default:
-                    riMaster = riMasterLst.get(0);
-                    break;
-            }
-            if(riMaster == null) {
-                riMaster = riMasterLst.get(0);
-            }
-        }
         return riMaster;
     }
 

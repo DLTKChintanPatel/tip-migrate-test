@@ -1,0 +1,47 @@
+// LINT_TAG 99DCE267D0605D159133DB77414EC1D4238FCD1BA0D13D693B3425422551FB12
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.RiSkipLotTmpl;
+import java.util.ArrayList;
+import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
+
+/**
+ *
+ * @author Paul
+ */
+@Repository(value = "RiSkipLotTmplDAO")
+public class RiSkipLotTmplDAO {
+    
+    public RiSkipLotTmpl getRiSkipLotTmpl(Session session, String businessUnit, String partGroup) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiSkipLotTmpl> criteria = builder.createQuery(RiSkipLotTmpl.class);
+        Root<RiSkipLotTmpl> root = criteria.from(RiSkipLotTmpl.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("partGroup"), partGroup));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<RiSkipLotTmpl> list = session.createQuery(criteria).getResultList();
+        
+        if(list.isEmpty()) {
+            return null;
+        }
+        
+        return list.get(0);
+    }
+    
+}

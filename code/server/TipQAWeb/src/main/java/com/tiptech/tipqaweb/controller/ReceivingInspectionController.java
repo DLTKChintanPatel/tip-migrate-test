@@ -1,4 +1,4 @@
-// LINT_TAG D0DB6ACC936DC5BD617512E5B63835B4422AC9C222686DB50CE7B06FE451CEC0
+// LINT_TAG 87E2B348A84E19DB857B9036CE7AC8517BE1B8870AB21138AD3C05DE8A64D018
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -37,6 +37,8 @@ import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.RiNcHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
@@ -661,4 +663,23 @@ public class ReceivingInspectionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "ri/getRiMaster", method = RequestMethod.PUT)
+    public RiMasterResponseDTO getRiMaster(@RequestBody RiMasterRequestDTO req) {
+        RiMasterResponseDTO response = null;
+        try {
+            if(true || (req != null && req.validate())) {
+                response = receivingInspectionService.getRiMaster(req);
+            } else if(req == null) {
+                response = new RiMasterResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RiMasterResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
 }
