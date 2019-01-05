@@ -1,4 +1,4 @@
-// LINT_TAG 9D878555BD378565625EF8514124EC35F1F9A3130D2C4C7210594F5C577BEC36
+// LINT_TAG 6D5B11C06E1302C6EEFC3CF8E7C3D7DFD5B9F9AB7673DF5C51C89825F8264EF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,100 +31,98 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Dhaivat
  */
 @Repository(value = "RiTransactDAO")
-public class RiTransactDAO extends BaseDAO{
-    
+public class RiTransactDAO extends BaseDAO {
+
     final static Logger logger = LogManager.getLogger(RiTransactDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Transactional
-    public RiTransact getRiTransactByReceiverAndSerialNum(String businessUnit, String receiverNum, String serialNumber){
-      Session session = sessionFactory.getCurrentSession();
-      Criteria cr = session.createCriteria(RiTransact.class);
-      cr.add(Restrictions.eq("businessUnit", businessUnit));
-      cr.add(Restrictions.eq("beginningSn", serialNumber));
-      cr.add(Restrictions.eq("receiverNum", receiverNum));
-      cr.add(Restrictions.eq("RStatus", "A"));
-      RiTransact riTransact = (RiTransact) cr.uniqueResult();
-      return riTransact;        
+    public RiTransact getRiTransactByReceiverAndSerialNum(String businessUnit, String receiverNum, String serialNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiTransact.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("beginningSn", serialNumber));
+        cr.add(Restrictions.eq("receiverNum", receiverNum));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        RiTransact riTransact = (RiTransact)cr.uniqueResult();
+        return riTransact;
     }
-    
+
     @Transactional
-    public List<RiTransact> getRiTransactByReceiver(String businessUnit, String receiverNum){
-      Session session = sessionFactory.getCurrentSession();
-      Criteria cr = session.createCriteria(RiTransact.class);
-      cr.add(Restrictions.eq("businessUnit", businessUnit));
-      cr.add(Restrictions.eq("receiverNum", receiverNum));
-      cr.add(Restrictions.eq("RStatus", "A"));
-      List<RiTransact> riTransactList = (List<RiTransact>) cr.list();
-      return riTransactList;        
+    public List<RiTransact> getRiTransactByReceiver(String businessUnit, String receiverNum) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiTransact.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("receiverNum", receiverNum));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<RiTransact> riTransactList = (List<RiTransact>)cr.list();
+        return riTransactList;
     }
-    
+
     @Transactional
-    public boolean isRIHasDestroyedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
+    public boolean isRIHasDestroyedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiTransact.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("beginningSn", serialNumber));
         cr.add(Restrictions.eq("action", "D"));
-        if("P".equals(snUniqueOrSnPn)){
-          cr.add(Restrictions.eq("partNumber", partNumber));
+        if("P".equals(snUniqueOrSnPn)) {
+            cr.add(Restrictions.eq("partNumber", partNumber));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
-        List<RiTransact> riTransactList = (List<RiTransact>) cr.list();
-        return (riTransactList.size() > 0);  
+        List<RiTransact> riTransactList = (List<RiTransact>)cr.list();
+        return (riTransactList.size() > 0);
     }
-    
+
     @Transactional
-    public boolean isRIHasScrappedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
+    public boolean isRIHasScrappedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiTransact.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("beginningSn", serialNumber));
         cr.add(Restrictions.eq("action", "S"));
-        if("P".equals(snUniqueOrSnPn)){
-          cr.add(Restrictions.eq("partNumber", partNumber));
+        if("P".equals(snUniqueOrSnPn)) {
+            cr.add(Restrictions.eq("partNumber", partNumber));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
-        List<RiTransact> riTransactList = (List<RiTransact>) cr.list();
-        return (riTransactList.size() > 0);  
+        List<RiTransact> riTransactList = (List<RiTransact>)cr.list();
+        return (riTransactList.size() > 0);
     }
-    
+
     @Transactional
-    public boolean isRIHasReturnedAndAcceptedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
-        StringBuilder sb = new StringBuilder( 1048 );
-        sb.append( "Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n" +
-                    " AND RI_TRANSACT.R_STATUS = 'A' \n" +
-                    " AND RI_TRANSACT.BEGINNING_SN = :serialNumber \n" +
-                    " AND RI_TRANSACT_SN IN \n" +
-                        " (SELECT MAX(RI_TRANSACT_SN) \n" +
-                        " FROM RI_TRANSACT\n" +
-                        " WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n" +
-                        " AND RI_TRANSACT.R_STATUS = 'A' \n" +
-                        " AND RI_TRANSACT.BEGINNING_SN = :serialNumber) \n" );
-        
+    public boolean isRIHasReturnedAndAcceptedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn) {
+        StringBuilder sb = new StringBuilder(1048);
+        sb.append("Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n"
+                + " AND RI_TRANSACT.R_STATUS = 'A' \n"
+                + " AND RI_TRANSACT.BEGINNING_SN = :serialNumber \n"
+                + " AND RI_TRANSACT_SN IN \n"
+                + " (SELECT MAX(RI_TRANSACT_SN) \n"
+                + " FROM RI_TRANSACT\n"
+                + " WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n"
+                + " AND RI_TRANSACT.R_STATUS = 'A' \n"
+                + " AND RI_TRANSACT.BEGINNING_SN = :serialNumber) \n");
+
         // Session session = sessionFactory.openSession();
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.addEntity( RiTransact.class );
-        query.setParameter( "businessUnit", businessUnit );
-        query.setParameter( "serialNumber", serialNumber );
-        
-        RiTransact result = (RiTransact) query.uniqueResult();
-        if(isNull(result)){
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.addEntity(RiTransact.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("serialNumber", serialNumber);
+
+        RiTransact result = (RiTransact)query.uniqueResult();
+        if(isNull(result)) {
             return true; // if we do not find anything, means serial number is valid
-        }
-        else{
-            if(result.getAction().equals("A")){
+        } else {
+            if(result.getAction().equals("A")) {
                 return true;
-            }
-            else{
+            } else {
                 return false;
             }
         }
     }
-    
+
     public RiTransact getRiTransact(Session session, long riTransactPk) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
@@ -136,11 +134,11 @@ public class RiTransactDAO extends BaseDAO{
         }
         return tlist.get(0);
     }
-    
+
     @Transactional
     public RiTransact getLastRiTransact(List<String> buList, List<String> partList, String serialNum) {
-        StringBuilder sb = new StringBuilder( 256 );
-        
+        StringBuilder sb = new StringBuilder(256);
+
         sb.append("SELECT * \n");
         sb.append("FROM RI_TRANSACT \n");
         sb.append("WHERE BUSINESS_UNIT IN ( :buList ) \n");
@@ -148,33 +146,33 @@ public class RiTransactDAO extends BaseDAO{
         sb.append("AND BEGINNING_SN = :serialNum \n");
         sb.append("AND R_STATUS = 'A' \n");
         sb.append("ORDER BY DATE_TRANSACT DESC \n");
-        
+
         Session session = sessionFactory.getCurrentSession();
-        
-        NativeQuery query = session.createNativeQuery( sb.toString() );
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(RiTransact.class);
 
-        query.setParameterList( "buList", buList );
-        query.setParameterList( "partList", partList );
-        query.setParameter( "serialNum", serialNum );
-        
+        query.setParameterList("buList", buList);
+        query.setParameterList("partList", partList);
+        query.setParameter("serialNum", serialNum);
+
         List<RiTransact> qlist = query.list();
         RiTransact response = null;
-        if ( qlist != null && qlist.size() > 0 ) {
+        if(qlist != null && qlist.size() > 0) {
             // most recent record
-            response = qlist.get( 0 );
-        } 
+            response = qlist.get(0);
+        }
         return response;
 
     }
-    
+
     @Transactional
     public RiTransact saveRiTransact(RiTransact riTransact) {
         Session session = sessionFactory.getCurrentSession();
-        
+
         return saveRiTransact(session, riTransact);
     }
-    
+
     public RiTransact saveRiTransact(Session session, RiTransact riTransact) {
         boolean isNew = false;
         if(riTransact.getRiTransactSn() == 0) {
@@ -188,16 +186,46 @@ public class RiTransactDAO extends BaseDAO{
             rev++;
             riTransact.setRevision(rev);
         }
-        if (isNew) {
+        if(isNew) {
             session.save(riTransact);
         } else {
             session.update(riTransact);
         }
-        
+
         RiTransactHist hist = new RiTransactHist();
         PropertyHelper.copyProperties(riTransact, hist, PropertyHelper.getNullPropertyNames(riTransact));
         session.save(hist);
-        
+
         return riTransact;
+    }
+
+    public int deleteRiRecordTransacts(Session session, String receiverNum, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("DELETE FROM RI_TRANSACT \n");
+        sql.append("WHERE RECEIVER_NUM = :rn \n");
+        sql.append("AND BUSINESS_UNIT = :bu ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("rn", receiverNum);
+        query.setParameter("bu", businessUnit);
+
+        int cnt = query.executeUpdate();
+
+        return cnt;
+    }
+
+    public int deleteRiRecordTransactHists(Session session, String receiverNum, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("DELETE FROM RI_TRANSACT_HIST \n");
+        sql.append("WHERE RECEIVER_NUM = :rn \n");
+        sql.append("AND BUSINESS_UNIT = :bu ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("rn", receiverNum);
+        query.setParameter("bu", businessUnit);
+
+        int cnt = query.executeUpdate();
+
+        return cnt;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9F50BD47E9FA85ADC868C82C04925ABAF9CB2192D71000BF940D314DE9FE48FB
+// LINT_TAG 947D498C3A4F30647D9D34141001711380A49A24B637E971AE8BE26F370D0A89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,9 @@ import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageResponse;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -42,6 +45,9 @@ import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import java.io.IOException;
+import java.security.InvalidParameterException;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
@@ -515,6 +521,31 @@ public class ReceivingInspectionCodeMaintenanceService {
         RiCriteriaUsageListResponseDTO response = new RiCriteriaUsageListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response = riCriteriaDAO.getRiCriteriaUsage(businessUnitList, req.getCritCode(), req.getCritSn());
+        return response;
+    }
+    
+    public RiGetDefaultCritResponseDTO getDefaultCriteria(RiGetDefaultCritRequestDTO req) {
+        RiGetDefaultCritResponseDTO response = new RiGetDefaultCritResponseDTO();
+        response.setCriteria(riCriteriaDAO.getRiCriteria(req.getCritSn(), req.getParentBu()));
+        return response;
+    }
+    
+    public RiGetDefaultCritResponseDTO updateDefaultCriteria(RiUpdateDefaultCritRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
+        RiGetDefaultCritResponseDTO response = new RiGetDefaultCritResponseDTO();
+        RiCriteria riCriteria = req.getCritRecord();
+                     
+        if(!isNull(riCriteria.getIsInstTextRevised()) && riCriteria.getIsInstTextRevised().equals("T")){
+            long instMtsn = memoService.saveMemoHtml("RI", riCriteria.getBusinessUnit(), riCriteria.getInstText(), riCriteria.getInstMtsn());
+            riCriteria.setInstMtsn(instMtsn);
+        }
+        
+        riCriteria.setCritDate(dateUtils.getCurrentDBDate());
+        riCriteria.setWhoModified(userInfo.getLoginId());
+       
+        riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
+        
+        riCriteria.setIsInstTextRevised("F");      
+        
         return response;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 8ED99EE9E92FCF1B7BFC87A8C1921473442B4DC6BCB6D758D1C8572283620A1E
+// LINT_TAG E26609868841FB621EAD55D9398FF593FA7496FC4DEFE529BF3B203354C3108A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -561,7 +561,7 @@ public class SourceInspectionService {
 
         // load existing ri criteria
         response.setLotQty(request.getLotQty());
-        List<RiSrcResult> riResultList = riResultDAO.getRiResultList(request.getBusinessUnit(), request.getRisn());
+        List<RiSrcResult> riResultList = riResultDAO.getRiSrcResultList(request.getBusinessUnit(), request.getRisn());
         response.setRisn(request.getRisn());
         List<SourceInspectionCriteriaDTO> siCriteriaDTOList = transformIpResults(riResultList, riSetup, response);
         response.setSiCriteriaDTO(siCriteriaDTOList);
@@ -1254,7 +1254,7 @@ public class SourceInspectionService {
         if (serial != null && serial != "") {
             riNumResult.setSerialNum(serial);
         }
-        receivingDAO.saveRiNumResult(riNumResult);
+        riResultDAO.saveRiNumResult(riNumResult);
         return riNumResult;
     }
 
@@ -1862,7 +1862,7 @@ public class SourceInspectionService {
                         ipr.setSerialNum(inspectionSaveCritDTO.getSerialNumber());
                         ipr.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
                         ipr.setDateModified(currentDBDate);
-                        receivingDAO.saveRiNumResult(ipr);
+                        riResultDAO.saveRiNumResult(ipr);
                     }
                 } else {
                     RiNumResult riNumResult;
@@ -1887,7 +1887,7 @@ public class SourceInspectionService {
                     riNumResult.setRStatus("A");
                     riNumResult.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
                     riNumResult.setDateModified(currentDBDate);
-                    long numResultSn = receivingDAO.saveRiNumResult(riNumResult);
+                    long numResultSn = riResultDAO.saveRiNumResult(riNumResult);
                     inspectionSaveCritDTO.setNumResultSn(numResultSn);
                 }
             }
