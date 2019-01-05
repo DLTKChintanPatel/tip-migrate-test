@@ -115,18 +115,16 @@
 	<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 	<div class="row has-feedback">
 		<div class="row" style="margin-bottom: 5px;">
-			<div class="col-sm-7">
+			<div class="col-sm-12">
 				<input id="{{vm.element.id}}+'input1'" type="number" placeholder="{{vm.lang.DATA}}" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.measure" ng-attr-title="{{vm.element.measure}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
 			</div>
-			<div class="col-sm-2">
+		</div>
+		<div class="row" style="margin-bottom: 5px;">
+			<div class="col-sm-12">
 				<span>
 					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startSessionEvent(vm.element)">
 						{{vm.lang.START}}
 					</button>
-				</span>			
-			</div>
-			<div class="col-sm-2">
-				<span>
 					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly || (vm.element.currentSessionSn === undefined || vm.element.currentSessionSn === undefined)" ng-click="vm.element.submitDataEvent(vm.element)">
 						{{vm.lang.SUBMIT}}
 					</button>

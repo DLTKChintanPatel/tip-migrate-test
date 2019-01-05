@@ -1,4 +1,4 @@
-// LINT_TAG 6DFC79D0313AB62FA7D70FD1BFA3EECBCFE7AFD6A0F501D2914D5DC1933F7901
+// LINT_TAG B7AE0E77F0AC696C5A67A7775E64F70717B03A9C7EDFA330DD6B2E6A2EC14C40
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -20,15 +20,6 @@ class CorrectiveActionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.correctiveactionservice = correctiveactionservice;
         this.vari = this.dataService.returnLanguage();
-        let caData = this.dataService.getCaData();
-        if(caData) {
-            this.formatDatesUX(caData);
-            this.domain.setCaData(caData);
-            this.domain.setReadyToUpdateHeader(true);
-        } else {
-            this.domain.setReadyToUpdateHeader(false);
-        }
-        this.dataService.setCaData(null);
         this.getPwadmin();
         this.setReassignButton();
 
@@ -843,10 +834,9 @@ class CorrectiveActionController extends ComponentController {
     }
 
     returnToParent() {
-        let destination = this.dataService.getCaReturnState();
+        let destination = this.domain.getCaReturnState();
         if(destination) {
-            this.dataService.setCaData(null);
-            this.dataService.setCaReturnState(null);
+            this.domain.setCaReturnState(null);
             this.dataService.setCaReturning(true);
             this.$state.go(destination);
         }

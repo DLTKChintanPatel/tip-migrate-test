@@ -84,7 +84,7 @@
             <div class="row" style="margin-top: 5px;">
                 <div class="col-sm-12">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-primary" ng-click="vm.createCa()" ng-disabled="vm.domain.caPwadmin.allowDocumentCreation != 'T' || !vm.domain.currentSelectedRecord || (Object.keys(vm.domain.currentSelectedRecord).length === 0 && vm.domain.currentSelectedRecord.constructor === Object)">{{vm.vari[0].CREATE_CA}}</i></button>
+                        <button class="btn btn-md btn-primary" ng-click="vm.createCa()" ng-disabled="vm.domain.caPwadmin.allowDocumentCreation != 'T' || !vm.domain.sessionAvailable">{{vm.vari[0].CREATE_CA}}</button>
                     </div>
                 </div>
             </div>

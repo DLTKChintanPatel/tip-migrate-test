@@ -1,4 +1,4 @@
-// LINT_TAG D08803B9C129DDCD0C7A87071FF542E95D486D361C5A850A7D42FA8D18FA7700
+// LINT_TAG AF9243E4C7668E12ACFBA56CAD7895700D1B07613BE07A7DDBC96B8D06713F43
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -25,8 +25,6 @@ class DataService {
         this.childIndex = 0;
         this.woListState = {};
         this.ncData = {};
-        this.caData = {};
-        this.caReturnState = null;
         this.caReturning = false;
         this.hasLangObj = false;
 
@@ -177,22 +175,6 @@ class DataService {
 
     getWoListState() {
         return this.woListState;
-    }
-
-    setCaData(caData) {
-        this.caData = caData;
-    }
-
-    getCaData() {
-        return this.caData;
-    }
-
-    setCaReturnState(caReturnState) {
-        this.caReturnState = caReturnState;
-    }
-
-    getCaReturnState() {
-        return this.caReturnState;
     }
 
     setCaReturning(caReturning) {
@@ -1960,7 +1942,7 @@ class DataService {
         return this.doPut('ca/getCaTypes', params);
     }
 
-    saveCaDiscirncy(params) {
+    saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
     }
 
@@ -5406,6 +5388,14 @@ class DataService {
 
     riReverseRiRecord(params) {
         return this.doPut('ri/reverseRiRecord', params);
+    }
+
+    getRiDefaultCriteria(params) {
+        return this.doPut('ri/getDefaultCriteria', params);
+    }
+
+    updateRiDefaultCriteriaRecord(params) {
+        return this.doPut('ri/updateRiDefaultCriteria', params);
     }
 
     static factory($q, $http, restService) {

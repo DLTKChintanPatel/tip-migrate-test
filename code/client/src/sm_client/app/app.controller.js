@@ -1,4 +1,4 @@
-// LINT_TAG C3D2A5D514A84FCA8CA226EA8EA8B53DFD6BFFAB8C58BDA57B4C049A21A9CFB
+// LINT_TAG 46CBC7A5E39B9A59279320430720C362B8FC47A884AF3B95098E7AE83245BBFC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1886,6 +1886,12 @@ class AppController extends ComponentController {
                                 "name": lang.MAINTAIN_LOCATION_BY_INSPECTION,
                                 "url": "app.rimaintainlocbyinspection.rimaintainlocbyinspectionquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmLocationField2 ? this.userData.menuAccessMap.RIfrmLocationField2.accessType : "N"
+                            },
+                            {
+                                "isVisible": this.userData.restrictSupplier? this.userCanViewPage('PSfrmRiPoLineItem3') : this.userCanViewPage('RIfrmRiPoLineItem2'),
+                                "name":lang.PURCHASING_DETAIL,
+                                "url": "app.suppliermanagement.purchasingdetail.querybuild",
+                                "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmRiPoLineItem3 ? this.userData.menuAccessMap.PSfrmRiPoLineItem3.accessType : "N") : (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
                             }
                         ]
                     },
@@ -1944,6 +1950,12 @@ class AppController extends ComponentController {
                                 "name": lang.SPECIFIC_CRITERIA,
                                 "url": "app.rispecificcriteria.rispecificcriteriaquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRICriteria70 ? this.userData.menuAccessMap.RIfrmRICriteria70.accessType : "N"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRiDefaultCriteria70'),
+                                "name": lang.DEFAULT_CRITERIA,
+                                "url": "app.ridefaultcriteria",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiDefaultCriteria70 ? this.userData.menuAccessMap.RIfrmRiDefaultCriteria70.accessType : "N"
                             },
                             {
                                 "isVisible": this.userCanViewPage('RIfrmGClauseCode92'),
