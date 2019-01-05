@@ -1,4 +1,4 @@
-// LINT_TAG 9E12665B74CDBF792952BF29A614B19918F9776B6BA20E74705420308A4D5114
+// LINT_TAG F53587F2F8387B67AEDA89203F3D334AB0E561D843F94E4609D8D0C3973785BB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -66,6 +66,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Query;
 import org.hibernate.StatelessSession;
+import org.hibernate.query.NativeQuery;
+import static org.javacc.parser.JavaCCGlobals.fileName;
 
 /**
  *
@@ -73,7 +75,6 @@ import org.hibernate.StatelessSession;
  */
 
 @Repository(value = "AttachmentsDAO")
-@Transactional
 public class AttachmentsDAO extends BaseDAO {
 
     @Autowired
@@ -144,6 +145,7 @@ public class AttachmentsDAO extends BaseDAO {
 
     // List should not include the actual attachment itself, that could be 
     //  very large (mutiple mb each)
+    @Transactional
     public List<AttachmentResponseDTO> getAttachmentList(AttachmentRequestDTO aRequest) throws SQLException {
         if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
             throw new IllegalArgumentException("Attachments are not supported for this module type :"+ aRequest.getModuleType());
@@ -198,6 +200,7 @@ public class AttachmentsDAO extends BaseDAO {
         return responseList;
     }
 
+    @Transactional
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
@@ -256,6 +259,7 @@ public class AttachmentsDAO extends BaseDAO {
         return responseDTO;
     }
     
+    @Transactional
     public List<DMTemplateDTO> listDMTemplates(List<String> businessUnits, ListDMTemplatesRequestDTO req) {
         StringBuilder sql = new StringBuilder(1000);
         sql.append("SELECT d.DMSN, ");
@@ -381,6 +385,7 @@ public class AttachmentsDAO extends BaseDAO {
         return response;
     }
     
+    @Transactional
     public AttachmentResponseDTO getDMAttachment(
             DMAttachmentRequestDTO aRequest) throws SQLException {
         StringBuilder sql = new StringBuilder(1000);
@@ -445,6 +450,7 @@ public class AttachmentsDAO extends BaseDAO {
         return getDMDocumentFileByRev(dmsn, "", businessUnit);
     }
     
+    @Transactional
     public AttachmentResponseDTO getDMDocumentFileByRev(long dmsn, String docRev, String businessUnit) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         
@@ -493,6 +499,7 @@ public class AttachmentsDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest, long anAttachGrp) throws SQLException {
         AttachmentResponseDTO responseDTO;
         if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
@@ -597,6 +604,7 @@ public class AttachmentsDAO extends BaseDAO {
         return responseDTO;
     }
 
+    @Transactional
     private AttachmentResponseDTO modifyAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, long attachGrp) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
@@ -650,6 +658,7 @@ public class AttachmentsDAO extends BaseDAO {
         return responseDTO;
     }
 
+    @Transactional
     private AttachmentResponseDTO insertAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, long attachGrp) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         sql.append("INSERT INTO ");
@@ -690,6 +699,7 @@ public class AttachmentsDAO extends BaseDAO {
         return responseDTO;
     }
 
+    @Transactional
     private AttachmentResponseDTO deleteAttachment(AttachmentUpdateRequestDTO aRequest, String relTableName, long attachGrp) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         sql.append("UPDATE ");
@@ -720,6 +730,7 @@ public class AttachmentsDAO extends BaseDAO {
         return responseDTO;
     }
     
+    @Transactional
     public boolean insertEmailAttachment(long messageId, byte[] attachment, String fileName, String businessUnit){
         boolean success = false;
         ZNextId zNextIdEmailAttach = null;
@@ -744,6 +755,7 @@ public class AttachmentsDAO extends BaseDAO {
         return success;
     }
     
+    @Transactional
     public long copyAttachmentGroup(String srcModule, long srcAttachmentGrp, String srcBusinessUnit, String dstModule, String dstBusinessUnit) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         return copyAttachmentGroup(session, srcModule, srcAttachmentGrp, srcBusinessUnit, dstModule, dstBusinessUnit);
@@ -827,5 +839,57 @@ public class AttachmentsDAO extends BaseDAO {
             session.save(newGrp);
         }
         return newAtGrp;
+    }
+    
+    public int deleteHardAttachments(Session session, String moduleType, long attachGrp, String businessUnit) {
+        if(!isSupportedAttachmentModuleType(moduleType)) {
+            return 0;
+        }
+        String grpTableName = moduleType + "_GRP_TO_ATTACH";
+        String critTableName = moduleType + "_CRIT_ATTACH";
+        String grpPkFieldName = moduleType + "_GRP_TO_ATTACH_PK";
+
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("SELECT AT_SN, AT_REV, ").append(grpPkFieldName).append(" \n");
+        sql.append("FROM ").append(grpTableName).append(" \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND ATTACHMENT_GRP = :ag ");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("busUnit", businessUnit);
+        query.setParameter("ag", attachGrp);
+        List<Object[]> attachments = query.list();
+        
+        String sqlBase = "DELETE FROM " + critTableName + " WHERE BUSINESS_UNIT = :busUnit AND AT_SN = :atsn AND AT_REV = :atrev";
+        logger.debug(sqlBase);
+        NativeQuery query2 = session.createNativeQuery(sqlBase);
+        query2.setParameter("busUnit", businessUnit);
+        
+        String sqlRun = "DELETE FROM " + grpTableName + " WHERE " + grpPkFieldName + " = :gpk";
+        logger.debug(sqlRun);
+        NativeQuery query3 = session.createNativeQuery(sqlRun);
+        
+        int cnt = 0;
+        if(attachments != null) {
+            for(Object[] item : attachments) {
+                Long at_sn = ((BigDecimal) item[0]).longValue();
+                Long at_rev = ((BigDecimal) item[1]).longValue();
+                Long grpPk = ((BigDecimal) item[2]).longValue();
+                
+                query2.setParameter("atsn", at_sn);
+                query2.setParameter("atrev", at_rev);
+                
+                cnt = query2.executeUpdate();
+                logger.debug(cnt + critTableName + " record removed: " + at_sn + ", " + at_rev);
+                
+                query3.setParameter("gpk", grpPk);
+                cnt = query3.executeUpdate();
+                logger.debug(cnt + grpTableName + " record removed: " + grpPk);
+            }
+            
+            cnt = attachments.size();
+        }
+        
+        return cnt;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 3987C96E7DB55B0AF181C9792037C0518EC14F665CC072A1425DFDD00D92704D
+// LINT_TAG D2D6934EAC1F5905165D70110A6101F899DA1F713A705FFEA9F7B64C24BBF6BA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4155,13 +4155,18 @@ public class ReceivingInspectionService {
 
             long revision = 0;
             long lastResultMtsn = 0;
+            long lastAttachGrp = 0;
             for(RiRecordAudit audit : auditList) {
                 Long curResultMtsn = audit.getLotResultMtsn();
-
+                long curAttachGrp = audit.getAttachmentGrp();
+                
                 if("W".equals(audit.getInspStatus())) {
                     revision = audit.getRevision();
                     if(curResultMtsn != null && curResultMtsn == lastResultMtsn) {
                         lastResultMtsn = 0;
+                    }
+                    if(curAttachGrp == lastAttachGrp) {
+                        lastAttachGrp = 0;
                     }
                     break;
                 }
@@ -4180,8 +4185,18 @@ public class ReceivingInspectionService {
                     logger.debug(cnt + " records hard deleted from RiMemoText");
                     lastResultMtsn = 0;
                 }
-
-                // future TODO: deal with removing attachments
+                // removing attachments
+                if(curAttachGrp != 0) {
+                    if(curAttachGrp != lastAttachGrp && lastAttachGrp > 0) {
+                        cnt = attachmentsDAO.deleteHardAttachments(session, "RI", lastAttachGrp, riRecord.getBusinessUnit());
+                        logger.debug(cnt + " attachments hard deleted");
+                    }
+                    lastAttachGrp = curAttachGrp;
+                } else if(lastAttachGrp > 0) {
+                    cnt = attachmentsDAO.deleteHardAttachments(session, "RI", lastAttachGrp, riRecord.getBusinessUnit());
+                    logger.debug(cnt + " attachments hard deleted");
+                    lastAttachGrp = 0;
+                }
                 // actual audit hard delete
                 session.delete(audit);
             }
@@ -4189,6 +4204,10 @@ public class ReceivingInspectionService {
                 // have a non-matching mtsn, remove last
                 cnt = memosDAO.deleteHardMemo(session, "RI", riRecord.getBusinessUnit(), lastResultMtsn);
                 logger.debug(cnt + " records hard deleted from RiMemoText");
+            }
+            if(lastAttachGrp > 0) {
+                cnt = attachmentsDAO.deleteHardAttachments(session, "RI", lastAttachGrp, riRecord.getBusinessUnit());
+                logger.debug(cnt + " attachments hard deleted");
             }
             //
             /* reset if needed: LOT_RESULT_MTSN PURCH_DETAIL_VIEWED
@@ -4200,6 +4219,7 @@ public class ReceivingInspectionService {
             riRecord.setAttachmentGrp(0L);
             riRecord.setPurchDetailViewed("F");
             riRecord.setHasInspectorAttach("F");
+            riRecord.setWhoModified(userInfo.getLoginId());
             receivingDAO.saveRiRecord(session, riRecord);
 
         } else {
