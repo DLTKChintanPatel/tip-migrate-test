@@ -1,4 +1,4 @@
-// LINT_TAG AF9243E4C7668E12ACFBA56CAD7895700D1B07613BE07A7DDBC96B8D06713F43
+// LINT_TAG 58EF3A16216A070BA80DE4056DEFA6AF25C01B2CB6BE1A5E6DFB02BACA6C112F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5396,6 +5396,18 @@ class DataService {
 
     updateRiDefaultCriteriaRecord(params) {
         return this.doPut('ri/updateRiDefaultCriteria', params);
+    }
+
+    riAddCriteriaRow(params) {
+        return this.doPut('ri/addCriteriaRow', params);
+    }
+    
+    riAddRemainingCriteriaRows(params) {
+        return this.doPut('ri/addRemainingCriteriaRows', params);
+    }
+
+    riDeleteCriteriaRow(params) {
+        return this.doPut('ri/deleteCriteriaRow', params);
     }
 
     static factory($q, $http, restService) {
