@@ -1,4 +1,4 @@
-// LINT_TAG 58EF3A16216A070BA80DE4056DEFA6AF25C01B2CB6BE1A5E6DFB02BACA6C112F
+// LINT_TAG 2B2CE8EADCD9943DBF0633B7F11A1F2EEA321AE76C24F4C55005AFDFC2EF260D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5376,6 +5376,46 @@ class DataService {
 
     saveUpdateTmPersonnelClass(params) {
         return this.doPut('cm/updateSavePersonnelClass', params);
+    }
+
+    getTmPersonnelTypeList(params) {
+        return this.doPut('cm/getPersonnelTypeList', params);
+    }
+
+    saveUpdateTmPersonnelType(params) {
+        return this.doPut('cm/updateSavePersonnelType', params);
+    }
+
+    getTmSkillClassificationList(params) {
+        return this.doPut('cm/getSkillClassificationList', params);
+    }
+
+    saveUpdateTmSkillClassification(params) {
+        return this.doPut('cm/updateSaveSkillClassification', params);
+    }
+
+    getTmTrainingMethodList(params) {
+        return this.doPut('cm/getTrainingMethodList', params);
+    }
+
+    saveUpdateTmTrainingMethod(params) {
+        return this.doPut('cm/updateSaveTrainingMethod', params);
+    }
+
+    getTmSurveyFollowUpFreqList(params) {
+        return this.doPut('cm/getSurveyFollowUpList', params);
+    }
+
+    saveUpdateTmSurveyFollowUpFreq(params) {
+        return this.doPut('cm/updateSaveSurveyFollowUp', params);
+    }
+
+    getTmRoomSetupList(params) {
+        return this.doPut('cm/getRoomSetupList', params);
+    }
+
+    saveUpdateTmRoomSetup(params) {
+        return this.doPut('cm/updateSaveRoomSetup', params);
     }
 
     riGetPurchasingDetail(params) {

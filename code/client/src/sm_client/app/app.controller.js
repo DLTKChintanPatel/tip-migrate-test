@@ -1,4 +1,4 @@
-// LINT_TAG 46CBC7A5E39B9A59279320430720C362B8FC47A884AF3B95098E7AE83245BBFC
+// LINT_TAG 20C5BD0066BAF824B1B2B39E03F41B07C6A0A0F42CE96E49E4124A526EEAC750
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2283,6 +2283,36 @@ class AppController extends ComponentController {
                                         "name": lang.PERSONNEL_CLASS,
                                         "url": "app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery",
                                         "accessType": this.userData.menuAccessMap["TMfrmTMPersonnelClass575"] ? this.userData.menuAccessMap["TMfrmTMPersonnelClass575"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMPersonnelType575'),
+                                        "name": lang.PERSONNEL_TYPE,
+                                        "url": "app.trainingmanagement.tmpersonneltype.tmpersonneltypequery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMPersonnelType575"] ? this.userData.menuAccessMap["TMfrmTMPersonnelType575"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMSkillLevelByEmpRpt573'),
+                                        "name": lang.SKILL_CLASSIFICATION,
+                                        "url": "app.trainingmanagement.tmskillclassification.tmskillclassificationquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMSkillLevelByEmpRpt573"] ? this.userData.menuAccessMap["TMfrmTMSkillLevelByEmpRpt573"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMTrainingMethod575'),
+                                        "name": lang.TRAINING_METHOD,
+                                        "url": "app.trainingmanagement.tmtrainingmethod.tmtrainingmethodquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMTrainingMethod575"] ? this.userData.menuAccessMap["TMfrmTMTrainingMethod575"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMSurveyFrequency575'),
+                                        "name": lang.SURVEY_FOLLOWUP_FREQUENCY,
+                                        "url": "app.trainingmanagement.tmsurveyfollowupfreq.tmsurveyfollowupfreqquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMSurveyFrequency575"] ? this.userData.menuAccessMap["TMfrmTMSurveyFrequency575"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMRoomSetup575'),
+                                        "name": lang.TRAINING_ROOM_SETUP,
+                                        "url": "app.trainingmanagement.tmroomsetup.tmroomsetupquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMRoomSetup575"] ? this.userData.menuAccessMap["TMfrmTMRoomSetup575"].accessType : "N"
                                     },
                                 ]
                             }
