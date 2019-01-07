@@ -23,6 +23,7 @@ public class DmApprRequestDTO extends BaseRequestDTO {
     private String approvalStatus;
     private String businessUnit;
     private boolean isNew;
+    private String groupId;
 
     public long getDmApprPk() {
         return dmApprPk;
@@ -103,5 +104,13 @@ public class DmApprRequestDTO extends BaseRequestDTO {
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }   
+
+    public String getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(String groupId) {
+        this.groupId = groupId;
+    }
     
 }
