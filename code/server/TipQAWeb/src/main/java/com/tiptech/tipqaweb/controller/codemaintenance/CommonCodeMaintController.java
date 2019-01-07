@@ -181,6 +181,7 @@ import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritHistResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritHistResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCommToCritResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommToCritResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCustTransResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCustTransResponseListDTO;
@@ -2547,4 +2548,19 @@ public class CommonCodeMaintController {
         }
         return response;
 
+}
+    @RequestMapping(value = "/cm/deleteGtCommToCrit", method = RequestMethod.PUT)
+    public GtCommToCritResponseDTO deleteGtCommToCrit(@RequestBody GtCommToCritRequestDTO req) {
+         GtCommToCritResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteGtCommToCrit(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCommToCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    } 
+    
 }

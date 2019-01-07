@@ -3597,5 +3597,19 @@ public class CommonCodeMaintService {
         return response;
 
     }
+    
+    public GtCommToCritResponseDTO deleteGtCommToCrit(GtCommToCritRequestDTO req) {
+         GtCommToCritResponseDTO response = new GtCommToCritResponseDTO();
+         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+         GtCommToCrit gtCommToCrit= null;
+         gtCommToCrit =gtCommToCritDAO.getCommonRelation(req.getCritCode(), req.getCommRefNum(), businessUnit);
+         if (gtCommToCrit == null) {
+            response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
+        }
+        gtCommToCritDAO.deleteCommonCalibration(gtCommToCrit);
+        PropertyHelper.copyProperties(req, response);
+        return response;
+         
+     }
        
 }
