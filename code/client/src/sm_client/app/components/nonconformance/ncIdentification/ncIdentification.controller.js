@@ -1,4 +1,4 @@
-// LINT_TAG 27190766C90DC17F87CA52D0649246F99685CE54E2E2A29D836E8A0F9A2273D3
+// LINT_TAG CF2A63ACDA28962B76D095382FE296B19095D28B2F59E6C4E637481D5558E631
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -203,17 +203,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncData = this.domain.getNcData();
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.ncRecord = this.ncData.ncRecord;
-                        this.ncHoldRel = this.ncData.ncHoldRel;
-                        if(this.ncHoldRel == null  || this.ncHoldRel.isOnHold == 'F'){
-                            if(this.ncHoldRel == null ){
-                                this.ncHoldRel = {};
-                            }
-                            this.ncHoldRel.whoModified = "";
-                            this.ncHoldRel.dateModified = null;
-                            this.ncHoldRel.isOnHold == 'F'
-                        }else{
-                            this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.dateToFrmtDateDetailed(this.ncHoldRel.dateModified) : null;
-                        }
+                        this.setHoldRelData();
                         //super.setHeaderInfo( this.ncRecord, this.parentScope );
                         // let row = {
                         //     "ncSupplier":    this.ncRecord.ncSupplier,
@@ -248,6 +238,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncData = this.domain.getNcData();
             this.ncsn = this.ncData.ncsn;
             this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+            this.setHoldRelData();
             this.initUISortingOptions();
             this.loadNcIdentificationData();
             this.serialsAlreadyAssigned = false;
@@ -282,6 +273,20 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.modLinkTransactSn = 0;
                 this.ncRecord.modLinkSn = this.dataService.tempNcData.ncRecord.ncsn;
             }
+        }
+    }
+
+    setHoldRelData() {
+        this.ncHoldRel = this.ncData.ncHoldRel;
+        if (this.ncHoldRel == null || this.ncHoldRel.isOnHold == 'F') {
+            if (this.ncHoldRel == null) {
+                this.ncHoldRel = {};
+            }
+            this.ncHoldRel.whoModified = "";
+            this.ncHoldRel.dateModified = null;
+            this.ncHoldRel.isOnHold == 'F'
+        } else {
+            this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.dateToFrmtDateDetailed(this.ncHoldRel.dateModified) : null;
         }
     }
 
@@ -1338,7 +1343,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
             }
-            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.ncHoldRel && this.ncHoldRel.isOnHold == 'T')) {
+            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
                 this.setScreenViewOnly();
             }
         }
@@ -4834,7 +4839,7 @@ class NcIdentificationController extends NonconformanceController {
         ncHoldRelParams.businessUnit = this.userData.businessUnit;
         this.dataService.getCurrentDBTime().then( result => {
             let currentDate = new Date( result.data.currentDate );
-            ncHoldRelParams.dateModified = this.dateToFrmtDate(currentDate);
+            ncHoldRelParams.dateModified = this.dateToFrmtDateDetailed(currentDate);
             this.holdOrrelNc(ncHoldRelParams);
             angular.element( '#warningMessYesNoNcHoldWarning' ).modal( 'hide' );
         } );
@@ -4853,7 +4858,7 @@ class NcIdentificationController extends NonconformanceController {
         ncHoldRelParams.businessUnit = this.userData.businessUnit;
         this.dataService.getCurrentDBTime().then( result => {
             let currentDate = new Date( result.data.currentDate );
-            ncHoldRelParams.dateModified = this.dateToFrmtDate(currentDate);
+            ncHoldRelParams.dateModified = this.dateToFrmtDateDetailed(currentDate);
             this.holdOrrelNc(ncHoldRelParams);
             angular.element( '#warningMessYesNoReleaseNcHoldWarning' ).modal( 'hide' );
         } );

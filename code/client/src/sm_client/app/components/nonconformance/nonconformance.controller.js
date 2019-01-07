@@ -1,4 +1,4 @@
-// LINT_TAG 4A7819F19D64834A6BCB0B0AF745AF81D23BFCA8629DA08B154FDB6A87D45C96
+// LINT_TAG 7C4532A039BE6E05C1AE52F6DF22AC20C815DAC8E792599BD6B634686373CA1C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -121,7 +121,12 @@ class NonconformanceController extends ComponentController {
     }
 
     setReassignButton () {
-        this.domain.setReassignEnabled( this.domain.userHasEditAccess && this.Scope.name.indexOf( 'nclist' ) == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false && this.domain.getSelectedListRow().ncStatus != 'CLS' );
+        this.domain.setReassignEnabled( 
+            this.domain.userHasEditAccess && 
+            this.Scope.name.indexOf( 'nclist' ) == -1 && 
+            this.domain.getSelectedListRow() && 
+            this.domain.getSelectedListRow().isNcViewOnly == false && 
+            this.domain.getSelectedListRow().ncStatus != 'CLS' );
     }
 
     getPwadmin () {
@@ -163,7 +168,9 @@ class NonconformanceController extends ComponentController {
     getNc ( row ) {
         if ( row ) {
             if ( !row.isNcViewOnly ) {
-                row.isNcViewOnly = ( !this.domain.userHasEditAccess || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ? true : false;
+                row.isNcViewOnly = ( 
+                    !this.domain.userHasEditAccess || 
+                    !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ? true : false;
                 // ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
             }
             let request = {
@@ -358,7 +365,7 @@ class NonconformanceController extends ComponentController {
 
     allowReverse () {
         let row = this.domain.getSelectedListRow();
-        if ( !row ) {
+        if ( !row || this.domain.isNCOnHold()) {
             return false;
         }
         if ( row.ncStatus === 'NEW' || row.ncStatus === 'VD' ) {
@@ -398,11 +405,11 @@ class NonconformanceController extends ComponentController {
     }
 
     allowSubscription () {
-        return this.ncSubscriptionNcsn && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
+        return !this.domain.isNCOnHold() && this.ncSubscriptionNcsn && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
     }
 
     allowModifyKeyData () {
-        return this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.ncData && this.domain.ncData.seralized);
+        return !this.domain.isNCOnHold() && this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.ncData && this.domain.ncData.seralized);
     }
 
     checkCurrentPage ( pageName ) {

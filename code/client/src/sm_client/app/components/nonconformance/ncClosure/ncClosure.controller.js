@@ -1,4 +1,4 @@
-// LINT_TAG A3A111DBE85C5B17263D372077EB05A21D4ED421A9DCAEEA28D4368C7D5A0BBB
+// LINT_TAG CF470BA9C01F4D47462C5B5D1FAF1D8BDA443B076ED41F4339460B46228D0850
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -854,7 +854,9 @@ class ncClosureController extends NonconformanceController {
                     this.enableDisableFields();
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 }
-    
+				if (!this.getIsStatusViewOnly() && (this.domain.isNCOnHold())) {
+					this.setScreenViewOnly();
+				}
                 // this.updateViews();
                 this.drawAsterisks();
             } );

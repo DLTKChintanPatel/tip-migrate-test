@@ -1,4 +1,4 @@
-// LINT_TAG 1ACFDFC3801E17A2C4EFCAE2C7F98B95D8E2BC86AAA814F2BBF783DF97D21B8F
+// LINT_TAG 803344B433F311A3ACF725557CD0F038D993FD45817FF63FA29CB7C2C71A39
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2093,7 +2093,7 @@ class ncDispositionController extends NonconformanceController {
                     }
                 }
             }
-            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))) {
+			if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold()) ) {
                 this.setScreenViewOnly();
             } else {
                 this.setIsStatusViewOnly(false);
