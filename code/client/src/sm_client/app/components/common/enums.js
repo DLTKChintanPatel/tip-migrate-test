@@ -1,4 +1,4 @@
-// LINT_TAG 3B41BF7144ACCCDCA6D470E21F791291EB4D1EEB22CEE1EFE089C3DD954EB63E
+// LINT_TAG CC8C4B2FFB89AFD95F948695B6707C3E744B6A4DC72B1C792ACDC7A627906666
 'use strict';
 
 class Enums {
@@ -618,6 +618,14 @@ class Enums {
           // Manufacturer Code maintenance
           this.MANUFACTURER_LIST_GRID_CONTAINER = "manufacturerCodeMaintenanceGridContainer"
           this.MANUFACTURER_LIST_GENERIC_NAME = "manufacturerCodeMaintenanceGridGenericName"
+
+	//RI CRITERIA CLASSIFICATION
+        this.RI_CRITERIA_CLASSIFICATION_GRID_CONTAINER = 'riCriteriaClassificationGridContainer';
+        this.RI_CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = 'riCriteriaClassificationGridGenericName';
+
+        //RI CRITERIA STATUS
+        this.RI_CRITERIA_STATUS_GRID_CONTAINER = 'riCriteriaStatusGridContainer';
+        this.RI_CRITERIA_STATUS_GRID_GENERIC_NAME = 'riCriteriaStatusGridGenericName';
 
     }
 }
