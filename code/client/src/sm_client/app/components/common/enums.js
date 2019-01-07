@@ -1,4 +1,4 @@
-// LINT_TAG CC8C4B2FFB89AFD95F948695B6707C3E744B6A4DC72B1C792ACDC7A627906666
+// LINT_TAG 63D8DBB392F74E1FB10248A20BBE5EC0FF66CFC88F71D2F9D8CA9E294D3687AC
 'use strict';
 
 class Enums {
@@ -615,6 +615,9 @@ class Enums {
           this.KEYWORD_LIST_GENERIC_NAME = "keywordListGridGenericName";
           this.KEYWORD_LIST_GRID_CONTAINER = "keywordListGridContainer";
 
+          //RI CRITERIA CLASSIFICATION
+          this.RI_CRITERIA_CLASSIFICATION_GRID_CONTAINER = 'riCriteriaClassificationGridContainer';
+          this.RI_CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = 'riCriteriaClassificationGridGenericName';
     }
 }
 
