@@ -1,4 +1,4 @@
-// LINT_TAG 318C1CCBA45EC993301263D2C9C19445B6E3032ED3AC006DDF52C1810360044F
+// LINT_TAG E742902CF80714284708FA9A2CB94C840E2F0D408BD03BF8C1BCF9909CB0BD4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -163,7 +163,7 @@ public class TmCodeMaintDAO extends BaseDAO{
     public GInspSkillClass getSkillClassification (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GInspSkillClass.class);
-        cr.add(Restrictions.eq("personnelClass", value));
+        cr.add(Restrictions.eq("skillClass", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         GInspSkillClass inspSkill = (GInspSkillClass) cr.uniqueResult();   
         return inspSkill;        
