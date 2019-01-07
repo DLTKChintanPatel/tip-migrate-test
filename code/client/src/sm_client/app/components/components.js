@@ -69,6 +69,7 @@ import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riDefaultCriteria/riDefaultCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
+import './riAdministration/riMasterRelation/riMasterRelation';
 import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskCode/dmTaskCode';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
@@ -241,7 +242,7 @@ export default angular.module( 'app.components', [
     'app.gtintransaction',
     'app.assettransaction',
     'app.gtescalation',
-    'app.issuetoupdate'
+    'app.issuetoupdate',
+    'app.rimasterrelation'
 ] )
     .controller( 'ComponentController', ComponentController );
-

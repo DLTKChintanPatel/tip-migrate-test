@@ -1,4 +1,4 @@
-// LINT_TAG 6D0E257D881EADDA3F0F2342092817D493325845FCA38C708000AC71CB7310D9
+// LINT_TAG 3C97AA992DE0CADAA9B645431F169D28848F80BF4C3FA45433D71CCF111C1082
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -564,7 +564,7 @@ class CaClosureController extends CorrectiveActionController {
                 this.caRecord = data.caRecord;
                 this.setScreenViewOnly();
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
-                if(this.dataService.getCaReturnState()) {
+                if(this.domain.getCaReturnState()) {
                     super.returnToParent();
                 }
             }
@@ -767,8 +767,7 @@ class CaClosureController extends CorrectiveActionController {
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
-                    this.dataService.setCaData(null);
-                    this.dataService.setCaReturnState(null);
+                    this.domain.setCaReturnState(null);
                 } else {
                     this.updateMemosTextForLetter();
                 }

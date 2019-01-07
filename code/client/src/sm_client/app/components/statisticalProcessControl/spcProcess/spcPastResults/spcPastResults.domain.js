@@ -1,4 +1,4 @@
-// LINT_TAG D07FA564657CD3EDD72EF2D676C42ED09D56BD2F7D334030D6362F6AE0EE4583
+// LINT_TAG 22706F597DC355C1A1B763A2271564F657FB9D8E30B64A696FF35987ECD648A2
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,7 @@ class SpcPastResultsDomain {
         this.standalone = false;
         this.readOnly = false;
         this.caPwadmin = {};
+        this.sessionAvailable = false;
         this.query = {
             active: true
         }

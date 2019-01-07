@@ -64,6 +64,9 @@ import action from './action/action';
 import findingCode from './findingCode/findingCode';
 import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 import machineCode from './machineCode/machineCode';
+import manufacturer from './manufacturer/manufacturer';
+import riCriteriaClassification from './riCriteriaClassification/riCriteriaClassification';
+import riCriteriaStatus from './riCriteriaStatus/riCriteriaStatus';
 import 'angular-ui-sortable';
 
 
@@ -120,7 +123,10 @@ let codemaintenance = angular.module('app.codemaintenance', [
         action.name,
         findingCode.name,
         partCriticalityCode.name,
-        machineCode.name
+        machineCode.name,
+        manufacturer.name,
+        riCriteriaClassification.name,
+        riCriteriaStatus.name
         //dmTaskCode.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {

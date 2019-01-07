@@ -1,4 +1,4 @@
-// LINT_TAG CB7BDD07C6AAB6809AB371FDE22846E6C35EFC19112E8BB2C36D4763F17A18C5
+// LINT_TAG DA1957645145D6BA6C35006B9F158BF8183D8D2DAF47BF995E31FFCF21090F29
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -713,7 +713,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         gridConfig.onRowClick = (e) => {
             this.loadClauseIdNotes(e.data);
         };
-        gridConfig.height = 250;
+        gridConfig.height = 200;
         return gridConfig;
     }
 

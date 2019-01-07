@@ -1,4 +1,4 @@
-// LINT_TAG B78B11E4E533DC5E076AF6C748B16A4E4D877414C8469150AE4BDD70B0A8852E
+// LINT_TAG AF0E60FF26276BE42D9BC37EBDB7768D6F701D4A2E5E15A39D9871CE3395D52C
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -41,6 +41,7 @@ let caIdentification = angular.module('caIdentification', [
                     caType : null,   //Used on create of new CA
                     amIdentificationParams: null,
                     casn : null,
+                    caReturnState: null
                 },
             });
     })

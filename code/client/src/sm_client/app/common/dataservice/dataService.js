@@ -25,8 +25,6 @@ class DataService {
         this.childIndex = 0;
         this.woListState = {};
         this.ncData = {};
-        this.caData = {};
-        this.caReturnState = null;
         this.caReturning = false;
         this.hasLangObj = false;
 
@@ -177,22 +175,6 @@ class DataService {
 
     getWoListState() {
         return this.woListState;
-    }
-
-    setCaData(caData) {
-        this.caData = caData;
-    }
-
-    getCaData() {
-        return this.caData;
-    }
-
-    setCaReturnState(caReturnState) {
-        this.caReturnState = caReturnState;
-    }
-
-    getCaReturnState() {
-        return this.caReturnState;
     }
 
     setCaReturning(caReturning) {
@@ -1960,7 +1942,7 @@ class DataService {
         return this.doPut('ca/getCaTypes', params);
     }
 
-    saveCaDiscirncy(params) {
+    saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
     }
 
@@ -5436,6 +5418,54 @@ class DataService {
         return this.doPut('cm/updateSavePersonnelClass', params);
     }
 
+    getTmPersonnelTypeList(params) {
+        return this.doPut('cm/getPersonnelTypeList', params);
+    }
+
+    saveUpdateTmPersonnelType(params) {
+        return this.doPut('cm/updateSavePersonnelType', params);
+    }
+
+    getTmSkillClassificationList(params) {
+        return this.doPut('cm/getSkillClassificationList', params);
+    }
+
+    saveUpdateTmSkillClassification(params) {
+        return this.doPut('cm/updateSaveSkillClassification', params);
+    }
+
+    getTmTrainingMethodList(params) {
+        return this.doPut('cm/getTrainingMethodList', params);
+    }
+
+    saveUpdateTmTrainingMethod(params) {
+        return this.doPut('cm/updateSaveTrainingMethod', params);
+    }
+
+    getTmSurveyFollowUpFreqList(params) {
+        return this.doPut('cm/getSurveyFollowUpList', params);
+    }
+
+    saveUpdateTmSurveyFollowUpFreq(params) {
+        return this.doPut('cm/updateSaveSurveyFollowUp', params);
+    }
+
+    getTmRoomSetupList(params) {
+        return this.doPut('cm/getRoomSetupList', params);
+    }
+
+    saveUpdateTmRoomSetup(params) {
+        return this.doPut('cm/updateSaveRoomSetup', params);
+    }
+
+    getTmTrainingTypeList(params) {
+        return this.doPut('cm/getTrainingTypeList', params);
+    }
+
+    saveUpdateTmTrainingType(params) {
+        return this.doPut('cm/updateSaveTrainingType', params);
+    }
+
     riGetPurchasingDetail(params) {
         return this.doPut('ri/getPurchasingDetail', params);
     }
@@ -5454,6 +5484,18 @@ class DataService {
 
     updateRiDefaultCriteriaRecord(params) {
         return this.doPut('ri/updateRiDefaultCriteria', params);
+    }
+
+    riAddCriteriaRow(params) {
+        return this.doPut('ri/addCriteriaRow', params);
+    }
+    
+    riAddRemainingCriteriaRows(params) {
+        return this.doPut('ri/addRemainingCriteriaRows', params);
+    }
+
+    riDeleteCriteriaRow(params) {
+        return this.doPut('ri/deleteCriteriaRow', params);
     }
 
     static factory($q, $http, restService) {

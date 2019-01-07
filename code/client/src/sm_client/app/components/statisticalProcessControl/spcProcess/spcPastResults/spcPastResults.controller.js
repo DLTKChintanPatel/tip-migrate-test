@@ -1,4 +1,4 @@
-// LINT_TAG 8BCC223E11A93844E78F3093B257E8338D5A279E7F72CC4FFF41619E444E4E56
+// LINT_TAG 688C773E0362BB3F9526FAFCFB7A90C98D4C5F98D5C1BD88E6EF5698949C0165
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -106,6 +106,11 @@ class SpcPastResultsController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        if(Object.keys(this.domain.currentSelectedRecord).length === 0 && this.domain.currentSelectedRecord.constructor === Object) {
+            this.domain.sessionAvailable = false;
+        } else {
+            this.domain.sessionAvailable = true;
+        }
         this.Scope.$broadcast('SPC_PAST_RESULTS_RECORD_CHANGED');
     }
 
@@ -181,9 +186,9 @@ class SpcPastResultsController extends ComponentController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 $log.info('getCaRecord', data);
-                this.dataService.setCaData(data);
-                this.dataService.setCaReturnState(this.$state.current.name);
-                this.$state.go('app.correctiveaction.caidentification');
+//                this.dataService.setCaData(data);
+                // this.dataService.setCaReturnState(this.$state.current.name);
+                this.$state.go('app.correctiveaction.caidentification', { caParams: data, caReturnState: this.$state.current.name } );
             }
         });
     }
