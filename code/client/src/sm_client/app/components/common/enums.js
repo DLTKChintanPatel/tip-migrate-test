@@ -1,4 +1,4 @@
-// LINT_TAG CC8C4B2FFB89AFD95F948695B6707C3E744B6A4DC72B1C792ACDC7A627906666
+// LINT_TAG 3B41BF7144ACCCDCA6D470E21F791291EB4D1EEB22CEE1EFE089C3DD954EB63E
 'use strict';
 
 class Enums {
@@ -614,6 +614,10 @@ class Enums {
 
           this.KEYWORD_LIST_GENERIC_NAME = "keywordListGridGenericName";
           this.KEYWORD_LIST_GRID_CONTAINER = "keywordListGridContainer";
+
+          // Manufacturer Code maintenance
+          this.MANUFACTURER_LIST_GRID_CONTAINER = "manufacturerCodeMaintenanceGridContainer"
+          this.MANUFACTURER_LIST_GENERIC_NAME = "manufacturerCodeMaintenanceGridGenericName"
 
     }
 }
