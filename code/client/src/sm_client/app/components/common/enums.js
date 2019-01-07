@@ -1,4 +1,4 @@
-// LINT_TAG 63D8DBB392F74E1FB10248A20BBE5EC0FF66CFC88F71D2F9D8CA9E294D3687AC
+// LINT_TAG 38E87ABA38B0B1A7E6AD27A1F6D5E9F406C71199F569050B7EDB66725B8C22FD
 'use strict';
 
 class Enums {
@@ -615,9 +615,13 @@ class Enums {
           this.KEYWORD_LIST_GENERIC_NAME = "keywordListGridGenericName";
           this.KEYWORD_LIST_GRID_CONTAINER = "keywordListGridContainer";
 
-          //RI CRITERIA CLASSIFICATION
-          this.RI_CRITERIA_CLASSIFICATION_GRID_CONTAINER = 'riCriteriaClassificationGridContainer';
-          this.RI_CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = 'riCriteriaClassificationGridGenericName';
+        //RI CRITERIA CLASSIFICATION
+        this.RI_CRITERIA_CLASSIFICATION_GRID_CONTAINER = 'riCriteriaClassificationGridContainer';
+        this.RI_CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = 'riCriteriaClassificationGridGenericName';
+
+        //RI CRITERIA STATUS
+        this.RI_CRITERIA_STATUS_GRID_CONTAINER = 'riCriteriaStatusGridContainer';
+        this.RI_CRITERIA_STATUS_GRID_GENERIC_NAME = 'riCriteriaStatusGridGenericName';
     }
 }
 
