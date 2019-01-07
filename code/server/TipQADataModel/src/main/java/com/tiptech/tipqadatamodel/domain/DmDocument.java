@@ -26,6 +26,8 @@ public class DmDocument extends DomainBase {
     private String dmCategory;
     private String deptNumber;
     private String dmTypeCode;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCheckedout;
     private String checkedoutBy;
     private Long evalMtsn;
@@ -33,10 +35,16 @@ public class DmDocument extends DomainBase {
     private Long relMtsn;
     private long attachGrpRel;
     private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String revSupersedesPreRev;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateVerified;
     private String verifiedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date docReviewDate;
     private String isVerified;
     private String businessUnit;
@@ -50,6 +58,8 @@ public class DmDocument extends DomainBase {
     private String docPath;
     private long dmrsn;
     private String docSuperseded;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateReleased;
     private String factoryCode;
     private String location;
@@ -65,6 +75,8 @@ public class DmDocument extends DomainBase {
     private Long ncsn;
     private String poNumber;
     private Long poLine;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCreate;
     private String contract;
     private String project;
@@ -77,16 +89,26 @@ public class DmDocument extends DomainBase {
     private String programCode;
     private Long escsn;
     private String whoModifiedSecondary;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModifiedSecondary;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCreateSecondary;
     private String filenameSecondary;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateFileModifiedPrimary;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateFileModifiedSecondary;
     private String statusSecondary;
     private String alwReleaseSecdOnly;
     private String docPathSecondary;
     private long dmrsnSecondary;
     private String alwEditPeriodicReviewC;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCheckedin;
     private String checkedinBy;
     private String statusChkoutinundo;

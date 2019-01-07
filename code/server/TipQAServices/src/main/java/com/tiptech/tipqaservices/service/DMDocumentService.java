@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
@@ -60,13 +61,16 @@ import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.DmApprResponseDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.DmDocumentNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
@@ -139,6 +143,9 @@ public class DMDocumentService {
     private DmApprDAO dmApprDAO;
     @Autowired
     private DmNotificationDAO dmNotificationsDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -769,31 +776,114 @@ public class DMDocumentService {
        }
     
       
-      public DmApprResponseDTO saveOrUpdateDmAppr(DmApprRequestDTO req) throws Exception, Throwable {
-        DmApprResponseDTO response = new DmApprResponseDTO();
-        String success = "";
-        DmAppr dmAppr =null;
+      public DmDocumentNextStatusResponseDTO saveOrUpdateDmAppr(DmApprRequestDTO req) throws Exception, Throwable {
+        DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
+        List<DmAppr> dmApprList = null;
+        DmDocument dmDocument = null;
        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-       dmAppr=dmApprDAO.getDmAppr(req.getDmsn(), businessUnits);
-       if(dmAppr !=null && req.isIsNew()){
-       response.setMessage("DUPLICATE_DMSN_NUMBER");
+       dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
+        boolean isUpdate = false;
        
-       
-       }else{
-           if(req.isIsNew()){
-               dmAppr=new DmAppr();
-               PropertyHelper.copyProperties(req, dmAppr);
-               dmApprDAO.saveOrUpdate(dmAppr, req.isIsNew());
-               success = dmAppr.getDmApprPk()!= 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
-               response.setMessage(success);
-               response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-           }else{
-           
-           
-           }
+       if(isNullorEmpty(req.getApprovedBy())){ // Here we are seting approvedby but we need to set groupid we need to set
+            response.setMessage("SELECT_LOGINID_OR_APPROVAL_GRP");
+            return response;
         }
+        for(DmAppr dmApproval : dmApprList){
+            String approvedBy = dmApproval.getApprovedBy();
+            if(approvedBy.equals(req.getApprovedBy())){
+                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+                return response;
+            }
+        }
+       
+        DmAppr dmAppr = new DmAppr();
+        dmAppr.setDmsn(req.getDmsn());
+        dmAppr.setPresp(req.getApprovedBy());
+        if(req.getApprovalStatus()!= null){
+            dmAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
+            isUpdate = true;
+        }
+        dmAppr.setApprovedBy(req.getApprovedBy());
+        dmAppr.setApprovalStatus(req.getApprovalStatus());
+        dmAppr.setDmApprPk(req.getDmApprPk());
+        dmAppr.setBusinessUnit(req.getBusinessUnit());
+        dmAppr.setAsmntOrder(req.getAsmntOrder());
+        dmApprDAO.saveOrUpdate(dmAppr, req.isIsNew());
+//        if(isUpdate){
+//            assignToNextApproval(req, dmDocument, req.getBusinessUnit());
+//            this.updateNDm(dmDocument, "", true);
+//        }
+         dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
+       
+        int count = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), true);
+        int count1 = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), false);
+        if(count==count1){
+        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null);
+        dmDocument.setDmStatus("WR");
+        dmDocument.setRevision(dmDocument.getRevision()+1);
+        dmDocument = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
+        }
+        response.setDmDocument(dmDocument);
+        response.setDmApprGroup(dmApprList);
+        response.setIsCreateApprovalGroup(Boolean.TRUE);
         
         return response;
+    }
+      
+     public DmDocumentNextStatusResponseDTO documentProcessToNextStatus(DmDocumentRequestDTO req) throws Throwable {
+        DmDocumentNextStatusResponseDTO response = null;
+        DmDocument dmDocument = new DmDocument();
+        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null);
+
+        if (dmDocument.getDmStatus().equals("WE")) {
+            dmDocument.setDmStatus("WA");
+            dmDocument.setRevision(dmDocument.getRevision() + 1);
+            DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
+            List<DmAppr> dmApprGroup = new ArrayList<>();
+            DmAppr dmAppr = new DmAppr();
+            dmAppr.setApprovedBy(userInfo.getLoginId());
+            dmAppr.setBusinessUnit(req.getBusinessUnit());
+            dmAppr.setDocRev(dmDocument.getDocRev());
+            dmApprDAO.saveOrUpdate(dmAppr, true);
+            dmApprGroup.add(dmAppr);
+            response.setDmDocument(returnDmObject);
+            response.setDmApprGroup(dmApprGroup);
+        }
+        
+        if (dmDocument.getDmStatus().equals("WR")) {
+            dmDocument.setDmStatus("REL");
+            dmDocument.setRevision(dmDocument.getRevision() + 1);
+            DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
+            response.setDmDocument(returnDmObject);
+            
+        }
+        
+         if (dmDocument.getDmStatus().equals("WA")) {
+            dmDocument.setDmStatus("REL");
+            dmDocument.setRevision(dmDocument.getRevision() + 1);
+            DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
+            response.setDmDocument(returnDmObject);
+            
+        }
+         
+          if (dmDocument.getDmStatus().equals("WE")) {
+            dmDocument.setDmStatus("REL");
+            dmDocument.setRevision(dmDocument.getRevision() + 1);
+            DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
+            List<DmAppr> dmApprGroup = new ArrayList<>();
+            DmAppr dmAppr = new DmAppr();
+            dmAppr.setApprovedBy(userInfo.getLoginId());
+            dmAppr.setBusinessUnit(req.getBusinessUnit());
+            dmAppr.setDocRev(dmDocument.getDocRev());
+            dmAppr.setApprovalStatus("ACC"); // TODO: Here currently seting to ACC we need set as per req.
+            dmApprDAO.saveOrUpdate(dmAppr, true);
+            dmApprGroup.add(dmAppr);
+            response.setDmDocument(returnDmObject);
+            response.setDmApprGroup(dmApprGroup);
+        }
+
+        return response;
+
     }
 
 }

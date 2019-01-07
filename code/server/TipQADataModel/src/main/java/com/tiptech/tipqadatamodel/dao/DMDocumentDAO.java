@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
+import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
@@ -38,6 +39,7 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.type.IntegerType;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -801,6 +803,9 @@ public class DMDocumentDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(dmChildDocs);
+            DmChildDocsHist childDocHist = new DmChildDocsHist();
+            org.apache.commons.beanutils.BeanUtils.copyProperties(childDocHist, dmChildDocs);
+            session.save(childDocHist);
             tx.commit();
         } catch (Throwable e) {
             if (tx != null) {
@@ -899,5 +904,57 @@ public class DMDocumentDAO extends BaseDAO {
             resList = new ArrayList<>();
         }
         return resList;
+    }
+    
+    public List<DmChildDocsResponseDTO> getDmChildDocsHistList(long dmsn,long childDmsn, String BusinessUnit) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT chd.DM_CHILD_DOCS_HIST_PK,Chd.DMSN, CHD.CHILD_DMSN, CHD.OWNED_BY_PARENT, CHD.BUSINESS_UNIT,chd.Child_use_group,\n"
+                + "chd.DATE_MODIFIED, chd.WHO_MODIFIED, doc.doc_title AS PARENTTITLE, doc.doc_rev, doc.dm_status, \n"
+                + "d2.doc_rev as child_doc_rev, D2.doc_title AS CHILDTITLE ,D2.dm_status AS CHILDdmstatus, d2.Filename, d2.dmrsn,CHD.REASON_MODIFIED\n"
+                + "FROM DM_CHILD_DOCS_HIST chd, dm_document doc, dm_document d2\n"
+                + "WHERE chd.Dmsn = doc.Dmsn \n"
+                + "and chd.Business_unit = doc.Business_unit\n"
+                + "and chd.DMSN = :DMSN\n"
+                + "and chd.child_Dmsn = :CHILD_DMSN\n"
+                + "and d2.Dmsn = chd.child_Dmsn \n"
+                + "and d2.Business_unit = chd.Business_unit\n"
+                + "and (chd.BUSINESS_UNIT=:BU)\n"
+                );
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        List<DmChildDocsResponseDTO> result = new ArrayList<>();
+        query.setParameter("DMSN", dmsn);
+        query.setParameter("BU", BusinessUnit);
+         query.setParameter("CHILD_DMSN", childDmsn);
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            DmChildDocsResponseDTO record = new DmChildDocsResponseDTO(element);
+            result.add(record);
+        }
+        return result;
+    }
+    
+    public Integer processToWR(long dmsn,String  businessUnit,boolean succes) {
+        Session session = sessionFactory.getCurrentSession();
+        int count = 0;
+        if(succes){
+         String sql = "select COUNT(1) as cnt from DM_APPR "
+                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND approval_status is null";
+          SQLQuery query = session.createSQLQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+           query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("DMSN", dmsn);
+        count = (Integer) query.uniqueResult();
+        }else{
+         String sql = "select COUNT(1) as cnt from DM_APPR "
+                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND approval_status is not null";
+          SQLQuery query = session.createSQLQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+           query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("DMSN", dmsn);
+        count = (Integer) query.uniqueResult();
+        
+        }
+       return count;
     }
 }
