@@ -5107,6 +5107,12 @@ class DataService {
     updateGtEscalationVoidDocument(params) {
         return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
     }
+    getAssetFamilyList(params) {
+        return this.doPut('cm/getToolFamilyList', params);
+    }
+    getAssetNumberList(params) {
+        return this.doPut('gt/getGtMaster', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
