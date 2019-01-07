@@ -1,4 +1,4 @@
-// LINT_TAG 741F837AE705AF732081ECCAE3CE969F273BF9455C4BE2E2BE36B1BB4DCBE644
+// LINT_TAG 22CAE345810BBF8650CAF5AAA3B7FB5269CCA257C8BADE2E0111B8C56BAEA7FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -253,7 +253,7 @@ public class ReceivingInspectionCodeMaintenanceController {
     }
     
     @RequestMapping(value = "/ri/updateRiDefaultCriteria", method = RequestMethod.PUT)
-    public @ResponseBody RiGetDefaultCritResponseDTO getDefaultCriteria(@RequestBody RiUpdateDefaultCritRequestDTO aRequest) {
+    public @ResponseBody RiGetDefaultCritResponseDTO updateRiDefaultCriteria(@RequestBody RiUpdateDefaultCritRequestDTO aRequest) {
         RiGetDefaultCritResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {

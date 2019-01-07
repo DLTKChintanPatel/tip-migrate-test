@@ -1,4 +1,4 @@
-// LINT_TAG 546C63B2A6D81DB9CB7CB859C676017E0DB70CC71D1D3A3158D18BC4271BED33
+// LINT_TAG 874318AD1E57FFD65B843B5A6BFFBB851FCDA232A375E78F896FA9DBF3672295
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,13 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GClassCode;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -22,7 +28,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GClassCodeDAO")
 @Transactional
-public class GClassCodeDAO {
+public class GClassCodeDAO extends BaseDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -35,4 +41,64 @@ public class GClassCodeDAO {
         List<GClassCode> response = ca.list(); 
         return response;
      }
+     
+    public List<GClassCode> getClassCodeList(String classification, String description, String classCriticalityCode, String RStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GClassCode> criteria = builder.createQuery(GClassCode.class);
+        Root<GClassCode> root = criteria.from(GClassCode.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+
+        if(!StringHelper.isNullorEmpty(RStatus)){
+            predicates.add(builder.equal(root.get("rStatus"), RStatus));
+        }else{
+            predicates.add(builder.equal(root.get("rStatus"), "A"));
+        }
+  
+        if(!StringHelper.isNullorEmpty(classification)){
+            if(classification.contains("%") || classification.contains("_")){
+                predicates.add(builder.like(root.get("classification"), classification));
+            }else{
+                predicates.add(builder.equal(root.get("classification"), classification));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(description)){
+            if(description.contains("%") || description.contains("_")){
+                predicates.add(builder.like(root.get("description"), description));
+            }else{
+                predicates.add(builder.equal(root.get("description"), description));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(classCriticalityCode)){
+            predicates.add(builder.equal(root.get("classCriticalityCode"), classCriticalityCode));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GClassCode> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+    
+    public GClassCode getClassCode(String classification, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GClassCode> criteria = builder.createQuery(GClassCode.class);
+        Root<GClassCode> root = criteria.from(GClassCode.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("classification"), classification));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GClassCode response = (GClassCode) session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+        
 }
