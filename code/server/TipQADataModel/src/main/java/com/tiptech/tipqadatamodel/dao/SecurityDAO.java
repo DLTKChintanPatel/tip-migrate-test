@@ -1,4 +1,4 @@
-// LINT_TAG 2482517565EF923EF6B9495FD66F12E9FF0A2C0C33DD8EEA3C259A8E51A4AEEB
+// LINT_TAG 5D1591F8DDCC8AFF90399324CF4292BFB5F3E40F668E4BB8CC97E9EF90097A04
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -488,6 +488,38 @@ public class SecurityDAO extends BaseDAO {
         temp.removeAll(userNCTypesCloseList);//Remove duplicate entries.
         userNCTypesCloseList.addAll(temp);//Join lists together.
         return userNCTypesCloseList;
+    }
+    
+    public List<String> getUserCHTypesView (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userCHTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_DENY_CH_TYPE", "ALLOW_VIEW");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "CH_TYPE", "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_VIEW", "ALLOW_DENY_CH_TYPE");
+        temp.removeAll(userCHTypesViewList);//Remove duplicate entries.
+        userCHTypesViewList.addAll(temp);//Join lists together.
+        return userCHTypesViewList;
+    }
+
+    public List<String> getUserCHTypesCreate (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userCHTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_DENY_CH_TYPE", "ALLOW_CREATE");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "CH_TYPE", "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_CREATE", "ALLOW_DENY_CH_TYPE");
+        temp.removeAll(userCHTypesCreateList);//Remove duplicate entries.
+        userCHTypesCreateList.addAll(temp);//Join lists together.
+        return userCHTypesCreateList;
+    }
+
+    public List getUserCHTypesEdit (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userCHTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_DENY_CH_TYPE", "ALLOW_EDIT");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "CH_TYPE", "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_EDIT", "ALLOW_DENY_CH_TYPE");
+        temp.removeAll(userCHTypesEditList);//Remove duplicate entries.
+        userCHTypesEditList.addAll(temp);//Join lists together.
+        return userCHTypesEditList;
+    }
+
+    public List getUserCHTypesClose (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userCHTypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_DENY_CH_TYPE", "ALLOW_CLOSE");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "CH_TYPE", "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_CH_TYPE");
+        temp.removeAll(userCHTypesCloseList);//Remove duplicate entries.
+        userCHTypesCloseList.addAll(temp);//Join lists together.
+        return userCHTypesCloseList;
     }
 
     public List getUserCATypesView (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
