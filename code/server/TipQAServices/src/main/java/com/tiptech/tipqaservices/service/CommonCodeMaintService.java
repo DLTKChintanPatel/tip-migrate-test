@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
 import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.GtTypeHistDAO;
+import com.tiptech.tipqadatamodel.dao.GtVendUseDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
@@ -140,6 +141,7 @@ import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
+import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
@@ -237,6 +239,7 @@ import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtVendUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListResponseDTO;
@@ -363,6 +366,8 @@ import com.tiptech.tipqaservices.dto.GtToolUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTstStationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTstStationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.GtVendUseResponseDTO;
+import com.tiptech.tipqaservices.dto.GtVendUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import java.sql.SQLException;
@@ -579,6 +584,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GtStdUsedDAO gtStdUsedDAO;
+    
+    @Autowired
+    private GtVendUseDAO gtVendUseDAO;
 
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -3539,7 +3547,7 @@ public class CommonCodeMaintService {
 
     }
 
-    public GtCommCritResponseDTO deleteGtCommCrit(GtCommCritRequestDTO req) {
+   public GtCommCritResponseDTO deleteGtCommCrit(GtCommCritRequestDTO req) {
         GtCommCritResponseDTO response = new GtCommCritResponseDTO();
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtCommCrit gtCommCrit = null;
@@ -3551,5 +3559,43 @@ public class CommonCodeMaintService {
         PropertyHelper.copyProperties(req, response);
         return response;
     }
+    public GtVendUseResponseListDTO getVendUse(GtVendUseRequestDTO req) {
+        GtVendUseResponseListDTO response = new GtVendUseResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtVendUse> venduse = gtVendUseDAO.getVendUse(businessUnits, req);
+        List<GtVendUseResponseDTO> venduseList = new ArrayList<GtVendUseResponseDTO>();
+        for (GtVendUse vu : venduse) {
+            GtVendUseResponseDTO gtVendUseResponseDTO = new GtVendUseResponseDTO();
+            PropertyHelper.copyProperties(vu, gtVendUseResponseDTO);
 
+            venduseList.add(gtVendUseResponseDTO);
+        }
+        response.setGtVendUseList(venduseList);
+        return response;
+    }
+       
+    public GtVendUseResponseDTO saveOrUpdateVendUse(GtVendUseRequestDTO req) throws Exception {
+        GtVendUseResponseDTO response = new GtVendUseResponseDTO();
+        GtVendUse gtVendUse = new GtVendUse();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtVendUse = gtVendUseDAO.getVendUse(req.getToolNum(), businessUnits);
+        GtVendUse newGtVendUse = new GtVendUse();
+        if (gtVendUse != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_GT_VEND_USE");
+        } else {
+            
+            if (req.isIsNew()) {
+              PropertyHelper.copyProperties(req, newGtVendUse);
+                gtVendUseDAO.saveOrUpdateVendUse(newGtVendUse, req.isIsNew());
+            } else {
+                PropertyHelper.copyProperties(req, gtVendUse);
+                gtVendUseDAO.saveOrUpdateVendUse(gtVendUse, req.isIsNew());
+            }
+        }
+        PropertyHelper.copyProperties(gtVendUse, response);
+
+        return response;
+
+    }
+       
 }
