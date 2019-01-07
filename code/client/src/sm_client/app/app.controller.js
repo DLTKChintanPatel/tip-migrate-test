@@ -1,4 +1,4 @@
-// LINT_TAG 46CBC7A5E39B9A59279320430720C362B8FC47A884AF3B95098E7AE83245BBFC
+// LINT_TAG 518690AC15DA4B9469CE5531410A9940F976CCB4CAF30781F85E2178773B532A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3061,7 +3061,19 @@ class AppController extends ComponentController {
                 "heading": lang.COMPLAINT_HANDLING,
                 "menuItem": [
                     {
-                        "menuName": lang.PROCESS
+                        "menuName": lang.PROCESS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userData.restrictSupplier? this.userCanViewPage('PSfrmNcProcess65') : this.userCanViewPage('NCfrmNcProcess65'),
+                                        "name": lang.COMPLAINT_HANDLING,
+                                        "url": "app.complainthandling.chlist",
+                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmNcProcess65 ? this.userData.menuAccessMap.PSfrmNcProcess65.accessType : "N") : (this.userData.menuAccessMap.NCfrmNcProcess65 ? this.userData.menuAccessMap.NCfrmNcProcess65.accessType : "N")
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.REPORTS

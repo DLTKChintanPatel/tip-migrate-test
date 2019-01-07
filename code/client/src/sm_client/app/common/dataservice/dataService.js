@@ -1,4 +1,4 @@
-// LINT_TAG D08803B9C129DDCD0C7A87071FF542E95D486D361C5A850A7D42FA8D18FA7700
+// LINT_TAG C237F71BE2495386C02F65FBCCD893CEE978A51C0812799640D3D3C263AA12D3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2078,6 +2078,42 @@ class DataService {
         return this.doPut('ca/factoryCodeList', params);
     }
 
+    //ComplaintHandling
+    // nc/pwAdmin
+    // query/getQuerySetup
+    // nc/queryNcList
+    // nc/get
+
+    queryChList(params) {
+        return this.doPut('ch/queryChList', params);
+    }
+
+    getChList(params) {
+        return this.doPut('ch/list', params);
+    }
+
+    getChRecord(params) {
+        return this.doPut('ch/get', params);
+    }
+
+    getChActionHistoryList(params) {
+        return this.doPut('ch/actionHistory', params);
+    }
+
+    saveChIdentification(params) {
+        return this.doPut('ch/createOrUpdate', params);
+    }
+
+    saveChDiscrepancy(params) {
+        return this.doPut('ch/saveDiscrepancy', params);
+    }
+
+    getChSerialMaster(params) {
+        return this.doPut('ch/getChSerialMasterList', params);
+    }
+
+
+
     //Nonconformance
     // TODO Remove
     getNcList(params) {
@@ -3099,6 +3135,10 @@ class DataService {
 
     getNcPwAdmin(params) {
         return this.doPut('nc/pwAdmin', params);
+    }
+
+    getChPwAdmin(params) {
+        return this.doPut('ch/pwAdmin', params);
     }
 
     getCaPwAdmin(params) {

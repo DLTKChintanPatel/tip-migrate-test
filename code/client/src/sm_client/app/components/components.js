@@ -1,4 +1,4 @@
-// LINT_TAG 15DBA5793E89135EC05F254046C958D11EC811B3B727CDCE3550910D4E5F5A95
+// LINT_TAG 7F6586B8667955EBAC7B589143313640101A7455DC54962E59B6F676FD61A04
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -20,6 +20,7 @@ import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
+import './complaintHandling/complaintHandling';
 import './ncvoid/ncvoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -128,6 +129,7 @@ import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
+    'app.complainthandling',
     'app.ncvoid',
     'app.nctypesetup',
     'app.contracttolocationrelation',
