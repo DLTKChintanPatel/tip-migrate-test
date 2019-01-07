@@ -1,4 +1,4 @@
-// LINT_TAG F9CB115E6F54DE54EC50ECD49E828664679490488C7FC53A8645E92C3B6CFF58
+// LINT_TAG 47619B30DE906F6695FF77B248E20E521CA3E86914C29C68C1DEE8DEFB56C22A
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -669,6 +669,7 @@ class NcIdentificationController extends NonconformanceController {
                     self.dataLoading = true;
                     if (this.ncRecord.ncsn) {
                         this.domain.setNcData(ncData);
+                        this.ncData = this.domain.getNcData();
                         this.ncRecord = ncData.ncRecord;
                         this.setHoldRelData();
                         
@@ -676,6 +677,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.formatDate();
                     } else {
                         this.domain.setNcData(ncData);
+                        this.ncData = this.domain.getNcData();
                         this.ncRecord = ncData.ncRecord;
                         this.addNewNcRecord(this.ncRecord);
                         this.formatDate();
@@ -4694,6 +4696,7 @@ class NcIdentificationController extends NonconformanceController {
                         self.dataLoading = true;
                         if (ncData) {
                             this.domain.setNcData(ncData);
+                            this.ncData = this.domain.getNcData();
                             this.ncRecord = ncData.ncRecord;
                             this.setHoldRelData();
                             this.updateWithNcRecord(this.ncRecord);
