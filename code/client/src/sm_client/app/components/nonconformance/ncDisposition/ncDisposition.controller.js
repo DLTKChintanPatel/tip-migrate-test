@@ -1,4 +1,4 @@
-// LINT_TAG 803344B433F311A3ACF725557CD0F038D993FD45817FF63FA29CB7C2C71A39
+// LINT_TAG 142A42844053DFAFEDE90AD8BFAE47F4B8596D9BCA900B18932DD7A045DFC8AA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -963,14 +963,16 @@ class ncDispositionController extends NonconformanceController {
     preloadAllMemos () {
         var deferred = this.$q.defer();
         var promiseList = [];
-        for ( let i = 0; i < this.ncData.nclinesD.length; i++ ) {
-            let promise = this.loadMemosForLine( i );
-            promiseList.push( promise );
-        }
+        if (this.ncData.nclinesD) {
+            for (let i = 0; i < this.ncData.nclinesD.length; i++) {
+                let promise = this.loadMemosForLine(i);
+                promiseList.push(promise);
+            }
 
-        Promise.all( promiseList ).then( function () {
-            deferred.resolve( [] );
-        } );
+            Promise.all(promiseList).then(function () {
+                deferred.resolve([]);
+            });
+        }
         return deferred.promise;
     }
 
@@ -1162,8 +1164,22 @@ class ncDispositionController extends NonconformanceController {
                 if ( data.data.message ) {
                     this.$state.go( 'error', { "data": data.data.message } );
                 } else {
-                    let ncType = data.data;
-                    this.domain.setNcType( ncType );
+                    let ncsn = this.ncData.ncRecord.ncsn;
+                    let parentSerials = this.ncRecord.ncSerials;
+                    this.ncData = {};
+                    this.ncData.ncRecord = {};
+                    this.ncData.ncRecord.ncsn = ncsn;
+                    this.ncData.ncRecord.ncSerials = parentSerials;
+                    if (this.ncLineItem.dispPn) {
+                        this.ncData.ncPn = this.ncLineItem.dispPn;
+                        this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
+                    }
+                    /*if (this.ncLineItem.dispPnSn) {
+                        this.ncData.ncPn = this.ncLineItem.dispPnSn;
+                    }*/
+                    this.domain.setNcData(this.ncData);
+                    this.ncType = data.data;
+                    this.domain.setNcType(  this.ncType );
                     this.dataService.tempNcType = this.ncType;
                     this.dataService.tempNcData = this.ncData;
                     this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
