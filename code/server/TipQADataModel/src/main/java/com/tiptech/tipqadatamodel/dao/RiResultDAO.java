@@ -1,12 +1,25 @@
+// LINT_TAG 425A3C697AFE1398F0247181ED7A3DDB81D6589A9298B0F3C133A040A51D031A
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.RiNumResult;
+import com.tiptech.tipqadatamodel.domain.RiResult;
+import com.tiptech.tipqadatamodel.domain.RiResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,10 +29,10 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Anand
  */
 @Repository(value = "RiResultDAO")
-@Transactional
 public class RiResultDAO extends BaseDAO {
     
-     public void saveRiResult(RiSrcResult riResult) throws Exception {
+    @Transactional
+    public void saveRiResult(RiSrcResult riResult) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -42,7 +55,8 @@ public class RiResultDAO extends BaseDAO {
         }
     }
      
-    public List<RiSrcResult> getRiResultList(String businessUnit, long risn) {
+    @Transactional
+    public List<RiSrcResult> getRiSrcResultList(String businessUnit, long risn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiSrcResult.class);
         cr.add(Restrictions.eq("srcsn", risn));
@@ -51,5 +65,235 @@ public class RiResultDAO extends BaseDAO {
         return riResultList;
 
     }
+
+    public List<RiNumResult> getRiNumResults(Session session, Long risn, String businessUnit, String critCode, Long critSn) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiNumResult> criteria = builder.createQuery(RiNumResult.class);
+        Root<RiNumResult> root = criteria.from(RiNumResult.class);
+        final List<Predicate> predicates = new ArrayList<>(5);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("risn"), risn));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        if(critSn == null) {
+            predicates.add(builder.isNull(root.get("critSn")));
+        } else {
+            predicates.add(builder.equal(root.get("critSn"), critSn));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("piece")), builder.asc(root.get("serialNum")));
+        List<RiNumResult> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
+    @Transactional
+    public List<RiResult> getRiResultList(String businessUnit, Long risn) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiResultList(session, businessUnit, risn);
+    }
+
+    public List<RiResult> getRiResultList(Session session, String businessUnit, Long risn) {
+        List<RiResult> response = new ArrayList<>();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiResult> criteria = builder.createQuery(RiResult.class);
+        Root<RiResult> root = criteria.from(RiResult.class);
+        criteria.select(root).where(builder.equal(root.get("businessUnit"), businessUnit), builder.equal(root.get("risn"), risn));
+        criteria.select(root).orderBy(builder.asc(root.get("critGroupOrder")), builder.asc(root.get("critCodeOrder")));
+        response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
+    @Transactional
+    public RiNumResult getRiNumResult(String businessUnit, long numResultSn) {
+        List<RiNumResult> inter = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiNumResult> criteria = builder.createQuery(RiNumResult.class);
+        Root<RiNumResult> root = criteria.from(RiNumResult.class);
+        criteria.select(root).where(builder.equal(root.get("businessUnit"), businessUnit), builder.equal(root.get("numResultSn"), numResultSn));
+        inter = session.createQuery(criteria).getResultList();
+        if(inter.size() > 0) {
+            return inter.get(0);
+        }
+        return null;
+    }
+
+    @Transactional
+    public RiNumResult getRiNumResult(long riNumResultPk) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiNumResult(session, riNumResultPk);
+    }
+
+    public RiNumResult getRiNumResult(Session session, long riNumResultPk) {
+        List<RiNumResult> inter = new ArrayList<>();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiNumResult> criteria = builder.createQuery(RiNumResult.class);
+        Root<RiNumResult> root = criteria.from(RiNumResult.class);
+        criteria.select(root).where(builder.equal(root.get("riNumResultPk"), riNumResultPk));
+        inter = session.createQuery(criteria).getResultList();
+        if(inter.size() > 0) {
+            return inter.get(0);
+        }
+        return null;
+    }
+
+    @Transactional
+    public RiResult getRiResult(long pk) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiResult(session, pk);
+    }
+
+    public RiResult getRiResult(Session session, long pk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiResult> criteria = builder.createQuery(RiResult.class);
+        Root<RiResult> root = criteria.from(RiResult.class);
+        criteria.select(root).where(builder.equal(root.get("riResultPk"), pk));
+        List<RiResult> riList = session.createQuery(criteria).getResultList();
+        if(riList.isEmpty()) {
+            return null;
+        }
+        return riList.get(0);
+    }
+
+    @Transactional
+    public void updateRiNumResult(RiNumResult riNumResult, String loginId) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        updateRiNumResult(session, riNumResult, loginId);
+    }
+
+    public void updateRiNumResult(Session session, RiNumResult riNumResult, String loginId) throws Exception {
+        riNumResult.setWhoModified(loginId);
+        Date now = dateUtils.getCurrentDBDate();
+        riNumResult.setDateModified(now);
+        session.update(riNumResult);
+    }
+
+    @Transactional
+    public void saveRiResult(RiResult riResult) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        saveRiResult(session, riResult);
+    }
+
+    public void saveRiResult(Session session, RiResult riResult) throws Exception {
+        long rev = riResult.getRevision();
+        rev++;
+        riResult.setRevision(rev);
+        session.saveOrUpdate(riResult);
+        RiResultAudit audit = new RiResultAudit();
+        org.apache.commons.beanutils.BeanUtils.copyProperties(audit, riResult);
+        session.save(audit);
+    }
+
+    @Transactional
+    public long saveRiNumResult(RiNumResult riNumResult) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        saveRiNumResult(session, riNumResult);
+        return riNumResult.getNumResultSn();
+    }
+
+    public void saveRiNumResult(Session session, RiNumResult riNumResult) throws Exception {
+        ZNextId riNumResultNext = null;
+        boolean newNumResult = riNumResult.getNumResultSn() == 0;
+        if(riNumResult.getNumResultSn() == 0) {
+            riNumResultNext = getNext("RI_NUM_RESULT", riNumResult.getBusinessUnit(), "NUM_RESULT_SN");
+            riNumResult.setNumResultSn(riNumResultNext.getNextId());
+            ReceivingDAO.logger.info("NEXT ID=" + riNumResultNext.getNextId() + " PIECE=" + riNumResult.getPiece());
+        }
+        if(newNumResult) {
+            session.save(riNumResult);
+            //            RiNumResult saved = getRiNumResult(riNumResult.getBusinessUnit(), riNumResult.getNumResultSn());
+            //            riNumResult.setRiNumResultPk(saved.getRiNumResultPk());
+        } else {
+            session.update(riNumResult);
+        }
+    }
+
+    public int deleteNumResult(Session session, Long riNumResultPk, String loginId) throws Exception {
+        int res = 0;
+        RiNumResult riNumResult = getRiNumResult(session, riNumResultPk);
+        if(riNumResult != null) {
+            riNumResult.setRStatus("I");
+            riNumResult.setWhoModified(loginId);
+            riNumResult.setDateModified(dateUtils.getCurrentDBDate());
+            session.save(riNumResult);
+            res = 1;
+        }
+        return res;
+    }
+
+    @Transactional
+    public void deleteRiResult(RiResult riResult, String login) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        deleteRiResult(session, riResult, login);
+    }
+
+    public void deleteRiResult(Session session, RiResult riResult, String login) throws Exception {
+        RiResultAudit audit = new RiResultAudit();
+        PropertyHelper.copyProperties(riResult, audit);
+        long rev = audit.getRevision();
+        rev++;
+        audit.setRevision(rev);
+        audit.setLoginId(login);
+        Date now = dateUtils.getCurrentDBDate();
+        audit.setRevisionDate(now);
+        session.save(audit);
+        session.delete(riResult);
+    }
+
+    @Transactional
+    public int deleteNumResults(String businessUnit, String critCode, Long critSn, String who) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return deleteNumResults(session, businessUnit, critCode, critSn, who);
+    }
+
+    public int deleteNumResults(Session session, String businessUnit, String critCode, Long critSn, String loginId) throws Exception {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("UPDATE RI_NUM_RESULT \n");
+        sql.append("SET R_STATUS = 'I', WHO_MODIFIED = :login, DATE_MODIFIED = :now \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("  AND CRIT_CODE = :critCode ");
+        if(critSn != null && critSn > 0) {
+            // specific Criteria
+            sql.append("  AND CRIT_SN = :critSn ");
+        }
+        Date now = dateUtils.getCurrentDBDate();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("login", loginId);
+        query.setParameter("now", now);
+        query.setParameter("busUnit", businessUnit);
+        query.setParameter("critCode", critCode);
+        if(critSn != null && critSn > 0) {
+            query.setParameter("critSn", critSn);
+        }
+        int result = query.executeUpdate();
+        return result;
+    }
     
+    public int deleteHardNumResults(Session session, Long risn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("DELETE FROM RI_NUM_RESULT \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("  AND RISN = :risn ");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("risn", risn);
+        query.setParameter("busUnit", businessUnit);
+        
+        int result = query.executeUpdate();
+        return result;
+    }
+    
+    public int deleteHardResults(Session session, Long risn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("DELETE FROM RI_RESULT \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("  AND RISN = :risn ");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("risn", risn);
+        query.setParameter("busUnit", businessUnit);
+        
+        int result = query.executeUpdate();
+        return result;
+    }
 }

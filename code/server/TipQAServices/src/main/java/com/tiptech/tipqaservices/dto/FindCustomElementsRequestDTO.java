@@ -18,6 +18,7 @@ public class FindCustomElementsRequestDTO {
     private String appliesToOperation;
     private String appliesToNc;
     private String appliesToRi;
+    private String appliesToIp;
 
     public String getLabel() {
         return label;
@@ -65,6 +66,14 @@ public class FindCustomElementsRequestDTO {
 
     public void setAppliesToRi(String appliesToRi) {
         this.appliesToRi = appliesToRi;
+    }
+
+    public String getAppliesToIp() {
+        return appliesToIp;
+    }
+
+    public void setAppliesToIp(String appliesToIp) {
+        this.appliesToIp = appliesToIp;
     }
     
     public boolean validate() throws Exception {

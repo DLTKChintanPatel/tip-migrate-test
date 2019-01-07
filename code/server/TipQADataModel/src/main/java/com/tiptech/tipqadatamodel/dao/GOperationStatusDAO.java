@@ -1,4 +1,4 @@
-// LINT_TAG 11ADE7299AB6B9A22876CB04C0ADADC7CD1343A174EAC489F55CC5403CC5A435
+// LINT_TAG 46A662EED9215A506045FD3D3616CAD3231232EAF748C2EF1BC1BEF3ED0CE067
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -89,5 +90,126 @@ public class GOperationStatusDAO extends BaseDAO {
         List<GOperationStatus> statusList = session.createQuery(criteria).getResultList();
 
         return statusList;
+    }
+    
+    @Transactional
+    public List<GOperationStatus> getCriteriaStatusList(GOperationStatus operationStatus, String RStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GOperationStatus> criteria = builder.createQuery(GOperationStatus.class);
+        Root<GOperationStatus> root = criteria.from(GOperationStatus.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+
+        if(!StringHelper.isNullorEmpty(RStatus)){
+            predicates.add(builder.equal(root.get("rStatus"), RStatus));
+        }else{
+            predicates.add(builder.equal(root.get("rStatus"), "A"));
+        }
+  
+        if(!StringHelper.isNullorEmpty(operationStatus.getStatusCode())){
+            if(operationStatus.getStatusCode().contains("%") || operationStatus.getStatusCode().contains("_")){
+                predicates.add(builder.like(root.get("statusCode"), operationStatus.getStatusCode()));
+            }else{
+                predicates.add(builder.equal(root.get("statusCode"), operationStatus.getStatusCode()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getStatusCodeDesc())){
+            if(operationStatus.getStatusCodeDesc().contains("%") || operationStatus.getStatusCodeDesc().contains("_")){
+                predicates.add(builder.like(root.get("statusCodeDesc"), operationStatus.getStatusCodeDesc()));
+            }else{
+                predicates.add(builder.equal(root.get("statusCodeDesc"), operationStatus.getStatusCodeDesc()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getAppliesToAm())){
+            predicates.add(builder.equal(root.get("appliesToAm"), operationStatus.getAppliesToAm()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getAppliesToGt())){
+            predicates.add(builder.equal(root.get("appliesToGt"), operationStatus.getAppliesToGt()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getAppliesToIp())){
+            predicates.add(builder.equal(root.get("appliesToIp"), operationStatus.getAppliesToIp()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getAppliesToRi())){
+            predicates.add(builder.equal(root.get("appliesToRi"), operationStatus.getAppliesToRi()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getAmComplete())){
+            predicates.add(builder.equal(root.get("amComplete"), operationStatus.getAmComplete()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getGtComplete())){
+            predicates.add(builder.equal(root.get("gtComplete"), operationStatus.getGtComplete()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getIpComplete())){
+            predicates.add(builder.equal(root.get("ipComplete"), operationStatus.getIpComplete()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getAppliesToRi())){
+            predicates.add(builder.equal(root.get("riComplete"), operationStatus.getAppliesToRi()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getExcludeCriteriaReportsAm())){
+            predicates.add(builder.equal(root.get("excludeCriteriaReportsAm"), operationStatus.getExcludeCriteriaReportsAm()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getExcludeCriteriaReportsGt())){
+            predicates.add(builder.equal(root.get("excludeCriteriaReportsGt"), operationStatus.getExcludeCriteriaReportsGt()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getExcludeCriteriaReportsIp())){
+            predicates.add(builder.equal(root.get("excludeCriteriaReportsIp"), operationStatus.getExcludeCriteriaReportsIp()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getExcludeCriteriaReportsRi())){
+            predicates.add(builder.equal(root.get("excludeCriteriaReportsRi"), operationStatus.getExcludeCriteriaReportsRi()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getSuppressCriteriaMeasureAm())){
+            predicates.add(builder.equal(root.get("suppressCriteriaMeasureAm"), operationStatus.getSuppressCriteriaMeasureAm()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getSuppressCriteriaMeasureGt())){
+            predicates.add(builder.equal(root.get("suppressCriteriaMeasureGt"), operationStatus.getSuppressCriteriaMeasureGt()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getSuppressCriteriaMeasureIp())){
+            predicates.add(builder.equal(root.get("suppressCriteriaMeasureIp"), operationStatus.getSuppressCriteriaMeasureIp()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(operationStatus.getSuppressCriteriaMeasureRi())){
+            predicates.add(builder.equal(root.get("suppressCriteriaMeasureRi"), operationStatus.getSuppressCriteriaMeasureRi()));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GOperationStatus> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+    
+    @Transactional
+    public GOperationStatus getCriteriaStatus(String criteriaStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GOperationStatus> criteria = builder.createQuery(GOperationStatus.class);
+        Root<GOperationStatus> root = criteria.from(GOperationStatus.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("statusCode"), criteriaStatus));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GOperationStatus response = (GOperationStatus) session.createQuery(criteria).getResultList();
+
+        return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 95678566E3082FFA88D84C51B3976ADD1765AB391E23896155629D70D013650A
+// LINT_TAG DBE6056EE3D31406F14BD824D51220B7195E51C87461168C4D0452A45F3021C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GManufacturerDAO")
 
-public class GManufacturerDAO {
+public class GManufacturerDAO extends BaseDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -96,6 +96,13 @@ public class GManufacturerDAO {
                 cr.add(Restrictions.like("caoAdp", request.getCaoAdp()));
             }else{
                 cr.add(Restrictions.eq("caoAdp", request.getCaoAdp()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getZip())){
+            if(request.getZip().contains("%") || request.getZip().contains("_")){
+                cr.add(Restrictions.like("zip", request.getZip()));
+            }else{
+                cr.add(Restrictions.eq("zip", request.getZip()));
             }
         }
         List<GManufacturer> manufacturerRecord = cr.list();

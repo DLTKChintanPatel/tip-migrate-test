@@ -1,4 +1,4 @@
-// LINT_TAG B44A98CCAA1D6BC74656DAC219F7C0795A5AA760932C5B4E57B3487F8410E51D
+// LINT_TAG 22CAE345810BBF8650CAF5AAA3B7FB5269CCA257C8BADE2E0111B8C56BAEA7FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,9 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
@@ -227,6 +230,38 @@ public class ReceivingInspectionCodeMaintenanceController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new RiCriteriaUsageListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ri/getDefaultCriteria", method = RequestMethod.PUT)
+    public @ResponseBody RiGetDefaultCritResponseDTO getDefaultCriteria(@RequestBody RiGetDefaultCritRequestDTO aRequest) {
+        RiGetDefaultCritResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = riCodeMaintenanceService.getDefaultCriteria(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RiGetDefaultCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ri/updateRiDefaultCriteria", method = RequestMethod.PUT)
+    public @ResponseBody RiGetDefaultCritResponseDTO updateRiDefaultCriteria(@RequestBody RiUpdateDefaultCritRequestDTO aRequest) {
+        RiGetDefaultCritResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = riCodeMaintenanceService.updateDefaultCriteria(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RiGetDefaultCritResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

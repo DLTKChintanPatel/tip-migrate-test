@@ -1,4 +1,4 @@
-// LINT_TAG 2CFB8C72C2329D62E4D723FACA2B2464AE7DBE65C3D67B200766588706A0060A
+// LINT_TAG 4BF7E6F08AFB17A2B46B6FD075C753D1A36C724E806EEBC0257EE091CE7F1AEF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -485,6 +485,25 @@ public class RiCriteriaDAO extends BaseDAO{
         }
         response.setCriteriaUsageList(critUsageList);
         return response;
+    }
+    
+    public RiCriteria getRiCriteria(long critSn, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiCriteria> criteria = builder.createQuery(RiCriteria.class);
+        Root<RiCriteria> root = criteria.from(RiCriteria.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), busUnit),
+                builder.equal(root.get("critSn"), critSn),
+                builder.equal(root.get("RStatus"), "A")
+        );
+        List<RiCriteria> critList = session.createQuery(criteria).getResultList();
+        
+        if(!critList.isEmpty()) {
+            return critList.get(0);
+        }
+        return null;
     }
     
 }
