@@ -1,4 +1,4 @@
-// LINT_TAG B7A26164051902499447ECF135EAAB2F07FAC7166F19FB38C9FCAAC26CD57D18
+// LINT_TAG F104BF570B4444CAD43E2C3052D208A1D656988FA092EA08529710712DD780BD
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -60,8 +60,8 @@ class TmRoomSetupController extends TrainingManagementController {
             .then( data => {
                 $log.info( 'saveUpdateTmRoomSetup: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_TRAINING_ROOM_SETUP" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_TRAINING_ROOM_SETUP);
+                    if ( data.data.message == "DUPLICATE_ROOM_SETUP" ) {
+                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_ROOM_SETUP);
                         angular.element('#warningMess').modal('show');
                     }else{
                         this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);

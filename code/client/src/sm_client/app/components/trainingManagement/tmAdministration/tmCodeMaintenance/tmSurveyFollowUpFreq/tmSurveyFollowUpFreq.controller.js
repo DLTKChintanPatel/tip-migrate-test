@@ -1,4 +1,4 @@
-// LINT_TAG C4DF8712FDDC7E391A187A557396E1ACA843EE1C0DE3A21262E2BF2D201E156C
+// LINT_TAG 5DDF90E6D3A0DB0C6A2B8A1199F7442F1705B72D6D121FC0361D0B17AF43AF5D
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -60,8 +60,8 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
             .then( data => {
                 $log.info( 'saveUpdateTmSurveyFollowUpFreq: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_SURVEY_FOLLOWUP_FREQUENCY" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_SURVEY_FOLLOWUP_FREQUENCY);
+                    if ( data.data.message == "DUPLICATE_FOLLOW_UP_FREQUENCY" ) {
+                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_FOLLOW_UP_FREQUENCY);
                         angular.element('#warningMess').modal('show');
                     }else{
                         this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);

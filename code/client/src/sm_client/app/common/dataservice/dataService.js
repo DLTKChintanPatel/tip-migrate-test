@@ -1,4 +1,4 @@
-// LINT_TAG 2B2CE8EADCD9943DBF0633B7F11A1F2EEA321AE76C24F4C55005AFDFC2EF260D
+// LINT_TAG 242FE114B5CCB036AE7F10E96E5C590C1259403E21CFD9EFDDAB84A8072DF6AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5416,6 +5416,14 @@ class DataService {
 
     saveUpdateTmRoomSetup(params) {
         return this.doPut('cm/updateSaveRoomSetup', params);
+    }
+
+    getTmTrainingTypeList(params) {
+        return this.doPut('cm/getTrainingTypeList', params);
+    }
+
+    saveUpdateTmTrainingType(params) {
+        return this.doPut('cm/updateSaveTrainingType', params);
     }
 
     riGetPurchasingDetail(params) {

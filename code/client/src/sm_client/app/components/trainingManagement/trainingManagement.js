@@ -1,4 +1,4 @@
-// LINT_TAG 2F0B522D12196BA73A7229B984C10CD3636F8E05A4504472EDB35955F8EEFA19
+// LINT_TAG 94173453C638B747F4085A8457F6093D838E747D7DBB57AFA9614CD1F6C613F8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,6 +17,7 @@ import tmSkillClassification from './tmAdministration/tmCodeMaintenance/tmSkillC
 import tmTrainingMethod from './tmAdministration/tmCodeMaintenance/tmTrainingMethod/tmTrainingMethod';
 import tmSurveyFollowUpFreq from './tmAdministration/tmCodeMaintenance/tmSurveyFollowUpFreq/tmSurveyFollowUpFreq';
 import tmRoomSetup from './tmAdministration/tmCodeMaintenance/tmRoomSetup/tmRoomSetup';
+import tmTrainingType from './tmAdministration/tmCodeMaintenance/tmTrainingType/tmTrainingType';
 
 import tmSetup from './tmAdministration/tmSetup/tmSetup';
 
@@ -41,6 +42,7 @@ let trainingManagement = angular.module( 'app.trainingmanagement', [
     tmTrainingMethod.name,
     tmSurveyFollowUpFreq.name,
     tmRoomSetup.name,
+    tmTrainingType.name,
     tmSetup.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

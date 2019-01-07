@@ -1,4 +1,4 @@
-// LINT_TAG 20C5BD0066BAF824B1B2B39E03F41B07C6A0A0F42CE96E49E4124A526EEAC750
+// LINT_TAG 603B5E5C242AF2D2970F82EABB4EB58D38715228552B9C52D9AD80A3F7D8A838
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2331,6 +2331,12 @@ class AppController extends ComponentController {
                                         "name": lang.TRAINING_ROOM_SETUP,
                                         "url": "app.trainingmanagement.tmroomsetup.tmroomsetupquery",
                                         "accessType": this.userData.menuAccessMap["TMfrmTMRoomSetup575"] ? this.userData.menuAccessMap["TMfrmTMRoomSetup575"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMTrainingType575'),
+                                        "name": lang.TRAINING_TYPE,
+                                        "url": "app.trainingmanagement.tmtrainingtype.tmtrainingtypequery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMTrainingType575"] ? this.userData.menuAccessMap["TMfrmTMTrainingType575"].accessType : "N"
                                     },
                                 ]
                             }
