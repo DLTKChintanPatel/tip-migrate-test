@@ -1,4 +1,4 @@
-// LINT_TAG 151F1A304A1F1F4C6D4CDA68107B3CD34012DF2CADF2734E94E76EB06E6FEF24
+// LINT_TAG A95235A9EB23CA65EE6102F1A22E81448B157CB30B056E90170BBBCED34E7975
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5525,7 +5525,25 @@ class DataService {
 
     riDeleteCriteriaRow(params) {
         return this.doPut('ri/deleteCriteriaRow', params);
-    }    static factory($q, $http, restService) {
+    }
+
+    getManufacturerListForCodeMaintenance(params) {
+        return this.doPut('cm/getManufacturerList', params);
+    }
+
+    saveOrUpdateManufacturer(params) {
+        return this.doPut('cm/updateSaveManufacturer', params);
+    }
+
+    getProjectListForCodeMaintenance(params) {
+        return this.doPut('find/contract', params);
+    }
+
+    saveOrUpdateProject(params) {
+        return this.doPut('cm/updateSaveProject', params);
+    }
+
+    static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
     }

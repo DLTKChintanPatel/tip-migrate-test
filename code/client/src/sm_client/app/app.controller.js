@@ -1,4 +1,4 @@
-// LINT_TAG E999CF036A0592C13242509A556570F27277EDA57977E0AEE0B5167EEC09218
+// LINT_TAG F6E08FAD560932EFF582B61FBECFF49A89197E04F9135FF186AEE13CFF8B702A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1998,12 +1998,6 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
                             },
                             {
-                                "isVisible": this.userCanViewPage('RIfrmGManufacturer92'),
-                                "name": lang.MANUFACTURER,
-                                "url": "app.codemaintenance.manufacturer.manufacturerquery",
-                                "accessType": this.userData.menuAccessMap.RIfrmGManufacturer92 ? this.userData.menuAccessMap.RIfrmGManufacturer92.accessType : "N"
-                            },
-                            {
                                 "isVisible": true, //this.userCanViewPage('RIfrmRiMaster70'),
                                 "name": lang.CRITERIA_CLASSIFICATION,
                                 "url": "app.codemaintenance.ricriteriaclassification.ricriteriaclassificationquery"
@@ -3459,7 +3453,19 @@ class AppController extends ComponentController {
                                         "name": lang.CRITERIA_CLASSIFICATION,
                                         "url": "app.codemaintenance.criteriaclassification.criteriaclassificationquery",
                                         "accessType": this.userData.menuAccessMap.MDfrmCriteriaClassification953 ? this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType : "N"
-                                    }
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmManufacturer953'),
+                                        "name": lang.MANUFACTURER,
+                                        "url": "app.codemaintenance.manufacturer.manufacturerquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmManufacturer953 ? this.userData.menuAccessMap.MDfrmManufacturer953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmProject953'),
+                                        "name": lang.PROJECT,
+                                        "url": "app.codemaintenance.project.projectquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmProject953 ? this.userData.menuAccessMap.MDfrmProject953.accessType : "N"
+                                    },
                                 ]
                             }
                         ]

@@ -1,4 +1,4 @@
-// LINT_TAG 3BFF2F480A99A9DF49708AC664FD1D4071AA8AE39F8FA3FB4561FFC6A36BB251
+// LINT_TAG 379FE333F7DB552A26783445F609641475ED142F5D3A6CDF0FEA37C71B42301
 'use strict';
 
 class Enums {
@@ -615,9 +615,13 @@ class Enums {
           this.KEYWORD_LIST_GENERIC_NAME = "keywordListGridGenericName";
           this.KEYWORD_LIST_GRID_CONTAINER = "keywordListGridContainer";
 
-          // Manufacturer Code maintenance
-          this.MANUFACTURER_LIST_GRID_CONTAINER = "manufacturerCodeMaintenanceGridContainer"
-          this.MANUFACTURER_LIST_GENERIC_NAME = "manufacturerCodeMaintenanceGridGenericName"
+        // Manufacturer Code maintenance
+        this.MANUFACTURER_LIST_GRID_CONTAINER = "manufacturerCodeMaintenanceGridContainer";
+        this.MANUFACTURER_LIST_GENERIC_NAME = "manufacturerCodeMaintenanceGridGenericName";
+
+        // Project Code maintenance
+        this.PROJECT_LIST_CODE_MAINTENANCE_GRID_CONTAINER = "projectCodeMaintenanceGridContainer";
+        this.PROJECT_LIST_CODE_MAINTENANCE_GENERIC_NAME = "projectCodeMaintenanceGridGenericName";
 
 	    //CRITERIA CLASSIFICATION
         this.CRITERIA_CLASSIFICATION_GRID_CONTAINER = 'criteriaClassificationGridContainer';

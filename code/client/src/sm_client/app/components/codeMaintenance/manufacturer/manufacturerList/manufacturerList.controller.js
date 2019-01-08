@@ -1,4 +1,4 @@
-// LINT_TAG 83EC3296F95F0763B10E453A00BA3E3DE1E4E3665361E8333F6D41B1D858C086
+// LINT_TAG E93908B579FED7C40B45B0B04CB84D9A2189D051A9354A61824574368ECCA384
 'use strict';
 import $log from 'hlog';
 import ManufacturerController from '../manufacturer.controller'
@@ -14,7 +14,7 @@ import {
 
 class ManufacturerListController extends ManufacturerController {
     constructor(manufacturerListService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $location, $timeout, manufacturerService) {
-        super("manufacturerList", manufacturerListService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $timeout)
+        super("manufacturerList", manufacturerService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $timeout)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -35,21 +35,22 @@ class ManufacturerListController extends ManufacturerController {
         });
         $scope.$on('DELETE_MANUFACTURER_RECORD', function (event, arg) {
             self.manufacturerListData = self.domain.originalGridData;
+            self.loadData();
             self.changeSelectedRow();
-        });
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.originalGridData.slice(),
-            paginate: false
         });
         this.loadData();
     }
-
+    
     loadData() {
         if (this.domain.originalGridData) {
             this.manufacturerListData = this.domain.originalGridData;
         } else {
             this.manufacturerListData = [];
         }
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.manufacturerListData,
+            paginate: false
+        });
         this.manufacturerGridConfig = this.getListGridConfig(this);
     }
 
