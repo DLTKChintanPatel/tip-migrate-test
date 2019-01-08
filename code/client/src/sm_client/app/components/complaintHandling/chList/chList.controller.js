@@ -1,4 +1,4 @@
-// LINT_TAG 2D95607372923634DF0F1E6F36146DE7957D5895F2406A0C2BC02837774D1524
+// LINT_TAG 1B9F7B4BFC4F8620CAA50AADEF9F236B983ACF1AA889996A7D4FF8C5E996C8B9
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -362,9 +362,9 @@ class ChListController extends ComplaintHandlingController {
         gridConfig.onInitNewRow = (e) => {
             $log.info('onInitNewRow', e);
         };
-        // gridConfig.stateStoring = self.ourInitGridStateStoring(self.chListGridContainer, self.chListGenericName);
+        gridConfig.stateStoring = self.ourInitGridStateStoring(self.chListGridContainer, self.chListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            // getToolBarConfig(e, self, self.chListGridContainer, self.chListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+            getToolBarConfig(e, self, self.chListGridContainer, self.chListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
             let mr = {
                 "location": "after",
                 "widget": "dxButton",
