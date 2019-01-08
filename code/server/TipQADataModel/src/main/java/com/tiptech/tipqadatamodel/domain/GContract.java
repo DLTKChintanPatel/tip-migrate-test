@@ -1,7 +1,8 @@
-// LINT_TAG 432DF7ED3C1A81EE26BB43C28D0E415A06E4040FCE81DFFEDA1E65B0E01CBB2E
+// LINT_TAG FA1DCF5B240DC165FD830B302798E33336B5329EDB513F40B5442E7E49B29C63
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.Date;
 
 
 /**
@@ -20,6 +21,9 @@ public class GContract  extends DomainBase {
      private String appliesToFracas;
      private String projectDesc;
      private String contractType;
+     private String hostOrganization;
+     private Date hostLastImportDate;
+     private String hostMrpType;
 
     public GContract() {
     }
@@ -117,7 +121,30 @@ public class GContract  extends DomainBase {
         this.contractType = contractType;
     }
 
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
 
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+     
 
 
 }

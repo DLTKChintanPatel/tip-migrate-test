@@ -7559,3 +7559,7 @@ ENTER_VALID_MANUFACTURER = Please Enter Valid Manufacturer
 DUPLICATE_PROJECT = A duplicate Project record exists. Please re-enter
 ENTER_VALID_PROJECT = Please Enter Valid Project
 CRITICALITY_CODE = Criticality Code
+PROJECT_DESCRIPTION = Project Description
+USE_PROJECT_TO_NCR_RELATION_FOR_APPROVING_THIS_PROJECT = Use Project to NCR Relation for Approving This Project
+HOST_LAST_IMPORT_DATE = Host Last Import Date
+PLEASE_ENTER_A_VALID_PROJECT_BEFORE_CONTINUING = Please enter a valid Project before continuing

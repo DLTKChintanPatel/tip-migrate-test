@@ -51,5 +51,15 @@
     <property name="contractType" type="string">
       <column length="125" name="CONTRACT_TYPE"/>
     </property>
+    <property name="hostOrganization" type="string">
+      <column length="10" name="HOST_ORGANIZATION"/>
+    </property>
+    <property name="hostLastImportDate" type="timestamp">
+      <column length="7" name="HOST_LAST_IMPORT_DATE">
+      </column>
+    </property>
+    <property name="hostMrpType" type="string">
+      <column length="12" name="HOST_MRP_TYPE"/>
+    </property>
   </class>
 </hibernate-mapping>
