@@ -1,7 +1,7 @@
-// LINT_TAG 754B2E6C62AADC889B54DBDDFC0F275024BC108CBAE596F1DED900A2BBF3A058
+// LINT_TAG 3B5CE6126601E8981A8D587AF5730B7F91506DB3D3D20A36A7B58DF2B702D09A
 'use strict';
 import $log from 'hlog';
-import RiCriteriaClassificationController from '../riCriteriaClassification.controller'
+import CriteriaClassificationController from '../criteriaClassification.controller'
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -10,19 +10,20 @@ import {
     gridDoubleClick
 } from './../../../grid/grid.controller';
 
-class RiCriteriaClassificationListController extends RiCriteriaClassificationController {
-    constructor(riCriteriaClassificationListService, dataService, $state, riCriteriaClassificationDomain, $stateParams, $q, $scope, $location, $timeout, riCriteriaClassificationService, messageDialogBoxService) {
-        super("riCriteriaClassificationList", riCriteriaClassificationService, dataService, $state, riCriteriaClassificationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
-        let self = this;
+class CriteriaClassificationListController extends CriteriaClassificationController {
+    constructor(criteriaClassificationListService, dataService, $state, criteriaClassificationDomain, $stateParams, $q, $scope, $location, $timeout, criteriaClassificationService, messageDialogBoxService) {
+        super("criteriaClassificationList", criteriaClassificationService, dataService, $state, criteriaClassificationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
-        this.riCriteriaClassificationListService = riCriteriaClassificationListService;
+        this.criteriaClassificationListService = criteriaClassificationListService;
         this.parentScope = $scope.$parent.$parent;
-        this.riCriteriaClassificationGridContainer = this.enums.RI_CRITERIA_CLASSIFICATION_GRID_CONTAINER;
-        this.riCriteriaClassificationGridGenericName = this.enums.RI_CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME;
-        this.riCriteriaClassificationListData = [];
 
-        $scope.$on('RI_CRITERIA_CLASSIFICATION_RECORD_CHANGED', function (event, arg) {
+        this.criteriaClassificationGridContainer = this.enums.CRITERIA_CLASSIFICATION_GRID_CONTAINER;
+        this.criteriaClassificationGridGenericName = this.enums.CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME;
+        let self = this;
+        this.criteriaClassificationListData = [];
+
+        $scope.$on('CRITERIA_CLASSIFICATION_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         });
         this.domain.createMapSource();
@@ -30,17 +31,17 @@ class RiCriteriaClassificationListController extends RiCriteriaClassificationCon
     }
 
     loadData() {
-        this.riCriteriaClassificationGridConfig = this.getListGridConfig(this);
+        this.criteriaClassificationGridConfig = this.getListGridConfig(this);
     }
 
     changeSelectedRow() {
-        let dataGrid = getGridInstance(this.riCriteriaClassificationGridContainer);
+        let dataGrid = getGridInstance(this.criteriaClassificationGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.riCriteriaClassificationListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.criteriaClassificationListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -57,7 +58,7 @@ class RiCriteriaClassificationListController extends RiCriteriaClassificationCon
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = getGridInstance(self.riCriteriaClassificationGridContainer);
+            let dataGrid = getGridInstance(self.criteriaClassificationGridContainer);
 
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -68,9 +69,9 @@ class RiCriteriaClassificationListController extends RiCriteriaClassificationCon
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
-                    self.riCriteriaClassificationRowData = e.component.getSelectedRowsData(0)[0];
-                    if (self.riCriteriaClassificationRowData) {
-                        this.domain.currentSelectedRecord = self.riCriteriaClassificationRowData
+                    self.criteriaClassificationRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.criteriaClassificationRowData) {
+                        this.domain.currentSelectedRecord = self.criteriaClassificationRowData
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -99,13 +100,13 @@ class RiCriteriaClassificationListController extends RiCriteriaClassificationCon
             this.setAccess();
         };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.riCriteriaClassificationGridContainer, self.riCriteriaClassificationGridGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.criteriaClassificationGridContainer, self.criteriaClassificationGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.riCriteriaClassificationGridContainer, self.riCriteriaClassificationGridGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.criteriaClassificationGridContainer, self.criteriaClassificationGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.ricriteriaclassification.ricriteriaclassificationformview');
+                this.$state.go('app.codemaintenance.criteriaclassification.criteriaclassificationformview');
             } else {
                 this.domain.currentSelectedRecord = e.data
                 this.setAccess();
@@ -118,4 +119,4 @@ class RiCriteriaClassificationListController extends RiCriteriaClassificationCon
     }
 }
 
-export default RiCriteriaClassificationListController;
+export default CriteriaClassificationListController;

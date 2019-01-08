@@ -1,4 +1,4 @@
-// LINT_TAG BC90587DF4FABABFBBE3D0617F4D28780F1712CC274EBE98F3ED00FF4EC09C95
+// LINT_TAG 151F1A304A1F1F4C6D4CDA68107B3CD34012DF2CADF2734E94E76EB06E6FEF24
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4046,6 +4046,15 @@ class DataService {
 
     getDesignAuthorityList(params) {
         return this.doPut('cm/getDesignAuthorityList', params);
+    }
+
+    //Criteria Classification
+    getClassCodeList(params) {
+        return this.doPut('cm/getClassCodeList', params);
+    }
+
+    updateSaveClassCode(params) {
+        return this.doPut('/cm/updateSaveClassCode', params);
     }
 
     getContractProgramData(params) {

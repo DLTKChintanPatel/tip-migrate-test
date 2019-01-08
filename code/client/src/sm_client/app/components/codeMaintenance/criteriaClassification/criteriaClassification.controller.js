@@ -1,21 +1,21 @@
-// LINT_TAG D968BE1A0D07A30D03DC8474B7BC3A423670802917EC4505B9D8B30264F9027
+// LINT_TAG AB73AB3D2DE492A5090F1BED4861003D3A407FB672533D3C1EB9A7A0542A1AB7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
-class RiCriteriaClassificationController extends ComponentController {
-    constructor(name, riCriteriaClassificationService, dataService, $state, riCriteriaClassificationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+class CriteriaClassificationController extends ComponentController {
+    constructor(name, criteriaClassificationService, dataService, $state, criteriaClassificationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
-        this.riCriteriaClassificationService = riCriteriaClassificationService;
+        this.criteriaClassificationService = criteriaClassificationService;
         this.dataService = dataService;
         this.$state = $state;
-        this.domain = riCriteriaClassificationDomain;
+        this.domain = criteriaClassificationDomain;
         this.Scope = $scope;
         this.timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        console.log("RiCriteriaClassification:", this);
+        console.log("CriteriaClassification:", this);
         if (!this.vari) {
             this.initLanguage(timeout);
         }
@@ -42,7 +42,7 @@ class RiCriteriaClassificationController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if(this.userData.menuAccessMap.MDfrmCriteriaClassification953 && this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -80,7 +80,7 @@ class RiCriteriaClassificationController extends ComponentController {
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.setAccess();
-        this.Scope.$broadcast('RI_CRITERIA_CLASSIFICATION_RECORD_CHANGED');
+        this.Scope.$broadcast('CRITERIA_CLASSIFICATION_RECORD_CHANGED');
     }
 
     openDeleteConfirmModal() {
@@ -88,38 +88,22 @@ class RiCriteriaClassificationController extends ComponentController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteSelectedRecord();
+                    this.deleteOrReactivateSelectedRecord('I');
                 }
             });
     }
 
-    reactivateSelectedRecord() {
+    deleteOrReactivateSelectedRecord(rStatus) {
         let params = {
-            riCriteriaClassificationRecord: {
+            classCode: {
                 ...this.domain.currentSelectedRecord,
-                rstatus: 'A'
-            }
+                rstatus: rStatus
+            },
+            businessUnit: this.userData.businessUnit,
+            isNew: false
         };
 
-        this.riCriteriaClassificationService.deleteOrReactivateRiCriteriaClassificationRecord(params).then(data => {
-            if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
-    }
-
-    deleteSelectedRecord() {
-        let params = {
-            riCriteriaClassificationRecord: {
-                ...this.domain.currentSelectedRecord,
-                rstatus: 'I'
-            }
-        };
-
-        this.riCriteriaClassificationService.deleteOrReactivateRiCriteriaClassificationRecord(params).then(data => {
+        this.criteriaClassificationService.updateSaveClassCode(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -142,19 +126,19 @@ class RiCriteriaClassificationController extends ComponentController {
             this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
         this.domain.createMapSource();
-        this.Scope.$broadcast('RI_CRITERIA_CLASSIFICATION_RECORD_CHANGED');
+        this.Scope.$broadcast('CRITERIA_CLASSIFICATION_RECORD_CHANGED');
     }
 
-    createNewRiCriteriaClassification() {
+    createNewCriteriaClassification() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
-        this.Scope.$broadcast('RI_CRITERIA_CLASSIFICATION_RECORD_CHANGED');
-        this.$state.go('app.ricriteriaclassification.ricriteriaclassificationformview');
+        this.Scope.$broadcast('CRITERIA_CLASSIFICATION_RECORD_CHANGED');
+        this.$state.go('app.codemaintenance.criteriaclassification.criteriaclassificationformview');
     }
 
     cancelChanges() {
         this.clearFlags();
-        this.Scope.$broadcast('RI_CRITERIA_CLASSIFICATION_RECORD_CHANGED');
+        this.Scope.$broadcast('CRITERIA_CLASSIFICATION_RECORD_CHANGED');
     }
 
     clearFlags() {
@@ -163,7 +147,7 @@ class RiCriteriaClassificationController extends ComponentController {
     }
 
     saveChanges() {
-        this.Scope.$broadcast('SAVE_RI_CRITERIA_CLASSIFICATION_CHANGES');
+        this.Scope.$broadcast('SAVE_CRITERIA_CLASSIFICATION_CHANGES');
     }
 
     dataModified() {
@@ -171,4 +155,4 @@ class RiCriteriaClassificationController extends ComponentController {
     }
 }
 
-export default RiCriteriaClassificationController;
+export default CriteriaClassificationController;
