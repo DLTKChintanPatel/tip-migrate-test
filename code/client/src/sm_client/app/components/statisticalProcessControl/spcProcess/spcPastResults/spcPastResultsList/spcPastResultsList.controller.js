@@ -1,4 +1,4 @@
-// LINT_TAG 4C0480F15077F4133A19F32EAF98617F403E3FF8F026A7E583E95FB21721BA0A
+// LINT_TAG 36BB54B3C659705CB78BF4CFA199119C6A3BF863532011CFB8563DE4C6435718
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller'
@@ -65,6 +65,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
                     self.spcPastResultsRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.spcPastResultsRowData) {
                         this.domain.currentSelectedRecord = self.spcPastResultsRowData
+                        this.domain.sessionAvailable = true;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -102,6 +103,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.gridData.indexOf(e.data);
+                this.sessionAvailable = true;
                 this.changeSelectedRow();
             }
         };

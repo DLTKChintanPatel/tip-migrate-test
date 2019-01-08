@@ -1,4 +1,4 @@
-// LINT_TAG C8AEC7BB85B76B69E4A4D8224D946ADD5E5E149BF57847C8EF7354E06ECB5CC6
+// LINT_TAG 2949FBCF4AB9A4C2EB712520D1B4A1AE45880F1E34E70FD3F1E0D0C341B55417
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller'
@@ -44,6 +44,7 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
                         this.domain.originalData = angular.copy(data.spcSubgroupList);
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = {};
+                        this.domain.sessionAvailable = false;
                         this.domain.points = pointsData.spcPointList;
                         this.domain.createMapSource();
                         this.$state.go('app.statisticalprocesscontrol.spcpastresults.spcpastresultslist');

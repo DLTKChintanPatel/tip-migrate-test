@@ -1,4 +1,4 @@
-// LINT_TAG 3396311218009E41893A5AC7E1959A1A2E2F5B9F0CB7DA6D003DD787DE2CA79B
+// LINT_TAG BC90587DF4FABABFBBE3D0617F4D28780F1712CC274EBE98F3ED00FF4EC09C95
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -25,8 +25,6 @@ class DataService {
         this.childIndex = 0;
         this.woListState = {};
         this.ncData = {};
-        this.caData = {};
-        this.caReturnState = null;
         this.caReturning = false;
         this.hasLangObj = false;
 
@@ -177,22 +175,6 @@ class DataService {
 
     getWoListState() {
         return this.woListState;
-    }
-
-    setCaData(caData) {
-        this.caData = caData;
-    }
-
-    getCaData() {
-        return this.caData;
-    }
-
-    setCaReturnState(caReturnState) {
-        this.caReturnState = caReturnState;
-    }
-
-    getCaReturnState() {
-        return this.caReturnState;
     }
 
     setCaReturning(caReturning) {
@@ -1960,7 +1942,7 @@ class DataService {
         return this.doPut('ca/getCaTypes', params);
     }
 
-    saveCaDiscirncy(params) {
+    saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
     }
 
@@ -2077,6 +2059,42 @@ class DataService {
     getCaFactoryCodes(params) {
         return this.doPut('ca/factoryCodeList', params);
     }
+
+    //Nonconformance
+    // TODO Remove
+    // query/getQuerySetup
+    // nc/queryNcList
+    // nc/get
+
+    queryChList(params) {
+        return this.doPut('ch/queryChList', params);
+    }
+
+    getChList(params) {
+        return this.doPut('ch/list', params);
+    }
+
+    getChRecord(params) {
+        return this.doPut('ch/get', params);
+    }
+
+    getChActionHistoryList(params) {
+        return this.doPut('ch/actionHistory', params);
+    }
+
+    saveChIdentification(params) {
+        return this.doPut('ch/createOrUpdate', params);
+    }
+
+    saveChDiscrepancy(params) {
+        return this.doPut('ch/saveDiscrepancy', params);
+    }
+
+    getChSerialMaster(params) {
+        return this.doPut('ch/getChSerialMasterList', params);
+    }
+
+
 
     //Nonconformance
     // TODO Remove
@@ -3099,6 +3117,10 @@ class DataService {
 
     getNcPwAdmin(params) {
         return this.doPut('nc/pwAdmin', params);
+    }
+
+    getChPwAdmin(params) {
+        return this.doPut('ch/pwAdmin', params);
     }
 
     getCaPwAdmin(params) {
@@ -5401,6 +5423,54 @@ class DataService {
         return this.doPut('cm/updateSavePersonnelClass', params);
     }
 
+    getTmPersonnelTypeList(params) {
+        return this.doPut('cm/getPersonnelTypeList', params);
+    }
+
+    saveUpdateTmPersonnelType(params) {
+        return this.doPut('cm/updateSavePersonnelType', params);
+    }
+
+    getTmSkillClassificationList(params) {
+        return this.doPut('cm/getSkillClassificationList', params);
+    }
+
+    saveUpdateTmSkillClassification(params) {
+        return this.doPut('cm/updateSaveSkillClassification', params);
+    }
+
+    getTmTrainingMethodList(params) {
+        return this.doPut('cm/getTrainingMethodList', params);
+    }
+
+    saveUpdateTmTrainingMethod(params) {
+        return this.doPut('cm/updateSaveTrainingMethod', params);
+    }
+
+    getTmSurveyFollowUpFreqList(params) {
+        return this.doPut('cm/getSurveyFollowUpList', params);
+    }
+
+    saveUpdateTmSurveyFollowUpFreq(params) {
+        return this.doPut('cm/updateSaveSurveyFollowUp', params);
+    }
+
+    getTmRoomSetupList(params) {
+        return this.doPut('cm/getRoomSetupList', params);
+    }
+
+    saveUpdateTmRoomSetup(params) {
+        return this.doPut('cm/updateSaveRoomSetup', params);
+    }
+
+    getTmTrainingTypeList(params) {
+        return this.doPut('cm/getTrainingTypeList', params);
+    }
+
+    saveUpdateTmTrainingType(params) {
+        return this.doPut('cm/updateSaveTrainingType', params);
+    }
+
     riGetPurchasingDetail(params) {
         return this.doPut('ri/getPurchasingDetail', params);
     }
@@ -5432,8 +5502,17 @@ class DataService {
     deleteRiFAI(params) {
         return this.doPut('ri/deleteRiFAI', params);
     }
+    riAddCriteriaRow(params) {
+        return this.doPut('ri/addCriteriaRow', params);
+    }
+    
+    riAddRemainingCriteriaRows(params) {
+        return this.doPut('ri/addRemainingCriteriaRows', params);
+    }
 
-    static factory($q, $http, restService) {
+    riDeleteCriteriaRow(params) {
+        return this.doPut('ri/deleteCriteriaRow', params);
+    }    static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
     }

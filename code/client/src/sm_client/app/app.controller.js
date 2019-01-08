@@ -1,4 +1,4 @@
-// LINT_TAG 3D2E51236656DC4B9869DE331CC057A415FE398EDBCB66DA39F28F67E76D301F
+// LINT_TAG CEF7A3F8C58E424D7E0DC88EBBF6EC56C1D3729AF0F6A546BC30C7EAEA968D2B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1962,13 +1962,36 @@ class AppController extends ComponentController {
                                 "name": lang.CLAUSE,
                                 "url": "app.riclause.riclausequery",
                                 "accessType": this.userData.menuAccessMap.RIfrmGClauseCode92 ? this.userData.menuAccessMap.RIfrmGClauseCode92.accessType : "N"
-                            },
-                            {
+                            },                            {
                                 "isVisible": this.userCanViewPage('RIfrmRiFirstArticle70'),
                                 "name": lang.FAI_INSPECT,
                                 "url": "app.rifai.rifaiquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
                             },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRiMaster70'),
+                                "name": lang.RI_MASTER_RELATION,
+                                "url": "app.rimasterrelation",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmGManufacturer92'),
+                                "name": lang.MANUFACTURER,
+                                "url": "app.codemaintenance.manufacturer.manufacturerquery",
+                                "accessType": this.userData.menuAccessMap.RIfrmGManufacturer92 ? this.userData.menuAccessMap.RIfrmGManufacturer92.accessType : "N"
+                            },
+                            {
+                                "isVisible": true, //this.userCanViewPage('RIfrmRiMaster70'),
+                                "name": lang.CRITERIA_CLASSIFICATION,
+                                "url": "app.codemaintenance.ricriteriaclassification.ricriteriaclassificationquery"
+                                //"accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
+                            },
+                            {
+                                "isVisible": true, //this.userCanViewPage('RIfrmRiMaster70'),
+                                "name": lang.CRITERIA_STATUS,
+                                "url": "app.codemaintenance.ricriteriastatus.ricriteriastatusquery"
+                                //"accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
+                            }
                         ]
                     }]
                 }]
@@ -2283,6 +2306,42 @@ class AppController extends ComponentController {
                                         "name": lang.PERSONNEL_CLASS,
                                         "url": "app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery",
                                         "accessType": this.userData.menuAccessMap["TMfrmTMPersonnelClass575"] ? this.userData.menuAccessMap["TMfrmTMPersonnelClass575"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMPersonnelType575'),
+                                        "name": lang.PERSONNEL_TYPE,
+                                        "url": "app.trainingmanagement.tmpersonneltype.tmpersonneltypequery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMPersonnelType575"] ? this.userData.menuAccessMap["TMfrmTMPersonnelType575"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMSkillLevelByEmpRpt573'),
+                                        "name": lang.SKILL_CLASSIFICATION,
+                                        "url": "app.trainingmanagement.tmskillclassification.tmskillclassificationquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMSkillLevelByEmpRpt573"] ? this.userData.menuAccessMap["TMfrmTMSkillLevelByEmpRpt573"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMTrainingMethod575'),
+                                        "name": lang.TRAINING_METHOD,
+                                        "url": "app.trainingmanagement.tmtrainingmethod.tmtrainingmethodquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMTrainingMethod575"] ? this.userData.menuAccessMap["TMfrmTMTrainingMethod575"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMSurveyFrequency575'),
+                                        "name": lang.SURVEY_FOLLOWUP_FREQUENCY,
+                                        "url": "app.trainingmanagement.tmsurveyfollowupfreq.tmsurveyfollowupfreqquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMSurveyFrequency575"] ? this.userData.menuAccessMap["TMfrmTMSurveyFrequency575"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMRoomSetup575'),
+                                        "name": lang.TRAINING_ROOM_SETUP,
+                                        "url": "app.trainingmanagement.tmroomsetup.tmroomsetupquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMRoomSetup575"] ? this.userData.menuAccessMap["TMfrmTMRoomSetup575"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMTrainingType575'),
+                                        "name": lang.TRAINING_TYPE,
+                                        "url": "app.trainingmanagement.tmtrainingtype.tmtrainingtypequery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMTrainingType575"] ? this.userData.menuAccessMap["TMfrmTMTrainingType575"].accessType : "N"
                                     },
                                 ]
                             }
@@ -3067,7 +3126,19 @@ class AppController extends ComponentController {
                 "heading": lang.COMPLAINT_HANDLING,
                 "menuItem": [
                     {
-                        "menuName": lang.PROCESS
+                        "menuName": lang.PROCESS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userData.restrictSupplier? this.userCanViewPage('PSfrmNcProcess65') : this.userCanViewPage('NCfrmNcProcess65'),
+                                        "name": lang.COMPLAINT_HANDLING,
+                                        "url": "app.complainthandling.chlist",
+                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmNcProcess65 ? this.userData.menuAccessMap.PSfrmNcProcess65.accessType : "N") : (this.userData.menuAccessMap.NCfrmNcProcess65 ? this.userData.menuAccessMap.NCfrmNcProcess65.accessType : "N")
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.REPORTS

@@ -1,4 +1,4 @@
-// LINT_TAG B953D75CB590E7D0A3B2EE9687E92BC15154D70B5F6037CF90C5CA92FBA65571
+// LINT_TAG B38882CD3334AD18EBEC73157C654EF960AD72C64DB842DBFDB5644FD5C9CC1D
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -20,6 +20,7 @@ import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
+import './complaintHandling/complaintHandling';
 import './ncvoid/ncvoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -69,6 +70,7 @@ import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riDefaultCriteria/riDefaultCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
+import './riAdministration/riMasterRelation/riMasterRelation';
 import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskCode/dmTaskCode';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
@@ -129,6 +131,7 @@ import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
+    'app.complainthandling',
     'app.ncvoid',
     'app.nctypesetup',
     'app.contracttolocationrelation',
@@ -241,7 +244,7 @@ export default angular.module( 'app.components', [
     'app.gtintransaction',
     'app.assettransaction',
     'app.gtescalation',
-    'app.issuetoupdate'
+    'app.issuetoupdate',
+    'app.rimasterrelation'
 ] )
     .controller( 'ComponentController', ComponentController );
-

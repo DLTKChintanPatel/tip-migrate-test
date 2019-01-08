@@ -1,4 +1,4 @@
-// LINT_TAG F77850F9B8E234A1E5C27619A7A7228C1BB980366950921A4F7E676EA459B14
+// LINT_TAG 7B2C8F050F99378D7E746602AAC11EF5D82945FA847B19073932A9089385FFE
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -92,20 +92,8 @@ class CaIdentificationController extends CorrectiveActionController {
             self.loadCAIdentificationData();
         });
 
-        // if(this.dataService.getCaData()) {
-        //     this.dataService.setCaData(null);
-        //     this.caData = this.domain.getCaData();
-        //     this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
-        //     this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
-        //     this.initUISortingOptions();
-        //     this.loadCAIdentificationData();
-        // }
-
         setTimeout(() => {
-            if(this.domain.getReadyToUpdateHeader()) {
-                this.setHeaderInfo( this.domain.getCaData(), this.parentScope );
-                this.domain.setReadyToUpdateHeader(false);
-            }
+            
         }, 0);
 
         var displayAdminPane = false;
@@ -157,7 +145,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
             this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
             this.initUISortingOptions();
-            this.loadCAIdentificationData();
+            this.loadCAIdentificationData()
         }
     }
 
@@ -166,6 +154,9 @@ class CaIdentificationController extends CorrectiveActionController {
             console.log("Generated Ca Info:", this.stateParams);
             super.updateDomainData(this.stateParams.caParams, this.parentScope);
             this.domain.isCAFromAM = true;
+        } else if(this.state.previousState.name.includes('app.statisticalprocesscontrol') && this.stateParams.caParams) {
+            this.domain.setCaReturnState(this.stateParams.caReturnState);
+            super.updateDomainData(this.stateParams.caParams, this.parentScope);
         }
     }
 
@@ -2104,8 +2095,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 // this.saveData();
                 if ((!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn > 0) {
                     super.unlockCa(this.caRecord.casn);
-                    this.dataService.setCaData(null);
-                    this.dataService.setCaReturnState(null);
+                    this.domain.setCaReturnState(null);
                 }
                 doLogout = false;
                 break;

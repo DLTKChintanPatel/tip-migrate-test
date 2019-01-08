@@ -1,4 +1,4 @@
-// LINT_TAG D17FEE099EF6532B9206E13EB7244370530E30C74F93243C22E81DA10393F94
+// LINT_TAG 110066D097D2EBF36EFE1CE246B5DABD0D0BA30079CD5E08840B1AA7431B1A58
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,7 @@ class CorrectiveActionDomain {
         this.processEnabled = false;
         this.reassignEnabled = false;
         this.readyToUpdateHeader = false;
+        this.caReturnState = null;
     }
 
     clear () {
@@ -147,12 +148,14 @@ class CorrectiveActionDomain {
         this.reassignEnabled = reassignEnabled;
     }
 
-    getReadyToUpdateHeader () {
-        return this.readyToUpdateHeader;
+    getCaReturnState() {
+        console.log(`GETTING RETURN STATE: ${this.caReturnState}`);
+        return this.caReturnState;
     }
 
-    setReadyToUpdateHeader ( readyToUpdateHeader ) {
-        this.readyToUpdateHeader = readyToUpdateHeader;
+    setCaReturnState(caReturnState) {
+        console.log(`SETTING RETURN STATE: ${caReturnState}`);
+        this.caReturnState = caReturnState;
     }
 
     static factory () {
