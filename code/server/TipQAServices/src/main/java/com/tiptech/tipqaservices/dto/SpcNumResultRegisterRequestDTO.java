@@ -1,4 +1,4 @@
-// LINT_TAG 8D351AF877FF8476035CAC63220738D9FF0D63F8D6F65F7A57FA26159B82ADB2
+// LINT_TAG 426CC25FBCF253D18FFE316C2AE2A339BAABB8BB883571C5F05D93AAE3006971
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,9 @@ import java.math.BigDecimal;
 public class SpcNumResultRegisterRequestDTO extends BaseRequestDTO {
 
     private long sessionSn;
+    private long critSn;
     private BigDecimal measure;
+    private boolean endSubgroup;
 
     public long getSessionSn() {
         return sessionSn;
@@ -20,6 +22,14 @@ public class SpcNumResultRegisterRequestDTO extends BaseRequestDTO {
 
     public void setSessionSn(long sessionSn) {
         this.sessionSn = sessionSn;
+    }
+    
+    public long getCritSn() {
+        return this.critSn;
+    }
+    
+    public void setCritSn(long critSn) {
+        this.critSn = critSn;
     }
 
     public BigDecimal getMeasure() {
@@ -29,5 +39,12 @@ public class SpcNumResultRegisterRequestDTO extends BaseRequestDTO {
     public void setMeasure(BigDecimal measure) {
         this.measure = measure;
     }
-
+    
+    public boolean getEndSubgroup() {
+        return this.endSubgroup;
+    }
+    
+    public void setEndSubgroup(boolean endSubgroup) {
+        this.endSubgroup = endSubgroup;
+    }
 }

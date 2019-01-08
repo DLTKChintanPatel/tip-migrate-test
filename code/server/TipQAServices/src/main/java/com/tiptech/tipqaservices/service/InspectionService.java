@@ -1,4 +1,4 @@
-// LINT_TAG 3B07F11EDF07E47884FE037C21292D00D83185A8D54EE46F107560AFF1C475B1
+// LINT_TAG F076CBE80C6393D32208E82243A0492DCEF9717328FD00DCB9F88EFF22E98A6B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3723,9 +3723,9 @@ public class InspectionService {
                 copyProperties(ipCriteria, spcCriteria, excluded);
                 if(ipCriteria.getCritRev() != null){
                     spcCriteria.setCritRev(ipCriteria.getCritRev()); 
-                 } else {
-                     spcCriteria.setCritRev(1); 
-                 }
+                } else {
+                    spcCriteria.setCritRev(1); 
+                }
                 ipCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria));
             }
             
@@ -3833,7 +3833,7 @@ public class InspectionService {
             requestData.setInstMtsn(0L);
         }
         if(requestData.getReviewCommentsMtsn() == null){
-            requestData.setReviewCommentsMtsn(0L);
+            requestData.setReviewCommentsMtsn(0L);  
         }
         IpCommCrit ipCommonCriteria = null;
         long ipCommCritPk = 0;
@@ -3923,15 +3923,15 @@ public class InspectionService {
             }
             
             //create spc Criteria
-            if(ipCommonCriteria.getSpcCritSn() == -1){
+            if(ipCommonCriteria.getSpcCritSn() == -1) {
                 SpcCommCrit spcCriteria = new SpcCommCrit();
                 String[] excluded = {"spcCommCritPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
                 copyProperties(ipCommonCriteria, spcCriteria, excluded);
                 if(ipCommonCriteria.getCritRev() != null){
                     spcCriteria.setCritRev(ipCommonCriteria.getCritRev()); 
-                 } else {
-                     spcCriteria.setCritRev(1); 
-                 }
+                } else {
+                    spcCriteria.setCritRev(1); 
+                }
                 ipCommonCriteria.setSpcCritSn(spcService.createIpSpcComCriteria(spcCriteria));
             }
             

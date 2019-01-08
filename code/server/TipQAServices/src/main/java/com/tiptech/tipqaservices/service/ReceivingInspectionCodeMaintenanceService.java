@@ -1,4 +1,4 @@
-// LINT_TAG 947D498C3A4F30647D9D34141001711380A49A24B637E971AE8BE26F370D0A89
+// LINT_TAG 6E61807F2E966039C333AD19B7F905B3D6AE344CF97D0D8920AD265CE41FDE1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -202,18 +202,18 @@ public class ReceivingInspectionCodeMaintenanceService {
                 long instMtsn = memoService.saveMemoHtml("RI", riCriteria.getBusinessUnit(), riCriteria.getInstText(), riCriteria.getInstMtsn());
                 riCriteria.setInstMtsn(instMtsn);
             }
-           
+            
             //spc criteria creation 
-            if( riCriteria.getSpcCritSn() == -1 ) {
+            if(riCriteria.getSpcCritSn() == -1) {
                 SpcCommCrit spcCriteria = new SpcCommCrit();
                 String[] excluded = {"spcCommCritPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
                 copyProperties(riCriteria, spcCriteria, excluded);
                 if(riCriteria.getCritRev() != null){
                     spcCriteria.setCritRev(riCriteria.getCritRev()); 
-                 } else {
-                     spcCriteria.setCritRev(1); 
-                 }
-                riCriteria.setSpcCritSn(spcService.createIpSpcComCriteria(spcCriteria));
+                } else {
+                    spcCriteria.setCritRev(1); 
+                }
+                riCriteria.setSpcCritSn(spcService.createRiSpcComCriteria(spcCriteria));
             }
             
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());
@@ -372,10 +372,10 @@ public class ReceivingInspectionCodeMaintenanceService {
                 copyProperties(riCriteria, spcCriteria, excluded);
                 if(riCriteria.getCritRev() != null){
                     spcCriteria.setCritRev(riCriteria.getCritRev()); 
-                 } else {
-                     spcCriteria.setCritRev(1); 
-                 }
-                riCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria));
+                } else {
+                    spcCriteria.setCritRev(1); 
+                }
+                riCriteria.setSpcCritSn(spcService.createRiSpcCriteria(spcCriteria));
             }
             
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());

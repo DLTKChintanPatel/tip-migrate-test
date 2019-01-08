@@ -7540,7 +7540,6 @@ OUT_STOCK_ROOM = Out Stock Room
 IN_STOCK_ROOM_LOCATION = In Stock Room Location
 IN_QUANTITY = In Quantity
 MAINTENANCE_DETAILS_NEEDED = Maintenance Details Needed 
-
 MAINTENANCE_DETAILS_UPDATED = Maintenance Details Updated
 TOOL_STATUS = TOOL_STATUS
 LAST_ISSUED_TO_LOCATION_CODE
@@ -7548,3 +7547,6 @@ TRANSACTION_OUT= Transaction Out
 RI_MASTER_RELATION = RI Master Relation
 PLEASE_ENTER_A_MANUFACTURER_BEFORE_CONTINUING = Please enter a Manufacturer before continuing
 PLEASE_ENTER_A_VALID_COUNTRY_BEFORE_CONTINUING = Please enter a valid Country before continuing
+SPC_CRITERION = SPC Criterion
+SPC_SAMPLE_SIZE = Sample Size
+SPC_SAMPLES_LEFT = Samples Left
