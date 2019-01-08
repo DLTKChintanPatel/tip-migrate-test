@@ -1,4 +1,4 @@
-// LINT_TAG F8BDF3580314EBB94F57C8FA74C41CB50C268B338E4CBFA673DEE4EC60CAC7CE
+// LINT_TAG 6F6F265C8569B2B3D1C7E7C68C3B6F1EE032A6C3F865693F4468E202EE4E51B0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -65,7 +65,7 @@ import findingCode from './findingCode/findingCode';
 import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 import machineCode from './machineCode/machineCode';
 import manufacturer from './manufacturer/manufacturer';
-import riCriteriaClassification from './riCriteriaClassification/riCriteriaClassification';
+import criteriaClassification from './criteriaClassification/criteriaClassification';
 import riCriteriaStatus from './riCriteriaStatus/riCriteriaStatus';
 import 'angular-ui-sortable';
 
@@ -125,7 +125,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
         partCriticalityCode.name,
         machineCode.name,
         manufacturer.name,
-        riCriteriaClassification.name,
+        criteriaClassification.name,
         riCriteriaStatus.name
         //dmTaskCode.name
 ])

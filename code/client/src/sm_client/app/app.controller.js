@@ -1,4 +1,4 @@
-// LINT_TAG A38D3BBB79F042A91AA7AEFE924511CB7371DB298112F0C83D53D2B1CAACB9CC
+// LINT_TAG E537D6268426DBC4E8C176D67B7BD3F470365D754D914D7B53D1F336373F401E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3430,6 +3430,12 @@ class AppController extends ComponentController {
                                         "name": lang.MACHINE_CODE,
                                         "url": "app.codemaintenance.machinecode.machinecodequery",
                                         "accessType": this.userData.menuAccessMap.SPCfrmSpcMachine454 ? this.userData.menuAccessMap.SPCfrmSpcMachine454.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmCriteriaClassification953'),
+                                        "name": lang.CRITERIA_CLASSIFICATION,
+                                        "url": "app.codemaintenance.criteriaclassification.criteriaclassificationquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmCriteriaClassification953 ? this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType : "N"
                                     }
                                 ]
                             }

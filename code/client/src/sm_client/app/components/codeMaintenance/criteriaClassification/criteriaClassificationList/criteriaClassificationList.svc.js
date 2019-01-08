@@ -1,7 +1,6 @@
-// LINT_TAG 4D5D11B11797A73F6CD93DF3E419386C199E51F12ECC74B4EBE5E8B4842D3C50
 'use strict';
 
-class RiCriteriaClassificationListService {
+class CriteriaClassificationListService {
     constructor(dataService) {
         this.dataService = dataService;
     }
@@ -10,17 +9,17 @@ class RiCriteriaClassificationListService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'model',
+                dataField: 'classification',
                 caption: lang.CLASSIFICATION_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'model',
+                dataField: 'description',
                 caption: lang.DESCRIPTION
             },
             {
                 alignment: 'center',
-                dataField: 'model',
+                dataField: 'classCriticalityCode',
                 caption: lang.CRITICALITY_CODE
             },
             {
@@ -33,9 +32,9 @@ class RiCriteriaClassificationListService {
     }
 
     static factory(dataService) {
-        return new RiCriteriaClassificationListService(dataService);
+        return new CriteriaClassificationListService(dataService);
     }
 }
 
-RiCriteriaClassificationListService.factory.$inject = ['dataService'];
-export default RiCriteriaClassificationListService;
+CriteriaClassificationListService.factory.$inject = ['dataService'];
+export default CriteriaClassificationListService;

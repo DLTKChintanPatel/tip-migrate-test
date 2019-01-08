@@ -1,9 +1,8 @@
-// LINT_TAG 93E483B10A34B6729E524F2D445BC02A899CCFE8385D3A4819DB349CCC10F133
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
-class RiCriteriaClassificationDomain {
+class CriteriaClassificationDomain {
     constructor () {
         this.clear();
     }
@@ -17,7 +16,6 @@ class RiCriteriaClassificationDomain {
         this.originalGridDataResults = [];
         this.isScreenReadOnly =false;
         this.queryData = {
-            includeChild: false,
             active: true
         };
         this.mapSource = {};
@@ -31,12 +29,12 @@ class RiCriteriaClassificationDomain {
     }
 
     dumpToLog () {
-        $log.info( 'riCriteriaClassificationDomain ', AP.get( this ) );
+        $log.info( 'criteriaClassificationDomain ', AP.get( this ) );
     }   
 
     static factory () {
-        return new RiCriteriaClassificationDomain();
+        return new CriteriaClassificationDomain();
     }
 }
 
-export default RiCriteriaClassificationDomain;
+export default CriteriaClassificationDomain;
