@@ -1,4 +1,4 @@
-// LINT_TAG 93C463B80B8A51A0F335BD357A17EB2802C1A382960334576D5F58B0DD8B0537
+// LINT_TAG 6C6D86E3699FDB9271AB963614149C0B451B10CBE6052C7950EBB6E027E71E1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -17,6 +18,7 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -41,6 +43,15 @@ public class GStandardTextDAO extends BaseDAO{
         cr.add(Restrictions.eq("appliesToRiCriteria", appliesToRiCriteria));
         List<GStandardText> siStdLines = cr.list();
         return siStdLines;
+    }
+    
+    public GStandardText getStandardTextRecord(List<String> businessUnitList, String shortDesc) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GStandardText.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("shortDesc", shortDesc));
+        GStandardText standardText = (GStandardText) cr.uniqueResult();
+        return standardText;
     }
     
     public List<GStandardText> getCriteriaStatusList(GStandardText standardText, String RStatus, List<String> businessUnitList) {
@@ -131,6 +142,52 @@ public class GStandardTextDAO extends BaseDAO{
         List<GStandardText> response = session.createQuery(criteria).getResultList();
 
         return response;
+    }
+    
+    public Long updateSaveStandardText(GStandardText standardText, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        long uniquesn = 0;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                ZNextId zNextId = null;
+                zNextId = getNext("G_STANDARD_TEXT", standardText.getBusinessUnit(), "UNIQUESN");
+                standardText.setUniquesn(zNextId.getNextId());
+                uniquesn = zNextId.getNextId();
+                standardText.setRStatus("A");
+                session.save(standardText);
+            }
+            else{
+                uniquesn = standardText.getUniquesn();
+                session.update(standardText);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return uniquesn;
+    }
+    
+    public GStandardText getStandardText(String businessUnit, Long uniquesn) throws Exception{
+        if (businessUnit == null){
+            return null;//Malformed input.
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GStandardText.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("uniquesn", uniquesn));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GStandardText gStandardtext = (GStandardText) cr.uniqueResult();  
+        return gStandardtext;
     }
     
 }

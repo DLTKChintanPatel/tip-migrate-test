@@ -1,4 +1,4 @@
-// LINT_TAG B7353F41787A8FB122D0E57A4654211D6C337F8C88CC827E6C11F601C6985A2E
+// LINT_TAG DD7B8D2D25973B972B2CCB5FAE87A49053EE485C3EB9C41A8C4CF68C1963AC85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
@@ -88,6 +89,7 @@ import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GClassCode;
+import com.tiptech.tipqadatamodel.domain.GClassCodeExt;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GCommCodeToClauseRel;
@@ -114,10 +116,13 @@ import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GOperationStatusHist;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GSampleLevels;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
+import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -196,6 +201,8 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateRequestDTO;
@@ -271,6 +278,10 @@ import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListResponseDTO;
@@ -313,6 +324,8 @@ import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardTextListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardTextListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardTextUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardTextUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
@@ -427,6 +440,7 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
+import java.security.InvalidParameterException;
 import java.util.ArrayList;
 import static java.util.Objects.isNull;
 import org.springframework.beans.BeanUtils;
@@ -661,6 +675,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GStandardTextDAO gStandardTextDAO;
+    
+    @Autowired
+    private GSampleLevelsDAO gSampleLevelsDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -3854,15 +3871,27 @@ public class CommonCodeMaintService {
         if (operationStatus != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_CRITERIA_STATUS");
         } else {
-            if(request.isIsNew()){
-                request.getCriteriaStatus().setRevision(1L);
-            }
             request.getCriteriaStatus().setDateModified(dateUtils.getCurrentDBDate());
             request.getCriteriaStatus().setWhoModified(userInfo.getLoginId());
+            if(request.isIsNew()){
+                request.getCriteriaStatus().setRevision(1L);
+            } else {
+                request.getCriteriaStatus().setRevision(request.getCriteriaStatus().getRevision() + 1L);
+                GOperationStatusHist statusHist = new GOperationStatusHist();
+                PropertyHelper.copyProperties(operationStatus, statusHist);
+                gOperationStatusDAO.saveOrUpdate(statusHist);
+            }
             gOperationStatusDAO.saveOrUpdate(request.getCriteriaStatus());
             response.setCriteriaStatus(gOperationStatusDAO.getCriteriaStatus(request.getCriteriaStatus().getStatusCode(), businessUnits));
         }
 
+        return response;
+    }
+    
+    public CriteriaStatusHistResponseDTO getCriteriaStatusHist(CriteriaStatusHistRequestDTO req) {
+        CriteriaStatusHistResponseDTO response = new CriteriaStatusHistResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response.setCriteriaStatusHist(gOperationStatusDAO.getCriteriaStatusHist(req.getStatusCode(), businessUnits));
         return response;
     }
     
@@ -3880,7 +3909,12 @@ public class CommonCodeMaintService {
         if (classCode != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_CLASSIFICATION_CODE");
         } else {
+            GClassCodeExt ext = new GClassCodeExt();
+            PropertyHelper.copyProperties(request.getClassCode(), ext);
+            ext.setDateRevised(dateUtils.getCurrentDBDate());
+            ext.setRevisedBy(userInfo.getLoginId());
             gClassCodeDAO.saveOrUpdate(request.getClassCode());
+            gClassCodeDAO.saveOrUpdate(ext);
             response.setClassCode(gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), businessUnits));
         }
 
@@ -3928,4 +3962,42 @@ public class CommonCodeMaintService {
         response.setStandardTextList(gStandardTextDAO.getCriteriaStatusList(request.getStandardText(), request.getrStatus(), businessUnits));
         return response;
     }
+    
+    public StandardTextUpdateResponseDTO updateSaveStandardText(StandardTextUpdateRequestDTO req) throws SQLException, Exception, InvalidParameterException {
+        StandardTextUpdateResponseDTO response = new StandardTextUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GStandardText standardText = gStandardTextDAO.getStandardTextRecord(businessUnits, req.getStandardText().getShortDesc());
+        if (standardText != null && req.isIsNew() == true) {
+            response.setMessage("DUPLICATE_STANDARD_TEXT_DESCRIPTION");
+        } else {
+            if (req.isTextUpdated() == true) {
+                req.getStandardText().setStandardTextMtsn(memoService.saveMemoHtml("G", req.getStandardText().getBusinessUnit(), req.getMemoText(), req.getStandardText().getStandardTextMtsn()));
+            }
+            req.getStandardText().setWhoModified(userInfo.getLoginId());
+            req.getStandardText().setDateModified(dateUtils.getCurrentDBDate());
+            Long uniquesn = gStandardTextDAO.updateSaveStandardText(req.getStandardText(), req.isIsNew());
+            response.setStandardText(gStandardTextDAO.getStandardText(req.getStandardText().getBusinessUnit(), uniquesn));
+        }
+        return response;
+    }
+    
+    public InspectionLevelListResponseDTO getInspectionLevelList(InspectionLevelListRequestDTO request) throws Exception {
+        InspectionLevelListResponseDTO response = new InspectionLevelListResponseDTO();
+        response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(request.getBusinessUnit(), request.getInspectionLevel(), request.getInspLevelName()));
+        return response;
+    }
+
+    public InspectionLevelUpdateResponseDTO updateSaveInspectionLevel(InspectionLevelUpdateRequestDTO request) throws Exception {
+        InspectionLevelUpdateResponseDTO response = new InspectionLevelUpdateResponseDTO();
+        GSampleLevels sample = gSampleLevelsDAO.getInspectionLevel(request.getInspectionLevel().getInspectionLevel(), request.getInspectionLevel().getInspLevelName());
+        if (sample != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_INSPECTION_LEVEL");
+        } else {
+            gSampleLevelsDAO.saveOrUpdate(request.getInspectionLevel());
+            response.setInspectionLevel(gSampleLevelsDAO.getInspectionLevel(request.getInspectionLevel().getInspLevelName(), request.getInspectionLevel().getBusinessUnit()));
+        }
+
+        return response;
+    }
+    
 }

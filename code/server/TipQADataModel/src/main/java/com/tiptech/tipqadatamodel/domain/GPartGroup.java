@@ -1,6 +1,9 @@
-// LINT_TAG 6BB0C76926797E8E3690A8402A0E58DEB917DCE711F05D50DA5D34AB0CF1E667
+// LINT_TAG 276FC4E6080AF3BEE925402BB74D1BC9AD9F9B18CF326FBC434DAD838C4D983B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -13,6 +16,7 @@ public class GPartGroup  extends DomainBase {
      private long GPartGroupPk;
      private String partGroup;
      private String partGroupDesc;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String printGroup;
      private String businessUnit;
