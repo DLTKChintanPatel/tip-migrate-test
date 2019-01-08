@@ -1,4 +1,4 @@
-// LINT_TAG E5ECC6D2231903F89D29F590979A676FEC55CF1F6DD4B1DE3D18DA0EF1297FF1
+// LINT_TAG 24628935875A87C5102ABEE0B6D325B9B3066AFD75BDED2A598BA5C0DF7A0206
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3201,35 +3201,43 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     startSessionEvent(element) {
-        let params = {
-            spcSession: {
-                workOrder: this.domain.selectedWorkOrderData.workOrder,
-                operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                partNumber: this.domain.selectedWorkOrderData.partNumber,
-                partRevision: this.domain.selectedWorkOrderData.partRevision,
-                machine: 'FRSHOP',
-                businessUnit: this.userData.businessUnit
-                // modLinkSn: modLinkSn,
-                // modLinkFrom: 'SFE'
-            },
-            businessUnit: this.userData.businessUnit,
-            isNew: true
-        };
-        this.shopFloorExecutionService.saveOrUpdateSpcSession(params).then(data => {
-            if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.openWarningModel();
-            } else {
-                element.currentSessionSn = data.spcSession.sessionSn;
+        if(element.critSn) {
+            if (!element.sampleSize) {
+                element.sampleSize = 1;
             }
-        });
+            let params = {
+                spcSession: {
+                    workOrder: this.domain.selectedWorkOrderData.workOrder,
+                    operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                    partNumber: this.domain.selectedWorkOrderData.partNumber,
+                    partRevision: this.domain.selectedWorkOrderData.partRevision,
+                    machine: 'FRSHOP',
+                    businessUnit: this.userData.businessUnit
+                    // modLinkSn: modLinkSn,
+                    // modLinkFrom: 'SFE'
+                },
+                businessUnit: this.userData.businessUnit,
+                isNew: true
+            };
+            this.shopFloorExecutionService.saveOrUpdateSpcSession(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.openWarningModel();
+                } else {
+                    element.currentSessionSn = data.spcSession.sessionSn;
+                    element.samplesLeft = element.sampleSize;
+                }
+            });
+        }
     }
 
     submitDataEvent(element) {
         this.getSpcSetup().then(success => {
             let params = {
                 sessionSn: element.currentSessionSn,
+                critSn: element.critSn,
                 measure: element.measure,
+                endSubgroup: element.samplesLeft <= 1,
                 businessUnit: this.userData.businessUnit
             }
             this.shopFloorExecutionService.registerSpcNumResult(params).then(data => {
@@ -3311,6 +3319,10 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.warningMessage = this.vari[0].SPC_NO_CRITERIA;
                         this.openWarningModel();
+                    }
+                    element.samplesLeft--;
+                    if(!element.samplesLeft) {
+                        this.currentSessionSn = undefined;
                     }
                 }
             });

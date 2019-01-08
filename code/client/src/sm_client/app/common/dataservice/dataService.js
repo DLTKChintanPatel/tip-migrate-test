@@ -1,4 +1,4 @@
-// LINT_TAG 242FE114B5CCB036AE7F10E96E5C590C1259403E21CFD9EFDDAB84A8072DF6AE
+// LINT_TAG CC9E73DA3F6250FC11721FF2FF330CEDB0F01CC6C9290494678955E62FA70ACC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4542,6 +4542,10 @@ class DataService {
 
     saveUpdateDeleteRiCommonCriteriaRecord(params){
         return this.doPut("/ri/saveDeleteRiCommonCriteria", params);
+    }
+
+    saveUpdateDeleteRiSpecificCriteriaRecord(params) {
+        return this.doPut("/ri/saveDataRiSpecificCriteria", params);
     }
 
     getPartFamilies(params) {
