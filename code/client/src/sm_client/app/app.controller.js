@@ -1,4 +1,4 @@
-// LINT_TAG 2C5D6E5FA1118D281632142F1A18E23518DB647BAE64CBC1307F6C9A633EFC9E
+// LINT_TAG 4E325CA9FD102017A0274076B2F7F9B05BDFABD49412C13FCA90FD2EB335A219
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1996,18 +1996,6 @@ class AppController extends ComponentController {
                                 "name": lang.RI_MASTER_RELATION,
                                 "url": "app.rimasterrelation",
                                 "accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
-                            },
-                            {
-                                "isVisible": true, //this.userCanViewPage('RIfrmRiMaster70'),
-                                "name": lang.CRITERIA_CLASSIFICATION,
-                                "url": "app.codemaintenance.ricriteriaclassification.ricriteriaclassificationquery"
-                                //"accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
-                            },
-                            {
-                                "isVisible": true, //this.userCanViewPage('RIfrmRiMaster70'),
-                                "name": lang.CRITERIA_STATUS,
-                                "url": "app.codemaintenance.ricriteriastatus.ricriteriastatusquery"
-                                //"accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
                             }
                         ]
                     }]
