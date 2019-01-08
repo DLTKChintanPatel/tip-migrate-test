@@ -1,4 +1,4 @@
-// LINT_TAG A95235A9EB23CA65EE6102F1A22E81448B157CB30B056E90170BBBCED34E7975
+// LINT_TAG A8F18791CE91AE54D3AE3F8CB17366CE6D0B4CC867D75D6D5DA09101D6295F90
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4055,6 +4055,15 @@ class DataService {
 
     updateSaveClassCode(params) {
         return this.doPut('/cm/updateSaveClassCode', params);
+    }
+
+    //Criteria Status
+    getCriteriaStatusList(params) {
+        return this.doPut('cm/getCriteriaStatusList', params);
+    }
+
+    updateSaveCriteriaStatus(params) {
+        return this.doPut('cm/updateSaveCriteriaStatus', params);
     }
 
     getContractProgramData(params) {

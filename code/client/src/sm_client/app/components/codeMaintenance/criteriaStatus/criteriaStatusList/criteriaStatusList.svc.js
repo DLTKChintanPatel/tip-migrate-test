@@ -1,0 +1,121 @@
+// LINT_TAG 9C7A7030FE667F26E5AA6B1A14D4CE51F6BC6F15C56B316E44972AA59931B64F
+'use strict';
+
+class CriteriaStatusListService {
+    constructor(dataService) {
+        this.dataService = dataService;
+    }
+
+    getListGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'statusCode',
+                caption: lang.CRITERIA_STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'statusCodeDesc',
+                caption: lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToAm',
+                caption: lang.APPLIES_TO_AM
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToGt',
+                caption: lang.APPLIES_TO_GT
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToIp',
+                caption: lang.APPLIES_TO_IP
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToRi',
+                caption: lang.APPLIES_TO_RI
+            },
+            {
+                alignment: 'center',
+                dataField: 'amComplete',
+                caption: lang.IS_AM_OPERATION_COMPLETE
+            },
+            {
+                alignment: 'center',
+                dataField: 'gtComplete',
+                caption: lang.IS_GT_OPERATION_COMPLETE
+            },
+            {
+                alignment: 'center',
+                dataField: 'ipComplete',
+                caption: lang.IS_IP_OPERATION_COMPLETE
+            },
+            {
+                alignment: 'center',
+                dataField: 'riComplete',
+                caption: lang.IS_RI_OPERATION_COMPLETE
+            },
+            {
+                alignment: 'center',
+                dataField: 'excludeCriteriaReportsAm',
+                caption: lang.EXCLUDE_CRITERIA_FROM_AM_REPORTS
+            },
+            {
+                alignment: 'center',
+                dataField: 'excludeCriteriaReportsGt',
+                caption: lang.EXCLUDE_CRITERIA_FROM_GT_REPORTS
+            },
+            {
+                alignment: 'center',
+                dataField: 'excludeCriteriaReportsIp',
+                caption: lang.EXCLUDE_CRITERIA_FROM_IP_REPORTS
+            },
+            {
+                alignment: 'center',
+                dataField: 'excludeCriteriaReportsRi',
+                caption: lang.EXCLUDE_CRITERIA_FROM_RI_REPORTS
+            },
+            {
+                alignment: 'center',
+                dataField: 'suppressCriteriaMeasureIp',
+                caption: lang.SUPPRESS_IP_CRITERIA_MEASUREMENTS
+            },
+            {
+                alignment: 'center',
+                dataField: 'suppressCriteriaMeasureRi',
+                caption: lang.SUPPRESS_RI_CRITERIA_MEASUREMENTS
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED
+            },
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                caption: lang.REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }
+        ]
+        return columns;
+    }
+
+    static factory(dataService) {
+        return new CriteriaStatusListService(dataService);
+    }
+}
+
+CriteriaStatusListService.factory.$inject = ['dataService'];
+export default CriteriaStatusListService;
