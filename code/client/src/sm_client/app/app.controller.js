@@ -1,4 +1,4 @@
-// LINT_TAG 46CBC7A5E39B9A59279320430720C362B8FC47A884AF3B95098E7AE83245BBFC
+// LINT_TAG 3D2E51236656DC4B9869DE331CC057A415FE398EDBCB66DA39F28F67E76D301F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1962,7 +1962,13 @@ class AppController extends ComponentController {
                                 "name": lang.CLAUSE,
                                 "url": "app.riclause.riclausequery",
                                 "accessType": this.userData.menuAccessMap.RIfrmGClauseCode92 ? this.userData.menuAccessMap.RIfrmGClauseCode92.accessType : "N"
-                            }
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRiFirstArticle70'),
+                                "name": lang.FAI_INSPECT,
+                                "url": "app.rifai.rifaiquery",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
+                            },
                         ]
                     }]
                 }]

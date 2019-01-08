@@ -1,4 +1,4 @@
-// LINT_TAG D08803B9C129DDCD0C7A87071FF542E95D486D361C5A850A7D42FA8D18FA7700
+// LINT_TAG 3396311218009E41893A5AC7E1959A1A2E2F5B9F0CB7DA6D003DD787DE2CA79B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3869,9 +3869,14 @@ class DataService {
         return this.doPut('deleteIpProcessToCommonCriteria', params);
     }
 
-    // First Article Inspection
+    // IP First Article Inspection
     queryFai(params) {
         return this.doPut('fai/queryFai', params);
+    }
+
+    // Ri First Article Inspection
+    queryRiFai(params) {
+        return this.doPut('ri/queryRiFai', params);
     }
 
     getIpSetup() {
@@ -5414,6 +5419,18 @@ class DataService {
 
     updateRiDefaultCriteriaRecord(params) {
         return this.doPut('ri/updateRiDefaultCriteria', params);
+    }
+
+    getRiFaiTransact(params){
+        return this.doPut('ri/getRiFaiTransact', params);
+    }
+
+    riFaiSaveUpdate(params) {
+        return this.doPut('ri/riFaiSaveUpdate', params);
+    }
+
+    deleteRiFAI(params) {
+        return this.doPut('ri/deleteRiFAI', params);
     }
 
     static factory($q, $http, restService) {
