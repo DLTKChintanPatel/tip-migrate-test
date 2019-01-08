@@ -1,4 +1,4 @@
-// LINT_TAG C90A12C74FBD6A3C1B299809425CD8F0CF952BBAC3EFB333D534FFD286C345CC
+// LINT_TAG C78072F9176321F370C5734950BC15A8A5E360F55190ADEC4BE875A8D709B6BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
@@ -17,6 +18,7 @@ import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCcaListDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
+import com.tiptech.tipqaservices.dto.ChListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
@@ -61,7 +63,26 @@ public class ComplaintHandlingController {
         return response;
     }
     
-    @RequestMapping(value = "ch/chAdmin", method = RequestMethod.PUT)
+    @RequestMapping(value = "/ch/queryChList", method = RequestMethod.PUT)
+    public ChListResponseDTO queryListCh(@RequestBody QueryRequestDTO request) {
+        logger.debug("queryListCh start: " + Long.toString(System.currentTimeMillis()));
+        ChListResponseDTO response = null;
+        try {
+//            if (request != null && request.validate()) {  //TODO - Remove
+                response = complaintHandlingService.queryListCh(request);
+//            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ChListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        logger.debug("queryListNc end: " + Long.toString(System.currentTimeMillis()));
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "ch/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody ChPwadminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         ChPwadminResponseDTO response = null;
         try {

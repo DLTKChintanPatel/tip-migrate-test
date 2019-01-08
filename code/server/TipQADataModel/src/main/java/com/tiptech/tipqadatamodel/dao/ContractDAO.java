@@ -1,4 +1,4 @@
-// LINT_TAG 2CBCE05C9A131915849717026083A647546BAD581844B4570F8076D803F8A1D2
+// LINT_TAG 408DB4F142102FE504533EBE9C6ABD297442B40DD0702FF80987533527A10278
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,20 @@ public class ContractDAO extends BaseDAO {
     public GContract getContract(Session session, String aContract, List<String> businessUnits) {
         Criteria cr = session.createCriteria(GContract.class);
         cr.add(Restrictions.eq("contract", aContract));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GContract gContract = (GContract) cr.uniqueResult();
+        return gContract;
+    }
+    
+    @Transactional
+    public GContract getProject(String aProject, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        return getProject(session, aProject, businessUnits);
+    }
+    
+    public GContract getProject(Session session, String aProject, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GContract.class);
+        cr.add(Restrictions.eq("project", aProject));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         GContract gContract = (GContract) cr.uniqueResult();
         return gContract;

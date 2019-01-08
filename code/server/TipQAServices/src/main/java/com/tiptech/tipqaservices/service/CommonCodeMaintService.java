@@ -1,4 +1,4 @@
-// LINT_TAG 72893CD6DDFD4910E4D10775E2F1E7F44E5932B095B5C2D59386824526588E39
+// LINT_TAG B7353F41787A8FB122D0E57A4654211D6C337F8C88CC827E6C11F601C6985A2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
@@ -19,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.GActionCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
@@ -26,16 +28,18 @@ import com.tiptech.tipqadatamodel.dao.GFindingCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GProjectProgramRelDAO;
+import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
+//import com.tiptech.tipqadatamodel.dao.GProjectProgramRelDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritHistDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommToCritDAO;
-import com.tiptech.tipqadatamodel.dao.GtCommToCritandComcodeDAO;
+//import com.tiptech.tipqadatamodel.dao.GtCommToCritandComcodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
@@ -83,11 +87,13 @@ import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GCommCodeToClauseRel;
 import com.tiptech.tipqadatamodel.domain.GCommCodeToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerParts;
@@ -106,6 +112,8 @@ import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel;
 import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GManufacturer;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
@@ -164,6 +172,10 @@ import com.tiptech.tipqadatamodel.dto.AssetLimitationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
@@ -184,6 +196,10 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteAddressRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteContactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterDeletePartNumberRelRequestDTO;
@@ -212,6 +228,7 @@ import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
@@ -270,6 +287,9 @@ import com.tiptech.tipqadatamodel.dto.LocCodeBinRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturerListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
@@ -277,6 +297,8 @@ import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordRequestDTO;
@@ -289,6 +311,8 @@ import com.tiptech.tipqadatamodel.dto.StandardDispositionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardTextListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardTextListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
@@ -389,7 +413,6 @@ import com.tiptech.tipqaservices.dto.GtToolUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTstStationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTstStationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpTypeBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
@@ -567,14 +590,14 @@ public class CommonCodeMaintService {
     @Autowired
     private GOperationStatusDAO gOperationStatusDAO;
     
-    @Autowired
-    private GProjectProgramRelDAO gProjectProgramRelDao;
+//    @Autowired
+//    private GProjectProgramRelDAO gProjectProgramRelDao;
 
     @Autowired
     private GtCalCriteriaSpecificCalibrationDAO gtCalCriteriaSpecificDAO;
 
-    @Autowired
-    private GtCommToCritandComcodeDAO gtCommToCritandComcodeDAO;
+//    @Autowired
+//    private GtCommToCritandComcodeDAO gtCommToCritandComcodeDAO;
 
     @Autowired
     private GtToolFamilyDAO gtToolFamilyDAO;
@@ -625,8 +648,19 @@ public class CommonCodeMaintService {
     private GtStdUsedDAO gtStdUsedDAO;
 
     @Autowired
-    private IpTypeDAO ipTypeDAO;
-            
+    private IpTypeDAO ipTypeDAO;    
+    
+    @Autowired
+    private GClassCodeDAO gClassCodeDAO;
+    
+    @Autowired
+    private GManufacturerDAO gManufacturerDAO;
+    
+    @Autowired
+    private ContractDAO contractDAO;
+    
+    @Autowired
+    private GStandardTextDAO gStandardTextDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -2781,12 +2815,12 @@ public class CommonCodeMaintService {
 
     public GtCommToCritResponseListDTO saveAndUpdateProceduretoCommonRelation(GtCommToCritRequestListDTO req) throws Exception {
         GtCommToCritResponseListDTO response = new GtCommToCritResponseListDTO();
-        GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();
-        List<GtCommToCritResponseDTO> commToCritList = new ArrayList<GtCommToCritResponseDTO>();
+//        GtCommToCritResponseDTO responseDTO = new GtCommToCritResponseDTO();
+//        List<GtCommToCritResponseDTO> commToCritList = new ArrayList<GtCommToCritResponseDTO>();
         GtCommToCrit gtCommToCrit = null;
         String commRefNum = req.getCommRefNum();
         for (GtCommToCritRequestDTO gtCommToCritRequest : req.getGtCommtoCritRequest()) {
-            List<GtCommToCritResponseDTO> gProjectList = new ArrayList<GtCommToCritResponseDTO>();
+//            List<GtCommToCritResponseDTO> gProjectList = new ArrayList<GtCommToCritResponseDTO>();
             List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(gtCommToCritRequest.getBusinessUnit());
 
             gtCommToCrit = gtCommToCritDAO.getCommonRelation(gtCommToCritRequest.getCritCode(), gtCommToCritRequest.getCommRefNum(), businessUnits);
@@ -3437,7 +3471,7 @@ public class CommonCodeMaintService {
     public GtMasterCalibrationResponseDTO getGtMasterCalibration(GtMasterCalibrationRequestDTO req) {
         GtMasterCalibrationResponseDTO response = new GtMasterCalibrationResponseDTO();
 
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtMaster gtMaster = null;
         gtMaster = gtMasterDAO.getGtMaster(req.getToolNum());
         if (gtMaster == null) {
@@ -3627,7 +3661,7 @@ public class CommonCodeMaintService {
             String whoModified = userInfo.getLoginId();
             gtMaster = gtMasterDAO.getGtMaster(request.getToolNum());
 
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
             GtTstStation gtTstStation = null;
 
@@ -3805,5 +3839,93 @@ public class CommonCodeMaintService {
         PropertyHelper.copyProperties(req, response);
         return response;
     }
+    
+    public CriteriaStatusListResponseDTO getCriteriaStatusList(CriteriaStatusListRequestDTO request) throws Exception {
+        CriteriaStatusListResponseDTO response = new CriteriaStatusListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setCriteriaStatusList(gOperationStatusDAO.getCriteriaStatusList(request.getCriteriaStatus(), request.getrStatus(), businessUnits));
+        return response;
+    }
 
+    public CriteriaStatusUpdateResponseDTO updateSaveCriteriaStatus(CriteriaStatusUpdateRequestDTO request) throws Exception {
+        CriteriaStatusUpdateResponseDTO response = new CriteriaStatusUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GOperationStatus operationStatus = gOperationStatusDAO.getCriteriaStatus(request.getCriteriaStatus().getStatusCode(), businessUnits);
+        if (operationStatus != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_CRITERIA_STATUS");
+        } else {
+            if(request.isIsNew()){
+                request.getCriteriaStatus().setRevision(1L);
+            }
+            request.getCriteriaStatus().setDateModified(dateUtils.getCurrentDBDate());
+            request.getCriteriaStatus().setWhoModified(userInfo.getLoginId());
+            gOperationStatusDAO.saveOrUpdate(request.getCriteriaStatus());
+            response.setCriteriaStatus(gOperationStatusDAO.getCriteriaStatus(request.getCriteriaStatus().getStatusCode(), businessUnits));
+        }
+
+        return response;
+    }
+    
+    public ClassCodeListResponseDTO getClassCodeList(ClassCodeListRequestDTO request) throws Exception {
+        ClassCodeListResponseDTO response = new ClassCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setClassCodeList(gClassCodeDAO.getClassCodeList(request.getClassification(), request.getDescription(), request.getClassCriticalityCode(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
+    public ClassCodeUpdateResponseDTO updateSaveClassCode(ClassCodeUpdateRequestDTO request) throws Exception {
+        ClassCodeUpdateResponseDTO response = new ClassCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GClassCode classCode = gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), businessUnits);
+        if (classCode != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_CLASSIFICATION_CODE");
+        } else {
+            gClassCodeDAO.saveOrUpdate(request.getClassCode());
+            response.setClassCode(gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), businessUnits));
+        }
+
+        return response;
+    }
+    
+    public ManufacturerListResponseDTO getManufacturerList(FindFormManufacturerRequestDTO request) throws Exception {
+        ManufacturerListResponseDTO response = new ManufacturerListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setManufacturer(gManufacturerDAO.getManufacturerList(businessUnits, request));
+        return response;
+    }
+
+    public ManufacturerUpdateResponseDTO updateSaveManufacturer(ManufacturerUpdateRequestDTO request) throws Exception {
+        ManufacturerUpdateResponseDTO response = new ManufacturerUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GManufacturer manufacturer = gManufacturerDAO.getManufacturer(request.getManufacturer().getManufacturer(), businessUnits);
+        if (manufacturer != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_MANUFACTURER");
+        } else {
+            gManufacturerDAO.saveOrUpdate(request.getManufacturer());
+            response.setManufacturer(gManufacturerDAO.getManufacturer(request.getManufacturer().getManufacturer(), businessUnits));
+        }
+
+        return response;
+    }
+    
+    public ProjectUpdateResponseDTO updateSaveProject(ProjectUpdateRequestDTO request) throws Exception {
+        ProjectUpdateResponseDTO response = new ProjectUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GContract contract = contractDAO.getProject(request.getContract().getProject(), businessUnits);
+        if (contract != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_PROJECT");
+        } else {
+            contractDAO.saveOrUpdate(request.getContract());
+            response.setContract(contractDAO.getProject(request.getContract().getProject(), businessUnits));
+        }
+
+        return response;
+    }
+
+    public StandardTextListResponseDTO getStandardTextList(StandardTextListRequestDTO request) throws Exception {
+        StandardTextListResponseDTO response = new StandardTextListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setStandardTextList(gStandardTextDAO.getCriteriaStatusList(request.getStandardText(), request.getrStatus(), businessUnits));
+        return response;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 26C02AF1BBDF0FADFD234AF9BC068B041BBEBC554E0A2509DE162F145E70ACAC
+// LINT_TAG 83FAE3B4F40C16B69A9A3A2AAAEA8ABAD3B9A4063013973A2E392B570829E28B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
+import static com.tiptech.tipqadatamodel.dao.NonconformanceListDAO.logger;
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChClosure;
@@ -22,13 +23,23 @@ import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductAudit;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.ChListDTO;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.lang.reflect.InvocationTargetException;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -467,5 +478,214 @@ public class ComplaintHandlingDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+    
+    
+    public List<ChListDTO> getListCh(String businessUnit, List<String> businessUnitList, List<String> chTypes, QueryOptionsDTO qOptions) {
+
+        logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
+
+        List<ChListDTO> response = new ArrayList<>();
+        List<SelectDTO> selects = qOptions.getSelects();
+
+        if (businessUnit != null && chTypes != null) {
+            StringBuilder sql = new StringBuilder(512);
+            sql.append("SELECT DISTINCT CH_IDENTIFICATION.CHNUMBER, \n");
+            sql.append("  CH_IDENTIFICATION.CHSN, \n");
+            sql.append("  CH_IDENTIFICATION.CH_STATUS, \n");
+            sql.append("  CH_IDENTIFICATION.CH_REV, \n");
+            sql.append("  CH_IDENTIFICATION.CH_SUMMARY, \n");
+            sql.append("  CH_IDENTIFICATION.CH_AUTHOR, \n");
+            sql.append("  AC_IDS2.FIRSTNAME AS AUTHOR_FIRSTNAME, AC_IDS2.LASTNAME AS AUTHOR_LASTNAME, \n");
+            sql.append("  CH_IDENTIFICATION.CH_DATE_CREAT, \n");
+            sql.append("  CH_IDENTIFICATION.CH_DATE_AWARE, \n");
+            sql.append("  CH_IDENTIFICATION.PROCESS_DATE_WCL, \n");
+            sql.append("  CH_IDENTIFICATION.PRODUCT, \n");
+            sql.append("  CH_IDENTIFICATION.SYSTEMIC, \n");
+            sql.append("  CH_IDENTIFICATION.CH_WHO_RESP, \n");
+            sql.append("  AC_IDS1.FIRSTNAME AS ASSIGNED_TO_FIRSTNAME, AC_IDS1.LASTNAME AS ASSIGNED_TO_LASTNAME, \n");
+            sql.append("  CH_IDENTIFICATION.CH_DEPT_RESP, \n");
+            sql.append("  CH_IDENTIFICATION.REPORTED_BY_NAME, \n");
+            sql.append("  CH_IDENTIFICATION.REPORTED_BY_ADDR1, \n");
+            sql.append("  CH_IDENTIFICATION.REPORTED_BY_ADDR2, \n");
+            sql.append("  CH_IDENTIFICATION.REPORTED_BY_ADDR3, \n");
+            sql.append("  CH_IDENTIFICATION.REPORTED_BY_CITY, \n");
+            sql.append("  CH_IDENTIFICATION.REPORTED_BY_STATE, \n");
+            sql.append("  CH_IDENTIFICATION.REPORTED_BY_ZIP, \n");
+            sql.append("  CH_IDENTIFICATION.REPORTED_BY_OCCUP, \n");
+            sql.append("  CH_IDENTIFICATION.REPORTED_BY_PHONE, \n");
+            sql.append("  CH_IDENTIFICATION.REPORTED_BY_FAX, \n");
+            sql.append("  CH_IDENTIFICATION.REPORTED_BY_EMAIL, \n");
+            sql.append("  CH_IDENTIFICATION.SOURCE_CODE, \n");
+            sql.append("  CH_IDENTIFICATION.FRACAS_IDENTIFIER, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_NUMBER, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_NAME, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_ADDR1, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_ADDR2, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_ADDR3, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_ADDR4, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_CITY, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_STATE, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_ZIP, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_TYPE, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_PHONE, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_FAX, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_COUNTRY, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_EMAIL, \n");
+            sql.append("  CH_IDENTIFICATION.INSTITUTION, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_CONTACT, \n");
+            sql.append("  CH_IDENTIFICATION.CUSTOMER_HOST_ADDRESS_ID, \n");
+            sql.append("  CH_IDENTIFICATION.CH_TYPE, \n");
+            sql.append("  CH_IDENTIFICATION.NEXT_ESC_DATE, \n");
+            sql.append("  CH_IDENTIFICATION.LAST_ESC_LOGINID, \n");
+            sql.append("  CH_IDENTIFICATION.CH_LOT_QTY, \n");
+            sql.append("  CH_IDENTIFICATION.CH_QTY_CH, \n");
+            sql.append("  CH_IDENTIFICATION.BUSINESS_UNIT \n");
+
+//            sql.append("(SELECT DISTINCT 'T' \n");
+//            if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
+//                sql.append("FROM DUAL \n");
+//            }
+//            sql.append("WHERE (EXISTS (SELECT CAUSE_CODE \n");
+//            sql.append("FROM CHLINE_D \n");
+//            sql.append("WHERE CHSN = CH_IDENTIFICATION.CHSN \n");
+//            sql.append("AND BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT \n");
+//            sql.append("AND CAUSE_CODE IS NOT NULL) \n");
+//            sql.append("OR EXISTS (SELECT CA_CODE \n");
+//            sql.append("FROM CHLINE_C \n");
+//            sql.append("WHERE CHSN = CH_IDENTIFICATION.CHSN \n");
+//            sql.append("AND BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT \n");
+//            sql.append("AND CA_CODE IS NOT NULL) \n");
+//            sql.append("OR EXISTS (SELECT CAUSE_CODE \n");
+//            sql.append("FROM CHLINE \n");
+//            sql.append("WHERE CHSN = CH_IDENTIFICATION.CHSN \n");
+//            sql.append("AND BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT \n");
+//            sql.append("AND CAUSE_CODE IS NOT NULL))) AS HAS_CAUSE, \n");
+            // handle selection additions here
+            for ( SelectDTO s : selects ) {
+                sql.append(", \n");
+                sql.append(s.getDbField());
+                sql.append(" AS ");
+                sql.append(s.getSelectAs());
+            }
+            sql.append(" \n");
+            
+            sql.append("FROM CH_IDENTIFICATION \n");
+            for (String join : qOptions.getJoins()) {
+                sql.append(join);
+                sql.append("\n");
+            }
+            sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (CH_IDENTIFICATION.CH_WHO_RESP = AC_IDS1.LOGINID) \n");
+            sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (CH_IDENTIFICATION.CH_AUTHOR = AC_IDS2.LOGINID) \n");
+            sql.append("WHERE CH_IDENTIFICATION.CH_STATUS IN ( 'NEW', 'WC', 'WE', 'WCA', 'WA', 'WCL', 'CLS' ) AND (CH_IDENTIFICATION.BUSINESS_UNIT =  :businessUnit ) \n");
+            sql.append("AND  (CH_IDENTIFICATION.CH_TYPE IN (:chTypes)) \n");
+
+            for (String crit : qOptions.getCriteria()) {
+                sql.append(crit);
+                sql.append("\n");
+            }
+            sql.append("ORDER BY CH_IDENTIFICATION.CHSN");
+            
+            logger.debug( "getListNc: " + sql.toString() );
+
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            if(chTypes.isEmpty()) {
+                chTypes.add("");
+            }
+            query.setParameterList("chTypes", chTypes);
+            query.setParameter("businessUnit", businessUnit);
+//            query.setParameterList("buList", businessUnitList);
+            Map<String, List> vars = qOptions.getLists();
+            for (String key : vars.keySet()) {
+                query.setParameterList(key, vars.get(key));
+            }
+            Map<String, Date> dates = qOptions.getDates();
+            for (String key : dates.keySet()) {
+                query.setParameter(key, dates.get(key));
+            }
+            
+            logger.debug("getListCh run query: " + Long.toString(System.currentTimeMillis()));
+
+            List<Object[]> queryResponse = query.list();
+            
+            logger.debug("getListCh build dto: " + Long.toString(System.currentTimeMillis()));
+
+            for (Object item[] : queryResponse) {
+                ChListDTO chRecord = new ChListDTO();
+                chRecord.setChnumber((String) item[0]);
+                long chsn = ((BigDecimal) item[1]).longValue();
+                chRecord.setChsn(chsn);
+                chRecord.setChStatus((String) item[2]);
+                chRecord.setChRev((String) item[3]);
+                chRecord.setChSummary((String) item[4]);
+                chRecord.setChAuthor((String) item[5]);
+                chRecord.setAuthorName(StringHelper.getConcatenatedString((String) item[6], (String) item[7]));
+                chRecord.setChDateCreat((Date) item[8]);
+                chRecord.setChDateAware((Date) item[9]);
+                chRecord.setProcessDateWcl((Date) item[10]);
+                chRecord.setProduct((String) item[11]);
+                chRecord.setSystemic((String) item[12]);   
+                chRecord.setChWhoResp((String) item[13]);
+                chRecord.setAssignedToName(StringHelper.getConcatenatedString((String) item[14], (String) item[15]));
+                chRecord.setChDeptResp((String) item[16]);
+                chRecord.setReportedByName((String) item[17]);
+                chRecord.setReportedByAddr1((String) item[18]);
+                chRecord.setReportedByAddr2((String) item[19]);
+                chRecord.setReportedByAddr3((String) item[20]);
+                chRecord.setReportedByCity((String) item[21]);
+                chRecord.setReportedByState((String) item[22]);
+                chRecord.setReportedByZip((String) item[23]);
+                chRecord.setReportedByOccup((String) item[24]);
+                chRecord.setReportedByPhone((String) item[25]);
+                chRecord.setReportedByFax((String) item[26]);
+                chRecord.setReportedByEmail((String) item[27]);
+                chRecord.setSourceCode((String) item[28]);
+                chRecord.setFracasIdentifier((String) item[29]);
+                chRecord.setCustomerNumber((String) item[30]);
+                chRecord.setCustomerName((String) item[31]);
+                chRecord.setCustomerAddr1((String) item[32]);
+                chRecord.setCustomerAddr2((String) item[33]);
+                chRecord.setCustomerAddr3((String) item[34]);
+                chRecord.setCustomerAddr4((String) item[35]);
+                chRecord.setCustomerCity((String) item[36]);
+                chRecord.setCustomerState((String) item[37]);
+                chRecord.setCustomerZip((String) item[38]);
+                chRecord.setCustomerType((String) item[39]);
+                chRecord.setCustomerPhone((String) item[40]);
+                chRecord.setCustomerFax((String) item[41]);
+                chRecord.setCustomerCountry((String) item[42]);
+                chRecord.setCustomerEmail((String) item[43]);
+                chRecord.setInstitution((String) item[44]);
+                chRecord.setCustomerContact((String) item[45]);
+                chRecord.setCustomerHostAddressId((String) item[46]);
+                chRecord.setChType((String) item[47]);
+                chRecord.setNextEscDate((Date) item[48]);
+                chRecord.setLastEscLoginid((String) item[49]);
+                chRecord.setChLotQty((BigDecimal) item[50]);
+                chRecord.setChQtyCh((BigDecimal) item[51]);
+                chRecord.setBusinessUnit((String) item[52]);
+                
+                // additional fields?
+                List<CustomDataDTO> addFields = new ArrayList<>();
+                if ( selects.size() > 0 ) {
+                    int i = 60;
+                    for ( SelectDTO s : selects ) {
+                        i++;
+                        CustomDataDTO data = new CustomDataDTO();
+                        data.setName(s.getSelectAs());
+                        data.setDisplayName(s.getDisplayKey());
+                        data.setCustomValue(item[i]);
+                        addFields.add(data);
+                    }
+                }
+                chRecord.setAdditionalFields(addFields);
+                response.add(chRecord);
+            }
+        }
+        logger.debug("getListNc dao done: " + Long.toString(System.currentTimeMillis()));
+
+        return response;
+
     }
 }

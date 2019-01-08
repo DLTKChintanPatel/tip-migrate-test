@@ -1,4 +1,4 @@
-// LINT_TAG D01814F31D716032E021E09F25F429D13371BA26519D8E3C60BA7840985643C7
+// LINT_TAG D43DD1DEB015A87D55D35A712851E3B83A45EEEFEBA415CF9A8001CEA559DFDE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,10 @@ import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -55,6 +58,7 @@ import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCcaListDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
+import com.tiptech.tipqaservices.dto.ChListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
@@ -150,6 +154,13 @@ public class ComplaintHandlingService {
     
     @Autowired
     private UserService userService;
+    
+//    @Autowired
+    
+//    private QueryService queryService;
+    
+    @Autowired
+    private SecurityDAO securityDAO;
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         ChIdentification request = req.getChRecord();
@@ -833,5 +844,101 @@ public class ComplaintHandlingService {
                 chCcaResponse.add(chCcaUpdate);
             }
         }
-   } 
+    }
+    
+    private ChListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean showLine, Boolean showTrace) throws Throwable {
+        logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
+        
+        ChListResponseDTO response = new ChListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> chTypesToView = allowDenyMap.get("CHTypesView");
+        List<String> chTypesToEdit = allowDenyMap.get("CHTypesEdit");
+
+        logger.debug("queryList showLine: " + Long.toString(System.currentTimeMillis()));
+        
+        // handle showLine
+        if(showLine != null && showLine.booleanValue()) {
+//            addShowLineJoins(qOptions);
+//            // handle showTrace
+            if(showTrace != null && showTrace.booleanValue()) { //NOPMD
+//                addShowTrace(qOptions);
+//                addShowTraceJoins(qOptions);
+            }
+//            addShowLine(qOptions);
+        }
+
+        logger.debug("queryList special: " + Long.toString(System.currentTimeMillis()));
+        
+//        if(!qOptions.getSpecialRequests().isEmpty()) {
+//            specialHandling(qOptions);
+//        }
+
+        List<ChListDTO> tempChRecords = complaintHandlingDAO.getListCh(userInfo.getBusinessUnit(), businessUnitList, chTypesToView, qOptions);        
+        List<ChListDTO> chRecords = new ArrayList<>();
+
+        //Filtering with export license
+        logger.debug("queryList exportLicense: " + Long.toString(System.currentTimeMillis()));
+        for(ChListDTO chRecord : tempChRecords){
+            //TODO- implement export control
+//            if(!exportLicenseSvc.exportRestricted(chRecord.getNcPartNumber(), "", Boolean.TRUE)){
+                chRecords.add(chRecord);
+//            }
+        }
+       
+        //Filter those which doesn't have cause code
+        logger.debug("queryList causeCode: " + Long.toString(System.currentTimeMillis()));
+//        if(ignoreSupplierRestriction != null && ignoreSupplierRestriction){
+//            ncRecords = ncRecordsWithCauseCode;
+//        }
+//        else{
+//            for(ChListDTO chRecord : ncRecordsWithCauseCode){
+//                if( "T".equalsIgnoreCase(chRecord.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(chRecord.getNcWhoResp())) {
+//                    ncRecords.add(chRecord);
+//                } else if("T".equals(chRecord.getHasCause()) && hasSite) {
+//                    ncRecords.add(chRecord);
+//                }
+//
+//            }
+//        }
+
+        logger.debug("queryList viewOnly: " + Long.toString(System.currentTimeMillis()));
+        
+        HashMap<String, String> chTypesAvailableToViewOnly = new HashMap<>();
+
+        //NcTypes which are available to view and/or edit
+        for(String key: chTypesToView){
+            chTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
+        }
+
+        //Keep NcTypes which are available to view only(not available for edit)
+        for(String key: chTypesToEdit){
+            chTypesAvailableToViewOnly.remove(key);    //Key and value both are same
+        }
+
+        //Mark flag in read only CAs.
+        for(ChListDTO chRecord : chRecords){
+            if (chTypesAvailableToViewOnly.containsKey(chRecord.getChType())) {
+                chRecord.setIsChViewOnly(Boolean.TRUE); 
+            }else{
+                chRecord.setIsChViewOnly(Boolean.FALSE);
+            }
+        }
+       
+        //Set Pwadmin object for CA in response
+        logger.debug("queryList pwAdmin: " + Long.toString(System.currentTimeMillis()));
+        
+        ChPwadmin chPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), ChPwadmin.class);
+        response.setChPwadmin(chPwAdmin);
+        response.setChList(chRecords); 
+        logger.debug("queryList done: " + Long.toString(System.currentTimeMillis()));
+        
+        return response;
+    }
+    
+    public ChListResponseDTO queryListCh(QueryRequestDTO request) throws Throwable {
+//        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+        QueryOptionsDTO qOptions = new QueryOptionsDTO();   //TODO - Remove this line when query builder is ready
+        return queryList(qOptions, request.getShowLine(), request.getShowTrace());
+    }
 }

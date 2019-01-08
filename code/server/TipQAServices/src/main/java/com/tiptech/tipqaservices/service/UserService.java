@@ -1,4 +1,4 @@
-// LINT_TAG 2D4F6428D813A216CA716A2D45D52CBE109497804B7C3362FB63EB52FA0881E7
+// LINT_TAG 9ADB33C521155F26EF9AC442C02C0DD6624640E6022704E1757E4D68E6349AFA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -770,6 +770,10 @@ public class UserService {
         List userNCTypesCreate = securityDAO.getUserNCTypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userNCTypesEdit = securityDAO.getUserNCTypesEdit(businessUnit, businessUnitList, securityGroupList);
         List userNCTypesClose = securityDAO.getUserNCTypesClose(businessUnit, businessUnitList, securityGroupList);
+        List userCHTypesView = securityDAO.getUserCHTypesView(businessUnit, businessUnitList, securityGroupList);
+        List userCHTypesCreate = securityDAO.getUserCHTypesCreate(businessUnit, businessUnitList, securityGroupList);
+        List userCHTypesEdit = securityDAO.getUserCHTypesEdit(businessUnit, businessUnitList, securityGroupList);
+        List userCHTypesClose = securityDAO.getUserCHTypesClose(businessUnit, businessUnitList, securityGroupList);
         List userCATypesView = securityDAO.getUserCATypesView(businessUnit, businessUnitList, securityGroupList);
         List userCATypesCreate = securityDAO.getUserCATypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userCATypesEdit = securityDAO.getUserCATypesEdit(businessUnit, businessUnitList, securityGroupList);
@@ -786,6 +790,10 @@ public class UserService {
         allowDenyMap.put("NCTypesCreate", userNCTypesCreate);
         allowDenyMap.put("NCTypesEdit", userNCTypesEdit);
         allowDenyMap.put("NCTypesClose", userNCTypesClose);
+        allowDenyMap.put("CHTypesView", userCHTypesView);
+        allowDenyMap.put("CHTypesCreate", userCHTypesCreate);
+        allowDenyMap.put("CHTypesEdit", userCHTypesEdit);
+        allowDenyMap.put("CHTypesClose", userCHTypesClose);
         allowDenyMap.put("CATypesView", userCATypesView);
         allowDenyMap.put("CATypesCreate", userCATypesCreate);
         allowDenyMap.put("CATypesEdit", userCATypesEdit);

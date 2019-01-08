@@ -1,3 +1,4 @@
+// LINT_TAG 64E7B5A7EB44640198CBD9DCC940F0CA33D646477576A0BECB26B9314C9A59AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +20,24 @@ public class FindFormManufacturerRequestDTO {
     private String cageCode;
     private String duns;
     private String caoAdp;
+    private String zip;
+    private String rStatus;
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public String getZip() {
+        return zip;
+    }
+
+    public void setZip(String zip) {
+        this.zip = zip;
+    }
 
     public String getManufacturer() {
         return manufacturer;
