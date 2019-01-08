@@ -4,7 +4,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_FAI}}">{{vm.vari[0].DATE_FAI}}</label>
-                    <input type="date" class="form-control" ng-model="vm.domain.queryData.firstDate" ng-disabled="vm.userViewOnly">
+                    <input type="date" class="form-control" ng-model="vm.domain.currentRecord.firstDate" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly">
                 </div>
             </div>
         </div>
@@ -12,7 +12,7 @@
             <div class="col-md-4 col-sm-8">
                 <div class="pull-left">
                     <label>{{vm.vari[0].REACTIVATE_FAI}}</label>
-                    <select class="form-control" ng-model="vm.domain.queryData.forceFiOnNextR" ng-options=' x for x in ["","D","A"]' style="width:auto; display:inline" ng-disabled="vm.userViewOnly"></select>
+                    <select class="form-control" ng-model="vm.domain.currentRecord.forceFiOnNextR" ng-change="vm.valChanged()" ng-options=' x for x in ["","D","A"]' style="width:auto; display:inline" ng-disabled="vm.userViewOnly"></select>
                 </div>
             </div>
         </div>
@@ -20,7 +20,7 @@
             <div class="col-md-6 col-sm-11">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REACTIVATE_REASON}}">{{vm.vari[0].REACTIVATE_REASON}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.reasonForReactivation" ng-disabled="vm.userViewOnly">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentRecord.reasonForReactivation" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly">
                 </div>
             </div>
         </div>
@@ -28,7 +28,7 @@
             <div class="col-md-4 col-sm-8">
                 <div class="pull-left">
                     <label>{{vm.vari[0].PART_TYPE}}</label>
-                    <select class="form-control" ng-model="vm.domain.queryData.partType" ng-options=' x for x in ["","D","A"]' style="width:auto; display:inline" ng-disabled="vm.userViewOnly"></select>
+                    <select class="form-control" ng-model="vm.domain.currentRecord.partType" ng-change="vm.valChanged()" ng-options=' x for x in ["","D","A"]' style="width:auto; display:inline" ng-disabled="vm.userViewOnly"></select>
                 </div>
             </div>
         </div>
@@ -38,7 +38,7 @@
                 <div class="col-md-4 col-sm-8">
                     <div class="pull-left">
                         <label>{{vm.vari[0].FAI_TYPE}}</label>
-                        <select class="form-control" ng-model="vm.domain.queryData.faiType" ng-options=' x for x in ["","P","F"]' style="width:auto; display:inline" ng-disabled="vm.userViewOnly"></select>
+                        <select class="form-control" ng-model="vm.domain.currentRecord.faiType" ng-change="vm.valChanged()" ng-options=' x for x in ["","P","F"]' style="width:auto; display:inline" ng-disabled="vm.userViewOnly"></select>
                     </div>
                 </div>
             </div>
@@ -46,7 +46,7 @@
                 <div class="col-md-4 col-sm-11">
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FAI_PARTIAL_REASON}}">{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.queryData.reason" ng-disabled="vm.userViewOnly">
+                        <input type="text" class="form-control" ng-model="vm.domain.currentRecord.reason" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly">
                     </div>
                 </div>
             </div>
@@ -75,7 +75,7 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FAI_SUPPLIER}}">{{vm.vari[0].FAI_SUPPLIER}}</label>
-                    <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.queryData.faiOrgCode" ng-disabled="vm.userViewOnly">
+                    <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.currentRecord.faiOrgCode" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly">
                 </div>
             </div>
         </div>
@@ -83,7 +83,7 @@
             <div class="col-md-5 col-sm-10">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.poNumber" ng-disabled="vm.userViewOnly">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.currentRecord.poNumber" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly">
                 </div>
             </div>
         </div>
@@ -91,7 +91,7 @@
             <div class="col-md-4 col-sm-8">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.risn" readonly>
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.risn" readonly>
                 </div>
             </div>
         </div>
@@ -99,7 +99,7 @@
             <div class="col-md-4 col-sm-8">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.businessUnit" readonly>
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.businessUnit" readonly>
                 </div>
             </div>
         </div>
@@ -107,7 +107,7 @@
             <div class="col-md-12">
                 <div class="pull-left">
                     <label>{{vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE}}</label>
-                    <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.faiComplete" ng-disabled="vm.userViewOnly"></div> 
+                    <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.currentRecord.faiComplete" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly"></div> 
                 </div>
             </div>
         </div>
@@ -115,7 +115,7 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPLETED_BY}}">{{vm.vari[0].COMPLETED_BY}}</label>
-                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.completedBy" readonly>
+                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.currentRecord.completedBy"readonly>
                 </div>
             </div>
         </div>
@@ -123,7 +123,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}">{{vm.vari[0].DATE_COMPLETED}}</label>
-                    <input type="date" class="form-control" ng-model="vm.domain.queryData.dateCompleted" readonly>
+                    <input type="date" class="form-control" ng-model="vm.domain.currentRecord.dateCompleted" readonly>
                 </div>
             </div>
         </div>
@@ -131,7 +131,7 @@
             <div class="col-md-12">
                 <div class="pull-left">
                     <label>{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}</label>
-                    <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.hardCopy" ng-disabled="vm.userViewOnly"></div> 
+                    <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.currentRecord.hardCopy" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly"></div> 
                 </div>
             </div>
         </div>
@@ -141,7 +141,7 @@
                 <div class="col-md-4 col-sm-8">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
-                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.revision" readonly>
+                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.revision" readonly>
                     </div>
                 </div>
             </div>
@@ -149,7 +149,7 @@
                 <div class="col-md-2 col-sm-6">
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="date" class="form-control" ng-model="vm.domain.queryData.dateModified" readonly>
+                        <input type="date" class="form-control" ng-model="vm.domain.currentRecord.dateModified" readonly>
                     </div>
                 </div>
             </div>
@@ -157,7 +157,7 @@
                 <div class="col-md-4 col-sm-8">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.whoModified" readonly> 
+                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.whoModified" readonly> 
                     </div>
                 </div>
             </div>
@@ -167,7 +167,7 @@
             <div class="row">
                 <div class="col-md-2 col-sm-4">
                     <div class="equal-margin has-feedback">
-                        <button class="btn btn-md btn-primary" ng-click="">{{vm.vari[0].REVIEW}}</button>
+                        <button class="btn btn-md btn-primary" ng-disabled="vm.noReview" ng-click="vm.doReview()">{{vm.vari[0].REVIEW}}</button>
                     </div>
                 </div>
             </div>
@@ -175,7 +175,7 @@
                 <div class="col-md-4 col-sm-8">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVIEWED_BY}}">{{vm.vari[0].REVIEWED_BY}}</label>
-                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.reviewedBy" readonly>
+                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.reviewedBy" readonly>
                     </div>
                 </div>
             </div>
@@ -183,7 +183,7 @@
                 <div class="col-md-2 col-sm-6">
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVIEWED}}">{{vm.vari[0].DATE_REVIEWED}}</label>
-                        <input type="date" class="form-control" ng-model="vm.domain.queryData.reviewDate" readonly>
+                        <input type="date" class="form-control" ng-model="vm.domain.currentRecord.reviewDate" readonly>
                     </div>
                 </div>
             </div>
@@ -195,13 +195,9 @@
                 <tipgrid
                     gridcontainer= "vm.gridContainer" 
                     gridconfig= "vm.riFaiTraceListGridConfig" 
-                    results= "vm.domain.riFaiTraceListData" 
+                    results= "vm.domain.currentRecord.riFAITransactList" 
                     gridcanedit= "vm.faiListCanEdit"
                     stategenericname= "vm.riFaiTraceListGridName"
-                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]"
-                    securitygroups= "vm.securityGroups"
-                    savestate= "vm.saveGridConfigOkClick"
-                    deletestate= "vm.onGridConfigDeleteClick"
                     lang= "vm.vari[0]"
                     pagescope= "vm">
                 </tipgrid>

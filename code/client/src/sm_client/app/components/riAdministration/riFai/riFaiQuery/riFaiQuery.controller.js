@@ -1,4 +1,4 @@
-// LINT_TAG 2490B686E2EF6472938C38B4DD06583C2011FC1A9EB3B889AD697F3421CFE29E
+// LINT_TAG 1D548AABAA8B9B5C749C4DA9DA323E7F5F15514AA4CE0010016CBB07469824C4
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -140,8 +140,7 @@ class RiFaiQueryController extends RiFaiController {
 
     clearFaiQuery () {
         $log.info( "clearFaiQuery" );
-        // this.initQueryData();
-        this.domain.queryData = null;
+        this.initQueryData();
     }
 
     openPartFind () {
