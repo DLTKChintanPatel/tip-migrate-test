@@ -1,4 +1,4 @@
-// LINT_TAG 6E61807F2E966039C333AD19B7F905B3D6AE344CF97D0D8920AD265CE41FDE1C
+// LINT_TAG 2A33FDB94BCAA7C508D2E12DC008008086D85588F25BC603FAC36552CDD9D672
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -582,7 +582,6 @@ public class ReceivingInspectionCodeMaintenanceService {
         if ( StringUtils.isEmpty( businessUnit ) ) {
             businessUnit = userInfo.getBusinessUnit();
         }
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits( businessUnit );
         List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req);
         response.setRiFaiList(riFaiList);
         return response;
@@ -601,15 +600,15 @@ public class ReceivingInspectionCodeMaintenanceService {
         RiFaiSaveUpdateDTO response = null;
         
         if ( req.getRiFirstArticlePk() == 0 ) {
-            response = createFirstReceipt( req );
+            response = createRiFirstArticle( req );
         } else {
-            response = updateFirstReceipt( req );
+            response = updateRiFirstArticle( req );
         }
         
         return response;
     }
     
-    private RiFaiSaveUpdateDTO createFirstReceipt( RiFaiSaveUpdateDTO req ) throws Exception {
+    private RiFaiSaveUpdateDTO createRiFirstArticle( RiFaiSaveUpdateDTO req ) throws Exception {
         List<String> warningsAccepted = new ArrayList<>();
         RiFaiSaveUpdateDTO response = new RiFaiSaveUpdateDTO();
         Session session = sessionFactory.getCurrentSession();
@@ -631,11 +630,11 @@ public class ReceivingInspectionCodeMaintenanceService {
         copyProperties( req, rec );
         
         // check for duplicate / required
-//        String errors = validateFirstReceipt( rec, warningsAccepted );
-//        if ( StringUtils.isNotEmpty( errors ) ) {
-//            response.setMessage( errors ); 
-//            return response;
-//        }
+        String errors = validateFirstReceipt( rec, warningsAccepted );
+        if ( StringUtils.isNotEmpty( errors ) ) {
+            response.setMessage( errors ); 
+            return response;
+        }
         
         long mtsn = memoService.saveMemo( "RI", req.getBusinessUnit(), req.getFaiScope(), null );
         rec.setFaiScopeMtsn(mtsn);
@@ -652,92 +651,47 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
     
-//    private String validateFirstReceipt ( RiFirstArticle rec, List<String> warningsAccepted ) throws Exception {
-//        ResultAndMessage resultPair;
-//        Map<String, String[]> fails = new HashMap();
-//        String businessUnit = rec.getBusinessUnit();
-//        List<String> buList = businessUnitService.getBusinessUnitList( businessUnit );
-//        
-//        ValidationType validationType = ValidationType.Validation;
-//        
-//        // validate required
-//        resultPair = validationService.validatePart( rec.getPartNumber(), businessUnit, validationType );
-//        addThisFailure( fails, resultPair, validationType, "partNumber", warningsAccepted );
-//        
-//        if ( StringUtils.isEmpty( rec.getFaiType() ) || "X".equals( rec.getFaiType() ) ) {
-//            resultPair = new ResultAndMessage();
-//            resultPair.setIsSuccessful( false );
-//            resultPair.setMessage( "FAITYPE_REQUIRED" );
-//            addThisFailure( fails, resultPair, validationType, "faiType", warningsAccepted );
-//        }
-//        if ( StringUtils.isEmpty( rec.getPartType() ) || "X".equals( rec.getPartType() ) ) {
-//            resultPair = new ResultAndMessage();
-//            resultPair.setIsSuccessful( false );
-//            resultPair.setMessage( "PARTTYPE_REQUIRED" );
-//            addThisFailure( fails, resultPair, validationType, "partType", warningsAccepted );
-//        }
-//        if ( StringUtils.isEmpty( rec.getOperationCode() ) || "N/A".equals( rec.getOperationCode() )  ) {
-//            List<IpType> list = inspectionDAO.getIpTypes( userInfo.getBusinessUnit() );
-//            // WARNING_ENTER_VALID_OPERATION_CODE
-//            int cntO = 0;
-//            int cntP = 0;
-//            for ( IpType item : list ) {
-//                if ( "T".equals( item.getFirstReceipt() ) ) {
-//                    switch ( item.getFirstArticleKeyRel() ) {
-//                        case "O":
-//                            cntO++;
-//                            break;
-//                        case "P":
-//                            cntP++;
-//                            break;
-//                        default:
-//                            break;
-//                    }
-//                }
-//                if ( cntP == 0 && cntO > 0 ) {
-//                    resultPair = new ResultAndMessage();
-//                    resultPair.setIsSuccessful( false );
-//                    resultPair.setMessage( "WARNING_ENTER_VALID_OPERATION_CODE" );
-//                    addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
-//                }
-//            }
-//        }
-//        if ( StringUtils.isEmpty( rec.getPartRevision() ) ) {
-//            IpSetup ipSetup = inspectionDAO.getIpSetup( rec.getBusinessUnit() );
-//            // PARTREV_REQUIRED
-//            if ( !"T".equals( ipSetup.getIgnorePartRev() ) ) {
-//                resultPair = new ResultAndMessage();
-//                resultPair.setIsSuccessful( false );
-//                resultPair.setMessage( "PARTREV_REQUIRED" );
-//                addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
-//            }
-//        }
-//        
-//        // check for duplicate
-//        List<IpFirstReceipt> result = inspectionDAO.getFaiIpRecords( rec.getPartNumber(), rec.getPartRevision(), rec.getOperationCode(), buList );
-//        if ( result != null && result.size() > 0 ) {
-//            // check if my record 
-//            boolean foundMe = false;
-//            for ( IpFirstReceipt item : result ) {
-//                if ( item.getIpFirstReceiptPk() == rec.getIpFirstReceiptPk() ) {
-//                    foundMe = true;
-//                }
-//            }
-//            if ( ! foundMe ) {
-//                resultPair = new ResultAndMessage();
-//                resultPair.setIsSuccessful( false );
-//                resultPair.setMessage( "DUPLICATE_FIRST_RECEIPT" );
-//                addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
-//            }
-//        }
-//        
-//        String tempMessage = "";
-//        if ( fails.size() > 0 ) {
-//            tempMessage = new ObjectMapper().writeValueAsString( fails );
-//        }
-//        
-//        return tempMessage.trim();
-//    }
+    private String validateFirstReceipt ( RiFirstArticle rec, List<String> warningsAccepted ) throws Exception {
+        ResultAndMessage resultPair;
+        Map<String, String[]> fails = new HashMap();
+        String businessUnit = rec.getBusinessUnit();
+        
+        ValidationType validationType = ValidationType.Validation;
+        
+        // validate required
+        resultPair = validationService.validatePart( rec.getPartNumber(), businessUnit, validationType );
+        addThisFailure( fails, resultPair, validationType, "partNumber", warningsAccepted );
+        
+        if ( StringUtils.isEmpty( rec.getFaiType() ) || "X".equals( rec.getFaiType() ) ) {
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful( false );
+            resultPair.setMessage( "FAITYPE_REQUIRED" );
+            addThisFailure( fails, resultPair, validationType, "faiType", warningsAccepted );
+        }
+        if ( StringUtils.isEmpty( rec.getPartType() ) || "X".equals( rec.getPartType() ) ) {
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful( false );
+            resultPair.setMessage( "PARTTYPE_REQUIRED" );
+            addThisFailure( fails, resultPair, validationType, "partType", warningsAccepted );
+        }
+        if ( StringUtils.isEmpty( rec.getPartRevision() ) ) {
+            RiSetup riSetup = riCriteriaDAO.getRiSetup( rec.getBusinessUnit() );
+            // PARTREV_REQUIRED
+            if ( !"T".equals( riSetup.getIgnorePartRev() ) ) {
+                resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful( false );
+                resultPair.setMessage( "PARTREV_REQUIRED" );
+                addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
+            }
+        }
+        
+        String tempMessage = "";
+        if ( fails.size() > 0 ) {
+            tempMessage = new ObjectMapper().writeValueAsString( fails );
+        }
+        
+        return tempMessage.trim();
+    }
     
     private void updateModified( RiFirstArticle rec ) throws Exception {
         String loginId = userInfo.getLoginId();
@@ -746,7 +700,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         rec.setWhoModified( loginId );
     }
     
-    private RiFaiSaveUpdateDTO updateFirstReceipt( RiFaiSaveUpdateDTO req ) throws Exception {
+    private RiFaiSaveUpdateDTO updateRiFirstArticle( RiFaiSaveUpdateDTO req ) throws Exception {
         List<String> warningsAccepted = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         RiFirstArticle rec = riFirstArticleDAO.getRiFirstArticle(session, req.getRisn(), req.getBusinessUnit());
@@ -761,13 +715,13 @@ public class ReceivingInspectionCodeMaintenanceService {
         copyProperties( req, rec );
         
         // check for duplicate / required
-//        String errors = validateFirstReceipt( rec, warningsAccepted );
-//        if ( StringUtils.isNotEmpty( errors ) ) {
-//            response.setMessage( errors ); 
-//            return response;
-//        }
+        String errors = validateFirstReceipt( rec, warningsAccepted );
+        if ( StringUtils.isNotEmpty( errors ) ) {
+            response.setMessage( errors ); 
+            return response;
+        }
         
-        if ( "T".equals( req.isIsFaiScopeTextRevised() ) ) {
+        if ( "T".equals( req.getIsFaiScopeTextRevised() ) ) {
             Long reqMtsn = req.getFaiScopeMtsn();
             if ( reqMtsn == null ) {
                 reqMtsn = Long.valueOf( 0L );
@@ -785,8 +739,6 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             rec.setFaiScopeMtsn( mtsn );
         }
-        // increment revision
-        rec.setRevision( rec.getRevision() + 1 );
         
         updateModified( rec );
         

@@ -1,4 +1,4 @@
-// LINT_TAG 119A7D2D539A579DC5D4528BAE05E8801F103F4B43A145C57775E11714BAE74F
+// LINT_TAG 3B3E3DAE0D9A22E40449E52D352416804C964221982D8BB9DA97D4919CAAFE96
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
@@ -141,7 +141,7 @@ public class RiFirstArticleDAO extends BaseDAO {
         }
     }
 	
-	    public List<RiFirstArticle> getRiFaiQueryResult (RiFaiRequestDTO req) throws Exception {
+    public List<RiFirstArticle> getRiFaiQueryResult (RiFaiRequestDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( RiFirstArticle.class );
         cr.add( Restrictions.eq( "businessUnit", req.getBusinessUnit() ) );

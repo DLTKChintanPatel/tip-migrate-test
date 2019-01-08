@@ -1,9 +1,9 @@
+// LINT_TAG D97C1DADA2929B7125CE7D8C6A6B2D5168D176DDC1D160312DEB5E2FEC5E29EA
 
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
@@ -54,7 +54,7 @@ public class RiFaiSaveUpdateDTO extends BaseDTO{
     private long faiScopeAttachGrp;
     private Long poLine;
     private String faiScope;
-    private boolean isFaiScopeTextRevised;
+    private String isFaiScopeTextRevised;
 
     public long getRiFirstArticlePk() {
         return riFirstArticlePk;
@@ -312,11 +312,11 @@ public class RiFaiSaveUpdateDTO extends BaseDTO{
         this.faiScope = faiScope;
     }
 
-    public boolean isIsFaiScopeTextRevised() {
+    public String getIsFaiScopeTextRevised() {
         return isFaiScopeTextRevised;
     }
 
-    public void setIsFaiScopeTextRevised(boolean isFaiScopeTextRevised) {
+    public void setIsFaiScopeTextRevised(String isFaiScopeTextRevised) {
         this.isFaiScopeTextRevised = isFaiScopeTextRevised;
     }
     
