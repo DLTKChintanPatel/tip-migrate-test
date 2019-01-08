@@ -145,6 +145,9 @@ public class DMDocumentService {
     private DmNotificationDAO dmNotificationsDAO;
     
     @Autowired
+    private AgingService agingService;
+    
+    @Autowired
     private DateUtils dateUtils;
 
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
@@ -670,7 +673,11 @@ public class DMDocumentService {
                }
                 dmDocument4.setDmDocument(dmDocument1);
             }
-            
+             if (!dmDocument.getDmStatus().equals(req.getDmStatus()) || !dmDocument.getWhoResp().equals(dmDocument.getWhoResp())) {
+            agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), req.getDmStatus(),
+                                    dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
+                                    null, userInfo.getLoginId(), dmDocument.getBusinessUnit());
+        }
             success = req.getDmDocumentPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
             response.setMessage(success);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -835,8 +842,8 @@ public class DMDocumentService {
         DmDocument dmDocument = new DmDocument();
         dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null);
 
-        if (dmDocument.getDmStatus().equals("WE")) {
-            dmDocument.setDmStatus("WA");
+        if (req.getDmStatus().equals("WE")) { // For Satisfying all scenarios code is writen like this after that we can reduce number of lines of code 
+            dmDocument.setDmStatus(req.getDmStatus());
             dmDocument.setRevision(dmDocument.getRevision() + 1);
             DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
             List<DmAppr> dmApprGroup = new ArrayList<>();
@@ -848,10 +855,11 @@ public class DMDocumentService {
             dmApprGroup.add(dmAppr);
             response.setDmDocument(returnDmObject);
             response.setDmApprGroup(dmApprGroup);
+            
         }
         
-        if (dmDocument.getDmStatus().equals("WR")) {
-            dmDocument.setDmStatus("REL");
+        if (req.getDmStatus().equals("WR")) {
+            dmDocument.setDmStatus(req.getDmStatus());
             dmDocument.setRevision(dmDocument.getRevision() + 1);
             DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
             response.setDmDocument(returnDmObject);
@@ -859,7 +867,7 @@ public class DMDocumentService {
         }
         
          if (dmDocument.getDmStatus().equals("WA")) {
-            dmDocument.setDmStatus("REL");
+            dmDocument.setDmStatus(req.getDmStatus());
             dmDocument.setRevision(dmDocument.getRevision() + 1);
             DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
             response.setDmDocument(returnDmObject);
@@ -867,7 +875,7 @@ public class DMDocumentService {
         }
          
           if (dmDocument.getDmStatus().equals("WE")) {
-            dmDocument.setDmStatus("REL");
+            dmDocument.setDmStatus(req.getDmStatus());
             dmDocument.setRevision(dmDocument.getRevision() + 1);
             DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
             List<DmAppr> dmApprGroup = new ArrayList<>();
@@ -881,7 +889,11 @@ public class DMDocumentService {
             response.setDmDocument(returnDmObject);
             response.setDmApprGroup(dmApprGroup);
         }
-
+       if (!dmDocument.getDmStatus().equals(req.getDmStatus()) || !dmDocument.getWhoResp().equals(dmDocument.getWhoResp())) {
+            agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), req.getDmStatus(),
+                                    dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
+                                    null, userInfo.getLoginId(), dmDocument.getBusinessUnit());
+        }
         return response;
 
     }
