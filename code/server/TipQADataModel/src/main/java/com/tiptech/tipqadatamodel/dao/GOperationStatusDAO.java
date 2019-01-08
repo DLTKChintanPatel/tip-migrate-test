@@ -1,4 +1,4 @@
-// LINT_TAG 2348CBACD5D3395962230F161588EF03E1D1910526CC68A454D343F20CDDA0B1
+// LINT_TAG D7F257F1B1AAC77067310BCD4CDF99C2B9C78E927461020562B1A4BE27575236
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -208,7 +208,7 @@ public class GOperationStatusDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("statusCode"), criteriaStatus));
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        GOperationStatus response = (GOperationStatus) session.createQuery(criteria).getResultList();
+        GOperationStatus response = (GOperationStatus) session.createQuery(criteria).uniqueResult();
 
         return response;
     }
