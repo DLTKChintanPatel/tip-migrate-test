@@ -1,4 +1,4 @@
-// LINT_TAG 3BA7C209409E81054C7EE174759ADD91F400AF51710BCB3757EEFF9E51527C5B
+// LINT_TAG 3D3586A1516242A53075B3333EF5193839BF35DBE769354EFEBC5DE530FF4CD2
 'use strict';
 import $log from 'hlog';
 import CriteriaStatusController from '../criteriaStatus.controller';
@@ -34,10 +34,10 @@ class CriteriaStatusFormViewController extends CriteriaStatusController {
     getNewCriteriaStatusRecord() {
         return {
             businessUnit: this.userData.businessUnit,
-            appliesToAmValue : false,
-            appliesToGtValue : false,
-            appliesToIpValue : false,
-            appliesToRiValue : false,
+            appliesToAmValue : true,
+            appliesToGtValue : true,
+            appliesToIpValue : true,
+            appliesToRiValue : true,
             amCompleteValue : false,
             gtCompleteValue : false,
             ipCompleteValue : false,

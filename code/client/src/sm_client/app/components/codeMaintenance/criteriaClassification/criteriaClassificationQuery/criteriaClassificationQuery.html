@@ -4,7 +4,7 @@
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.classification"/>
+                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.classification" capitalize="true"/>
                 </div>
             </div>
             <div class="row equal-margin">
@@ -16,7 +16,7 @@
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vm.vari[0].CRITICALITY_CODE}}</label>
-                    <select class="form-control" ng-model="vm.domain.queryData.classCriticalityCode" ng-options="x for x in ['Minor', 'Major', 'Critical']"></select>
+                    <select class="form-control" ng-model="vm.domain.queryData.classCriticalityCode" ng-options="x for x in ['', 'Minor', 'Major', 'Critical']"></select>
                 </div>
             </div>
         </div>

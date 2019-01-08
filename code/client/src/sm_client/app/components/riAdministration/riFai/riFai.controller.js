@@ -1,4 +1,4 @@
-// LINT_TAG 6EAFF7CC0B9CDD7EC074F28A39B9E5396F1EB23908D8CDF51BE43AC484A16E8A
+// LINT_TAG D7128BA69FEA3CCF192C2F3EA046A1654973C0872C92C575FE5B1A8CBE28659C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -135,8 +135,7 @@ class RiFaiController extends ComponentController {
 
     canCancelFai () {
         if ( this.$state.current.name == 'app.rifai.rifaiinspect' && this.domain.getUserCanEdit() &&
-                this.domain.currentRecord &&
-                ( this.domain.currentModified || this.domain.isNewRecord ) ) {
+                this.domain.currentRecord && ( this.domain.currentModified || this.domain.isNewRecord ) ) {
             return true;
         } else {
             return false;

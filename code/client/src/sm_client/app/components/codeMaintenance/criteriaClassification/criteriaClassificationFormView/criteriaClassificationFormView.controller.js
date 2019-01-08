@@ -1,4 +1,4 @@
-// LINT_TAG 72AE1C6F9374CC4C10A78EF304C7FAC6BE29202CB5582F844DF6B13908313553
+// LINT_TAG 2E8EEBCAFC4A063B2EA289FFCBB38C6FAFBABD7A06BF17027C7CC232E1A6F5A2
 'use strict';
 import $log from 'hlog';
 import CriteriaClassificationController from '../criteriaClassification.controller'
@@ -48,11 +48,17 @@ class CriteriaClassificationFormViewController extends CriteriaClassificationCon
     }
 
     validationCheck(){
-        return false;
+        let isValid = true;
+        if(!this.record.classification) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_A_CRITERIA_CLASSIFICATION_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_CRITERIA_CLASSIFICATION_BEFORE_CONTINUING';
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            isValid = false;
+        }
+        return isValid;
     }
 
     saveData(){
-        if (this.validationCheck()) {
+        if (!this.validationCheck()) {
             return;
         }
         let params = {
@@ -88,6 +94,33 @@ class CriteriaClassificationFormViewController extends CriteriaClassificationCon
                 this.clearFlags();
             }
         })
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                 if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 
