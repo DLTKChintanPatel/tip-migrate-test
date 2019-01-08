@@ -1,4 +1,4 @@
-// LINT_TAG 2B87557140CA96C87B6AACCD6B399519D105913318C32667714F953FF70638AE
+// LINT_TAG 6838DF2CB1B1075E1CD891DEA1C08964CE2FDFB7AC13CF84AE3858F045827A2F
 'use strict';
 import template from './tmTrainingTypeQuery.html!text';
 import controller from './tmTrainingTypeQuery.controller';

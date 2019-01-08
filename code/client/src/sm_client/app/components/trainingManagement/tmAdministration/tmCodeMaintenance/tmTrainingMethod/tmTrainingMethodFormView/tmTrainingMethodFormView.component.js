@@ -1,4 +1,4 @@
-// LINT_TAG 96BBF802092ACD77EB971653AA6FF926057570D61CAD97C638B55401D8ABE98E
+// LINT_TAG 9B8AEE78ED5D4CB40211DAEA4D69465A9D18853EA4F94AC3E6DBED6B023353A8
 'use strict';
 import template from './tmTrainingMethodFormView.html!text';
 import controller from './tmTrainingMethodFormView.controller';

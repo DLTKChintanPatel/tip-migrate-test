@@ -1,4 +1,4 @@
-// LINT_TAG CC9E73DA3F6250FC11721FF2FF330CEDB0F01CC6C9290494678955E62FA70ACC
+// LINT_TAG BC90587DF4FABABFBBE3D0617F4D28780F1712CC274EBE98F3ED00FF4EC09C95
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2062,6 +2062,42 @@ class DataService {
 
     //Nonconformance
     // TODO Remove
+    // query/getQuerySetup
+    // nc/queryNcList
+    // nc/get
+
+    queryChList(params) {
+        return this.doPut('ch/queryChList', params);
+    }
+
+    getChList(params) {
+        return this.doPut('ch/list', params);
+    }
+
+    getChRecord(params) {
+        return this.doPut('ch/get', params);
+    }
+
+    getChActionHistoryList(params) {
+        return this.doPut('ch/actionHistory', params);
+    }
+
+    saveChIdentification(params) {
+        return this.doPut('ch/createOrUpdate', params);
+    }
+
+    saveChDiscrepancy(params) {
+        return this.doPut('ch/saveDiscrepancy', params);
+    }
+
+    getChSerialMaster(params) {
+        return this.doPut('ch/getChSerialMasterList', params);
+    }
+
+
+
+    //Nonconformance
+    // TODO Remove
     getNcList(params) {
         return this.doPut('nc/list', params);
     }
@@ -3083,6 +3119,10 @@ class DataService {
         return this.doPut('nc/pwAdmin', params);
     }
 
+    getChPwAdmin(params) {
+        return this.doPut('ch/pwAdmin', params);
+    }
+
     getCaPwAdmin(params) {
         return this.doPut('ca/pwAdmin', params);
     }
@@ -3851,9 +3891,14 @@ class DataService {
         return this.doPut('deleteIpProcessToCommonCriteria', params);
     }
 
-    // First Article Inspection
+    // IP First Article Inspection
     queryFai(params) {
         return this.doPut('fai/queryFai', params);
+    }
+
+    // Ri First Article Inspection
+    queryRiFai(params) {
+        return this.doPut('ri/queryRiFai', params);
     }
 
     getIpSetup() {
@@ -5450,6 +5495,17 @@ class DataService {
         return this.doPut('ri/updateRiDefaultCriteria', params);
     }
 
+    getRiFaiTransact(params){
+        return this.doPut('ri/getRiFaiTransact', params);
+    }
+
+    riFaiSaveUpdate(params) {
+        return this.doPut('ri/riFaiSaveUpdate', params);
+    }
+
+    deleteRiFAI(params) {
+        return this.doPut('ri/deleteRiFAI', params);
+    }
     riAddCriteriaRow(params) {
         return this.doPut('ri/addCriteriaRow', params);
     }
@@ -5460,9 +5516,7 @@ class DataService {
 
     riDeleteCriteriaRow(params) {
         return this.doPut('ri/deleteCriteriaRow', params);
-    }
-
-    static factory($q, $http, restService) {
+    }    static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
     }

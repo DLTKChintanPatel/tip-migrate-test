@@ -1,4 +1,4 @@
-// LINT_TAG 8C5D0C300CA090CEBCAFFE46B5F24499BF1529263542513EF2D09EB83105DD58
+// LINT_TAG F8099316FA8B96F99F9CFEFF06DE2A6C1086A8ADC93BDEA5F3EA10923D708ED1
 'use strict';
 import template from './riCriteriaStatusQuery.html!text';
 import controller from './riCriteriaStatusQuery.controller';

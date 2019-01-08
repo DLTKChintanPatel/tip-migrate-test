@@ -1,4 +1,4 @@
-// LINT_TAG 796A23B6BACCC746BDE26E917FCDB2A70CA15EA6FF8D2524F38582F9EA683911
+// LINT_TAG 98B2537E5B271E9DE59171F7F73CB92D7191A7B286B5413F80BD1A5E3B7EA731
 'use strict';
 import template from './tmSurveyFollowUpFreqQuery.html!text';
 import controller from './tmSurveyFollowUpFreqQuery.controller';

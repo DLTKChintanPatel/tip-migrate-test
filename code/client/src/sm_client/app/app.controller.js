@@ -1,4 +1,4 @@
-// LINT_TAG 603B5E5C242AF2D2970F82EABB4EB58D38715228552B9C52D9AD80A3F7D8A838
+// LINT_TAG A38D3BBB79F042A91AA7AEFE924511CB7371DB298112F0C83D53D2B1CAACB9CC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1962,6 +1962,11 @@ class AppController extends ComponentController {
                                 "name": lang.CLAUSE,
                                 "url": "app.riclause.riclausequery",
                                 "accessType": this.userData.menuAccessMap.RIfrmGClauseCode92 ? this.userData.menuAccessMap.RIfrmGClauseCode92.accessType : "N"
+                            },                            {
+                                "isVisible": this.userCanViewPage('RIfrmRiFirstArticle70'),
+                                "name": lang.FAI_INSPECT,
+                                "url": "app.rifai.rifaiquery",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
                             },
                             {
                                 "isVisible": this.userCanViewPage('RIfrmRiMaster70'),
@@ -3121,7 +3126,19 @@ class AppController extends ComponentController {
                 "heading": lang.COMPLAINT_HANDLING,
                 "menuItem": [
                     {
-                        "menuName": lang.PROCESS
+                        "menuName": lang.PROCESS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userData.restrictSupplier? this.userCanViewPage('PSfrmNcProcess65') : this.userCanViewPage('NCfrmNcProcess65'),
+                                        "name": lang.COMPLAINT_HANDLING,
+                                        "url": "app.complainthandling.chlist",
+                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmNcProcess65 ? this.userData.menuAccessMap.PSfrmNcProcess65.accessType : "N") : (this.userData.menuAccessMap.NCfrmNcProcess65 ? this.userData.menuAccessMap.NCfrmNcProcess65.accessType : "N")
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.REPORTS

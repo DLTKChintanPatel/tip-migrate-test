@@ -1,4 +1,4 @@
-// LINT_TAG A2DB804EC230C87F7F8E6C608A6E3F0A0F8A4AE97AAD35DEF18A74747F2D9BE6
+// LINT_TAG 475B57708DAA4F96C2F1256EF1464D5DD5EA6E21182FD53060CE3F4310986064
 'use strict';
 import template from './tmSkillClassificationList.html!text';
 import controller from './tmSkillClassificationList.controller';
