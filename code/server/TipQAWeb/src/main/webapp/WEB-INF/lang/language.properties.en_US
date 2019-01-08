@@ -7579,3 +7579,4 @@ IS_OPERATION_COMPLETE = Is Operation Complete
 EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED = Exclude associated Criteria on Process Reports when used
 SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED = Suppress required Criteria Measurements when used
 PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING = Please enter a Criteria Status before continuing
+PLEASE_ENTER_A_CRITERIA_CLASSIFICATION_BEFORE_CONTINUING = Please enter a Classification Code before continuing
