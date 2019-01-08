@@ -1,4 +1,4 @@
-// LINT_TAG 7F3C68D80BE7E7144951774E72123AE7AEFEA043847C5DF64E2C0BAADB2D66E9
+// LINT_TAG 7EEB7FC9EBA2A280C50A8E2F343C70A0B3CC5C7905B753E34F078F81E1FCDD7B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1440,8 +1440,23 @@ class ncDiscrepancyController extends NonconformanceController {
                 if ( data.data.message ) {
                     this.$state.go( 'error', { "data": data.data.message } );
                 } else {
-                    let ncType = data.data;
-                    this.domain.setNcType( ncType );
+                    let ncsn = this.ncData.ncRecord.ncsn;
+                    let parentSerials = this.ncRecord.ncSerials;
+                    this.ncData = {};
+                    this.ncData.ncRecord = {};
+                    this.ncData.ncRecord.ncsn = ncsn;
+                    this.ncData.ncRecord.ncSerials = parentSerials;
+                    if (this.ncLineItem.dispPn) {
+                        this.ncData.ncPn = this.ncLineItem.dispPn;
+                        this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
+                    }
+                    if (this.ncLineItem.dispPnSn) {
+                        this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+                        this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+                    }
+                    this.domain.setNcData(this.ncData);
+                    this.ncType = data.data;
+                    this.domain.setNcType(  this.ncType );
                     this.dataService.tempNcType = this.ncType;
                     this.dataService.tempNcData = this.ncData;
                     this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;

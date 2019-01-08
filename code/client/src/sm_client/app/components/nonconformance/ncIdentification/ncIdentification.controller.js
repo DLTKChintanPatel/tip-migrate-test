@@ -1,4 +1,4 @@
-// LINT_TAG 142414A62E0E7B66CCE577B4D272398D8FB3263F10EA8D8898FC27A6460F10D0
+// LINT_TAG B73EB17B5721810697137C686AC354BC89DB5A9AB322A187EA0D0A82AF1CFE93
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -275,6 +275,11 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.modLinkSn = this.dataService.tempNcData.ncRecord.ncsn;
                 if(this.ncRecord.ncPn) {
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
+                }
+                if(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum) {
+                    this.isTraceBySerial = true;
+                    this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null,  null, null);
+                    this.serialsAlreadyAssigned = true;
                 }
             }
         }
@@ -3391,19 +3396,28 @@ class NcIdentificationController extends NonconformanceController {
 
     populateNcSerialMaster(gridData) {
         for (let i = 0; i < gridData.length; i++) {
-            let element = {
-                "businessUnit": this.userData.businessUnit,
-                "transactSn": 0,
-                "serialNumber": gridData[i].serialNumber ? gridData[i].serialNumber : null,
-                "dateCode": gridData[i].dateCode ? gridData[i].dateCode : null,
-                "heatCode": gridData[i].heatCode ? gridData[i].heatCode : null,
-                "lotCode": gridData[i].lotCode ? gridData[i].lotCode : null,
-                "quantity": gridData[i].quantity ? gridData[i].quantity : 1,
-                "modLinkTransactSn": null,
-                "modLinkFrom": null
-            };
-            this.serialMasterList.push(element);
+            this.createAndUpdateNcSerialMasterList(
+                gridData[i].serialNumber, 
+                gridData[i].dateCode, 
+                gridData[i].heatCode, 
+                gridData[i].lotCode,
+                gridData[i].quantity);
         }
+    }
+    createAndUpdateNcSerialMasterList(serialNumber, dateCode, heatCode, lotCode, quantity) {
+        let element = {
+            "businessUnit": this.userData.businessUnit,
+            "transactSn": 0,
+            "serialNumber": serialNumber ? serialNumber : null,
+            "dateCode": dateCode ? dateCode : null,
+            "heatCode": heatCode ? heatCode : null,
+            "lotCode":  lotCode ? lotCode : null,
+            "quantity": quantity ? quantity : 1,
+            "modLinkTransactSn": null,
+            "modLinkFrom": null
+        };
+        this.serialMasterList.push(element);
+
     }
 
     defaultAll() {
@@ -4595,18 +4609,7 @@ class NcIdentificationController extends NonconformanceController {
         this.serialsAlreadyAssigned = (qty > 0);
         this.isTraceBySerial = true;
         for (let i = 0; i < serialNumbers.length; i++) {
-            let element = {
-                "businessUnit": this.userData.businessUnit,
-                "transactSn": 0,
-                "serialNumber": serialNumbers[i],
-                "dateCode": null,
-                "heatCode": null,
-                "lotCode": null,
-                "quantity": 1,
-                "modLinkTransactSn": null,
-                "modLinkFrom": null
-            };
-            this.serialMasterList.push(element);
+            this.createAndUpdateNcSerialMasterList( serialNumbers[i], null, null, null, 1);
         }
     }
 
