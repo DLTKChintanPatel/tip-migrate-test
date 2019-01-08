@@ -1,4 +1,4 @@
-// LINT_TAG CFE3203187607F1CAD8680BF48697F1D64C3F3783AF4ED464C843DB14D89BD9C
+// LINT_TAG 5914E6DB16A8B729E3B79605E518C25098B82C9896A936A6C73E576AF3DF77B8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -21,7 +21,7 @@ import {
 import {openRISerialNumberModal} from '../RISerialNumber/RISerialNumber.controller';
 import {openRITraceabilityModal} from '../RITraceability/RITraceability.controller';
 
-let childScope;
+var riic;
 class RIInitiationController extends ReceivingInspectionController {
     constructor(RIInitiationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
         super("RIInitiation",RIInitiationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout)
@@ -47,7 +47,7 @@ class RIInitiationController extends ReceivingInspectionController {
             this.getDefaultUIConfig();
             this.assignUILayoutDataSources(this.criticalView);
         });
-        childScope = this;
+        riic = this;
     }
 
     clickOK() {
@@ -111,6 +111,22 @@ class RIInitiationController extends ReceivingInspectionController {
         this.getDefaultUIConfig();
         this.initUISortingOptions();
         this.assignUILayoutDataSources(this.criticalView);
+    }
+
+    getMaster() {
+        let params = {};
+        params.risn = this.domain.currentSelectedRI.risn;
+        params.businessUnit = this.userData.businessUnit;
+        params.use = "S";
+        this.RIInitiationService.getRiMaster(params).then( data => {
+            $log.info("getMaster response: ", data);
+            if(data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                $log.error(this.warningMessage);
+            } else {
+                this.domain.skipMaster = data.riMaster;
+            }
+        });
     }
 
     setInspectParams() {
@@ -397,7 +413,8 @@ class RIInitiationController extends ReceivingInspectionController {
 
 export function openRIInitiationModal() {
     angular.element('#riinitiationmodal').modal('show');
-    childScope.initializeUILayout();
+    riic.getMaster();
+    riic.initializeUILayout();
 }
 
 export default RIInitiationController;
