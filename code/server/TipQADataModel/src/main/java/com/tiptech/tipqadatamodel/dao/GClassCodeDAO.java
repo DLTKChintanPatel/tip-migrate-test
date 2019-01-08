@@ -1,4 +1,4 @@
-// LINT_TAG 6CC463F5CA41623982D8ED498DC2C86C712911995BA193C023BF578F68B2CBE6
+// LINT_TAG 809003B4F9CEEE7C63FF6D19096BF77B6E8C87C498F080AE8CFB7FAB3B22F0C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,9 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -18,6 +20,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,47 +45,47 @@ public class GClassCodeDAO extends BaseDAO{
         return response;
      }
      
-    public List<GClassCode> getClassCodeList(String classification, String description, String classCriticalityCode, String RStatus, List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<GClassCode> criteria = builder.createQuery(GClassCode.class);
-        Root<GClassCode> root = criteria.from(GClassCode.class);
-
-        List<Predicate> predicates = new ArrayList<>(3);
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
-
-        if(!StringHelper.isNullorEmpty(RStatus)){
-            predicates.add(builder.equal(root.get("RStatus"), RStatus));
-        }else{
-            predicates.add(builder.equal(root.get("RStatus"), "A"));
-        }
-  
-        if(!StringHelper.isNullorEmpty(classification)){
-            if(classification.contains("%") || classification.contains("_")){
-                predicates.add(builder.like(root.get("classification"), classification));
-            }else{
-                predicates.add(builder.equal(root.get("classification"), classification));
-            }
-        }
-        
-        if(!StringHelper.isNullorEmpty(description)){
-            if(description.contains("%") || description.contains("_")){
-                predicates.add(builder.like(root.get("description"), description));
-            }else{
-                predicates.add(builder.equal(root.get("description"), description));
-            }
-        }
-        
-        if(!StringHelper.isNullorEmpty(classCriticalityCode)){
-            predicates.add(builder.equal(root.get("classCriticalityCode"), classCriticalityCode));
-        }
-        
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<GClassCode> response = session.createQuery(criteria).getResultList();
-
-        return response;
-    }
+//    public List<GClassCode> getClassCodeList(String classification, String description, String classCriticalityCode, String RStatus, List<String> businessUnitList) {
+//        Session session = sessionFactory.getCurrentSession();
+//
+//        CriteriaBuilder builder = session.getCriteriaBuilder();
+//        CriteriaQuery<GClassCode> criteria = builder.createQuery(GClassCode.class);
+//        Root<GClassCode> root = criteria.from(GClassCode.class);
+//
+//        List<Predicate> predicates = new ArrayList<>(3);
+//        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+//
+//        if(!StringHelper.isNullorEmpty(RStatus)){
+//            predicates.add(builder.equal(root.get("RStatus"), RStatus));
+//        }else{
+//            predicates.add(builder.equal(root.get("RStatus"), "A"));
+//        }
+//  
+//        if(!StringHelper.isNullorEmpty(classification)){
+//            if(classification.contains("%") || classification.contains("_")){
+//                predicates.add(builder.like(root.get("classification"), classification));
+//            }else{
+//                predicates.add(builder.equal(root.get("classification"), classification));
+//            }
+//        }
+//        
+//        if(!StringHelper.isNullorEmpty(description)){
+//            if(description.contains("%") || description.contains("_")){
+//                predicates.add(builder.like(root.get("description"), description));
+//            }else{
+//                predicates.add(builder.equal(root.get("description"), description));
+//            }
+//        }
+//        
+//        if(!StringHelper.isNullorEmpty(classCriticalityCode)){
+//            predicates.add(builder.equal(root.get("classCriticalityCode"), classCriticalityCode));
+//        }
+//        
+//        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+//        List<GClassCode> response = session.createQuery(criteria).getResultList();
+//
+//        return response;
+//    }
     
     public GClassCode getClassCode(String classification, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
@@ -98,6 +101,84 @@ public class GClassCodeDAO extends BaseDAO{
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         GClassCode response = (GClassCode) session.createQuery(criteria).uniqueResult();
 
+        return response;
+    }
+    
+    public List<GClassCode> getClassCodeList(String classification, String description, String classCriticalityCode, String RStatus, List<String> businessUnitList) {
+        StringBuilder sb = new StringBuilder();
+        Session session = sessionFactory.getCurrentSession();
+        sb.append(" SELECT G_CLASS_CODE.CLASSIFICATION, \n");
+        sb.append(" G_CLASS_CODE.DESCRIPTION, \n");
+        sb.append(" G_CLASS_CODE.BUSINESS_UNIT, \n");
+        sb.append(" G_CLASS_CODE.R_STATUS, \n");
+        sb.append(" G_CLASS_CODE.G_CLASS_CODE_PK, \n");
+        sb.append(" G_CLASS_CODE.CLASS_CRITICALITY_CODE, \n");
+        sb.append(" G_CLASS_CODE_EXT.DATE_REVISED, \n");
+        sb.append(" G_CLASS_CODE_EXT.REVISED_BY \n");
+        sb.append(" FROM G_CLASS_CODE \n");
+        sb.append(" LEFT JOIN G_CLASS_CODE_EXT \n");
+        sb.append(" ON G_CLASS_CODE.G_CLASS_CODE_PK = G_CLASS_CODE_EXT.G_CLASS_CODE_PK \n");
+        sb.append(" AND G_CLASS_CODE.BUSINESS_UNIT = G_CLASS_CODE_EXT.BUSINESS_UNIT \n");
+        sb.append(" WHERE G_CLASS_CODE.BUSINESS_UNIT IN (:businessUnits) \n");
+        
+        if(!StringHelper.isNullorEmpty(RStatus)){
+            sb.append("AND G_CLASS_CODE.R_STATUS = :rStatus \n");
+        }else{
+            sb.append("AND G_CLASS_CODE.R_STATUS = 'A' \n");
+        }
+  
+        if(!StringHelper.isNullorEmpty(classification)){
+            if(classification.contains("%") || classification.contains("_")){
+                sb.append("AND G_CLASS_CODE.CLASSIFICATION LIKE :classification \n");
+            }else{
+                sb.append("AND G_CLASS_CODE.CLASSIFICATION = :classification \n");
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(description)){
+            if(description.contains("%") || description.contains("_")){
+                sb.append("AND G_CLASS_CODE.DESCRIPTION LIKE :description \n");
+            }else{
+                sb.append("AND G_CLASS_CODE.DESCRIPTION = :description \n");
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(classCriticalityCode)){
+            sb.append("AND G_CLASS_CODE.CLASS_CRITICALITY_CODE = :classCriticalityCode \n");
+        }
+        
+        NativeQuery query = session.createSQLQuery(sb.toString());
+        query.setParameterList("businessUnits", businessUnitList);
+        
+        if(!StringHelper.isNullorEmpty(RStatus)){
+            query.setParameter("rStatus", RStatus);
+        }
+  
+        if(!StringHelper.isNullorEmpty(classification)){
+            query.setParameter("classification", classification);
+        }
+        
+        if(!StringHelper.isNullorEmpty(description)){
+            query.setParameter("description", description);
+        }
+        
+        if(!StringHelper.isNullorEmpty(classCriticalityCode)){
+            query.setParameter("classCriticalityCode", classCriticalityCode);
+        }
+        List<GClassCode> response = new ArrayList<>();
+        List<Object[]> qlist = query.list();
+        for ( Object item[] : qlist ){
+            GClassCode code = new GClassCode();
+            code.setClassification((String) item[0] );
+            code.setDescription( (String) item[1] );
+            code.setBusinessUnit((String) item[2]);
+            code.setRStatus((String) item[3]);
+            code.setGClassCodePk(item[4] != null ? ((BigDecimal) item[4]).longValue() : null);
+            code.setClassCriticalityCode((String) item[5]);
+            code.setDateRevised( (item[6] != null) ? (Date)item[6] : null);
+            code.setRevisedBy((String) item[7] );        
+            response.add(code);
+        }
         return response;
     }
         

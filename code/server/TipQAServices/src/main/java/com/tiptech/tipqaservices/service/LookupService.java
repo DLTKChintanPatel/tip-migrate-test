@@ -1,4 +1,4 @@
-// LINT_TAG 1F08C119F800F41EC566950B4D74F7DDFE00DF88D34CA53292572F9BCA0A7C08
+// LINT_TAG 456BC7AE1F8DFAA7D72F9721639005E5CDD77AA3204151F05F7E05BAE5555D5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -180,6 +180,7 @@ import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
@@ -477,6 +478,9 @@ public class LookupService {
         GetContractListRequestDTO response = new GetContractListRequestDTO();
         List<GContract> contractList = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        if(isNullorEmpty(gContractReq.getLoginId())){
+            gContractReq.setLoginId(userInfo.getLoginId());
+        }
         contractList = contractDAO.getContractList(gContractReq, businessUnitList);
         response.setContractList(contractList);
         return response;

@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.NclineClsHist;
 import com.tiptech.tipqadatamodel.domain.NclineDHist;
 import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
+import com.tiptech.tipqadatamodel.domain.RiFirstArticleAudit;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.RiResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
@@ -122,6 +123,11 @@ public class AuditTrailService {
         Map faiHistTables = new LinkedHashMap();
         faiHistTables.put( IpFirstReceiptAudit.class, "ipFirstRecptId" );
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.FAI.toString(), faiHistTables);
+		
+		//RI FAI audit trail config
+        Map riFaiHistTables = new LinkedHashMap();
+        riFaiHistTables.put( RiFirstArticleAudit.class, "riFirstArticleId" );
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.RI_FAI.toString(), riFaiHistTables);
     }
 
     public AuditTrailResponseDTO getAuditTrailRecords(long moduleSn, String moduleName, String businessUnit) throws Exception{
