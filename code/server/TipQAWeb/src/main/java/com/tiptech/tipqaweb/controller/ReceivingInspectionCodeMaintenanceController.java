@@ -9,6 +9,11 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiResultDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiSaveUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiTransactRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiTransactResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiUpdateDefaultCritRequestDTO;
@@ -262,6 +267,70 @@ public class ReceivingInspectionCodeMaintenanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RiGetDefaultCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+	
+	@RequestMapping(value = "ri/queryRiFai", method = RequestMethod.PUT)
+    public RiFaiResultDTO queryFai ( @RequestBody RiFaiRequestDTO req ) {
+        RiFaiResultDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = riCodeMaintenanceService.queryRiFai(req);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new RiFaiResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getRiFaiTransact", method = RequestMethod.PUT)
+    public RiFaiTransactResponseDTO getRiFaiTransact ( @RequestBody RiFaiTransactRequestDTO req ) {
+        RiFaiTransactResponseDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = riCodeMaintenanceService.getRiFaiTransact(req);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new RiFaiTransactResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/riFaiSaveUpdate", method = RequestMethod.PUT)
+    public RiFaiSaveUpdateDTO saveFirstReceipt( @RequestBody RiFaiSaveUpdateDTO req ) {
+        RiFaiSaveUpdateDTO response = null;
+        try {
+            if ( req != null) {
+                response = riCodeMaintenanceService.riFaiSaveUpdate(req);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new RiFaiSaveUpdateDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/deleteRiFAI", method = RequestMethod.PUT)
+    public RiFaiSaveUpdateDTO deleteRiFAI( @RequestBody RiFaiSaveUpdateDTO req ) {
+        RiFaiSaveUpdateDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = riCodeMaintenanceService.deleteRiFAI(req);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new RiFaiSaveUpdateDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
