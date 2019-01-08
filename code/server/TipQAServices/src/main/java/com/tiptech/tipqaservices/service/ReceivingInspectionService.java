@@ -1,4 +1,4 @@
-// LINT_TAG 1E8F761E63E8E03E107FBDBE6B76B26134E6A832A6C7AF1CB386A60227C431BD
+// LINT_TAG 5C633556609A7A70B4428AB7B186B4D9AE7F8B63C2A2965DF9370BFD912870DA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -165,6 +165,8 @@ import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
@@ -260,7 +262,7 @@ public class ReceivingInspectionService {
 
     @Autowired
     private RiSetupDAO riSetupDAO;
-    
+
     @Autowired
     private RiSkipLotTmplDAO riSkipLotTmplDAO;
 
@@ -1143,44 +1145,58 @@ public class ReceivingInspectionService {
                 break;
         }
     }
-    
+
+    @Transactional
+    public SuccessDTO saveRiMaster(RiMasterSaveRequestDTO req) throws Exception {
+        SuccessDTO response = new SuccessDTO();
+
+        Session session = sessionFactory.getCurrentSession();
+
+        RiMaster mstr = riMasterDAO.saveRiMaster(session, req.getRiMaster(), userInfo.getLoginId());
+
+        if(mstr != null) {
+            response.setSuccess(true);
+        }
+        return response;
+    }
+
     @Transactional
     public RiMasterResponseDTO getRiMaster(RiMasterRequestDTO req) throws Exception {
         RiMasterResponseDTO response = new RiMasterResponseDTO();
-        
+
         Long risn = req.getRisn();
         String businessUnit = req.getBusinessUnit();
         String use = req.getUse();
-                
+
         Session session = sessionFactory.getCurrentSession();
-        
+
         RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, risn, null);
         RiSetup riSetup = riSetupDAO.getSiConfig(session, businessUnit);
-        
+
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
-        
+
         String busUnit;
         if("T".equals(gBusinessUnit.getControlInspectionsAtMbu()) && gBusinessUnit.getParentBu() != null) {
             busUnit = gBusinessUnit.getParentBu();
         } else {
             busUnit = gBusinessUnit.getBusinessUnit();
         }
-        
+
         RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), use);
         if(riMaster != null) {
             response.setRiMaster(riMaster);
             return response;
         }
-        
+
         // does not exist
         if("S".equals(use) && StringUtils.isNotEmpty(riRecord.getPartGroup())) {
-            
+
             // get template.
             RiSkipLotTmpl template = riSkipLotTmplDAO.getRiSkipLotTmpl(session, businessUnit, riRecord.getPartGroup());
             if(template == null) {
                 return response;
             }
-            
+
             String keyRel = null;
             switch(use) {
                 case "A":
@@ -1217,12 +1233,12 @@ public class ReceivingInspectionService {
             riMaster.setOverrideDays(template.getOverrideDays());
             riMaster.setQualLotsReq(template.getQualLotsReq());
             riMaster.setOverrideDays(template.getOverrideDays());
-            
+
             riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
-            
+
             response.setRiMaster(riMaster);
         }
-        
+
         return response;
     }
 
@@ -3220,8 +3236,14 @@ public class ReceivingInspectionService {
         }
         return response;
     }
-
+    
+    @Transactional
     public RITransactListResponseDTO saveRiTransactList(RITransactListRequestDTO req) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return saveRiTransactList(session, req);
+    }
+
+    public RITransactListResponseDTO saveRiTransactList(Session session, RITransactListRequestDTO req) throws Exception {
         RITransactListResponseDTO response = new RITransactListResponseDTO();
 
         ResultAndMessage resultPair;
@@ -3229,15 +3251,15 @@ public class ReceivingInspectionService {
         List<String> warningsAccepted = req.getUserAcceptedWarnings();
 
         String businessUnit = req.getBusinessUnit();
-        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+        List<String> buList = businessUnitService.getBusinessUnitList(session, businessUnit);
 
-        RiSetup riSetup = riSetupDAO.getSiConfig(businessUnit);
+        RiSetup riSetup = riSetupDAO.getSiConfig(session, businessUnit);
 
-        RiRecord riRecord = receivingDAO.getRiRecord(businessUnit, req.getRisn(), null);
+        RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, req.getRisn(), null);
 
         if(!"N".equals(riSetup.getInvokeTraceControl()) && !req.isSerialOnly()) {
 
-            GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList);
+            GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
             String fkey = validateByPartTrace(req.getTransactList(), part);
 
@@ -3256,7 +3278,7 @@ public class ReceivingInspectionService {
 
         if(!"T".equals(riRecord.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
             List<String> serialNumbers = getSerialList(req.getTransactList());
-            List<RiTransact> curList = receivingDAO.getRiTransactForList(riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+            List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
             if(!curList.isEmpty()) {
                 resultPair = new ResultAndMessage();
                 resultPair.setIsSuccessful(false);
@@ -3278,27 +3300,14 @@ public class ReceivingInspectionService {
             return response;
         }
 
-        Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+        for(RiTransact rt : req.getTransactList()) {
+            transactMinInfo(rt, riRecord);
 
-            for(RiTransact rt : req.getTransactList()) {
-                transactMinInfo(rt, riRecord);
-
-                riTransactDAO.saveRiTransact(session, rt);
-            }
-
-            List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), buList);
-            response.setTransactList(tlist);
-
-            tx.commit();
-        } catch (Throwable e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            throw (e);
+            riTransactDAO.saveRiTransact(session, rt);
         }
+
+        List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), buList);
+        response.setTransactList(tlist);
 
         return response;
     }
@@ -4218,7 +4227,7 @@ public class ReceivingInspectionService {
             for(RiRecordAudit audit : auditList) {
                 Long curResultMtsn = audit.getLotResultMtsn();
                 long curAttachGrp = audit.getAttachmentGrp();
-                
+
                 if("W".equals(audit.getInspStatus())) {
                     revision = audit.getRevision();
                     if(curResultMtsn != null && curResultMtsn == lastResultMtsn) {
@@ -4285,6 +4294,100 @@ public class ReceivingInspectionService {
             logger.debug("Nothing to do, we're waiting already");
         }
 
+        return response;
+    }
+    
+    @Transactional
+    public RIIdentificationRecordDTO skipRiInspect(RiSkipLotRequestDTO req) throws Exception {
+        RIIdentificationRecordDTO response = new RIIdentificationRecordDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+
+        RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+        RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
+
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit(), session);
+
+        String busUnit;
+        if("T".equals(gBusinessUnit.getControlInspectionsAtMbu()) && gBusinessUnit.getParentBu() != null) {
+            busUnit = gBusinessUnit.getParentBu();
+        } else {
+            busUnit = gBusinessUnit.getBusinessUnit();
+        }
+
+        RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
+        if(riMaster == null) {
+            response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
+            return response;
+        }
+        
+        //  confirm we can skip
+        if(riMaster.getQualLotsReq() == null || riMaster.getQualLotsReq() <= 0) {
+            response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
+            return response;
+        }
+        
+        if(riMaster.getQualLotsCompl() == null || riMaster.getQualLotsCompl() < riMaster.getQualLotsReq()) {
+            response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
+            return response;
+        }
+        
+        Long lotsSkipped = (riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0);
+        Long skipLots = (riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0);
+        if(lotsSkipped >= skipLots) {
+            response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
+            return response;
+        }
+        
+        // update riTransact(s)
+        
+        List<RiTransact> tlist = req.getTransactList();
+        if(tlist != null && !tlist.isEmpty()) {
+            for(RiTransact item : req.getTransactList()) {
+                item.setAction("A");
+            }
+        }
+        RITransactListRequestDTO tdto = new RITransactListRequestDTO();
+        tdto.setRisn(req.getRisn());
+        tdto.setBusinessUnit(req.getBusinessUnit());
+        tdto.setTransactList(tlist);
+        RITransactListResponseDTO res = saveRiTransactList(session, tdto);
+        if(StringUtils.isNotEmpty(res.getMessage())) {
+            response.setMessage(res.getMessage());
+        }
+        response.setTransactList(res.getTransactList());
+                
+        // save memo
+        String memoText = req.getLotResultText();
+        if(memoText != null){
+            memoText = memoText.trim();
+        } else {
+            memoText = "";
+        }
+        long mtsn = memosDAO.updateMemo(session, "RI", memoText, req.getBusinessUnit(), 0);
+        
+        riRecord.setLotResultMtsn(mtsn);
+        
+        // update riRecord
+        riRecord.setInspStatus("C");
+        riRecord.setIitype("S");
+        Long attachGrp = (req.getAttachmentGrp() != null ? req.getAttachmentGrp() : 0);
+        riRecord.setAttachmentGrp(attachGrp);
+        if(req.getAttachmentGrp() != null && req.getAttachmentGrp() > 0) {
+            riRecord.setHasInspectorAttach("T");
+        }
+        
+        receivingDAO.saveRiRecord(session, riRecord);
+        response.setRiRecord(riRecord);
+        
+        // update riMaster
+        riMaster.setLotsSkipped(riMaster.getLotsSkipped() + 1);
+        riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
+        riMaster.setLastSkipSn(riRecord.getRisn());
+        riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
+        
+        // TODO Label Print? 
+        
         return response;
     }
 }

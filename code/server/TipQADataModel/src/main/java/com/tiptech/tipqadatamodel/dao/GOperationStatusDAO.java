@@ -209,7 +209,7 @@ public class GOperationStatusDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("statusCode"), criteriaStatus));
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        GOperationStatus response = (GOperationStatus) session.createQuery(criteria).getResultList();
+        GOperationStatus response = (GOperationStatus) session.createQuery(criteria).uniqueResult();
 
         return response;
     }

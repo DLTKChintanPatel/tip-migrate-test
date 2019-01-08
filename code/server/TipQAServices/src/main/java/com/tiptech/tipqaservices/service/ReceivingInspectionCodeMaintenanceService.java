@@ -12,18 +12,29 @@ import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.RiCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
+import com.tiptech.tipqadatamodel.domain.RiFirstArticleTransact;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
+import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageResponse;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiResultDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiSaveUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiTransactRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiTransactResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiUpdateDefaultCritRequestDTO;
@@ -56,15 +67,19 @@ import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
 import org.apache.commons.lang3.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
  * @author Dhaivat
  */
 @Service(value = "ReceivingInspectionCodeMaintenanceService")
+@Transactional
 @Scope("singleton")
 public class ReceivingInspectionCodeMaintenanceService {
     
@@ -113,6 +128,18 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     @Autowired
     private RiCommCritDAO riCommCritDAO;
+	
+    @Autowired
+    private RiFirstArticleDAO riFirstArticleDAO;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    @Autowired
+    private UtilDAO utilDAO;
+    
+    @Autowired
+    private MemosDAO memosDAO;
     
     
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
@@ -545,6 +572,252 @@ public class ReceivingInspectionCodeMaintenanceService {
         riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
         
         riCriteria.setIsInstTextRevised("F");      
+        
+        return response;
+    }
+	
+    public RiFaiResultDTO queryRiFai(RiFaiRequestDTO req) throws Exception {
+        RiFaiResultDTO response = new RiFaiResultDTO();
+        String businessUnit = req.getBusinessUnit();
+        if ( StringUtils.isEmpty( businessUnit ) ) {
+            businessUnit = userInfo.getBusinessUnit();
+        }
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits( businessUnit );
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req);
+        response.setRiFaiList(riFaiList);
+        return response;
+    }
+    
+    public RiFaiTransactResponseDTO getRiFaiTransact(RiFaiTransactRequestDTO req) throws Exception {
+        RiFaiTransactResponseDTO response = new RiFaiTransactResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<RiFirstArticleTransact> tlist = riFirstArticleDAO.getRiFirstArticleTransacts(session, req.getRiFirstArticleId(), req.getBusinessUnit());
+        response.setRiFAITransactList(tlist);
+        return response;
+    }
+    
+    public RiFaiSaveUpdateDTO riFaiSaveUpdate ( RiFaiSaveUpdateDTO req ) throws Exception {
+        RiFaiSaveUpdateDTO response = null;
+        
+        if ( req.getRiFirstArticlePk() == 0 ) {
+            response = createFirstReceipt( req );
+        } else {
+            response = updateFirstReceipt( req );
+        }
+        
+        return response;
+    }
+    
+    private RiFaiSaveUpdateDTO createFirstReceipt( RiFaiSaveUpdateDTO req ) throws Exception {
+        List<String> warningsAccepted = new ArrayList<>();
+        RiFaiSaveUpdateDTO response = new RiFaiSaveUpdateDTO();
+        Session session = sessionFactory.getCurrentSession();
+        // set up defaults for not null
+              
+        if ( StringUtils.isEmpty( req.getPartType() ) ) {
+            req.setPartType( "X" );
+        }
+        if ( StringUtils.isEmpty( req.getBusinessUnit() ) ) {
+            req.setBusinessUnit( userInfo.getBusinessUnit() );
+        }  
+        if (!isNullorEmpty(req.getFaiComplete())
+                && "T".equals(req.getFaiComplete())
+                && req.getDateCompleted() == null) {
+            req.setDateCompleted(utilDAO.getDBCurrentDate());
+        }
+
+        RiFirstArticle rec = new RiFirstArticle();
+        copyProperties( req, rec );
+        
+        // check for duplicate / required
+//        String errors = validateFirstReceipt( rec, warningsAccepted );
+//        if ( StringUtils.isNotEmpty( errors ) ) {
+//            response.setMessage( errors ); 
+//            return response;
+//        }
+        
+        long mtsn = memoService.saveMemo( "RI", req.getBusinessUnit(), req.getFaiScope(), null );
+        rec.setFaiScopeMtsn(mtsn);
+        
+        updateModified( rec );
+        
+        riFirstArticleDAO.saveRiFirstArticle ( session, rec );
+        
+        RiFirstArticle newrec = riFirstArticleDAO.getRiFirstArticle(session, rec.getRisn(), rec.getBusinessUnit());
+        if ( newrec != null ) {
+            copyProperties( newrec, response );
+        }
+        
+        return response;
+    }
+    
+//    private String validateFirstReceipt ( RiFirstArticle rec, List<String> warningsAccepted ) throws Exception {
+//        ResultAndMessage resultPair;
+//        Map<String, String[]> fails = new HashMap();
+//        String businessUnit = rec.getBusinessUnit();
+//        List<String> buList = businessUnitService.getBusinessUnitList( businessUnit );
+//        
+//        ValidationType validationType = ValidationType.Validation;
+//        
+//        // validate required
+//        resultPair = validationService.validatePart( rec.getPartNumber(), businessUnit, validationType );
+//        addThisFailure( fails, resultPair, validationType, "partNumber", warningsAccepted );
+//        
+//        if ( StringUtils.isEmpty( rec.getFaiType() ) || "X".equals( rec.getFaiType() ) ) {
+//            resultPair = new ResultAndMessage();
+//            resultPair.setIsSuccessful( false );
+//            resultPair.setMessage( "FAITYPE_REQUIRED" );
+//            addThisFailure( fails, resultPair, validationType, "faiType", warningsAccepted );
+//        }
+//        if ( StringUtils.isEmpty( rec.getPartType() ) || "X".equals( rec.getPartType() ) ) {
+//            resultPair = new ResultAndMessage();
+//            resultPair.setIsSuccessful( false );
+//            resultPair.setMessage( "PARTTYPE_REQUIRED" );
+//            addThisFailure( fails, resultPair, validationType, "partType", warningsAccepted );
+//        }
+//        if ( StringUtils.isEmpty( rec.getOperationCode() ) || "N/A".equals( rec.getOperationCode() )  ) {
+//            List<IpType> list = inspectionDAO.getIpTypes( userInfo.getBusinessUnit() );
+//            // WARNING_ENTER_VALID_OPERATION_CODE
+//            int cntO = 0;
+//            int cntP = 0;
+//            for ( IpType item : list ) {
+//                if ( "T".equals( item.getFirstReceipt() ) ) {
+//                    switch ( item.getFirstArticleKeyRel() ) {
+//                        case "O":
+//                            cntO++;
+//                            break;
+//                        case "P":
+//                            cntP++;
+//                            break;
+//                        default:
+//                            break;
+//                    }
+//                }
+//                if ( cntP == 0 && cntO > 0 ) {
+//                    resultPair = new ResultAndMessage();
+//                    resultPair.setIsSuccessful( false );
+//                    resultPair.setMessage( "WARNING_ENTER_VALID_OPERATION_CODE" );
+//                    addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
+//                }
+//            }
+//        }
+//        if ( StringUtils.isEmpty( rec.getPartRevision() ) ) {
+//            IpSetup ipSetup = inspectionDAO.getIpSetup( rec.getBusinessUnit() );
+//            // PARTREV_REQUIRED
+//            if ( !"T".equals( ipSetup.getIgnorePartRev() ) ) {
+//                resultPair = new ResultAndMessage();
+//                resultPair.setIsSuccessful( false );
+//                resultPair.setMessage( "PARTREV_REQUIRED" );
+//                addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
+//            }
+//        }
+//        
+//        // check for duplicate
+//        List<IpFirstReceipt> result = inspectionDAO.getFaiIpRecords( rec.getPartNumber(), rec.getPartRevision(), rec.getOperationCode(), buList );
+//        if ( result != null && result.size() > 0 ) {
+//            // check if my record 
+//            boolean foundMe = false;
+//            for ( IpFirstReceipt item : result ) {
+//                if ( item.getIpFirstReceiptPk() == rec.getIpFirstReceiptPk() ) {
+//                    foundMe = true;
+//                }
+//            }
+//            if ( ! foundMe ) {
+//                resultPair = new ResultAndMessage();
+//                resultPair.setIsSuccessful( false );
+//                resultPair.setMessage( "DUPLICATE_FIRST_RECEIPT" );
+//                addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
+//            }
+//        }
+//        
+//        String tempMessage = "";
+//        if ( fails.size() > 0 ) {
+//            tempMessage = new ObjectMapper().writeValueAsString( fails );
+//        }
+//        
+//        return tempMessage.trim();
+//    }
+    
+    private void updateModified( RiFirstArticle rec ) throws Exception {
+        String loginId = userInfo.getLoginId();
+        Date now = dateUtils.getCurrentDBDate();
+        rec.setDateModified( now );
+        rec.setWhoModified( loginId );
+    }
+    
+    private RiFaiSaveUpdateDTO updateFirstReceipt( RiFaiSaveUpdateDTO req ) throws Exception {
+        List<String> warningsAccepted = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        RiFirstArticle rec = riFirstArticleDAO.getRiFirstArticle(session, req.getRisn(), req.getBusinessUnit());
+        RiFaiSaveUpdateDTO response = new RiFaiSaveUpdateDTO();
+
+        if (!isNullorEmpty(req.getFaiComplete())
+                && "T".equals(req.getFaiComplete())
+                && req.getDateCompleted() == null) {
+            req.setDateCompleted(utilDAO.getDBCurrentDate());
+        }
+
+        copyProperties( req, rec );
+        
+        // check for duplicate / required
+//        String errors = validateFirstReceipt( rec, warningsAccepted );
+//        if ( StringUtils.isNotEmpty( errors ) ) {
+//            response.setMessage( errors ); 
+//            return response;
+//        }
+        
+        if ( "T".equals( req.isIsFaiScopeTextRevised() ) ) {
+            Long reqMtsn = req.getFaiScopeMtsn();
+            if ( reqMtsn == null ) {
+                reqMtsn = Long.valueOf( 0L );
+            }
+            long mtsn = 0;
+            if ( reqMtsn > 0 ) {
+                MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(req.getBusinessUnit(), "RI", "A", reqMtsn, false );
+                if ( ! memoTextIntfc.getMemoText().equals( req.getFaiScope() ) ) {
+                    mtsn = memoService.saveMemo( "RI", req.getBusinessUnit(), req.getFaiScope(), reqMtsn );
+                } else {
+                    mtsn = reqMtsn;
+                }
+            } else {
+                mtsn = memoService.saveMemo( "RI", req.getBusinessUnit(), req.getFaiScope(), reqMtsn );
+            }
+            rec.setFaiScopeMtsn( mtsn );
+        }
+        // increment revision
+        rec.setRevision( rec.getRevision() + 1 );
+        
+        updateModified( rec );
+        
+        riFirstArticleDAO.saveRiFirstArticle ( session, rec );
+        
+        copyProperties( rec, response );
+        
+//        response.setWorkOrder( req.getWorkOrder() );
+//        response.setFactoryCode( req.getFactoryCode() );
+        
+        return response;
+    }
+    
+    public RiFaiSaveUpdateDTO deleteRiFAI( RiFaiSaveUpdateDTO req ) {
+        RiFaiSaveUpdateDTO response = null;
+        
+        long riFirstArticlePk = req.getRiFirstArticlePk();
+        
+        if ( riFirstArticlePk == 0 ) {
+            response = new RiFaiSaveUpdateDTO();
+            response.setMessage( "No primary key included. Unable to delete.");
+        } else {
+        
+            boolean success = riFirstArticleDAO.deleteRiFAI( riFirstArticlePk );
+
+            if ( success ) {
+                response = req;
+            } else {
+                response = new RiFaiSaveUpdateDTO();
+            }
+        }
         
         return response;
     }
