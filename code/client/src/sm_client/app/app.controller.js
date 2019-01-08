@@ -1,4 +1,4 @@
-// LINT_TAG A38D3BBB79F042A91AA7AEFE924511CB7371DB298112F0C83D53D2B1CAACB9CC
+// LINT_TAG 203A96EAFBA9FCC921C4E98479CCF05FC55C0952E94515450390F546653AD873
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1937,6 +1937,29 @@ class AppController extends ComponentController {
                         }, ]
                     },
                     {
+                        "name": lang.GENERAL,
+                        "li": [
+                            {
+                                "isVisible": true,
+                                "name": lang.COMMODITY_TO_COMMON_RELATION,
+                                "url": "app.ricommoditytocommonrelation.ricommodityquery",
+                                "accessType": "E"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmClauseToCriteria70'),
+                                "name": lang.CLAUSE_TO_COMMON_RELATION,
+                                "url": "app.riclausetocommonrelation.riclausetocritclausequery",
+                                "accessType": this.userData.menuAccessMap.RIfrmClauseToCriteria70 ? this.userData.menuAccessMap.RIfrmClauseToCriteria70.accessType : "N"
+                            },
+                            {
+                                "isVisible": true,
+                                "name": lang.PART_GROUP_TO_COMMON_RELATION,
+                                "url": "app.ripartgrouptocommonrelation.ripartgroupquery",
+                                "accessType": "E"
+                            },
+                        ]
+                    },
+                    {
                         "name": lang.CODE_MAINTENANCE,
                         "li": [
                             {
@@ -2314,10 +2337,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["TMfrmTMPersonnelType575"] ? this.userData.menuAccessMap["TMfrmTMPersonnelType575"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('TMfrmTMSkillLevelByEmpRpt573'),
+                                        "isVisible": this.userCanViewPage('TMfrmGInspSkillClass575'),
                                         "name": lang.SKILL_CLASSIFICATION,
                                         "url": "app.trainingmanagement.tmskillclassification.tmskillclassificationquery",
-                                        "accessType": this.userData.menuAccessMap["TMfrmTMSkillLevelByEmpRpt573"] ? this.userData.menuAccessMap["TMfrmTMSkillLevelByEmpRpt573"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["TMfrmGInspSkillClass575"] ? this.userData.menuAccessMap["TMfrmGInspSkillClass575"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('TMfrmTMTrainingMethod575'),
