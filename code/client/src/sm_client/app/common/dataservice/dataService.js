@@ -1,4 +1,4 @@
-// LINT_TAG A8F18791CE91AE54D3AE3F8CB17366CE6D0B4CC867D75D6D5DA09101D6295F90
+// LINT_TAG E988AE50216C3B576443D880C83B4F42887B54650B31DA3F5F9B1907A13555A7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5361,6 +5361,10 @@ class DataService {
         return this.doPut("ri/getRiInspectAuxData", params);
     }
 
+    skipRiInspect(params) {
+        return this.doPut("ri/skipRiInspect", params);
+    }
+
     getCommonCriteriaListForRiProcess(params) {
         return this.doPut("ri/commonCriteriaList", params);
     }
@@ -5427,6 +5431,14 @@ class DataService {
 
     saveRiResult(params) {
         return this.doPut('ri/saveRiResult', params);
+    }
+
+    getRiMaster(params) {
+        return this.doPut('ri/getRiMaster', params);
+    }
+
+    saveRiMaster(params) {
+        return this.doPut('ri/saveRiMaster', params);
     }
 
     getTmJobTypeList(params) {
