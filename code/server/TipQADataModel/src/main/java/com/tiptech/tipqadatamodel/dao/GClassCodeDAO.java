@@ -1,4 +1,4 @@
-// LINT_TAG 7DED7A77541658731ED0601032D54088B9A1C80FAE9DEDBAA02EFA5AC2845789
+// LINT_TAG 6CC463F5CA41623982D8ED498DC2C86C712911995BA193C023BF578F68B2CBE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,9 +53,9 @@ public class GClassCodeDAO extends BaseDAO{
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
 
         if(!StringHelper.isNullorEmpty(RStatus)){
-            predicates.add(builder.equal(root.get("rStatus"), RStatus));
+            predicates.add(builder.equal(root.get("RStatus"), RStatus));
         }else{
-            predicates.add(builder.equal(root.get("rStatus"), "A"));
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
         }
   
         if(!StringHelper.isNullorEmpty(classification)){
@@ -96,7 +96,7 @@ public class GClassCodeDAO extends BaseDAO{
         predicates.add(builder.equal(root.get("classification"), classification));
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        GClassCode response = (GClassCode) session.createQuery(criteria).getResultList();
+        GClassCode response = (GClassCode) session.createQuery(criteria).uniqueResult();
 
         return response;
     }

@@ -7558,3 +7558,4 @@ DUPLICATE_MANUFACTURER = A duplicate Manufacturer record exists. Please re-enter
 ENTER_VALID_MANUFACTURER = Please Enter Valid Manufacturer
 DUPLICATE_PROJECT = A duplicate Project record exists. Please re-enter
 ENTER_VALID_PROJECT = Please Enter Valid Project
+CRITICALITY_CODE = Criticality Code
