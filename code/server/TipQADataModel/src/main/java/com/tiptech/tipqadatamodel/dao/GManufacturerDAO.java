@@ -1,4 +1,4 @@
-// LINT_TAG 6370C2DC69B3CA402D997D2BC1052D23DBA899FF19D4672E7118BC32451CCDB9
+// LINT_TAG 577C13DDB48536474C13F69506F8AACA1BE1D7D7D2D40882A4ECAFF4427D6327
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,7 +34,13 @@ public class GManufacturerDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession(); 
         Criteria cr = session.createCriteria(GManufacturer.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.in("RStatus", "A"));
+        if(!StringHelper.isNullorEmpty(request.getrStatus())){
+            cr.add(Restrictions.in("RStatus", request.getrStatus()));
+        }
+        else {
+            cr.add(Restrictions.in("RStatus", "A"));
+        }
+        
         if(!StringHelper.isNullorEmpty(request.getManufacturer())){
             if(request.getManufacturer().contains("%") || request.getManufacturer().contains("_")){
                 cr.add(Restrictions.like("manufacturer", request.getManufacturer()));
