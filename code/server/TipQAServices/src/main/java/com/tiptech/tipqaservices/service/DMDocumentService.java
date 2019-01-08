@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
@@ -33,6 +34,8 @@ import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
+import com.tiptech.tipqadatamodel.domain.NcTypeHist;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -74,6 +77,8 @@ import com.tiptech.tipqaservices.dto.DmDocumentNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
+import com.tiptech.tipqaservices.dto.ReassignDmRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignDmResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.lang.reflect.InvocationTargetException;
@@ -149,6 +154,9 @@ public class DMDocumentService {
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    EmailService  emailService;
 
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -897,5 +905,25 @@ public class DMDocumentService {
         return response;
 
     }
+     
+     public ReassignDmResponseDTO reassignDmDocument(ReassignDmRequestDTO req) throws Exception, Throwable{
+        ReassignDmResponseDTO response = new ReassignDmResponseDTO();
+        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null);
+        if( req.getNewDmWhoResp() == null || req.getNewDmWhoResp().length() == 0 ) {
+            dmDocument.setWhoResp(req.getNewDmWhoResp());
+        } 
+            dmDocument.setRevision(dmDocument.getRevision() + 1);
+            DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
+        String dmsn = Long.toString(dmDocument.getDmsn()); // TODO
+        emailService.createEmailRecord(dmsn, "DM", returnDmObject.getWhoResp(), returnDmObject.getDmStatus(),
+                                  userInfo.getLoginId(), dmDocument.getBusinessUnit(), null, null,
+                                  null, returnDmObject.getNcsn(), 0, null,  null,
+                                  null, null,  false,
+                                  false,"", "", ""); 
+        
+        response.setDmDocument(returnDmObject);
+        return response;
+     }
+       
 
 }

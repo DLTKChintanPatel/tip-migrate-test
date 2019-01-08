@@ -59,6 +59,8 @@ import com.tiptech.tipqaservices.dto.DmDocumentNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
+import com.tiptech.tipqaservices.dto.ReassignDmRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignDmResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import java.util.ArrayList;
@@ -694,6 +696,21 @@ public class DMDocumentController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DmDocumentNextStatusResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/reassignDmDocument", method = RequestMethod.PUT)
+    public ReassignDmResponseDTO reassignDmDocument(@RequestBody ReassignDmRequestDTO req) throws Exception, Throwable {
+        ReassignDmResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.reassignDmDocument(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ReassignDmResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
