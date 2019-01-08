@@ -1,4 +1,4 @@
-// LINT_TAG 1879F58B5D705BD5AEFFB6BF6DB2BADE73CDC307327B5D1EDB938D33A3D8C8FD
+// LINT_TAG 15A2BBA1EABE78B4DB48CC778D2E8CD0E23E6C22548F467FF88D75100EFB82E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3191,6 +3191,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
     
+    @Transactional
     public NcHoldRel getHoldRelNc(long ncsn, String businessUnit) {
        Session session = sessionFactory.getCurrentSession();
        
