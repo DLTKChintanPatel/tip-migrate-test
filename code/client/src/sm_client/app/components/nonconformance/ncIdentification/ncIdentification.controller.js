@@ -1,4 +1,4 @@
-// LINT_TAG B73EB17B5721810697137C686AC354BC89DB5A9AB322A187EA0D0A82AF1CFE93
+// LINT_TAG A5ECC2D4B195E7846D23D077EC5302CBA9802784B74E45D56C2F40C935801815
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -273,6 +273,11 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.modLinkFrom = 'NC';
                 this.ncRecord.modLinkTransactSn = 0;
                 this.ncRecord.modLinkSn = this.dataService.tempNcData.ncRecord.ncsn;
+                /**
+                 * Clearing this value is necessary or 
+                 * else we will be saving the child NC with the parent's NCSN and corrupt the data.
+                 */
+                this.ncRecord.ncsn = 0; 
                 if(this.ncRecord.ncPn) {
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
                 }
