@@ -1,4 +1,4 @@
-// LINT_TAG 6C6D86E3699FDB9271AB963614149C0B451B10CBE6052C7950EBB6E027E71E1B
+// LINT_TAG 2035D5BA0D39051597866C3372E99513D6E6AAC2FC3357C4D993346E82F96A4B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,9 +65,9 @@ public class GStandardTextDAO extends BaseDAO{
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
 
         if(!StringHelper.isNullorEmpty(RStatus)){
-            predicates.add(builder.equal(root.get("rStatus"), RStatus));
+            predicates.add(builder.equal(root.get("RStatus"), RStatus));
         }else{
-            predicates.add(builder.equal(root.get("rStatus"), "A"));
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
         }
   
         if(!StringHelper.isNullorEmpty(standardText.getShortDesc())){
