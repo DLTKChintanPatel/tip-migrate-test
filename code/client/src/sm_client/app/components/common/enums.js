@@ -1,4 +1,4 @@
-// LINT_TAG 76AE356CF462ADDFB8EF084B83E1D606758ECB774D323A50C4157DAF98660B5
+// LINT_TAG B0CAA47187D48B6B0DB8C123E034299171D7F08F82CA5CC19AE116A8FDAF0844
 'use strict';
 
 class Enums {
@@ -636,6 +636,10 @@ class Enums {
         this.CRITERIA_STATUS_GRID_GENERIC_NAME = 'riCriteriaStatusGridGenericName';
         this.CRITERIA_STATUS_AUDIT_TRAIL_GRID_CONTAINER = 'criteriaStatusAuditTrailGridContainer';
         this.CRITERIA_STATUS_AUDIT_TRAIL_GRID_GENERIC_NAME = 'criteriaStatusAuditTrailGridGenericName';
+
+        //Standard Text
+        this.STANDARD_TEXT_GRID_CONTAINER = 'standardTextGridContainer';
+        this.STANDARD_TEXT_GRID_GENERIC_NAME = 'standardTextGridGenericName';
         
     }
 }

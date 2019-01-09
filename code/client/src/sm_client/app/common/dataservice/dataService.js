@@ -1,4 +1,4 @@
-// LINT_TAG 72B040DEBEA67C4FB2A593C963885F8BED8217ECDEE90D58AE124606AD9EAB67
+// LINT_TAG 637702318ACBE15A665C83930AF9257C9F660EF6DA71E7ACF1076C49784DBA69
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4127,6 +4127,15 @@ class DataService {
 
     getCriteriaStatusHist(params) {
         return this.doPut('cm/getCriteriaStatusHist', params);
+    }
+
+    //Standart Text
+    getStandardTextList(params) {
+        return this.doPut('cm/getStandardTextList', params);
+    }
+
+    updateSaveStandardText(params) {
+        return this.doPut('cm/updateSaveStandardText', params);
     }
 
     getContractProgramData(params) {
