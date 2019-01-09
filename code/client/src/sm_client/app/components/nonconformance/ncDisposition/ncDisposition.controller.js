@@ -571,7 +571,7 @@ class ncDispositionController extends NonconformanceController {
             },
             {
                 "id":                "disposition",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "DISPOSITION_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -579,13 +579,15 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "dispositions",
                 "bindValue":         "disposition",
-                "inputBindValue":    "dispCodeDescription",
-                "ngChangeEventName": "updateDispCodeDescription",
+               // "inputBindValue":    "dispCodeDescription",
+               "codePropertyName":  "disposition",
+               "descriptionPropertyName":  "defLongDesc",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
                 "id":                "causeCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CAUSE_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -593,8 +595,12 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncCauseCodes",
                 "bindValue":         "causeCode",
-                "inputBindValue":    "causeCodeDescription",
-                "ngChangeEventName": "updateCauseCodeDescription",
+                //"inputBindValue":    "causeCodeDescription",
+             
+               "codePropertyName":  "disposition",
+               "descriptionPropertyName":  "defLongDesc",
+                "ngChangeEventName": "dataModified",
+                
                 "drawRedBorder":     false
             },
             {

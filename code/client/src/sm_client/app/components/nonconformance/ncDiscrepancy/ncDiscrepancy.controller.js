@@ -381,6 +381,21 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
             },
+            // {
+            //     "id":                "defectCode",
+            //     "elementType":       "codeWithDescription",
+            //     "displayLabelID":    "DEFECT_CODE",
+            //     "isVisible":         true,
+            //     "isReadOnly":        false,
+            //     "dataSourceName":    "ncLineItem",
+            //     "dropdownselection": "ncDefectCodes",
+            //     "bindValue":         "defectCode",
+            //     "codePropertyName":  "defectCode",
+            //     "descriptionPropertyName":  "defLongDesc",
+            //     "ngChangeEventName": "dataModified",
+            //     "drawRedBorder":     false
+            // },
+
             {
                 "id":                "defectCode",
                 "elementType":       "codeWithDescription",
@@ -390,11 +405,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncDefectCodes",
                 "bindValue":         "defectCode",
-                "codePropertyName":  "defectCode",
-                "descriptionPropertyName":  "defLongDesc",
+                "codePropertyName":  "processCode",
+                "descriptionPropertyName":  "processDesc",
                 "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
+            
             {
                 "id":             "lineQty",
                 "elementType":    "number",
@@ -427,15 +443,17 @@ class ncDiscrepancyController extends NonconformanceController {
             },
             {
                 "id":                "disposition",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "PREDISPOSITION",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncPreDispCodes",
                 "bindValue":         "disposition",
-                "inputBindValue":    "preDispCodeDescription",
-                "ngChangeEventName": "updatePreDispCodeDescription",
+               // "inputBindValue":    "preDispCodeDescription",
+               "codePropertyName":  "disCode",
+                "descriptionPropertyName":  "disLongDesc",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
@@ -457,28 +475,32 @@ class ncDiscrepancyController extends NonconformanceController {
             },
             {
                 "id":                "causeCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CAUSE_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncCauseCodes",
                 "bindValue":         "causeCode",
-                "inputBindValue":    "causeCodeDescription",
-                "ngChangeEventName": "updateCauseCodeDescription",
+                //"inputBindValue":    "causeCodeDescription",
+                "codePropertyName":  "causeCode",
+                "descriptionPropertyName":  "causeLongDesc",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
                 "id":                "processCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "PROCESS_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncProcessCodes",
                 "bindValue":         "processCode",
-                "inputBindValue":    "processCodeDescription",
-                "ngChangeEventName": "updateProcessCodeDescription",
+                //"inputBindValue":    "processCodeDescription",
+                "codePropertyName":  "processCode",
+                "descriptionPropertyName":  "processDesc",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {

@@ -228,7 +228,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             },
             {
                 "id":                "caCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CAUSE_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -236,13 +236,15 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection": "causeCodeList",
                 "bindValue":         "caCode",
-                "inputBindValue":    "causeCodeDescription",
-                "ngChangeEventName": "updateCauseCodeDescription",
+                //"inputBindValue":    "causeCodeDescription",
+                "codePropertyName":  "causeCode",
+                "descriptionPropertyName":  "causeLongDesc",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
                 "id":                "corrCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CORRECTIVE_ACTION",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -250,8 +252,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection": "correctCodeList",
                 "bindValue":         "corrCode",
-                "inputBindValue":    "correctCodeDescription",
-                "ngChangeEventName": "updateCorrectCodeDescription",
+               // "inputBindValue":    "correctCodeDescription",
+               "codePropertyName":  "correctCode",
+               "descriptionPropertyName":  "correctLongDesc",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {

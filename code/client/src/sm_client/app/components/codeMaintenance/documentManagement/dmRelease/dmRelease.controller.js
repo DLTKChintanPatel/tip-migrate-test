@@ -347,15 +347,17 @@ class dmReleaseController extends documentManagementController {
             },
             {
                 "id":                "defectCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "DEFECT_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncDefectCodes",
                 "bindValue":         "defectCode",
-                "inputBindValue":    "defectCodeDescription",
-                "ngChangeEventName": "changeDefectCodeDescription",
+                "codePropertyName":  "defectCode", 
+                "descriptionPropertyName":  "defLongDesc"
+               // "inputBindValue":    "defectCodeDescription",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
@@ -390,15 +392,17 @@ class dmReleaseController extends documentManagementController {
             },
             {
                 "id":                "disposition",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "PREDISPOSITION",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncPreDispCodes",
                 "bindValue":         "disposition",
-                "inputBindValue":    "preDispCodeDescription",
-                "ngChangeEventName": "updatePreDispCodeDescription",
+                "codePropertyName":  "disCode", 
+                "descriptionPropertyName":  "disLongDesc"
+               // "inputBindValue":    "defectCodeDescription",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
@@ -437,15 +441,17 @@ class dmReleaseController extends documentManagementController {
             },
             {
                 "id":                "causeCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CAUSE_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncCauseCodes",
                 "bindValue":         "causeCode",
-                "inputBindValue":    "causeCodeDescription",
-                "ngChangeEventName": "updateCauseCodeDescription",
+                "codePropertyName":  "causeCode", 
+                "descriptionPropertyName":  "causeLongDesc"
+               // "inputBindValue":    "defectCodeDescription",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
@@ -474,15 +480,17 @@ class dmReleaseController extends documentManagementController {
             },
             {
                 "id":                "processCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "PROCESS_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncProcessCodes",
                 "bindValue":         "processCode",
-                "inputBindValue":    "processCodeDescription",
-                "ngChangeEventName": "updateProcessCodeDescription",
+                "codePropertyName":  "processCode",
+                "descriptionPropertyName":  "processDesc",
+                //"inputBindValue":    "processCodeDescription",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {

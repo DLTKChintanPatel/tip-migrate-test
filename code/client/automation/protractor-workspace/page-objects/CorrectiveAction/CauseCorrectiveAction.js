@@ -10,8 +10,8 @@ var CauseCorrectiveAction = function () {
     self.url = self.parent.causeCorrectiveActionUrl;
     self.scope = self.parent.scope.$('cacausecorrectiveaction');
 
-    self.dropdownComboDiv = 'div[@ng-if="vm.element.elementType == \'dropdownInputCombo\'"]';
-
+   self.dropdownComboDiv = 'div[@ng-if="vm.element.elementType == \'dropdownInputCombo\'"]';
+   // self.codeWithDescriptionDiv = 'div[@ng-if="vm.element.elementType == \'codeWithDescription\'"]';
     //Common buttons:
     self.firstButton = self.scope.$('button[ng-click="vm.clickFirst()"]');
     self.previousButton = self.scope.$('button[ng-click="vm.clickPrevious()"]');
