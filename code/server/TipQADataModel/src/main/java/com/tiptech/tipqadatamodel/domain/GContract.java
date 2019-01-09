@@ -1,7 +1,8 @@
-// LINT_TAG FA1DCF5B240DC165FD830B302798E33336B5329EDB513F40B5442E7E49B29C63
+// LINT_TAG EFDE7639B8B66FC318BA9E64518D8A44AEC99D70F037CB9C775CFEBEBBBC165D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 
 
@@ -15,6 +16,7 @@ public class GContract  extends DomainBase {
      private String project;
      private String contract;
      private String priorityRating;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String useProjMrbAppr;
      private String businessUnit;
