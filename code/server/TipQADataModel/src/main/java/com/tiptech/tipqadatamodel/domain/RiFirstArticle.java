@@ -1,4 +1,4 @@
-// LINT_TAG BA46771C527CCC9C1F6A6B88257163183F3F3941FB725BB3BE5F3123A9397630
+// LINT_TAG 1885B69E488E913B25AF45F50B827FB75459A4A746D10284443F5C68F4914C0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -16,12 +16,16 @@ public class RiFirstArticle  extends DomainBase {
      private String partRevision;
      private String VNumber;
      private String manufacturer;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date firstDate;
      private String forceFiOnNextR;
      private long riFirstArticleId;
      private String businessUnit;
      private long revision;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String partType;
      private String faiType;
@@ -29,11 +33,15 @@ public class RiFirstArticle  extends DomainBase {
      private Long risn;
      private String serialNum;
      private String reviewedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date reviewDate;
      private String faiOrgCode;
      private String poNumber;
      private String faiComplete;
      private String completedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCompleted;
      private String hardCopy;
      private String reasonForReactivation;

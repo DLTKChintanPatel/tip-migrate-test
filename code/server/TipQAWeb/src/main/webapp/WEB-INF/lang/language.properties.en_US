@@ -7589,3 +7589,4 @@ DUPLICATE_INSPECTION_LEVEL = A duplicate Inspection Level exists. Please re-ente
 ENTER_VALID_INSPECTION_LEVEL = Please Enter Valid Inspection Level
 DATE_REVIEWED = Date Reviewed
 SUPPLIER_CODE = Supplier Code
+FAI_TRACEABILITY = First Article Inspection Traceability
