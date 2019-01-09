@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="NC Layout Report" language="groovy" pageWidth="216" pageHeight="360" columnWidth="196" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" uuid="13a99d8e-7858-4811-9c9d-58d2d1ad8a36">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="62"/>
+	<style name="Title" forecolor="#FFFFFF" fontName="Arial" fontSize="26" isBold="true" pdfFontName="Helvetica-Bold"/>
+	<style name="SubTitle" forecolor="#666666" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+     nonconformance.`ncNumber` AS nonconformance_ncNumber,
+     nonconformance.`woNumber` AS nonconformance_woNumber,
+     nonconformance.`ncQty` AS nonconformance_ncQty,
+     nonconformance.`date` AS nonconformance_date,
+     nonconformance.`defectLocation` AS nonconformance_defectLocation,
+     nonconformance.`part` AS nonconformance_part,
+     nonconformance.`number` AS nonconformance_number,
+     nonconformance.`author` AS nonconformance_author,
+     nonconformance.`description` AS nonconformance_description
+FROM
+     `nonconformance` nonconformance]]>
+	</queryString>
+	<field name="nonconformance_ncNumber" class="java.lang.String"/>
+	<field name="nonconformance_woNumber" class="java.lang.String"/>
+	<field name="nonconformance_ncQty" class="java.lang.String"/>
+	<field name="nonconformance_date" class="java.lang.String"/>
+	<field name="nonconformance_defectLocation" class="java.lang.String"/>
+	<field name="nonconformance_part" class="java.lang.String"/>
+	<field name="nonconformance_number" class="java.lang.String"/>
+	<field name="nonconformance_author" class="java.lang.String"/>
+	<field name="nonconformance_description" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="36" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="56f8ebda-4476-4402-a9cb-cf084839362a" style="Column header" x="1" y="3" width="79" height="15" forecolor="#000000"/>
+				<textElement/>
+				<text><![CDATA[Nc Number:	 :]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="3a385ee4-49dd-4d08-8047-caf4ffc260c2" style="Detail" x="87" y="2" width="91" height="15"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{nonconformance_ncNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="56f8ebda-4476-4402-a9cb-cf084839362a" style="Column header" x="1" y="21" width="79" height="15" forecolor="#000000"/>
+				<textElement/>
+				<text><![CDATA[WO Number:	 :]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="3a385ee4-49dd-4d08-8047-caf4ffc260c2" style="Detail" x="86" y="21" width="109" height="15"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{nonconformance_woNumber}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="50" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="56f8ebda-4476-4402-a9cb-cf084839362a" style="Column header" x="1" y="10" width="49" height="15" forecolor="#000000"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[NC Qty:	 :]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="3a385ee4-49dd-4d08-8047-caf4ffc260c2" style="Detail" x="51" y="10" width="25" height="15"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nonconformance_ncQty}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="56f8ebda-4476-4402-a9cb-cf084839362a" style="Column header" x="83" y="10" width="46" height="15" forecolor="#000000"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Date:	 :]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="3a385ee4-49dd-4d08-8047-caf4ffc260c2" style="Detail" x="129" y="10" width="67" height="15"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{nonconformance_date}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="56f8ebda-4476-4402-a9cb-cf084839362a" style="Column header" x="1" y="32" width="79" height="15" forecolor="#000000"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Defect Location:	 :]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="3a385ee4-49dd-4d08-8047-caf4ffc260c2" style="Detail" x="81" y="32" width="115" height="15"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{nonconformance_defectLocation}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="56f8ebda-4476-4402-a9cb-cf084839362a" style="Column header" x="1" y="4" width="79" height="15" forecolor="#000000"/>
+				<textElement/>
+				<text><![CDATA[Part Number:	 :]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="3a385ee4-49dd-4d08-8047-caf4ffc260c2" style="Detail" x="87" y="4" width="91" height="15"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{nonconformance_part}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="56f8ebda-4476-4402-a9cb-cf084839362a" style="Column header" x="1" y="28" width="84" height="15" forecolor="#000000"/>
+				<textElement/>
+				<text><![CDATA[Part Revision:	 :]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="3a385ee4-49dd-4d08-8047-caf4ffc260c2" style="Detail" x="87" y="28" width="91" height="15"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{nonconformance_number}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="209" splitType="Stretch">
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement uuid="592f17c0-1bec-4f88-81ec-1821949322b3" style="Column header" x="0" y="141" width="197" height="20"/>
+				<textElement>
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="56f8ebda-4476-4402-a9cb-cf084839362a" style="Column header" x="1" y="2" width="84" height="15" forecolor="#000000"/>
+				<textElement/>
+				<text><![CDATA[Author:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="3a385ee4-49dd-4d08-8047-caf4ffc260c2" style="Detail" x="87" y="0" width="109" height="15"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{nonconformance_author}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="56f8ebda-4476-4402-a9cb-cf084839362a" style="Column header" x="1" y="19" width="84" height="15" forecolor="#000000"/>
+				<textElement/>
+				<text><![CDATA[Description:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="3a385ee4-49dd-4d08-8047-caf4ffc260c2" style="Detail" x="2" y="35" width="194" height="155"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{nonconformance_description}]]></textFieldExpression>
+			</textField>
+			<frame>
+				<reportElement uuid="771e4288-7792-41ec-8667-df4093353268" x="2" y="-128" width="194" height="337"/>
+			</frame>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,4 +1,4 @@
-// LINT_TAG DD7B8D2D25973B972B2CCB5FAE87A49053EE485C3EB9C41A8C4CF68C1963AC85
+// LINT_TAG 4D20F36222D3143C24F8241D6C61A1678EE2FC74A22112A7901AE92CDBE90BB4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,6 +115,7 @@ import com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel;
 import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
+import com.tiptech.tipqadatamodel.domain.GManufacturerExt;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GOperationStatusHist;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
@@ -3916,6 +3917,8 @@ public class CommonCodeMaintService {
             gClassCodeDAO.saveOrUpdate(request.getClassCode());
             gClassCodeDAO.saveOrUpdate(ext);
             response.setClassCode(gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), businessUnits));
+            response.getClassCode().setRevisedBy(ext.getRevisedBy());
+            response.getClassCode().setDateRevised(ext.getDateRevised());
         }
 
         return response;
@@ -3924,7 +3927,7 @@ public class CommonCodeMaintService {
     public ManufacturerListResponseDTO getManufacturerList(FindFormManufacturerRequestDTO request) throws Exception {
         ManufacturerListResponseDTO response = new ManufacturerListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setManufacturer(gManufacturerDAO.getManufacturerList(businessUnits, request));
+        response.setManufacturer(gManufacturerDAO.getManufacturerListWeb(businessUnits, request));
         return response;
     }
 
@@ -3935,8 +3938,13 @@ public class CommonCodeMaintService {
         if (manufacturer != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_MANUFACTURER");
         } else {
+            GManufacturerExt ext = new GManufacturerExt();
+            PropertyHelper.copyProperties(request.getManufacturer(), ext);
             gManufacturerDAO.saveOrUpdate(request.getManufacturer());
+            gManufacturerDAO.saveOrUpdate(ext);
             response.setManufacturer(gManufacturerDAO.getManufacturer(request.getManufacturer().getManufacturer(), businessUnits));
+            response.getManufacturer().setIssuingAgencyCode(ext.getIssuingAgencyCode());
+            response.getManufacturer().setEnterpriseIdentifier(ext.getEnterpriseIdentifier());
         }
 
         return response;

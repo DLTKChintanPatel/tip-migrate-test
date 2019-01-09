@@ -1,4 +1,4 @@
-// LINT_TAG 64E7B5A7EB44640198CBD9DCC940F0CA33D646477576A0BECB26B9314C9A59AE
+// LINT_TAG 7DEEBCEB4D69ABE3B9D5C57BB238CA25849797D76CA09D0181B9510B6F5C29A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,24 @@ public class FindFormManufacturerRequestDTO {
     private String caoAdp;
     private String zip;
     private String rStatus;
+    private String issuingAgencyCode;
+    private String enterpriseIdentifier;
+
+    public String getIssuingAgencyCode() {
+        return issuingAgencyCode;
+    }
+
+    public void setIssuingAgencyCode(String issuingAgencyCode) {
+        this.issuingAgencyCode = issuingAgencyCode;
+    }
+
+    public String getEnterpriseIdentifier() {
+        return enterpriseIdentifier;
+    }
+
+    public void setEnterpriseIdentifier(String enterpriseIdentifier) {
+        this.enterpriseIdentifier = enterpriseIdentifier;
+    }
 
     public String getrStatus() {
         return rStatus;

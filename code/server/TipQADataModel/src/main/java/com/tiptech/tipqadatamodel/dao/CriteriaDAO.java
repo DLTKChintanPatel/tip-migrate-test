@@ -1,4 +1,4 @@
-// LINT_TAG D0097E03283A17AD1CFFFC65E462CF22FE7648E53AC538431A73BD7A2C640B73
+// LINT_TAG C90D2402C9D5335B3F3DB3C22ADC3EA508A4254FC204C012AEDF6D2B3EA1F8F8
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -577,6 +577,26 @@ public class CriteriaDAO extends BaseDAO{
        List<AmProcessToCrit> response = cr.list();
        return response;
     }
+    
+    public List<RiClauseToCrit> getRiClauseToCritList(String clauseCode, List<String> businessUnits){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(RiClauseToCrit.class);
+       cr.add(Restrictions.in("businessUnit", businessUnits));
+       cr.add(Restrictions.eq("clauseCode", clauseCode));
+       List<RiClauseToCrit> response = cr.list();
+       return response;
+    }
+    
+    public RiCommCrit getRiCriteria (List<String> businessUnits, String critCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiCommCrit.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.eq("critStatus", "A"));
+        RiCommCrit comnCrit = (RiCommCrit) cr.uniqueResult();
+        return comnCrit;
+    }
+    
     
     public List<AmProcessToCrit> getActiveOrDeactiveAmProcessToCritList(String processCode, List<String> businessUnits, boolean activatedCriterias){
         StringBuilder sql = new StringBuilder(2048);

@@ -1,4 +1,4 @@
-// LINT_TAG B8C96E851EE79BECCB672002337550F64E49C275DDBDE115C7015308BDAA4056
+// LINT_TAG 655D151779A0BECF119ACA4454D8D12CB3D1D7D5604EDCF26101964F3C72CA8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,6 +58,7 @@ public class GSampleLevelsDAO extends BaseDAO{
         return resultList;
     }
     
+    @Transactional
     public GSampleLevels getInspectionLevel( String businessUnit, String inspectionLevel) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GSampleLevels.class);
