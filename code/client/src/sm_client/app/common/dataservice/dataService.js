@@ -1,4 +1,4 @@
-// LINT_TAG 6E148FA6DE2B30E1B40107DB9E90784E4BF7FD2AB50E35402B835E1CA4951AA5
+// LINT_TAG 72B040DEBEA67C4FB2A593C963885F8BED8217ECDEE90D58AE124606AD9EAB67
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4123,6 +4123,10 @@ class DataService {
 
     updateSaveCriteriaStatus(params) {
         return this.doPut('cm/updateSaveCriteriaStatus', params);
+    }
+
+    getCriteriaStatusHist(params) {
+        return this.doPut('cm/getCriteriaStatusHist', params);
     }
 
     getContractProgramData(params) {

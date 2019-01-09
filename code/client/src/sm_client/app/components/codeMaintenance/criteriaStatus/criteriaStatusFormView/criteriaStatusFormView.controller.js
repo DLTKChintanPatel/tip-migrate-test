@@ -1,8 +1,13 @@
-// LINT_TAG 3D3586A1516242A53075B3333EF5193839BF35DBE769354EFEBC5DE530FF4CD2
+// LINT_TAG 6E350DC3B40D284CD3B15C2E3344563E328453E6A5CFB7A1E964A12AE06B4F91
 'use strict';
 import $log from 'hlog';
 import CriteriaStatusController from '../criteriaStatus.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import GridController from './../../../grid/grid.controller';
+import {
+    getToolBarConfig,
+    initGridStateStoring,
+} from './../../../grid/grid.controller';
 
 class CriteriaStatusFormViewController extends CriteriaStatusController {
     constructor(criteriaStatusFormViewService, dataService, $state, criteriaStatusDomain, $stateParams, $q, $scope, $location, $timeout, criteriaStatusService, messageDialogBoxService) {
@@ -11,6 +16,10 @@ class CriteriaStatusFormViewController extends CriteriaStatusController {
         this.location = $location;
         this.criteriaStatusFormViewService = criteriaStatusFormViewService;
         let self = this;
+        this.criteriaStatusAuditTrailGridData = [];
+        this.criteriaStatusAuditTrailGridCanEdit = false;
+        this.criteriaStatusAuditTrailGridContainer = this.enums.CRITERIA_STATUS_AUDIT_TRAIL_GRID_CONTAINER;
+        this.criteriaStatusAuditTrailGridGenericName = this.enums.CRITERIA_STATUS_AUDIT_TRAIL_GRID_GENERIC_NAME;
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewCriteriaStatusRecord())
@@ -116,7 +125,60 @@ class CriteriaStatusFormViewController extends CriteriaStatusController {
     }
 
     showAuditTrail() {
+        if(!this.domain.newRecord && this.domain.currentSelectedRecord != null && this.domain.currentSelectedRecord.statusCode) {
+            angular.element("#criteriaStatusAuditTrailModal").modal("show");
+            this.criteriaStatusAuditTrailGridData = [];
+            this.criteriaStatusAuditTrailGridConfig = this.getAuditTrailGridConfig();
+            let params = {
+                statusCode: this.domain.currentSelectedRecord.statusCode,
+                businessUnit: this.userData.businessUnit
+            }
+            this.criteriaStatusFormViewService.getCriteriaStatusHist(params).then(data => {
+                $log.info( 'criteriaStatusAuditTrailList: ', data );
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if(data.criteriaStatusHist != null) {
+                        this.criteriaStatusAuditTrailGridData = data.criteriaStatusHist;
+                    } else {
+                        this.criteriaStatusAuditTrailGridData = [];
+                    }
+                }
+            });
+        }
+    }
 
+    getAuditTrailGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.criteriaStatusService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 350;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            if (this.criteriaStatusAuditTrailGridData.length > 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring( self, self.criteriaStatusAuditTrailGridContainer, self.criteriaStatusAuditTrailGridGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.criteriaStatusAuditTrailGridContainer, self.criteriaStatusAuditTrailGridGenericName, self.criteriaStatusAuditTrailGridConfig, self.vari[0], self.qyeryButton );
+        };
+
+        return gridConfig;
     }
 
     showInfoDrilldownFrom(fieldData, caption, type) {
