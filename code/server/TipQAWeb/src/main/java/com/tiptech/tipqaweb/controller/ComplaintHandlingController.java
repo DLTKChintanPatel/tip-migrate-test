@@ -1,4 +1,4 @@
-// LINT_TAG C78072F9176321F370C5734950BC15A8A5E360F55190ADEC4BE875A8D709B6BE
+// LINT_TAG 97303C72D3F3C058E06341CE15B2501DC1AA35AC425250485B5C926D4608CAE9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,7 +118,7 @@ public class ComplaintHandlingController {
         RecordLockingResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = recordLockingService.lockRecord(aRequest.getChsn(), "CH", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                response = recordLockingService.lockRecord(aRequest.getChsn(), "CH", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

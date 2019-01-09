@@ -106,7 +106,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
-import java.lang.reflect.InvocationTargetException;
 import java.nio.charset.StandardCharsets;
 import java.security.InvalidParameterException;
 import org.zefer.pd4ml.PD4Constants;
@@ -262,7 +261,7 @@ public class NonconformanceService {
 
 //        boolean lockRecord = isNull(aRequest.getLockRecord()) ? true : aRequest.getLockRecord(); //If opening the NC in read-only mode do not lock.
 //        if (lockRecord) {   
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit(), false);
             if (!lockResponse.isSuccess()) {
                 ncResponse.setMessage(lockResponse.getMessage());
                 ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -668,7 +667,7 @@ public class NonconformanceService {
 
         doMrbUpdloadCreate(nonconformance);
 
-        RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+        RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
         if (!lockResponse.isSuccess()) {
             aRequest.setMessage(lockResponse.getMessage());
             aRequest.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -2161,13 +2160,11 @@ public class NonconformanceService {
                     ncLineClosureList.remove(ncLineClsIndex);
                     nonconformanceLineDAO.deleteNcLineCls(ncLineCls);
                 } else if (letterCompareResult == 0) {
-                    if (isAutoAllocateSnAtWcl && isNCTraceable) {
-                        if (sortedNCSerialClosures != null) {
-                            for (NcSerialDataDTO ncSerialClosure : sortedNCSerialClosures) {
-                                ncSerialClosureLetter = (ncSerialClosure.getNcLetter() + ncSerialClosure.getLineNumber()).trim();
-                                if (ncSerialClosureLetter.equals(ncLineClsLetter)) {
-                                    ncTransactSnList.add(ncSerialClosure.getNcTransactSn());
-                                }
+                    if ((isAutoAllocateSnAtWcl && isNCTraceable) && (sortedNCSerialClosures != null)) {
+                        for (NcSerialDataDTO ncSerialClosure : sortedNCSerialClosures) {
+                            ncSerialClosureLetter = (ncSerialClosure.getNcLetter() + ncSerialClosure.getLineNumber()).trim();
+                            if (ncSerialClosureLetter.equals(ncLineClsLetter)) {
+                                ncTransactSnList.add(ncSerialClosure.getNcTransactSn());
                             }
                         }
                     }
@@ -2196,46 +2193,40 @@ public class NonconformanceService {
 
     private void setNCHoldAtValues(String enableNcHold, Nonconform aNonconformance) {
         //Check NC Parameter is set.
-        if ("T".equals(enableNcHold)) {
-            //Populate the Hold AT values only if they are not already populated.
-            if (isNull(aNonconformance.getHoldStepOrder())
+        if (("T".equals(enableNcHold)) && (isNull(aNonconformance.getHoldStepOrder())
                     && //Long
                     isNull(aNonconformance.getHoldStepOrderSub())
                     && //Long
-                    isNullorEmpty(aNonconformance.getHoldOperationCode())) {
-
-                aNonconformance.setHoldStepOrder(aNonconformance.getStepOrder());
-                aNonconformance.setHoldStepOrderSub(aNonconformance.getStepOrderSub());
-                aNonconformance.setHoldOperationCode(aNonconformance.getOperationCode());
-            }
+                    isNullorEmpty(aNonconformance.getHoldOperationCode()))) {
+            //Populate the Hold AT values only if they are not already populated.
+            aNonconformance.setHoldStepOrder(aNonconformance.getStepOrder());
+            aNonconformance.setHoldStepOrderSub(aNonconformance.getStepOrderSub());
+            aNonconformance.setHoldOperationCode(aNonconformance.getOperationCode());
         }
     }
 
     private void setNCReworkHoldValues(String activateOutboundWorkflow, Nonconform aNonconformance) {
         //Check NC Parameter is set.
-        if ("T".equals(activateOutboundWorkflow)) {
-            //Populate the Rework Hold values only if they all are not already populated.
-            if (isNull(aNonconformance.getReworkStepOrder())
+        if (("T".equals(activateOutboundWorkflow)) && (isNull(aNonconformance.getReworkStepOrder())
                     && //Long
                     isNull(aNonconformance.getReworkStepOrderSub())
                     && //Long
-                    isNullorEmpty(aNonconformance.getReworkOperationCode())) {
+                    isNullorEmpty(aNonconformance.getReworkOperationCode()))) {
+            //Populate the Rework Hold values only if they all are not already populated.
+            //If all the Hold At values are present, then use them for the Rework Values, else use the Found at values.
+            if (!isNull(aNonconformance.getHoldStepOrder())
+                    && //Long
+                    !isNull(aNonconformance.getHoldStepOrderSub())
+                    && //Long
+                    !isNullorEmpty(aNonconformance.getHoldOperationCode())) {
 
-                //If all the Hold At values are present, then use them for the Rework Values, else use the Found at values.
-                if (!isNull(aNonconformance.getHoldStepOrder())
-                        && //Long
-                        !isNull(aNonconformance.getHoldStepOrderSub())
-                        && //Long
-                        !isNullorEmpty(aNonconformance.getHoldOperationCode())) {
-
-                    aNonconformance.setReworkStepOrder(aNonconformance.getHoldStepOrder());
-                    aNonconformance.setReworkStepOrderSub(aNonconformance.getHoldStepOrderSub());
-                    aNonconformance.setReworkOperationCode(aNonconformance.getHoldOperationCode());
-                } else {
-                    aNonconformance.setReworkStepOrder(aNonconformance.getStepOrder());
-                    aNonconformance.setReworkStepOrderSub(aNonconformance.getStepOrderSub());
-                    aNonconformance.setReworkOperationCode(aNonconformance.getOperationCode());
-                }
+                aNonconformance.setReworkStepOrder(aNonconformance.getHoldStepOrder());
+                aNonconformance.setReworkStepOrderSub(aNonconformance.getHoldStepOrderSub());
+                aNonconformance.setReworkOperationCode(aNonconformance.getHoldOperationCode());
+            } else {
+                aNonconformance.setReworkStepOrder(aNonconformance.getStepOrder());
+                aNonconformance.setReworkStepOrderSub(aNonconformance.getStepOrderSub());
+                aNonconformance.setReworkOperationCode(aNonconformance.getOperationCode());
             }
         }
     }

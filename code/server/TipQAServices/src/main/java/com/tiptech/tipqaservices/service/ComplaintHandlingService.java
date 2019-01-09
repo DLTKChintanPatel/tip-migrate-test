@@ -1,4 +1,4 @@
-// LINT_TAG 3C926A30365A7F13AE96EB8043E6049F4BDCA7C59A94ACC6A39DFBB38C95931F
+// LINT_TAG 2C3B0EC21A9FA3550BFF7639F6C4F4AC6550E865157BC89FEDB47111DF5F283F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -435,7 +435,7 @@ public class ComplaintHandlingService {
         //TODO : Get codes based on CH Type relations
        
         if(!aRequest.isIsChViewOnly()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(chRecord.getChsn(), "CH", aRequest.getLoginId(), chRecord.getBusinessUnit());
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(chRecord.getChsn(), "CH", aRequest.getLoginId(), chRecord.getBusinessUnit(), false);
             if (!lockResponse.isSuccess()) {
                 chResponse.setRecordAlreadyLocked(true);
                 chResponse.setMessage(lockResponse.getMessage());

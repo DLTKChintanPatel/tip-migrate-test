@@ -1,4 +1,4 @@
-// LINT_TAG 3A851FF2344A7971FF629DEBE84692EB23B51BE7F4D59D56E7C486D92009D734
+// LINT_TAG A50545715841735A734638B17B658063F77746E99D7B9C106095E0A4DB5B4049
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -574,7 +574,7 @@ public class CorrectiveActionController {
         RecordLockingResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                return recordLockingService.lockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                return recordLockingService.lockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

@@ -1,4 +1,4 @@
-// LINT_TAG 3B3E3DAE0D9A22E40449E52D352416804C964221982D8BB9DA97D4919CAAFE96
+// LINT_TAG 63EA5A234092A1A4B9003DF6F9FCB4BAAA762276D350696967EDFC839AA660C8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
@@ -202,7 +202,7 @@ public class RiFirstArticleDAO extends BaseDAO {
     
     public boolean deleteRiFAI( long pk ) {
         StringBuilder sql = new StringBuilder(256);
-        sql.append("DELETE FROM RiFirstArticle \n");
+        sql.append("DELETE FROM RI_FIRST_ARTICLE \n");
         sql.append("WHERE RI_FIRST_ARTICLE_PK = :pkey ");
         Session session = sessionFactory.openSession();
         

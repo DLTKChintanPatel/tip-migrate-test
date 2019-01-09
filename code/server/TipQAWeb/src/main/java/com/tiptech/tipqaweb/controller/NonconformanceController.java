@@ -1,4 +1,4 @@
-// LINT_TAG 805BAF91F14F80C11CD352AFF59EAE3400512E851D17F1DCE56B9093D10A6A31
+// LINT_TAG BC1C5D0DCE50E037C8F16D88D983C7B37CC8B5A127FCF5C6FEE701B1823ADB86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -338,7 +338,7 @@ public class NonconformanceController {
         RecordLockingResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                response = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
