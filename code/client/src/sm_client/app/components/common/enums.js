@@ -1,4 +1,4 @@
-// LINT_TAG 91E7F13E092967956ADC59B2D18565A5FB3B4AC45DD7BE75775E41EC50089F96
+// LINT_TAG 888BCDF490531C62FD33CE2E0DF93A68520F258C2241E89F1225749EBEB93E37
 'use strict';
 
 class Enums {
@@ -8,6 +8,7 @@ class Enums {
         this.MODULE_NAME.AM = 'AM';
         this.MODULE_NAME.NC = 'NC';
         this.MODULE_NAME.CA = 'CA';
+        this.MODULE_NAME.CH = 'CH';
         this.MODULE_NAME.DM = 'DM';
         this.MODULE_NAME.SFE = 'SFE';
 
@@ -38,7 +39,6 @@ class Enums {
         this.SUPPLIER_STATUS_GRID_GENERIC_NAME = 'supplierstatus';
         this.CORRECTIVE_ACTION_LIST_GENERIC_NAME = 'calist';
         this.NONCONFORMANCE_LIST_GENERIC_NAME = 'nclist';
-        this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
         this.SOURCE_INSPECTION_LIST_GENERIC_NAME = 'silist';
         this.SOURCE_INSPECTION_RESULT_GENERIC_NAME = 'siresult';
         this.SOURCE_NC_GENERIC_NAME = 'sourcenccriteriaselect';
@@ -52,6 +52,11 @@ class Enums {
         this.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME = 'smsubtiers';
 
         this.SUPPLIER_BID_CALCULATOR_GENERIC_NAME = 'supplierbidcalc';
+
+        //CH Grids
+        this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
+        this.CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer';
+        this.CH_TYPE_LIST_GRID_GENERIC_NAME = 'chtypelist';
         // PMR ProcessMonthlyResults
         this.SUPPLIER_PMR_DELIVERY_GENERIC_NAME = 'suppmrdelivery';
         this.SUPPLIER_PMR_QUALITY_GENERIC_NAME = 'suppmrquality';

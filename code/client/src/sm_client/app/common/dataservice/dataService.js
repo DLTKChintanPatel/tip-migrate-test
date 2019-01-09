@@ -1,4 +1,4 @@
-// LINT_TAG 6E148FA6DE2B30E1B40107DB9E90784E4BF7FD2AB50E35402B835E1CA4951AA5
+// LINT_TAG C21C435D5E1DF82726C6C82725F2D0193ED3B6309056D2318A50672DF682E892
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2104,6 +2104,10 @@ class DataService {
 
     complaintHandlingLock(nonconformanceGetRequestDto) {
         return this.doPut('ch/Lock', nonconformanceGetRequestDto);
+    }
+
+    getChTypeList(params) {
+        return this.doPut('ch/getChTypes', params);
     }
 
     // processToNextNcStatus(params) {
