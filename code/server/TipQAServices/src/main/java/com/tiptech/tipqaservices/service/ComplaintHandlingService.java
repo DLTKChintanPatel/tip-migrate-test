@@ -1,4 +1,4 @@
-// LINT_TAG 4750F15EE338525D3FC73D663B5B91022E249DF6079900A522C12DA124775450
+// LINT_TAG 3C926A30365A7F13AE96EB8043E6049F4BDCA7C59A94ACC6A39DFBB38C95931F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -410,7 +410,7 @@ public class ComplaintHandlingService {
         chResponse.setSerialized(!serialMaster.isEmpty());
         
         ChType chType = chTypeDAO.getChType(chResponse.getChRecord().getChType(), chResponse.getChRecord().getChTypeRev(), businessUnits);
-        chResponse.setChTypeObj(chType);
+        chResponse.setChTypeObject(chType);
         
         ChPwadmin chPwadmin = this.getPwadmin(chRecord.getBusinessUnit());
         chResponse.setChPwadmin(chPwadmin);

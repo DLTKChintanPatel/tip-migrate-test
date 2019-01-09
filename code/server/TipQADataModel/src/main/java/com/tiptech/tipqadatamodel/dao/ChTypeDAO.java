@@ -1,4 +1,4 @@
-// LINT_TAG C952B98D0881B09D3257092288F45D343E825AD848E75F6E938431C0F4C04907
+// LINT_TAG 182FC45A1B5B1EB24189F68EE9C7986288793345E7336029A1F579AEA511F769
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,9 +48,10 @@ public class ChTypeDAO {
         List<ChType> chTypes = null;
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChType.class);
-        cr.add(Restrictions.in("typeCode", chTypesToCreate));
+        cr.add(Restrictions.in("chType", chTypesToCreate));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.addOrder(Order.asc("typeCode"));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("chType"));
         cr.addOrder(Order.asc("typeOrder"));
         chTypes = cr.list();
         return chTypes;

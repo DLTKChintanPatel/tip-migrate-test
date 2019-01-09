@@ -1,4 +1,4 @@
-// LINT_TAG 705E12D43DBA9ED256CB2EB2B666027B52AD413C8D3DB540D9737A83EB165473
+// LINT_TAG 3B1E6CF7972A03566DB7C7F91C994E4E381E17B5E5C5C573C873F1B735C2FBF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,7 +39,7 @@ public class ComplaintHandlingDTO extends BaseDTO {
     private List<ChAppr> chApprovals;
     private List<ChClosure> chClosures;
     private List<ChSerialMaster> serialMaster;
-    private ChType chTypeObj;
+    private ChType chTypeObject;
     private ChPwadmin chPwadmin;
     private List<ChCustomerType> customerTypes;
     private List<ChSource> sourceCodes;
@@ -223,12 +223,12 @@ public class ComplaintHandlingDTO extends BaseDTO {
         this.doNotLockRecord = doNotLockRecord;
     }
 
-    public ChType getChTypeObj() {
-        return chTypeObj;
+    public ChType getChTypeObject() {
+        return chTypeObject;
     }
 
-    public void setChTypeObj(ChType chTypeObj) {
-        this.chTypeObj = chTypeObj;
+    public void setChTypeObject(ChType chTypeObject) {
+        this.chTypeObject = chTypeObject;
     }
 
     public boolean isSerialized() {
