@@ -1,4 +1,4 @@
-// LINT_TAG 5C633556609A7A70B4428AB7B186B4D9AE7F8B63C2A2965DF9370BFD912870DA
+// LINT_TAG 4D00900C9C70EEA4928D0612461C66DA5020613981DBC4AC10FB8A3AEA682936
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3746,7 +3746,7 @@ public class ReceivingInspectionService {
         if(!"D".equals(riSetup.getActivatePurchDetail()) && !"T".equals(riRecord.getPurchDetailViewed())) {
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);
-            if("R".equals(riSetup.getReqInspectorRemarks())) {
+            if("R".equals(riSetup.getActivatePurchDetail())) {
                 resultPair.setMessage("PURCHASING_DETAIL_ERR");
                 addThisFailure(fails, resultPair, ValidationType.Validation, "purchDetailViewed", acceptedWarnings);
             } else {
@@ -4305,6 +4305,16 @@ public class ReceivingInspectionService {
 
         RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
+        
+        if("T".equals(riSetup.getReqInspectorAttach()) && (req.getAttachmentGrp() == null || req.getAttachmentGrp() == 0)) {
+            response.setMessage("REQ_ONE_ATTACHMENT");
+            return response;
+        }
+        
+        if("P".equals(riSetup.getReqInspectorRemarks()) && StringUtils.isEmpty(req.getLotResultText())) {
+            response.setMessage("INSPECT_REMARKS_HARD");
+            return response;
+        }
 
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit(), session);
 
