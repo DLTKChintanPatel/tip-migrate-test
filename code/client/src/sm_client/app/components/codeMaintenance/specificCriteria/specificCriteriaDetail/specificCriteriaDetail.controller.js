@@ -1,4 +1,4 @@
-// LINT_TAG A63277D0B8F90C9B1BE211F8D6E6D1DCBEC52457918B5D716707121A6E09B01C
+// LINT_TAG 72E1AFCB197D2B34B25F8A25929D97B20F9ED8E9C117ACC8F72BD8CE409C787B
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -466,11 +466,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     enableDisableBasedOnPlanCode () {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
-        this.percentageQtyDisable = false;
+        this.percentQtyDisable = false;
         if ( this.critRecord.planCode == "%" || this.critRecord.planCode == "F" ) {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
-            this.percentageQtyDisable = false;
+            this.percentQtyDisable = false;
         } else if ( this.critRecord.planCode == "Z14" ) {
             if ( this.specificcriteriadomain.ipSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
@@ -491,11 +491,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 case 'Major':
                 case 'Critical':
                     this.aqlDisable = true;
-                    this.percentageQtyDisable = true;
+                    this.percentQtyDisable = true;
                     break;
                 default:
                     this.aqlDisable = false;
-                    this.percentageQtyDisable = false;
+                    this.percentQtyDisable = false;
                     break;
             }
         }

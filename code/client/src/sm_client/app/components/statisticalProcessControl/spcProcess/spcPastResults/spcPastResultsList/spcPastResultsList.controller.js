@@ -1,4 +1,4 @@
-// LINT_TAG 9580C919438CFF145A3CC76251D2267DE3906774BD785D193F807ED19DEE4860
+// LINT_TAG 36BB54B3C659705CB78BF4CFA199119C6A3BF863532011CFB8563DE4C6435718
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller'
@@ -103,7 +103,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.gridData.indexOf(e.data);
-                this.sessionAvailable = true;
+                this.domain.sessionAvailable = true;
                 this.changeSelectedRow();
             }
         };

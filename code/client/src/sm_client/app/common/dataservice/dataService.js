@@ -1,4 +1,4 @@
-// LINT_TAG 242FE114B5CCB036AE7F10E96E5C590C1259403E21CFD9EFDDAB84A8072DF6AE
+// LINT_TAG 637702318ACBE15A665C83930AF9257C9F660EF6DA71E7ACF1076C49784DBA69
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2062,6 +2062,101 @@ class DataService {
 
     //Nonconformance
     // TODO Remove
+    // query/getQuerySetup
+    // nc/queryNcList
+    // nc/get
+
+    queryChList(params) {
+        return this.doPut('ch/queryChList', params);
+    }
+
+    getChList(params) {
+        return this.doPut('ch/list', params);
+    }
+
+    getChRecord(params) {
+        return this.doPut('ch/get', params);
+    }
+
+    getChActionHistoryList(params) {
+        return this.doPut('ch/actionHistory', params);
+    }
+
+    saveChIdentification(params) {
+        return this.doPut('ch/createOrUpdate', params);
+    }
+
+    saveChDiscrepancy(params) {
+        return this.doPut('ch/saveDiscrepancy', params);
+    }
+
+    getChSerialMaster(params) {
+        return this.doPut('ch/getChSerialMasterList', params);
+    }
+
+    unlockCh(params, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut('ch/Unlock', params);
+        } else {
+            return this.doPut('ch/Unlock', params);
+        }
+    }
+
+    complaintHandlingLock(nonconformanceGetRequestDto) {
+        return this.doPut('ch/Lock', nonconformanceGetRequestDto);
+    }
+
+    // processToNextNcStatus(params) {
+    //     return this.doPut('nc/processToNextNcState', params);
+    // }
+
+    // saveCaCoForNc(params) {
+    //     return this.doPut('nc/saveCaCoForNc', params);
+    // }
+
+    // sortNcApprovals(params) {
+    //     return this.doPut('nc/sortApprovals', params);
+    // }
+
+    // validateNcApprovedGrp(params) {
+    //     return this.doPut('nc/validateApprovedGrp', params);
+    // }
+
+    // saveNcTaskPlans(params, hideLoadPanel, sync) {
+    //     if (sync) {
+    //         return this.doSyncPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+    //     } else {
+    //         return this.doPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+    //     }
+    // }
+
+    // getNcTaskPlanTemplate(params) {
+    //     return this.doPut('nc/getNcTaskPlanTemplate', params);
+    // }
+
+    // saveNcDisposition(params) {
+    //     return this.doPut('nc/saveDisposition', params);
+    // }
+
+    // saveNcClosure(params) {
+    //     return this.doPut('nc/saveClosure', params);
+    // }
+
+    // saveAndCleanupNc(params, cleanup) {
+    //     if (cleanup) {
+    //         return this.doSyncPut('nc/cleanup', params);
+    //     }
+    // }
+
+    // reassignNc(params) {
+    //     return this.doPut('nc/reassigNonconformance', params);
+    // }
+
+
+
+
+    //Nonconformance
+    // TODO Remove
     getNcList(params) {
         return this.doPut('nc/list', params);
     }
@@ -3083,6 +3178,10 @@ class DataService {
         return this.doPut('nc/pwAdmin', params);
     }
 
+    getChPwAdmin(params) {
+        return this.doPut('ch/pwAdmin', params);
+    }
+
     getCaPwAdmin(params) {
         return this.doPut('ca/pwAdmin', params);
     }
@@ -3851,9 +3950,14 @@ class DataService {
         return this.doPut('deleteIpProcessToCommonCriteria', params);
     }
 
-    // First Article Inspection
+    // IP First Article Inspection
     queryFai(params) {
         return this.doPut('fai/queryFai', params);
+    }
+
+    // Ri First Article Inspection
+    queryRiFai(params) {
+        return this.doPut('ri/queryRiFai', params);
     }
 
     getIpSetup() {
@@ -4001,6 +4105,37 @@ class DataService {
 
     getDesignAuthorityList(params) {
         return this.doPut('cm/getDesignAuthorityList', params);
+    }
+
+    //Criteria Classification
+    getClassCodeList(params) {
+        return this.doPut('cm/getClassCodeList', params);
+    }
+
+    updateSaveClassCode(params) {
+        return this.doPut('/cm/updateSaveClassCode', params);
+    }
+
+    //Criteria Status
+    getCriteriaStatusList(params) {
+        return this.doPut('cm/getCriteriaStatusList', params);
+    }
+
+    updateSaveCriteriaStatus(params) {
+        return this.doPut('cm/updateSaveCriteriaStatus', params);
+    }
+
+    getCriteriaStatusHist(params) {
+        return this.doPut('cm/getCriteriaStatusHist', params);
+    }
+
+    //Standart Text
+    getStandardTextList(params) {
+        return this.doPut('cm/getStandardTextList', params);
+    }
+
+    updateSaveStandardText(params) {
+        return this.doPut('cm/updateSaveStandardText', params);
     }
 
     getContractProgramData(params) {
@@ -4542,6 +4677,10 @@ class DataService {
 
     saveUpdateDeleteRiCommonCriteriaRecord(params){
         return this.doPut("/ri/saveDeleteRiCommonCriteria", params);
+    }
+
+    saveUpdateDeleteRiSpecificCriteriaRecord(params) {
+        return this.doPut("/ri/saveDataRiSpecificCriteria", params);
     }
 
     getPartFamilies(params) {
@@ -5294,6 +5433,10 @@ class DataService {
         return this.doPut("ri/getRiInspectAuxData", params);
     }
 
+    skipRiInspect(params) {
+        return this.doPut("ri/skipRiInspect", params);
+    }
+
     getCommonCriteriaListForRiProcess(params) {
         return this.doPut("ri/commonCriteriaList", params);
     }
@@ -5360,6 +5503,14 @@ class DataService {
 
     saveRiResult(params) {
         return this.doPut('ri/saveRiResult', params);
+    }
+
+    getRiMaster(params) {
+        return this.doPut('ri/getRiMaster', params);
+    }
+
+    saveRiMaster(params) {
+        return this.doPut('ri/saveRiMaster', params);
     }
 
     getTmJobTypeList(params) {
@@ -5446,6 +5597,17 @@ class DataService {
         return this.doPut('ri/updateRiDefaultCriteria', params);
     }
 
+    getRiFaiTransact(params){
+        return this.doPut('ri/getRiFaiTransact', params);
+    }
+
+    riFaiSaveUpdate(params) {
+        return this.doPut('ri/riFaiSaveUpdate', params);
+    }
+
+    deleteRiFAI(params) {
+        return this.doPut('ri/deleteRiFAI', params);
+    }
     riAddCriteriaRow(params) {
         return this.doPut('ri/addCriteriaRow', params);
     }
@@ -5456,6 +5618,22 @@ class DataService {
 
     riDeleteCriteriaRow(params) {
         return this.doPut('ri/deleteCriteriaRow', params);
+    }
+
+    getManufacturerListForCodeMaintenance(params) {
+        return this.doPut('cm/getManufacturerList', params);
+    }
+
+    saveOrUpdateManufacturer(params) {
+        return this.doPut('cm/updateSaveManufacturer', params);
+    }
+
+    getProjectListForCodeMaintenance(params) {
+        return this.doPut('find/contract', params);
+    }
+
+    saveOrUpdateProject(params) {
+        return this.doPut('cm/updateSaveProject', params);
     }
 
     static factory($q, $http, restService) {

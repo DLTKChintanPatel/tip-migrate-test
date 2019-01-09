@@ -1,4 +1,4 @@
-// LINT_TAG CC8C4B2FFB89AFD95F948695B6707C3E744B6A4DC72B1C792ACDC7A627906666
+// LINT_TAG B0CAA47187D48B6B0DB8C123E034299171D7F08F82CA5CC19AE116A8FDAF0844
 'use strict';
 
 class Enums {
@@ -38,6 +38,7 @@ class Enums {
         this.SUPPLIER_STATUS_GRID_GENERIC_NAME = 'supplierstatus';
         this.CORRECTIVE_ACTION_LIST_GENERIC_NAME = 'calist';
         this.NONCONFORMANCE_LIST_GENERIC_NAME = 'nclist';
+        this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
         this.SOURCE_INSPECTION_LIST_GENERIC_NAME = 'silist';
         this.SOURCE_INSPECTION_RESULT_GENERIC_NAME = 'siresult';
         this.SOURCE_NC_GENERIC_NAME = 'sourcenccriteriaselect';
@@ -82,6 +83,9 @@ class Enums {
         this.IP_SETUP_TYPE_LIST_GRID_CONTAINER = "ipTypeSetupListGridContainer";
         this.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME = "ipTypeSetupListGridGenericName";
 
+        //RI Grids
+        this.RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer';
+        this.RI_FAI_LIST_GRID_GENERIC_NAME = 'rifailist';
         //TC grids
         this.TC_LIST_GRID_CONTAINER = 'tcGridContainer';
         this.TC_LIST_GRID_GENERIC_NAME = 'tclist';
@@ -615,18 +619,28 @@ class Enums {
           this.KEYWORD_LIST_GENERIC_NAME = "keywordListGridGenericName";
           this.KEYWORD_LIST_GRID_CONTAINER = "keywordListGridContainer";
 
-          // Manufacturer Code maintenance
-          this.MANUFACTURER_LIST_GRID_CONTAINER = "manufacturerCodeMaintenanceGridContainer"
-          this.MANUFACTURER_LIST_GENERIC_NAME = "manufacturerCodeMaintenanceGridGenericName"
+        // Manufacturer Code maintenance
+        this.MANUFACTURER_LIST_GRID_CONTAINER = "manufacturerCodeMaintenanceGridContainer";
+        this.MANUFACTURER_LIST_GENERIC_NAME = "manufacturerCodeMaintenanceGridGenericName";
 
-	//RI CRITERIA CLASSIFICATION
-        this.RI_CRITERIA_CLASSIFICATION_GRID_CONTAINER = 'riCriteriaClassificationGridContainer';
-        this.RI_CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = 'riCriteriaClassificationGridGenericName';
+        // Project Code maintenance
+        this.PROJECT_LIST_CODE_MAINTENANCE_GRID_CONTAINER = "projectCodeMaintenanceGridContainer";
+        this.PROJECT_LIST_CODE_MAINTENANCE_GENERIC_NAME = "projectCodeMaintenanceGridGenericName";
 
-        //RI CRITERIA STATUS
-        this.RI_CRITERIA_STATUS_GRID_CONTAINER = 'riCriteriaStatusGridContainer';
-        this.RI_CRITERIA_STATUS_GRID_GENERIC_NAME = 'riCriteriaStatusGridGenericName';
+	    //CRITERIA CLASSIFICATION
+        this.CRITERIA_CLASSIFICATION_GRID_CONTAINER = 'criteriaClassificationGridContainer';
+        this.CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = 'criteriaClassificationGridGenericName';
 
+        //CRITERIA STATUS
+        this.CRITERIA_STATUS_GRID_CONTAINER = 'riCriteriaStatusGridContainer';
+        this.CRITERIA_STATUS_GRID_GENERIC_NAME = 'riCriteriaStatusGridGenericName';
+        this.CRITERIA_STATUS_AUDIT_TRAIL_GRID_CONTAINER = 'criteriaStatusAuditTrailGridContainer';
+        this.CRITERIA_STATUS_AUDIT_TRAIL_GRID_GENERIC_NAME = 'criteriaStatusAuditTrailGridGenericName';
+
+        //Standard Text
+        this.STANDARD_TEXT_GRID_CONTAINER = 'standardTextGridContainer';
+        this.STANDARD_TEXT_GRID_GENERIC_NAME = 'standardTextGridGenericName';
+        
     }
 }
 

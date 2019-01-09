@@ -1,11 +1,11 @@
-// LINT_TAG 94F2D7316A2A4290092CFFD245F5CCEFED989F05B5E4392363463C8D5ADF9905
+// LINT_TAG 91EA7FFC731EC813B97803ACBA729468ED4B557DB3C6D12EF85FBFE919C73BAA
 'use strict';
 import $log from 'hlog';
 import ManufacturerController from '../manufacturer.controller'
 import { openCountryCodeFindForm } from "../../../common/countryCodeFindForm/countryCodeFindForm.controller";
 class ManufacturerFormViewController extends ManufacturerController {
     constructor(manufacturerFormViewService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $location, $timeout, manufacturerService) {
-        super("manufacturerFormView", manufacturerFormViewService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $timeout)
+        super("manufacturerFormView", manufacturerService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $timeout)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -91,40 +91,40 @@ class ManufacturerFormViewController extends ManufacturerController {
             return;
         }
         let params = {
-            manufacturerRecord: {
+            manufacturer: {
                 ...this.record,
                 rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            isNew: this.domain.newRecord
+            isNew: this.domain.newRecord,
+            businessUnit: this.userData.businessUnit,
         };
 
         if (this.domain.newRecord) {
-            params.manufacturerRecord = {
-                ...params.manufacturerRecord,
+            params.manufacturer = {
+                ...params.manufacturer,
                 manufacturer: this.record.manufacturer
             }
         }
 
-        this.manufacturerFormViewService.saveOrUpdateRecord(params).then(data => {
+        this.manufacturerService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
                 angular.element('#warningManufacturerForm').modal('show');
-            } else if (data.manufacturerRecord) {
+            } else if (data.manufacturer) {
                 if (!params.isNew) {
-                    let manufacturerRecord = angular.copy(data.manufacturerRecord);
+                    let manufacturer = angular.copy(data.manufacturer);
                     let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
                     if (index != -1) {
-                        this.domain.originalGridData[index] = manufacturerRecord;
+                        this.domain.originalGridData[index] = manufacturer;
                     }
                     if (angular.equals(this.domain.currentManufacturerGridResults[this.domain.currentRecordIndex], this.domain.currentSelectedRecord)) {
-                        this.domain.currentManufacturerGridResults[this.domain.currentRecordIndex] = manufacturerRecord;
+                        this.domain.currentManufacturerGridResults[this.domain.currentRecordIndex] = manufacturer;
                     }
-                    this.domain.currentSelectedRecord = manufacturerRecord;
-                    this.record = data.manufacturerRecord;
+                    this.domain.currentSelectedRecord = manufacturer;
+                    this.record = data.manufacturer;
                 } else {
-                    this.record = data.manufacturerRecord;
-                    this.domain.currentManufacturerGridResults.push(angular.copy(this.record));
+                    this.record = data.manufacturer;
                     this.domain.originalGridData.push(this.record);
                     this.domain.currentRecordIndex = this.domain.currentManufacturerGridResults.length - 1;
                     this.domain.currentSelectedRecord = this.domain.currentManufacturerGridResults[this.domain.currentRecordIndex];

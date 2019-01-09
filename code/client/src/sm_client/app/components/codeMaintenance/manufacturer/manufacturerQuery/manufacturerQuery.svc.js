@@ -1,4 +1,4 @@
-// LINT_TAG 65550BD98F71ADC866905CBFDDAE034A996AF2D6D053E3750CA8A11BCFDB8A02
+// LINT_TAG EAA5C61D2A8C5505629D2E4D926B91B6B8853D961B8E70711DFBCC48D6401077
 'use strict';
 
 class ManufacturerQueryService {
@@ -7,10 +7,7 @@ class ManufacturerQueryService {
     }
 
     getManufacturerList(params) {
-        return new Promise((resolve, reject) => {
-            resolve({});
-        });
-        // return this.dataService.getManufacturerListForCodeMaintenance(params).then(result => result.data);
+        return this.dataService.getManufacturerListForCodeMaintenance(params).then(result => result.data);
     }
 
     static factory(dataService) {

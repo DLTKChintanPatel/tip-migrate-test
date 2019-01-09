@@ -1,4 +1,4 @@
-// LINT_TAG 9061CA4F3758A99DB4CCB48E00EC20E0B89E7EF26B4321E341CD82DD188BAC13
+// LINT_TAG 541D09162B4BA736A68892D940F73B4899415358717A490596033A19266ABBF2
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -448,11 +448,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     enableDisableBasedOnPlanCode () {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
-        this.percentageQtyDisable = false;
+        this.percentQtyDisable = false;
         if ( this.critRecord.planCode == "%" || this.critRecord.planCode == "F" ) {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
-            this.percentageQtyDisable = false;
+            this.percentQtyDisable = false;
         } else if ( this.critRecord.planCode == "Z14" ) {
             if ( this.rispecificcriteriadomain.ipSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
@@ -473,11 +473,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 case 'Major':
                 case 'Critical':
                     this.aqlDisable = true;
-                    this.percentageQtyDisable = true;
+                    this.percentQtyDisable = true;
                     break;
                 default:
                     this.aqlDisable = false;
-                    this.percentageQtyDisable = false;
+                    this.percentQtyDisable = false;
                     break;
             }
         }

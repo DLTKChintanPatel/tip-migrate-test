@@ -116,7 +116,18 @@
 	<div class="row has-feedback">
 		<div class="row" style="margin-bottom: 5px;">
 			<div class="col-sm-12">
-				<input id="{{vm.element.id}}+'input1'" type="number" placeholder="{{vm.lang.DATA}}" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.measure" ng-attr-title="{{vm.element.measure}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+				<input id="{{vm.element.id}}+'input1'" type="number" placeholder="{{vm.lang.DATA}}" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.measure" ng-attr-title="{{vm.element.measure}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-disabled="vm.element.isReadOnly || vm.element.currentSessionSn === undefined" ng-enter="vm.element.ngEnterEvent()"/>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-sm-6"><label>{{vm.lang.SPC_CRITERION}}</label></div>
+			<div class="col-sm-6"><label ng-show="vm.element.currentSessionSn === undefined">{{vm.lang.SPC_SAMPLE_SIZE}}</label><label ng-show="vm.element.currentSessionSn !== undefined">{{vm.lang.SPC_SAMPLES_LEFT}}</label></div>
+		</div>
+		<div class="row" style="margin-bottom: 5px;">
+			<div class="col-sm-6"><input id="{{vm.element.id}}+'input2'" type="number" min="1" step="1" ng-model="vm.element.critSn" class="form-control col-md-6 {{vm.element.cssClass}}" style="width: 100px;" ng-disabled="vm.element.currentSessionSn !== undefined"/></div>
+			<div class="col-sm-6">
+				<input id="{{vm.element.id}}+'input2'" type="number" min="1" step="1" ng-model="vm.element.sampleSize" class="form-control col-md-6 {{vm.element.cssClass}}" style="width: 100px;" ng-show="vm.element.currentSessionSn === undefined"/>
+				<input id="{{vm.element.id}}+'display1'" type="number" ng-model="vm.element.samplesLeft" class="form-control col-md-6 {{vm.element.cssClass}}" style="width: 100px;" ng-show="vm.element.currentSessionSn !== undefined" readonly/>
 			</div>
 		</div>
 		<div class="row" style="margin-bottom: 5px;">
@@ -125,7 +136,7 @@
 					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startSessionEvent(vm.element)">
 						{{vm.lang.START}}
 					</button>
-					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly || (vm.element.currentSessionSn === undefined || vm.element.currentSessionSn === undefined)" ng-click="vm.element.submitDataEvent(vm.element)">
+					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly || vm.element.currentSessionSn === undefined" ng-click="vm.element.submitDataEvent(vm.element)">
 						{{vm.lang.SUBMIT}}
 					</button>
 				</span>			

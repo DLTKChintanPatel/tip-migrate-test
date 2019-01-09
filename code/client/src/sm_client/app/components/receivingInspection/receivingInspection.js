@@ -1,4 +1,4 @@
-// LINT_TAG 8B649FEFBB36ED56BA368030AA46ACEFFAA4F23CE19D61BD8DE7C4D843B5496A
+// LINT_TAG DC246E5563278E48E2BC7A5B98DB3DB5B0283F89A95E312FAD969CC300ADF3FD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,9 +17,14 @@ import receivingInspectionService from './receivingInspection.svc';
 import receivingInspectionDomain from './receivingInspection.domain';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import RIInitiation from './receivingInspectionModals/RIInitiation/RIInitiation.js';
+import RISkipLot from './receivingInspectionModals/RISkipLot/RISkipLot.js';
 import RISerialNumber from './receivingInspectionModals/RISerialNumber/RISerialNumber';
 import RITraceability from './receivingInspectionModals/RITraceability/RITraceability';
 import RiNcHistory from './receivingInspectionModals/RiNcHistory/RiNcHistory';
+
+import RiCommodityToCommonCrit from './commodityToCommonCrit/riCommodityToCommonRelation';
+import RiPartGroupToCommonRelation from './partGroupToCommonCrit/riPartGroupToCommonRelation';
+import RiClauseToCommonRelation from './clauseToCommonCrit/riClauseToCommonRelation';
 
 import partNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
 import partGroupFindForm from '../common/partGroupFindForm/partGroupFindForm';
@@ -41,6 +46,7 @@ let receivingInspection = angular.module('app.receivinginspection', [
     RITraceableResult.name,
     messageDialogBox.name,
     RIInitiation.name,
+    RISkipLot.name,
     RISerialNumber.name,
     partNumberFindForm.name,
     partGroupFindForm.name,
@@ -51,7 +57,10 @@ let receivingInspection = angular.module('app.receivinginspection', [
     warehouseFindForm.name,
     partFamilyFindForm.name,
     RITraceability.name,
-    RiNcHistory.name
+    RiNcHistory.name,
+    RiCommodityToCommonCrit.name,
+    RiPartGroupToCommonRelation.name,
+    RiClauseToCommonRelation.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

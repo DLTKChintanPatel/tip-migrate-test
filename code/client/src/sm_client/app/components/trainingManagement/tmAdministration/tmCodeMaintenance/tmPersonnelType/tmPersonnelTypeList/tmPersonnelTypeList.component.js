@@ -1,4 +1,4 @@
-// LINT_TAG 96BDA216C04D7575E1DE06EDEA24F6772DA142794095F103C66B40C2B9606095
+// LINT_TAG 22ECE453ABD053AD197E0921A6CDDAF008B8112AA61784CE8A091D092D79AC3
 'use strict';
 import template from './tmPersonnelTypeList.html!text';
 import controller from './tmPersonnelTypeList.controller';

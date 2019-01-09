@@ -1,4 +1,5 @@
-// LINT_TAG 8FBE555F0288232E27DE6E333314B88476BE39D28764E96356ED65232197FDF0
+// LINT_TAG A92B6DCDBB0005BD89F1D4FC655167CB1E51B3B75D6DAD6D53466E29B56323D9
+// import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
 import './nonconformance/ncadministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
@@ -19,6 +20,7 @@ import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
+import './complaintHandling/complaintHandling';
 import './ncvoid/ncvoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -64,6 +66,7 @@ import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation'
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
+import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riDefaultCriteria/riDefaultCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
@@ -128,6 +131,7 @@ import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
+    'app.complainthandling',
     'app.ncvoid',
     'app.nctypesetup',
     'app.contracttolocationrelation',
@@ -196,6 +200,7 @@ export default angular.module( 'app.components', [
     'app.amcommoncriteria',
     'app.amspecificcriteria',
     'app.riparameters',
+    'app.rifai',
     'app.ricommoncriteria',
     'app.ridefaultcriteria',
     'app.rispecificcriteria',

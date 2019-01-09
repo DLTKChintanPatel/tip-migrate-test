@@ -1,11 +1,11 @@
-// LINT_TAG 67F202FE2E99C14CE8FEEF9DD654B739EF5E610356FC9321DDEC2B0B35B5BE9A
+// LINT_TAG 96176D4856E2E3F62D8E5D765F9A6749B4B6C53BBEEDA2A257AAE9E683C478B4
 'use strict';
 import $log from 'hlog';
 import ManufacturerController from '../manufacturer.controller'
 import { openCountryCodeFindForm } from "../../../common/countryCodeFindForm/countryCodeFindForm.controller";
 class ManufacturerQueryController extends ManufacturerController {
     constructor(manufacturerQueryService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $location, $timeout, manufacturerService) {
-        super("manufacturerQuery", manufacturerQueryService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $timeout)
+        super("manufacturerQuery", manufacturerService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $timeout)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -40,7 +40,7 @@ class ManufacturerQueryController extends ManufacturerController {
                     this.scope.$emit("SET_WARNING_MESS", data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    let modifiedData = data.manufacturerList ? data.manufacturerList : [];
+                    let modifiedData = data.manufacturer ? data.manufacturer : [];
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;

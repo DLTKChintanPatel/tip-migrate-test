@@ -1,4 +1,4 @@
-// LINT_TAG E8C3BB29E554C3028D93242ED482B49E79BBF9DAF252F7AC5F84D9F67092B1E4
+// LINT_TAG D73F60382053E02BB56E15B3D4DBCD229DE5A8F7FC59166CED43073F83B9EB3B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,7 +38,7 @@ class ManufacturerController extends ComponentController {
             this.domain.clear();
         }
         this.domain.screenReadOnly = true;
-        if (this.userData.menuAccessMap["RIfrmGManufacturer92"].accessType == 'E'){
+        if (this.userData.menuAccessMap["MDfrmManufacturer953"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
         this.issuingAgencyCodeOptions = ['D', 'LB', 'LD', 'LH', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
@@ -90,7 +90,7 @@ class ManufacturerController extends ComponentController {
     }
 
     canDelete(){
-        return !this.domain.screenReadOnly && !this.objectIsEmpty(this.domain.currentSelectedRecord) && this.domain.saveDataDisable;
+        return !this.domain.screenReadOnly && !this.objectIsEmpty(this.domain.currentSelectedRecord) && this.domain.saveDataDisable && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
     }
 
     canReactivate(){
@@ -115,35 +115,20 @@ class ManufacturerController extends ComponentController {
     }
 
     reactivateSelectedRecord() {
-        let params = {
-            manufacturerRecord: {
-                ...this.domain.currentSelectedRecord,
-                rstatus: 'A'
-            },
-            isNew: false
-        };
-
-        this.manufacturerService.deleteOrReactivateManufacturerRecord(params).then(data => { // TODO:
-            if (data.message) {
-                let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningManufacturer').modal('show');
-            } else {
-                this.removeFromGrid();
-            }
-        });
+        this.deleteSelectedRecord(true);
     }
 
-    deleteSelectedRecord() {
+    deleteSelectedRecord(reactivate) {
         let params = {
-            manufacturerRecord: {
+            manufacturer: {
                 ...this.domain.currentSelectedRecord,
-                rstatus: 'I'
+                rstatus: reactivate ? 'A' : 'I'
             },
+            businessUnit: this.userData.businessUnit,
             isNew: false
         };
 
-        this.manufacturerService.deleteOrReactivateManufacturerRecord(params).then(data => { // TODO:
+        this.manufacturerService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;

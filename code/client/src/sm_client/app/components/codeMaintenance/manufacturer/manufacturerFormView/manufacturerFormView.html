@@ -5,7 +5,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].MANUFACTURER}}</label>
                     <span class="required">*</span>
-                    <input type="text" id="manufacturer" class="form-control uppercase" ng-model="vm.record.manufacturer" ng-disabled='!vm.domain.newRecord'
+                    <input type="text" id="manufacturer" class="form-control" capitalize="true" ng-model="vm.record.manufacturer" ng-disabled='!vm.domain.newRecord'
                         ng-change="vm.valueChanged()" maxlength='25' />
                 </div>
             </div>
@@ -63,7 +63,7 @@
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].STATE}}</label>
-                    <input type="text" class="form-control uppercase" ng-model="vm.record.state" ng-disabled="vm.isFieldReadOnly()"
+                    <input type="text" class="form-control" capitalize="true" ng-model="vm.record.state" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='2' />
                 </div>
             </div>
@@ -80,7 +80,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].COUNTRY}}</label>
                     <span class="required">*</span>
-                    <input type="text" id="countryCode" class="form-control uppercase" ng-model="vm.record.country" ng-disabled="vm.isFieldReadOnly()"
+                    <input type="text" id="countryCode" class="form-control" capitalize="true" ng-model="vm.record.country" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='30' />
                     <span ng-click="vm.openCountryCodeFindForm()" ng-hide="vm.isFieldReadOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -114,7 +114,7 @@
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
-                    <input type="text" class="form-control uppercase" ng-model="vm.record.unknown" ng-disabled="vm.isFieldReadOnly()"
+                    <input type="text" class="form-control" capitalize="true" ng-model="vm.record.unknown" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='' />
                 </div>
             </div>
