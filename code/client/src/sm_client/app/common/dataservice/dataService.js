@@ -1,4 +1,4 @@
-// LINT_TAG A8F18791CE91AE54D3AE3F8CB17366CE6D0B4CC867D75D6D5DA09101D6295F90
+// LINT_TAG 50B73CEE6E6A45C24EF0B7690341FD14465B4564DF907C0D5D61DF8199B24670
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2783,11 +2783,6 @@ class DataService {
         return this.doPut('sm/getQualitativeAnanlysisData', params);
     }
 
-    getCompanyDisplayName() {
-        //TODO call server to get client companies name
-        //return this.doPut('/getClientCompanyName');
-        return 'MK Aeroplanes';
-    }
     getDmDocumentList(params) {
         return this.doPut('/sm/dmDocumentList', params);
     }
