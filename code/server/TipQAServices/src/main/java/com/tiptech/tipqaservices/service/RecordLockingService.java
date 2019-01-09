@@ -1,10 +1,15 @@
-// LINT_TAG 9D86108F9F1C33E044BFD3DBC2B6D1448385ABC12F5AB07C31BDBB68704E2368
+// LINT_TAG 5210735F12208AAAEC203F39A41478977D4AFD9E42D8FFD5341CB9F8B4DD68D0
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
+import com.tiptech.tipqadatamodel.dao.TimeTrackingDAO;
 import com.tiptech.tipqadatamodel.domain.GLockFile;
+import com.tiptech.tipqadatamodel.domain.IpTime;
+import com.tiptech.tipqadatamodel.domain.RiTime;
+import com.tiptech.tipqadatamodel.dto.TimeTrackingDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.RecordLockQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -14,6 +19,8 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UnlockRecordLockRequestDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,7 +43,10 @@ public class RecordLockingService {
     @Autowired
     private DateUtils dateUtils;
     
-    public RecordLockingResponseDTO lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
+    @Autowired
+    private TimeTrackingDAO timeTrackingDAO;
+    
+    public RecordLockingResponseDTO lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit, boolean isActivateTimeTrac) throws Exception{
          Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, loginId, businessUnit);
         RecordLockingResponseDTO recordLockingResponse = new RecordLockingResponseDTO();
         if(isNull(loginId)){
@@ -49,6 +59,37 @@ public class RecordLockingService {
             }
             recordLockingResponse.setSuccess(true);
             recordLockingResponse.setMessage("The record has been locked successfully.");
+            
+            //Init Time Tracking
+            if(isActivateTimeTrac){
+                Date startDate = null;
+                Date EndDate = null;
+                if(("IP").equals(moduleCode)){
+                    IpTime ipTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, IpTime.class );
+                    if(ipTime != null){
+                        startDate = ipTime.getStartDateTime();
+                        EndDate = ipTime.getEndDateTime();
+                    }
+                    
+                }else if(("RI").equals(moduleCode)){
+                    RiTime riTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, RiTime.class );
+                    if(riTime != null){
+                        startDate = riTime.getStartDateTime();
+                        EndDate = riTime.getEndDateTime();                      
+                    }
+
+                }
+                //chek record already created and end date is not null
+                if((isNull(startDate)) || (!isNull(startDate) && !isNull(EndDate))){
+                    TimeTrackingDTO timeTrackingDTO = new TimeTrackingDTO();
+                    timeTrackingDTO.setStartDateTime(dateUtils.getCurrentDBDate());
+                    timeTrackingDTO.setBusinessUnit(businessUnit);
+                    timeTrackingDTO.setUserId(loginId);
+                    timeTrackingDTO.setSn(lockSN);
+                    timeTrackingDTO.setIsSave(true);
+                    timeTrackingDAO.saveTimeTracking(timeTrackingDTO);
+                }
+            }
             return recordLockingResponse;
         }
         else {
@@ -67,6 +108,36 @@ public class RecordLockingService {
         recordLockingResponse.setSuccess(success);
         if (success){
             recordLockingResponse.setMessage("Lock has been removed");
+            
+            //Update Time Tracking
+                TimeTrackingDTO timeTrackingDTO = new TimeTrackingDTO();
+                SimpleDateFormat localDateFormat = new SimpleDateFormat("HH:mm:ss");
+                String startTime = null;
+                String EndTime = localDateFormat.format(dateUtils.getCurrentDBDate());
+                if(("IP").equals(moduleCode)){
+                    IpTime ipTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, IpTime.class );
+                    if(!isNull(ipTime)){
+                        PropertyHelper.copyProperties(ipTime, timeTrackingDTO);
+                        startTime = localDateFormat.format(ipTime.getStartDateTime()); 
+                    }
+                }else if(("RI").equals(moduleCode)){
+                    RiTime riTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, RiTime.class );
+                    if(!isNull(riTime)){
+                        PropertyHelper.copyProperties(riTime, timeTrackingDTO);
+                        startTime = localDateFormat.format(riTime.getStartDateTime());
+                    }
+                }
+                //Allow to caculate and save time trace if Start date is not null
+                if(!isNull(startTime)){
+                    Date date1 = localDateFormat.parse(startTime);
+                    Date date2 = localDateFormat.parse(EndTime);
+                    Long difference = date2.getTime() - date1.getTime();
+                    timeTrackingDTO.setEndDateTime(dateUtils.getCurrentDBDate());
+                    timeTrackingDTO.setDuration(difference);
+                    timeTrackingDTO.setIsSave(false);
+                    timeTrackingDAO.saveTimeTracking(timeTrackingDTO);                
+                }
+ 
         } else {
             recordLockingResponse.setMessage("Lock failed to be removed");
         }

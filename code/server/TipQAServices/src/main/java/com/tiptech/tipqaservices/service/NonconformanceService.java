@@ -1,4 +1,4 @@
-// LINT_TAG 38C29545C249F1600FB6127298682B0B1D604C8A193EA70CD578D910A179C568
+// LINT_TAG 2D2A86874E5A9C718A3D645D264A4FCBA4EFD946029158D4F7B241A5682600AB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -438,7 +438,7 @@ public class NonconformanceService {
         }
 
         if(!aRequest.isIsNcViewOnly()) {
-        RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
+        RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit(), false);
         if (!lockResponse.isSuccess()) {
                 ncResponse.setRecordAlreadyLocked(true);
             ncResponse.setMessage(lockResponse.getMessage());
@@ -864,7 +864,7 @@ public class NonconformanceService {
         doMrbUploadCreate(nonconformance);
 
         if (!aRequest.isDoNotLockRecord()) {
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
             if (!lockResponse.isSuccess()) {
                 aRequest.setMessage(lockResponse.getMessage());
                 aRequest.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -2792,7 +2792,7 @@ public class NonconformanceService {
 
         ncResponse.setNcRecord(nonconformance);
         if(!aRequest.isIsNcViewOnly()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit());
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit(), false);
             if (!lockResponse.isSuccess()) {
                 ncResponse.setRecordAlreadyLocked(true);
                 ncResponse.setMessage(lockResponse.getMessage());
@@ -5338,7 +5338,7 @@ public class NonconformanceService {
     public ResultDTO voidNonconformance(NcVoidDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
 
-        RecordLockingResponseDTO lock = recordLockingService.lockRecord(req.getNcsn(), "NC", userInfo.getLoginId(), req.getBusinessUnit());
+        RecordLockingResponseDTO lock = recordLockingService.lockRecord(req.getNcsn(), "NC", userInfo.getLoginId(), req.getBusinessUnit(), false);
         if(!lock.isSuccess()) {
             response.setSuccess(false);
             response.setMessage(lock.getMessage());

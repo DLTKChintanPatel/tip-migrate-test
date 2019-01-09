@@ -1,4 +1,4 @@
-// LINT_TAG A9B939A30E45B06F545D8C71BB33DFFFCD3079E07B86B3100E79636BE8AF14D
+// LINT_TAG 2A4BB261060B4EB95D2D86F61825F8DB8217E4AE5F2DF1EA863A02D0EF5D4DFA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -261,7 +261,7 @@ public class SourceInspectionController {
         RecordLockingResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = recordLockingService.lockRecord(aRequest.getRisn(), "RI", aRequest.getWhoModified(), aRequest.getBusinessUnit());
+                response = recordLockingService.lockRecord(aRequest.getRisn(), "RI", aRequest.getWhoModified(), aRequest.getBusinessUnit(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

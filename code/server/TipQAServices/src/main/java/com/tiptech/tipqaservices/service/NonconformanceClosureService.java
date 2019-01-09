@@ -1,4 +1,4 @@
-// LINT_TAG 59794D46597D34F0BD02988A6806FB235DC06BA013E055093BA19ECDFE45F703
+// LINT_TAG 89FCAC0A39B1A7ECA84CCB0BD2AD6653496E3A060EA2D026CE5938077DB7C1EF
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -426,7 +426,7 @@ public class NonconformanceClosureService {
         String[] ipTypeParameters = nonconformanceClosureDAO.lookupIPTypeParameters(businessUnit, nonconformToUpdate.getModLinkSn());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         //Lock the record:
-        recordLockingService.lockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
+        recordLockingService.lockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit, false);
         IpRecord ipInspection = inspectionDAO.getIpRecord(businessUnit, nonconformToUpdate.getModLinkSn());
         //mwi 6/9/2015 #31965 - If the inspection is not already completed, check to see if we can complete it
         if(!"C".equals(ipInspection.getInspStatus())){

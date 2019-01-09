@@ -1,4 +1,4 @@
-// LINT_TAG 8C037BD58CC2272D26542EDD93CBC5FBC6264C56966E8B1693A488A2D249E0E
+// LINT_TAG 42FEC43D277524C43023BFBC4D03C219B2876410D42C5EBEBF7E271B63FF07B1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -668,7 +668,7 @@ public class CorrectiveActionService {
         response.setCaHumanFactorCategoryList(humanFactorCategoryList);
 
         if(!request.getIsCaViewOnly()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(request.getCasn(), "CA", request.getLoginId(), request.getBusinessUnit());
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(request.getCasn(), "CA", request.getLoginId(), request.getBusinessUnit(), false);
             if (!lockResponse.isSuccess()) {
                 response.setRecordAlreadyLocked(true);
                 response.setMessage(lockResponse.getMessage());

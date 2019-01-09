@@ -1,4 +1,4 @@
-// LINT_TAG 24F4E64088B15CAE960D19DAF8176E42F87EB53F51A485BB09AFFC7558386142
+// LINT_TAG 7808728B794399D2CFD9A3BE0E7ACA4B54864CECADE1EC7973B6F5EB134A41A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -395,7 +395,7 @@ public class AuditService {
         
         //Do not lock if audit is readonly
         if(req.isLockRecord()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(req.getAmSn(), "AM", req.getLoginId(), req.getBusinessUnit());
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(req.getAmSn(), "AM", req.getLoginId(), req.getBusinessUnit(), false);
             if (!lockResponse.isSuccess()) {
                 response.setMessage(lockResponse.getMessage());
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -1098,7 +1098,7 @@ public class AuditService {
         
          //Do not lock if audit is readonly
         if(request.isLockRecord()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(request.getAmSn(), "AM", request.getLoginId(), request.getBusinessUnit());
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(request.getAmSn(), "AM", request.getLoginId(), request.getBusinessUnit(), false);
             if (!lockResponse.isSuccess()) {
                 response.setMessage(lockResponse.getMessage());
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

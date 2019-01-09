@@ -1,4 +1,4 @@
-// LINT_TAG 814791C6C0D2BEE022A54A150185C15CA173D2EF9026BABBA3D9D51FC18A8E92
+// LINT_TAG 642B7108D15DD48347A613EA2EBE07C517468C0D41DFEFA7693B0CE79855CA42
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -37,7 +37,7 @@ public class RecordLockingController {
                 String moduleCode = req.getModuleCode();
                 String loginId = req.getLoginId();
                 String businessUnit = req.getBusinessUnit();
-                response = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit);
+                response = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit, false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

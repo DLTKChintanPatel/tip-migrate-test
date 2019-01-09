@@ -1,4 +1,4 @@
-// LINT_TAG F076CBE80C6393D32208E82243A0492DCEF9717328FD00DCB9F88EFF22E98A6B
+// LINT_TAG 60E10FBD55AD9141EFA41A65EB82FBC03853AB2162F41162E8EC349DE1325D9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -330,12 +330,16 @@ public class InspectionService {
         boolean lockRecord = isNull( req.getLockRecord() ) || req.getLockRecord(); //If opening the IP in read-only mode do not lock.
         boolean canEdit = !"C".equals( ipRec.getInspStatus() ) || ( ipPwadmin != null && "T".equals( ipPwadmin.getEditClosedInsp() ) && "C".equals( ipRec.getInspStatus() ) );
         if ( lockRecord && canEdit ) {
+            boolean isActivateTimeTrac = false;
+            if("T".equals(ipTypeDBObj.getActivateTimeTrac())){
+                isActivateTimeTrac = true;
+            }
             RecordLockingResponseDTO recordLockingResponseDTO
                     = recordLockingService.lockRecord(
                             ipRec.getIpsn(),
                             "IP",
                             userInfo.getLoginId(),
-                            ipRec.getBusinessUnit() );
+                            ipRec.getBusinessUnit(), isActivateTimeTrac );
             
             boolean recordLockOk = recordLockingResponseDTO.isSuccess();
             if ( !recordLockOk ) {
@@ -542,12 +546,16 @@ public class InspectionService {
             boolean lockRecord = isNull( inspectionListingRequestDTO.getLockRecord() ) || inspectionListingRequestDTO.getLockRecord(); //If opening the IP in read-only mode do not lock.
             boolean canEdit = !"C".equals( ipRecord.getInspStatus() ) || ( ipPwadmin != null && "T".equals( ipPwadmin.getEditClosedInsp() ) && "C".equals( ipRecord.getInspStatus() ) );
             if ( lockRecord && canEdit ) {
+                boolean isActivateTimeTrac = false;
+                if("T".equals(ipTypeDBObj.getActivateTimeTrac())){
+                    isActivateTimeTrac = true;
+                }
                 RecordLockingResponseDTO recordLockingResponseDTO
                         = recordLockingService.lockRecord(
                                 inspectionListingRequestDTO.getIpsn(),
                                 "IP",
                                 inspectionListingRequestDTO.getLoginId(),
-                                inspectionListingRequestDTO.getBusinessUnit() );
+                                inspectionListingRequestDTO.getBusinessUnit(), isActivateTimeTrac );
                 
                 boolean recordLockOk = recordLockingResponseDTO.isSuccess();
                 if ( !recordLockOk ) {
@@ -1120,13 +1128,16 @@ public class InspectionService {
             //mwi 6/14/2016 #32816 - lock the inspection when we create it
             boolean recordLockOk = true;
             String errorMessage = "";
-            
+            boolean isActivateTimeTrac = false;
+            if("T".equals(ipType.getActivateTimeTrac())){
+                isActivateTimeTrac = true;
+            }
             RecordLockingResponseDTO recordLockingResponseDTO
                     = recordLockingService.lockRecord(
                             ipRecord.getIpsn(),
                             "IP",
                             inspectionListingRequestDTO.getLoginId(),
-                            inspectionListingRequestDTO.getBusinessUnit() );
+                            inspectionListingRequestDTO.getBusinessUnit(), isActivateTimeTrac );
             
             recordLockOk = recordLockingResponseDTO.isSuccess();
             if ( !recordLockOk ) {
