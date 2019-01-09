@@ -1,4 +1,4 @@
-// LINT_TAG 6E350DC3B40D284CD3B15C2E3344563E328453E6A5CFB7A1E964A12AE06B4F91
+// LINT_TAG 9AB117986BE560637A141385A7D34D3DC306CB8EFAA08548C25BB880150B1DFF
 'use strict';
 import $log from 'hlog';
 import CriteriaStatusController from '../criteriaStatus.controller';
@@ -111,7 +111,7 @@ class CriteriaStatusFormViewController extends CriteriaStatusController {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
-                index = this.domain.originalGridDataResults.findIndex(item => item.criteriaStatus == this.domain.currentSelectedRecord.criteriaStatus);
+                index = this.domain.originalGridDataResults.findIndex(item => item.statusCode == this.domain.currentSelectedRecord.statusCode);
                 if(index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {

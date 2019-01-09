@@ -2,13 +2,13 @@
     <div class="row">
         <div class="col-sm-6">
             <div class="row equal-margin">
-                <div class="col-ms-6 col-sm-12">
+                <div class="col-sm-12">
                     <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
                     <input type="text" maxlength="6" class="form-control" ng-model="vm.domain.queryData.statusCode" capitalize="true"/>
                 </div>
             </div>
             <div class="row equal-margin">
-                <div class="col-ms-6 col-sm-12">
+                <div class="col-sm-12">
                     <label>{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.statusCodeDesc"/>
                 </div>
@@ -16,7 +16,7 @@
             <div class="row equal-margin">
                 <div class="col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border">Status Options{{vm.vari[0].STATUS_OPTIONS}}</legend>
+                        <legend class="scheduler-border">{{vm.vari[0].STATUS_OPTIONS}}</legend>
                         <div class="row equal-margin">
                             <div class="col-sm-1 col-sm-offset-8"><label>AM</label></div>
                             <div class="col-sm-1"><label>GT</label></div>
