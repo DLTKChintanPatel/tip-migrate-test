@@ -1,4 +1,4 @@
-// LINT_TAG 1119CA734975AB2AC7180B542805658B1023F5674C2CBCF120208FEF0E1C10E2
+// LINT_TAG 665C229AB22F28C5B59F3CC01A6B5624F51BB64EEB449605B146652FD9ED13C4
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -355,7 +355,7 @@ class dmReleaseController extends documentManagementController {
                 "dropdownselection": "ncDefectCodes",
                 "bindValue":         "defectCode",
                 "codePropertyName":  "defectCode", 
-                "descriptionPropertyName":  "defLongDesc"
+                "descriptionPropertyName":  "defLongDesc",
                // "inputBindValue":    "defectCodeDescription",
                 "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
@@ -400,7 +400,7 @@ class dmReleaseController extends documentManagementController {
                 "dropdownselection": "ncPreDispCodes",
                 "bindValue":         "disposition",
                 "codePropertyName":  "disCode", 
-                "descriptionPropertyName":  "disLongDesc"
+                "descriptionPropertyName":  "disLongDesc",
                // "inputBindValue":    "defectCodeDescription",
                 "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
@@ -449,7 +449,7 @@ class dmReleaseController extends documentManagementController {
                 "dropdownselection": "ncCauseCodes",
                 "bindValue":         "causeCode",
                 "codePropertyName":  "causeCode", 
-                "descriptionPropertyName":  "causeLongDesc"
+                "descriptionPropertyName":  "causeLongDesc",
                // "inputBindValue":    "defectCodeDescription",
                 "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
