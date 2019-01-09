@@ -1,4 +1,4 @@
-// LINT_TAG EA4F7BB4E90B52CC29B1C7FEA102584F749AE1B90CC64DACC33A4BFE688E47
+// LINT_TAG 4C5022CE06CD14845941FAC22A4DC33C5FCDD8D58E0A41335FA6911131FC53AC
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller'
@@ -19,6 +19,7 @@ class ProjectFormViewController extends ProjectController {
             businessUnit: this.userData.businessUnit,
             appliesToFracas: false,
             useProjMrbAppr: false,
+            contractType: '',
         };
 
         if (this.domain.newRecord) {
