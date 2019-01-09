@@ -1,4 +1,4 @@
-// LINT_TAG D43DD1DEB015A87D55D35A712851E3B83A45EEEFEBA415CF9A8001CEA559DFDE
+// LINT_TAG 4750F15EE338525D3FC73D663B5B91022E249DF6079900A522C12DA124775450
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -392,7 +392,7 @@ public class ComplaintHandlingService {
         else{
             chRecord = complaintHandlingDAO.getChRecord(aRequest.getChsn(), aRequest.getBusinessUnit());
         }
-        chResponse.setChIdentification(chRecord);
+        chResponse.setChRecord(chRecord);
         List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChComplaint> chComplaints = complaintHandlingDAO.getChComplaints(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chRecord.getChsn(), chRecord.getBusinessUnit());
@@ -409,7 +409,7 @@ public class ComplaintHandlingService {
         chResponse.setSerialMaster(serialMaster);
         chResponse.setSerialized(!serialMaster.isEmpty());
         
-        ChType chType = chTypeDAO.getChType(chResponse.getChIdentification().getChType(), chResponse.getChIdentification().getChTypeRev(), businessUnits);
+        ChType chType = chTypeDAO.getChType(chResponse.getChRecord().getChType(), chResponse.getChRecord().getChTypeRev(), businessUnits);
         chResponse.setChTypeObj(chType);
         
         ChPwadmin chPwadmin = this.getPwadmin(chRecord.getBusinessUnit());

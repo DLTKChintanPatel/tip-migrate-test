@@ -1,4 +1,4 @@
-// LINT_TAG 618CA6C1BECE7DD181204EE8D7CF09BD812406E5C7912AE532ABE0E029D23421
+// LINT_TAG 705E12D43DBA9ED256CB2EB2B666027B52AD413C8D3DB540D9737A83EB165473
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,7 @@ import java.util.List;
 
 public class ComplaintHandlingDTO extends BaseDTO {
     
-    private ChIdentification chIdentification;
+    private ChIdentification chRecord;
     private List<ChProduct> chProducts;
     private List<ChComplaint> chComplaints;
     private List<ChEvaluation> chEvaluations;
@@ -55,12 +55,12 @@ public class ComplaintHandlingDTO extends BaseDTO {
     private boolean doNotLockRecord;
     private boolean serialized;
 
-    public ChIdentification getChIdentification() {
-        return chIdentification;
+    public ChIdentification getChRecord() {
+        return chRecord;
     }
 
-    public void setChIdentification(ChIdentification chIdentification) {
-        this.chIdentification = chIdentification;
+    public void setChRecord(ChIdentification chRecord) {
+        this.chRecord = chRecord;
     }
 
     public List<ChProduct> getChProducts() {
