@@ -580,8 +580,8 @@ class ncDispositionController extends NonconformanceController {
                 "dropdownselection": "dispositions",
                 "bindValue":         "disposition",
                // "inputBindValue":    "dispCodeDescription",
-               "codePropertyName":  "disposition",
-               "descriptionPropertyName":  "defLongDesc",
+               "codePropertyName":  "disCode",
+               "descriptionPropertyName":  "disLongDesc",
                 "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
@@ -597,8 +597,8 @@ class ncDispositionController extends NonconformanceController {
                 "bindValue":         "causeCode",
                 //"inputBindValue":    "causeCodeDescription",
              
-               "codePropertyName":  "disposition",
-               "descriptionPropertyName":  "defLongDesc",
+               "codePropertyName":  "causeCode",
+               "descriptionPropertyName":  "causeLongDesc",
                 "ngChangeEventName": "dataModified",
                 
                 "drawRedBorder":     false

@@ -355,9 +355,9 @@ class dmReleaseController extends documentManagementController {
                 "dropdownselection": "ncDefectCodes",
                 "bindValue":         "defectCode",
                 "codePropertyName":  "defectCode", 
-                "descriptionPropertyName":  "defLongDesc"
+                "descriptionPropertyName":  "defLongDesc",
                // "inputBindValue":    "defectCodeDescription",
-                "ngChangeEventName": "dataModified",
+               "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
@@ -392,7 +392,7 @@ class dmReleaseController extends documentManagementController {
             },
             {
                 "id":                "disposition",
-                "elementType":       "codeWithDescription",
+                "elementType":       "dropdownInputCombo",
                 "displayLabelID":    "PREDISPOSITION",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -449,8 +449,7 @@ class dmReleaseController extends documentManagementController {
                 "dropdownselection": "ncCauseCodes",
                 "bindValue":         "causeCode",
                 "codePropertyName":  "causeCode", 
-                "descriptionPropertyName":  "causeLongDesc"
-               // "inputBindValue":    "defectCodeDescription",
+                "descriptionPropertyName": "causeLongDesc",
                 "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
