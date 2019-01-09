@@ -1,4 +1,4 @@
-// LINT_TAG 9E70FC6578BCFC0EF777944D4A340CE66282715275AB8EC2FA36C0FB1192F0BA
+// LINT_TAG E00EE5E8DAC16F1F30B81A1A88A234BCA4DBBCA1DA380136C5E9E6C100E39DA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -90,6 +90,9 @@ class RISkipLotController extends ReceivingInspectionController {
     }
 
     initializeUILayout() {
+        this.remarkWarned = false;
+        this.printWarned = false;
+        this.
         this.getLocalDates()
         if (this.objectIsEmpty(this.domain.modifiedRiIdentRec) && !this.objectIsEmpty(this.domain.currentSelectedRI)) {
             let params = {};
@@ -290,12 +293,45 @@ class RISkipLotController extends ReceivingInspectionController {
     }
 
     clickSkip() {
-        let params = {}
-        params.lotResultText = this.resultText;
+        let params = {};
+        params.lotResultText = this.resultText.trim();
         params.attachmentGrp = this.attachmentGrp;
         params.printLabels = this.misc.labelPrint;
+        if(this.domain.riSetup.reqInspectorAttach == "T" && (!this.attachmentGrp || this.attachmentGrp == 0)) {
+            this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT;
+            this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        } else if(this.domain.riSetup.reqInspectorRemarks == "P" && !params.lotResultText) {
+            this.warningMessage = this.vari[0].INSPECT_REMARKS_HARD;
+            this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        } else if(this.domain.riSetup.reqInspectorRemarks == "M" && !params.lotResultText && !remarkWarned) {
+            this.warningMessage = this.vari[0].INSPECT_REMARKS_SOFT;
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
+                if(clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.remarkWarned = true;
+                    this.clickSkip();
+                }
+            });
+            return;
+        }
+        if(this.misc.labelPrint) {
+            if(this.domain.riSetup.prmptBfLblPrint == "T" && !printWarned) {
+                this.warningMessage = this.vari[0].INSPECT_REMARKS_SOFT;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
+                    if(clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.printWarned = true;
+                    } else {
+                        this.misc.labelPrint = false;
+                        this.printWarned = false;
+                    }
+                    this.clickSkip();
+                });
+                return;
+            }
+        }
+        
         this.parentscope.doSkipLot(params);
-        angular.element('#riskiplotmodal').modal('hide');
     }
 
     openRITraceabilityModal() {
