@@ -4129,6 +4129,19 @@ class DataService {
         return this.doPut('cm/updateSaveCriteriaStatus', params);
     }
 
+    getCriteriaStatusHist(params) {
+        return this.doPut('cm/getCriteriaStatusHist', params);
+    }
+
+    //Standart Text
+    getStandardTextList(params) {
+        return this.doPut('cm/getStandardTextList', params);
+    }
+
+    updateSaveStandardText(params) {
+        return this.doPut('cm/updateSaveStandardText', params);
+    }
+
     getContractProgramData(params) {
         return this.doPut('ncGeneral/getContractProgramData', params);
     }

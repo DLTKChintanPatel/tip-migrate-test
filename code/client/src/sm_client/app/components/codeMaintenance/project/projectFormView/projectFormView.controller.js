@@ -1,4 +1,4 @@
-// LINT_TAG EA4F7BB4E90B52CC29B1C7FEA102584F749AE1B90CC64DACC33A4BFE688E47
+// LINT_TAG E3ADB53307899E230F020A5021C3E4F504DB887BF085D36C355277E2C870925F
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller'
@@ -19,6 +19,7 @@ class ProjectFormViewController extends ProjectController {
             businessUnit: this.userData.businessUnit,
             appliesToFracas: false,
             useProjMrbAppr: false,
+            contractType: '',
         };
 
         if (this.domain.newRecord) {
@@ -126,7 +127,6 @@ class ProjectFormViewController extends ProjectController {
                     this.record = data.contract;
                 } else {
                     this.record = data.contract;
-                    this.domain.currentProjectGridResults.push(angular.copy(this.record));
                     this.domain.originalGridData.push(this.record);
                     this.domain.currentRecordIndex = this.domain.currentProjectGridResults.length - 1;
                     this.domain.currentSelectedRecord = this.domain.currentProjectGridResults[this.domain.currentRecordIndex];

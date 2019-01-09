@@ -374,7 +374,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             },
             {
                 "id":                "causeCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CAUSE_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -382,17 +382,21 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "causeCodeList",
                 "bindValue":         "causeCode",
-                "inputBindValue":    "causeCodeDescription",
-                "ngChangeEventName": "updateCauseCodeDescription",
+                //"inputBindValue":    "causeCodeDescription",
+                "codePropertyName":  "causeCode",
+                "descriptionPropertyName":  "causeLongDesc",
+
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "drawRedBorder":     false
             },
             {
                 "id":                "correctCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CA_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -400,13 +404,17 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "correctCodeList",
                 "bindValue":         "correctCode",
-                "inputBindValue":    "correctCodeDescription",
-                "ngChangeEventName": "updateCorrectCodeDescription",
+                //"inputBindValue":    "correctCodeDescription",
+                "codePropertyName":  "correctCode",
+                "descriptionPropertyName":  "correctLongDesc",
+
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "drawRedBorder":     false
             },
             {
                 "id":                "costOfQuality",

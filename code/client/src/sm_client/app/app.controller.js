@@ -1,4 +1,4 @@
-// LINT_TAG FE26F5A9D40234CA9864C01AB8D6F12B12BC0F8A65B91D2035FCD80BBB3C179F
+// LINT_TAG 144E2B05F9F199F5A52DBAAA6BC97992D68E4E6E1F7824ACF7C918ACBFCBAEC1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3459,6 +3459,12 @@ class AppController extends ComponentController {
                                         "name": lang.CRITERIA_STATUS,
                                         "url": "app.codemaintenance.criteriastatus.criteriastatusquery",
                                         "accessType": this.userData.menuAccessMap.MDfrmCriteriaStatus953 ? this.userData.menuAccessMap.MDfrmCriteriaStatus953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmStandardText953'),
+                                        "name": lang.STANDARD_TEXT,
+                                        "url": "app.codemaintenance.standardtext.standardtextquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
                                     }
                                 ]
                             }

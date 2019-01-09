@@ -1,4 +1,4 @@
-// LINT_TAG 494CD37DCB4723760E1754F91C16C090577AF75739B24A323342D2AAA48B73A7
+// LINT_TAG 8F1FF60174E806721CE202519F02EAD956518CD5FFA97283F8506A50597E5D08
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -571,7 +571,7 @@ class ncDispositionController extends NonconformanceController {
             },
             {
                 "id":                "disposition",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "DISPOSITION_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -579,13 +579,15 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "dispositions",
                 "bindValue":         "disposition",
-                "inputBindValue":    "dispCodeDescription",
-                "ngChangeEventName": "updateDispCodeDescription",
+               // "inputBindValue":    "dispCodeDescription",
+               "codePropertyName":  "disCode",
+               "descriptionPropertyName":  "disLongDesc",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
                 "id":                "causeCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CAUSE_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -593,8 +595,12 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncCauseCodes",
                 "bindValue":         "causeCode",
-                "inputBindValue":    "causeCodeDescription",
-                "ngChangeEventName": "updateCauseCodeDescription",
+                //"inputBindValue":    "causeCodeDescription",
+             
+               "codePropertyName":  "causeCode",
+               "descriptionPropertyName":  "causeLongDesc",
+                "ngChangeEventName": "dataModified",
+                
                 "drawRedBorder":     false
             },
             {

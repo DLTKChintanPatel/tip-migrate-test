@@ -1,4 +1,4 @@
-// LINT_TAG AB73AB3D2DE492A5090F1BED4861003D3A407FB672533D3C1EB9A7A0542A1AB7
+// LINT_TAG A02B9A828DB079FD0472B41D43C9F06B551405091DF3534584CC2025F390184D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -37,6 +37,10 @@ class CriteriaClassificationController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        if(!this.$state.previousState.name.includes("app.codemaintenance.criteriaclassification")){
+            this.domain.clear();
+        }
 
         this.setAccess();
     }

@@ -639,7 +639,13 @@ class Enums {
         //CRITERIA STATUS
         this.CRITERIA_STATUS_GRID_CONTAINER = 'riCriteriaStatusGridContainer';
         this.CRITERIA_STATUS_GRID_GENERIC_NAME = 'riCriteriaStatusGridGenericName';
+        this.CRITERIA_STATUS_AUDIT_TRAIL_GRID_CONTAINER = 'criteriaStatusAuditTrailGridContainer';
+        this.CRITERIA_STATUS_AUDIT_TRAIL_GRID_GENERIC_NAME = 'criteriaStatusAuditTrailGridGenericName';
 
+        //Standard Text
+        this.STANDARD_TEXT_GRID_CONTAINER = 'standardTextGridContainer';
+        this.STANDARD_TEXT_GRID_GENERIC_NAME = 'standardTextGridGenericName';
+        
     }
 }
 

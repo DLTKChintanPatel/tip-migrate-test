@@ -1,4 +1,4 @@
-// LINT_TAG DF62EF2ECA6BB86182DD8263816EFB3A2508C3FD98A51881F1D5D84E6C4F3C35
+// LINT_TAG C461424A96AD8E4C45C694E555EA943174C0D4BFFD7556EEA8933BE224E0A7D9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,7 +40,6 @@ class ProjectController extends ComponentController {
             this.domain.screenReadOnly = false;
         }
 
-        this.contractCodeOptions = []; // TODO:
     }
 
     prevRecord() {

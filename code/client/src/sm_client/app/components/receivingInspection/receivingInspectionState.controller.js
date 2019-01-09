@@ -1,4 +1,4 @@
-// LINT_TAG F711D60BF70FC1E872EACBEA3717613BA58847FCBCC77FB2B4169F2F6D6B21CA
+// LINT_TAG 7775395C2A6915E02E3FC04C8B746BC3D86ACEA95462F19F4FD983194515AC55
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -166,7 +166,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     RIInitiationClickOK() {
         angular.element('#riinitiationmodal').modal('hide');
-        if(this.domain.skipMaster && this.domain.skipMaster.qualLotsReq && this.domain.skipMaster.qualLotsReq > 0) {
+        if(this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R" 
+                && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T"
+                && this.domain.skipMaster.qualLotsReq && this.domain.skipMaster.qualLotsReq > 0) {
             let qlotReq = this.domain.skipMaster.qualLotsReq;
             let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
             let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
@@ -235,6 +237,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#riinspwarningmodal').modal('show');
             } else {
+                angular.element('#riskiplotmodal').modal('hide');
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
             }

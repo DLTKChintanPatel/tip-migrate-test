@@ -1,7 +1,9 @@
-// LINT_TAG 1D548AABAA8B9B5C749C4DA9DA323E7F5F15514AA4CE0010016CBB07469824C4
+// LINT_TAG D517A18675516BDD0AB1FB46A240A93E8A73C781ADE0571F4967E4ADE4C425B3
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import {openSupplierFindForm} from '../../../common/supplierFindForm/supplierFindForm.controller';
+import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller'
 
 import RiFaiController from '../riFai.controller';
 
@@ -143,6 +145,7 @@ class RiFaiQueryController extends RiFaiController {
         this.initQueryData();
     }
 
+    //Find Forms
     openPartFind () {
         openPartNumberFindForm ( this, true );
     }
@@ -153,6 +156,40 @@ class RiFaiQueryController extends RiFaiController {
     partNumberFindFormClickCancel () {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
     }
+
+    openSupplierFindForm() {
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(selectedRow) {
+        if (selectedRow != null) {
+            this.domain.queryData.VNumber = selectedRow.supplierNumber;
+        }
+        angular.element('#supplierQuery').modal('hide');
+    }
+
+    validateSupplierAndGetSiteCodes () {
+    }
+
+    queryManufacturer() {
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
+
+    manufacturerFindFormGridClickOK(rows) {
+        this.domain.queryData.manufacturer = this.singleValueFromArray(rows, 'manufacturer');
+        angular.element( '#manufacturerQuery' ).modal( 'hide' );
+    }
+
+    manufacturerFindFormClickCancel() {
+        angular.element( '#manufacturerQuery' ).modal( 'hide' );
+    }
+
+    singleValueFromArray(array, field) {
+        return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
+    }
+
 }
 
 export default RiFaiQueryController;
