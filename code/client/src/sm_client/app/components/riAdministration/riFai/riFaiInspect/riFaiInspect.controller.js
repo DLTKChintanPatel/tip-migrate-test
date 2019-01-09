@@ -1,4 +1,4 @@
-// LINT_TAG DC1D7FF23AECEDD3F2E5D507B26C9A5593A29572C4278D11269E00E8B97AE82E
+// LINT_TAG 814D63ED576F62DC201E191C1044BEF46BD790928E9E3F29E04DE8D32F126C21
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -69,7 +69,7 @@ class RiFaiInspectController extends RiFaiController {
     }
 
     activate () {
-        this.riFaiListGridConfig = this.getListGridConfig( this.vari[0] );
+        this.riFaiTraceListGridConfig = this.getListGridConfig( this.vari[0] );
         if ( this.domain.isNewRecord ) {
             this.newRecord( this );
         } else {
@@ -96,6 +96,7 @@ class RiFaiInspectController extends RiFaiController {
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
+        gridConfig.height = 250;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
@@ -259,9 +260,9 @@ class RiFaiInspectController extends RiFaiController {
             param.firstDate = this.dateToFrmtDate( self.domain.currentRecord.firstDate );
             param.reviewDate = this.dateToFrmtDate( self.domain.currentRecord.reviewDate );
             if(this.domain.currentRecord.faiComplete == "true" || this.domain.currentRecord.faiComplete == 'T'){
-                this.domain.currentRecord.faiComplete == 'T'
+                param.faiComplete = 'T'
             }else{
-                this.domain.currentRecord.faiComplete == 'F'
+                param.faiComplete = 'F'
             }
             
             

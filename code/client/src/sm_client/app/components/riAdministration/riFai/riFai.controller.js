@@ -1,7 +1,9 @@
-// LINT_TAG D7128BA69FEA3CCF192C2F3EA046A1654973C0872C92C575FE5B1A8CBE28659C
+// LINT_TAG 5460CA876F5D4F492034AE11E06AEEDB549EF279648E01F01D4F3EECDBCE00A7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import {openSupplierFindForm} from '../../common/supplierFindForm/supplierFindForm.controller';
 
 class RiFaiController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
@@ -219,7 +221,12 @@ class RiFaiController extends ComponentController {
     deleteRecord () {
         $log.info( "deleteRecord" );
         var self = this;
-        this.dataService.deleteRiFAI( this.domain.selectedRow ).then( result => {
+            self.domain.selectedRow.dateCompleted = self.dateToFrmtDate( self.domain.selectedRow.dateCompleted );
+            self.domain.selectedRow.dateModified = self.dateToFrmtDate( self.domain.selectedRow.dateModified );
+            self.domain.selectedRow.firstDate = self.dateToFrmtDate( self.domain.selectedRow.firstDate );
+            self.domain.selectedRow.reviewDate = self.dateToFrmtDate( self.domain.selectedRow.reviewDate );
+
+        self.dataService.deleteRiFAI( self.domain.selectedRow ).then( result => {
             $log.info( "deleteRecord", result );
             if ( result.data.message ) {
                 if ( self.vari[0][result.data.message] ) {
@@ -230,19 +237,19 @@ class RiFaiController extends ComponentController {
                 angular.element( '#warningFaiMess' ).modal( 'show' );
             } else {
                 let fai = result.data;
-                if ( fai.ipFirstReceiptPk ) {
+                if ( fai.riFirstArticlePk ) {
                     //delete row from list, update idx if needed
-                    let idx = this.domain.riFaiListData.findIndex( function ( element ) {
-                        return element.ipFirstReceiptPk == fai.ipFirstReceiptPk;
+                    let idx = self.domain.riFaiListData.findIndex( function ( element ) {
+                        return element.riFirstArticlePk == fai.riFirstArticlePk;
                     } );
                     if ( idx > -1 ) {
                         self.domain.riFaiListData.splice( idx, 1 );
                         self.domain.riFaiListIdx = -1;
                         self.domain.selectedRow = null;
                         if ( self.domain.riFaiListData.length > 0 ) {
-                            this.$state.go( 'app.rifai.rifailist' );
+                            self.$state.go( 'app.rifai.rifailist' );
                         } else {
-                            this.$state.go( 'app.rifai.rifaiquery' );
+                            self.$state.go( 'app.rifai.rifaiquery' );
                         }
                     }
                 } else {
@@ -288,6 +295,33 @@ class RiFaiController extends ComponentController {
         this.domain.selectedRow = this.domain.gridResults[this.domain.riFaiListIdx];
         this.setCurrentRecordFromSelected();
         this.scope.$broadcast( 'FAI_RECORD_CHANGED' );
+    }
+
+    // Find Forms
+    openPartFind () {
+        openPartNumberFindForm ( this, true );
+    }
+    partNumberFindFormGridClickOK ( selectedRows ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        this.domain.selectedRow.partNumber = selectedRows[0].partNumber;
+    }
+    partNumberFindFormClickCancel () {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+    }
+
+    openSupplierFindForm() {
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(selectedRow) {
+        if (selectedRow != null) {
+            this.domain.selectedRow.supplier = selectedRow.supplierNumber;
+        }
+        angular.element('#supplierQuery').modal('hide');
+    }
+
+    validateSupplierAndGetSiteCodes () {
     }
 }
 
