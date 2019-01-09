@@ -1,4 +1,4 @@
-// LINT_TAG E988AE50216C3B576443D880C83B4F42887B54650B31DA3F5F9B1907A13555A7
+// LINT_TAG 6E148FA6DE2B30E1B40107DB9E90784E4BF7FD2AB50E35402B835E1CA4951AA5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2093,6 +2093,65 @@ class DataService {
     getChSerialMaster(params) {
         return this.doPut('ch/getChSerialMasterList', params);
     }
+
+    unlockCh(params, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut('ch/Unlock', params);
+        } else {
+            return this.doPut('ch/Unlock', params);
+        }
+    }
+
+    complaintHandlingLock(nonconformanceGetRequestDto) {
+        return this.doPut('ch/Lock', nonconformanceGetRequestDto);
+    }
+
+    // processToNextNcStatus(params) {
+    //     return this.doPut('nc/processToNextNcState', params);
+    // }
+
+    // saveCaCoForNc(params) {
+    //     return this.doPut('nc/saveCaCoForNc', params);
+    // }
+
+    // sortNcApprovals(params) {
+    //     return this.doPut('nc/sortApprovals', params);
+    // }
+
+    // validateNcApprovedGrp(params) {
+    //     return this.doPut('nc/validateApprovedGrp', params);
+    // }
+
+    // saveNcTaskPlans(params, hideLoadPanel, sync) {
+    //     if (sync) {
+    //         return this.doSyncPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+    //     } else {
+    //         return this.doPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+    //     }
+    // }
+
+    // getNcTaskPlanTemplate(params) {
+    //     return this.doPut('nc/getNcTaskPlanTemplate', params);
+    // }
+
+    // saveNcDisposition(params) {
+    //     return this.doPut('nc/saveDisposition', params);
+    // }
+
+    // saveNcClosure(params) {
+    //     return this.doPut('nc/saveClosure', params);
+    // }
+
+    // saveAndCleanupNc(params, cleanup) {
+    //     if (cleanup) {
+    //         return this.doSyncPut('nc/cleanup', params);
+    //     }
+    // }
+
+    // reassignNc(params) {
+    //     return this.doPut('nc/reassigNonconformance', params);
+    // }
+
 
 
 

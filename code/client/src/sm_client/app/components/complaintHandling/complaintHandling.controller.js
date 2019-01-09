@@ -1,4 +1,4 @@
-// LINT_TAG 14D308A2E695A0B0555F6F2420EAC159ECD6116C08FED1DC770235D77E82E60D
+// LINT_TAG 4660F8FD6F8CFFFFCDCF72FF75003A3E08E676C56D252CA8DFFBBA9409D251B8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -67,18 +67,14 @@ class ComplaintHandlingController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        if ( this.objectIsEmpty( this.userData.menuAccessMap.NCfrmNcProcess65 ) || this.userData.menuAccessMap.NCfrmNcProcess65 == 'N' ) {
+        if ( this.objectIsEmpty( this.userData.menuAccessMap.CHfrmChProcess502 ) || this.userData.menuAccessMap.CHfrmChProcess502 == 'N' ) {
             $state.go( this.$state.previousState.name );
         }
         
     }
 
     getUserHasEditAccess ( thisScope ) {
-        if ( this.userData.restrictSupplier ) {
-            return ( !thisScope.objectIsEmpty( thisScope.userData.menuAccessMap.PSfrmNcProcess65 ) && thisScope.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'E' );
-        } else {
-            return ( !thisScope.objectIsEmpty( thisScope.userData.menuAccessMap.NCfrmNcProcess65 ) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E' );
-        }
+        return ( !thisScope.objectIsEmpty( thisScope.userData.menuAccessMap.CHfrmChProcess502 ) && thisScope.userData.menuAccessMap.CHfrmChProcess502.accessType == 'E' );
     }
 
     //Set the header information
@@ -136,7 +132,7 @@ class ComplaintHandlingController extends ComponentController {
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    this.domain.setPwadmin( data.data.chPwAdmin );
+                    this.domain.setPwadmin( data.data.chPwadmin );
                 }
             } );
     }
@@ -164,7 +160,7 @@ class ComplaintHandlingController extends ComponentController {
         if ( row ) {
             if ( !row.isChViewOnly ) {
                 row.isChViewOnly = ( !this.domain.userHasEditAccess || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.chWhoResp, this.enums.MODULE_NAME.CH ) ) ? true : false;
-                // ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.chWhoResp, this.enums.MODULE_NAME.NC))? true : false;
+                // ((this.userData.menuAccessMap.CHfrmChProcess502 && this.userData.menuAccessMap.CHfrmChProcess502.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.chWhoResp, this.enums.MODULE_NAME.NC))? true : false;
             }
             let request = {
                 "loginId":        this.userData.loginId,
@@ -864,7 +860,7 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    ChDataWasSaved () {
+    chDataWasSaved () {
         this.domain.isChCreating = false;
         this.domain.isChUpdating = false;
         if ( this.domain.externalDomain ) {

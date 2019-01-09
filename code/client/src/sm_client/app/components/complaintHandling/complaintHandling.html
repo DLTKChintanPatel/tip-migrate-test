@@ -15,17 +15,17 @@
         <h4 class="header-contents" style="margin: 0px;">
             <div class="hidden-xs" style="display: inline-block;">
                 <span class="left-menu-icon">
-                    <img src="images/icons/black_icons/complainthandling_black.png" title="ComplaintHandling">
+                    <img src="images/icons/black_icons/complaint_handling_black.png" title="ComplaintHandling">
                 </span>
             </div>
-            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].NCNUMBER}}">{{vm.vari[0].NCNUMBER}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncnumber}}">{{vm.ncnumber}}</div>
+            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].CH_NUMBER}}">{{vm.vari[0].CH_NUMBER}} : &nbsp;</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.chnumber}}">{{vm.chnumber}}</div>
             <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
             <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.ncStatus]}}">{{vm.ncStatus}}</div>
+            <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.chStatus]}}">{{vm.chStatus}}</div>
             <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
             <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncWhoResp}}">{{vm.ncWhoResp}}</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.chWhoResp}}">{{vm.chWhoResp}}</div>
             <div class="hidden-xs" style="display: inline-block;">
                 <a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
             </div>
@@ -121,10 +121,10 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.ncsn}}</span>
+                            {{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.chsn}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.ncStatus}}</span>
+                            {{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.chStatus}}</span>
                         </div>
                     </div>
                     <div class="row">
@@ -132,12 +132,12 @@
                             {{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.revision}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.ncWhoResp}}</span><a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+                            {{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.chWhoResp}}</span><a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vm.vari[0].NC_TYPE}}: <span class="blue-text">{{vm.ncType}}</span>
+                            {{vm.vari[0].CH_TYPE}}: <span class="blue-text">{{vm.chType}}</span>
                         </div>
                         <div class="col-sm-6">
                             {{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateModified}}</span>
@@ -145,7 +145,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vm.vari[0].TYPE_REVISION}}: <span class="blue-text">{{vm.ncTypeRev}}</span>
+                            {{vm.vari[0].TYPE_REVISION}}: <span class="blue-text">{{vm.chTypeRev}}</span>
                         </div>
                         <div class="col-sm-6">
                             {{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span><a class="open-assignTo" ng-click="vm.drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a>
@@ -153,18 +153,15 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.ncSupplier}}</span>
+                            {{vm.vari[0].DATE_CREATED}}: <span class="blue-text">{{vm.chDateCreat}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span>
+                            {{vm.vari[0].DATE_COMPLAINT}}: <span class="blue-text">{{vm.businessUnit}}</span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.siteCode}}</span>
-                        </div>
-                        <div class="col-sm-6">
-                            {{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span>
+                            {{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span>
                         </div>
                     </div>
                 </div>
