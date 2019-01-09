@@ -1,4 +1,4 @@
-// LINT_TAG 665C229AB22F28C5B59F3CC01A6B5624F51BB64EEB449605B146652FD9ED13C4
+// LINT_TAG 7DAA221062E77E794A94B49F10571AE34B54B60CBCADEDF8E38447AEBAE63BE5
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -357,7 +357,7 @@ class dmReleaseController extends documentManagementController {
                 "codePropertyName":  "defectCode", 
                 "descriptionPropertyName":  "defLongDesc",
                // "inputBindValue":    "defectCodeDescription",
-                "ngChangeEventName": "dataModified",
+               "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
