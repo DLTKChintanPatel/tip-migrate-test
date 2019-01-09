@@ -1,4 +1,4 @@
-// LINT_TAG 9C34954AABF7BD0C6BD58168D3D82F2F17335C90925E1A46609F7BF7E66B4E1
+// LINT_TAG F577D90CC6ACBAAE4D90E26D74DA0E2C2AD696AACAC36E8CC155DEE8DA028F83
 'use strict';
 import $log from 'hlog';
 import CriteriaClassificationController from '../criteriaClassification.controller'
@@ -36,7 +36,11 @@ class CriteriaClassificationQueryController extends CriteriaClassificationContro
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if(data.classCodeList != null) {
-                        this.domain.originalGridData = data.classCodeList;
+                        let modifiedData = data.classCodeList.map(row => {
+                            row.dateRevised = this.dateToFrmtDateDetailed(row.dateRevised);
+                            return row;
+                        });
+                        this.domain.originalGridData = modifiedData;
                     } else {
                         this.domain.originalGridData = [];
                     }
