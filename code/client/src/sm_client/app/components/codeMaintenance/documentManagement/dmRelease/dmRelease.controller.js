@@ -400,7 +400,7 @@ class dmReleaseController extends documentManagementController {
                 "dropdownselection": "ncPreDispCodes",
                 "bindValue":         "disposition",
                 "codePropertyName":  "disCode", 
-                "descriptionPropertyName":  "disLongDesc"
+                "descriptionPropertyName":  "disLongDesc",
                // "inputBindValue":    "defectCodeDescription",
                 "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
