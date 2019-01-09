@@ -7673,3 +7673,4 @@ ENTER_VALID_INSPECTION_LEVEL = Please Enter Valid Inspection Level
 DATE_REVIEWED = Date Reviewed
 SUPPLIER_CODE = Supplier Code
 FAI_TRACEABILITY = First Article Inspection Traceability
+CRITERIA_STATUS_HISTORY = Criteria Status History
