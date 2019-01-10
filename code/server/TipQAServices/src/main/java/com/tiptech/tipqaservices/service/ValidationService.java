@@ -1,4 +1,4 @@
-// LINT_TAG 8BC2771B7B0E6346C1DFF28DD0E7AC438048DD579832B22D9E8FE1DA1D538DA
+// LINT_TAG 34C5CC5AB7C7F1D73D6AFD32786C4C3D1D9FA8496837CF7AAB0EFBB1E29E4A62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -866,6 +866,7 @@ public class ValidationService {
         return validateSupplier(null, value, aBusinessUnit, aValidationType);
     }
 
+    
     public ResultAndMessage validateSupplier(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 

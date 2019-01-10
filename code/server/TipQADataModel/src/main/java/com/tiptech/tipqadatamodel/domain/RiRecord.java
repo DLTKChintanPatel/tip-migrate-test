@@ -1,4 +1,4 @@
-// LINT_TAG 7579029AEB6DC80C4899FC3E6605562DA38608C9F209D27BF271979A38333D3C
+// LINT_TAG CDBC957C6108516F3EDC7F8CABB642098051F72C2E9309930F4B9E84CF4B8F7D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -152,7 +152,10 @@ public class RiRecord  extends DomainBase {
      private String mfgCageCode;
      private String usedIn1916Samp;
      private String traceFromHost;
-
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateSourceInspDue;
+     
     public RiRecord() {
         super();
         this.isSerialized = "F";
@@ -989,6 +992,14 @@ public class RiRecord  extends DomainBase {
 
     public void setTraceFromHost(String traceFromHost) {
         this.traceFromHost = traceFromHost;
+    }
+
+    public Date getDateSourceInspDue() {
+        return dateSourceInspDue;
+    }
+
+    public void setDateSourceInspDue(Date dateSourceInspDue) {
+        this.dateSourceInspDue = dateSourceInspDue;
     }
 
 }
