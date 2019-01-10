@@ -86,6 +86,7 @@ public class RecordLockingService {
                     timeTrackingDTO.setBusinessUnit(businessUnit);
                     timeTrackingDTO.setUserId(loginId);
                     timeTrackingDTO.setSn(lockSN);
+                    timeTrackingDTO.setModuleType(moduleCode);
                     timeTrackingDTO.setIsSave(true);
                     timeTrackingDAO.saveTimeTracking(timeTrackingDTO);
                 }
@@ -134,6 +135,7 @@ public class RecordLockingService {
                     Long difference = date2.getTime() - date1.getTime();
                     timeTrackingDTO.setEndDateTime(dateUtils.getCurrentDBDate());
                     timeTrackingDTO.setDuration(difference);
+                    timeTrackingDTO.setModuleType(moduleCode);
                     timeTrackingDTO.setIsSave(false);
                     timeTrackingDAO.saveTimeTracking(timeTrackingDTO);                
                 }
