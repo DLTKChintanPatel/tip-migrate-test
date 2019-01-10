@@ -1,4 +1,4 @@
-// LINT_TAG C4FD7B3105CFA1484EEE9CD8EFA477AB1ED3CAE2DB9CF541A3149EEF2D6CB4A1
+// LINT_TAG 923FA9A20B1C631D27B9A0249F0F77DCBEA9123D94411AB481D855115803F73
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
@@ -40,6 +40,34 @@ export default angular.module('app.common', [
                         }
                         modelCtrl.$parsers.push(capitalize);
                         capitalize(scope[attrs.ngModel]); // capitalize initial value
+                    }
+                });
+            }
+        };
+    })
+    .directive('tolowercase', function() {
+        return {
+            require: 'ngModel',
+            link: function(scope, element, attrs, modelCtrl) {
+                attrs.$observe('tolowercase', function(value){
+                    if(value){
+                        let tolowercase = function(inputValue) {
+                            if (inputValue == undefined) inputValue = '';
+                            let lowercased = inputValue.toLowerCase();
+                            if (lowercased !== inputValue) {
+                                // see where the cursor is before the update so that we can set it back
+                                let selectionStart = element[0].selectionStart;
+                                let selectionEnd = element[0].selectionEnd;
+                                modelCtrl.$setViewValue(lowercased);
+                                modelCtrl.$render();
+                                // set back the cursor after rendering
+                                element[0].selectionStart = selectionStart;
+                                element[0].selectionEnd = selectionEnd;
+                            }
+                        return lowercased;
+                        }
+                        modelCtrl.$parsers.push(lowercase);
+                        lowercase(scope[attrs.ngModel]); // lowercase initial value
                     }
                 });
             }
