@@ -204,13 +204,19 @@ class AuditIdentificationController extends AuditProcessController {
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         this.sortableOptionsAdminDrawer = {
-            connectWith: '#auditIdentificationParentId .tipitem',
-            'ui-floating': true,
-            stop: (e, ui) => {
+            "connectWith": '#auditIdentificationParentId .tipitem',
+            "ui-floating": true,
+            "stop": (e, ui) => {
                 var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
                 // console.log('After: ' + logEntry);
+            },
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateAmType, this);
             }
         }
         this.sortableOptionsCriticalView = {

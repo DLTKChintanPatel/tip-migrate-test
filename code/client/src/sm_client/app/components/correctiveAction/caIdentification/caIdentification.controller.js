@@ -169,6 +169,12 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
+            },
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateCaType, this);
             }
         };
         this.sortableOptionsCriticalView = {
@@ -1934,7 +1940,7 @@ class CaIdentificationController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
-        if (this.userData.isWebAdmin) {
+        if (self.userData.isWebAdmin) {
             self.caType.contractValidate = self.lookUpUIElementById.caContract.validationType;
             self.caType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
             self.caType.factryCdValidate = self.lookUpUIElementById.caFactoryCode.validationType;
