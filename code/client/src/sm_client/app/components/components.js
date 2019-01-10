@@ -1,4 +1,4 @@
-// LINT_TAG A92B6DCDBB0005BD89F1D4FC655167CB1E51B3B75D6DAD6D53466E29B56323D9
+// LINT_TAG 83E970C1C6EF001265DA2B8E3330E7ABD09152ECE45FD0624E01E35CBD5E0315
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -71,6 +71,7 @@ import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riDefaultCriteria/riDefaultCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
+import './riMaintenance/riMaintenance';
 import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskCode/dmTaskCode';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
@@ -245,6 +246,7 @@ export default angular.module( 'app.components', [
     'app.assettransaction',
     'app.gtescalation',
     'app.issuetoupdate',
-    'app.rimasterrelation'
+    'app.rimasterrelation',
+    'app.rimaintenance'
 ] )
     .controller( 'ComponentController', ComponentController );

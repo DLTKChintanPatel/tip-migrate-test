@@ -1,4 +1,4 @@
-// LINT_TAG 87CB39218DE265F2AE5041A94A791CC24E4384353EFC3AACDD2FF23A96C7B62F
+// LINT_TAG 1D168910BEBF44F7AE3D727489548F3C29907BCB48722CE457D798E277A58CA3
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -204,13 +204,19 @@ class AuditIdentificationController extends AuditProcessController {
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         this.sortableOptionsAdminDrawer = {
-            connectWith: '#auditIdentificationParentId .tipitem',
-            'ui-floating': true,
-            stop: (e, ui) => {
+            "connectWith": '#auditIdentificationParentId .tipitem',
+            "ui-floating": true,
+            "stop": (e, ui) => {
                 var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
                 // console.log('After: ' + logEntry);
+            },
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateAmType, this);
             }
         }
         this.sortableOptionsCriticalView = {

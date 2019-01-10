@@ -1,4 +1,4 @@
-// LINT_TAG A067B0BCFB27C134ED0E3621EB8F794132DEBA38BE1C29BF1D98D02339A3EB9A
+// LINT_TAG 2E496739143D0F09435B4F9C1CCC11BE82D5349CA9F10A776F00F23C8509B39C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -102,6 +102,12 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+            },
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateCaType, this);
             }
         };
         this.sortableOptionsGeneralView = {
@@ -1423,7 +1429,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
-        if (this.userData.isWebAdmin) {
+        if (self.userData.isWebAdmin) {
             self.caType.categoryValidate = self.lookUpUIElementById.caCategory.validationType;
             self.caType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
             self.caType.lockCategoryFld = self.lookUpUIElementById.caCategory.isLocked ? "T" : "F";

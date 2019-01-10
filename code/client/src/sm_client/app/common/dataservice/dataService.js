@@ -4654,6 +4654,10 @@ class DataService {
         return this.doPut("ri/saveRiTransactList", params);
     }
 
+    createRiIdentificationRecord(params) {
+        return this.doPut('ri/createRiIdentRecord', params);
+    }
+
     updateRiIdentificationRecord(params) {
         return this.doPut("ri/updateRiIdentRecord", params);
     }

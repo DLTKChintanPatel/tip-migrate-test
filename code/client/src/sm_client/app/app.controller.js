@@ -1924,7 +1924,7 @@ class AppController extends ComponentController {
                             }
                         ]
                     }
-                ]
+                ]   
                 }, {
                     "menuName": lang.ADMINISTRATION,
                     "ul": [{
@@ -1939,6 +1939,12 @@ class AppController extends ComponentController {
                     {
                         "name": lang.GENERAL,
                         "li": [
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRiRecord70'),
+                                "name": lang.RECEIVING_INSPECTION_MAINTENANCE,
+                                "url": "app.rimaintenance.rimaintenancelist",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiRecord70 ? this.userData.menuAccessMap.RIfrmRiRecord70.accessType : "N"
+                            },
                             {
                                 "isVisible": true,
                                 "name": lang.COMMODITY_TO_COMMON_RELATION,
