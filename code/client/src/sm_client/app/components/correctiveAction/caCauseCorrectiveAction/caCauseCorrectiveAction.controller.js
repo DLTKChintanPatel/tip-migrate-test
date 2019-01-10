@@ -794,9 +794,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         var i = 0;
 
         if ( this.caData.caCauseCodes ) {
-            for ( i = 0; i < this.caData.caCauseCodes.length; i++ ) {
-                this.caLineItem.causeCodeList.push( this.caData.caCauseCodes[i].causeCode );
-            }
+            this.caLineItem.causeCodeList = this.caData.caCauseCodes ;
         }
         this.caLineItem.correctCodeList = [];
         if ( this.caData.caCode ) {
@@ -926,7 +924,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.activateTaskPlanning();
         this.formatDate();
         this.populateCodes();
-        this.updateCauseCodeDescription( true );
         this.updateCorrectCodeDescription( true );
         this.causeAttachSettings.attachmentGrp = this.caLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpCa;
@@ -1081,18 +1078,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.enableDisableFields();
     }
 
-    updateCauseCodeDescription ( ignoreUpdate ) {
-        if ( this.caData.caCauseCodes ) {
-            for ( var i = 0; i < this.caData.caCauseCodes.length; i++ ) {
-                if ( this.caLineItem.causeCode == this.caData.caCauseCodes[i].causeCode ) {
-                    this.caLineItem.causeCodeDescription = this.caData.caCauseCodes[i].causeLongDesc;
-                    if ( !ignoreUpdate ) {
-                        this.dataModified();
-                    }
-                }
-            }
-        }
-    }
+   
 
     updateCorrectCodeDescription ( ignoreUpdate ) {
         if ( this.caData.caCode ) {
