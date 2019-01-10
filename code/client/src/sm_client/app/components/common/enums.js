@@ -1,4 +1,4 @@
-// LINT_TAG 9183C7262BCE2AC7E64FDBA291E2249355DC5503865A55F9E004A5F2F9F54C0A
+// LINT_TAG 501CBF18AB6462F252503A214E16ED26602E226DF062284DDE9478A144110340
 'use strict';
 
 class Enums {
@@ -489,6 +489,10 @@ class Enums {
         this.RI_PURCHASING_DETAILS_GRID_CONTAINER = "RiPurchasingDetailsListGridContainer";
         this.RI_NC_HISTORY_LIST_GRID_CONTAINER = "RiNcHistoryListGridContainer";
         this.RI_MODIFY_KEY_DATA_GRID_CONTAINER = "RiModifyKeyDataListGridContainer";
+        
+        // RI Maintenance
+        this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";
+        this.RI_MAINTENANCE_LIST_GENERIC_NAME = "riMaintenanceGridGenericName";
 
         // RI Paramaters
         this.RI_PARAMS_REVISION_HISTORY_GRID_CONTAINER = "RIParamasRevisionHistoryGridContainer";

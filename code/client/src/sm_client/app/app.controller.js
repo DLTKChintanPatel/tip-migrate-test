@@ -1,4 +1,4 @@
-// LINT_TAG 4E325CA9FD102017A0274076B2F7F9B05BDFABD49412C13FCA90FD2EB335A219
+// LINT_TAG 3786C331C9E0CDDB84091DF8EDFAAE94C3689733000C9E3022BE5DA95C3ECA90
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1924,7 +1924,7 @@ class AppController extends ComponentController {
                             }
                         ]
                     }
-                ]
+                ]   
                 }, {
                     "menuName": lang.ADMINISTRATION,
                     "ul": [{
@@ -1939,6 +1939,12 @@ class AppController extends ComponentController {
                     {
                         "name": lang.GENERAL,
                         "li": [
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRiRecord70'),
+                                "name": lang.RECEIVING_INSPECTION_MAINTENANCE,
+                                "url": "app.rimaintenance.rimaintenancelist",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiRecord70 ? this.userData.menuAccessMap.RIfrmRiRecord70.accessType : "N"
+                            },
                             {
                                 "isVisible": true,
                                 "name": lang.COMMODITY_TO_COMMON_RELATION,
