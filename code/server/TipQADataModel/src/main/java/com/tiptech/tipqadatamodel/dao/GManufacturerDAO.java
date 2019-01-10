@@ -1,4 +1,4 @@
-// LINT_TAG C21FA4AC09DFEBE15B3B651E98D4211C826A38722BCCA427A30FD14141B2F88D
+// LINT_TAG B84A24F0D84F02DC229836B852B2CF4B7BD140FCE3C7D452632B91A22E88937E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,6 +118,7 @@ public class GManufacturerDAO extends BaseDAO{
         return manufacturerRecord;
     }
     
+    @Transactional
     public List<GManufacturer> getManufacturerListWeb(List<String> businessUnits, FindFormManufacturerRequestDTO request) {
         StringBuilder sb = new StringBuilder();
         Session session = sessionFactory.getCurrentSession();
@@ -148,9 +149,9 @@ public class GManufacturerDAO extends BaseDAO{
         sb.append(" WHERE G_MANUFACTURER.BUSINESS_UNIT IN (:businessUnits) \n");
         
         if(!StringHelper.isNullorEmpty(request.getrStatus())){
-            sb.append("AND G_CLASS_CODE.R_STATUS = :rStatus \n");
+            sb.append("AND G_MANUFACTURER.R_STATUS = :rStatus \n");
         }else{
-            sb.append("AND G_CLASS_CODE.R_STATUS = 'A' \n");
+            sb.append("AND G_MANUFACTURER.R_STATUS = 'A' \n");
         }
         if(!StringHelper.isNullorEmpty(request.getManufacturer())){
             if(request.getManufacturer().contains("%") || request.getManufacturer().contains("_")){

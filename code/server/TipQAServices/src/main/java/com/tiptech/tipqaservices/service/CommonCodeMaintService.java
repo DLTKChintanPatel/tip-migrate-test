@@ -1,4 +1,4 @@
-// LINT_TAG F815AE78C8BACF18B49A978E26A68F946A95B8C4F4793212DC33617E9EFD62AD
+// LINT_TAG 4C2FB5FC858D5D543B97DC5D7DE057A400C53F111B9DF2A4758C9CBB0DF21AEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3997,12 +3997,12 @@ public class CommonCodeMaintService {
 
     public InspectionLevelUpdateResponseDTO updateSaveInspectionLevel(InspectionLevelUpdateRequestDTO request) throws Exception {
         InspectionLevelUpdateResponseDTO response = new InspectionLevelUpdateResponseDTO();
-        GSampleLevels sample = gSampleLevelsDAO.getInspectionLevel(request.getInspectionLevel().getInspectionLevel(), request.getInspectionLevel().getInspLevelName());
+        GSampleLevels sample = gSampleLevelsDAO.getInspectionLevel(request.getInspectionLevel().getBusinessUnit(), request.getInspectionLevel().getInspectionLevel());
         if (sample != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_INSPECTION_LEVEL");
         } else {
             gSampleLevelsDAO.saveOrUpdate(request.getInspectionLevel());
-            response.setInspectionLevel(gSampleLevelsDAO.getInspectionLevel(request.getInspectionLevel().getInspLevelName(), request.getInspectionLevel().getBusinessUnit()));
+            response.setInspectionLevel(gSampleLevelsDAO.getInspectionLevel(request.getInspectionLevel().getBusinessUnit(), request.getInspectionLevel().getInspectionLevel()));
         }
 
         return response;
