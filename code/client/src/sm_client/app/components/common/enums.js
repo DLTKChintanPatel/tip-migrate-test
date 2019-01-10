@@ -1,4 +1,4 @@
-// LINT_TAG A078885D38539E32AC064CEB73C1E78535BAB3B694FA017D38D02F9682448476
+// LINT_TAG 1560AC97BDC51E8C266803192668A01586BF3F9D82DD5883342C08DB9C473C87
 'use strict';
 
 class Enums {
@@ -8,6 +8,7 @@ class Enums {
         this.MODULE_NAME.AM = 'AM';
         this.MODULE_NAME.NC = 'NC';
         this.MODULE_NAME.CA = 'CA';
+        this.MODULE_NAME.CH = 'CH';
         this.MODULE_NAME.DM = 'DM';
         this.MODULE_NAME.SFE = 'SFE';
 
@@ -51,6 +52,11 @@ class Enums {
         this.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME = 'smsubtiers';
 
         this.SUPPLIER_BID_CALCULATOR_GENERIC_NAME = 'supplierbidcalc';
+
+        //CH Grids
+        this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
+        this.CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer';
+        this.CH_TYPE_LIST_GRID_GENERIC_NAME = 'chtypelist';
         // PMR ProcessMonthlyResults
         this.SUPPLIER_PMR_DELIVERY_GENERIC_NAME = 'suppmrdelivery';
         this.SUPPLIER_PMR_QUALITY_GENERIC_NAME = 'suppmrquality';
@@ -82,6 +88,9 @@ class Enums {
         this.IP_SETUP_TYPE_LIST_GRID_CONTAINER = "ipTypeSetupListGridContainer";
         this.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME = "ipTypeSetupListGridGenericName";
 
+        //RI Grids
+        this.RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer';
+        this.RI_FAI_LIST_GRID_GENERIC_NAME = 'rifailist';
         //TC grids
         this.TC_LIST_GRID_CONTAINER = 'tcGridContainer';
         this.TC_LIST_GRID_GENERIC_NAME = 'tclist';
@@ -634,6 +643,20 @@ class Enums {
         //CRITERIA STATUS
         this.CRITERIA_STATUS_GRID_CONTAINER = 'riCriteriaStatusGridContainer';
         this.CRITERIA_STATUS_GRID_GENERIC_NAME = 'riCriteriaStatusGridGenericName';
+        this.CRITERIA_STATUS_AUDIT_TRAIL_GRID_CONTAINER = 'criteriaStatusAuditTrailGridContainer';
+        this.CRITERIA_STATUS_AUDIT_TRAIL_GRID_GENERIC_NAME = 'criteriaStatusAuditTrailGridGenericName';
+
+        //Standard Text
+        this.STANDARD_TEXT_GRID_CONTAINER = 'standardTextGridContainer';
+        this.STANDARD_TEXT_GRID_GENERIC_NAME = 'standardTextGridGenericName';
+
+        // Inspection Level Codemaintenance
+        this.INSPECTION_LEVEL_LIST_GRID_CONTAINER = 'inspectionLevelCodeMaintenanceGridContainer';
+        this.INSPECTION_LEVEL_LIST_GENERIC_NAME = 'inspectionLevelCodeMaintenanceGridGenericName';
+
+        // Sample Method Codemaintenance
+        this.SAMPLE_METHOD_LIST_GRID_CONTAINER = 'sampleMethodCodeMaintenanceGridContainer';
+        this.SAMPLE_METHOD_LIST_GENERIC_NAME = 'sampleMethodCodeMaintenanceGridGenericName';
 
         // RI Maintenance
         this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER = "riMaintenanceClauseCodeListGridContainer";

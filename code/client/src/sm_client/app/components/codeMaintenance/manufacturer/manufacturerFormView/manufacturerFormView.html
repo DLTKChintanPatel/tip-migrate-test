@@ -114,7 +114,7 @@
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
-                    <input type="text" class="form-control" capitalize="true" ng-model="vm.record.unknown" ng-disabled="vm.isFieldReadOnly()"
+                    <input type="text" class="form-control" capitalize="true" ng-model="vm.record.enterpriseIdentifier" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" maxlength='' />
                 </div>
             </div>
@@ -122,7 +122,7 @@
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
-                    <select class="form-control" ng-model="vm.record.unknown" ng-disabled="vm.isFieldReadOnly()"
+                    <select class="form-control" ng-model="vm.record.issuingAgencyCode" ng-disabled="vm.isFieldReadOnly()"
                         ng-change="vm.valueChanged()" ng-options="option for option in vm.issuingAgencyCodeOptions"></select>
                 </div>
             </div>

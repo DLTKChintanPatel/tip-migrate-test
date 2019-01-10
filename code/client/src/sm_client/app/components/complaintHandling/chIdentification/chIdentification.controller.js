@@ -1,25 +1,8 @@
-// LINT_TAG 7AD7A0B376A9071F5B1023220D48B8D51CF28EE624C90574F05468D19AB0F72B
+// LINT_TAG 94F34CD365BEE26771635D6D7EA65D3BFF393B66E34787A505F4624A6239AF9B
 'use strict';
 import $log from 'hlog';
-import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
-import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
-import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
-import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
-import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
-import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
-import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
-import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
-import { openProductSubGroupFindForm } from '../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
-import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
-import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
-import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
-import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openTwoPaneForm } from '../../common/twoPaneForm/twoPaneForm.controller';
-import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
-import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../grid/grid.controller';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -34,9 +17,9 @@ class ChIdentificationController extends ComplaintHandlingController {
         $log.info(this.$state.includes.params);
         this.stateParams = $stateParams;
         this.location = $location;
-        this.ncsn = $stateParams.ncsn;
+        this.chsn = $stateParams.chsn;
         this.userData = this.dataService.getUser().getUserData();
-        this.ncPwAdmin = this.domain.getPwadmin();
+        this.chPwAdmin = this.domain.getPwadmin();
         this.chIdentificationService = chIdentificationService;
         this.traceGridContainer = "traceGridContainer";
         this.assignGridContainer = "assignGridContainer";
@@ -45,8 +28,8 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.supplierListGridContainer = 'supplierListGridContainer';
         this.assigneeListGridContainer = 'assigneeListGridContainer';
         this.assocaitedReceiversGridContainer = 'assocaitedReceiversGridContainer';
-        this.selectNcLetterContainer = 'selectNcLetterContainer';
-        this.ncLetterListGridData = [];
+        this.selectChLetterContainer = 'selectChLetterContainer';
+        this.chLetterListGridData = [];
         this.assocaitedReceiversGridData = [];
         this.associatedWoListGridContainer = 'associatedWoListGridContainer';
         this.supplierListGridData = [];
@@ -56,18 +39,17 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.assignGridData = [];
         this.assignGridDataIndexMap = [];
         this.assocaitedReceiversGridCanEdit = false;
-        this.cleanupAssocWO();
         this.parentScope = $scope.$parent.$parent.vm;
-        this.ncPwAdmin = this.domain.getPwadmin();
+        this.chPwAdmin = this.domain.getPwadmin();
         this.traceByLotGridCanEdit = true;
         this.addNewReceiversFlag = false;
         // this.isSaveDisable = false;
-        this.isFromNcUIConfig = false;
-        if (this.$state.current.name.includes('nctypesetupuiconfig')) {
-            this.isFromNcUIConfig = true;
+        this.isFromChUIConfig = false;
+        if (this.$state.current.name.includes('chtypesetupuiconfig')) {
+            this.isFromChUIConfig = true;
             this.domain.clear();
             this.nctypesetupdomain = nctypesetupdomain;
-            this.domain.setNcType(this.nctypesetupdomain.ncType);
+            this.domain.setChType(this.nctypesetupdomain.chType);
         }
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
@@ -91,12 +73,12 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.workOrder = null;
         this.workOrderSerials = [];
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
-        //     this.domain.setNcType(this.stateParams.ncType);
+        //     this.domain.setChType(this.stateParams.chType);
         //     this.isFrom
         // }
 
         $scope.$on('tip:logout', () => {
-            $log.info("ncIdent tip:logout");
+            $log.info("chIdent tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if (angular.isUndefined(doLogout)) {
@@ -110,22 +92,22 @@ class ChIdentificationController extends ComplaintHandlingController {
         });
 
         let self = this;
-        $scope.$on('NC_RECORD_CHANGED', function () {
+        $scope.$on('CH_RECORD_CHANGED', function () {
             self.$state.go(self.stateName, {}, { "reload": self.stateName });
             // self.activate();
         });
 
         $scope.$on('RECORD_CHANGED', function () {
-            //Called from UI config tab of NC Type Setup
+            //Called from UI config tab of CH Type Setup
             self.$state.go(self.stateName, {}, { "reload": self.stateName });
         });
 
-        $scope.$on('NC_RECORD_SAVE', function () {
+        $scope.$on('CH_RECORD_SAVE', function () {
             self.saveData();
         });
 
-        //        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
-        //            self.reverseRecord( args.newNcStatus );
+        //        $scope.$on( 'CH_RECORD_REVERSE', ( event, args ) => {
+        //            self.reverseRecord( args.newChStatus );
         //        } );
 
         this.activate();
@@ -140,28 +122,7 @@ class ChIdentificationController extends ComplaintHandlingController {
 
         var displayAdminPane = false
         this.handleAdminUIPaneOpenClose("ChIdentificationParentId", displayAdminPane)
-        // this.clicked = false, 
-        // this.clickY;
-        // $("#ncPageContainer").on({
-        //     'mousemove': function(e) {
-        //         self.clicked && self.updateScrollPos(e);
-        //     },
-        //     'mousedown': function(e) {
-        //         self.clicked = true;
-        //         self.clickY = e.clientY;
-        //     },
-        //     'mouseup': function() {
-        //         self.clicked = false;
-        //         // $('html').css('cursor', 'auto');
-        //     }
-        // });
-
     }
-
-    // updateScrollPos(e) {
-    //     // $('html').css('cursor', 'row-resize');
-    //     $(window).scrollTop($(window).scrollTop() + (this.clickY - e.clientY));
-    // }
 
     activate() {
         super.activate();
@@ -171,135 +132,113 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.isPaCommentsUpdating = false;
         this.paUpdatedComments = null;
 
-        if (this.domain.getNcType().typeCode) {
-            console.log("ncTypeObj: ", this.domain.getNcType());
-            this.domain.isNcCreating = true;
+        if (this.domain.getChType().chType) {
+            console.log("chTypeObj: ", this.domain.getChType());
+            this.domain.isChCreating = true;
             this.isTraceByNone = true;
-            this.isTraceByLotDateHeat = false;
             this.isTraceBySerial = false;
             super.emptyHeaderInfo(this.parentScope);
         }
         this.lookUp = {};
-        this.ncRecord = {};
+        this.chRecord = {};
         this.serialMaster = [];
         this.serialMasterList = [];
 
-        if (this.ncsn) {
+        if (this.chsn) {
             setTimeout(function () {
                 $("#sfeComplaintHandling").addClass("active")
             }, 20);
             let request = {
                 "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit,
-                "ncsn": this.ncsn,
-                "isNcViewOnly": true,
+                "chsn": this.chsn,
+                "isChViewOnly": true,
                 "securityGroups": this.userData.securityGroups,
             };
-            this.chIdentificationService.getNcRecord(request)
+            this.chIdentificationService.getChRecord(request)
                 .then(data => {
                     if (!data.message || data.messageType === 'INFO') {
-                        this.domain.setNcData(data);
-                        this.ncData = this.domain.getNcData();
-                        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-                        this.ncRecord = this.ncData.ncRecord;
-                        //super.setHeaderInfo( this.ncRecord, this.parentScope );
+                        this.domain.setChData(data);
+                        this.chData = this.domain.getChData();
+                        this.chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
+                        this.chRecord = this.chData.chRecord;
+                        //super.setHeaderInfo( this.chRecord, this.parentScope );
                         // let row = {
-                        //     "ncSupplier":    this.ncRecord.ncSupplier,
-                        //     "siteCode":      this.ncRecord.siteCode,
-                        //     "ncNumber":      this.ncRecord.ncnumber,
-                        //     "ncType":        this.ncRecord.ncType,
-                        //     "ncStatus":      this.ncRecord.ncStatus,
-                        //     "ncPartNumber":  this.ncRecord.ncPn,
-                        //     "ncDateCreated": this.ncRecord.ncDateCreat,
-                        //     "ncDateClosed":  this.ncRecord.ncDateCls,
-                        //     "ncSummary":     this.ncRecord.ncSummary,
-                        //     "ncPo":          this.ncRecord.ncPo,
-                        //     "ncLn":          this.ncRecord.ncLn,
-                        //     "releaseNum":    this.ncRecord.releaseNum,
-                        //     "isNcViewOnly":  true
+                        //     "chSupplier":    this.chRecord.chSupplier,
+                        //     "siteCode":      this.chRecord.siteCode,
+                        //     "chNumber":      this.chRecord.chnumber,
+                        //     "chType":        this.chRecord.chType,
+                        //     "chStatus":      this.chRecord.chStatus,
+                        //     "chPartNumber":  this.chRecord.chPn,
+                        //     "chDateCreated": this.chRecord.chDateCreat,
+                        //     "chDateClosed":  this.chRecord.chDateCls,
+                        //     "chSummary":     this.chRecord.chSummary,
+                        //     "chPo":          this.chRecord.chPo,
+                        //     "chLn":          this.chRecord.chLn,
+                        //     "releaseNum":    this.chRecord.releaseNum,
+                        //     "isChViewOnly":  true
                         // };
 
-                        // this.domain.setNcList( [] );
+                        // this.domain.setChList( [] );
                         // this.domain.currentGridResults = [];
-                        // this.domain.currentNcRecordIndex = 0;
+                        // this.domain.currentChRecordIndex = 0;
                         // this.domain.setSelectedListRow( row );
-                        this.updateWithNcRecord(self.ncRecord); // TESTING THIS
+                        this.updateWithChRecord(self.chRecord); // TESTING THIS
                         this.setAccess();
                         this.enableDisableFields();
                         this.initUISortingOptions();
                         this.loadChIdentificationData();
-                        this.getWorkOrder();
                     }
                 });
         } else {
-            this.ncData = this.domain.getNcData();
-            this.ncsn = this.ncData.ncsn;
-            this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+            this.chData = this.domain.getChData();
+            this.chsn = this.chData.chsn;
+            this.chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
             this.initUISortingOptions();
             this.loadChIdentificationData();
             this.serialsAlreadyAssigned = false;
-            if (this.domain.isNcCreating && this.domain.isShopFloorNc && this.domain.sfeWorkOrder) {
-                // Creating new NC from ShopFloor
-                this.ncRecord.ncnumber = '';
-                this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
-                this.ncRecord.ncPn = this.domain.sfeWorkOrder.partNumber;
-                this.ncRecord.ncPnRev = this.domain.sfeWorkOrder.partRevision;
-                this.ncRecord.ncPnDesc = this.domain.sfeWorkOrder.partDesc;
-                this.ncRecord.modLinkFrom = 'SFE';
-                this.ncRecord.modLinkTransactSn = 0;
-                this.ncRecord.ncLotQty = this.domain.sfeWorkOrder.orderQty;
-                this.ncRecord.ncQtyInsp = this.domain.sfeWorkOrder.orderQty;
-                if (this.ncRecord.ncLotQty == 1) {
-                    this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+            if (this.domain.isChCreating && this.domain.isShopFloorCh && this.domain.sfeWorkOrder) {
+                // Creating new CH from ShopFloor
+                this.chRecord.chnumber = '';
+                this.chRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
+                this.chRecord.chPn = this.domain.sfeWorkOrder.partNumber;
+                this.chRecord.chPnRev = this.domain.sfeWorkOrder.partRevision;
+                this.chRecord.chPnDesc = this.domain.sfeWorkOrder.partDesc;
+                this.chRecord.modLinkFrom = 'SFE';
+                this.chRecord.modLinkTransactSn = 0;
+                this.chRecord.chLotQty = this.domain.sfeWorkOrder.orderQty;
+                this.chRecord.chQtyInsp = this.domain.sfeWorkOrder.orderQty;
+                if (this.chRecord.chLotQty == 1) {
+                    this.chRecord.chQtyCh = this.chRecord.chLotQty;
                 } else {
-                    this.ncRecord.ncQtyNc = null;
+                    this.chRecord.chQtyCh = null;
                 }
 
-                this.ncRecord.workCenter = this.domain.sfeOperation.woOperationStepRecord.workCenter;
-                this.ncRecord.operationCode = this.domain.sfeOperation.woOperationStepRecord.operationCode;
-                this.ncRecord.stepOrder = this.domain.sfeOperation.woOperationStepRecord.stepOrder;
-                this.ncRecord.stepOrderSub = this.domain.sfeOperation.woOperationStepRecord.stepOrderSub;
-                this.getWorkOrder();
-                if (this.isSfeLinkedSerializedNc()) {
+                this.chRecord.workCenter = this.domain.sfeOperation.woOperationStepRecord.workCenter;
+                this.chRecord.operationCode = this.domain.sfeOperation.woOperationStepRecord.operationCode;
+                this.chRecord.stepOrder = this.domain.sfeOperation.woOperationStepRecord.stepOrder;
+                this.chRecord.stepOrderSub = this.domain.sfeOperation.woOperationStepRecord.stepOrderSub;
+                if (this.isSfeLinkedSerializedCh()) {
                     this.handleLinkedSerializedAssignment();
                 }
             }
         }
     }
 
-    getWorkOrder() {
-        if (this.ncRecord.workOrder) {
-            let params = {
-                workOrder: this.ncRecord.workOrder,
-                businessUnit: this.userData.businessUnit
-            }
-            this.chIdentificationService.getWorkOrder(params).then(data => {
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessNcIdent').modal('show');
-                } else if (data.workOrder) {
-                    this.workOrder = data.workOrder;
-                } else {
-                    this.workOrder = null;
-                }
-            });
-        }
-    }
-
-    isSfeLinkedSerializedNc() {
-        return this.domain.isShopFloorNc && this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.traceBySerialNumber == 'T';
+    isSfeLinkedSerializedCh() {
+        return this.domain.isShopFloorCh && this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.traceBySerialNumber == 'T';
     }
 
     handleLinkedSerializedAssignment() {
-        if (this.ncType.autoAllocateWoSn == "F") {
-            this.openAllocateDeallocateWorkOrderModal(this.ncRecord.workOrder, false);
+        if (this.chType.autoAllocateWoSn == "F") {
+            this.openAllocateDeallocateWorkOrderModal(this.chRecord.workOrder, false);
         }
     }
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         let self = this;
-        this.sortableOptionsNCDrawer = {
+        this.sortableOptionsCHDrawer = {
             "connectWith": '#CHIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper": 'clone'
@@ -316,7 +255,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                     this.criticalView.map(function (i) {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
-                            self.updateNcType(self);
+                            self.updateChType(self);
                         }
                         return i.id;
                     })
@@ -336,7 +275,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                     this.quantityView.map(function (i) {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
-                            self.updateNcType(self);
+                            self.updateChType(self);
                         }
                         return i.id;
                     })
@@ -344,7 +283,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 }
             }
         };
-        this.sortableOptionsStandardView = {
+        this.sortableOptionsCustomerIdentificationView = {
             "connectWith": '#CHIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper": 'clone',
@@ -353,10 +292,10 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.standardView.map(function (i) {
+                    this.customerIdentificationView.map(function (i) {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
-                            self.updateNcType(self);
+                            self.updateChType(self);
                         }
                         return i.id;
                     })
@@ -364,7 +303,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 }
             }
         };
-        this.sortableOptionsPartView = {
+        this.sortableOptionsReportedByView = {
             "connectWith": '#CHIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper": 'clone',
@@ -373,10 +312,10 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.partView.map(function (i) {
+                    this.reportedByView.map(function (i) {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
-                            self.updateNcType(self);
+                            self.updateChType(self);
                         }
                         return i.id;
                     })
@@ -386,7 +325,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         };
 
         if (this.userData.isWebAdmin == false) {
-            this.sortableOptionsNCDrawer = {
+            this.sortableOptionsCHDrawer = {
                 "disabled": true,
             };
             this.sortableOptionsCriticalView = {
@@ -395,10 +334,10 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.sortableOptionsQuantityView = {
                 "disabled": true,
             };
-            this.sortableOptionsStandardView = {
+            this.sortableOptionsCustomerIdentificationView = {
                 "disabled": true,
             };
-            this.sortableOptionsPartView = {
+            this.sortableOptionsReportedByView = {
                 "disabled": true,
             };
         }
@@ -406,22 +345,14 @@ class ChIdentificationController extends ComplaintHandlingController {
 
     saveData() {
         if (this.validateRequiredFields()) {
-            // rjw: this was merged from SQM, not sure why we're doing this on save
-            let params = {
-                "partNumber": this.ncRecord.ncPn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.chIdentificationService.getPartDetail(params).then(data => {
-                this.partInfo = data;
-            });
-            if (this.domain.isNcCreating && !this.serialsAlreadyAssigned) {
-                if (this.isSfeLinkedSerializedNc()) {
+            if (this.domain.isChCreating && !this.serialsAlreadyAssigned) {
+                if (this.isSfeLinkedSerializedCh()) {
                     this.handleLinkedSerializedAssignment();
                 } else {
                     this.popUpTracebilityModal();
                 }
             } else {
-                this.saveNcDataToDb();
+                this.saveChDataToDb();
             }
         }
     }
@@ -430,8 +361,8 @@ class ChIdentificationController extends ComplaintHandlingController {
         $log.info('updateViews');
         this.formatDate();
         this.populateCodes(this.lookUpUIElementById);
-        this.ncRecordOrig = angular.copy(this.ncRecord);
-        this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView);
+        this.chRecordOrig = angular.copy(this.chRecord);
+        this.assignViewDataSources(this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView);
     }
 
     clickWarningYes() {
@@ -443,13 +374,13 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.savedDataWarningMsgs.splice(index, 1);
         }
 
-        angular.element('#warningMessYesNoNcIdent').modal('hide');
+        angular.element('#warningMessYesNoChIdent').modal('hide');
         this.showNextWarningMessage();
         // }
     }
 
     clickWarningNo() {
-        angular.element('#warningMessYesNoNcIdent').modal('hide');
+        angular.element('#warningMessYesNoChIdent').modal('hide');
         this.doFocus();
     }
 
@@ -457,19 +388,19 @@ class ChIdentificationController extends ComplaintHandlingController {
         if (this.savedDataWarningMsgs.length) {
             let key = this.savedDataWarningMsgs[0];
             // Have to handle FORCE_MATCHING_PART differently
-            if (key == 'ncRcvrWoPn') {
+            if (key == 'chRcvrWoPn') {
                 this.warningMessage = this.vari[0].RCVR_WO_PN_WARN;
-                this.focusId = 'ncRcvrWoPn';
+                this.focusId = 'chRcvrWoPn';
             } else {
                 this.focusId = key;
                 this.warningMessage = this.vari[0].YES_NO_VARIABLE;
                 this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]);
             }
-            angular.element('#warningMessYesNoNcIdent').modal('show');
+            angular.element('#warningMessYesNoChIdent').modal('show');
             return false;
         } else {
             this.userAcceptedAllWarnings = true;
-            this.saveNcDataToDb();
+            this.saveChDataToDb();
             return true;
         }
     }
@@ -486,7 +417,7 @@ class ChIdentificationController extends ComplaintHandlingController {
     handleValidationErrors(message) {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
             this.warningMessage = message;
-            angular.element('#warningMessNcIdent').modal('show');
+            angular.element('#warningMessChIdent').modal('show');
         } else {
             this.warningMessage = '';
             this.focusId = "";
@@ -502,7 +433,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 if (errors[key] == 'V' || errors[key] == 'N') {
                     this.validData = false;
                     // Have to handle FORCE_MATCHING_PART differently
-                    if (key == 'ncRcvrWoPn') {
+                    if (key == 'chRcvrWoPn') {
                         errorMsg = this.vari[0].RCVR_WO_PN_ERROR;
                         this.focusId = 'workOrder';
                     } else {
@@ -522,7 +453,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 // If there are Errors, user cannot continue.
                 this.savedDataWarningMsgs = [];
                 this.warningMessage = errorMsg;
-                angular.element('#warningMessNcIdent').modal('show');
+                angular.element('#warningMessChIdent').modal('show');
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.savedDataWarningMsgs != []) {
@@ -532,69 +463,69 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
     }
 
-    saveNcDataToDb(cleanup) {
-        if (this.domain.isNcCreating || this.domain.isNcUpdating || cleanup) {
-            if (this.ncRecord.ncPo) {
-                this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
+    saveChDataToDb(cleanup) {
+        if (this.domain.isChCreating || this.domain.isChUpdating || cleanup) {
+            if (this.chRecord.chPo) {
+                this.chRecord.chPo = (this.chRecord.chPo).toUpperCase();
             }
-            this.ncRecord.businessUnit = this.ncRecord.businessUnit ? this.ncRecord.businessUnit : this.userData.businessUnit;
-            this.ncRecord.ncType = this.ncRecord.ncType ? this.ncRecord.ncType : this.domain.getNcType().typeCode;
-            this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev ? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
+            this.chRecord.businessUnit = this.chRecord.businessUnit ? this.chRecord.businessUnit : this.userData.businessUnit;
+            this.chRecord.chType = this.chRecord.chType ? this.chRecord.chType : this.domain.getChType().chType;
+            this.chRecord.chTypeRev = this.chRecord.chTypeRev ? this.chRecord.chTypeRev : this.domain.getChType().typeRev;
 
-            let ncRecordParams = {};
-            ncRecordParams.nonconformance = angular.copy(this.ncRecord);
-            if (ncRecordParams.nonconformance.ncDateCreat) {
-                ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDate(ncRecordParams.nonconformance.ncDateCreat);
+            let chRecordParams = {};
+            chRecordParams.chRecord = angular.copy(this.chRecord);
+            if (chRecordParams.chRecord.chDateCreat) {
+                chRecordParams.chRecord.chDateCreat = this.dateToFrmtDate(chRecordParams.chRecord.chDateCreat);
             } else {
-                ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
+                chRecordParams.chRecord.chDateCreat = $('#chDateCreat').val() ? $('#chDateCreat').val() : null;
             }
-            if (ncRecordParams.nonconformance.dueDate) {
-                ncRecordParams.nonconformance.dueDate = this.dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
+            if (chRecordParams.chRecord.chDateAware) {
+                chRecordParams.chRecord.chDateAware = this.dateToFrmtDate(chRecordParams.chRecord.chDateAware);
             } else {
-                ncRecordParams.nonconformance.dueDate = $('#dueDate').val() ? $('#dueDate').val() : null;
+                chRecordParams.chRecord.chDateAware = $('#chDateAware').val() ? $('#chDateAware').val() : null;
             }
 
-            ncRecordParams.loginId = this.userData.loginId;
-            ncRecordParams.businessUnit = this.userData.businessUnit;
-            ncRecordParams.isNcCreating = this.domain.isNcCreating;
-            ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
-            ncRecordParams.paDateCheckedStatus = this.paDateCheckedStatus;
-            ncRecordParams.isPaCommentsUpdating = this.isPaCommentsUpdating;
-            if (ncRecordParams.isPaCommentsUpdating) {
-                ncRecordParams.paComments = this.paUpdatedComments;
+            chRecordParams.loginId = this.userData.loginId;
+            chRecordParams.businessUnit = this.userData.businessUnit;
+            chRecordParams.isChCreating = this.domain.isChCreating;
+            chRecordParams.isChUpdating = this.domain.isChUpdating;
+            chRecordParams.paDateCheckedStatus = this.paDateCheckedStatus;
+            chRecordParams.isPaCommentsUpdating = this.isPaCommentsUpdating;
+            if (chRecordParams.isPaCommentsUpdating) {
+                chRecordParams.paComments = this.paUpdatedComments;
             }
-            ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
-            if (this.domain.isNcCreating) {
-                ncRecordParams.isSerialized = false;
+            chRecordParams.chsn = this.chRecord.chsn ? this.chRecord.chsn : 0;
+            if (this.domain.isChCreating) {
+                chRecordParams.isSerialized = false;
                 if (this.isTraceBySerial == true || this.isTraceBySerial == 'T') {
-                    ncRecordParams.isSerialized = true;
+                    chRecordParams.isSerialized = true;
                 }
-                ncRecordParams.isLotControlled = false;
+                chRecordParams.isLotControlled = false;
                 if (this.isTraceByLotDateHeat == true || this.isTraceByLotDateHeat == 'T') {
-                    ncRecordParams.isLotControlled = true;
+                    chRecordParams.isLotControlled = true;
                 }
             }
-            ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
-            ncRecordParams.serialMaster = this.serialMasterList;
+            chRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
+            chRecordParams.serialMaster = this.serialMasterList;
 
             if (cleanup) {
-                if (!ncRecordParams.isNcCreating) {
-                    super.saveAndCleanup(ncRecordParams, cleanup);
+                if (!chRecordParams.isChCreating) {
+                    super.saveAndCleanup(chRecordParams, cleanup);
                 }
             } else {
-                this.chIdentificationService.saveChIdentification(ncRecordParams)
+                this.chIdentificationService.saveChIdentification(chRecordParams)
                     .then(data => {
                         $log.info('Received: ', data);
                         let message = data.message;
                         if (message) {
                             this.handleValidationErrors(message);
                         } else {
-                            this.getNcRecordInfo(data).then(() => {
-                                //Can not save cutom element data without NCSN
+                            this.getChRecordInfo(data).then(() => {
+                                //Can not save cutom element data without CHSN
                                 this.saveCustomElementsData();
-                                super.ncDataWasSaved();
-                                if (this.domain.isShopFloorNc) {
-                                    this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                                super.chDataWasSaved();
+                                if (this.domain.isShopFloorCh) {
+                                    this.$scope.$emit('UPDATE_STEP_CH_STATUS');
                                 }
                             });
                         }
@@ -603,52 +534,52 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
     }
 
-    getNcRecordInfo(data) {
+    getChRecordInfo(data) {
         let reqParams = {
-            "ncnumber": data && data.nonconformance ? data.nonconformance.ncnumber : this.ncRecord.ncnumber,
+            "chnumber": data && data.chRecord ? data.chRecord.chnumber : this.chRecord.chnumber,
             "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
-            "ncsn": data && data.nonconformance ? data.nonconformance.ncsn : this.ncRecord.ncsn,
-            "siteCode": this.ncRecord.siteCode,
-            "supplierNumber": this.ncRecord.ncSupplier,
+            "chsn": data && data.chRecord ? data.chRecord.chsn : this.chRecord.chsn,
+            "siteCode": this.chRecord.siteCode,
+            "supplierNumber": this.chRecord.chSupplier,
             "securityGroups": this.userData.securityGroups
         };
 
-        return this.chIdentificationService.getNcRecord(reqParams)
-            .then(ncData => {
-                $log.info("getNcRecord: ", ncData);
-                if (ncData.message) {
-                    this.warningMessage = ncData.message;
-                    angular.element('#warningMessNcIdent').modal('show');
+        return this.chIdentificationService.getChRecord(reqParams)
+            .then(chData => {
+                $log.info("getChRecord: ", chData);
+                if (chData.message) {
+                    this.warningMessage = chData.message;
+                    angular.element('#warningMessChIdent').modal('show');
                 } else {
                     let self = this;
                     self.dataLoading = true;
-                    if (this.ncRecord.ncsn) {
-                        this.domain.setNcData(ncData);
-                        this.ncRecord = ncData.ncRecord;
-                        this.updateWithNcRecord(this.ncRecord);
+                    if (this.chRecord.chsn) {
+                        this.domain.setChData(chData);
+                        this.chRecord = chData.chRecord;
+                        this.updateWithChRecord(this.chRecord);
                         this.formatDate();
                     } else {
-                        this.domain.setNcData(ncData);
-                        this.ncRecord = ncData.ncRecord;
-                        this.addNewNcRecord(this.ncRecord);
+                        this.domain.setChData(chData);
+                        this.chRecord = chData.chRecord;
+                        this.addNewChRecord(this.chRecord);
                         this.formatDate();
                     }
                     this.setAccess();
                     this.enableDisableFields();
-                    this.disableNcQtyFldIfSerialized();
+                    this.disableChQtyFldIfSerialized();
 
-                    if (this.isNcUpdating) {
+                    if (this.isChUpdating) {
                         this.updateViews();
-                        this.domain.isNcUpdating = false;
-                        this.isNcUpdating = false;
-                        this.isNcCreating = false;
+                        this.domain.isChUpdating = false;
+                        this.isChUpdating = false;
+                        this.isChCreating = false;
                         this.paDateCheckedStatus = null;
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;
                     } else {
-                        this.domain.setNcType({});
-                        super.navigateToPage('ncdiscrepancy');
+                        this.domain.setChType({});
+                        super.navigateToPage('chdiscrepancy');
                     }
                     if (this.userData.restrictSupplier) {
                         this.getDefaultContacts();
@@ -663,25 +594,25 @@ class ChIdentificationController extends ComplaintHandlingController {
     }
 
     cancelData() {
-        this.ncRecord = this.ncData.ncRecord = angular.copy(this.ncRecordOrig);
-        this.domain.isNcUpdating = false;
-        this.domain.isNcCreating = false;
+        this.chRecord = this.chData.chRecord = angular.copy(this.chRecordOrig);
+        this.domain.isChUpdating = false;
+        this.domain.isChCreating = false;
         this.updateViews();
-        // this.$state.go('app.nonconformance.nclist');
-        super.navigateToPage('nclist');
+        // this.$state.go('app.nonconformance.chlist');
+        super.navigateToPage('chlist');
     }
 
     getDefaultContacts() {
         let params = {
-            "supplier": this.ncRecord.ncSupplier,
-            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
-            "businessUnit": this.ncRecord.businessUnit
+            "supplier": this.chRecord.chSupplier,
+            "siteCode": this.isNullOrEmpty(this.chRecord.siteCode) ? 'N/A' : this.chRecord.siteCode,
+            "businessUnit": this.chRecord.businessUnit
         };
 
         this.dataService.getSupplierDefaultContacts(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                angular.element('#warningMessNcIdent').modal('show');
+                angular.element('#warningMessChIdent').modal('show');
             } else {
                 if (data.data.contactList.length > 0) {
                     this.defaultContacts[0] = data.data.contactList[0];
@@ -696,30 +627,30 @@ class ChIdentificationController extends ComplaintHandlingController {
     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.setIsStatusViewOnly(true);
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
+        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
-        if (this.ncData.message) {
-            this.warningMessage = this.ncData.message;
-            angular.element('#warningMessNcIdent').modal('show');
+        if (this.chData.message) {
+            this.warningMessage = this.chData.message;
+            angular.element('#warningMessChIdent').modal('show');
         }
     }
 
     setIsStatusViewOnly(disabled) {
         this.isStatusViewOnly = disabled;
         if (this.isStatusViewOnly) {
-            if (this.ncRecord && this.ncRecord.ncsn > 0) {
-                super.unlockNc(this.ncRecord.ncsn);
+            if (this.chRecord && this.chRecord.chsn > 0) {
+                super.unlockCh(this.chRecord.chsn);
             }
         }
     }
 
     getIsStatusViewOnly() {
-        return this.isStatusViewOnly || super.objectIsEmpty(this.ncRecord);
+        return this.isStatusViewOnly || super.objectIsEmpty(this.chRecord);
     }
 
     doFocus() {
         if (this.focusId) { //set focus for validation.
-            if (this.focusId == 'ncRcvrWoPn') {
+            if (this.focusId == 'chRcvrWoPn') {
                 this.focusId = 'workOrder';
             }
 
@@ -733,12 +664,12 @@ class ChIdentificationController extends ComplaintHandlingController {
 
         if (element.isRequired &&
             ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
-                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.ncRecord[element.id])) ||
+                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.chRecord[element.id])) ||
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
                     (
-                        ((element.minimum == null || element.minimum == undefined) && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] <= 0)) ||
-                        (typeof element.minimum === 'number' && this.ncRecord[element.bindValue] < element.minimum)
+                        ((element.minimum == null || element.minimum == undefined) && (this.chRecord[element.bindValue] == undefined || this.chRecord[element.bindValue] <= 0)) ||
+                        (typeof element.minimum === 'number' && this.chRecord[element.bindValue] < element.minimum)
                     )))) {
 
             this.lookUpUIElementById[element.id].drawRedBorder = true;
@@ -770,28 +701,28 @@ class ChIdentificationController extends ComplaintHandlingController {
             self.isElementValid(element);
         });
 
-        self.partView.forEach(function (element) {
+        self.reportedByView.forEach(function (element) {
             self.isElementValid(element);
         });
 
-        self.standardView.forEach(function (element) {
+        self.customerIdentificationView.forEach(function (element) {
             self.isElementValid(element);
         });
 
         if (!this.validData) {
-            angular.element('#warningMessNcIdent').modal('show');
+            angular.element('#warningMessChIdent').modal('show');
             return false;
         }
 
-        if (this.ncRecord.ncQtyNc > this.ncRecord.ncLotQty) {
-            this.lookUpUIElementById.ncQtyNc.drawRedBorder = true;
-            this.lookUpUIElementById.ncLotQty.drawRedBorder = true;
-            this.warningMessage = this.vari[0].NC_QTY_GREATER_THAN_LOT_QTY;
-            this.focusId = 'ncQtyNc';
-            angular.element('#warningMessNcIdent').modal('show');
+        if (this.chRecord.chQtyCh > this.chRecord.chLotQty) {
+            this.lookUpUIElementById.chQtyCh.drawRedBorder = true;
+            this.lookUpUIElementById.chLotQty.drawRedBorder = true;
+            this.warningMessage = this.vari[0].CH_QTY_GREATER_THAN_LOT_QTY;
+            this.focusId = 'chQtyCh';
+            angular.element('#warningMessChIdent').modal('show');
             return false;
         } else {
-            this.lookUpUIElementById.ncQtyNc.drawRedBorder = false;
+            this.lookUpUIElementById.chQtyCh.drawRedBorder = false;
         }
 
         return true;
@@ -807,189 +738,132 @@ class ChIdentificationController extends ComplaintHandlingController {
     }
 
     popUpTracebilityModal() {
-        if (this.ncRecord.workOrder) {
-            let foundSerial = false;
-            let params = {
-                workOrder: this.ncRecord.workOrder,
-                businessUnit: this.userData.businessUnit
-            };
-            this.workOrderSerials = [];
-            let self = this;
-            this.chIdentificationService.getWoSerialNumbers(params).then(data => {
-                $log.info("getWoSerialNumbers: ", data);
-                if (data.message) {
-                    self.warningMessage = self.getVariMessage(data.message);
-                    angular.element('#warningMessNcIdent').modal('show');
-                } else {
-                    for (let entry of data.snTransCurrList) {
-                        let serialNumObj = {
-                            "serialNumber": entry.serialnum
-                        };
-                        self.workOrderSerials.push(serialNumObj);
-                        foundSerial = true;
-                    }
-                    console.log(`SERIALS: ${JSON.stringify(self.workOrderSerials)}`);
-                    if (foundSerial) {
-                        self.isTraceBySerial = true;
-                        self.isTraceByLotDateHeat = false;
-                        self.isTraceByNone = false;
-                        if (self.ncType.promptForTraceability == 'T') {
-                            angular.element('#tracebility').modal('show');
-                        } else {
-                            self.clickOkOnTraceModal();
-                        }
-                    } else if (self.ncRecord.ncPn) {
-                        // check trace by on item master
-                        let p1 = {
-                            "partNumber": self.ncRecord.ncPn,
-                            "businessUnit": self.userData.businessUnit
-                        }
-                        self.chIdentificationService.getItemMaster(p1).then(data1 => {
-                            $log.info("getItemMaster: ", data1);
-                            if (data1.message) {
-                                self.warningMessage = self.getVariMessage(data1.message);
-                                angular.element('#warningMessNcIdent').modal('show');
-                            } else {
-                                let part = data1.itemMaster;
-                                if (part) {
-                                    self.setTraceableByPart(self, part);
-                                } else {
-                                    self.isTraceBySerial = false;
-                                    self.isTraceByLotDateHeat = false;
-                                    if (self.isTraceByLotDateHeatDisabled) {
-                                        self.isTraceByLotDateHeat = true;
-                                        self.isTraceByNone = false;
-                                    }
-                                    if (self.isTraceBySerialDisabled) {
-                                        self.isTraceBySerial = true;
-                                        self.isTraceByNone = false;
-                                    }
-                                }
-                                if (self.ncType.promptForTraceability == 'T') {
-                                    angular.element('#tracebility').modal('show');
-                                } else {
-                                    self.clickOkOnTraceModal();
-                                }
-                            }
-                        });
-                    } else {
-                        self.isTraceBySerial = false;
-                        self.isTraceByLotDateHeat = false;
-                        if (self.isTraceByLotDateHeatDisabled) {
-                            self.isTraceByLotDateHeat = true;
-                            self.isTraceByNone = false;
-                        }
-                        if (self.isTraceBySerialDisabled) {
-                            self.isTraceBySerial = true;
-                            self.isTraceByNone = false;
-                        }
-                        if (self.ncType.promptForTraceability == 'T') {
-                            angular.element('#tracebility').modal('show');
-                        } else {
-                            self.clickOkOnTraceModal();
-                        }
-                    }
+        // if (this.chRecord.workOrder) {
+        //     let foundSerial = false;
+        //     let params = {
+        //         workOrder: this.chRecord.workOrder,
+        //         businessUnit: this.userData.businessUnit
+        //     };
+        //     this.workOrderSerials = [];
+        //     let self = this;
+        //     this.chIdentificationService.getWoSerialNumbers(params).then(data => {
+        //         $log.info("getWoSerialNumbers: ", data);
+        //         if (data.message) {
+        //             self.warningMessage = self.getVariMessage(data.message);
+        //             angular.element('#warningMessChIdent').modal('show');
+        //         } else {
+        //             for (let entry of data.snTransCurrList) {
+        //                 let serialNumObj = {
+        //                     "serialNumber": entry.serialnum
+        //                 };
+        //                 self.workOrderSerials.push(serialNumObj);
+        //                 foundSerial = true;
+        //             }
+        //             console.log(`SERIALS: ${JSON.stringify(self.workOrderSerials)}`);
+        //             if (foundSerial) {
+        //                 self.isTraceBySerial = true;
+        //                 self.isTraceByLotDateHeat = false;
+        //                 self.isTraceByNone = false;
+        //                 //TODO - Rework
+        //                 // if (self.chType.promptForTraceability == 'T') {
+        //                     angular.element('#tracebility').modal('show');
+        //                 // } else {
+        //                 //     self.clickOkOnTraceModal();
+        //                 // }
+        //             } else if (self.chRecord.chPn) {
+        //                 // check trace by on item master
+        //                 let p1 = {
+        //                     "partNumber": self.chRecord.chPn,
+        //                     "businessUnit": self.userData.businessUnit
+        //                 }
+        //                 self.chIdentificationService.getItemMaster(p1).then(data1 => {
+        //                     $log.info("getItemMaster: ", data1);
+        //                     if (data1.message) {
+        //                         self.warningMessage = self.getVariMessage(data1.message);
+        //                         angular.element('#warningMessChIdent').modal('show');
+        //                     } else {
+        //                         let part = data1.itemMaster;
+        //                         if (part) {
+        //                             self.setTraceableByPart(self, part);
+        //                         } else {
+        //                             self.isTraceBySerial = false;
+        //                             self.isTraceByLotDateHeat = false;
+        //                             if (self.isTraceByLotDateHeatDisabled) {
+        //                                 self.isTraceByLotDateHeat = true;
+        //                                 self.isTraceByNone = false;
+        //                             }
+        //                             if (self.isTraceBySerialDisabled) {
+        //                                 self.isTraceBySerial = true;
+        //                                 self.isTraceByNone = false;
+        //                             }
+        //                         }
+        //                         if (self.chType.promptForTraceability == 'T') {
+        //                             angular.element('#tracebility').modal('show');
+        //                         } else {
+        //                             self.clickOkOnTraceModal();
+        //                         }
+        //                     }
+        //                 });
+        //             } else {
+        //                 self.isTraceBySerial = false;
+        //                 self.isTraceByLotDateHeat = false;
+        //                 if (self.isTraceByLotDateHeatDisabled) {
+        //                     self.isTraceByLotDateHeat = true;
+        //                     self.isTraceByNone = false;
+        //                 }
+        //                 if (self.isTraceBySerialDisabled) {
+        //                     self.isTraceBySerial = true;
+        //                     self.isTraceByNone = false;
+        //                 }
+        //                 if (self.chType.promptForTraceability == 'T') {
+        //                     angular.element('#tracebility').modal('show');
+        //                 } else {
+        //                     self.clickOkOnTraceModal();
+        //                 }
+        //             }
 
-                }
-            });
-        } else {
+        //         }
+        //     });
+        // } else {
             this.isTraceBySerial = false;
-            this.isTraceByLotDateHeat = false;
-            if (this.isTraceByLotDateHeatDisabled) {
-                this.isTraceByLotDateHeat = true;
-                this.isTraceByNone = false;
-            }
-            if (this.isTraceBySerialDisabled) {
-                this.isTraceBySerial = true;
-                this.isTraceByNone = false;
-            }
-            if (this.ncType.promptForTraceability == 'T') {
+            // this.isTraceByLotDateHeat = false;
+            // if (this.isTraceByLotDateHeatDisabled) {
+            //     this.isTraceByLotDateHeat = true;
+            //     this.isTraceByNone = false;
+            // }
+            // if (this.isTraceBySerialDisabled) {
+            //     this.isTraceBySerial = true;
+            //     this.isTraceByNone = false;
+            // }
+            // if (this.chType.promptForTraceability == 'T') {
                 angular.element('#tracebility').modal('show');
-            } else {
-                this.clickOkOnTraceModal();
-            }
-        }
+            // } else {
+            //     this.clickOkOnTraceModal();
+            // }
+        // }
 
     }
 
-    assignSerial() {
-        this.assigned = [];
-        this.unassigned = [];
-        for (let i = 0; i < this.workOrderSerials.length; i++) {
-            let obj = this.workOrderSerials[i];
-            this.unassigned.push(obj.serialNumber);
+    clickOkOnTraceModal() {
+        // this.isTraceBySerial = isSerialized? isSerialized : false;
+        this.setDomainTracebility();
+        if (this.isTraceBySerial) {
+            this.createSerial();
+        } else {
+            this.saveChDataToDb();
         }
-        let minLeft = 0;
-        let minRight = this.ncRecord.ncQtyNc;
-        let lrparams = {
-            "title": this.vari[0].Allocated_SN_FROM_WO,
-            "itemOneTitle": this.vari[0].PART_NUMBER,
-            "itemOne": this.ncRecord.ncPn,
-            "itemTwoTitle": this.vari[0].WORK_ORDER,
-            "itemTwo": this.ncRecord.workOrder,
-            "leftTitle": this.vari[0].UNASSIGNED,
-            "leftItems": this.unassigned,
-            "rightTitle": this.vari[0].ASSIGNED,
-            "rightItems": this.assigned,
-            "minLeft": minLeft,
-            "minRight": minRight
-        };
-        openTwoPaneForm(this, lrparams);
-        angular.element("#twoPaneForm").modal("show");
     }
 
     createSerial() {
         //Modal for Serial Number generation
         this.disOkRemoveSerialBtn = true;
         angular.element('#traceBySerial').modal('show');
-        this.ncPn = this.ncRecord.ncPn;
+        this.chPn = this.chRecord.chPn;
         this.loadTraceBySerialGrid();
     }
 
-    clickOkOnTraceModal() {
-        this.setDomainTracebility();
-        if (this.isTraceBySerial == true && this.isTraceByLotDateHeat == false) {
-            if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
-                this.assignSerial();
-            } else {
-                this.createSerial();
-            }
-        } else if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == true) {
-            //Modal for Heat,Lot and Date Code
-            angular.element('#traceByLot').modal('show');
-            this.loadTraceByLotGrid();
-        } else if (this.isTraceBySerial == true && this.isTraceByLotDateHeat == true) {
-            //Modal for both
-            this.ncPn = this.ncRecord.ncPn;
-            if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
-                this.assignSerial();
-            } else {
-                this.createSerial();
-            }
-        } else if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == false) {
-            this.saveNcDataToDb();
-        }
-    }
-
     setDomainTracebility() {
-        this.domain.setIsNcSerialized(this.isTraceBySerial);
-        this.domain.setIsNcLotControlled(this.isTraceByLotDateHeat);
-        this.domain.setIsNcNonTraceble(this.isTraceByNone);
-    }
-
-    traceByLotOk() {
-        let dataGrid = getGridInstance(this.traceByLotGridContainer);
-        let self = this;
-        $log.info('traceByLotOk');
-        dataGrid.saveEditData().then(function () {
-            if (self.validateTraceByLot()) {
-                if (self.traceByLotGridData && self.traceByLotGridData.length > 0) {
-                    angular.element('#traceByLot').modal('hide');
-                    self.populateNcSerialMaster(self.traceByLotGridData);
-                    self.saveNcDataToDb();
-                }
-            }
-        });
+        this.domain.setIsChSerialized(this.isTraceBySerial);
     }
 
     traceBySerialOk() {
@@ -1001,33 +875,16 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
     }
 
-    twoPaneDone() {
-        $log.info("twoPaneDone");
-        if (this.assigned.length > this.ncRecord.ncLotQty) {
-            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
-            angular.element('#warningMessForSerial').modal('show');
-        } else {
-            this.traceBySerialGridData = [];
-            for (let i = 0; i < this.assigned.length; i++) {
-                let obj = {
-                    "serialNumber": this.assigned[i]
-                }
-                this.traceBySerialGridData.push(obj);
-            }
-            this.processNextFromSerialModel();
-        }
-    }
-
     processNextFromSerialModel() {
-        this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
-        if (this.isTraceByLotDateHeat) {
-            angular.element('#traceBySerial').modal('hide');
-            angular.element('#traceByLot').modal('show');
-            this.loadTraceByLotGrid();
-        } else {
-            this.populateNcSerialMaster(this.traceBySerialGridData);
-            this.saveNcDataToDb();
-        }
+        this.chRecord.chQtyCh = this.traceBySerialGridData.length;
+        // if (this.isTraceByLotDateHeat) {
+        //     angular.element('#traceBySerial').modal('hide');
+        //     angular.element('#traceByLot').modal('show');
+        //     this.loadTraceByLotGrid();
+        // } else {
+            this.populateChSerialMaster(this.traceBySerialGridData);
+            this.saveChDataToDb();
+        // }
     }
 
     traceBySerialClick() {
@@ -1037,25 +894,13 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
     }
 
-    traceByLotClick() {
-        this.isTraceByNone = false;
-        if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == false) {
-            this.isTraceByNone = true;
-        }
-    }
-
-    noTrace() {
-        this.isTraceBySerial = false;
-        this.isTraceByLotDateHeat = false;
-    }
-
     generateSerialNums() {
         let serialsList = this.traceBySerialGridData;
         let params = {
             "serialPattern": this.serialPattern,
             "startingSerial": this.startSerialNum,
             "endingSerial": this.endSerialNum,
-            "quantity": this.ncRecord.ncLotQty
+            "quantity": this.chRecord.chLotQty
         };
 
         this.dataService.getSerialNumberRange(params).then(data => {
@@ -1116,66 +961,23 @@ class ChIdentificationController extends ComplaintHandlingController {
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
             this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
-            angular.element('#warningMessNcIdent').modal('show');
+            angular.element('#warningMessChIdent').modal('show');
         }
     }
 
     validateTraceBySerial() {
-        if (this.traceBySerialGridData.length < this.ncRecord.ncLotQty) {
+        if (this.traceBySerialGridData.length < this.chRecord.chLotQty) {
             this.warningMessForSerial = this.vari[0].SERIAL_NUMS_LESS_THAN_LOT;
             angular.element('#traceBySerial').modal('hide');
             angular.element('#warningMessForSerial').modal('show');
             return false;
-        } else if (this.traceBySerialGridData.length > this.ncRecord.ncLotQty) {
+        } else if (this.traceBySerialGridData.length > this.chRecord.chLotQty) {
             this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
             angular.element('#traceBySerial').modal('hide');
             angular.element('#warningMessForSerial').modal('show');
             return false;
         }
         return true;
-    }
-
-    validateTraceByLot() {
-        if (this.traceByLotGridData.length > 0) {
-            let quantity = 0;
-            for (let i = 0; i < this.traceByLotGridData.length; i++) {
-                quantity = quantity + this.traceByLotGridData[i].quantity;
-            }
-            if (quantity > this.ncRecord.ncQtyNc) {
-                this.warningMessForLot = this.vari[0].SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC;
-                angular.element('#traceByLot').modal('hide');
-                angular.element('#warningMessForLot').modal('show');
-                return false;
-            }
-            if (this.partInfo.isValid) {
-                for (let i = 0; i < this.traceByLotGridData.length; i++) {
-                    if (this.partInfo.traceByLotCode == 'T' && !this.traceByLotGridData[i].lotCode) {
-                        this.warningMessForLot = this.vari[0].LOT_CODE_BLANK_WARN;
-                        angular.element('#traceByLot').modal('hide');
-                        angular.element('#warningMessForLot').modal('show');
-                        return false;
-                    }
-                    if (this.partInfo.traceByHeatCode == 'T' && !this.traceByLotGridData[i].heatCode) {
-                        this.warningMessForLot = this.vari[0].HEAT_CODE_BLANK_WARN;
-                        angular.element('#traceByLot').modal('hide');
-                        angular.element('#warningMessForLot').modal('show');
-                        return false;
-                    }
-                    if (this.partInfo.traceByDateCode == 'T' && !this.traceByLotGridData[i].dateCode) {
-                        this.warningMessForLot = this.vari[0].DATE_CODE_BLANK_WARN;
-                        angular.element('#traceByLot').modal('hide');
-                        angular.element('#warningMessForLot').modal('show');
-                        return false;
-                    }
-                }
-            }
-            return true;
-        } else {
-            this.warningMessForLot = this.vari[0].REQUIRE_LOT_TRACEABILITY;
-            angular.element('#traceByLot').modal('hide');
-            angular.element('#warningMessForLot').modal('show');
-            return false;
-        }
     }
 
     warningMessForLotClickOk() {
@@ -1189,10 +991,10 @@ class ChIdentificationController extends ComplaintHandlingController {
     }
 
     warningMessForSerialClickOk() {
-        if (this.traceBySerialGridData.length > this.ncRecord.ncLotQty) {
+        if (this.traceBySerialGridData.length > this.chRecord.chLotQty) {
             angular.element('#warningMessForSerial').modal('hide');
             angular.element('#traceBySerial').modal('show');
-        } else if (this.traceBySerialGridData.length < this.ncRecord.ncLotQty) {
+        } else if (this.traceBySerialGridData.length < this.chRecord.chLotQty) {
             angular.element('#warningMessForSerial').modal('hide');
             if (this.traceBySerialGridData.length == 0) {
                 this.warningMessForSerialRequired = this.vari[0].SERIAL_REQUIRED;
@@ -1217,8 +1019,8 @@ class ChIdentificationController extends ComplaintHandlingController {
             let params = {
                 "loginId": this.userData.loginId,
                 "screenName": this.name,
-                "typeCode": this.ncType.typeCode,
-                "typeRev": this.ncType.typeRev,
+                "typeCode": this.chType.chType,
+                "typeRev": this.chType.typeRev,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -1226,78 +1028,79 @@ class ChIdentificationController extends ComplaintHandlingController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView]);
+                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.customerIdentificationView, uiLayoutObj.reportedByView, uiLayoutObj.adminDrawerView]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.quantityView) {
                             this.quantityView = this.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements);
                         }
-                        if (uiLayoutObj.standardView) {
-                            this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
+                        if (uiLayoutObj.customerIdentificationView) {
+                            this.customerIdentificationView = this.mergeUiLayout(uiLayoutObj.customerIdentificationView, this.customerIdentificationView, allSavedElements, allDefaultElements);
                         }
-                        if (uiLayoutObj.partView) {
-                            this.partView = this.mergeUiLayout(uiLayoutObj.partView, this.partView, allSavedElements, allDefaultElements);
+                        if (uiLayoutObj.reportedByView) {
+                            this.reportedByView = this.mergeUiLayout(uiLayoutObj.reportedByView, this.reportedByView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.NCDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
+                            this.CHDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.CHDrawerView, allSavedElements, allDefaultElements);
                         }
                     }
                 } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.ncType.typeCode);
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.chType.chType);
                     if (result && result.message) {
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView);
-                let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
+                this.assignViewDataSources(this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView);
+                let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
                 this.enableDisableFields();
-                if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                if (this.chRecord && this.chRecord.chsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
-                        super.lockNc(this.ncRecord.ncsn);
+                        super.lockCh(this.chRecord.chsn);
                     }
                 }
-                if (this.isFromNcUIConfig) {
-                    this.uiConfigSetup(); //Only for NcType maintenance
+                if (this.isFromChUIConfig) {
+                    this.uiConfigSetup(); //Only for ChType maintenance
                 }
-                this.loadCustomElementsData();
+                //TODO - Implement custom element data
+                // this.loadCustomElementsData();
                 this.updateViews();
             });
         });
     }
 
     setAccess() {
-        if (this.isFromNcUIConfig) {
+        if (this.isFromChUIConfig) {
             this.setIsStatusViewOnly(true);
         } else {
-            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && (this.domain.isNcCreating || !this.ncData.recordAlreadyLocked));
+            let userCanEdit = (this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && (this.domain.isChCreating || !this.chData.recordAlreadyLocked));
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
-                this.canEditThisStatus = (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD");
+                this.canEditThisStatus = (this.chRecord.chStatus == "NEW" || this.chRecord.chStatus == "WC");
                 if (!this.canEditThisStatus) {
-                    switch (this.ncRecord.ncStatus) {
+                    switch (this.chRecord.chStatus) {
                         case "VD":
                             this.canEditWithoutReverse = false;
                             break;
                         case "CLS":
-                            this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRevCls == 'T') ? true : false;
+                            this.canEditWithoutReverse = (this.chPwAdmin.alwEditWoRevCls == 'T') ? true : false;
                             break;
                         default:
-                            this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRev == 'T') ? true : false;
+                            this.canEditWithoutReverse = (this.chPwAdmin.alwEditWoRev == 'T') ? true : false;
                     }
                 }
             }
-            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))) {
+            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.chRecord.chWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH))) {
                 this.setScreenViewOnly();
             }
         }
     }
 
-    /** Set element state based on NC type */
+    /** Set element state based on CH type */
     setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
         if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
             this.lookUpUIElementById[element].isReadOnly = true;
@@ -1313,8 +1116,8 @@ class ChIdentificationController extends ComplaintHandlingController {
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.NCDrawerView.length; i++) {
-                let hiddenElement = this.NCDrawerView[i];
+            for (let i = 0; i < this.CHDrawerView.length; i++) {
+                let hiddenElement = this.CHDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -1328,294 +1131,94 @@ class ChIdentificationController extends ComplaintHandlingController {
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
                 this.quantityView = this.quantityView.filter(function (el) { return el.id != element; });
-                this.standardView = this.standardView.filter(function (el) { return el.id != element; });
-                this.partView = this.partView.filter(function (el) { return el.id != element; });
-                this.NCDrawerView.push(elmentToMove);
+                this.customerIdentificationView = this.customerIdentificationView.filter(function (el) { return el.id != element; });
+                this.reportedByView = this.reportedByView.filter(function (el) { return el.id != element; });
+                this.CHDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
         }
     }
 
     enableDisableFields() {
-        let lotQtyReadonly = (this.ncType.lockNcLotQty == 'T' && !this.domain.isNcCreating) || (this.ncType.lockNcLotQty == 'T' && this.isFromNcUIConfig) ? 'T' : 'F';
-
-        this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
-        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F");
-        this.setElementState("customerNumber", this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F");
-        this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F");
-        this.setElementState("dmDocRev", "T", "O", "F");
-        this.setElementState("fracasIdentifier", "F", this.ncType.validateFracasIdentifier, "F");
-        this.setElementState("manufacturer", this.ncType.lockMfgFld, this.ncType.mfgValidate, "F");
-        this.setElementState("mfgPartNumber", "F", this.ncType.manPartNumValidate, "F");
-        this.setElementState("mslLevel", "T", this.ncType.mslLevelValidate, "F");
-        this.setElementState("ncBuyer", this.ncType.lockBuyerFld, this.ncType.buyerValidate, "F");
-        this.setElementState("ncContract", this.ncType.lockContractFld, this.ncType.contractValidate, "F");
-        this.setElementState("ncDateCreat", this.ncType.lockDateCreFld, "O", "F");
-        this.setElementState("ncDocumentPriority", this.ncPwAdmin.allowMaintainPriority == "T" ? 'F' : 'T', "O", "F");
-        this.setElementState("ncDrawNum", "F", this.ncType.drawingNumValidate, this.ncType.forceDrawingNum, "F");
-        this.setElementState("ncDrawRev", "F", this.ncType.drawingRevValidate, this.ncType.forceDrawingRev, "F");
-        this.setElementState("ncEndItemSn", "F", this.ncType.enditemSnValidate, "F");
-        this.setElementState("ncFactoryCode", "F", this.ncType.factryCdValidate, "F", this.ncType.editFactoryWoReverse);
-        this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F", this.ncType.editLocationCodeWoReverse);
-        this.setElementState("ncLotQty", lotQtyReadonly, "O", lotQtyReadonly == 'T' ? 'F' : 'T');
-        this.setElementState("ncPartCriticality", this.ncType.lockPartCriticality, this.ncType.partCriticalityValidate, "F");
-        this.setElementState("ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F", this.ncType.editNcPriorityWoReverse);
-        this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F", this.ncType.editProgramCodeWoReverse);
-        this.setElementState("ncProject", this.ncType.lockProjectFld, this.ncType.projectValidate, "F");
-        this.setElementState("ncQtyInsp", "F", "O", this.ncType.forceInspectQty);
-        this.setElementState("ncQtyNc", "F", "O", "T");
-        this.setElementState("ncRecNum", "F", this.ncType.rNmbrValidate, "F");
-        this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
-        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary);
-        this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.ncType.editSupplierWoReverse);
-        this.setElementState("ncSupPn", "F", this.domain.isNcCreating && !this.isFromNcUIConfig ? "D" : this.ncType.supplierPartValidate, "F");
-        this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
-        this.setElementState("partFamily", "F", this.ncType.partFamilyValidate, "F");
-        this.setElementState("planner", this.ncType.lockPlannerFld, this.ncType.plannerValidate, "F");
-        this.setElementState("processCode", this.ncType.lockProcessFld, this.ncType.processValidate, "F", this.ncType.editProcessCodeWoReverse);
-        this.setElementState("productGroup", "F", this.ncType.productGroupValidate, "F");
-        this.setElementState("productSubgroup", "F", this.ncType.productSubGroupValidate, "F");
-        this.setElementState("salesOrderLineNumber", "F", this.ncType.salesOrdLineNumValidate, "F");
-        this.setElementState("salesOrderNumber", "F", this.ncType.salesOrdNumValidate, "F");
-        this.setElementState("stepOrder", "F", this.ncType.stepOrderValidate, this.ncType.requireStepOrder);
-        this.setElementState("stepOrderSub", "F", this.ncType.stepOrderSubValidate, this.ncType.requireStepOrderSub);
-        this.setElementState("unitOfMeasure", "T", this.ncType.unitOfMeasureValidate, "F");
-        this.setElementState("workCenter", this.ncType.lockWorkCntrFld, this.ncType.wcValidate, "F");
-        this.setElementState("workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F");
-        this.lookUpUIElementById.ncRecNum.isAddButtonEnable = this.ncType.allowMultipleReceivers == "T" ? true : false;
-        if (this.lookUpUIElementById.ncRecNum.isAddButtonEnable) {
-            if (!this.ncRecord || (this.ncRecord && (this.ncTypeCcaToCls == "T" || this.ncRecord.ncStatus == "CLS" || this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))) {
-                this.lookUpUIElementById.ncRecNum.isAddButtonEnable = false;
-            }
-        }
-
-        let canViewCost = this.userData.businessUnitObj.showPartCost == "T" || this.isFromNcUIConfig ? this.ncType.pnValidate : "D";
-        this.setElementState("ncPnCost", "T", canViewCost, "F");
-        this.setElementState("partExtendedCost", "T", canViewCost, "F");
-
-        // workOrder has extra setting for the Modal Popup of multiple Associated WO
-        this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
-        this.lookUpUIElementById.workOrder.isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating && !this.getIsStatusViewOnly() ? true : false;
-
-        //  Per discussion w/Jim on clarifying the requirements for Site Code:
-        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
-        //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
-        //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
-        //  siteCode validate is "O" (because it's not D)
-        let siteValidate = (this.ncType.siteCodeValidate == 'D' || this.userData.businessUnitObj.activateSupplierBySiteCode == 'F') ? this.ncType.siteCodeValidate : this.ncType.snValidate;
-        this.setElementState("siteCode", this.ncType.lockSiteCode, siteValidate, "F", this.ncType.editSupplierWoReverse);
-
-        // FailChain related fields use the same Validate rule
-        this.setElementState("ncFailChain", "F", this.ncType.failureChainValidate, "F");
-        this.setElementState("ncFailChainLvl", "F", this.ncType.failureChainValidate, "F");
-
-        // PO related fields use the same Validate rule
-        this.setElementState("ncPo", this.ncType.lockPoFld, this.ncType.poNumberValidate, "F");
-        this.setElementState("ncLn", this.ncType.lockPoLineFld, this.ncType.poNumberValidate, "F");
-        this.setElementState("releaseNum", this.ncType.lockPoLineFld, this.ncType.poNumberValidate, "F");
-
-        // Part number related fields use the same Validate rule, only ncPn can be edited
-        this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
-        this.setElementState("ncPnDesc", "T", this.ncType.pnValidate, "F");
-        this.setElementState("ncPnRev", "T", this.ncType.pnValidate, this.ncType.forcePartRevision);
-        this.setElementState("ncCommodity", "T", this.ncType.pnValidate, "F");
-        this.setElementState("ncModelNumber", "T", this.ncType.pnValidate, "F");
-
-        // Tool related fields use the same Validate rule
-        this.setElementState("ncToolNum", this.ncType.lockGageCode, this.ncType.gageValidate, "F");
-        this.setElementState("gtCommRefNum", "T", this.ncType.gageValidate, "F");
-        this.disableNcQtyFldIfSerialized();
+        let lotQtyReadonly = (this.chType.lockChLotQty == 'T' && !this.domain.isChCreating) || (this.chType.lockChLotQty == 'T' && this.isFromChUIConfig) ? 'T' : 'F';
+        this.setElementState("chSummary", "F", "O", this.chType.forceChSummary);
+        this.setElementState("chQtyCh", "F", "O", this.chType.reqComplaintQuantity);           
+        this.setElementState("customerNumber", "F", this.chType.customerValidate, "F");
+        this.setElementState("customerType", "F", this.chType.customerTypeValidate, "F");
+        this.setElementState("sourceCode", "F", this.chType.sourceValidate, "F");
+        this.setElementState("fracasIdentifier", "F", this.chType.validateFracasIdentifier, "F");
+        this.setElementState("institution", "F", this.chType.institutionValidate, "F");
+        this.disableChQtyFldIfSerialized();
     }
 
-    /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
+    /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
     }
 
-    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
-    updateNcType(scope) {
+    /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
+    updateChType(scope) {
         let self = scope;
-        self.ncType.binLocationValidate = self.lookUpUIElementById.binLocationCode.validationType;
-        self.ncType.custNcNumberValidate = self.lookUpUIElementById.customerNcnumber.validationType;
-        self.ncType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
-        self.ncType.lockCustomerNumber = self.lookUpUIElementById.customerNumber.isLocked ? "T" : "F";
-        self.ncType.lockDueDate = self.lookUpUIElementById.dueDate.isLocked ? "T" : "F";
-        self.ncType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
-        self.ncType.mfgValidate = self.lookUpUIElementById.manufacturer.validationType;
-        self.ncType.lockMfgFld = self.lookUpUIElementById.manufacturer.isLocked ? "T" : "F";
-        self.ncType.manPartNumValidate = self.lookUpUIElementById.mfgPartNumber.validationType;
-        self.ncType.mslLevelValidate = self.lookUpUIElementById.mslLevel.validationType;
-        self.ncType.buyerValidate = self.lookUpUIElementById.ncBuyer.validationType;
-        self.ncType.lockBuyerFld = self.lookUpUIElementById.ncBuyer.isLocked ? "T" : "F";
-        self.ncType.contractValidate = self.lookUpUIElementById.ncContract.validationType;
-        self.ncType.lockContractFld = self.lookUpUIElementById.ncContract.isLocked ? "T" : "F";
-        self.ncType.lockDateCreFld = self.lookUpUIElementById.ncDateCreat.isLocked ? "T" : "F";
-        self.ncType.drawingNumValidate = self.lookUpUIElementById.ncDrawNum.validationType;
-        self.ncType.forceDrawingNum = self.lookUpUIElementById.ncDrawNum.forceRequired ? "T" : "F";
-        self.ncType.drawingRevValidate = self.lookUpUIElementById.ncDrawRev.validationType;
-        self.ncType.forceDrawingRev = self.lookUpUIElementById.ncDrawRev.forceRequired ? "T" : "F";
-        self.ncType.enditemSnValidate = self.lookUpUIElementById.ncEndItemSn.validationType;
-        self.ncType.factryCdValidate = self.lookUpUIElementById.ncFactoryCode.validationType;
-        self.ncType.locationValidate = self.lookUpUIElementById.ncLocation.validationType;
-        self.ncType.lockLocationFld = self.lookUpUIElementById.ncLocation.isLocked ? "T" : "F";
-        self.ncType.lockNcLotQty = self.lookUpUIElementById.ncLotQty.isLocked ? "T" : "F";
-        self.ncType.partCriticalityValidate = self.lookUpUIElementById.ncPartCriticality.validationType;
-        self.ncType.lockPartCriticality = self.lookUpUIElementById.ncPartCriticality.isLocked ? "T" : "F";
-        self.ncType.priorityValidate = self.lookUpUIElementById.ncPriority.validationType;
-        self.ncType.lockPriorityFld = self.lookUpUIElementById.ncPriority.isLocked ? "T" : "F";
-        self.ncType.programValidate = self.lookUpUIElementById.ncProgramcode.validationType;
-        self.ncType.lockProgramFld = self.lookUpUIElementById.ncProgramcode.isLocked ? "T" : "F";
-        self.ncType.projectValidate = self.lookUpUIElementById.ncProject.validationType;
-        self.ncType.lockProjectFld = self.lookUpUIElementById.ncProject.isLocked ? "T" : "F";
-        self.ncType.forceInspectQty = self.lookUpUIElementById.ncQtyInsp.forceRequired ? "T" : "F";
-        self.ncType.rNmbrValidate = self.lookUpUIElementById.ncRecNum.validationType;
-        self.ncType.refDocValidate = self.lookUpUIElementById.ncReferenceDoc.validationType;
-        self.ncType.forceReferenceDoc = self.lookUpUIElementById.ncReferenceDoc.forceRequired ? "T" : "F";
-        self.ncType.forceNcSummary = self.lookUpUIElementById.ncSummary.forceRequired ? "T" : "F";
-        self.ncType.snValidate = self.lookUpUIElementById.ncSupplier.validationType;
-        self.ncType.lockSupplierFld = self.lookUpUIElementById.ncSupplier.isLocked ? "T" : "F";
-        self.ncType.supplierPartValidate = self.lookUpUIElementById.ncSupPn.validationType;
-        self.ncType.lockOperFld = self.lookUpUIElementById.operationCode.isLocked ? "T" : "F";
-        self.ncType.operValidate = self.lookUpUIElementById.operationCode.validationType;
-        self.ncType.partFamilyValidate = self.lookUpUIElementById.partFamily.validationType;
-        self.ncType.plannerValidate = self.lookUpUIElementById.planner.validationType;
-        self.ncType.lockPlannerFld = self.lookUpUIElementById.planner.isLocked ? "T" : "F";
-        self.ncType.processValidate = self.lookUpUIElementById.processCode.validationType;
-        self.ncType.lockProcessFld = self.lookUpUIElementById.processCode.isLocked ? "T" : "F";
-        self.ncType.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
-        self.ncType.productSubGroupValidate = self.lookUpUIElementById.productSubgroup.validationType;
-        self.ncType.salesOrdLineNumValidate = self.lookUpUIElementById.salesOrderLineNumber.validationType;
-        self.ncType.salesOrdNumValidate = self.lookUpUIElementById.salesOrderNumber.validationType;
-        self.ncType.stepOrderValidate = self.lookUpUIElementById.stepOrder.validationType;
-        self.ncType.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired ? "T" : "F";
-        self.ncType.stepOrderSubValidate = self.lookUpUIElementById.stepOrderSub.validationType;
-        self.ncType.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" : "F";
-        self.ncType.unitOfMeasureValidate = self.lookUpUIElementById.unitOfMeasure.validationType;
-        self.ncType.wcValidate = self.lookUpUIElementById.workCenter.validationType;
-        self.ncType.lockWorkCntrFld = self.lookUpUIElementById.workCenter.isLocked ? "T" : "F";
-        self.ncType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
-        self.ncType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
-        self.ncType.woValidate = self.lookUpUIElementById.workOrder.validationType;
-        self.ncType.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? "T" : "F";
-        self.ncType.failureChainValidate = self.lookUpUIElementById.ncFailChain.validationType;
-        self.ncType.poNumberValidate = self.lookUpUIElementById.ncPo.validationType;
-        self.ncType.lockPoFld = self.lookUpUIElementById.ncPo.isLocked ? "T" : "F";
-        self.ncType.lockPoLineFld = self.lookUpUIElementById.ncLn.isLocked ? "T" : "F";
-        self.ncType.pnValidate = self.lookUpUIElementById.ncPn.validationType;
-        self.ncType.lockPnFldGen = self.lookUpUIElementById.ncPn.isLocked ? "T" : "F";
-        self.ncType.forcePartRevision = self.lookUpUIElementById.ncPnRev.forceRequired ? "T" : "F";
-        self.ncType.gageValidate = self.lookUpUIElementById.ncToolNum.validationType;
-        self.ncType.lockGageCode = self.lookUpUIElementById.ncToolNum.isLocked ? "T" : "F";
+        self.chType.forceChSummary = self.lookUpUIElementById.chSummary.isLocked ? "T" : "F";
+        self.chType.reqComplaintQuantity = self.lookUpUIElementById.chQtyCh.isLocked ? "T" : "F";
+        self.chType.customerValidate = self.lookUpUIElementById.customerNumber.validationType;
+        self.chType.customerTypeValidate = self.lookUpUIElementById.customerType.validationType;
+        self.chType.sourceValidate = self.lookUpUIElementById.sourceCode.validationType;
+        self.chType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
+        self.chType.institutionValidate = self.lookUpUIElementById.institution.validationType;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
+        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
-    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the chType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
-        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType);
+        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView];
+        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateChType);
     }
 
 
-    assignViewDataSources(criticalView, quantityView, standardView, partView, NCDrawerView) {
+    assignViewDataSources(criticalView, quantityView, customerIdentificationView, reportedByView, CHDrawerView) {
         this.assignUILayoutDataSources(criticalView);
-        this.assignUILayoutDataSources(standardView);
+        this.assignUILayoutDataSources(customerIdentificationView);
         this.assignUILayoutDataSources(quantityView);
-        this.assignUILayoutDataSources(partView);
-        this.assignUILayoutDataSources(NCDrawerView);
+        this.assignUILayoutDataSources(reportedByView);
+        this.assignUILayoutDataSources(CHDrawerView);
     }
 
     dataModified() {
-        if (this.ncRecord.ncsn && !this.dataLoading) {
-            this.domain.isNcUpdating = true;
+        if (this.chRecord.chsn && !this.dataLoading) {
+            this.domain.isChUpdating = true;
         }
     }
 
-    workOrderModified() {
-        if (!this.dataLoading) {
-            this.dataModified();
-            if (this.ncRecord.workOrder) {
-                let params = {
-                    workOrder: this.ncRecord.workOrder,
-                    businessUnit: this.userData.businessUnit
-                }
-                this.chIdentificationService.getWorkOrder(params).then(data => {
-                    if (data.message) {
-                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                        angular.element('#warningMessNcIdent').modal('show');
-                    } else if (data.workOrder) {
-                        let workOrder = data.workOrder;
-                        this.workOrder = workOrder;
-                        this.ncRecord.ncLotQty = null;
-                        this.checkNcQuantity();
-                        this.dataLoading = true;
-                        this.ncRecord.ncPn = workOrder.partNumber;
-                        setTimeout(() => { this.dataLoading = false; }, 600);
-                        let params1 = {
-                            partNumber: workOrder.partNumber,
-                            businessUnit: this.userData.businessUnit,
-                            RStatus: 'A'
-                        };
-                        this.chIdentificationService.getItemMasterList(params1).then(data1 => {
-                            if (data1.message) {
-                                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
-                                angular.element('#warningMessNcIdent').modal('show');
-                            } else {
-                                if (data1.itemMasterList.length > 0) {
-                                    let itemMaster = data1.itemMasterList[0];
-                                    this.ncRecord.ncPnDesc = itemMaster.partDesc;
-                                    this.ncRecord.ncPnRev = itemMaster.partRevision;
-                                    this.ncRecord.ncCommodity = itemMaster.commRefNum;
-                                    this.ncRecord.ncModelNumber = itemMaster.modelNumber;
-                                    this.ncRecord.ncPartCriticality = itemMaster.partCriticalityCode;
-                                    this.ncRecord.partFamily = itemMaster.partFamily;
-                                    this.ncRecord.mslLevel = itemMaster.mslLevel;
-                                    this.ncRecord.unitOfMeasure = itemMaster.unitOfMeasure;
-                                    this.ncRecord.productGroup = itemMaster.prodGroup;
-                                    this.ncRecord.productSubgroup = itemMaster.productSubgroup;
-                                    this.ncRecord.ncEndItemSn = itemMaster.endingSerialNumber;
-                                    // this.ncRecord.ncBuyer = itemMaster.partBuyer;
-                                    // this.ncRecord.planner = itemMaster.partPlanner;
-                                    // this.ncRecord.ncDrawNum = itemMaster.drawingNumber;
-                                    // this.ncRecord.ncLocation = itemMaster.primaryLocation;
-                                    // this.ncRecord.ncFactoryCode = itemMaster.factoryCode;
-                                }
-                            }
-                        });
-                    }
-                });
-            }
-        }
-    }
-
-    checkNcQuantity() {
-        if (this.workOrder && this.workOrder.orderQty > 0) {
-            if (!this.ncRecord.ncLotQty) {
-                // default to WO orderQty if not already filled
-                this.ncRecord.ncLotQty = this.workOrder.orderQty;
-            }
-            if (this.ncRecord.ncLotQty == 1) {
-                this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
-            }
-            if (this.ncRecord.ncRecNum == 1) {
-                this.ncRecord.ncQtyNc = this.ncRecord.ncRecNum;
-            }
-            // keep from being bigger than WO OrderQty
-            if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty > this.workOrder.orderQty) {
-                this.ncRecord.ncLotQty = this.workOrder.orderQty;
-            }
-            if (this.ncRecord.ncQtyInsp && this.ncRecord.ncQtyInsp > this.workOrder.orderQty) {
-                this.ncRecord.ncQtyInsp = this.workOrder.orderQty;
-            }
-            if (this.ncRecord.ncQtyNc && this.ncRecord.ncQtyNc > this.workOrder.orderQty) {
-                this.ncRecord.ncQtyNc = this.workOrder.orderQty;
-            }
-        }
+    checkChQuantity() {
+        // if (this.workOrder && this.workOrder.orderQty > 0) {
+        //     if (!this.chRecord.chLotQty) {
+        //         // default to WO orderQty if not already filled
+        //         this.chRecord.chLotQty = this.workOrder.orderQty;
+        //     }
+        //     if (this.chRecord.chLotQty == 1) {
+        //         this.chRecord.chQtyCh = this.chRecord.chLotQty;
+        //     }
+        //     if (this.chRecord.chRecNum == 1) {
+        //         this.chRecord.chQtyCh = this.chRecord.chRecNum;
+        //     }
+        //     // keep from being bigger than WO OrderQty
+        //     if (this.chRecord.chLotQty && this.chRecord.chLotQty > this.workOrder.orderQty) {
+        //         this.chRecord.chLotQty = this.workOrder.orderQty;
+        //     }
+        //     if (this.chRecord.chQtyInsp && this.chRecord.chQtyInsp > this.workOrder.orderQty) {
+        //         this.chRecord.chQtyInsp = this.workOrder.orderQty;
+        //     }
+        //     if (this.chRecord.chQtyCh && this.chRecord.chQtyCh > this.workOrder.orderQty) {
+        //         this.chRecord.chQtyCh = this.workOrder.orderQty;
+        //     }
+        // }
     }
 
     nullIfNotPos(num) {
@@ -1626,50 +1229,27 @@ class ChIdentificationController extends ComplaintHandlingController {
     }
 
     positiveValue() {
-        this.ncRecord.ncLotQty = this.nullIfNotPos(this.ncRecord.ncLotQty);
-        this.ncRecord.ncQtyInsp = this.nullIfNotPos(this.ncRecord.ncQtyInsp);
-        this.ncRecord.ncQtyNc = this.nullIfNotPos(this.ncRecord.ncQtyNc);
-        this.checkNcQuantity();
-    }
-
-    poModified() {
-        if (this.ncRecord.ncPo == "") {
-            this.ncRecord.ncPn = "";
-            this.ncRecord.ncSummary = "";
-            //this.ncRecord.ncRecNum = "";
-            this.ncRecord.ncSupPn = "";
-            this.ncRecord.ncPnDesc = "";
-            this.ncRecord.mfgPartNumber = "";
-            this.ncRecord.ncCommodity = "";
-            this.ncRecord.ncPnRev = "";
-            this.ncRecord.ncBuyer = "";
-            this.ncRecord.customerNumber = "";
-            this.ncRecord.ncDrawNum = "";
-            this.ncRecord.ncDrawRev = "";
-            this.ncRecord.mslLevel = "";
-            this.ncRecord.ncReferenceDoc = "";
-            this.ncRecord.ncModelNumber = "";
-            this.ncRecord.ncPartCriticality = "";
-            this.dataModified();
-        }
+        this.chRecord.chLotQty = this.nullIfNotPos(this.chRecord.chQtyCh);
+        this.chRecord.chQtyCh = this.nullIfNotPos(this.chRecord.chQtyCh);
+        // this.checkChQuantity();
     }
 
     defaultUiFields() {
-        this.NCDrawerView = [
+        this.CHDrawerView = [
 
         ];
 
         this.criticalView = [{
-            "id": "ncSummary",
+            "id": "chSummary",
             "elementType": "textarea",
-            "displayLabelID": "NC_SUMMARY",
+            "displayLabelID": "CH_SUMMARY",
             "isVisible": true,
             "isReadOnly": false,
             "isRequired": true,
             "drawRedBorder": false,
-            "dataSourceName": "ncRecord",
+            "dataSourceName": "chRecord",
             "maxlength": 255,
-            "bindValue": "ncSummary",
+            "bindValue": "chSummary",
             "ngChangeEventName": "dataModified",
             "zoomMemoEventName": "openZoomMemoForm",
             "isLockIconVisible": false,
@@ -1679,257 +1259,14 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isValidationIconVisible": false
         },
         {
-            "id": "workOrder",
-            "elementType": "searchableinputwithaddbutton",
-            "displayLabelID": "WORK_ORDER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "workOrder",
-            "ngChangeEventName": "workOrderModified",
-            "ngClickEventName": "openWorkOrderFindForm",
-            "ngClickEvent2Name": "openAssociatedWorkOrdersForm",
-            "isAddButtonEnable": false,
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "ncRecNum",
-            "elementType": "searchableinputwithaddbutton",
-            "displayLabelID": "RECEIVER_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncRecNum",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openNcReceiverFindForm",
-            "ngClickEvent2Name": "openAssociatedReceiverModal",
-            "isAddButtonEnable": false,
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "ncPo",
-            "elementType": "searchableinput",
-            "displayLabelID": "PO_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncPo",
-            "cssClass": 'uppercase',
-            "ngChangeEventName": "poModified",
-            "ngBlurEventName": "lookUpPO",
-            "ngClickEventName": "insertPoNumber",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "ncLn",
-            "elementType": "number",
-            "displayLabelID": "PO_LINE_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncLn",
-            "ngBlurEventName": "lookUpPO",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "releaseNum",
-            "elementType": "number",
-            "displayLabelID": "RELEASE_NUM",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "releaseNum",
-            "ngBlurEventName": "lookUpPO",
-            "ngChangeEventName": "dataModified",
-            "minimum": 0,
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "ncSupplier",
-            "elementType": this.userData.restrictSupplier ? "dropdown" : "searchableinput",
-            "displayLabelID": "SUPPLIER",
-            "isRequired": false,
-            "isVisible": true,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncSupplier",
-            "dropdownselection": "supplierList",
-            "ngChangeEventName": "supplierEditUpdated",
-            "ngClickEventName": "openNcSupplierFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "siteCode",
-            "elementType": "dropdown",
-            "displayLabelID": "SITE_CODE",
-            "isVisible": true,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "siteCode",
-            "dropdownselection": "siteCodeList",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "workSupervisor",
-            "elementType": "mixedcaseinput",
-            "displayLabelID": "WORK_SUPERVISOR",
-            "isVisible": true,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "workSupervisor",
-            "ngChangeEventName": "dataModified",
-            "isDrilldown": true,
-            "drilldownClickEventName": "drilldownSupervisor",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "ncSupPn",
-            "elementType": "searchableinput",
-            "displayLabelID": "SUPPLIER_PART_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncSupPn",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openSupPartFindForm",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "mfgPartNumber",
-            "elementType": "searchableinput",
-            "displayLabelID": "MFG_PART_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true,
-            "dataSourceName": "ncRecord",
-            "bindValue": "mfgPartNumber",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openMfgPartFindForm",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "operationCode",
-            "elementType": "searchableinput",
-            "displayLabelID": "OPERATION_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "operationCode",
-            "ngClickEventName": "openOperationFindForm",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "stepOrder",
-            "elementType": "number",
-            "displayLabelID": "STEP_ORDER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "stepOrder",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "stepOrderSub",
-            "elementType": "number",
-            "displayLabelID": "SUB_STEP_ORDER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "stepOrderSub",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "workCenter",
-            "elementType": "searchableinput",
-            "displayLabelID": "WORK_CENTER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "workCenter",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openWorkCenterFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "ncInspector",
+            "id": "chAuthor",
             "elementType": "input",
             "displayLabelID": "AUTHOR",
             "isVisible": true,
             "drawRedBorder": false,
             "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncInspector",
+            "dataSourceName": "chRecord",
+            "bindValue": "chAuthor",
             "isDrilldown": true,
             "drilldownClickEventName": "drilldownAuthor",
             "isLockIconVisible": false,
@@ -1939,118 +1276,60 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isValidationIconVisible": false
         },
         {
-            "id": "ncDateCreat",
+            "id": "chDateCreat",
             "elementType": "date",
             "displayLabelID": "DATE_CREATED",
             "isVisible": true,
             "drawRedBorder": false,
             "isReadOnly": true,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncDateCreat",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
+            "dataSourceName": "chRecord",
+            "bindValue": "chDateCreat",
+            "isLockIconVisible": false,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": false,
             "isNullIconVisible": false,
             "isValidationIconVisible": false
         },
         {
-            "id": "dueDate",
+            "id": "chDateAware",
             "elementType": "date",
-            "displayLabelID": "DATE_DUE",
+            "displayLabelID": "DATE_AWARE",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "chDateAware",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "processDateWcl",
+            "elementType": "date",
+            "displayLabelID": "DATE_CLOSED",
             "isVisible": true,
             "drawRedBorder": false,
             "isReadOnly": true,
-            "dataSourceName": "ncRecord",
-            "bindValue": "dueDate",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "ncDocumentPriority",
-            "elementType": "dropdown",
-            "displayLabelID": "PRIORITY",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncDocumentPriority",
-            "dropdownselection": "docPriorityList",
-            "ngChangeEventName": "dataModified",
+            "dataSourceName": "chRecord",
+            "bindValue": "processDateWcl",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": false,
             "isNullIconVisible": false,
             "isValidationIconVisible": false
         },
-        ];
-        this.quantityView = [{
-            "id": "ncLotQty",
-            "elementType": "number",
-            "displayLabelID": "LOT",
+        {
+            "id": "product",
+            "elementType": "checkbox",
+            "displayLabelID": "PRODUCT",
             "isVisible": true,
             "drawRedBorder": false,
             "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncLotQty",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false,
-            "numMinValue": 0,
-            "ngBlurEventName": "positiveValue"
-        },
-        {
-            "id": "ncQtyInsp",
-            "elementType": "number",
-            "displayLabelID": "INSPECTED",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncQtyInsp",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false,
-            "numMinValue": 0,
-            "ngBlurEventName": "positiveValue"
-        },
-        {
-            "id": "ncQtyNc",
-            "elementType": "number",
-            "displayLabelID": "NONCONFORMING",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncQtyNc",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false,
-            "numMinValue": 0,
-            "ngBlurEventName": "positiveValue"
-        },
-        {
-            "id": "ncPnCost",
-            "elementType": "number",
-            "displayLabelID": "PART_STANDARD_COST",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncPnCost",
+            "dataSourceName": "chRecord",
+            "bindValue": "product",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
@@ -2059,14 +1338,14 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isValidationIconVisible": false
         },
         {
-            "id": "partExtendedCost",
-            "elementType": "number",
-            "displayLabelID": "PART_EXTENDED_COST",
+            "id": "systemic",
+            "elementType": "checkbox",
+            "displayLabelID": "SYSTEMIC",
             "isVisible": true,
             "drawRedBorder": false,
-            "isReadOnly": false, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "partExtendedCost",
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "systemic",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
@@ -2074,257 +1353,39 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isNullIconVisible": false,
             "isValidationIconVisible": false
         }
+        ];
 
+        this.quantityView = [
+        {
+            "id": "chQtyCh",
+            "elementType": "number",
+            "displayLabelID": "COMPLAINT",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "chQtyCh",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false,
+            "numMinValue": 0,
+            "ngBlurEventName": "positiveValue"
+        }
         ];
-        this.partView = [{
-            "id": "ncPn",
-            "elementType": "searchableinput",
-            "displayLabelID": "PART_NUMBER",
+
+        this.reportedByView = [
+        {
+            "id": "reportedByName",
+            "elementType": "input",
+            "displayLabelID": "NAME",
             "isVisible": true,
             "drawRedBorder": false,
             "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncPn",
-            "ngClickEventName": "insertPartNumber",
-            "ngBlurEventName": "findPartNumberDetails",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "ncPnDesc",
-            "elementType": "input",
-            "displayLabelID": "PART_DESCRIPTION",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncPnDesc",
-        },
-        {
-            "id": "ncPnRev",
-            "elementType": "input",
-            "displayLabelID": "PART_REVISION",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncPnRev",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "ncCommodity",
-            "elementType": "input",
-            "displayLabelID": "COMMODITY_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncCommodity",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "ncModelNumber",
-            "elementType": "input",
-            "displayLabelID": "NC_MODEL_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncModelNumber",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "ncPartCriticality",
-            "elementType": "dropdown",
-            "displayLabelID": "PART_CRITICALITY",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncPartCriticality",
-            "dropdownselection": "partCriticalityList",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "partFamily",
-            "elementType": "input",
-            "displayLabelID": "PART_FAMILY",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "partFamily",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "mslLevel",
-            "elementType": "input",
-            "displayLabelID": "MOISTURE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "mslLevel",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "unitOfMeasure",
-            "elementType": "input",
-            "displayLabelID": "UNIT_OF_MEASURE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "unitOfMeasure",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "productGroup",
-            "elementType": "searchableinput",
-            "displayLabelID": "PRODUCT_GROUP",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "productGroup",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openProductGroupFindForm",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "productSubgroup",
-            "elementType": "searchableinput",
-            "displayLabelID": "PRODUCT_SUB_GROUP",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "productSubgroup",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openProductSubGroupFindForm",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "ncEndItemSn",
-            "elementType": "input",
-            "displayLabelID": "END_ITEM_SN",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncEndItemSn",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        ];
-        this.standardView = [{
-            "id": "ncBuyer",
-            "elementType": "input",
-            "displayLabelID": "BUYER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncBuyer",
-            "ngChangeEventName": "dataModified",
-            "isDrilldown": true,
-            "drilldownClickEventName": "drilldownBuyer",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "planner",
-            "elementType": "input",
-            "displayLabelID": "PLANNER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "planner",
-            "ngChangeEventName": "dataModified",
-            "isDrilldown": true,
-            "drilldownClickEventName": "drilldownPlanner",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "customerNumber",
-            "elementType": "searchableinput",
-            "displayLabelID": "CUSTOMER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true,
-            "dataSourceName": "ncRecord",
-            "bindValue": "customerNumber",
-            "ngClickEventName": "openCustomerFindForm",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "customerNcnumber",
-            "elementType": "input",
-            "displayLabelID": "CUSTOMER_NC_NUM",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "customerNcnumber",
+            "dataSourceName": "chRecord",
+            "bindValue": "reportedByName",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
@@ -2333,129 +1394,14 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isValidationIconVisible": false
         },
         {
-            "id": "ncDrawNum",
+            "id": "reportedByOccup",
             "elementType": "input",
-            "displayLabelID": "DRAWING_NUMBER",
+            "displayLabelID": "TITLE_OCCUPATION",
             "isVisible": true,
             "drawRedBorder": false,
             "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncDrawNum",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "ncDrawRev",
-            "elementType": "input",
-            "displayLabelID": "DRAWING_REVISION",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncDrawRev",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "ncReferenceDoc",
-            "elementType": "input",
-            "displayLabelID": "REFERENCE_DOCUMENT",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncReferenceDoc",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "manufacturer",
-            "elementType": "searchableinput",
-            "displayLabelID": "MANUFACTURER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "manufacturer",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openManufacturerFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "ncContract",
-            "elementType": "searchableinput",
-            "displayLabelID": "CONTRACT",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncContract",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openContractFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "ncProject",
-            "elementType": "searchableinput",
-            "displayLabelID": "PROJECT",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncProject",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openProjectFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "ncPriority",
-            "elementType": "input",
-            "displayLabelID": "PRIORITY_RATING",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncPriority",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "salesOrderNumber",
-            "elementType": "input",
-            "displayLabelID": "SALES_ORDER_NUM",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "salesOrderNumber",
+            "dataSourceName": "chRecord",
+            "bindValue": "reportedByOccup",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
@@ -2464,14 +1410,14 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isValidationIconVisible": false
         },
         {
-            "id": "salesOrderLineNumber",
+            "id": "reportedByAddr1",
             "elementType": "input",
-            "displayLabelID": "SALES_ORDER_LINE",
+            "displayLabelID": "ADDRESS_1",
             "isVisible": true,
             "drawRedBorder": false,
             "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "salesOrderLineNumber",
+            "dataSourceName": "chRecord",
+            "bindValue": "reportedByAddr1",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
@@ -2480,21 +1426,148 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isValidationIconVisible": false
         },
         {
-            "id": "processCode",
-            "elementType": "searchableinput",
-            "displayLabelID": "PROCESS_CODE",
+            "id": "reportedByAddr2",
+            "elementType": "input",
+            "displayLabelID": "ADDRESS_2",
             "isVisible": true,
             "drawRedBorder": false,
             "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "processCode",
+            "dataSourceName": "chRecord",
+            "bindValue": "reportedByAddr2",
             "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openProcessCodeFindForm",
-            "isLockIconVisible": true,
+            "isLockIconVisible": false,
             "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "reportedByAddr3",
+            "elementType": "input",
+            "displayLabelID": "ADDRESS_3",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "reportedByAddr3",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "reportedByPhone",
+            "elementType": "input",
+            "displayLabelID": "PHONE",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "reportedByPhone",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "reportedByFax",
+            "elementType": "input",
+            "displayLabelID": "FAX",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "reportedByFax",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "reportedByEmail",
+            "elementType": "input",
+            "displayLabelID": "EMAIL",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "reportedByEmail",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "reportedByCity",
+            "elementType": "input",
+            "displayLabelID": "CITY",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "reportedByCity",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "reportedByState",
+            "elementType": "input",
+            "displayLabelID": "STATE",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "reportedByState",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "reportedByZip",
+            "elementType": "input",
+            "displayLabelID": "ZIP_CODE",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "reportedByZip",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "sourceCode",
+            "elementType": "input",
+            "displayLabelID": "SOURCE_CODE",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "sourceCode",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
         },
         {
             "id": "fracasIdentifier",
@@ -2503,7 +1576,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isVisible": true,
             "drawRedBorder": false,
             "isReadOnly": false,
-            "dataSourceName": "ncRecord",
+            "dataSourceName": "chRecord",
             "bindValue": "fracasIdentifier",
             "dropdownselection": "fracasIdentifierList",
             "ngChangeEventName": "dataModified",
@@ -2512,114 +1585,50 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isLookupIconVisible": true,
             "isNullIconVisible": true,
             "isValidationIconVisible": true
-        },
+        }
+        ];
+
+        this.customerIdentificationView = [
         {
-            "id": "ncProgramcode",
+            "id": "customerNumber",
             "elementType": "searchableinput",
-            "displayLabelID": "PROGRAM_CODE",
+            "displayLabelID": "CUSTOMER",
             "isVisible": true,
             "drawRedBorder": false,
             "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncProgramcode",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openProgramFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "ncLocation",
-            "elementType": "searchableinput",
-            "displayLabelID": "LOCATION_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncLocation",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openLocationFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "ncFactoryCode",
-            "elementType": "searchableinput",
-            "displayLabelID": "FACTORY_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncFactoryCode",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openFactoryFindForm",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
-        {
-            "id": "ncToolNum",
-            "elementType": "input",
-            "displayLabelID": "TOOL_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncToolNum",
+            "dataSourceName": "chRecord",
+            "bindValue": "customerNumber",
+            "ngClickEventName": "openCustomerFindForm",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": true,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": true,
             "isNullIconVisible": true,
             "isValidationIconVisible": true
-        },
+        },    
         {
-            "id": "gtCommRefNum",
-            "elementType": "input",
-            "displayLabelID": "PROCEDURE_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true,
-            "dataSourceName": "ncRecord",
-            "bindValue": "gtCommRefNum",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id": "binLocationCode",
-            "elementType": "input",
-            "displayLabelID": "BIN_LOC_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "binLocationCode",
+            "id":                "customerType",
+            "elementType":       "codeWithDescription",
+            "displayLabelID":    "CUSTOMER_TYPE",
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "chRecord",
+            "dropdownselection": "customerTypeList",
+            "bindValue":         "customerType",
+            "codePropertyName":  "customerType",
+            "descriptionPropertyName":  "customerTypeDesc",
             "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
-            "isValidationIconVisible": true
-        },
+            "drawRedBorder":     false
+        },  
         {
-            "id": "ncFailChain",
+            "id": "customerName",
             "elementType": "input",
-            "displayLabelID": "FAIL_CHAIN",
+            "displayLabelID": "CUSTOMER_NAME",
             "isVisible": true,
             "drawRedBorder": false,
             "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncFailChain",
+            "dataSourceName": "chRecord",
+            "bindValue": "customerName",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
@@ -2628,25 +1637,15 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isValidationIconVisible": false
         },
         {
-            "id": "ncFailChainLvl",
+            "id": "customerPhone",
             "elementType": "input",
-            "displayLabelID": "FAIL_CHAIN_LEVEL",
+            "displayLabelID": "PHONE",
             "isVisible": true,
             "drawRedBorder": false,
-            "isReadOnly": true,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncFailChainLvl",
-            "ngChangeEventName": "dataModified"
-        },
-        {
-            "id": "modLinkFrom",
-            "elementType": "input",
-            "displayLabelID": "MODULE_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "modLinkFrom",
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerPhone",
+            "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": false,
@@ -2654,14 +1653,15 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isValidationIconVisible": false
         },
         {
-            "id": "modLinkSn",
+            "id": "customerAddr1",
             "elementType": "input",
-            "displayLabelID": "SEQUENCE_NUMBER",
+            "displayLabelID": "ADDRESS_1",
             "isVisible": true,
             "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "modLinkSn",
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerAddr1",
+            "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": false,
@@ -2669,14 +1669,15 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isValidationIconVisible": false
         },
         {
-            "id": "dmDocRev",
+            "id": "customerAddr2",
             "elementType": "input",
-            "displayLabelID": "DM_DOC_REV",
+            "displayLabelID": "ADDRESS_2",
             "isVisible": true,
             "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "dmDocRev",
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerAddr2",
+            "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": false,
@@ -2684,20 +1685,181 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isValidationIconVisible": false
         },
         {
-            "id": "originatingWorkOrder",
+            "id": "customerAddr3",
             "elementType": "input",
-            "displayLabelID": "ORIGINATING_WORK_ORDER",
+            "displayLabelID": "ADDRESS_3",
             "isVisible": true,
             "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "originatingWorkOrder",
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerAddr3",
+            "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": false,
             "isNullIconVisible": false,
             "isValidationIconVisible": false
         },
+        {
+            "id": "customerAddr4",
+            "elementType": "input",
+            "displayLabelID": "ADDRESS_4",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerAddr4",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "customerPhone",
+            "elementType": "input",
+            "displayLabelID": "PHONE",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerPhone",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "customerFax",
+            "elementType": "input",
+            "displayLabelID": "FAX",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerFax",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "customerCountry",
+            "elementType": "input",
+            "displayLabelID": "COUNTRY",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerCountry",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "customerEmail",
+            "elementType": "input",
+            "displayLabelID": "EMAIL",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerEmail",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "institution",
+            "elementType": "input",
+            "displayLabelID": "INSTITUTION",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "institution",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "customerContact",
+            "elementType": "input",
+            "displayLabelID": "CONTACT",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerContact",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "customerState",
+            "elementType": "input",
+            "displayLabelID": "STATE",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerState",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "customerZip",
+            "elementType": "input",
+            "displayLabelID": "ZIP_CODE",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerZip",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "customerHostAddressId",
+            "elementType": "input",
+            "displayLabelID": "HOST_ADDRESS_ID",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerHostAddressId",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        }
         ];
     }
 
@@ -2705,157 +1867,50 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.bindDataToScreen();
     }
 
-    /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */
+    /** bindDataToScreen binds the CH information to the UI: Fields, grids and the CH Objective attachment bar. */
     bindDataToScreen() {
-        this.ncRecord = this.ncData.ncRecord ? this.ncData.ncRecord : this.ncRecord;
+        this.chRecord = this.chData.chRecord ? this.chData.chRecord : this.chRecord;
         this.populateCodes();
         // getDefaultContacts
         if (this.userData.restrictSupplier) {
-            this.ncRecord.businessUnit = this.userData.businessUnit;
+            this.chRecord.businessUnit = this.userData.businessUnit;
             this.getDefaultContacts();
         }
-        if (this.domain.isNcCreating) {
-            this.ncRecord.ncInspector = this.userData.loginId;
-            this.ncRecord.ncDateCreat = this.getCurrentDate();
-            this.ncRecord.customerNumber = this.userData.restrictCustomer;
-            this.ncRecord.ncStatus = 'NEW';
+        if (this.domain.isChCreating) {
+            this.chRecord.chInspector = this.userData.loginId;
+            this.chRecord.chDateCreat = this.getCurrentDate();
+            this.chRecord.customerNumber = this.userData.restrictCustomer;
+            this.chRecord.chStatus = 'NEW';
         }
         this.formatDate();
         this.loadUILayout();
-        if (this.ncType.lockPoFld == 'F' && this.domain.isNcCreating == true) {
-            this.ncRecord.releaseNum = 0;
-        }
-        this.isWorkflowEnabled = (this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T") ? true : false;
-        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess);
     }
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate() {
-        this.ncRecord.ncDateCreat = this.ncRecord.ncDateCreat ? this.frmtDateToDate(this.ncRecord.ncDateCreat) : null;
-        this.ncRecord.dueDate = this.ncRecord.dueDate ? this.frmtDateToDate(this.ncRecord.dueDate) : null;
+        this.chRecord.chDateCreat = this.chRecord.chDateCreat ? this.frmtDateToDate(this.chRecord.chDateCreat) : null;
+        this.chRecord.chDateAware = this.chRecord.chDateAware ? this.frmtDateToDate(this.chRecord.chDateAware) : null;
     }
 
-    populateCodes(lookUpArrayIsReady) {
-        this.ncRecord.supplierList = [];
-        if (this.userData.suppliers) {
-            for (var i = 0; i < this.userData.suppliers.length; i++) {
-                this.ncRecord.supplierList.push(this.userData.suppliers[i]);
-            }
-            if (lookUpArrayIsReady) {
-                //Auto select the supplier if there is only one to select and then lock the field
-                if (this.ncRecord.supplierList.length == 1 && !this.ncRecord.ncSupplier) {
-                    this.ncRecord.ncSupplier = this.ncRecord.supplierList[0];
-                    this.lookUpUIElementById.ncSupplier.isReadOnly = true;
-                } else if (!this.ncRecord.ncSupplier) {
-                    //Auto select default supplier if there is multiple available in list
-                    if (this.ncRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
-                        this.ncRecord.ncSupplier = this.userData.restrictSupplier;
-                    }
-                }
-            }
-        }
+    populateCodes() {
 
-        this.ncRecord.docPriorityList = ["", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+        this.chRecord.customerTypeList = this.chData.customerTypes;
 
         let self = this;
-        this.ncRecord.fracasIdentifierList = [""];
-        this.ncRecord.partCriticalityList = [""];
+        this.chRecord.fracasIdentifierList = [""];
 
-        if (!super.objectIsEmpty(this.ncData)) {
-            if (this.ncData.gfracasIdentifierList) {
-                this.ncData.gfracasIdentifierList.forEach(function (code) {
-                    self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
-                });
-            }
-
-            if (this.ncData.gpartCriticalityList) {
-                this.ncData.gpartCriticalityList.forEach(function (code) {
-                    self.ncRecord.partCriticalityList.push(code.partCriticalityCode);
+        if (!super.objectIsEmpty(this.chData)) {
+            if (this.chData.gFracasIdentifierList) {
+                this.chData.gFracasIdentifierList.forEach(function (code) {
+                    self.chRecord.fracasIdentifierList.push(code.fracasIdentifier);
                 });
             }
         }
-        this.updateSiteCode(lookUpArrayIsReady);
     }
 
     getCurrentDate() {
         let currentDate = new Date();
         return currentDate;
-    }
-
-    lookUpPO() {
-        console.log('ngblur');
-
-        if ((!this.domain.isNcCreating && !this.domain.isNcUpdating) || event.relatedTarget == null || (["ncPo", "ncLn", "releaseNum", "cancel"].indexOf(event.relatedTarget.id) != -1)) {
-            return;
-        }
-
-        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && (this.ncType.poNumberValidate == "V" || this.ncType.poNumberValidate == "N")) {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "poNumber": (this.ncRecord.ncPo).toUpperCase(),
-                "poLine": this.ncRecord.ncLn,
-                "releaseNum": this.ncRecord.releaseNum
-            };
-
-            this.chIdentificationService.validatePO(params)
-                .then(data => {
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
-                        } else {
-                            this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
-                        }
-                        // this.isSaveDisable = true
-                        this.ncRecord.ncPn = "";
-                        this.ncRecord.ncPnDesc = "";
-                        this.ncRecord.mfgPartNumber = "";
-                        this.ncRecord.ncCommodity = "";
-                        this.ncRecord.ncPnRev = "";
-                        this.ncRecord.mslLevel = "";
-                        this.ncRecord.ncBuyer = "";
-                        this.ncRecord.ncModelNumber = "";
-                        this.ncRecord.ncPartCriticality = "";
-                        this.focusId = "ncPo";
-
-                        angular.element('#warningMessNcIdent').modal('show');
-                        this.isTraceByNoneDisabled = false;
-                        this.isTraceByLotDateHeatDisabled = false;
-                        this.isTraceBySerialDisabled = false;
-                        this.isTraceByNone = true;
-                        this.isTraceByLotDateHeat = false;
-                        this.isTraceBySerial = false;
-                        // $("#releaseNum").focus();
-                        this.ncRecord.ncSupplier = "";
-                        this.ncRecord.siteCode = "";
-                        this.lookUpUIElementById.ncSupplier.isReadOnly = this.ncType.lockSupplierFld === 'T' ? true : false;
-                        this.lookUpUIElementById.siteCode.isReadOnly = this.lookUpUIElementById.ncSupplier.isReadOnly == true ? true : false;
-                    } else {
-                        // this.isSaveDisable = false;
-                        this.ncRecord.ncPn = data.partNumber;
-                        this.ncRecord.ncPnDesc = data.partDesc;
-                        this.ncRecord.mfgPartNumber = data.mfgPartNumber;
-                        this.ncRecord.ncCommodity = data.commRefNum;
-                        this.ncRecord.ncPnRev = data.partRevision;
-                        this.ncRecord.mslLevel = data.mslLevel;
-                        this.ncRecord.ncBuyer = data.partBuyer;
-                        this.ncRecord.ncModelNumber = data.modelNumber;
-                        this.ncRecord.ncPartCriticality = data.partCriticalityCode;
-
-                        this.isTraceByLotDateHeatDisabled = (data.traceByLotCode == "T" || data.traceByHeatCode == "T" || data.traceByDateCode == "T") ? true : false;
-                        this.isTraceBySerialDisabled = (data.traceBySerialNumber == "T") ? true : false;
-                        if (this.isTraceByLotDateHeatDisabled || this.isTraceBySerialDisabled) {
-                            this.isTraceByNoneDisabled = true;
-                        }
-
-                        this.ncRecord.ncSupplier = data.supplier;
-                        this.ncRecord.siteCode = data.siteCode;
-                        this.updateSiteCode();
-                        this.lookUpUIElementById.ncSupplier.isReadOnly = this.lookUpUIElementById.ncSupplier.isVisible == true ? true : this.lookUpUIElementById.ncSupplier.isReadOnly;
-                        this.lookUpUIElementById.siteCode.isReadOnly = this.lookUpUIElementById.siteCode.isVisible == true ? true : this.lookUpUIElementById.siteCode.isReadOnly;
-                    }
-                });
-        }
     }
 
     openZoomMemoForm(element) {
@@ -2866,26 +1921,26 @@ class ChIdentificationController extends ComplaintHandlingController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        //First save NC Type then use new revision of NC type to go with UI layout
+        //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveNcType().then(success => {
+        this.saveChType().then(success => {
             if (success) {
                 this.updateRecordsToElementsRelation();
-                let ncType = this.ncType.typeCode;
-                let typeRev = this.ncType.typeRev;
+                let chType = this.chType.chType;
+                let typeRev = this.chType.typeRev;
                 let criticalView = this.getViewWithoutDataSources(this.criticalView);
                 let quantityView = this.getViewWithoutDataSources(this.quantityView);
-                let standardView = this.getViewWithoutDataSources(this.standardView);
-                let partView = this.getViewWithoutDataSources(this.partView);
-                let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);
+                let customerIdentificationView = this.getViewWithoutDataSources(this.customerIdentificationView);
+                let reportedByView = this.getViewWithoutDataSources(this.reportedByView);
+                let CHDrawerView = this.getViewWithoutDataSources(this.CHDrawerView);
 
-                let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView };
+                let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "customerIdentificationView": customerIdentificationView, "reportedByView": reportedByView, "adminDrawerView": CHDrawerView };
                 let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
                 let params = {
                     "loginId": this.userData.loginId,
                     "screenName": this.name,
-                    "typeCode": ncType,
+                    "typeCode": chType,
                     "typeRev": typeRev,
                     "businessUnit": this.userData.businessUnit,
                     "layoutObject": uiLayoutString
@@ -2894,317 +1949,24 @@ class ChIdentificationController extends ComplaintHandlingController {
                 super.saveUILayout(params).then(result => {
                     if (result.message) {
                         this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element('#warningMessNcIdent').modal('show');
+                        angular.element('#warningMessChIdent').modal('show');
                     }
                 });
             }
         });
     }
 
-    loadTraceByLotGrid() {
-        this.traceByLotGridConfig = this.getTraceByLotGridConfig();
-        this.traceByLotGridData = [];
-        if (this.isTraceBySerial) {
-            for (let i = 0; i < this.traceBySerialGridData.length; i++) {
-                let element = {
-                    "serialNumber": this.traceBySerialGridData[i].serialNumber,
-                    "lotCode": null,
-                    "dateCode": null,
-                    "heatCode": null,
-                    "quantity": 1
-                };
-                this.traceByLotGridData.push(element);
-            }
-        }
-    }
-
-    lotTraceAdd() {
-        let dataGrid = getGridInstance(this.traceByLotGridContainer);
-        dataGrid.addRow();
-    }
-
-    lotTraceDelete() {
-        let dataGrid = getGridInstance(this.traceByLotGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData();
-        if (selectedRows) {
-            let rowKeys = dataGrid.getSelectedRowKeys();
-            let self = this;
-            angular.forEach(rowKeys, (row) => {
-                $log.info('lotTraceDelete row', row);
-                let rIndex = gridGetRowIndexByKey(self.traceByLotGridContainer, row);
-                gridDeleteRow(self.traceByLotGridContainer, rIndex);
-            });
-        }
-    }
-
-    openWorkflowModal() {
-        this.focusId = "";
-        //set temp values for NC data for binding
-        this.currentWorkflow.operationCode = this.ncRecord.operationCode;
-        this.currentWorkflow.stepOrder = this.ncRecord.stepOrder;
-        this.currentWorkflow.stepOrderSub = this.ncRecord.stepOrderSub;
-        this.currentWorkflow.holdOperationCode = this.ncRecord.holdOperationCode;
-        this.currentWorkflow.holdStepOrder = this.ncRecord.holdStepOrder;
-        this.currentWorkflow.holdStepOrderSub = this.ncRecord.holdStepOrderSub;
-        this.currentWorkflow.reworkOperationCode = this.ncRecord.reworkOperationCode;
-        this.currentWorkflow.reworkStepOrder = this.ncRecord.reworkStepOrder;
-        this.currentWorkflow.reworkStepOrderSub = this.ncRecord.reworkStepOrderSub;
-        angular.element('#workflowModal').modal('show');
-    }
-
-    cancelWorkflow() {
-        angular.element('#workflowModal').modal('hide');
-    }
-
-    workflowWarningClickOk() {
-        angular.element('#workflowModal').modal('show');
-    }
-
-    saveWorkflow() {
-        let params = {
-            "businessUnit": this.ncRecord.businessUnit,
-            "workOrder": this.ncRecord.workOrder,
-            "holdOperationCode": this.currentWorkflow.holdOperationCode,
-            "holdStepOrder": this.currentWorkflow.holdStepOrder,
-            "holdStepOrderSub": this.currentWorkflow.holdStepOrderSub,
-            "reworkOperationCode": this.currentWorkflow.reworkOperationCode,
-            "reworkStepOrder": this.currentWorkflow.reworkStepOrder,
-            "reworkStepOrderSub": this.currentWorkflow.reworkStepOrderSub,
-        };
-
-        this.dataService.validateNcWorkFlow(params).then(data => {
-            if (data.data.message) {
-                this.focusId = data.data.message;
-                let field = (this.focusId == "reworkOperationCode") ? "REWORK" : "HOLD";
-                this.warningMessage = this.vari[0].OP_DOES_NOT_EXIST_ROUTING;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][field]);
-                angular.element('#workflowModal').modal('hide');
-                angular.element('#workflowWarningMess').modal('show');
-            } else {
-                angular.element('#workflowModal').modal('hide');
-                if (this.ncRecord.operationCode != this.currentWorkflow.operationCode ||
-                    this.ncRecord.stepOrder != this.currentWorkflow.stepOrder ||
-                    this.ncRecord.holdOperationCode != this.currentWorkflow.holdOperationCode ||
-                    this.ncRecord.reworkOperationCode != this.currentWorkflow.reworkOperationCode ||
-                    this.ncRecord.reworkStepOrder != this.currentWorkflow.reworkStepOrder ||
-                    this.ncRecord.reworkStepOrderSub != this.currentWorkflow.reworkStepOrderSub) {
-                    this.ncRecord.operationCode = this.currentWorkflow.operationCode;
-                    this.ncRecord.stepOrder = this.currentWorkflow.stepOrder;
-                    this.ncRecord.holdOperationCode = this.currentWorkflow.holdOperationCode;
-                    this.ncRecord.holdStepOrder = this.currentWorkflow.holdStepOrder;
-                    this.ncRecord.holdStepOrderSub = this.currentWorkflow.holdStepOrderSub;
-                    this.ncRecord.reworkOperationCode = this.currentWorkflow.reworkOperationCode;
-                    this.ncRecord.reworkStepOrder = this.currentWorkflow.reworkStepOrder;
-                    this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
-                    this.domain.isNcUpdating = true;
-                    this.saveNcDataToDb();
-                }
-            }
-        });
-    }
-
-    openPhysicalAccountability() {
-        this.currentPhysUpdate = false;
-        this.currentDateCheckedStatus = null;
-        this.originalPaComments = null;
-        if (this.ncRecord.physAccountMtsn) {
-            let ncParams = {
-                "businessUnit": this.ncRecord.businessUnit,
-                "moduleType": 'NC',
-                "rStatus": 'A',
-                "mtsn": this.ncRecord.physAccountMtsn
-            };
-            this.dataService.getMemoText(ncParams).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = data.data.message; //may need to change later
-                    angular.element('#warningMessNcIdent').modal('show');
-                } else {
-                    if (data.data) {
-                        this.currentPhysAccountability.paComments = data.data.text;
-                        this.originalPaComments = this.currentPhysAccountability.paComments;
-                    }
-                }
-            });
-        }
-
-        this.currentPhysAccountability.dateCheckedOut = (this.ncRecord.dateCheckedOut) ? this.dateToFrmtDateDetailed(this.ncRecord.dateCheckedOut) : null;
-        this.currentPhysAccountability.checkedOutBy = this.ncRecord.checkedOutBy;
-
-        this.currentPhysAccountability.dateCheckedIn = (this.ncRecord.dateCheckedIn) ? this.dateToFrmtDateDetailed(this.ncRecord.dateCheckedIn) : null;
-        this.currentPhysAccountability.checkedInBy = this.ncRecord.checkedInBy;
-        this.currentPhysAccountability.dateReleased = (this.ncRecord.dateReleased) ? this.dateToFrmtDateDetailed(this.ncRecord.dateReleased) : null;
-        this.currentPhysAccountability.releasedBy = this.ncRecord.releasedBy;
-        this.currentPhysAccountability.ncLocation = this.ncRecord.ncLocation;
-        this.currentPhysAccountability.checkedStatus = this.ncRecord.checkedStatus ? ((this.ncRecord.checkedStatus == "o") ? "O" : this.ncRecord.checkedStatus) : "O";
-
-        //frmtDateToDate(strDate);  //convert string date into javascript object
-        //dateToFrmtDate(dateObj);  //convert date object into mmm/dd/yyyy format
-        angular.element('#physicalAccountabilityModal').modal('show');
-    }
-
-    setCheckedOutStatus() {
-        this.currentPhysAccountability.checkedStatus = "O";
-        this.dataService.getCurrentDBTime().then(result => {
-            this.currentPhysAccountability.dateCheckedOut = this.dateToFrmtDate(result.data.currentDate);
-        });
-        this.currentPhysAccountability.checkedOutBy = this.userData.loginId;
-        this.currentPhysAccountability.dateCheckedIn = null;
-        this.currentPhysAccountability.checkedInBy = null;
-
-        this.paDateCheckedStatus = "O";
-        this.currentPhysAccountability.checkedInBy = null;
-        this.currentPhysUpdate = true;
-    }
-
-    setCheckedInStatus() {
-        this.currentPhysAccountability.checkedStatus = "I";
-        this.dataService.getCurrentDBTime().then(result => {
-            this.currentPhysAccountability.dateCheckedIn = this.dateToFrmtDate(result.data.currentDate);
-        });
-        this.currentPhysAccountability.checkedInBy = this.userData.loginId;
-        this.currentPhysAccountability.dateCheckedOut = null;
-        this.currentPhysAccountability.checkedOutBy = null;
-        this.paDateCheckedStatus = "I";
-        this.currentPhysUpdate = true;
-    }
-    setReleasedStatus() {
-        this.currentPhysAccountability.checkedStatus = "R";
-        this.dataService.getCurrentDBTime().then(result => {
-            this.currentPhysAccountability.dateReleased = this.dateToFrmtDate(result.data.currentDate);
-        });
-        this.currentPhysAccountability.releasedBy = this.userData.loginId;
-        this.currentPhysAccountability.dateCheckedOut = null;
-        this.currentPhysAccountability.checkedOutBy = null;
-        this.currentPhysAccountability.dateCheckedIn = null;
-
-        this.currentPhysAccountability.checkedInBy = null;
-
-        this.paDateCheckedStatus = "R";
-        this.currentPhysUpdate = true;
-    }
-    setUnRelease() {
-        this.currentPhysAccountability.dateReleased = null;
-        this.currentPhysAccountability.releasedBy = null;
-        this.physUnReleaseButton = false;
-        this.setCheckedOutStatus();
-    }
-
-    closePhysicalAccountability() {
-        if (this.currentPhysAccountability.ncLocation != this.ncRecord.ncLocation) {
-            this.currentPhysUpdate = true;
-        }
-        if (this.currentPhysAccountability.paComments != this.originalPaComments) {
-            this.paUpdatedComments = this.currentPhysAccountability.paComments;
-            this.isPaCommentsUpdating = true;
-            this.currentPhysUpdate = true;
-        }
-        this.originalPaComments = null;
-
-        this.ncRecord.dateCheckedOut = this.currentPhysAccountability.dateCheckedOut ? this.frmtDateDetailedToDate(this.currentPhysAccountability.dateCheckedOut) : null;
-        this.ncRecord.checkedOutBy = this.currentPhysAccountability.checkedOutBy;
-        this.ncRecord.dateCheckedIn = this.currentPhysAccountability.dateCheckedIn ? this.frmtDateDetailedToDate(this.currentPhysAccountability.dateCheckedIn) : null;
-        this.ncRecord.checkedInBy = this.currentPhysAccountability.checkedInBy;
-        this.ncRecord.dateReleased = this.currentPhysAccountability.dateReleased ? this.frmtDateDetailedToDate(this.currentPhysAccountability.dateReleased) : null;
-        this.ncRecord.ncLocation = this.currentPhysAccountability.ncLocation;
-        this.ncRecord.checkedStatus = this.currentPhysAccountability.checkedStatus;
-        this.currentPhysAccountability = {};
-        angular.element('#physicalAccountabilityModal').modal('hide');
-        if (this.currentPhysUpdate == true) {
-            this.domain.isNcUpdating = true;
-        }
-
-        this.saveData();
-    }
-
-    cancelPhysicalAccountability() {
-        this.currentPhysAccountability = {};
-        this.currentPhysUpdate == false;
-        this.isPaCommentsUpdating == false;
-        this.paDateCheckedStatus = null;
-        this.originalPaComments = null;
-        this.paUpdatedComments = null;
-        angular.element('#physicalAccountabilityModal').modal('hide');
-    }
-
     getCurrentDBTime() {
         this.dataService.getCurrentDBTime().then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                angular.element('#warningMessNcIdent').modal('show');
+                angular.element('#warningMessChIdent').modal('show');
             } else {
                 if (data.currentDate) {
                     return data.currentDate;
                 }
             }
         });
-    }
-    getTraceByLotGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.chIdentificationService.getTraceByLotGridColumns(this.vari[0], this.isTraceBySerial);
-        gridConfig.editing = {
-            "mode": 'cell'
-        };
-        gridConfig.height = 200;
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
-            //'editing.allowDeleting': 'vm.gridcanedit',
-            //'editing.allowAdding':   'vm.gridcanedit',
-        };
-        gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
-            let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.key);
-            if (this.selectedRowIndex !== currentRow) {
-                gridSelectRows(this.traceByLotGridContainer, e.key, false);
-            }
-        };
-        gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
-            if (e.parentType === 'dataRow') {
-                if (e.dataField === 'lotCode') {
-                    e.editorElement.addClass('uppercase');
-                    this.columnValueChanged(e, 'lotCode');
-                } else if (e.dataField === 'heatCode') {
-                    e.editorElement.addClass('uppercase');
-                    this.columnValueChanged(e, 'heatCode');
-                } else if (e.dataField === 'dateCode') {
-                    e.editorElement.addClass('uppercase');
-                    this.columnValueChanged(e, 'dateCode');
-                }
-            }
-        }
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            //On grid data update this event is getting fired with null selected data
-            if (e.selectedRowsData.length > 0) {
-                let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.selectedRowsData[0]);
-                if (this.selectedRowIndex !== currentRow) {
-                    gridSaveEditData(this.traceByLotGridContainer);
-                    // this.saveTaskPlans(true);
-                    // this.updateMemoText(e.selectedRowsData[0]);
-                    // this.capaAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpTaskPlan;
-                    // this.followUpAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpFollowup;
-                    this.selectedRowIndex = gridGetRowIndexByKey(this.traceByLotGridContainer, e.selectedRowsData[0]);
-                }
-            }
-            if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
-                e.component.selectRowsByIndexes(this.selectedRowIndex);
-            }
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-        };
-        gridConfig.onRowRemoving = (e) => {
-            $log.info('onRowRemoving', e);
-        };
-        gridConfig.onInitNewRow = (e) => {
-            $log.info('onInitNewRow', e);
-        };
-        gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
-        };
-
-        return gridConfig;
     }
 
     loadTraceBySerialGrid() {
@@ -3281,50 +2043,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         };
     }
 
-    getAssociatedWoGridConfig() {
-        let self = this;
-        let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.chIdentificationService.getAssociatedWoGridColumns(this.vari[0], this.$scope, this.$compile);
-        // gridConfig['selection'] =  {
-        //     mode: 'single'
-        // }
-        // gridConfig['paging'] = {
-        //     enabled: false
-        // }
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
-        gridConfig.height = 400;
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-        };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            superOnContentReady(e);
-            if (self.repaintGrid) { // grid isn't always loading showing all data
-                self.repaintGrid = false;
-                var dataGrid = getGridInstance(self.associatedWoListGridContainer);
-                dataGrid.refresh();
-            }
-            this.selectWOGridRow(this.assocWoIndex);
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            if (e.selectedRowsData.length > 0) {
-                this.assocWoIndex = gridGetRowIndexByKey(this.associatedWoListGridContainer, e.selectedRowsData[0]);
-                this.currentAssocWo = e.selectedRowsData[0];
-            }
-        };
-        gridConfig.onRowRemoved = (e) => {
-            $log.info('onRowRemoved', e);
-            this.assocWo = e.data;
-            this.updateAssociatedWO(null, null);
-        };
-
-        return gridConfig;
-    }
-
-    populateNcSerialMaster(gridData) {
+    populateChSerialMaster(gridData) {
         for (let i = 0; i < gridData.length; i++) {
             let element = {
                 "businessUnit": this.userData.businessUnit,
@@ -3341,78 +2060,8 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
     }
 
-    defaultAll() {
-        if (this.traceByLotGridData && this.traceByLotGridData.length > 0) {
-            for (let i = 0; i < this.traceByLotGridData.length; i++) {
-                this.traceByLotGridData[i].dateCode = this.defaultDateCode;
-                this.traceByLotGridData[i].heatCode = this.defaultHeatCode;
-                this.traceByLotGridData[i].lotCode = this.defaultLotCode;
-            }
-        }
-    }
-
     warningClickOk() {
         this.doFocus();
-    }
-
-    supplierEditUpdated() {
-        this.updateSiteCode();
-        this.dataModified();
-    }
-
-    updateSiteCode(lookUpArrayIsReady) {
-        if (this.userData.restrictSupplier) {
-            this.ncRecord.siteCodeList = [];
-            let ncSupplier = this.ncRecord.ncSupplier;
-            for (var i in this.userData.supplierSiteCodeMap[ncSupplier]) {
-                this.ncRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[ncSupplier][i]);
-            }
-            if (lookUpArrayIsReady) {
-                //Auto select the supplier if there is only one to select and then lock the field
-                if (this.ncRecord.supplierList.length == 1 && this.ncRecord.siteCodeList.length == 1) {
-                    this.ncRecord.siteCode = this.ncRecord.siteCodeList[0];
-                    this.lookUpUIElementById.siteCode.isReadOnly = true;
-                } else {
-                    //Auto select default site code if there is multiple available in list
-                    if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && this.ncRecord.siteCodeList.indexOf(this.userData.restrictSupplierSite) > -1) {
-                        this.ncRecord.siteCode = this.userData.restrictSupplierSite;
-                    }
-                }
-            }
-            //Clear the sitecode on supplier number change
-            if (this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
-                this.ncRecord.siteCode = "";
-            }
-        } else {
-            this.validateSupplierAndGetSiteCodes();
-        }
-    }
-
-    validateSupplierAndGetSiteCodes() {
-        if (this.ncRecord && this.ncRecord.ncSupplier) {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "supplier": this.ncRecord.ncSupplier
-            };
-            this.chIdentificationService.validateSupplier(params).then(data => {
-                this.ncRecord.siteCodeList = data.siteCodeList;
-                if (this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
-                    this.ncRecord.siteCode = "";
-                }
-            });
-        }
-    }
-
-    openNcSupplierFindForm() {
-        if (!this.getIsStatusViewOnly()) {
-            angular.element('#supplierQuery').modal('show');
-            openSupplierFindForm(this);
-        }
-    }
-
-    supplierFindFormGridClickOK(supplierRowData) {
-        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
-        this.ncRecord.ncSupplier = supplierRowData.supplierNumber;
     }
 
     changeState() {
@@ -3426,12 +2075,12 @@ class ChIdentificationController extends ComplaintHandlingController {
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (this.ncRecord) {
+        if (this.chRecord) {
             switch (eventType) {
                 case "stateChange":
                     if (event) {
-                        //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && !this.ncRecord.ncsn && !this.continueWithoutSaving) {
+                        //Need to show warning when user wants to navigate to different screen without creating a CH
+                        if (!this.isFromChUIConfig && !this.chRecord.chsn && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;
@@ -3443,8 +2092,8 @@ class ChIdentificationController extends ComplaintHandlingController {
                     super.cleanup();
                     $log.info("goingtostate=", super.getGoingToState());
                     // this.saveData();
-                    if ((!super.getGoingToState().includes("app.complainthandling") || super.getGoingToState().includes("app.complainthandling.nclist")) && this.ncRecord && this.ncRecord.ncsn > 0) {
-                        super.unlockNc(this.ncRecord.ncsn);
+                    if ((!super.getGoingToState().includes("app.complainthandling") || super.getGoingToState().includes("app.complainthandling.chlist")) && this.chRecord && this.chRecord.chsn > 0) {
+                        super.unlockCh(this.chRecord.chsn);
                     }
                     doLogout = false;
                     break;
@@ -3455,9 +2104,9 @@ class ChIdentificationController extends ComplaintHandlingController {
                 case "tip:logout":
                     $log.info("unloadHandler");
                     super.cleanup();
-                    if (this.ncRecord && this.ncRecord.ncsn > 0) {
-                        this.saveNcDataToDb(true);
-                        super.unlockNc(this.ncRecord.ncsn);
+                    if (this.chRecord && this.chRecord.chsn > 0) {
+                        this.saveChDataToDb(true);
+                        super.unlockCh(this.chRecord.chsn);
                     }
                     doLogout = false;
                     break;
@@ -3466,28 +2115,6 @@ class ChIdentificationController extends ComplaintHandlingController {
         return doLogout;
     }
 
-    insertPartNumber() {
-        openPartNumberFindForm(this, true);
-    }
-
-    partNumberFindFormGridClickOK(selectedRow) {
-        angular.element('#partNumberQuery').modal('hide');
-        this.ncRecord.ncPn = selectedRow[0].partNumber;
-        this.dataModified();
-    }
-
-    insertPoNumber() {
-        angular.element('#poNumberQuery').modal('show');
-        openPoNumberFindForm(this, true);
-    }
-
-    poNumberFindFormGridClickOK(selectedRow) {
-        angular.element('#poNumberQuery').modal('hide');
-        this.ncRecord.ncPo = selectedRow[0].poNumber;
-        this.ncRecord.ncLn = selectedRow[0].poLine;
-        this.ncRecord.releaseNum = selectedRow[0].releaseNum;
-        this.dataModified();
-    }
 
     openCustomerFindForm() {
         angular.element('#customerQuery').modal('show');
@@ -3496,565 +2123,24 @@ class ChIdentificationController extends ComplaintHandlingController {
 
     customerFindFormGridClickOK(selectedRow) {
         angular.element('#customerQuery').modal('hide');
-        this.ncRecord.customerNumber = selectedRow[0].customer;
+        this.chRecord.customerNumber = selectedRow[0].customer;
         this.dataModified();
     }
 
-    openNcReceiverFindForm() {
-        angular.element('#receiverQuery').modal('show');
-        openReceiverFindForm(this);
-    }
-
-    receiverFindFormGridClickOK(selectedRow) {
-        angular.element('#receiverQuery').modal('hide');
-        if (!this.addNewReceiversFlag) {
-            this.ncRecord.ncRecNum = selectedRow.receiverNum;
-            this.dataModified();
-        } else {
-            this.addNewAssociatedReceivers(selectedRow);
-        }
-    }
-    //loginId find form
-    //3 separate buttons open the same find form.
-    //setting a value to determine which button is pressed
-    openCheckedOutLoginFindForm() {
-        this.physicalAccountLoginIdCaller = "checkedOutBy";
-        this.openPhysicalAccountabilityLoginFindForm();
-    }
-    openCheckedInLoginFindForm() {
-        this.physicalAccountLoginIdCaller = "checkedInBy";
-        this.openPhysicalAccountabilityLoginFindForm();
-    }
-    openReleasedByLoginFindForm() {
-        this.physicalAccountLoginIdCaller = "releasedBy";
-        this.openPhysicalAccountabilityLoginFindForm();
-    }
-
-    openLocationForm() {
-        angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, enums.MODULE_NAME_NC);
-    }
-
-    locationFindFormGridClickOK(selectedRow) {
-        this.currentPhysAccountability.ncLocation = selectedRow[0].locateCode;
-        angular.element('#locationQuery').modal('hide');
-    }
-
-    openWorkOrderFindForm() {
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
-    }
-
-    selectWorkOrderFind(selectedRow) {
-        angular.element('#WorkOrderFind').modal('hide');
-        if (this.addingAssociatedWO) {
-            this.addNewAssociatedWO(selectedRow);
-        } else {
-            this.ncRecord.workOrder = selectedRow.workOrder;
-            this.ncRecord.ncPn = selectedRow.partNumber;
-            this.ncRecord.ncProject = selectedRow.project;
-            this.ncRecord.ncPnRev = selectedRow.partRevision;
-            this.ncRecord.planner = selectedRow.planner;
-            this.ncRecord.ncPnDesc = selectedRow.partDesc;
-            this.ncRecord.ncPartCriticality = selectedRow.partCriticalityCode;
-            this.ncRecord.mslLevel = selectedRow.moistureSensitivityLevel;
-            this.ncRecord.unitOfMeasure = selectedRow.unitOfMeasure;
-            this.ncRecord.productGroup = selectedRow.productGroup;
-            this.ncRecord.productSubgroup = selectedRow.productSubgroup;
-            this.ncRecord.fracasIdentifier = selectedRow.fracasIdentifier;
-            this.ncRecord.warehouse = selectedRow.warehouse;
-            this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
-            this.ncRecord.ncModelNumber = selectedRow.modelNumber;
-            this.ncRecord.ncCommodity = selectedRow.commodityCode;
-            this.ncRecord.ncBuyer = selectedRow.partBuyer;
-            this.ncRecord.partFamily = selectedRow.partFamily;
-            this.ncRecord.ncPriority = selectedRow.priorityRating;
-            this.ncRecord.ncContract = selectedRow.contract;
-            this.ncRecord.ncDrawNum = selectedRow.drawingNumber;
-            /**
-             * TODO - Discuss with Niraj why these values are not showing up on the screen
-             * even though the bindValue matches and dataModified is triggered.
-            this.ncRecord.ncModelNumber = "MODEL NUM";
-            this.ncRecord.ncPartCriticality = 'PART CRIT'; //drop down
-            this.ncRecord.partFamily = "partFamily";
-            this.ncRecord.productGroup = "PRD GRP";
-            this.ncRecord.productSubgroup = "PRD SUB GRP";
-            this.ncRecord.fracasIdentifier = "FRACAS"; //DROPDOWN
-             */
-            this.workOrderModified();
-        }
-    }
-
-    openLocationFindForm() {
-        let findFormParams = {};
-        findFormParams.moduleType = "NC";
-        findFormParams.useContractToLocation = this.ncType.useContractToLocation;
-        findFormParams.contract = this.ncRecord.ncContract;
-
-        angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, findFormParams);
-    }
-
-    locationFindFormGridClickOK(selectedRow) {
-        angular.element('#locationQuery').modal('hide');
-        this.ncRecord.ncLocation = selectedRow[0].locateCode;
-        this.dataModified();
-    }
-
-    openProcessCodeFindForm() {
-        angular.element('#processCodeQuery').modal('show');
-        openProcessCodeFindForm(this);
-    }
-
-    processCodeFindFormGridClickOK(selectedRow) {
-        angular.element('#processCodeQuery').modal('hide');
-        this.ncRecord.processCode = selectedRow[0].processCode;
-        this.dataModified();
-    }
-
-    openProgramFindForm() {
-        let findFormParams = {};
-        findFormParams.moduleType = "NC";
-        findFormParams.useContractToProgram = this.ncType.useContractToProgram;
-        findFormParams.contract = this.ncRecord.ncContract;
-        findFormParams.useProjectToProgram = this.ncType.useProjectToProgram;
-        findFormParams.project = this.ncRecord.ncProject;
-
-        angular.element('#programQuery').modal('show');
-        openProgramFindForm(this, findFormParams);
-    }
-
-    programFindFormGridClickOK(selectedRow) {
-        angular.element('#programQuery').modal('hide');
-        this.ncRecord.ncProgramcode = selectedRow[0].programCode;
-        this.dataModified();
-    }
-
-    openOperationFindForm() {
-        let findFormParams = {};
-        findFormParams.appliesTo = ["APPLIES_TO_NC"];
-        findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
-        findFormParams.factory = this.ncRecord.ncFactoryCode;
-        findFormParams.workOrder = this.ncRecord.workOrder;
-        findFormParams.filterOpcodeFindForm = this.ncType.filterOpcodeFindForm;
-
-        angular.element('#OperationFind').modal('show');
-        openOperationFindForm(this, findFormParams);
-    }
-
-    selectOperationFind(selectedRow) {
-        angular.element('#OperationFind').modal('hide');
-        this.ncRecord.operationCode = selectedRow[0].operationCode;
-        this.dataModified();
-    }
-
-    openSupPartFindForm() {
-        this.focusId = 'ncSupPn';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.ncRecord.ncPn);
-    }
-
-    openMfgPartFindForm() {
-        this.focusId = 'mfgPartNumber';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.ncRecord.ncPn);
-    }
-
-    alternatePartGridClickOK(selectedRow) {
-        angular.element('#alternatePartQuery').modal('hide');
-        if (this.focusId == 'ncSupPn') {
-            this.ncRecord.ncSupPn = selectedRow.supplierPartNumber;
-            this.dataModified();
-        } else if (this.focusId == 'mfgPartNumber') {
-            this.ncRecord.mfgPartNumber = selectedRow.mfgPartNumber;
-            this.dataModified();
-        }
-    }
-
-    openFactoryFindForm() {
-        angular.element('#factoryQuery').modal('show');
-        openFactoryFindForm(this, "NC");
-    }
-
-    factoryFindFormGridClickOK(selectedRow) {
-        angular.element('#factoryQuery').modal('hide');
-        this.ncRecord.ncFactoryCode = selectedRow[0].factoryCode;
-        this.dataModified();
-    }
-
-    openProductGroupFindForm() {
-        angular.element('#productGroupQuery').modal('show');
-        openProductGroupFindForm(this);
-    }
-
-    productGroupFindFormGridClickOK(selectedRow) {
-        angular.element('#productGroupQuery').modal('hide');
-        this.ncRecord.productGroup = selectedRow[0].productGroup;
-        this.dataModified();
-    }
-
-    openProductSubGroupFindForm() {
-        angular.element('#productSubGroupQuery').modal('show');
-        openProductSubGroupFindForm(this);
-    }
-
-    productSubGroupFindFormGridClickOK(selectedRow) {
-        angular.element('#productSubGroupQuery').modal('hide');
-        this.ncRecord.productSubgroup = selectedRow[0].productSubgroup;
-        this.dataModified();
-    }
-
-    openWorkCenterFindForm() {
-        angular.element('#workCenterQuery').modal('show');
-        openWorkCenterFindForm(this);
-    }
-
-    workCenterFindFormGridClickOK(selectedRow) {
-        angular.element('#workCenterQuery').modal('hide');
-        this.ncRecord.workCenter = selectedRow.workCenter;
-        this.dataModified();
-    }
-
-    openProjectFindForm() {
-        let findFormParams = {};
-        findFormParams.useProgramToProject = this.ncType.useProgramToProject;
-        findFormParams.programCode = this.ncRecord.ncProgramcode;
-
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this, findFormParams);
-    }
-
-    projectFindFormGridClickOK(selectedRow) {
-        angular.element('#projectQuery').modal('hide');
-        this.ncRecord.ncProject = selectedRow[0].project;
-    }
-
-    openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
-    }
-
-    clickContractOkFunction(selectedRow) {
-        angular.element('#contractQuery').modal('hide');
-        this.ncRecord.ncContract = selectedRow[0].contract;
-    }
 
     drilldownAuthor() {
-        this.viewInfoDrilldown(this.ncRecord.ncInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.chRecord.chInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
     drilldownSupervisor() {
-        this.viewInfoDrilldown(this.ncRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.chRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
     drilldownBuyer() {
-        this.viewInfoDrilldown(this.ncRecord.ncBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        this.viewInfoDrilldown(this.chRecord.chBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
     }
     drilldownPlanner() {
-        this.viewInfoDrilldown(this.ncRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.viewInfoDrilldown(this.chRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
-
-    openAssociatedReceiverModal() {
-        if (this.lookUpUIElementById.ncRecNum.isAddButtonEnable) {
-            if (this.ncRecord && this.ncRecord.ncsn > 0 && this.ncRecord.businessUnit && this.ncRecord.ncRecNum) {
-                this.currentAssocReceiver = {};
-                angular.element("#associatedReceiverModal").modal("show");
-                this.assocaitedReceiversGridConfig = this.getAssociatedReceiversGridConfig();
-                let params = {
-                    "ncsn": this.ncRecord.ncsn,
-                    "businessUnit": this.ncRecord.businessUnit
-                };
-                this.chIdentificationService.getNcMutipleReceivers(params).then(data => {
-                    if (data.message) {
-                        angular.element("#associatedReceiverModal").modal("hide");
-                        this.warningMessage = data.message;
-                        angular.element("#warningMessNcIdent").modal("show");
-                    } else {
-                        if (data.ncMutipleReceiversList) {
-                            this.assocaitedReceiversGridData = data.ncMutipleReceiversList;
-                        } else {
-                            this.assocaitedReceiversGridData = [];
-                        }
-                    }
-                });
-            }
-        }
-    }
-
-    getAssociatedReceiversGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.chIdentificationService.getAssociatedReceiversGridColumns(this.vari[0], this.$scope, this.$compile);
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-        };
-        gridConfig.height = 400;
-        gridConfig.scrolling = {
-            "mode": 'virtual',
-        };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            superOnContentReady(e);
-            this.selectReceiverRowFromList(e);
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            //On grid data update this event is getting fired with null selected data
-        };
-        gridConfig.onRowRemoved = (e) => {
-            $log.info('onRowRemoved', e);
-            this.saveReceiversData();
-            this.selectReceiverRowFromList(e);
-            //On grid data update this event is getting fired with null selected data
-        };
-
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            this.currentAssocReceiver = e.data;
-        };
-        // gridConfig['onRowRemoving'] = (e) => {
-        //     $log.info('onRowRemoving', e);
-        // }
-        // gridConfig['onInitNewRow'] = (e) => {
-        //     $log.info('onInitNewRow', e);
-        // }
-        // gridConfig['onRowUpdating'] =(e) => {
-        //     $log.info('onRowUpdating');
-        // }
-
-        return gridConfig;
-    }
-
-    selectReceiverRowFromList(e) {
-        let dataGrid = getGridInstance(this.assocaitedReceiversGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
-        if (keys.length == 0) {
-            e.component.selectRowsByIndexes(0);
-            this.currentAssocReceiver = e.component.getSelectedRowsData(0)[0];
-        }
-    }
-
-    addNewReceivers() {
-        this.addNewReceiversFlag = true;
-        angular.element("#associatedReceiverModal").modal("hide");
-        angular.element('#receiverQuery').modal('show');
-        openReceiverFindForm(this);
-    }
-
-    addNewAssociatedReceivers(selectedRowReceiver) {
-        if (selectedRowReceiver) {
-            if (!this.checkForDuplicateReceiverData(selectedRowReceiver)) {
-                this.addNewReceiversFlag = false;
-                angular.element('#receiverQuery').modal('hide');
-                angular.element("#associatedReceiverModal").modal("show");
-                let associatedGridRow = {};
-                associatedGridRow.ncMultipleReceiversPk = 0;
-                associatedGridRow.ncsn = this.ncRecord.ncsn;
-                associatedGridRow.addedReceiverQty = null;
-                associatedGridRow.receiverNum = selectedRowReceiver.receiverNum;
-                associatedGridRow.partNumber = selectedRowReceiver.partNumber;
-                associatedGridRow.poNumber = selectedRowReceiver.poNumber;
-                associatedGridRow.lineNumber = selectedRowReceiver.lineNumber;
-                associatedGridRow.businessUnit = selectedRowReceiver.businessUnit;
-                associatedGridRow.releaseNum = selectedRowReceiver.releaseNum;
-                associatedGridRow.wdsProject = selectedRowReceiver.wdsProject;
-                associatedGridRow.supplier = selectedRowReceiver.supplier;
-                associatedGridRow.inspBy = selectedRowReceiver.inspBy;
-                associatedGridRow.dateRec = selectedRowReceiver.dateRec;
-                associatedGridRow.dateInsp = selectedRowReceiver.dateInsp;
-                associatedGridRow.dueDate = selectedRowReceiver.dueDate;
-                associatedGridRow.dateCompleted = selectedRowReceiver.dateCompleted;
-                associatedGridRow.lotQty = selectedRowReceiver.lotQty;
-                associatedGridRow.isSerialized = selectedRowReceiver.isSerialized == "T" ? true : false;
-                associatedGridRow.isLotControlled = selectedRowReceiver.isLotControlled == "T" ? true : false;
-                associatedGridRow.isLotAndSerialized = selectedRowReceiver.isLotSerial == "T" ? true : false;
-
-                this.newlyAddedReceiverRow = associatedGridRow;
-                this.assocaitedReceiversGridData.push(associatedGridRow);
-
-                if (this.ncRecord.ncSerials == "F" && this.ncRecord.ncLotControlled == "F") {
-                    if (this.ncType.adjustNcQtyToRiQty == "F") {
-                        this.addRecQtyToNcMessage = this.vari[0].ADD_QTY_TO_NC;
-                        this.recQty = 0;
-                        angular.element("#addRecQtyModal").modal("show");
-                    } else {
-                        associatedGridRow.addedReceiverQty = associatedGridRow.lotQty;
-                    }
-                } else {
-                    if (this.ncType.autoAllocateRiSnTrace == "F") {
-                        this.openAllocateDeallocateReceiverModal();
-                    } else {
-                        this.autoAllocateReceiverTracebility();
-                    }
-                }
-            } else {
-                angular.element("#associatedReceiverModal").modal("show");
-            }
-        }
-    }
-
-    checkForDuplicateReceiverData(selectedRowReceiver) {
-        let duplicateReceiverExist = false;
-        for (let i = 0; i < this.assocaitedReceiversGridData.length; i++) {
-            if (this.assocaitedReceiversGridData[i].receiverNum == selectedRowReceiver.receiverNum) {
-                duplicateReceiverExist = true;
-                break;
-            }
-        }
-        return duplicateReceiverExist;
-    }
-
-    deleteReceiver() {
-        let dataGrid = getGridInstance(this.assocaitedReceiversGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData();
-        if (selectedRows) {
-            $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
-            let rowKeys = dataGrid.getSelectedRowKeys();
-            let self = this;
-            angular.forEach(rowKeys, (row) => {
-                $log.info('clickDelete row', row);
-                let rIndex = gridGetRowIndexByKey(self.assocaitedReceiversGridContainer, row);
-                gridDeleteRow(self.assocaitedReceiversGridContainer, rIndex);
-            });
-        }
-    }
-
-    saveReceiversData() {
-        let nonconform = angular.copy(this.ncRecord);
-        this.changeDatesToDbCompatibleFormat(nonconform);
-        let ncMultipleReceiverList = [];
-        for (let i = 0; i < this.assocaitedReceiversGridData.length; i++) {
-            let ncMutipleReceivers = {
-                "ncMultipleReceiversPk": this.assocaitedReceiversGridData[i].ncMultipleReceiversPk,
-                "ncsn": this.assocaitedReceiversGridData[i].ncsn,
-                "receiverNum": this.assocaitedReceiversGridData[i].receiverNum,
-                "poNumber": this.assocaitedReceiversGridData[i].poNumber,
-                "lineNumber": this.assocaitedReceiversGridData[i].lineNumber,
-                "businessUnit": this.assocaitedReceiversGridData[i].businessUnit,
-                "addedReceiverQty": this.assocaitedReceiversGridData[i].addedReceiverQty,
-                "releaseNum": this.assocaitedReceiversGridData[i].releaseNum,
-                "lotQty": this.assocaitedReceiversGridData[i].lotQty
-            };
-            ncMultipleReceiverList.push(ncMutipleReceivers);
-        }
-        let params = {
-            "ncMultipleReceiverList": ncMultipleReceiverList,
-            "ncsn": this.ncRecord.ncsn,
-            "businessUnit": this.ncRecord.businessUnit,
-            "ncRecord": nonconform
-        };
-        this.chIdentificationService.saveNcMutipleReceivers(params).then(data => {
-            this.refreshAssociatedReceiverGridData(data);
-        });
-    }
-
-    addReceiverQtyToNcClickOk() {
-        this.recQtyWarningShow = false;
-        let dataGrid = getGridInstance(this.assocaitedReceiversGridContainer);
-        dataGrid.selectRows(this.newlyAddedReceiverRow, false);
-        let selectedRowData = dataGrid.getSelectedRowsData()[0];
-        if (this.recQty > 0 && selectedRowData.lotQty >= this.recQty) {
-            selectedRowData.addedReceiverQty = this.recQty;
-            angular.element("#addRecQtyModal").modal("hide");
-            this.saveReceiversData();
-            // this.ncRecord.ncQtyNc = (this.ncRecord.ncQtyNc !=0 && this.ncRecord.ncQtyNc)? this.ncRecord.ncQtyNc + this.recQty: this.recQty;
-            // this.ncRecord.ncLotQty = (this.ncRecord.ncLotQty !=0 && this.ncRecord.ncLotQty)? this.ncRecord.ncLotQty + this.recQty: this.recQty;
-            // this.ncRecord.ncQtyInsp = (this.ncRecord.ncQtyInsp !=0 && this.ncRecord.ncQtyInsp)? this.ncRecord.ncQtyInsp + this.recQty: this.recQty;
-        } else {
-            this.recQtyWarningShow = true;
-        }
-    }
-
-    openAllocateDeallocateReceiverModal() {
-        if (this.newlyAddedReceiverRow.isLotControlled || this.newlyAddedReceiverRow.isSerialized || this.newlyAddedReceiverRow.isLotAndSerialized) {
-            this.tracebilityMode = 'RI';
-            let params = {
-                "businessUnit": this.newlyAddedReceiverRow.businessUnit,
-                "receiverNum": this.newlyAddedReceiverRow.receiverNum,
-                "isLotControlled": this.newlyAddedReceiverRow.isLotControlled,
-                "isSerialized": this.newlyAddedReceiverRow.isSerialized,
-                "isLotAndSerialized": this.newlyAddedReceiverRow.isLotAndSerialized
-            };
-            this.chIdentificationService.getReceiverTracebility(params).then(data => {
-                if (data.message) {
-
-                } else {
-                    if (data.receiverTraceabilityList && data.receiverTraceabilityList.length > 0) {
-                        angular.element("#allocateDeallocateTraceableGridModal").modal("show");
-                        this.traceGridConfig = this.getTraceableGridConfig(this.tracebilityMode);
-                        this.assignGridConfig = this.getTraceableGridConfig(this.tracebilityMode);
-                        this.assignGridData = data.receiverTraceabilityList;
-                        this.traceGridData = [];
-                    } else {
-                        this.assignGridData = [];
-                        this.traceGridData = [];
-                    }
-                }
-            });
-        }
-    }
-    // for WO serial number modal
-    inputSerial() {
-        var found = false;
-        var selectedOpts = $('#assignedSerial option');
-        let foundOpts = [];
-        for (var i = 0; i < selectedOpts.length; i++) {
-            if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
-                found = true;
-                foundOpts.push(selectedOpts[i]);
-                this.manageAssignedUnassignedSerials(this.assignGridData, this.assignGridDataIndexMap, this.traceGridData, this.traceGridDataIndexMap, foundOpts);
-                $('#inputAssignedSerial').val("");
-                break;
-            }
-        }
-        if (found == false) {
-            selectedOpts = $('#unassignedSerial option');
-            // console.log($('#inputAssignedSerial').val());
-            for (i = 0; i < selectedOpts.length; i++) {
-                if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
-                    found = true;
-                    foundOpts.push(selectedOpts[i]);
-                    this.manageAssignedUnassignedSerials(this.traceGridData, this.traceGridDataIndexMap, this.assignGridData, this.assignGridDataIndexMap, foundOpts);
-                    $('#inputAssignedSerial').val("");
-                    break;
-                }
-            }
-        }
-    }
-
-    manageAssignedUnassignedSerials(arrayFrom, arrayFromIndexMap, arrayTo, arrayToIndexMap, selectedOpts) {
-        //var x = "STAHP HERE";
-        if (selectedOpts) {
-            for (let i = 0; i < selectedOpts.length; i++) {
-                let elementIndex = arrayFromIndexMap.indexOf(selectedOpts[i].value);
-                if (elementIndex > -1) {
-                    arrayTo.push(arrayFrom[elementIndex]);
-                    arrayFrom.splice(elementIndex, 1);
-                    arrayToIndexMap.push(arrayFromIndexMap[elementIndex]);
-                    arrayFromIndexMap.splice(elementIndex, 1);
-                }
-            }
-        }
-    }
-
-    snTraceMoveRight() {
-        var selectedOpts = $('#unassignedSerial option:selected');
-        this.manageAssignedUnassignedSerials(this.traceGridData, this.traceGridDataIndexMap, this.assignGridData, this.assignGridDataIndexMap, selectedOpts);
-    }
-
-    snTraceMoveRightAll() {
-        var selectedOpts = $('#unassignedSerial option');
-        this.manageAssignedUnassignedSerials(this.traceGridData, this.traceGridDataIndexMap, this.assignGridData, this.assignGridDataIndexMap, selectedOpts);
-    }
-
-    snTraceMoveLeft() {
-        var selectedOpts = $('#assignedSerial option:selected');
-        this.manageAssignedUnassignedSerials(this.assignGridData, this.assignGridDataIndexMap, this.traceGridData, this.traceGridDataIndexMap, selectedOpts);
-    }
-
-    snTraceMoveLeftAll() {
-        var selectedOpts = $('#assignedSerial option');
-        this.manageAssignedUnassignedSerials(this.assignGridData, this.assignGridDataIndexMap, this.traceGridData, this.traceGridDataIndexMap, selectedOpts);
-    }
-    //for WO serial modal
+   
 
     //for RI modal
     moveTraceToAssign() {
@@ -4074,7 +2160,6 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
     }
     //for RI modal
-
     getTraceableGridConfig(tracebilityMode) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         if (tracebilityMode == 'RI') {
@@ -4111,9 +2196,9 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.moveData = e.component.getSelectedRowsData();
     }
 
-    getSelectNcLetterGridConfig() {
+    getSelectChLetterGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.chIdentificationService.getSelectNcLetterGridColumns(this.vari[0]);
+        gridConfig.columns = this.chIdentificationService.getSelectChLetterGridColumns(this.vari[0]);
         gridConfig.height = 200;
         gridConfig.scrolling = {
             "mode": 'infinte'
@@ -4129,16 +2214,16 @@ class ChIdentificationController extends ComplaintHandlingController {
 
     saveAllocateDeallocateTraceable() {
         if (this.assignGridData && this.assignGridData.length > 0) {
-            if (this.ncData.nclines && this.ncData.nclines.length > 0) {
-                angular.element("#selectNcLetterModal").modal("show");
-                this.selectNcLetterGridConfig = this.getSelectNcLetterGridConfig();
-                this.ncLetterListGridData = this.ncData.nclines;
+            if (this.chData.chlines && this.chData.chlines.length > 0) {
+                angular.element("#selectChLetterModal").modal("show");
+                this.selectChLetterGridConfig = this.getSelectChLetterGridConfig();
+                this.chLetterListGridData = this.chData.chlines;
             } else {
                 this.saveAssociatedTracebility();
             }
         } else {
             this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_SN;
-            angular.element("#warningMessNcIdent").modal("show");
+            angular.element("#warningMessChIdent").modal("show");
         }
     }
 
@@ -4150,368 +2235,22 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
     }
 
-    saveReceiverTracebility() {
-        let nonconform = angular.copy(this.ncRecord);
-        this.changeDatesToDbCompatibleFormat(nonconform);
-        let selectedNcLetterLines = [];
-        let dataGrid = getGridInstance(this.selectNcLetterContainer);
-        let selectedNcLineRows = dataGrid.getSelectedRowsData();
-        if (selectedNcLineRows && selectedNcLineRows.length > 0) {
-            for (let i = 0; i < selectedNcLineRows.length; i++) {
-                selectedNcLetterLines.push(selectedNcLineRows[i].ncLetter);
-            }
-        }
-        let ncMultipleReceiverList = [];
-        for (let i = 0; i < this.assocaitedReceiversGridData.length; i++) {
-            let ncMutipleReceivers = {
-                "ncMultipleReceiversPk": this.assocaitedReceiversGridData[i].ncMultipleReceiversPk,
-                "ncsn": this.assocaitedReceiversGridData[i].ncsn,
-                "receiverNum": this.assocaitedReceiversGridData[i].receiverNum,
-                "poNumber": this.assocaitedReceiversGridData[i].poNumber,
-                "lineNumber": this.assocaitedReceiversGridData[i].lineNumber,
-                "businessUnit": this.assocaitedReceiversGridData[i].businessUnit,
-                "addedReceiverQty": this.assocaitedReceiversGridData[i].addedReceiverQty,
-                "releaseNum": this.assocaitedReceiversGridData[i].releaseNum,
-                "lotQty": this.assocaitedReceiversGridData[i].lotQty
-            };
-            ncMultipleReceiverList.push(ncMutipleReceivers);
-        }
-        let params = {
-            "isAutoAllocate": false,
-            "ncsn": this.ncRecord.ncsn,
-            "modLinkFrom": this.ncRecord.modLinkFrom,
-            "businessUnit": this.ncRecord.businessUnit,
-            "ncMultipleReceiverList": ncMultipleReceiverList,
-            "receiverTraceabilityList": this.assignGridData,
-            "selectedNcLetterLines": selectedNcLetterLines,
-            "ncRecord": nonconform
-        };
-        this.chIdentificationService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params).then(data => {
-            this.refreshAssociatedReceiverGridData(data);
-        });
-    }
-
-    autoAllocateReceiverTracebility() {
-        if (this.newlyAddedReceiverRow.isLotControlled || this.newlyAddedReceiverRow.isSerialized || this.newlyAddedReceiverRow.isLotAndSerialized) {
-            let nonconform = angular.copy(this.ncRecord);
-            this.changeDatesToDbCompatibleFormat(nonconform);
-            let ncMultipleReceiverList = [];
-            for (let i = 0; i < this.assocaitedReceiversGridData.length; i++) {
-                let ncMutipleReceivers = {
-                    "ncMultipleReceiversPk": this.assocaitedReceiversGridData[i].ncMultipleReceiversPk,
-                    "ncsn": this.assocaitedReceiversGridData[i].ncsn,
-                    "receiverNum": this.assocaitedReceiversGridData[i].receiverNum,
-                    "poNumber": this.assocaitedReceiversGridData[i].poNumber,
-                    "lineNumber": this.assocaitedReceiversGridData[i].lineNumber,
-                    "businessUnit": this.assocaitedReceiversGridData[i].businessUnit,
-                    "addedReceiverQty": this.assocaitedReceiversGridData[i].addedReceiverQty,
-                    "releaseNum": this.assocaitedReceiversGridData[i].releaseNum,
-                    "lotQty": this.assocaitedReceiversGridData[i].lotQty
-                };
-                ncMultipleReceiverList.push(ncMutipleReceivers);
-            }
-            let params = {
-                "businessUnit": this.newlyAddedReceiverRow.businessUnit,
-                "receiverNum": this.newlyAddedReceiverRow.receiverNum,
-                "isLotControlled": this.newlyAddedReceiverRow.isLotControlled,
-                "isSerialized": this.newlyAddedReceiverRow.isSerialized,
-                "isLotAndSerialized": this.newlyAddedReceiverRow.isLotAndSerialized,
-                "ncsn": this.ncRecord.ncsn,
-                "modLinkFrom": this.ncRecord.modLinkFrom,
-                "ncMultipleReceiverList": ncMultipleReceiverList,
-                "ncRecord": nonconform
-            };
-            this.chIdentificationService.autoAllocateReceiverTracebility(params).then(data => {
-                this.refreshAssociatedReceiverGridData(data);
-            });
-        }
-    }
-
-    refreshAssociatedReceiverGridData(data) {
-        if (data.message) {
-            // angular.element("#associatedReceiverModal").modal("hide")
-            this.warningMessage = data.message;
-            angular.element("#warningMessNcIdent").modal("show");
+    changeDatesToDbCompatibleFormat(chRecord) {
+        if (chRecord.chDateCreat) {
+            chRecord.chDateCreat = this.dateToFrmtDate(chRecord.chDateCreat);
         } else {
-            if (data.ncMutipleReceiversList) {
-                this.assocaitedReceiversGridData = data.ncMutipleReceiversList;
-            } else {
-                this.assocaitedReceiversGridData = [];
-            }
-            this.isNcUpdating = true;
-            this.getNcRecordInfo();
+            chRecord.chDateCreat = $('#chDateCreat').val() ? $('#chDateCreat').val() : null;
         }
-    }
-
-    // Multiple WorkOrders
-    openAssociatedWorkOrdersForm() {
-        let self = this;
-        if (!this.isNullOrEmpty(this.ncRecord.workOrder) && !this.domain.isNcCreating) {
-            this.cleanupAssocWO();
-            angular.element('#associatedWorkOrders').modal('show');
-            let params = {
-                "ncsn": this.ncRecord.ncsn,
-                "businessUnit": this.ncRecord.businessUnit
-            };
-
-            this.dataService.getAssociatedWorkOrders(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMessNcIdent').modal('show');
-                } else {
-                    var statusArr = ['NEW', 'SPR', 'WPD', 'WD', 'WCA'];
-                    this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
-                    this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
-                    this.addingAssociatedWO = true;
-                    this.associatedWoListGridData = data.data.workOrderList;
-                    this.assocWoCount = this.associatedWoListGridData.length;
-                    this.assocWoIndex = 0;
-                    self.repaintGrid = true;
-                }
-            });
-        }
-    }
-
-    navigateAssocWo(indexMove) {
-        if (indexMove == 0) {
-            this.selectWOGridRow(0);
-        } else if (indexMove >= this.assocWoCount - 1) {
-            this.selectWOGridRow(this.assocWoCount - 1);
+        if (chRecord.chDateAware) {
+            chRecord.chDateAware = this.dateToFrmtDate(chRecord.chDateAware);
         } else {
-            this.assocWoIndex = this.assocWoIndex + indexMove;
-            this.selectWOGridRow(this.assocWoIndex);
+            chRecord.chDateAware = $('#chDateAware').val() ? $('#chDateAware').val() : null;
         }
-    }
-
-    selectWOGridRow(index) {
-        if (index > -1) {
-            this.assocWoIndex = index;
-            gridSelectRowsByIndexes(this.associatedWoListGridContainer, [this.assocWoIndex]);
-            this.currentAssocWo = gridGetSelectedRowsData(this.associatedWoListGridContainer);
-        }
-    }
-
-    allowPrevAssocWO() {
-        return (this.assocWoCount > 0 && this.assocWoIndex > 0);
-    }
-    allowNextAssocWO() {
-        return (this.assocWoCount > 0 && this.assocWoIndex < (this.assocWoCount - 1));
-    }
-
-    addAssocWO() {
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this, this.ncRecord.ncSerials == 'T' ? "S" : "", this.ncRecord.ncPn);
-    }
-
-    addNewAssociatedWO(workOrder) {
-        let self = this;
-        let alreadyExists = (workOrder.workOrder == self.ncRecord.workOrder);
-        self.associatedWoListGridData.forEach(function (element) {
-            $log.info(element.workOrder);
-            if (element.workOrder == workOrder.workOrder) {
-                alreadyExists = true;
-            }
-        });
-
-        if (!alreadyExists) {
-            self.assocWo = workOrder;
-            self.woQtyToAdd = workOrder.orderQty;
-
-            if (this.ncRecord.ncSerials == "F") {
-                if (self.ncType.adjustNcQtyToWoQty == "T") {
-                    self.appendAssocWO(self.assocWo);
-                    this.updateAssociatedWO(null, null);
-                } else {
-                    self.woQtyMax = workOrder.orderQty;
-                    angular.element('#assocWoQty').modal('show');
-                }
-            } else {
-                if (this.ncType.autoAllocateWoSn == "F") {
-                    this.openAllocateDeallocateWorkOrderModal(self.assocWo, true);
-                } else {
-                    this.autoAllocateWorkOrderTracebility(this.assocWo.workOrder);
-                }
-            }
-        }
-    }
-
-    assocWoQtyAccept() {
-        angular.element('#asssocWoQty').modal('hide');
-        this.appendAssocWO(this.assocWo);
-        this.updateAssociatedWO(null, null);
-    }
-
-    appendAssocWO(workOrder) {
-        let element = {
-            "workOrder": workOrder.workOrder,
-            "partNumber": workOrder.partNumber,
-            "partRevision": workOrder.partRevision,
-            "orderQty": workOrder.orderQty,
-            "project": workOrder.project,
-            "planner": workOrder.planner,
-            "subjobNum": workOrder.subjobNum,
-            "customerId": workOrder.customerId,
-            "acctClassCode": workOrder.acctClassCode,
-            "workOrderType": workOrder.workOrderType,
-            "woOffset": workOrder.woOffset,
-            "woPriority": workOrder.woPriority,
-            "workSupervisor": workOrder.workSupervisor,
-            "businessUnit": workOrder.businessUnit,
-            "addedWoQty": this.woQtyToAdd,
-        };
-
-        if (workOrder.adddate) {
-            element.adddate = this.frmtDateDetailedToDate(workOrder.adddate);
-        } else {
-            element.adddate = null;
-        }
-        if (workOrder.jobdate) {
-            element.jobdate = this.frmtDateDetailedToDate(workOrder.jobdate);
-        } else {
-            element.jobdate = null;
-        }
-        if (workOrder.schCompleteDate) {
-            element.schCompleteDate = this.frmtDateDetailedToDate(workOrder.schCompleteDate);
-        } else {
-            element.schCompleteDate = null;
-        }
-
-        this.associatedWoListGridData.push(element);
-        this.assocWoCount = this.associatedWoListGridData.length;
-        this.navigateAssocWo(this.assocWoCount);
-    }
-
-    deleteAssocWO() {
-        let dataGrid = getGridInstance(this.associatedWoListGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData();
-        if (selectedRows) {
-            let rowKeys = dataGrid.getSelectedRowKeys();
-            let self = this;
-            angular.forEach(rowKeys, (row) => {
-                $log.info('clickDelete row', row);
-                let rIndex = gridGetRowIndexByKey(self.associatedWoListGridContainer, row);
-                gridDeleteRow(self.associatedWoListGridContainer, rIndex);
-            });
-        }
-    }
-
-    cleanupAssocWO() {
-        this.associatedWoListGridData = [];
-        this.addingAssociatedWO = false;
-        this.focusId = "";
-        this.assocWoIndex = -1;
-        this.assocWoCount = 0;
-        this.currentAssocWo = [];
-        this.assocWoReadOnly = true;
-    }
-
-    changeDatesToDbCompatibleFormat(ncRecord) {
-        if (ncRecord.ncDateCreat) {
-            ncRecord.ncDateCreat = this.dateToFrmtDate(ncRecord.ncDateCreat);
-        } else {
-            ncRecord.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
-        }
-        if (ncRecord.dueDate) {
-            ncRecord.dueDate = this.dateToFrmtDate(ncRecord.dueDate);
-        } else {
-            ncRecord.dueDate = $('#dueDate').val() ? $('#dueDate').val() : null;
-        }
-    }
-
-    openAllocateDeallocateWorkOrderModal(workOrder, defaultAssigned) {
-        this.tracebilityMode = 'WO';
-        angular.element("#allocateDeallocateTraceableModal").modal("show");
-
-        let params = {
-            "partNumber": this.ncRecord.ncPn,
-            "workOrder": workOrder,
-            "businessUnit": this.userData.businessUnit
-        };
-
-        this.dataService.findSerialAssignList(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                angular.element('#warningMessNcIdent').modal('show');
-            } else {
-                this.traceGridConfig = this.getTraceableGridConfig(this.tracebilityMode);
-                this.assignGridConfig = this.getTraceableGridConfig(this.tracebilityMode);
-
-                if (defaultAssigned) {
-                    this.traceGridData = [];
-                    this.assignGridData = data.data.serialAssignList;
-                    this.assignGridDataIndexMap = this.assignGridData.map(function (x) { return x.serialnum; });
-                } else {
-                    this.traceGridData = data.data.serialAssignList;
-                    this.traceGridDataIndexMap = this.traceGridData.map(function (x) { return x.serialnum; });
-                    this.assignGridData = [];
-                }
-            }
-        });
-    }
-
-    saveWorkOrderTracebility() {
-        $log.info("saveWorkOrderTracebility");
-        let selectedNcLetterLines = [];
-        let dataGrid = getGridInstance(this.selectNcLetterContainer);
-        let selectedNcLineRows = dataGrid.getSelectedRowsData();
-        if (selectedNcLineRows && selectedNcLineRows.length > 0) {
-            for (let i = 0; i < selectedNcLineRows.length; i++) {
-                selectedNcLetterLines.push(selectedNcLineRows[i].ncLetter);
-            }
-        }
-
-        let serialNumbers = [];
-        if (this.assignGridData && this.assignGridData.length > 0) {
-            for (let i = 0; i < this.assignGridData.length; i++) {
-                serialNumbers.push(this.assignGridData[i].serialnum);
-            }
-        }
-
-        if (this.domain.isNcCreating && this.isSfeLinkedSerializedNc()) {
-            this.addLinkedSerials(serialNumbers);
-        } else {
-            this.woQtyToAdd = this.assignGridData.length;
-            this.assocWo.addedWoQty = this.woQtyToAdd;
-            this.appendAssocWO(this.assocWo);
-            this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
-        }
-    }
-
-    autoAllocateWorkOrderTracebility(workOrder) {
-        $log.info("autoAllocateWorkOrderTracebility");
-        let params = {
-            "partNumber": this.ncRecord.ncPn,
-            "workOrder": workOrder,
-            "businessUnit": this.userData.businessUnit
-        };
-
-        this.dataService.findSerialAssignList(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#warningMessNcIdent').modal('show');
-            } else {
-                let serials = data.data.serialAssignList;
-                let serialNumbers = [];
-                for (let i = 0; i < serials.length; i++) {
-                    serialNumbers.push(serials[i].serialnum);
-                }
-                if (this.isSfeLinkedSerializedNc()) {
-                    this.addLinkedSerials(serialNumbers);
-                } else {
-                    let selectedNcLetterLines = [];
-                    if (this.ncData.nclines && this.ncData.nclines.length > 0) {
-                        selectedNcLetterLines.push(this.ncData.nclines[0].ncLetter);
-                    }
-                    this.appendAssocWO(this.assocWo);
-                    this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
-                }
-            }
-        });
     }
 
     addLinkedSerials(serialNumbers) {
         let qty = serialNumbers.length;
-        this.ncRecord.ncQtyNc = qty;
+        this.chRecord.chQtyCh = qty;
         this.serialsAlreadyAssigned = (qty > 0);
         this.isTraceBySerial = true;
         for (let i = 0; i < serialNumbers.length; i++) {
@@ -4530,102 +2269,17 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
     }
 
-    updateAssociatedWO(selectedNcLetterLines, serialNumbers) {
-        let params = {
-            "ncsn": this.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "workOrder": this.assocWo.workOrder,
-            "workOrderList": this.associatedWoListGridData,
-            "selectedNcLetterLines": selectedNcLetterLines,
-            "traceabilityList": serialNumbers,
-            "isSerialized": (this.ncRecord.ncSerials == 'T')
-        };
-
-        this.chIdentificationService.updateAssociatedWorkOrders(params).then(data => {
-            if (data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#warningMessNcIdent').modal('show');
-            } else {
-                this.associatedWoListGridData = data.workOrderList;
-
-                let reqParams = {
-                    "ncnumber": this.ncRecord.ncnumber,
-                    "loginId": this.userData.loginId,
-                    "businessUnit": this.userData.businessUnit,
-                    "ncsn": this.ncRecord.ncsn,
-                    "siteCode": this.ncRecord.siteCode,
-                    "supplierNumber": this.ncRecord.ncSupplier,
-                    "securityGroups": this.userData.securityGroups
-                };
-                this.chIdentificationService.getNcRecord(reqParams).then(ncData => {
-                    if (ncData.message) {
-                        this.warningMessage = ncData.message;
-                        angular.element('#warningMessNcIdent').modal('show');
-                    } else {
-                        let self = this;
-                        self.dataLoading = true;
-                        if (ncData) {
-                            this.domain.setNcData(ncData);
-                            this.ncRecord = ncData.ncRecord;
-                            this.updateWithNcRecord(this.ncRecord);
-                            this.updateViews();
-                        }
-                        setTimeout(function () {
-                            self.dataLoading = false;
-                        }, 250);
-                    }
-                });
-            }
-        });
-    }
-
-    disableNcQtyFldIfSerialized() {
-        if (this.ncRecord && this.ncRecord.ncsn > 0 && this.ncRecord.ncSerials == "T") {
-            this.lookUpUIElementById.ncQtyNc.isReadOnly = true;
+    disableChQtyFldIfSerialized() {
+        if (this.chRecord && this.chRecord.chsn > 0 && this.chRecord.chSerials == "T") {
+            this.lookUpUIElementById.chQtyCh.isReadOnly = true;
         }
-    }
-
-    openManufacturerFindForm() {
-        angular.element('#manufacturerQuery').modal('show');
-        openManufacturerFindForm(this);
-    }
-
-    manufacturerFindFormGridClickOK(selectedRow) {
-        angular.element('#manufacturerQuery').modal('hide');
-        this.ncRecord.manufacturer = selectedRow[0].manufacturer;
     }
 
     displayErrorMessage(message) {
         this.warningMessage = message;
-        angular.element('#warningMessNcIdent').modal('show');
+        angular.element('#warningMessChIdent').modal('show');
     }
 
-    findPartNumberDetails () {
-        angular.element( '#fpnumResult' ).trigger( 'click' );
-        this.partNumberQueryData = [];
-        let params = {
-            "partNumber":         this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
-            "businessUnit":       this.userData.businessUnit
-        };
-        this.dataService.getPartNumberList( params ).then( data =>{
-            if ( data.data.message ) {
-                this.warningMessage = data.data.message;
-                angular.element( '#warningMessNcIdent' ).modal( 'show' );
-            } else {
-                this.partNumberQueryData = data.data.gItemMasterList[0];
-                this.ncRecord.ncPnDesc = this.partNumberQueryData.partDesc;
-                this.ncRecord.ncPnRev = this.partNumberQueryData.partRevision;
-                this.ncRecord.ncModelNumber = this.partNumberQueryData.modelNumber;
-                this.ncRecord.ncPartCriticality =  this.partNumberQueryData.partCriticalityCode;
-                this.ncRecord.partFamily =  this.partNumberQueryData.partFamily;
-                this.ncRecord.unitOfMeasure =  this.partNumberQueryData.unitOfMeasure;
-                this.ncRecord.productGroup =  this.partNumberQueryData.partGroup;
-                this.ncRecord.productSubgroup =  this.partNumberQueryData.productSubgroup;
-                this.ncRecord.ncEndItemSn =  this.partNumberQueryData.endingSerialNumber;
-
-}
-        } );
-    }
 }
 
 export default ChIdentificationController;

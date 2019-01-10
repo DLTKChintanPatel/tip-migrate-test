@@ -1,4 +1,4 @@
-// LINT_TAG E7DB0BB9BB7A9F63D5204BAB6847DA8B846503DBA4D36E7BF88E072A6FCF21CD
+// LINT_TAG 88859323930EC49666F72F85FE8D1E7CEABA3AA5207C15FB14F62E68AA59B8A9
 'use strict';
 
 class CriteriaStatusFormViewService {
@@ -8,6 +8,10 @@ class CriteriaStatusFormViewService {
     
     updateSaveCriteriaStatus(params) {
         return this.dataService.updateSaveCriteriaStatus(params).then(result => result.data);
+    }
+
+    getCriteriaStatusHist(params) {
+        return this.dataService.getCriteriaStatusHist(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

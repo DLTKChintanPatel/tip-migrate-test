@@ -1,4 +1,4 @@
-// LINT_TAG 996E3862C3DF3122895D2AAA0A5E0CDFA3E29DF2014CC655343E65D6B5539D4F
+// LINT_TAG B3EF77275D7122BBBACFE6A1AD4EA0C4D0C81DD4DB70F625A36A786FB1B10987
 'use strict';
 import $log from 'hlog';
 
@@ -8,9 +8,9 @@ class riFaiService {
         this.dataService = dataService;
     }
 
-    // getRiFaiTransact ( params ) {
-    //     return this.dataService.getRiFaiTransact( params ).then( result => result.data );
-    // }
+    getRiFaiTransact ( params ) {
+        return this.dataService.getRiFaiTransact( params ).then( result => result.data );
+    }
 
     
     // service not useable, just a placeholder

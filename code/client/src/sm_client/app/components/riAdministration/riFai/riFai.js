@@ -1,4 +1,4 @@
-// LINT_TAG 7B58202E8F50E71BBF7C16DCD041639DB04F00514FBB6E80B5703FA8CA823B89
+// LINT_TAG 26B4172656CEAD3EACEFEAAE7D172AB95432377A2AFF7D46CD7F36D13762EB7E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,6 +7,8 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import supplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 
 import riFaiComponent from './riFai.component';
 import riFaiDomain from './riFai.domain';
@@ -18,7 +20,7 @@ import riFaiInspect from './riFaiInspect/riFaiInspect';
 
 //'warehousefindform',
 let riFaiModule = angular.module( 'app.rifai', [
-    'ui.router', 'ui.bootstrap',
+    'ui.router', 'ui.bootstrap', 'partnumberfindform', 'supplierfindform',
     riFaiQuery.name,
     riFaiList.name,
     riFaiInspect.name

@@ -1,4 +1,4 @@
-// LINT_TAG 23BC729DF71E1394E33394CBC11D9FD5483857C48EC1D24134E3FD33DAAF3D27
+// LINT_TAG 2ECC5F6EF7CB6494A31EC0838EA1A49464F7FDEED7A1F8E1F9F68B52397EE8DA
 'use strict';
 import $log from 'hlog';
 
@@ -12,7 +12,9 @@ class ProjectDomain {
         AP.set(this, {});
         this.active = true;
         this.includeChild = false;
-        this.queryData = [];
+        this.queryData = {
+            contractType: ''
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -20,6 +22,20 @@ class ProjectDomain {
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = 0;
         this.currentProjectGridResults = [];
+        this.contractCodeOptions = [
+            "",
+            "DOD CONTRACT (FAR)",
+            "DOD CONTRACT (NON-FAR)",
+            "GRANT",
+            "COOPERATIVE AGREEMENT",
+            "OTHER AGREEMENT",
+            "INTRAGOVERNMENTAL",
+            "INTERGOVERNMENTAL",
+            "MICROPURCHASE",
+            "NON-DOD CONTRACT (FAR)",
+            "NON-DOD CONTRACT (NON-FAR)",
+            "INTERNATIONAL AGREEMENT",
+        ];
     }
 
     dumpToLog() {

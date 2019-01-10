@@ -1,4 +1,4 @@
-// LINT_TAG DF62EF2ECA6BB86182DD8263816EFB3A2508C3FD98A51881F1D5D84E6C4F3C35
+// LINT_TAG F16148C484D168CE058C83AFD416F2A4E35B2F0C98B54D7D872CD661A3CB45C3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,7 +40,6 @@ class ProjectController extends ComponentController {
             this.domain.screenReadOnly = false;
         }
 
-        this.contractCodeOptions = []; // TODO:
     }
 
     prevRecord() {
@@ -124,7 +123,7 @@ class ProjectController extends ComponentController {
                 ...this.domain.currentSelectedRecord,
                 appliesToFracas: this.domain.currentSelectedRecord.appliesToFracas == true ? 'T' : 'F',
                 useProjMrbAppr: this.domain.currentSelectedRecord.useProjMrbAppr == true ? 'T' : 'F',
-                rstatus: reactivate ? 'A' : 'I',
+                RStatus: reactivate ? 'A' : 'I',
             },
             isNew: false,
             businessUnit: this.userData.businessUnit,

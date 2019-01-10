@@ -1,3 +1,4 @@
+// LINT_TAG 8D4C44D21C06CE83DEEBBD25DF118A08A54EE0C30B28DEAF042C13DBF6744FD4
 'use strict';
 var correctiveAction = requirePO('CorrectiveAction');
 
@@ -10,8 +11,8 @@ var CauseCorrectiveAction = function () {
     self.url = self.parent.causeCorrectiveActionUrl;
     self.scope = self.parent.scope.$('cacausecorrectiveaction');
 
-    self.dropdownComboDiv = 'div[@ng-if="vm.element.elementType == \'dropdownInputCombo\'"]';
-
+   self.dropdownComboDiv = 'div[@ng-if="vm.element.elementType == \'dropdownInputCombo\'"]';
+   // self.codeWithDescriptionDiv = 'div[@ng-if="vm.element.elementType == \'codeWithDescription\'"]';
     //Common buttons:
     self.firstButton = self.scope.$('button[ng-click="vm.clickFirst()"]');
     self.previousButton = self.scope.$('button[ng-click="vm.clickPrevious()"]');

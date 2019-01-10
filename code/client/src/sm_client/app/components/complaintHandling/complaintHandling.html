@@ -1,4 +1,4 @@
-<div id="ncPageContainer">
+<div id="chPageContainer">
     <div class="page-bar">
         <ul class="page-breadcrumb">
             <li>
@@ -15,22 +15,22 @@
         <h4 class="header-contents" style="margin: 0px;">
             <div class="hidden-xs" style="display: inline-block;">
                 <span class="left-menu-icon">
-                    <img src="images/icons/black_icons/complainthandling_black.png" title="ComplaintHandling">
+                    <img src="images/icons/black_icons/complaint_handling_black.png" title="ComplaintHandling">
                 </span>
             </div>
-            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].NCNUMBER}}">{{vm.vari[0].NCNUMBER}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncnumber}}">{{vm.ncnumber}}</div>
+            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].CH_NUMBER}}">{{vm.vari[0].CH_NUMBER}} : &nbsp;</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.chnumber}}">{{vm.chnumber}}</div>
             <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
             <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.ncStatus]}}">{{vm.ncStatus}}</div>
+            <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.chStatus]}}">{{vm.chStatus}}</div>
             <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
             <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncWhoResp}}">{{vm.ncWhoResp}}</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.chWhoResp}}">{{vm.chWhoResp}}</div>
             <div class="hidden-xs" style="display: inline-block;">
                 <a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
             </div>
             <div class="hidden-xs" style="display: inline-block;">
-                <a class="open-detail" data-toggle="modal" data-target="#NcHeaderDetail"><i class="glyphicon glyphicon-th-list"></i></a>
+                <a class="open-detail" data-toggle="modal" data-target="#ChHeaderDetail"><i class="glyphicon glyphicon-th-list"></i></a>
             </div>
 
             <div class="pull-right">
@@ -38,13 +38,13 @@
                 <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.createNc()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.createCh()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-click="vm.deleteWarning()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.saveData()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('NC', vm.ncsn)"><i class="fa fa-history"></i></button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('CH', vm.chsn)"><i class="fa fa-history"></i></button>
                 <!-- future report button -->
-                <button class="btn" title="Report" ng-disabled="vm.ncPwAdmin.alwProcessRptPrint != 'T'" ng-click="vm.processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" title="Report" ng-disabled="vm.chPwAdmin.alwProcessRptPrint != 'T'" ng-click="vm.processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 <!-- <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
                 <!-- <button class="btn" title="Download" ng-click="vm.downloadDailyActivity()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
             </div>
@@ -53,9 +53,9 @@
 
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignChPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseCh()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showChSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].MODIFY_KEY_DATA}}" ng-disabled="!vm.allowModifyKeyData()" ng-click="vm.showModifyKeyData()">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
         </div>
@@ -75,38 +75,38 @@
                         {{vm.vari[0].IDENTIFICATION}}
                     </a>
             </li>
-            <li id="ncDiscrepancy" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="tab_3" ng-attr-title="{{vm.vari[0].DISCREPANCY}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.ncdiscrepancy"
+            <li id="chDiscrepancy" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="tab_3" ng-attr-title="{{vm.vari[0].DISCREPANCY}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.chdiscrepancy"
                     aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].DISCREPANCY}}
                     </a>
             </li>
-            <li id="ncCauseCorrectiveAction" role="presentation" ui-sref-active="active" style="max-width:19em">
-                <a id="tab_4" ng-attr-title="{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.nccausecorrectiveaction"
+            <li id="chCauseCorrectiveAction" role="presentation" ui-sref-active="active" style="max-width:19em">
+                <a id="tab_4" ng-attr-title="{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.chcausecorrectiveaction"
                     aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}
                     </a>
             </li>
-            <li id="ncDisposition" role="presentation" ui-sref-active="active"  style="max-width:11em">
-                <a id="tab_5" ng-attr-title="{{vm.vari[0].DISPOSITION}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.ncdisposition"
+            <li id="chDisposition" role="presentation" ui-sref-active="active"  style="max-width:11em">
+                <a id="tab_5" ng-attr-title="{{vm.vari[0].DISPOSITION}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.chdisposition"
                     aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].DISPOSITION}}
                     </a>
             </li>
-            <li id="ncApprovals" role="presentation" ui-sref-active="active"  style="max-width:19em">
-                    <a id="tab_6" ng-attr-title="{{vm.vari[0].NC_APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.ncapprovals"
+            <li id="chApprovals" role="presentation" ui-sref-active="active"  style="max-width:19em">
+                    <a id="tab_6" ng-attr-title="{{vm.vari[0].NC_APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.chapprovals"
                         aria-controls="tab_disposition" role="tab">
                             {{vm.vari[0].NC_APPROVALS}}
                         </a>
             </li>
-            <li id="ncClosure" role="presentation" ui-sref-active="active" style="max-width:8em">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].CLOSURE}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.ncclosure"
+            <li id="chClosure" role="presentation" ui-sref-active="active" style="max-width:8em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].CLOSURE}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.chclosure"
                     aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].CLOSURE}}
                     </a>
             </li>
-            <li id="ncActionHistory" role="presentation" ui-sref-active="active" style="max-width:12em" ng-disabled="!(vm.userData.menuAccessMap.NCfrmNcProcess65 && vm.userData.menuAccessMap.NCfrmNcProcess65 != 'N')" ng-hide="(vm.userData.suppliers.length > 0)">
-                <a id="tab_8" ng-attr-title="{{vm.vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.ncactionhistory"
+            <li id="chActionHistory" role="presentation" ui-sref-active="active" style="max-width:12em" ng-disabled="!(vm.userData.menuAccessMap.NCfrmChProcess65 && vm.userData.menuAccessMap.NCfrmChProcess65 != 'N')" ng-hide="(vm.userData.suppliers.length > 0)">
+                <a id="tab_8" ng-attr-title="{{vm.vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.chactionhistory"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].ACTION_HISTORY}}
                 </a>
@@ -115,16 +115,16 @@
         <ui-view></ui-view>
     </div>
 
-    <div class="modal" id="NcHeaderDetail" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal" id="ChHeaderDetail" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.ncsn}}</span>
+                            {{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.chsn}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.ncStatus}}</span>
+                            {{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.chStatus}}</span>
                         </div>
                     </div>
                     <div class="row">
@@ -132,12 +132,12 @@
                             {{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.revision}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.ncWhoResp}}</span><a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+                            {{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.chWhoResp}}</span><a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vm.vari[0].NC_TYPE}}: <span class="blue-text">{{vm.ncType}}</span>
+                            {{vm.vari[0].CH_TYPE}}: <span class="blue-text">{{vm.chType}}</span>
                         </div>
                         <div class="col-sm-6">
                             {{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateModified}}</span>
@@ -145,7 +145,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vm.vari[0].TYPE_REVISION}}: <span class="blue-text">{{vm.ncTypeRev}}</span>
+                            {{vm.vari[0].TYPE_REVISION}}: <span class="blue-text">{{vm.chTypeRev}}</span>
                         </div>
                         <div class="col-sm-6">
                             {{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span><a class="open-assignTo" ng-click="vm.drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a>
@@ -153,18 +153,15 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.ncSupplier}}</span>
+                            {{vm.vari[0].DATE_CREATED}}: <span class="blue-text">{{vm.chDateCreat}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span>
+                            {{vm.vari[0].DATE_COMPLAINT}}: <span class="blue-text">{{vm.businessUnit}}</span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.siteCode}}</span>
-                        </div>
-                        <div class="col-sm-6">
-                            {{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span>
+                            {{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span>
                         </div>
                     </div>
                 </div>
@@ -175,8 +172,8 @@
         </div>
     </div>
 
-    <!-- NC Type Select -->
-    <div class="modal" id="NcTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <!-- CH Type Select -->
+    <div class="modal" id="ChTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">
@@ -188,11 +185,11 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <tipgrid 
-                                        gridcontainer="vm.ncTypeListGridContainer" 
-                                        gridconfig="vm.ncTypeListGridConfig" 
-                                        results="vm.ncTypeListGridData"
-	                                    stategenericname="vm.ncTypeListGenericName"
-                                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncTypeListGridContainer]"
+                                        gridcontainer="vm.chTypeListGridContainer" 
+                                        gridconfig="vm.chTypeListGridConfig" 
+                                        results="vm.chTypeListGridData"
+	                                    stategenericname="vm.chTypeListGenericName"
+                                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.chTypeListGridContainer]"
                                         lang="vm.vari[0]"
                                         securitygroups= "vm.securityGroups"
                                         savestate="vm.saveGridConfigOkClick"
@@ -205,8 +202,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.ncTypeSelectCancelClick()">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-hide="vm.ncPwAdmin.allowDocumentCreation =='F'" ng-click="vm.ncTypeSelectOkClick()">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.chTypeSelectCancelClick()">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-hide="vm.chPwAdmin.allowDocumentCreation =='F'" ng-click="vm.chTypeSelectOkClick()">{{vm.vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -268,7 +265,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessNc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2 fade" id="warningMessCh" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -289,7 +286,7 @@
         </div>
         <div class="modal-content">
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-                <div class="row">{{vm.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vm.vari[0].COMPLAINT_HANDLING).replace('%2%', vm.documentReversalNcStatus)}}</div>
+                <div class="row">{{vm.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vm.vari[0].COMPLAINT_HANDLING).replace('%2%', vm.documentReversalChStatus)}}</div>
                 <div class="row" ng-show="vm.documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
                     <div class="row">{{vm.vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
@@ -305,45 +302,45 @@
     </div>
 </div>
 
-<div class="modal" id="ncSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="chSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="width:80%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].NC_SUBSCRIPTIONS}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].CH_SUBSCRIPTIONS}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="col-md-1">
-                        <label for="ncSubscriptionNcsn" ng-attr-title="{{vm.vari[0].NCSN}}">{{vm.vari[0].NCSN}}</label>
+                        <label for="chSubscriptionChsn" ng-attr-title="{{vm.vari[0].CHSN}}">{{vm.vari[0].CHSN}}</label>
                     </div>
                     <div class="col-md-2">
-                        <input type="text" id="ncSubscriptionNcsn" class="form-control input-sm" ng-model="vm.ncSubscriptionNcsn" readonly/>
+                        <input type="text" id="chSubscriptionChsn" class="form-control input-sm" ng-model="vm.chSubscriptionChsn" readonly/>
                     </div>
                     <div class="col-md-9">
                         <div class="pull-right">
-                            <button class="btn" title="Beginning" ng-disabled="!vm.allowNcSubscriptionFirst()" ng-click="vm.firstNcSubscription()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button class="btn" title="Back" ng-disabled="!vm.allowNcSubscriptionPrev()" ng-click="vm.prevNcSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button class="btn" title="Forward" ng-disabled="!vm.allowNcSubscriptionNext()" ng-click="vm.nextNcSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button class="btn" title="End" ng-disabled="!vm.allowNcSubscriptionLast()" ng-click="vm.lastNcSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-disabled="!vm.canCreateNcSubscription()" ng-click="vm.createNcSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Delete" ng-disabled="!vm.canDeleteNcSubscription()" ng-click="vm.deleteNcSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                            <button class="btn" title="Save" ng-disabled="!vm.canSaveNcSubscription()" ng-click="vm.saveNcSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn" title="Cancel" ng-disabled="!vm.canCancelNcSubscription()" ng-click="vm.cancelNcSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            <button class="btn" title="Beginning" ng-disabled="!vm.allowChSubscriptionFirst()" ng-click="vm.firstChSubscription()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button class="btn" title="Back" ng-disabled="!vm.allowChSubscriptionPrev()" ng-click="vm.prevChSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button class="btn" title="Forward" ng-disabled="!vm.allowChSubscriptionNext()" ng-click="vm.nextChSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button class="btn" title="End" ng-disabled="!vm.allowChSubscriptionLast()" ng-click="vm.lastChSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button class="btn" title="New" ng-disabled="!vm.canCreateChSubscription()" ng-click="vm.createChSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title="Delete" ng-disabled="!vm.canDeleteChSubscription()" ng-click="vm.deleteChSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button class="btn" title="Save" ng-disabled="!vm.canSaveChSubscription()" ng-click="vm.saveChSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn" title="Cancel" ng-disabled="!vm.canCancelChSubscription()" ng-click="vm.cancelChSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <tipgrid
-                        gridcontainer="vm.ncSubscriptionGridContainer"
-                        gridconfig="vm.ncSubscriptionGridConfig"
-                        results="vm.ncSubscriptionGridData"
+                        gridcontainer="vm.chSubscriptionGridContainer"
+                        gridconfig="vm.chSubscriptionGridConfig"
+                        results="vm.chSubscriptionGridData"
                         gridcanedit="true">
                     </tipgrid>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.ncSubscriptionClickOk()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.ncSubscriptionClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-default" ng-click="vm.chSubscriptionClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.chSubscriptionClickCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -384,7 +381,7 @@
 </div>
 
 <!-- Yes/No Warning Model -->
-<div class="modal2" id="warningMessYesNoNc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessYesNoCh" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -398,12 +395,12 @@
     </div>
 </div>
 
-<!-- NC Process Print -->
+<!-- CH Process Print -->
 <div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 850px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].NC_PROCESS_REPORTING}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].CH_PROCESS_REPORTING}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -412,7 +409,7 @@
                             <p>{{vm.vari[0].REPORT_OPTION}}</p>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportOption" value="selectedNc"/>
+                                    <input type="radio" ng-model="vm.processReport.reportOption" value="selectedCh"/>
                                     <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_NONCONFORMANCE}}</label>
                                 </div>
                             </div>

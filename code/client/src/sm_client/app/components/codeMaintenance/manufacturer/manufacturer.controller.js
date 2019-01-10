@@ -1,4 +1,4 @@
-// LINT_TAG D73F60382053E02BB56E15B3D4DBCD229DE5A8F7FC59166CED43073F83B9EB3B
+// LINT_TAG 4205854347834CBBDF6A04FF5D8573C514D86466186788520B7F7BCECDD4C84B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -122,7 +122,7 @@ class ManufacturerController extends ComponentController {
         let params = {
             manufacturer: {
                 ...this.domain.currentSelectedRecord,
-                rstatus: reactivate ? 'A' : 'I'
+                RStatus: reactivate ? 'A' : 'I'
             },
             businessUnit: this.userData.businessUnit,
             isNew: false

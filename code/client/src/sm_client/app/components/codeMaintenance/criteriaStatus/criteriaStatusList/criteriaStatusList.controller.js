@@ -1,4 +1,4 @@
-// LINT_TAG 5EEC83D8F2555169C0865F847F9B7F87BD9B363C615C4CFA16BF736BE54C1BD0
+// LINT_TAG E26B487A757B1D21A16DBFBA967642E0AE87A52438C387B45465E293780BEB4D
 'use strict';
 import $log from 'hlog';
 import CriteriaStatusController from '../criteriaStatus.controller'
@@ -41,7 +41,7 @@ class CriteriaStatusListController extends CriteriaStatusController {
 
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.criteriaStatusListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.criteriaStatusService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

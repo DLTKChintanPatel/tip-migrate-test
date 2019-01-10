@@ -1,4 +1,4 @@
-// LINT_TAG C9EFBAEBBA4B82666DC4835D0C28F0EC88005E025276E31D883A0653898E0FB5
+// LINT_TAG 76485E722F6801039E756A43DB24109F0CFA3F5AD85C4E33AE300ECBDF6A5F5F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -107,6 +107,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+            },
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateCaType, this);
             }
         };
         this.sortableOptionsGeneralView = {
@@ -374,7 +380,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             },
             {
                 "id":                "causeCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CAUSE_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -382,17 +388,21 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "causeCodeList",
                 "bindValue":         "causeCode",
-                "inputBindValue":    "causeCodeDescription",
-                "ngChangeEventName": "updateCauseCodeDescription",
+                //"inputBindValue":    "causeCodeDescription",
+                "codePropertyName":  "causeCode",
+                "descriptionPropertyName":  "causeLongDesc",
+
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "drawRedBorder":     false
             },
             {
                 "id":                "correctCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CA_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -400,13 +410,17 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "correctCodeList",
                 "bindValue":         "correctCode",
-                "inputBindValue":    "correctCodeDescription",
-                "ngChangeEventName": "updateCorrectCodeDescription",
+                //"inputBindValue":    "correctCodeDescription",
+                "codePropertyName":  "correctCode",
+                "descriptionPropertyName":  "correctLongDesc",
+
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "drawRedBorder":     false
             },
             {
                 "id":                "costOfQuality",
@@ -1423,7 +1437,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
-        if (this.userData.isWebAdmin) {
+        if (self.userData.isWebAdmin) {
             self.caType.lockHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.isLocked ? "T" : "F";
             self.caType.validateHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.validationType;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 9E846F699E4E87899BA2A95AE2896CE848D1AC61F704CCCADA138D28E81305EF
+// LINT_TAG 8517756BB583BEC44CF1F3D358551E5C8766E556EE82BAEA8B10D123C2CFFE64
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,6 +17,7 @@ import receivingInspectionService from './receivingInspection.svc';
 import receivingInspectionDomain from './receivingInspection.domain';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import RIInitiation from './receivingInspectionModals/RIInitiation/RIInitiation.js';
+import RISkipLot from './receivingInspectionModals/RISkipLot/RISkipLot.js';
 import RISerialNumber from './receivingInspectionModals/RISerialNumber/RISerialNumber';
 import RITraceability from './receivingInspectionModals/RITraceability/RITraceability';
 import RiNcHistory from './receivingInspectionModals/RiNcHistory/RiNcHistory';
@@ -45,6 +46,7 @@ let receivingInspection = angular.module('app.receivinginspection', [
     RITraceableResult.name,
     messageDialogBox.name,
     RIInitiation.name,
+    RISkipLot.name,
     RISerialNumber.name,
     partNumberFindForm.name,
     partGroupFindForm.name,

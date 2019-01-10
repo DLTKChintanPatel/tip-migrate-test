@@ -1,4 +1,4 @@
-// LINT_TAG 3786C331C9E0CDDB84091DF8EDFAAE94C3689733000C9E3022BE5DA95C3ECA90
+// LINT_TAG 70393A365D0211F07C47E718060D7D2F282F86AFE7CD11931C2D168909D04C51
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3142,10 +3142,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userData.restrictSupplier? this.userCanViewPage('PSfrmNcProcess65') : this.userCanViewPage('NCfrmNcProcess65'),
+                                        "isVisible": this.userCanViewPage('CHfrmChProcess502'),
                                         "name": lang.COMPLAINT_HANDLING,
                                         "url": "app.complainthandling.chlist",
-                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmNcProcess65 ? this.userData.menuAccessMap.PSfrmNcProcess65.accessType : "N") : (this.userData.menuAccessMap.NCfrmNcProcess65 ? this.userData.menuAccessMap.NCfrmNcProcess65.accessType : "N")
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChProcess502 ? this.userData.menuAccessMap.CHfrmChProcess502.accessType : "N")
                                     }
                                 ]
                             }
@@ -3465,6 +3465,12 @@ class AppController extends ComponentController {
                                         "name": lang.CRITERIA_STATUS,
                                         "url": "app.codemaintenance.criteriastatus.criteriastatusquery",
                                         "accessType": this.userData.menuAccessMap.MDfrmCriteriaStatus953 ? this.userData.menuAccessMap.MDfrmCriteriaStatus953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmStandardText953'),
+                                        "name": lang.STANDARD_TEXT,
+                                        "url": "app.codemaintenance.standardtext.standardtextquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
                                     }
                                 ]
                             }
@@ -3570,8 +3576,20 @@ class AppController extends ComponentController {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
                             {
+                                "name": lang.SAMPLE_SETUP,
                                 "li": [
-                                    
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmGSampleLevels99'),
+                                        "name": lang.INSPECTION_LEVEL,
+                                        "url": "app.codemaintenance.inspectionlevel.inspectionlevellist",
+                                        "accessType": this.userData.menuAccessMap.RIfrmGSampleLevels99 ? this.userData.menuAccessMap.RIfrmGSampleLevels99.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmGSamplePlans99'),
+                                        "name": lang.SAMPLE_METHOD,
+                                        "url": "app.codemaintenance.samplemethod.samplemethodlist",
+                                        "accessType": this.userData.menuAccessMap.RIfrmGSamplePlans99 ? this.userData.menuAccessMap.RIfrmGSamplePlans99.accessType : "N"
+                                    }
                                 ]
                             }
                         ]

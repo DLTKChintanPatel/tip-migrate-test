@@ -1,4 +1,4 @@
-// LINT_TAG FA8CCA2FF0F293C48D4AABC39BAF860BD42DC1FC7D7C9683916E231FAF9ED006
+// LINT_TAG D1CCAEBC2856794DE296250576F7591A89850F0035E393BCAB7C88C159783DCC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2094,6 +2094,69 @@ class DataService {
         return this.doPut('ch/getChSerialMasterList', params);
     }
 
+    unlockCh(params, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut('ch/Unlock', params);
+        } else {
+            return this.doPut('ch/Unlock', params);
+        }
+    }
+
+    complaintHandlingLock(nonconformanceGetRequestDto) {
+        return this.doPut('ch/Lock', nonconformanceGetRequestDto);
+    }
+
+    getChTypeList(params) {
+        return this.doPut('ch/getChTypes', params);
+    }
+
+    // processToNextNcStatus(params) {
+    //     return this.doPut('nc/processToNextNcState', params);
+    // }
+
+    // saveCaCoForNc(params) {
+    //     return this.doPut('nc/saveCaCoForNc', params);
+    // }
+
+    // sortNcApprovals(params) {
+    //     return this.doPut('nc/sortApprovals', params);
+    // }
+
+    // validateNcApprovedGrp(params) {
+    //     return this.doPut('nc/validateApprovedGrp', params);
+    // }
+
+    // saveNcTaskPlans(params, hideLoadPanel, sync) {
+    //     if (sync) {
+    //         return this.doSyncPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+    //     } else {
+    //         return this.doPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+    //     }
+    // }
+
+    // getNcTaskPlanTemplate(params) {
+    //     return this.doPut('nc/getNcTaskPlanTemplate', params);
+    // }
+
+    // saveNcDisposition(params) {
+    //     return this.doPut('nc/saveDisposition', params);
+    // }
+
+    // saveNcClosure(params) {
+    //     return this.doPut('nc/saveClosure', params);
+    // }
+
+    // saveAndCleanupNc(params, cleanup) {
+    //     if (cleanup) {
+    //         return this.doSyncPut('nc/cleanup', params);
+    //     }
+    // }
+
+    // reassignNc(params) {
+    //     return this.doPut('nc/reassigNonconformance', params);
+    // }
+
+
 
 
     //Nonconformance
@@ -2783,11 +2846,6 @@ class DataService {
         return this.doPut('sm/getQualitativeAnanlysisData', params);
     }
 
-    getCompanyDisplayName() {
-        //TODO call server to get client companies name
-        //return this.doPut('/getClientCompanyName');
-        return 'MK Aeroplanes';
-    }
     getDmDocumentList(params) {
         return this.doPut('/sm/dmDocumentList', params);
     }
@@ -4064,6 +4122,19 @@ class DataService {
 
     updateSaveCriteriaStatus(params) {
         return this.doPut('cm/updateSaveCriteriaStatus', params);
+    }
+
+    getCriteriaStatusHist(params) {
+        return this.doPut('cm/getCriteriaStatusHist', params);
+    }
+
+    //Standart Text
+    getStandardTextList(params) {
+        return this.doPut('cm/getStandardTextList', params);
+    }
+
+    updateSaveStandardText(params) {
+        return this.doPut('cm/updateSaveStandardText', params);
     }
 
     getContractProgramData(params) {
@@ -5365,6 +5436,10 @@ class DataService {
         return this.doPut("ri/getRiInspectAuxData", params);
     }
 
+    skipRiInspect(params) {
+        return this.doPut("ri/skipRiInspect", params);
+    }
+
     getCommonCriteriaListForRiProcess(params) {
         return this.doPut("ri/commonCriteriaList", params);
     }
@@ -5431,6 +5506,14 @@ class DataService {
 
     saveRiResult(params) {
         return this.doPut('ri/saveRiResult', params);
+    }
+
+    getRiMaster(params) {
+        return this.doPut('ri/getRiMaster', params);
+    }
+
+    saveRiMaster(params) {
+        return this.doPut('ri/saveRiMaster', params);
     }
 
     getTmJobTypeList(params) {
@@ -5554,6 +5637,14 @@ class DataService {
 
     saveOrUpdateProject(params) {
         return this.doPut('cm/updateSaveProject', params);
+    }
+
+    getInspectionLevelListForCodeMaintenance(params) {
+        return this.doPut('cm/getInspectionLevelList', params);
+    }
+
+    saveOrUpdateInspectionLevel(params) {
+        return this.doPut('cm/updateSaveInspectionLevel', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 96176D4856E2E3F62D8E5D765F9A6749B4B6C53BBEEDA2A257AAE9E683C478B4
+// LINT_TAG E059F5518621290DB3A944FB56A52AC82DDD2CDA1C95217ED5E5147BBFE25DE
 'use strict';
 import $log from 'hlog';
 import ManufacturerController from '../manufacturer.controller'
@@ -29,7 +29,8 @@ class ManufacturerQueryController extends ManufacturerController {
             state: this.domain.queryData.state,
             zip: this.domain.queryData.zip,
             country: this.domain.queryData.country,
-            // TODO: Agency Code and Enterprise Identifier need to be added
+            issuingAgencyCode: this.domain.queryData.issuingAgencyCode,
+            enterpriseIdentifier: this.domain.queryData.enterpriseIdentifier,
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit
         };

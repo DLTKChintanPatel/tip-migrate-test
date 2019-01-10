@@ -1,4 +1,4 @@
-// LINT_TAG BDBCD3479D9F28245C8B95D65912702FF670F998DA7B00326E98D1BB7D2F8291
+// LINT_TAG 61ECE9EEC85FF9E4B2160F5E66A68F82B59E59FC29664A583EF92DF3FDAC0F08
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller'
@@ -20,7 +20,9 @@ class ProjectQueryController extends ProjectController {
 
     clearQuery() {
         $log.info('clearQuery');
-        this.domain.queryData = {};
+        this.domain.queryData = {
+            contractType: ""
+        };
     }
 
     queryData() {
@@ -32,7 +34,7 @@ class ProjectQueryController extends ProjectController {
             priorityRating: this.domain.queryData.priorityRating,
             contractType: this.domain.queryData.contractType,
             appliesToFracas: this.domain.queryData.appliesToFracas == true ? 'T' : (this.domain.queryData.appliesToFracas == false ? 'F' : null),
-            rstatus: this.domain.active == true ? "A" : "I",
+            RStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId
         };
@@ -46,6 +48,7 @@ class ProjectQueryController extends ProjectController {
                     let modifiedData = data.contractList.map(row => {
                         row.appliesToFracas = row.appliesToFracas == 'T' ? true : false;
                         row.useProjMrbAppr = row.useProjMrbAppr == 'T' ? true : false;
+                        row.contractType = row.contractType ? row.contractType : '';
                         return row;
                     });
                     this.domain.originalGridData = modifiedData;

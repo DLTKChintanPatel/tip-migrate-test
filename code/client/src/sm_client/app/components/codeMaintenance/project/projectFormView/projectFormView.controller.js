@@ -1,4 +1,4 @@
-// LINT_TAG EA4F7BB4E90B52CC29B1C7FEA102584F749AE1B90CC64DACC33A4BFE688E47
+// LINT_TAG B9E1D1F9B05EFBDBC6178F47FBE2F41933B725187436AA93AF4D3FDBBA45B895
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller'
@@ -19,6 +19,7 @@ class ProjectFormViewController extends ProjectController {
             businessUnit: this.userData.businessUnit,
             appliesToFracas: false,
             useProjMrbAppr: false,
+            contractType: '',
         };
 
         if (this.domain.newRecord) {
@@ -57,7 +58,7 @@ class ProjectFormViewController extends ProjectController {
         return this.domain.screenReadOnly ||
             (this.domain.newRecord == false &&
                 (this.objectIsEmpty(this.domain.currentSelectedRecord) ||
-                    this.domain.currentSelectedRecord.rstatus != 'A' ||
+                    this.domain.currentSelectedRecord.RStatus != 'A' ||
                     this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
                 )
             );
@@ -92,18 +93,11 @@ class ProjectFormViewController extends ProjectController {
                 ...this.record,
                 appliesToFracas: this.record.appliesToFracas == true ? 'T' : 'F',
                 useProjMrbAppr: this.record.useProjMrbAppr == true ? 'T' : 'F',
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                RStatus: this.domain.newRecord ? 'A' : this.record.RStatus
             },
             isNew: this.domain.newRecord,
             businessUnit: this.userData.businessUnit,
         };
-
-        if (this.domain.newRecord) {
-            params.contract = {
-                ...params.contract,
-                project: this.record.project
-            }
-        }
 
         this.projectService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
@@ -126,7 +120,6 @@ class ProjectFormViewController extends ProjectController {
                     this.record = data.contract;
                 } else {
                     this.record = data.contract;
-                    this.domain.currentProjectGridResults.push(angular.copy(this.record));
                     this.domain.originalGridData.push(this.record);
                     this.domain.currentRecordIndex = this.domain.currentProjectGridResults.length - 1;
                     this.domain.currentSelectedRecord = this.domain.currentProjectGridResults[this.domain.currentRecordIndex];

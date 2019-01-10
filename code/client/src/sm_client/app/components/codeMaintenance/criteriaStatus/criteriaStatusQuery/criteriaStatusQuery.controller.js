@@ -1,4 +1,4 @@
-// LINT_TAG 9BC790943041123E51A67A1EE1BED2C41DA52BB560AB89E62A77DC66E34D8867
+// LINT_TAG 7D62ED219DA19F44B8BF116DFFC8A81B3F6D839AE900BF506690822DCE9F8190
 'use strict';
 import $log from 'hlog';
 import CriteriaStatusController from '../criteriaStatus.controller'
@@ -19,8 +19,28 @@ class CriteriaStatusQueryController extends CriteriaStatusController {
         };
     }
 
+    convertDataForQuery(item) {
+        item.appliesToAm = item.appliesToAmValue == null ? null : (item.appliesToAmValue == true ? 'T' : 'F');
+        item.appliesToGt = item.appliesToGtValue == null ? null : (item.appliesToGtValue == true ? 'T' : 'F');
+        item.appliesToIp = item.appliesToIpValue == null ? null : (item.appliesToIpValue == true ? 'T' : 'F');
+        item.appliesToRi = item.appliesToRiValue == null ? null : (item.appliesToRiValue == true ? 'T' : 'F');
+        item.amComplete = item.amCompleteValue == null ? null : (item.amCompleteValue == true ? 'T' : 'F');
+        item.gtComplete = item.gtCompleteValue == null ? null : (item.gtCompleteValue == true ? 'T' : 'F');
+        item.ipComplete = item.ipCompleteValue == null ? null : (item.ipCompleteValue == true ? 'T' : 'F');
+        item.riComplete = item.riCompleteValue == null ? null : (item.riCompleteValue == true ? 'T' : 'F');
+        item.excludeCriteriaReportsAm = item.excludeCriteriaReportsAmValue == null ? null : (item.excludeCriteriaReportsAmValue == true ? 'T' : 'F');
+        item.excludeCriteriaReportsGt = item.excludeCriteriaReportsGtValue == null ? null : (item.excludeCriteriaReportsGtValue == true ? 'T' : 'F');
+        item.excludeCriteriaReportsIp = item.excludeCriteriaReportsIpValue == null ? null : (item.excludeCriteriaReportsIpValue == true ? 'T' : 'F');
+        item.excludeCriteriaReportsRi = item.excludeCriteriaReportsRiValue == null ? null : (item.excludeCriteriaReportsRiValue == true ? 'T' : 'F');
+        item.suppressCriteriaMeasureIp = item.suppressCriteriaMeasureIpValue == null ? null : (item.suppressCriteriaMeasureIpValue == true ? 'T' : 'F');
+        item.suppressCriteriaMeasureRi = item.suppressCriteriaMeasureRiValue == null ? null : (item.suppressCriteriaMeasureRiValue == true ? 'T' : 'F');
+        item.suppressCriteriaMeasureAm = item.suppressCriteriaMeasureAmValue == null ? null : (item.suppressCriteriaMeasureAmValue == true ? 'T' : 'F');
+        item.suppressCriteriaMeasureGt = item.suppressCriteriaMeasureGtValue == null ? null : (item.suppressCriteriaMeasureGtValue == true ? 'T' : 'F');
+    }
+
     queryData(){
         $log.info( 'queryData' );
+        this.convertDataForQuery(this.domain.queryData);
         let params = {
             criteriaStatus: this.domain.queryData,
             rStatus: this.domain.queryData.active == true ? "A" : "I",

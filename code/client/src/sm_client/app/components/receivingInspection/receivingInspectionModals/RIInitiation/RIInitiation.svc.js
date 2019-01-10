@@ -1,4 +1,4 @@
-// LINT_TAG 365133CBB410FB5EE9394F06D320B4CB589300E25236FA319539394124084155
+// LINT_TAG 5D82E10CEDB66E680479F117396A4D72FE77610656D31A924783EBDDA42C8FA3
 'use strict';
 
 class RIInitiationService {
@@ -8,6 +8,10 @@ class RIInitiationService {
 
     static factory(dataService) {
         return new RIInitiationService(dataService);
+    }
+
+    getRiMaster(params) {
+        return this.dataService.getRiMaster(params).then(result => result.data);
     }
 }
 

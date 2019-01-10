@@ -1,4 +1,4 @@
-// LINT_TAG F3FE367E96951EC41E9C1B66CD9AD50CB55AE59ABC7AF5F6B00CEE582BD5C7F2
+// LINT_TAG 2419F9B47D6870CCBF8508A08FC7841D10F32ECD5DB86D227E7A78902CD9AE1C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -228,7 +228,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             },
             {
                 "id":                "caCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CAUSE_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -236,13 +236,15 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection": "causeCodeList",
                 "bindValue":         "caCode",
-                "inputBindValue":    "causeCodeDescription",
-                "ngChangeEventName": "updateCauseCodeDescription",
+                //"inputBindValue":    "causeCodeDescription",
+                "codePropertyName":  "causeCode",
+                "descriptionPropertyName":  "causeLongDesc",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
                 "id":                "corrCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CORRECTIVE_ACTION",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -250,8 +252,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection": "correctCodeList",
                 "bindValue":         "corrCode",
-                "inputBindValue":    "correctCodeDescription",
-                "ngChangeEventName": "updateCorrectCodeDescription",
+               // "inputBindValue":    "correctCodeDescription",
+               "codePropertyName":  "correctCode",
+               "descriptionPropertyName":  "correctLongDesc",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
