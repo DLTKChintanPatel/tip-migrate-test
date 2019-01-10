@@ -1,4 +1,4 @@
-// LINT_TAG 99BC9DB03984329388CE34A9E19759B006E24CEFBACF902F2ED5378F7FCA3FFE
+// LINT_TAG 4A4A2EFD2116DA91AA4718CB44A43BD2320E80B07C55DAAEE09C1B3E5CC69530
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -436,7 +436,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dropdownselection": "ncPreDispCodes",
                 "bindValue":         "disposition",
                // "inputBindValue":    "preDispCodeDescription",
-               "codePropertyName":  "disCode",
+                "codePropertyName":  "disCode",
                 "descriptionPropertyName":  "disLongDesc",
                 "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
@@ -485,7 +485,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 //"inputBindValue":    "processCodeDescription",
                 "codePropertyName":  "processCode",
                 "descriptionPropertyName":  "processDesc",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "loadDefectCodeBasedOnProc",
                 "drawRedBorder":     false
             },
             {
@@ -708,6 +708,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         }
                     } );
             }
+            this.dataModified();
         }
     }
 
@@ -747,23 +748,17 @@ class ncDiscrepancyController extends NonconformanceController {
 
             this.ncLineItem.ncProcessCodes = [];
             if ( this.ncData.processCodes ) {
-                for ( let i = 0; i < this.ncData.processCodes.length; i++ ) {
-                    this.ncLineItem.ncProcessCodes.push( this.ncData.processCodes[i].processCode );
-                }
+                this.ncLineItem.ncProcessCodes = this.ncData.processCodes;
             }
 
             this.ncLineItem.ncCauseCodes = [];
             if ( this.ncData.ncCauseCodes ) {
-                for ( let i = 0; i < this.ncData.ncCauseCodes.length; i++ ) {
-                    this.ncLineItem.ncCauseCodes.push( this.ncData.ncCauseCodes[i].causeCode );
-                }
+                this.ncLineItem.ncCauseCodes = this.ncData.ncCauseCodes;
             }
 
             this.ncLineItem.ncPreDispCodes = [];
             if ( this.ncData.ncPreDispCodes ) {
-                for ( let i = 0; i < this.ncData.ncPreDispCodes.length; i++ ) {
-                    this.ncLineItem.ncPreDispCodes.push( this.ncData.ncPreDispCodes[i].disCode );
-                }
+                this.ncLineItem.ncPreDispCodes = this.ncData.ncPreDispCodes;
             }
 
             this.ncLineItem.ncDefectLocations = [];
@@ -772,53 +767,6 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.ncLineItem.ncDefectLocations.push( this.ncData.ncDefectLocation[i].defectLocation );
                 }
             }
-        }
-    }
-
-    updatePreDispCodeDescription () {
-        if ( !super.objectIsEmpty( this.ncLineItem ) ) {
-            if ( this.ncData.ncPreDispCodes && this.ncLineItem.disposition ) {
-                for ( let i = 0; i < this.ncData.ncPreDispCodes.length; i++ ) {
-                    if ( this.ncLineItem.disposition == this.ncData.ncPreDispCodes[i].disCode ) {
-                        this.ncLineItem.preDispCodeDescription = this.ncData.ncPreDispCodes[i].disLongDesc;
-                    }
-                }
-            } else {
-                this.ncLineItem.preDispCodeDescription = "";
-            }
-            this.dataModified();
-        }
-    }
-
-    updateCauseCodeDescription () {
-        if ( !super.objectIsEmpty( this.ncLineItem ) ) {
-            if ( this.ncData.ncCauseCodes && this.ncLineItem.causeCode ) {
-                for ( let i = 0; i < this.ncData.ncCauseCodes.length; i++ ) {
-                    if ( this.ncLineItem.causeCode == this.ncData.ncCauseCodes[i].causeCode ) {
-                        this.ncLineItem.causeCodeDescription = this.ncData.ncCauseCodes[i].causeLongDesc;
-                    }
-                }
-            } else {
-                this.ncLineItem.causeCodeDescription = "";
-            }
-            this.dataModified();
-        }
-    }
-
-    updateProcessCodeDescription () {
-        if ( !super.objectIsEmpty( this.ncLineItem ) ) {
-            if ( this.ncData.processCodes && this.ncLineItem.processCode ) {
-                for ( let i = 0; i < this.ncData.processCodes.length; i++ ) {
-                    if ( this.ncLineItem.processCode == this.ncData.processCodes[i].processCode ) {
-                        this.ncLineItem.processCodeDescription = this.ncData.processCodes[i].processDesc;
-                    }
-                }
-            } else {
-                this.ncLineItem.processCodeDescription = "";
-            }
-
-            this.loadDefectCodeBasedOnProc();
-            this.dataModified();
         }
     }
 
@@ -1943,9 +1891,7 @@ class ncDiscrepancyController extends NonconformanceController {
         // this.formatDate();
         this.enableDisableTaskPlanButton();
         this.populateCodes();
-        this.updatePreDispCodeDescription();
         this.loadDefectCodeBasedOnDefLocation();
-        this.updateCauseCodeDescription();
         this.updateProcessCodeDescription();
         this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
