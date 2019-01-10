@@ -1,19 +1,19 @@
-// LINT_TAG B1C5F027A33B427988547BC47ABEC8EA4F596810610FE9458E3641C74213AD7
+// LINT_TAG AA3E5C0D56FBAB49A7096B8FAC8DDE4F020E820F6A2F62731D8CD9884609AEB2
 'use strict';
 import $log from 'hlog';
 
-class CommodityCodeClauseCodeRelationService
+class RiMaintenanceClauseCodeRelationService
 {
     constructor (dataService) {
         this.dataService = dataService;
     }
 
     static factory (dataService) {
-        return new CommodityCodeClauseCodeRelationService(dataService);
+        return new RiMaintenanceClauseCodeRelationService(dataService);
     }
 }
 
-CommodityCodeClauseCodeRelationService.factory.$inject = ['dataService'];
-export default CommodityCodeClauseCodeRelationService;
+RiMaintenanceClauseCodeRelationService.factory.$inject = ['dataService'];
+export default RiMaintenanceClauseCodeRelationService;
 
 			

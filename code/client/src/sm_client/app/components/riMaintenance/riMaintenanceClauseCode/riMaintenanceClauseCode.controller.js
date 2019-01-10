@@ -1,33 +1,36 @@
-// LINT_TAG 37DC970FF4F6BC02215BF90A9EF71F03AE753D4CAB174E6A6C2B158CDB798B06
+// LINT_TAG F407991DEBDBEDA116343B6C1599BF7176229F0891EF90D26D541D7114337149
 'use strict';
 import $log from 'hlog';
-import CommodityCodeController from '../commodityCode.controller';
-import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
+import RiMaintenanceController from '../riMaintenance.controller';
+import GridController from '../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    activatePivotGrid,
+    updatePivotGridConfig
+} from '../../grid/grid.controller';
 
-class CommodityCodeClauseCodeRelationController extends CommodityCodeController {
-    constructor(commodityCodeClauseCodeRelationService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice) {
-        super(commodityCodeClauseCodeRelationService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile);
+class RiMaintenanceClauseCodeController extends RiMaintenanceController {
+    constructor(riMaintenanceClauseCodeService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $location, $timeout, riMaintenanceService, messageDialogBoxService) {
+        super("riMaintenanceClauseCode", riMaintenanceClauseCodeService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         super.activate();
-        this.commodityCodeClauseCodeRelationService = commodityCodeClauseCodeRelationService;
+        this.riMaintenanceClauseCodeService = riMaintenanceClauseCodeService;
+        this.riMaintenanceService = riMaintenanceService
+        this.$location = $location;
         this.domain = commoditycodedomain;
         this.warningMessage = "";
         this.domain.firstLoad = false;
         this.qyeryButton = false;
-        this.commodityCodeClauseCodeRelationListGridContainer = this.enums.COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER;
-        this.commodityCodeClauseCodeRelationListGenericName = this.enums.COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME;
-        this.commodityCodeClauseCodeRelationListData = [];
+        this.riMaintenanceClauseCodeListGridContainer = this.enums.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER;
+        this.riMaintenanceClauseCodeListGenericName = this.enums.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME;
+        this.riMaintenanceClauseCodeListData = [];
         //this.gridConfig = this.getGridConfig();
-        this.domain.deleteDisable = true;
-        this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = true;
-        this.domain.recordEdited = false;
-        this.newRelation = false;
-        this.selectedRelationKey = null;
+        this.new = false;
+        this.selectedKey = null;
         this.clauseCode = null;
         this.gcommCodeToClauseRelPk = 0;
         this.clickOkAction = null;
-        console.log(`$compile ${JSON.stringify($compile)}`);
 
         this.loadData();
         let self_ = this;
@@ -38,7 +41,7 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
             self_.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self_.loadClauseCodeRelationList();
+            self_.loadClauseCodeList();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self_.saveData();
@@ -50,7 +53,7 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
             if ( self_.domain.recordEdited ) {
                 event.preventDefault();
                 self_.warningMessage = self_.vari[0].SAVE_DATA_WARNING;
-                angular.element('#commodityCodeClauseCodeRelationWarningModal').modal('show');
+                angular.element('#riMaintenanceClauseCodeWarningModal').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
@@ -58,7 +61,6 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
     }
 
     loadData () {
-        this.gridcanedit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum && !this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.clauseCodeAttachmentSettings = {
             "isViewOnly":          true,
             "moduleType":          "NC",
@@ -73,19 +75,17 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
         };
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
         this.getClauseList();
-        this.loadCommodityCodeClauseCodeRelationList();
-        this.commodityCodeClauseCodeRelationListGridConfig = this.commodityCodeClauseCodeRelationSetGridConfig( this );
+        this.loadRiMaintenanceClauseCodeList();
+        this.riMaintenanceClauseCodeListGridConfig = this.riMaintenanceClauseCodeSetGridConfig( this );
     }
 
-    commodityCodeClauseCodeRelationSetGridConfig ( self ) {
+    
+    riMaintenanceClauseCodeSetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.getCommodityCodeClauseCodeRelationGridColumns( this.vari[0] );
+        gridConfig.columns = this.getRiMaintenanceClauseCodeGridColumns( this.vari[0] );
         // gridConfig['selection'] = { mode: "multiple" };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'cell'
-        };
         gridConfig.export = {
             "enabled": true
         };
@@ -95,321 +95,169 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
         gridConfig.height = 300;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
-            "editing.allowUpdating": 'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
-            superOnContentReady( e );
-            let dataGrid = getGridInstance( self.commodityCodeClauseCodeRelationListGridContainer );
-            let selectedRows = dataGrid.getSelectedRowsData();
-            if ( selectedRows && selectedRows.length > 0 ) {
-                dataGrid.selectRows( selectedRows[0], false );
-            } else {
-                e.component.selectRowsByIndexes( 0 );
-            }
-        };
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = ( columns , refreshColumnOnly) => {
-            superCustomizeColumns( columns );
-            if(refreshColumnOnly){
-                return;
-            }
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'clauseCode') {
-                    col.lookup = {
-                        dataSource: function (options) {
-                            var dataSourceConfiguration = {
-                                store: self.clauseList
-                            };
-                            return dataSourceConfiguration;
-                        },
-                        valueExpr: 'clauseCode',
-                        displayExpr: 'clauseCode'
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(this.riMaintenanceClauseCodeListGridContainer);
+
+            if (this.domain.riMaintenanceClauseCodeListData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource().sort();
+
+                let lastSelectedRow = this.currentSelectedClauseCode;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    this.riMaintenanceClauseCodeListData = e.component.getSelectedRowsData(0)[0];
+                    if (this.riMaintenanceClauseCodeListData) {
+                        this.domain.currentSelectedRI = this.riMaintenanceClauseCodeListData
                     }
+                } else if (lastSelectedRow) {
+                    this.changeSelectedRow();
                 }
-            });
-        }
-        // let superCustomizeColumns = gridConfig.customizeColumns;
-        // gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
-        //     superCustomizeColumns( columns );
-        //     if ( refreshColumnOnly ) {
-        //         return;
-        //     }
-        //     $.each( columns, ( index, col ) => {
-        //         if(col.dataField === 'clauseCode'){
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.clauseCode) {
-        //                     container.append(`${options.data.clauseCode} `);
-        //                 } else {
-        //                     container.append(` `);
-        //                 }
-        //                 let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
-        //                 container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited && ${options.rowIndex} != ${selectedRelationIndex})" ng-click="vm.openClauseCodeFindForm(${options.rowIndex})"></i>`)(self.$scope));
-        //             };
-        //         }
-        //     } );
-        // };
-        gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing',e);
-            if (e.parentType == 'dataRow' && e.dataField == 'clauseCode') {
-                e.editorOptions.maxLength = 20;
-                e.editorElement.addClass("uppercase"); 
-                // e.editorOptions.onValueChanged = function ( args ) {
-                //     $log.info( 'onValueChanged', args );
-                //     self.domain.recordIsEdited();
-                //     self.updateDesc(e.row.data);
-                // };
+
+                this.mapSource.filter(filter ? filter : null);
+                this.mapSource.sort(sortOptions ? sortOptions : null);
+
+                this.currentClauseCodeGridResults = this.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    this.mapSource.load()
+                        .done((items) => {
+                            $log.info('My filtered datasource', items);
+                            this.currentClauseCodeGridResults = items;
+                            if (!this.firstLoad) {
+                                this.setRecord(this.currentClauseCodeGridResults[0]);
+                            } else {
+                                this.firstLoad = false;
+                            }
+                        });
+                }
+            }
+        }; 
+        gridConfig.onRowClick = (e) => {
+            if (gridDoubleClick(e)) {
+            } else {
+                this.setRecord(e.data);
             }
         };
-        gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
-            let index = self.commodityCodeClauseCodeRelationListData.indexOf(e.data);
-            console.log(`domain.recordEdited: ${JSON.stringify(self.domain.recordEdited)} e.key: ${JSON.stringify(e.key)} selectedRelationKey: ${JSON.stringify(self.selectedRelationKey)} e.key != selectedRelationKey: ${JSON.stringify(e.key != self.selectedRelationKey)}`);
-            if ((self.domain.recordEdited && e.key != self.selectedRelationKey) || (self.selectedRelationKey.businessUnit != self.userData.businessUnit)) {
-                e.cancel = true;
-            }
-        };
-        gridConfig.onRowUpdating = (e) => {
-            if(!self.domain.recordEditing) {
-                self.selectedRelationKey = e.key;
-                self.domain.recordIsEdited();
-            }
-            e.newData.clauseCode = e.newData.clauseCode ? e.newData.clauseCode.toUpperCase() : null;
-            self.clauseCode = e.newData.clauseCode;
-        };
-        gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
-            e.component.selectRowsByIndexes(e.rowIndex);
-        }
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if(e.selectedRowKeys.length > 0) {
-                if(!self.domain.recordEdited) {
-                    self.selectedRelationKey = e.selectedRowKeys[0];
-                    self.clauseCode = e.selectedRowsData[0].clauseCode;
-                    self.gcommCodeToClauseRelPk = e.selectedRowsData[0].gcommCodeToClauseRelPk;
-                }
-                e.component.byKey(e.selectedRowKeys[0]).then(keyData => {
-                    let memoRequestDto = {
-                        "moduleType": "NC",
-                        "rStatus": "A",
-                        "mtsn": keyData.clauseMtsn,
-                        "businessUnit": keyData.businessUnit
-                    };
-                    if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                        this.dataService.getMemo(memoRequestDto)
-                            .then(data => {
-                                $("#clauseCodeNotes").html(data.data.memoHtml);
-                            });
-                    } else {
-                        $("#clauseCodeNotes").html("");
-                    }
-                    this.clauseCodeAttachmentSettings.attachmentGrp = keyData.attachmentGrp;
-                    this.setupAttachBars(this.clauseCodeAttachmentSettings);
-                });
+                e.component.byKey(e.selectedRowKeys[0]).then(keyData => { this.loadComment(keyData); });
             } else {
-                if(!self.domain.recordEdited) {
-                    self.selectedRelationKey = null;
-                    self.clauseCode = null;
-                    self.gcommCodeToClauseRelPk = 0;
-                }
                 $("#clauseCodeNotes").html("");
                 this.clauseCodeAttachmentSettings.attachmentGrp = 0;
                 this.setupAttachBars(this.clauseCodeAttachmentSettings);
             }
         };
-        gridConfig.onRowRemoved = (e) => {
-            self.domain.recordEdited = false;
-            self.domain.saveDataDisable = true;
-            self.selectedRelationKey = null;
-            self.clauseCode = null;
-            self.gcommCodeToClauseRelPk = 0;
-            self.deleteRelation(e.data);
-        }
-        gridConfig.stateStoring = initGridStateStoring( self, self.commodityCodeClauseCodeRelationListGridContainer, self.commodityCodeClauseCodeRelationListGenericName );
+        gridConfig.stateStoring = initGridStateStoring( this, this.riMaintenanceClauseCodeListGridContainer, this.riMaintenanceClauseCodeListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.commodityCodeClauseCodeRelationListGridContainer, self.commodityCodeClauseCodeRelationListGenericName, self.commodityCodeClauseCodeRelationListGridConfig, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, this, this.riMaintenanceClauseCodeListGridContainer, this.riMaintenanceClauseCodeListGenericName, this.riMaintenanceClauseCodeListGridConfig, this.vari[0], this.qyeryButton );
         };
         return gridConfig;
     }
 
-    loadCommodityCodeClauseCodeRelationList () {
-        this.screenIsViewOnly = false;
-        if ( !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == "I" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.NCfrmGCommCode188.accessType == "V" ) {
-            this.screenIsViewOnly = true;
-            this.domain.deleteDisable = true;
-            this.domain.saveDataDisable = true;
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.riMaintenanceClauseCodeListGridContainer);
+        dataGrid.selectRows(this.currentSelectedClauseCode, false);
+    }
+
+    allowFirst(){
+        return this.currentClauseCodeIndex != 0 && this.riMaintenanceClauseCodeListData.length;
+    }
+    
+    allowPrev(){
+        return this.currentClauseCodeIndex != 0 && this.riMaintenanceClauseCodeListData.length;
+    }
+    
+    allowNext(){
+        return this.currentClauseCodeIndex != this.riMaintenanceClauseCodeListData.length-1 && this.riMaintenanceClauseCodeListData.length;
+    }
+
+    allowLast() {
+        return this.currentClauseCodeIndex != this.riMaintenanceClauseCodeListData.length-1 && this.riMaintenanceClauseCodeListData.length;
+    }
+
+    prevRecord() {
+        if (this.currentClauseCodeGridResults && this.currentClauseCodeGridResults.length > 1 && this.currentClauseCodeIndex > 0) {
+            this.currentClauseCodeIndex--;
+            this.setRecord(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
         }
-        if ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum ) {
+    }
+
+    nextRecord() {
+        if (this.currentClauseCodeGridResults && this.currentClauseCodeGridResults.length > 1 && this.currentClauseCodeIndex < this.currentClauseCodeGridResults.length - 1) {
+            this.currentClauseCodeIndex++;
+            this.setRecord(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.currentClauseCodeGridResults && this.currentClauseCodeGridResults.length > 1) {
+            this.currentClauseCodeIndex = 0;
+            this.setRecord(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.currentClauseCodeGridResults && this.currentClauseCodeGridResults.length > 1) {
+            this.currentClauseCodeIndex = this.currentClauseCodeGridResults.length - 1;
+            this.setRecord(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.currentSelectedClauseCode = record;
+        this.currentClauseCodeIndex = this.currentClauseCodeGridResults.indexOf(record);
+        this.loadComment(record);
+        this.changeSelectedRow();
+    }
+
+    loadComment(keyData) {
+        let memoRequestDto = {
+            "moduleType": "NC",
+            "rStatus": "A",
+            "mtsn": keyData.clauseMtsn,
+            "businessUnit": keyData.businessUnit
+        };
+        if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
+            this.dataService.getMemo(memoRequestDto)
+                .then(data => {
+                    $("#clauseCodeNotes").html(data.data.memoHtml);
+                });
+        } else {
+            $("#clauseCodeNotes").html("");
+        }
+        this.clauseCodeAttachmentSettings.attachmentGrp = keyData.attachmentGrp;
+        this.setupAttachBars(this.clauseCodeAttachmentSettings);
+    }
+
+    loadRiMaintenanceClauseCodeList () {
+        if ( this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.commRefNum ) {
             let params = {
-                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
-                "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
+                "commRefNum": this.domain.modifiedRiIdentRec.commRefNum,
+                "businessUnit": this.domain.modifiedRiIdentRec.businessUnit,
             };
-            this.listCommodityCodeClauseCodeRelations( params ).then( data =>{
+            this.listRiMaintenanceClauseCodes( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element( "#commodityCodeClauseCodeRelationWarningModal" ).modal( "show" );
+                    angular.element( "#riMaintenanceClauseCodeWarningModal" ).modal( "show" );
                 } else {
                     if ( data.relationList ) {
-                        this.commodityCodeClauseCodeRelationListData = data.relationList;
+                        this.riMaintenanceClauseCodeListData = data.relationList;
                     } else {
-                        this.commodityCodeClauseCodeRelationListData = [];
+                        this.riMaintenanceClauseCodeListData = [];
                     }
-                    this.originalClauseCodeRelationData = angular.copy( this.commodityCodeClauseCodeRelationListData );
-                    getGridInstance(this.commodityCodeClauseCodeRelationListGridContainer).refresh();
+                    this.originalClauseCodeData = angular.copy( this.riMaintenanceClauseCodeListData );
+                    getGridInstance(this.riMaintenanceClauseCodeListGridContainer).refresh();
                 }
             } );
         }
     }
-
-    createNewRelation () {
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum) {
-            let entry = {
-                commRefNum: this.domain.currentSelectedRecord.commRefNum,
-                clauseCode: '',
-                businessUnit: this.userData.businessUnit
-            }
-            this.commodityCodeClauseCodeRelationListData.push(entry);
-            this.selectedRelationKey = entry;
-            this.newRelation = true;
-            this.clauseCode = null;
-            this.gcommCodeToClauseRelPk = 0;
-            this.domain.recordIsEdited();
-        }
-    }
-
-    triggerSaveRelation () {
-        if ( this.domain.recordEdited ) {
-            let dataGrid = getGridInstance(this.commodityCodeClauseCodeRelationListGridContainer);
-            dataGrid.byKey(this.selectedRelationKey).then(keyData => {
-                let params = {
-                    businessUnit: this.userData.businessUnit,
-                    RStatus: 'A'
-                };
-                this.listClauseCodes(params).then(data => {
-                    if (data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element("#commodityCodeClauseCodeRelationWarningModal").modal("show");
-                    } else {
-                        let found = false;
-                        for(let clauseCodeEntry of data.clauseCodeList) {
-                            if(clauseCodeEntry.clauseCode === keyData.clauseCode) {
-                                let count = 0;
-                                for(let relation of this.commodityCodeClauseCodeRelationListData) {
-                                    if(relation.clauseCode === keyData.clauseCode) {
-                                        count++;
-                                    }
-                                }
-                                if(count === 1) {
-                                    let origBusinessUnit = keyData.origBusinessUnit;
-                                    if(!origBusinessUnit) {
-                                        origBusinessUnit = clauseCodeEntry.businessUnit;
-                                    }
-                                    this.saveData(origBusinessUnit);
-                                } else if (count > 1) {
-                                    this.warningMessage = this.vari[0].DUPLICATE_CLAUSE_CODE_RELATION;
-                                    let clickOkAction = () => {
-                                        let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
-                                        dataGrid.editCell(rowIndex, "clauseCode");
-                                    }
-                                    angular.element("#commodityCodeClauseCodeRelationWarningModal").modal("show");
-                                }
-                                found = true;
-                                break;
-                            }
-                        }
-                        if(!found) {
-                            this.warningMessage = this.vari[0].INVALID_CLAUSE_CODE;
-                            let clickOkAction = () => {
-                                let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
-                                dataGrid.editCell(rowIndex, "clauseCode");
-                            }
-                            angular.element("#commodityCodeClauseCodeRelationWarningModal").modal("show");
-                        }
-                    }
-                });
-            });
-        }
-    }
-
-    saveData (origBusinessUnit) {
-        if ( this.domain.recordEdited && this.clauseCode ) {
-            let params = {
-                "isNew": this.newRelation,
-                "isUpdate": !this.newRelation,
-                "isDelete": false,
-                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
-                "gcommCodeToClauseRelPk" : this.gcommCodeToClauseRelPk,
-                "clauseCode": this.clauseCode,
-                "businessUnit": this.userData.businessUnit,
-                "origBusinessUnit": origBusinessUnit
-            };
-            this.saveUpdateCommodityCodeClauseCodeRelation(params).then(data => {
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element("#commodityCodeClauseCodeRelationWarningModal").modal("show");
-                } else {
-                    this.domain.recordEdited = false;
-                    this.domain.saveDataDisable = true;
-                    this.selectedRelationKey = null;
-                    this.newRelation = false;
-                    this.clauseCode = null;
-                    this.gcommCodeToClauseRelPk = 0;
-                    this.loadCommodityCodeClauseCodeRelationList();
-                }
-            });
-        }
-    }
-
-    triggerDeleteRelation () {
-        if (!this.domain.recordEdited && this.clauseCode) {
-            let dataGrid = getGridInstance(this.commodityCodeClauseCodeRelationListGridContainer);
-            let selectedRows = dataGrid.getSelectedRowsData();
-            if (selectedRows && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum) {
-                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
-                let rowKeys = dataGrid.getSelectedRowKeys();
-                let self = this;
-                angular.forEach(rowKeys, (key, index) => {
-                    $log.info('clickDelete row', key);
-                    let rIndex = gridGetRowIndexByKey(self.commodityCodeClauseCodeRelationListGridContainer, key);
-                    gridDeleteRow(self.commodityCodeClauseCodeRelationListGridContainer, rIndex);
-                });
-            }
-        }
-    }
-
-    deleteRelation (record) {
-        if (!this.domain.recordEdited && record.clauseCode) {
-            let params = {
-                "isNew": false,
-                "isUpdate": false,
-                "isDelete": true,
-                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
-                "clauseCode": record.clauseCode,
-                "businessUnit": record.businessUnit
-            };
-            this.saveUpdateCommodityCodeClauseCodeRelation(params).then(data => {
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element("#commodityCodeClauseCodeRelationWarningModal").modal("show");
-                } else {
-                    this.loadCommodityCodeClauseCodeRelationList();
-                }
-            });
-        }
-    }
-
-    // updateDesc(row){
-    //     for(var i = 0; i < this.clauseList.length ; i++){
-    //         if(row.clauseCode == this.clauseList[i].clauseCode){
-    //             row.clauseDesc = this.clauseList[i].clauseDesc;
-    //             break;
-    //         }else{
-    //             row.clauseDesc = "";
-    //         }
-    //     }
-    // }
 
     getClauseList() {
         let userData = this.dataService.getUser().getUserData();
@@ -427,25 +275,11 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
                 } else {
                     this.warningMessage = this.vari[0][message];
                 }
-                angular.element('#commodityCodeClauseCodeRelationWarningModal').modal('show');
+                angular.element('#riMaintenanceClauseCodeWarningModal').modal('show');
             } else {
                 this.clauseList = data.data;
             }
         });
-    }
-
-    cancelData() {
-        this.cancelRelationData();
-    }
-
-    cancelRelationData () {
-        this.commodityCodeClauseCodeRelationListData = angular.copy(this.originalClauseCodeRelationData);
-        this.domain.recordEdited = false;
-        this.domain.saveDataDisable = true;
-        this.selectedRelationKey = null;
-        this.newRelation = false;
-        let dataGrid = getGridInstance( this.commodityCodeClauseCodeRelationListGridContainer );
-        dataGrid.refresh();
     }
 
     warningModalOkClick() {
@@ -456,19 +290,19 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
         }
     }
 
-    listCommodityCodeClauseCodeRelations(params){
-        return this.dataService.listCommodityCodeClauseCodeRelations(params).then(result => result.data);
+    listRiMaintenanceClauseCodes(params){
+        return this.dataService.listRiMaintenanceClauseCodes(params).then(result => result.data);
     }
 
-    saveUpdateCommodityCodeClauseCodeRelation(params){
-        return this.dataService.saveUpdateCommodityCodeClauseCodeRelation(params).then(result => result.data);
+    saveUpdateRiMaintenanceClauseCode(params){
+        return this.dataService.saveUpdateRiMaintenanceClauseCode(params).then(result => result.data);
     }
 
     listClauseCodes(params) {
         return this.dataService.listClauseCodes(params).then(result => result.data);
     }
     
-    getCommodityCodeClauseCodeRelationGridColumns(lang) {
+    getRiMaintenanceClauseCodeGridColumns(lang) {
         let columns = [
             {
                 allowEditing: true,
@@ -502,4 +336,4 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
     }
 }
 
-export default CommodityCodeClauseCodeRelationController;
+export default RiMaintenanceClauseCodeController;

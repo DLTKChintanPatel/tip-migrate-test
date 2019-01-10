@@ -1,7 +1,7 @@
-// LINT_TAG 9DB6E74B0A70939020C155ED4FDA3A7B599912E22BC3E5759B3AEE376D549BE3
+// LINT_TAG 45124601E3CE2C55DF113BC48724C0D21750658EC6DD5EB3E7973E2EF97283C7
 'use strict';
 import $log from 'hlog';
-import ReceivingInspectionController from '../riMaintenance.controller'
+import RiMaintenanceController from '../riMaintenance.controller'
 import GridController from '../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
     updatePivotGridConfig
 } from '../../grid/grid.controller';
 
-class ReceivingInspectionListController extends ReceivingInspectionController {
+class ReceivingInspectionListController extends RiMaintenanceController {
     constructor(riMaintenanceListService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $location, $timeout, riMaintenanceService, messageDialogBoxService) {
         super("riMaintenanceList", riMaintenanceListService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;

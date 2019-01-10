@@ -1,7 +1,7 @@
-// LINT_TAG A8E0763FF3F986F587875811F6565BF0491DFEB1DA7007378C0A6AA5CEAEE8F9
+// LINT_TAG CAA5E1F16EA65E25CC492DC6AC92335EEDC91A1204B68BE881135D9CA7364AE1
 'use strict';
 import $log from 'hlog';
-import ReceivingInspectionController from '../riMaintenance.controller'
+import RiMaintenanceController from '../riMaintenance.controller'
 import GridController from '../../grid/grid.controller';
 import {
     getGridInstance,
@@ -38,7 +38,7 @@ import {
 
 import {openRISerialNumberModal} from '../../receivingInspection/receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import {openRITraceabilityModal} from '../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability.controller';
-class ReceivingInspectionIdentificationController extends ReceivingInspectionController {
+class ReceivingInspectionIdentificationController extends RiMaintenanceController {
     constructor(riMaintenanceIdentificationService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $location, $timeout, riMaintenanceService, messageDialogBoxService, riParametersDomain) {
         super("riMaintenanceIdentification", riMaintenanceIdentificationService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;

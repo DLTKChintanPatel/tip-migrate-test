@@ -1,9 +1,9 @@
-// LINT_TAG 7C2FC839251757BE1B3D370387A49128512DA508536D9EFD05307A3B3E7FF053
+// LINT_TAG AC59BD4C90806F77CEA4C4DB3BC6246AFE437DBA5B40FB92DFB0B695008E3C27
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
-class ReceivingInspectionController extends ComponentController {
+class RiMaintenanceController extends ComponentController {
     constructor(name, riMaintenanceService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = riMaintenanceDomain;
@@ -291,4 +291,4 @@ class ReceivingInspectionController extends ComponentController {
 
 }
 
-export default ReceivingInspectionController;
+export default RiMaintenanceController;

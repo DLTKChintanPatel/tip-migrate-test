@@ -1,7 +1,7 @@
-// LINT_TAG B177CCFD67EE038C2BF5A4467198E1FEDDC06C8E81600F5D80BBE14ECDB0D6B6
+// LINT_TAG FABEA85D90BCDE47E25364FF63AD38EECE2CC8A204FD00BBDD309A99A5B66231
 'use strict';
 import $log from 'hlog';
-import ReceivingInspectionController from './riMaintenance.controller'
+import RiMaintenanceController from './riMaintenance.controller'
 import {
     openPartNumberFindForm
 } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -32,7 +32,7 @@ import {
 } from '../grid/grid.controller';
 
 
-class ReceivingInspectionStateController extends ReceivingInspectionController {
+class ReceivingInspectionStateController extends RiMaintenanceController {
     constructor(dataService, riMaintenanceDomain, riMaintenanceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
         super('riMaintenance', riMaintenanceService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;

@@ -1,21 +1,21 @@
-// LINT_TAG 6E58BAA6948FB8FFD9C7093315708ACD8D545E033317111EBB8999CB44225AB4
+// LINT_TAG DEA3F94ACF2C1AD91A052440D5AA53C254E738C4B4F79A428499A9061D4D074C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import commodityCodeClauseCodeRelationComponent from './riMaintenanceClauseCode.component';
+import riMaintenanceClauseCodeComponent from './riMaintenanceClauseCode.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import commodityCodeClauseCodeRelationService from './riMaintenanceClauseCode.svc';
+import riMaintenanceClauseCodeService from './riMaintenanceClauseCode.svc';
 import 'angular-ui-sortable';
-import Grid from '../../../grid/grid';
-import PivotGrid from '../../../pivotGrid/pivotGrid';
+import Grid from '../../grid/grid';
+import PivotGrid from '../../pivotGrid/pivotGrid';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
-let commoditycodeclauseCoderelation = angular.module('commoditycodeclausecoderelation', [
+let rimaintenanceclauseCode = angular.module('rimaintenanceclausecode', [
     'ui.router','dx','ngSanitize','app.common','attachmentBar', 'ui.sortable', 'grid', 'pivotgrid'
     // 'adminuidrawer','tipqauicomponent'
 ])
@@ -23,12 +23,12 @@ let commoditycodeclauseCoderelation = angular.module('commoditycodeclausecoderel
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.codemaintenance.commoditycode.commoditycodeclausecoderelation', {
-                url: '/commoditycodeclausecoderelation',
-                template: '<commoditycodeclausecoderelation></commoditycodeclausecoderelation>'
+            .state('app.codemaintenance.rimaintenance.rimaintenanceclausecode', {
+                url: '/rimaintenanceclausecode',
+                template: '<rimaintenanceclausecode></rimaintenanceclausecode>'
             });
     })
-.directive('commoditycodeclausecoderelation', commodityCodeClauseCodeRelationComponent)
-.factory('commodityCodeClauseCodeRelationService', commodityCodeClauseCodeRelationService.factory);
+.directive('rimaintenanceclausecode', riMaintenanceClauseCodeComponent)
+.factory('riMaintenanceClauseCodeService', riMaintenanceClauseCodeService.factory);
 
-export default commoditycodeclauseCoderelation;
+export default rimaintenanceclauseCode;
