@@ -1,4 +1,4 @@
-// LINT_TAG 245C8943E50B029B9E8A528541E5CC0D06B69A897C01C9D6911DD74581E6CE36
+// LINT_TAG 623A59755A6469CA7AB2088F03B4860B964D8655338540F185E5378034BA6B98
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,15 @@ import com.tiptech.tipqadatamodel.domain.GSampleLevels;
 public class InspectionLevelUpdateRequestDTO extends BaseRequestDTO{
     private GSampleLevels inspectionLevel;
     private boolean isNew;
+    private boolean isDeleting;
+
+    public boolean isIsDeleting() {
+        return isDeleting;
+    }
+
+    public void setIsDeleting(boolean isDeleting) {
+        this.isDeleting = isDeleting;
+    }
 
     public GSampleLevels getInspectionLevel() {
         return inspectionLevel;

@@ -1,4 +1,4 @@
-// LINT_TAG 7B53375C5835AAAF4B353C02FE98B76B04F0FF310F7382900C38B8060C31C259
+// LINT_TAG E5EFD49E4E9CD5DC6BAB2E31749D0FFF3B7441D45740F0023135E489B5197EDD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -584,6 +584,24 @@ public class CriteriaDAO extends BaseDAO{
        cr.add(Restrictions.in("businessUnit", businessUnits));
        cr.add(Restrictions.eq("clauseCode", clauseCode));
        List<RiClauseToCrit> response = cr.list();
+       return response;
+    }
+    
+    public List<RiCommToCrit> getRiCommodityToCritList(String commRefNum, List<String> businessUnits){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(RiCommToCrit.class);
+       cr.add(Restrictions.in("businessUnit", businessUnits));
+       cr.add(Restrictions.eq("commRefNum", commRefNum));
+       List<RiCommToCrit> response = cr.list();
+       return response;
+    }
+    
+    public List<RiPgrpToCrit> getRiPartGroupToCritList(String partGroup, List<String> businessUnits){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(RiPgrpToCrit.class);
+       cr.add(Restrictions.in("businessUnit", businessUnits));
+       cr.add(Restrictions.eq("partGroup", partGroup));
+       List<RiPgrpToCrit> response = cr.list();
        return response;
     }
     
