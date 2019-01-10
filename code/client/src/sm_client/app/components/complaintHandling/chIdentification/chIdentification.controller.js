@@ -1,4 +1,4 @@
-// LINT_TAG 59E9908B44996247DD4EAC954B1D9961F96D563AED8F3818E408F75912C2F0B6
+// LINT_TAG 99B704B8A1EA930159B9996CA26BF23F5C988E0E7DEA1E74C4021799A5A4C97
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';

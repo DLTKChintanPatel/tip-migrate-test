@@ -92,6 +92,12 @@ class CaClosureController extends CorrectiveActionController {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+            },
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateCaType, this);
             }
         };
         this.sortableOptionsGeneralView = {
