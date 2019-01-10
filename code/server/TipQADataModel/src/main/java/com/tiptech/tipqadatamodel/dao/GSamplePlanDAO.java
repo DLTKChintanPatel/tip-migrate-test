@@ -1,4 +1,4 @@
-// LINT_TAG E7593F97EC623FB4CFFB7B2468D7DA7312AA05DCD08457AD8AD5B4E0490C20DE
+// LINT_TAG D0F480A8F200E94D43E79EC6A51E554A911723F1CA66450462FFB295A04D75D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
+import com.tiptech.tipqadatamodel.domain.GSamplePlansExt;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -21,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Dhaivat
  */
 @Repository(value = "GSamplePlanDAO")
-public class GSamplePlanDAO {
+public class GSamplePlanDAO extends BaseDAO{
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -42,5 +44,53 @@ public class GSamplePlanDAO {
         }
         List<GSamplePlans> repsonse = ca.list();
         return repsonse;
+    }
+    
+    @Transactional
+    public List<GSamplePlans> getSamplePlanList(String businessUnit, String planCode, String planName, Long planOrder ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GSamplePlans.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        if(planOrder != null && planOrder != 0){
+            ca.add(Restrictions.eq("planOrder", planOrder));
+        }
+        if(!isNullorEmpty(planCode)){
+            if(planCode.contains("%") || planCode.contains("_")){
+                ca.add(Restrictions.like("planCode", planCode));
+            }
+            else{
+                ca.add(Restrictions.eq("planCode", planCode));
+            }
+        }
+        if(!isNullorEmpty(planName)){
+            if(planName.contains("%") || planName.contains("_")){
+                ca.add(Restrictions.like("planName", planName));
+            }
+            else{
+                ca.add(Restrictions.eq("planName", planName));
+            }
+        }
+        List<GSamplePlans> repsonse = ca.list();
+        return repsonse;
+    }
+    
+    @Transactional
+    public GSamplePlans getSamplePlan( String businessUnit, String planCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSamplePlans.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));      
+        cr.add(Restrictions.eq("planCode", planCode));
+        GSamplePlans resultList = (GSamplePlans) cr.uniqueResult();
+        return resultList;
+    }
+    
+    @Transactional
+    public GSamplePlansExt getSamplePlanExt( long GSamplePlansPk, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSamplePlansExt.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));      
+        cr.add(Restrictions.eq("GSamplePlansPk", GSamplePlansPk));
+        GSamplePlansExt resultList = (GSamplePlansExt) cr.uniqueResult();
+        return resultList;
     }
 }

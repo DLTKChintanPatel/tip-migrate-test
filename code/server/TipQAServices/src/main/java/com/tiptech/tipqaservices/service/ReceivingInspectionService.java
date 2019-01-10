@@ -2425,6 +2425,11 @@ public class ReceivingInspectionService {
         if(isNew) {
             riRecord = new RiRecord();
             riRecord.setReceiverNum(dtoRec.getReceiverNum());
+            RiRecord oldRecord = receivingDAO.getRiRecord(dtoRec.getBusinessUnit(), 0, riRecord.getReceiverNum());
+            if(!isNull(oldRecord)){
+                response.setMessage("DUPLICATE_INSPECTION_RECORD");
+                return response;
+            }
         } else {
             riRecord = receivingDAO.getRiRecord(session, dtoRec.getBusinessUnit(), dtoRec.getRisn(), null);
         }
@@ -2438,6 +2443,35 @@ public class ReceivingInspectionService {
         ignoreArray = ignore.toArray(ignoreArray);
 
         PropertyHelper.copyProperties(dtoRec, riRecord, ignoreArray);
+        
+        if("T".equals(dtoRec.getIsTextRevised())) {
+            riRecord.setAuditCommentsMtsn(memoService.saveMemo("RI", dtoRec.getBusinessUnit(), dto.getAuditCommentsText(), dtoRec.getAuditCommentsMtsn()));
+        }
+        
+        if(riRecord.getLotQty().compareTo(BigDecimal.ONE) < 0) {
+            response.setMessage("LOT_QUANTITY_CANNOT_BE_ZERO");
+            return response;
+        } else if(riRecord.getLotQty().compareTo(riRecord.getQtyOpen().add(riRecord.getQtyAccepted()).add(riRecord.getQtyRejected()).add(riRecord.getQtyScrap()).add(riRecord.getQtyMrb()).add(riRecord.getQtyDestroyed())) == 0) {
+            response.setMessage("SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY");
+            return response;            
+        } else if(isNullorEmpty(riRecord.getReceiverNum()) || "".equals(riRecord.getReceiverNum().trim())) {
+            response.setMessage("PLEASE_ENTER_A_RECEIVER_NUMBER");
+            return response;
+        }
+        
+        GItemMaster itemMaster = itemDAO.getGItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
+        if(isNull(itemMaster)) {
+            response.setMessage("ENTER_VALID_PART_NUMBER");
+            return response;
+        }
+        
+        if("R".equals(riRecord.getInspOrigin())) {
+            if(isNull(riRecord.getDateRec())) {
+                response.setMessage("PLEASE_ENTER_A_DATE_RECEIVED_BEFORE_CONTINUING");
+            } else if(isNull(riRecord.getDueDate())) {
+                response.setMessage("PLEASE_ENTER_A_DATE_MRP_NEEDED_BEFORE_CONTINUING");
+            }
+        }
 
         String message = "";
         Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, isNew, dto.getUserAcceptedWarnings());
@@ -3869,10 +3903,10 @@ public class ReceivingInspectionService {
         // skip lot check/process
         boolean resetSkipLot = false;
         if(req.isCompleteInspection()) {
-            if("T".equals(riSetup.getSkipLotReject()) && BigDecimal.ZERO.compareTo(riRecord.getQtyRejected()) < 0) {
+            if("T".equals(riSetup.getSkipLotReject()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyRejected()) < 0) {
                 resetSkipLot = true;
             }
-            if("T".equals(riSetup.getSkipLotScrap()) && BigDecimal.ZERO.compareTo(riRecord.getQtyScrap()) < 0) {
+            if("T".equals(riSetup.getSkipLotScrap()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyScrap()) < 0) {
                 resetSkipLot = true;
             }
         }
