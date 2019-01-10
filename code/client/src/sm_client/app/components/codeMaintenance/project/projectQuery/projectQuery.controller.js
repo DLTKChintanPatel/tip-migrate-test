@@ -1,4 +1,4 @@
-// LINT_TAG 5ED1E844F89F887933A860F2AA1C6D7A916DE302B37C76FCEAA0A52A7437F99E
+// LINT_TAG 3558F54FA7DA0C21D6764BE77FA57600F568E0BFC229B065B4A64CAECE59616C
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller'
@@ -34,7 +34,7 @@ class ProjectQueryController extends ProjectController {
             priorityRating: this.domain.queryData.priorityRating,
             contractType: this.domain.queryData.contractType,
             appliesToFracas: this.domain.queryData.appliesToFracas == true ? 'T' : (this.domain.queryData.appliesToFracas == false ? 'F' : null),
-            rstatus: this.domain.active == true ? "A" : "I",
+            RStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId
         };

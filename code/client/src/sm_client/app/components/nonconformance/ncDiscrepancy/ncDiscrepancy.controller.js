@@ -1,4 +1,4 @@
-// LINT_TAG 20ACA0709899D022F7DCF0DBB8C83729D7ECD758C148C5E98EFD1A06B6EE6F14
+// LINT_TAG 8088A63542160EFC38D83A26166CF236231EFCBA6FC27CE78ACD17E86F07562F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -381,21 +381,6 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
             },
-            // {
-            //     "id":                "defectCode",
-            //     "elementType":       "codeWithDescription",
-            //     "displayLabelID":    "DEFECT_CODE",
-            //     "isVisible":         true,
-            //     "isReadOnly":        false,
-            //     "dataSourceName":    "ncLineItem",
-            //     "dropdownselection": "ncDefectCodes",
-            //     "bindValue":         "defectCode",
-            //     "codePropertyName":  "defectCode",
-            //     "descriptionPropertyName":  "defLongDesc",
-            //     "ngChangeEventName": "dataModified",
-            //     "drawRedBorder":     false
-            // },
-
             {
                 "id":                "defectCode",
                 "elementType":       "codeWithDescription",
@@ -405,8 +390,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncDefectCodes",
                 "bindValue":         "defectCode",
-                "codePropertyName":  "processCode",
-                "descriptionPropertyName":  "processDesc",
+                "codePropertyName":  "defectCode",
+                "descriptionPropertyName":  "defLongDesc",
                 "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },

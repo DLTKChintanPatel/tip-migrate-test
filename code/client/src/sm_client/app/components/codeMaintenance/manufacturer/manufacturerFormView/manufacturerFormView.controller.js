@@ -1,4 +1,4 @@
-// LINT_TAG 88B53EC41090B5BDE78609FC0D5105E327F0345D6CCD5F5FBA5DD4C0542D8004
+// LINT_TAG 88F1105908686AF1D1B653C46C92318529F80DDAA5B2F2D6CFB770AAB4A2D0C
 'use strict';
 import $log from 'hlog';
 import ManufacturerController from '../manufacturer.controller'
@@ -54,7 +54,7 @@ class ManufacturerFormViewController extends ManufacturerController {
         return this.domain.screenReadOnly 
                 || (this.domain.newRecord == false 
                     && (this.objectIsEmpty(this.domain.currentSelectedRecord)
-                        || this.domain.currentSelectedRecord.rstatus != 'A'
+                        || this.domain.currentSelectedRecord.RStatus != 'A'
                         || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
                         )
                     );
@@ -93,18 +93,11 @@ class ManufacturerFormViewController extends ManufacturerController {
         let params = {
             manufacturer: {
                 ...this.record,
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                RStatus: this.domain.newRecord ? 'A' : this.record.RStatus
             },
             isNew: this.domain.newRecord,
             businessUnit: this.userData.businessUnit,
         };
-
-        if (this.domain.newRecord) {
-            params.manufacturer = {
-                ...params.manufacturer,
-                manufacturer: this.record.manufacturer
-            }
-        }
 
         this.manufacturerService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {

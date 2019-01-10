@@ -1,4 +1,4 @@
-// LINT_TAG 8A75DD8947C040F9D179CD39304250344179196B2DAA8A3746987A4BCAE4D6C2
+// LINT_TAG 4F30CC77914CFFD653164725B8F96AA5DFD47E4B5F26D5377B9AD4E86AEDDE6F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -528,6 +528,7 @@ class ComplaintHandlingController extends ComponentController {
                     } else {
                         this.chTypeListGridData = data.chTypeList;
                         this.domain.isChCreating = true;
+                        this.domain.isNjpCreating = true;
                         angular.element( '#ChTypeSelect' ).modal( 'show' );
                     }
                 } );
@@ -789,7 +790,7 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    ChTypeSelectCancelClick () {
+    chTypeSelectCancelClick () {
         this.domain.isChCreating = false;
     }
 

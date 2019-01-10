@@ -1,4 +1,4 @@
-// LINT_TAG 133C385DF4F05DC2E74F3E16A7162382040333D39D118F4A80D772D6909C288C
+// LINT_TAG D1CCAEBC2856794DE296250576F7591A89850F0035E393BCAB7C88C159783DCC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2104,6 +2104,10 @@ class DataService {
 
     complaintHandlingLock(nonconformanceGetRequestDto) {
         return this.doPut('ch/Lock', nonconformanceGetRequestDto);
+    }
+
+    getChTypeList(params) {
+        return this.doPut('ch/getChTypes', params);
     }
 
     // processToNextNcStatus(params) {
@@ -5629,6 +5633,14 @@ class DataService {
 
     saveOrUpdateProject(params) {
         return this.doPut('cm/updateSaveProject', params);
+    }
+
+    getInspectionLevelListForCodeMaintenance(params) {
+        return this.doPut('cm/getInspectionLevelList', params);
+    }
+
+    saveOrUpdateInspectionLevel(params) {
+        return this.doPut('cm/updateSaveInspectionLevel', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 32B57ACB81A8C9F6DC280F5A50C6C849760E52802F253FAB05BACE02A095D8E1
+// LINT_TAG 1560AC97BDC51E8C266803192668A01586BF3F9D82DD5883342C08DB9C473C87
 'use strict';
 
 class Enums {
@@ -8,6 +8,7 @@ class Enums {
         this.MODULE_NAME.AM = 'AM';
         this.MODULE_NAME.NC = 'NC';
         this.MODULE_NAME.CA = 'CA';
+        this.MODULE_NAME.CH = 'CH';
         this.MODULE_NAME.DM = 'DM';
         this.MODULE_NAME.SFE = 'SFE';
 
@@ -38,7 +39,6 @@ class Enums {
         this.SUPPLIER_STATUS_GRID_GENERIC_NAME = 'supplierstatus';
         this.CORRECTIVE_ACTION_LIST_GENERIC_NAME = 'calist';
         this.NONCONFORMANCE_LIST_GENERIC_NAME = 'nclist';
-        this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
         this.SOURCE_INSPECTION_LIST_GENERIC_NAME = 'silist';
         this.SOURCE_INSPECTION_RESULT_GENERIC_NAME = 'siresult';
         this.SOURCE_NC_GENERIC_NAME = 'sourcenccriteriaselect';
@@ -52,6 +52,11 @@ class Enums {
         this.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME = 'smsubtiers';
 
         this.SUPPLIER_BID_CALCULATOR_GENERIC_NAME = 'supplierbidcalc';
+
+        //CH Grids
+        this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
+        this.CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer';
+        this.CH_TYPE_LIST_GRID_GENERIC_NAME = 'chtypelist';
         // PMR ProcessMonthlyResults
         this.SUPPLIER_PMR_DELIVERY_GENERIC_NAME = 'suppmrdelivery';
         this.SUPPLIER_PMR_QUALITY_GENERIC_NAME = 'suppmrquality';
@@ -640,7 +645,15 @@ class Enums {
         //Standard Text
         this.STANDARD_TEXT_GRID_CONTAINER = 'standardTextGridContainer';
         this.STANDARD_TEXT_GRID_GENERIC_NAME = 'standardTextGridGenericName';
-        
+
+        // Inspection Level Codemaintenance
+        this.INSPECTION_LEVEL_LIST_GRID_CONTAINER = 'inspectionLevelCodeMaintenanceGridContainer';
+        this.INSPECTION_LEVEL_LIST_GENERIC_NAME = 'inspectionLevelCodeMaintenanceGridGenericName';
+
+        // Sample Method Codemaintenance
+        this.SAMPLE_METHOD_LIST_GRID_CONTAINER = 'sampleMethodCodeMaintenanceGridContainer';
+        this.SAMPLE_METHOD_LIST_GENERIC_NAME = 'sampleMethodCodeMaintenanceGridGenericName';
+
     }
 }
 
