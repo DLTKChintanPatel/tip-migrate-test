@@ -1,4 +1,4 @@
-// LINT_TAG 3E98E5469AD3B79C01FD46F248F09B1ADC7CD0ADBFD31FA5047596FF54C2F75
+// LINT_TAG D833D19852D515D42AE7E154DD4EE74B5B0A36AFE23C778BA378F04D6643138C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1064,7 +1064,7 @@ class IpInspectIdentController extends IpInspectController {
             }
 
             //
-            if ( self.domain.IPAccess !== 'E' || !self.domain.inspectDetails.ipRec || self.domain.inspectDetails.ipRec.inspStatus !== 'S' ) {
+            if ( self.domain.IPAccess !== 'E' || !self.domain.inspectDetails.ipRec || self.domain.inspectDetails.ipRec.inspStatus !== 'S' || (self.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F') ) {
                 self.setScreenViewOnly();
             }
         }
