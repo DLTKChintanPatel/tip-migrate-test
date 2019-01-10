@@ -1,4 +1,4 @@
-// LINT_TAG 7C155FD61678282D4B23A72E21B71640CC2A1DCBA8D61B240F200F05FF1E289A
+// LINT_TAG E9078525CDE2F5E5D71A1DD53D8C8996C437DACCBC3928DA05BDAD8BB5A52C73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1200,6 +1200,7 @@ public class NonconformanceDAO extends BaseDAO {
         return pwadmins;
     }
 
+    @Transactional
     public void mrbUpload(Nonconform aNonconformance, String holdStatus, String masterBusinessUnit) throws Exception {
         if(isNull(aNonconformance.getWorkOrder()) || aNonconformance.getWorkOrder().isEmpty()) {
             return;
