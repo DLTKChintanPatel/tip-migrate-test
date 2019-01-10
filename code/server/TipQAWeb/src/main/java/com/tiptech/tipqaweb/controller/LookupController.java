@@ -1,4 +1,4 @@
-// LINT_TAG 822DD52A62D11334E08760211CB9FD331214B0180A469E72CFA704527399AE0A
+// LINT_TAG CB2CBA2E358F912CB2092C1CBA6B3A135DE2156ADC8C3B3730AC1F934EEBD80D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,11 +102,13 @@ import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomerTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
+import com.tiptech.tipqaservices.service.CustomerTypeService;
 import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
@@ -141,6 +143,9 @@ public class LookupController {
     
     @Autowired
     private FracasIdentifierService fracasIdentifierService;
+    
+    @Autowired
+    private CustomerTypeService customerTypeService;
     
     @RequestMapping(value = "find/binLocationList", method = RequestMethod.PUT)
     public @ResponseBody FindFormBinLocationResponseDTO findBinLocations(@RequestBody BinLocationDTO req) {
@@ -309,6 +314,22 @@ public class LookupController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FracasIdentifierListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getActiveDeactiveCustomerType", method = RequestMethod.PUT)
+    public CustomerTypeListResponseDTO getActiveDeactiveCustomerType(@RequestBody BaseRequestDTO req) {
+        CustomerTypeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = customerTypeService.getActiveorDeactiveCustomerTypeList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CustomerTypeListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -7386,8 +7386,9 @@ RECALCULATED_CALIBRATION_DUE_DATE_ OUT_TRANSACTIONS = Recalculate Calibration Du
 RECALCULATE_CALIBRATION_STATUS_DATE = Recalculate_Calibration_Status_Date
 DISPLAY THE FOLLOWING MESSAGE ON CHECK_TRANSFER OUT = Display The Following Message On Check/ Transfer Out 
 TOOL LIMITATION COMMENTS = Tool Limitation Comments
-
-
+PRODUCT_COMPLAINT = Product / Complaint
+DATE_OF_INCIDENT = Date of Incident
+DATE_SHIPPED = Date Shipped
 CALIBRATION_INSTPECTION = Calibration / Instpection
 
 CALIBRATE_INTERNAL_EXTERNAL = Calibrate (I)nternal, (E)xternal
