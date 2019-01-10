@@ -1,3 +1,4 @@
+// LINT_TAG 2C56E98FF1DB9BDD3236E49D3553C5FAEE9F8290D15B22449175EFC0A493C9C4
 
 
 (function(){
@@ -38,6 +39,7 @@
 		var width = this.width = context.canvas.width;
 		var height = this.height = context.canvas.height;
 		this.aspectRatio = this.width / this.height;
+		var helpers = Chart.helpers = {};
 		//High pixel density displays - multiply the size of the canvas height/width by the device pixel ratio, then scale.
 		helpers.retinaScale(this);
 
@@ -2170,6 +2172,7 @@
 			},this);
 		},
 		getBarsAtEvent : function(e){
+			var barIndex = 0;
 			var barsArray = [],
 				eventPosition = helpers.getRelativePosition(e),
 				datasetIterator = function(dataset){
