@@ -1,4 +1,4 @@
-// LINT_TAG 571BCA908E2A8C1B5FE15209AD8713234DFB8B2D2C9A6F68F8AA93EE649FAFC3
+// LINT_TAG 812DA12CDD0D9445C9EC88AF4CCB513675F48BF212FF40C4D5AAB59677947D62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -436,6 +436,9 @@ public class ReceivingDAO extends BaseDAO {
             zNextIdRiRecord = getNext("RI_RECORD", riRecord.getBusinessUnit(), "RISN");
             riRecord.setRisn(zNextIdRiRecord.getNextId());
             riRecord.setRevision(1L);
+            if("S".equals(riRecord.getInspOrigin())) {
+                riRecord.setReceiverNum("SRC" + riRecord.getRisn());
+            }
         } else {
             riRecord.setRevision(riRecord.getRevision() + 1);
         }
