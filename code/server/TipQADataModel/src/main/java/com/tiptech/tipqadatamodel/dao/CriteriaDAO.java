@@ -1,4 +1,4 @@
-// LINT_TAG D0097E03283A17AD1CFFFC65E462CF22FE7648E53AC538431A73BD7A2C640B73
+// LINT_TAG 61BAE0886849134059A09F747DA83C42640B2F0AC16555C81F3D2102D2629A02
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -577,6 +577,44 @@ public class CriteriaDAO extends BaseDAO{
        List<AmProcessToCrit> response = cr.list();
        return response;
     }
+    
+    public List<RiClauseToCrit> getRiClauseToCritList(String clauseCode, List<String> businessUnits){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(RiClauseToCrit.class);
+       cr.add(Restrictions.in("businessUnit", businessUnits));
+       cr.add(Restrictions.eq("clauseCode", clauseCode));
+       List<RiClauseToCrit> response = cr.list();
+       return response;
+    }
+    
+    public List<RiCommToCrit> getRiCommodityToCritList(String commRefNum, List<String> businessUnits){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(RiCommToCrit.class);
+       cr.add(Restrictions.in("businessUnit", businessUnits));
+       cr.add(Restrictions.eq("commRefNum", commRefNum));
+       List<RiCommToCrit> response = cr.list();
+       return response;
+    }
+    
+    public List<RiPgrpToCrit> getRiPartGroupToCritList(String partGroup, List<String> businessUnits){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(RiPgrpToCrit.class);
+       cr.add(Restrictions.in("businessUnit", businessUnits));
+       cr.add(Restrictions.eq("partGroup", partGroup));
+       List<RiPgrpToCrit> response = cr.list();
+       return response;
+    }
+    
+    public RiCommCrit getRiCriteria (List<String> businessUnits, String critCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiCommCrit.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.eq("critStatus", "A"));
+        RiCommCrit comnCrit = (RiCommCrit) cr.uniqueResult();
+        return comnCrit;
+    }
+    
     
     public List<AmProcessToCrit> getActiveOrDeactiveAmProcessToCritList(String processCode, List<String> businessUnits, boolean activatedCriterias){
         StringBuilder sql = new StringBuilder(2048);

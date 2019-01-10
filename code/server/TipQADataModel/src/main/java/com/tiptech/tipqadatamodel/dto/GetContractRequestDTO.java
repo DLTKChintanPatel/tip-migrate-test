@@ -1,9 +1,12 @@
+// LINT_TAG AFE453BAED36074B94D9762A807A02253E989988FC1D1469027BFCA14D1EFC52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  *
@@ -15,6 +18,7 @@ public class GetContractRequestDTO {
     private String project;
     private String contract;
     private String priorityRating;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String useProjMrbAppr;
     private String businessUnit;

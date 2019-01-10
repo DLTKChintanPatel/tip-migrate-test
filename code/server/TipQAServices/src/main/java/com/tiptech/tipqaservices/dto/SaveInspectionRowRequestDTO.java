@@ -1,4 +1,4 @@
-// LINT_TAG 3CA858F022143EA9CF2E43A50E05AA1148E15BA35E51E4D1BE09DC1D151775B0
+// LINT_TAG BD03B6B634EB8BF816CFCAEE8BB9E86D4CE55CE863A49A176DF4367117FC155D
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -267,7 +267,7 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     public void setFaiSerialNum ( String faiSerialNum ) {
         this.faiSerialNum = faiSerialNum;
     }
-   
+
     @Override
     public String toString(){
         StringBuilder strBu = new StringBuilder(100)

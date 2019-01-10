@@ -1,4 +1,4 @@
-// LINT_TAG BAAEDC92A755DDA43DEBB91AEA6FE19AFB035D7AAEC05FA07E6C3ADAC702EEF4
+// LINT_TAG 73E76A1A6221FE707EC890A342FDB66E30829C410674A3F28EC35AF0638F4BE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,8 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateRequestDTO;
@@ -122,6 +124,10 @@ import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
@@ -163,6 +169,8 @@ import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardTextListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardTextListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardTextUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardTextUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
@@ -191,6 +199,10 @@ import com.tiptech.tipqaservices.dto.ClauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
@@ -2772,6 +2784,22 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/cm/getCriteriaStatusHist", method = RequestMethod.PUT)
+    public CriteriaStatusHistResponseDTO getCriteriaStatusHist(@RequestBody CriteriaStatusHistRequestDTO request) {
+        CriteriaStatusHistResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getCriteriaStatusHist(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CriteriaStatusHistResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/cm/updateSaveCriteriaStatus", method = RequestMethod.PUT)
     public CriteriaStatusUpdateResponseDTO updateSaveCriteriaStatus(@RequestBody CriteriaStatusUpdateRequestDTO request) {
@@ -2885,4 +2913,83 @@ public class CommonCodeMaintController {
         return response;
     }
     
+    @RequestMapping(value = "/cm/updateSaveStandardText", method = RequestMethod.PUT)
+    public StandardTextUpdateResponseDTO updateSaveStandardText(@RequestBody StandardTextUpdateRequestDTO request) {
+        StandardTextUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveStandardText(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new StandardTextUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getInspectionLevelList", method = RequestMethod.PUT)
+    public InspectionLevelListResponseDTO getInspectionLevelList(@RequestBody InspectionLevelListRequestDTO request) {
+        InspectionLevelListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getInspectionLevelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new InspectionLevelListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveInspectionLevel", method = RequestMethod.PUT)
+    public InspectionLevelUpdateResponseDTO updateSaveInspectionLevel(@RequestBody InspectionLevelUpdateRequestDTO request) {
+        InspectionLevelUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveInspectionLevel(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new InspectionLevelUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getCostWorkTypeList", method = RequestMethod.PUT)
+    public CostWorkTypeListResponseDTO getCostWorkTypeList(@RequestBody CostWorkTypeListRequestDTO request) {
+        CostWorkTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getCostWorkTypeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CostWorkTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveCostWorkType", method = RequestMethod.PUT)
+    public CostWorkTypeUpdateResponseDTO updateSaveCostWorkType(@RequestBody CostWorkTypeUpdateRequestDTO request) {
+        CostWorkTypeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveCostWorkType(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CostWorkTypeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
 }

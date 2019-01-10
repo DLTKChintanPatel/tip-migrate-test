@@ -1,4 +1,4 @@
-// LINT_TAG 962B3405BD8D594710F8071430910297B96D0135F9A365E6210096729589D19C
+// LINT_TAG BF90B31B0AC448CA835D15BFE09FA3DBDF2BCC132C0112A9B7975C96112D366A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -39,6 +39,7 @@ import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiNcHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.RiPriorityByInspListResponseDTO;
@@ -52,6 +53,7 @@ import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
 import com.tiptech.tipqaservices.dto.RiToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
@@ -697,4 +699,40 @@ public class ReceivingInspectionController {
         return response;
     }
     
+    @RequestMapping(value = "ri/saveRiMaster", method = RequestMethod.PUT)
+    public SuccessDTO saveRiMaster(@RequestBody RiMasterSaveRequestDTO req) {
+        SuccessDTO response = null;
+        try {
+            if(true || (req != null && req.validate())) {
+                response = receivingInspectionService.saveRiMaster(req);
+            } else if(req == null) {
+                response = new SuccessDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new SuccessDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    //
+    @RequestMapping(value = "ri/skipRiInspect", method = RequestMethod.PUT)
+    public RIIdentificationRecordDTO skipRiInspect(@RequestBody RiSkipLotRequestDTO req) {
+        RIIdentificationRecordDTO response = null;
+        try {
+            if(true || (req != null && req.validate())) {
+                response = receivingInspectionService.skipRiInspect(req);
+            } else if(req == null) {
+                response = new RIIdentificationRecordDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RIIdentificationRecordDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+            
 }

@@ -1,4 +1,4 @@
-// LINT_TAG D7F257F1B1AAC77067310BCD4CDF99C2B9C78E927461020562B1A4BE27575236
+// LINT_TAG C6F4031378B197FA4563B55A4A2A343075A3A8D0FE18836BA2300B2D8A70B256
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GOperationStatusHist;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -209,6 +210,23 @@ public class GOperationStatusDAO extends BaseDAO {
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         GOperationStatus response = (GOperationStatus) session.createQuery(criteria).uniqueResult();
+
+        return response;
+    }
+    
+    public List<GOperationStatusHist> getCriteriaStatusHist(String statusCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GOperationStatusHist> criteria = builder.createQuery(GOperationStatusHist.class);
+        Root<GOperationStatusHist> root = criteria.from(GOperationStatusHist.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("statusCode"), statusCode));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GOperationStatusHist> response = session.createQuery(criteria).getResultList();
 
         return response;
     }

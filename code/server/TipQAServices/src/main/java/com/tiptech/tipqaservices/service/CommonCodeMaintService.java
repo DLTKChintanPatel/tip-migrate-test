@@ -1,4 +1,4 @@
-// LINT_TAG B7353F41787A8FB122D0E57A4654211D6C337F8C88CC827E6C11F601C6985A2E
+// LINT_TAG 91FDD1F8EFE8625BE407DD7A47A3E41E25735FEF8527A5E213B12A0EAC8F6E0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
@@ -33,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
@@ -83,11 +85,13 @@ import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRe
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
+import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GClassCode;
+import com.tiptech.tipqadatamodel.domain.GClassCodeExt;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GCommCodeToClauseRel;
@@ -113,11 +117,15 @@ import com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel;
 import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
+import com.tiptech.tipqadatamodel.domain.GManufacturerExt;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GOperationStatusHist;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GSampleLevels;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
+import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -196,6 +204,8 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateRequestDTO;
@@ -271,6 +281,10 @@ import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListResponseDTO;
@@ -313,6 +327,8 @@ import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardTextListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardTextListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardTextUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardTextUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
@@ -347,6 +363,10 @@ import com.tiptech.tipqaservices.dto.ClauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
@@ -427,6 +447,7 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
+import java.security.InvalidParameterException;
 import java.util.ArrayList;
 import static java.util.Objects.isNull;
 import org.springframework.beans.BeanUtils;
@@ -661,6 +682,12 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GStandardTextDAO gStandardTextDAO;
+    
+    @Autowired
+    private GSampleLevelsDAO gSampleLevelsDAO;
+    
+    @Autowired
+    private ChCostWorkTypeDAO chCostWorkTypeDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -3854,15 +3881,27 @@ public class CommonCodeMaintService {
         if (operationStatus != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_CRITERIA_STATUS");
         } else {
-            if(request.isIsNew()){
-                request.getCriteriaStatus().setRevision(1L);
-            }
             request.getCriteriaStatus().setDateModified(dateUtils.getCurrentDBDate());
             request.getCriteriaStatus().setWhoModified(userInfo.getLoginId());
+            if(request.isIsNew()){
+                request.getCriteriaStatus().setRevision(1L);
+            } else {
+                request.getCriteriaStatus().setRevision(request.getCriteriaStatus().getRevision() + 1L);
+                GOperationStatusHist statusHist = new GOperationStatusHist();
+                PropertyHelper.copyProperties(operationStatus, statusHist);
+                gOperationStatusDAO.saveOrUpdate(statusHist);
+            }
             gOperationStatusDAO.saveOrUpdate(request.getCriteriaStatus());
             response.setCriteriaStatus(gOperationStatusDAO.getCriteriaStatus(request.getCriteriaStatus().getStatusCode(), businessUnits));
         }
 
+        return response;
+    }
+    
+    public CriteriaStatusHistResponseDTO getCriteriaStatusHist(CriteriaStatusHistRequestDTO req) {
+        CriteriaStatusHistResponseDTO response = new CriteriaStatusHistResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response.setCriteriaStatusHist(gOperationStatusDAO.getCriteriaStatusHist(req.getStatusCode(), businessUnits));
         return response;
     }
     
@@ -3880,8 +3919,15 @@ public class CommonCodeMaintService {
         if (classCode != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_CLASSIFICATION_CODE");
         } else {
+            GClassCodeExt ext = new GClassCodeExt();
+            PropertyHelper.copyProperties(request.getClassCode(), ext);
+            ext.setDateRevised(dateUtils.getCurrentDBDate());
+            ext.setRevisedBy(userInfo.getLoginId());
             gClassCodeDAO.saveOrUpdate(request.getClassCode());
+            gClassCodeDAO.saveOrUpdate(ext);
             response.setClassCode(gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), businessUnits));
+            response.getClassCode().setRevisedBy(ext.getRevisedBy());
+            response.getClassCode().setDateRevised(ext.getDateRevised());
         }
 
         return response;
@@ -3890,7 +3936,7 @@ public class CommonCodeMaintService {
     public ManufacturerListResponseDTO getManufacturerList(FindFormManufacturerRequestDTO request) throws Exception {
         ManufacturerListResponseDTO response = new ManufacturerListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setManufacturer(gManufacturerDAO.getManufacturerList(businessUnits, request));
+        response.setManufacturer(gManufacturerDAO.getManufacturerListWeb(businessUnits, request));
         return response;
     }
 
@@ -3901,8 +3947,13 @@ public class CommonCodeMaintService {
         if (manufacturer != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_MANUFACTURER");
         } else {
+            GManufacturerExt ext = new GManufacturerExt();
+            PropertyHelper.copyProperties(request.getManufacturer(), ext);
             gManufacturerDAO.saveOrUpdate(request.getManufacturer());
+            gManufacturerDAO.saveOrUpdate(ext);
             response.setManufacturer(gManufacturerDAO.getManufacturer(request.getManufacturer().getManufacturer(), businessUnits));
+            response.getManufacturer().setIssuingAgencyCode(ext.getIssuingAgencyCode());
+            response.getManufacturer().setEnterpriseIdentifier(ext.getEnterpriseIdentifier());
         }
 
         return response;
@@ -3926,6 +3977,63 @@ public class CommonCodeMaintService {
         StandardTextListResponseDTO response = new StandardTextListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setStandardTextList(gStandardTextDAO.getCriteriaStatusList(request.getStandardText(), request.getrStatus(), businessUnits));
+        return response;
+    }
+    
+    public StandardTextUpdateResponseDTO updateSaveStandardText(StandardTextUpdateRequestDTO req) throws SQLException, Exception, InvalidParameterException {
+        StandardTextUpdateResponseDTO response = new StandardTextUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GStandardText standardText = gStandardTextDAO.getStandardTextRecord(businessUnits, req.getStandardText().getShortDesc());
+        if (standardText != null && req.isIsNew() == true) {
+            response.setMessage("DUPLICATE_STANDARD_TEXT_DESCRIPTION");
+        } else {
+            if (req.isTextUpdated() == true) {
+                req.getStandardText().setStandardTextMtsn(memoService.saveMemoHtml("G", req.getStandardText().getBusinessUnit(), req.getMemoText(), req.getStandardText().getStandardTextMtsn()));
+            }
+            req.getStandardText().setWhoModified(userInfo.getLoginId());
+            req.getStandardText().setDateModified(dateUtils.getCurrentDBDate());
+            Long uniquesn = gStandardTextDAO.updateSaveStandardText(req.getStandardText(), req.isIsNew());
+            response.setStandardText(gStandardTextDAO.getStandardText(req.getStandardText().getBusinessUnit(), uniquesn));
+        }
+        return response;
+    }
+    
+    public InspectionLevelListResponseDTO getInspectionLevelList(InspectionLevelListRequestDTO request) throws Exception {
+        InspectionLevelListResponseDTO response = new InspectionLevelListResponseDTO();
+        response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(request.getBusinessUnit(), request.getInspectionLevel(), request.getInspLevelName()));
+        return response;
+    }
+
+    public InspectionLevelUpdateResponseDTO updateSaveInspectionLevel(InspectionLevelUpdateRequestDTO request) throws Exception {
+        InspectionLevelUpdateResponseDTO response = new InspectionLevelUpdateResponseDTO();
+        GSampleLevels sample = gSampleLevelsDAO.getInspectionLevel(request.getInspectionLevel().getBusinessUnit(), request.getInspectionLevel().getInspectionLevel());
+        if (sample != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_INSPECTION_LEVEL");
+        } else {
+            gSampleLevelsDAO.saveOrUpdate(request.getInspectionLevel());
+            response.setInspectionLevel(gSampleLevelsDAO.getInspectionLevel(request.getInspectionLevel().getBusinessUnit(), request.getInspectionLevel().getInspectionLevel()));
+        }
+
+        return response;
+    }
+    
+    public CostWorkTypeListResponseDTO getCostWorkTypeList(CostWorkTypeListRequestDTO request) {
+        CostWorkTypeListResponseDTO response = new CostWorkTypeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setCostWorkTypeList(chCostWorkTypeDAO.getCostWorkTypeList(request.getCostWorkType(), businessUnits, request.getrStatus()));
+        return response;
+    }
+
+    public CostWorkTypeUpdateResponseDTO updateSaveCostWorkType(CostWorkTypeUpdateRequestDTO request) throws Exception {
+        CostWorkTypeUpdateResponseDTO response = new CostWorkTypeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ChCostWorkType costWorkType = chCostWorkTypeDAO.getCostWorkType(request.getCostWorkType().getCostWorkType(), businessUnits);
+        if (costWorkType != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_CRITERIA_STATUS");
+        } else {
+            chCostWorkTypeDAO.saveOrUpdate(request.getCostWorkType());
+            response.setCostWorkType(chCostWorkTypeDAO.getCostWorkType(request.getCostWorkType().getCostWorkType(), businessUnits));
+        }
         return response;
     }
 }

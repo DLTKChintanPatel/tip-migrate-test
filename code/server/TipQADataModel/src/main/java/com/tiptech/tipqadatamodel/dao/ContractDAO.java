@@ -1,4 +1,4 @@
-// LINT_TAG 408DB4F142102FE504533EBE9C6ABD297442B40DD0702FF80987533527A10278
+// LINT_TAG 1E0AB1EA03D00B191ECAA1F3EB7D5A89A1F655B7AB19306908413E1063F40148
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,19 +116,41 @@ public class ContractDAO extends BaseDAO {
                             sql.append(" AND (BUSINESS_UNIT IN :businessUnits)\n" );
                         }
 
-                        sql.append(" AND (R_STATUS = 'A')");
+                        if(!isNullorEmpty(gContract.getRStatus())){
+                             sql.append(" AND (R_STATUS = :RStatus)");
+                        }
+                        else {
+                            sql.append(" AND (R_STATUS = 'A')");
+                        }
+                       
 
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.addEntity(GContract.class);
             query.setParameter("loginid", gContract.getLoginId());
-            query.setParameter("project", gContract.getProject());
-            query.setParameter("contract", gContract.getContract());
-            query.setParameter("priorityRating", gContract.getPriorityRating());
-            query.setParameter("appliesToFracas", gContract.getAppliesToFracas());
-            query.setParameter("projectDesc", gContract.getProjectDesc());
-            query.setParameterList("businessUnits", businessUnits);
+            
+            if(!isNullorEmpty(gContract.getProject())){
+                query.setParameter("project", gContract.getProject());
+            }
+            if(!isNullorEmpty(gContract.getContract())){
+                query.setParameter("contract", gContract.getContract());
+            }
+            if(!isNullorEmpty(gContract.getPriorityRating())){
+                query.setParameter("priorityRating", gContract.getPriorityRating());
+            }
+            if(!isNullorEmpty(gContract.getAppliesToFracas())){
+                query.setParameter("appliesToFracas", gContract.getAppliesToFracas());
+            }
+            if(!isNullorEmpty(gContract.getProjectDesc())){
+                query.setParameter("projectDesc", gContract.getProjectDesc());
+            }
+            if(!isNull(businessUnits) && !businessUnits.isEmpty()){
+                query.setParameterList("businessUnits", businessUnits);
+            }
+            if(!isNullorEmpty(gContract.getRStatus())){
+                query.setParameter("RStatus", gContract.getRStatus());
+            }
             
             response = query.list();
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 6E61807F2E966039C333AD19B7F905B3D6AE344CF97D0D8920AD265CE41FDE1C
+// LINT_TAG 57CD08D7697D1A6EA4513995B83B6D47082AEC7EA4D0E86F9CDDC01B16DFD5F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,25 +7,52 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.RiCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
+import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
+import com.tiptech.tipqadatamodel.domain.RiFirstArticleTransact;
+import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
+import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
+import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiClauseToCommonCrit;
+import com.tiptech.tipqadatamodel.dto.RiClauseToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCommodityToCommonDTO;
+import com.tiptech.tipqadatamodel.dto.RiCommodityToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageResponse;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiResultDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiSaveUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiTransactRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiTransactResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiPartGrpToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiPgrpToComCritDTO;
 import com.tiptech.tipqadatamodel.dto.RiUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -56,15 +83,19 @@ import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
 import org.apache.commons.lang3.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
  * @author Dhaivat
  */
 @Service(value = "ReceivingInspectionCodeMaintenanceService")
+@Transactional
 @Scope("singleton")
 public class ReceivingInspectionCodeMaintenanceService {
     
@@ -113,6 +144,21 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     @Autowired
     private RiCommCritDAO riCommCritDAO;
+	
+    @Autowired
+    private RiFirstArticleDAO riFirstArticleDAO;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    @Autowired
+    private UtilDAO utilDAO;
+    
+    @Autowired
+    private MemosDAO memosDAO;
+    
+    @Autowired
+    private CriteriaDAO criteriaDAO;
     
     
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
@@ -548,5 +594,334 @@ public class ReceivingInspectionCodeMaintenanceService {
         
         return response;
     }
+	
+    public RiFaiResultDTO queryRiFai(RiFaiRequestDTO req) throws Exception {
+        RiFaiResultDTO response = new RiFaiResultDTO();
+        String businessUnit = req.getBusinessUnit();
+        if ( StringUtils.isEmpty( businessUnit ) ) {
+            businessUnit = userInfo.getBusinessUnit();
+        }
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req);
+        response.setRiFaiList(riFaiList);
+        return response;
+    }
     
+    public RiFaiTransactResponseDTO getRiFaiTransact(RiFaiTransactRequestDTO req) throws Exception {
+        RiFaiTransactResponseDTO response = new RiFaiTransactResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<RiFirstArticleTransact> tlist = riFirstArticleDAO.getRiFirstArticleTransacts(session, req.getRiFirstArticleId(), req.getBusinessUnit());
+        response.setRiFAITransactList(tlist);
+        return response;
+    }
+    
+    public RiFaiSaveUpdateDTO riFaiSaveUpdate ( RiFaiSaveUpdateDTO req ) throws Exception {
+        RiFaiSaveUpdateDTO response = null;
+        
+        if ( req.getRiFirstArticlePk() == 0 ) {
+            response = createRiFirstArticle( req );
+        } else {
+            response = updateRiFirstArticle( req );
+        }
+        
+        return response;
+    }
+    
+    private RiFaiSaveUpdateDTO createRiFirstArticle( RiFaiSaveUpdateDTO req ) throws Exception {
+        List<String> warningsAccepted = new ArrayList<>();
+        RiFaiSaveUpdateDTO response = new RiFaiSaveUpdateDTO();
+        Session session = sessionFactory.getCurrentSession();
+        // set up defaults for not null
+              
+        if ( StringUtils.isEmpty( req.getPartType() ) ) {
+            req.setPartType( "X" );
+        }
+        if ( StringUtils.isEmpty( req.getBusinessUnit() ) ) {
+            req.setBusinessUnit( userInfo.getBusinessUnit() );
+        }  
+        if (!isNullorEmpty(req.getFaiComplete())
+                && "T".equals(req.getFaiComplete())
+                && req.getDateCompleted() == null) {
+            req.setDateCompleted(utilDAO.getDBCurrentDate());
+        }
+
+        RiFirstArticle rec = new RiFirstArticle();
+        copyProperties( req, rec );
+        
+        // check for duplicate / required
+        String errors = validateFirstReceipt( rec, warningsAccepted );
+        if ( StringUtils.isNotEmpty( errors ) ) {
+            response.setMessage( errors ); 
+            return response;
+        }
+        
+        long mtsn = memoService.saveMemo( "RI", req.getBusinessUnit(), req.getFaiScope(), null );
+        rec.setFaiScopeMtsn(mtsn);
+        
+        updateModified( rec );
+        
+        riFirstArticleDAO.saveRiFirstArticle ( session, rec );
+        
+        RiFirstArticle newrec = riFirstArticleDAO.getRiFirstArticle(session, rec.getRisn(), rec.getBusinessUnit());
+        if ( newrec != null ) {
+            copyProperties( newrec, response );
+        }
+        
+        return response;
+    }
+    
+    private String validateFirstReceipt ( RiFirstArticle rec, List<String> warningsAccepted ) throws Exception {
+        ResultAndMessage resultPair;
+        Map<String, String[]> fails = new HashMap();
+        String businessUnit = rec.getBusinessUnit();
+        
+        ValidationType validationType = ValidationType.Validation;
+        
+        // validate required
+        resultPair = validationService.validatePart( rec.getPartNumber(), businessUnit, validationType );
+        addThisFailure( fails, resultPair, validationType, "partNumber", warningsAccepted );
+        
+        if ( StringUtils.isEmpty( rec.getFaiType() ) || "X".equals( rec.getFaiType() ) ) {
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful( false );
+            resultPair.setMessage( "FAITYPE_REQUIRED" );
+            addThisFailure( fails, resultPair, validationType, "faiType", warningsAccepted );
+        }
+        if ( StringUtils.isEmpty( rec.getPartType() ) || "X".equals( rec.getPartType() ) ) {
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful( false );
+            resultPair.setMessage( "PARTTYPE_REQUIRED" );
+            addThisFailure( fails, resultPair, validationType, "partType", warningsAccepted );
+        }
+        if ( StringUtils.isEmpty( rec.getPartRevision() ) ) {
+            RiSetup riSetup = riCriteriaDAO.getRiSetup( rec.getBusinessUnit() );
+            // PARTREV_REQUIRED
+            if ( !"T".equals( riSetup.getIgnorePartRev() ) ) {
+                resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful( false );
+                resultPair.setMessage( "PARTREV_REQUIRED" );
+                addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
+            }
+        }
+        
+        String tempMessage = "";
+        if ( fails.size() > 0 ) {
+            tempMessage = new ObjectMapper().writeValueAsString( fails );
+        }
+        
+        return tempMessage.trim();
+    }
+    
+    private void updateModified( RiFirstArticle rec ) throws Exception {
+        String loginId = userInfo.getLoginId();
+        Date now = dateUtils.getCurrentDBDate();
+        rec.setDateModified( now );
+        rec.setWhoModified( loginId );
+    }
+    
+    private RiFaiSaveUpdateDTO updateRiFirstArticle( RiFaiSaveUpdateDTO req ) throws Exception {
+        List<String> warningsAccepted = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        RiFirstArticle rec = riFirstArticleDAO.getRiFirstArticle(session, req.getRisn(), req.getBusinessUnit());
+        RiFaiSaveUpdateDTO response = new RiFaiSaveUpdateDTO();
+
+        if (!isNullorEmpty(req.getFaiComplete())
+                && "T".equals(req.getFaiComplete())
+                && req.getDateCompleted() == null) {
+            req.setDateCompleted(utilDAO.getDBCurrentDate());
+        }
+
+        copyProperties( req, rec );
+        
+        // check for duplicate / required
+        String errors = validateFirstReceipt( rec, warningsAccepted );
+        if ( StringUtils.isNotEmpty( errors ) ) {
+            response.setMessage( errors ); 
+            return response;
+        }
+        
+        if ( "T".equals( req.getIsFaiScopeTextRevised() ) ) {
+            Long reqMtsn = req.getFaiScopeMtsn();
+            if ( reqMtsn == null ) {
+                reqMtsn = Long.valueOf( 0L );
+            }
+            long mtsn = 0;
+            if ( reqMtsn > 0 ) {
+                MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(req.getBusinessUnit(), "RI", "A", reqMtsn, false );
+                if ( ! memoTextIntfc.getMemoText().equals( req.getFaiScope() ) ) {
+                    mtsn = memoService.saveMemo( "RI", req.getBusinessUnit(), req.getFaiScope(), reqMtsn );
+                } else {
+                    mtsn = reqMtsn;
+                }
+            } else {
+                mtsn = memoService.saveMemo( "RI", req.getBusinessUnit(), req.getFaiScope(), reqMtsn );
+            }
+            rec.setFaiScopeMtsn( mtsn );
+        }
+        
+        updateModified( rec );
+        
+        riFirstArticleDAO.saveRiFirstArticle ( session, rec );
+        
+        copyProperties( rec, response );
+        
+//        response.setWorkOrder( req.getWorkOrder() );
+//        response.setFactoryCode( req.getFactoryCode() );
+        
+        return response;
+    }
+    
+    public RiFaiSaveUpdateDTO deleteRiFAI( RiFaiSaveUpdateDTO req ) {
+        RiFaiSaveUpdateDTO response = null;
+        
+        long riFirstArticlePk = req.getRiFirstArticlePk();
+        
+        if ( riFirstArticlePk == 0 ) {
+            response = new RiFaiSaveUpdateDTO();
+            response.setMessage( "No primary key included. Unable to delete.");
+        } else {
+        
+            boolean success = riFirstArticleDAO.deleteRiFAI( riFirstArticlePk );
+
+            if ( success ) {
+                response = req;
+            } else {
+                response = new RiFaiSaveUpdateDTO();
+            }
+        }
+        
+        return response;
+    }
+    
+    public GetRiClauseToCommonCritListResponseDTO getRiClauseToCommonCritRelList(GetRiClauseToCommonCritListRequestDTO request){
+        GetRiClauseToCommonCritListResponseDTO response = new GetRiClauseToCommonCritListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<RiClauseToCommonCrit> clauseToCommonCritList = new ArrayList<>();
+        List<RiClauseToCrit> critList = criteriaDAO.getRiClauseToCritList(request.getClauseCode(), businessUnitList);
+        for(RiClauseToCrit temp : critList){
+            RiClauseToCommonCrit mergedRecord = new RiClauseToCommonCrit();
+            copyProperties(temp, mergedRecord);
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
+            mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+            clauseToCommonCritList.add(mergedRecord);
+        }
+        
+        response.setClauseToCommonCritList(clauseToCommonCritList);
+        return response;
+    }
+    
+    public GetRiClauseToCommonCritListResponseDTO riClauseToCommonCritSaveOrUpdate(RiClauseToCritSaveOrUpdateRequestDTO request) throws SQLException{
+        GetRiClauseToCommonCritListResponseDTO response = new GetRiClauseToCommonCritListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        for (int i = 0; i < request.getClauseToCommonCritList().size(); i++) {
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, request.getClauseToCommonCritList().get(i).getCritCode());
+            if (!isNull(comCrit)) {
+                RiClauseToCrit critRelRecord = new RiClauseToCrit();
+                copyProperties(request.getClauseToCommonCritList().get(i), critRelRecord);
+                if (request.getClauseToCommonCritList().get(i).isIsDeleting()) {
+                    criteriaDAO.deleteObject(critRelRecord);
+                } else {
+                    criteriaDAO.saveOrUpdate(critRelRecord);
+                }
+            } else {
+                response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+            }
+        }
+        if(StringUtils.isEmpty(response.getMessage())){
+            GetRiClauseToCommonCritListRequestDTO requestResponse = new GetRiClauseToCommonCritListRequestDTO();
+            requestResponse.setBusinessUnit(request.getBusinessUnit());
+            requestResponse.setClauseCode(request.getClauseCode());
+            response = getRiClauseToCommonCritRelList(requestResponse);
+        }
+       return response;
+    }
+    
+    public GetRiCommodityToCommonCritListResponseDTO getRiCommodityToCommonCritRelList(GetRiCommodityToCommonCritListRequestDTO request){
+        GetRiCommodityToCommonCritListResponseDTO response = new GetRiCommodityToCommonCritListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<RiCommodityToCommonDTO> commodityToCommonCritList = new ArrayList<>();
+        List<RiCommToCrit> critList = criteriaDAO.getRiCommodityToCritList(request.getCommRefNum(), businessUnitList);
+        for(RiCommToCrit temp : critList){
+            RiCommodityToCommonDTO mergedRecord = new RiCommodityToCommonDTO();
+            copyProperties(temp, mergedRecord);
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
+            mergedRecord.setCritDesc(comCrit.getCritDesc());
+            mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+            commodityToCommonCritList.add(mergedRecord);
+        }
+        
+        response.setRiCommodityToCommList(commodityToCommonCritList);
+        return response;
+    }
+    
+    public GetRiCommodityToCommonCritListResponseDTO riCommodityToCommonCritSaveOrUpdate(RiCommodityToCritSaveOrUpdateRequestDTO request) throws SQLException{
+        GetRiCommodityToCommonCritListResponseDTO response = new GetRiCommodityToCommonCritListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        for (int i = 0; i < request.getRiCommodityToCommList().size(); i++) {
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, request.getRiCommodityToCommList().get(i).getCritCode());
+            if (!isNull(comCrit)) {
+                RiCommToCrit critRelRecord = new RiCommToCrit();
+                copyProperties(request.getRiCommodityToCommList().get(i), critRelRecord);
+                if (request.getRiCommodityToCommList().get(i).isIsDeleting()) {
+                    criteriaDAO.deleteObject(critRelRecord);
+                } else {
+                    criteriaDAO.saveOrUpdate(critRelRecord);
+                }
+            } else {
+                response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+            }
+        }
+        if(StringUtils.isEmpty(response.getMessage())){
+            GetRiCommodityToCommonCritListRequestDTO requestResponse = new GetRiCommodityToCommonCritListRequestDTO();
+            requestResponse.setBusinessUnit(request.getBusinessUnit());
+            requestResponse.setCommRefNum(request.getCommRefNum());
+            response = getRiCommodityToCommonCritRelList(requestResponse);
+        }
+       return response;
+    }
+    
+    public GetRiPartGrpToCommonCritListResponseDTO getRiPartGrpToCommonCritRelList(GetRiPartGrpToCommonCritListRequestDTO request){
+        GetRiPartGrpToCommonCritListResponseDTO response = new GetRiPartGrpToCommonCritListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<RiPgrpToComCritDTO> pgrpToCommonCritList = new ArrayList<>();
+        List<RiPgrpToCrit> critList = criteriaDAO.getRiPartGroupToCritList(request.getPartGroup(), businessUnitList);
+        for(RiPgrpToCrit temp : critList){
+            RiPgrpToComCritDTO mergedRecord = new RiPgrpToComCritDTO();
+            copyProperties(temp, mergedRecord);
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
+            mergedRecord.setCritDesc(comCrit.getCritDesc());
+            mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+            pgrpToCommonCritList.add(mergedRecord);
+        }
+        
+        response.setPartGrpToCommCritList(pgrpToCommonCritList);
+        return response;
+    }
+    
+    public GetRiPartGrpToCommonCritListResponseDTO riPartGrpToCommonCritSaveOrUpdate(RiPartGrpToCritSaveOrUpdateRequestDTO request) throws SQLException{
+        GetRiPartGrpToCommonCritListResponseDTO response = new GetRiPartGrpToCommonCritListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        for (int i = 0; i < request.getPartGrpToCommCritList().size(); i++) {
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, request.getPartGrpToCommCritList().get(i).getCritCode());
+            if (!isNull(comCrit)) {
+                RiPgrpToCrit critRelRecord = new RiPgrpToCrit();
+                copyProperties(request.getPartGrpToCommCritList().get(i), critRelRecord);
+                if (request.getPartGrpToCommCritList().get(i).isIsDeleting()) {
+                    criteriaDAO.deleteObject(critRelRecord);
+                } else {
+                    criteriaDAO.saveOrUpdate(critRelRecord);
+                }
+            } else {
+                response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+            }
+        }
+        if(StringUtils.isEmpty(response.getMessage())){
+            GetRiPartGrpToCommonCritListRequestDTO requestResponse = new GetRiPartGrpToCommonCritListRequestDTO();
+            requestResponse.setBusinessUnit(request.getBusinessUnit());
+            requestResponse.setPartGroup(request.getPartGroup());
+            response = getRiPartGrpToCommonCritRelList(requestResponse);
+        }
+       return response;
+    }
+        
 }

@@ -1,4 +1,4 @@
-// LINT_TAG B0AF998CFD54AA8DD9F692E7303892E44F85C968EA3886E1E83CC4A271EE11A1
+// LINT_TAG 1EBA63341E9EDF1C0F87EDEA550F8AF9FC8C2CC8313166DFD7E6B3D50441DBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,7 @@ public class RiMasterRequestDTO extends RequestDTO {
 
     private String businessUnit;
     private Long risn;
-    private String use;
+    private String use; // one of A(utoSample), F(irstReceipt), S(kiplot)
 
     public RiMasterRequestDTO() {
     }

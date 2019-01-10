@@ -1,4 +1,4 @@
-// LINT_TAG 6D401AB098086002586CADEBE136FA9F967D41853578AECA37FC0971BF6F9DCE
+// LINT_TAG 2D52AD35B7215046D01F3E83B64E2BCBB6405F4B9BFCAAC5B465624F5DB691FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiFirstRcptHist;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
+import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultRecordDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -23,6 +24,7 @@ import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -68,6 +70,7 @@ public class RiMasterDAO extends BaseDAO {
     
     public RiMaster saveRiMaster(Session session, RiMaster riMaster, String login) throws Exception {
         boolean firstHist = false;
+        boolean skipHist = false;
         Date now = dateUtils.getCurrentDBDate();
         if(riMaster.getRiMasterPk() == 0) {
             // new record
@@ -81,19 +84,42 @@ public class RiMasterDAO extends BaseDAO {
                 riMaster.setFrstRcptRev(1L);
                 riMaster.setUseAsFirstRcpt("T");
             }
+            if("T".equals(riMaster.getUseAsSkipLot())) {
+                riMaster.setSkipRev(Long.valueOf(1L));
+                skipHist = true;
+            }
         } else {
             
             RiMaster orig = getRiMaster(session, riMaster.getRiMasterPk());
+            
             Date odate = orig.getFrstRcptDateMod();
             String owho = orig.getFrstRcptWhoMod();
             Long orev = orig.getFrstRcptRev();
             if(!TipUtils.longEqual(orev, riMaster.getFrstRcptRev())
                     || !TipUtils.dateEqual(odate, riMaster.getFrstRcptDateMod())
-                    || !StringUtils.equals(owho, riMaster.getFrstRcptWhoMod())) {
+                    || !StringUtils.equals(owho, riMaster.getFrstRcptWhoMod())
+                    || !TipUtils.stringEqual(orig.getForceFOnNextR(), riMaster.getForceFOnNextR())) {
                 firstHist = true;
                 riMaster.setFrstRcptRev(orev + 1);
                 riMaster.setFrstRcptWhoMod(login);
                 riMaster.setFrstRcptDateMod(now);
+            }
+            
+            if(!TipUtils.longEqual(orig.getLastSkipSn(), riMaster.getLastSkipSn())
+                    || !TipUtils.longEqual(orig.getLotsSkipped(), riMaster.getLotsSkipped())
+                    || !TipUtils.longEqual(orig.getOverrideDays(), riMaster.getOverrideDays())
+                    || !TipUtils.longEqual(orig.getQualLotsCompl(), riMaster.getQualLotsCompl())
+                    || !TipUtils.longEqual(orig.getQualLotsReq(), riMaster.getQualLotsReq())
+                    || !TipUtils.longEqual(orig.getSkipFrequency(), riMaster.getSkipFrequency())
+                    || !TipUtils.stringEqual(orig.getAllowSkipLotTmpl(), riMaster.getAllowSkipLotTmpl())
+                    || !TipUtils.stringEqual(orig.getSkipChngReason(), riMaster.getSkipChngReason())
+                    || !TipUtils.stringEqual(orig.getUseAsSkipLot(), riMaster.getUseAsSkipLot())
+                    || !TipUtils.dateEqual(orig.getLastInspection(), riMaster.getLastInspection())
+                    || !TipUtils.dateEqual(orig.getLastSkipDate(), riMaster.getLastSkipDate())) {
+                skipHist = true;
+                riMaster.setSkipRev(orig.getSkipRev() + 1);
+                riMaster.setSkipDateMod(now);
+                riMaster.setSkipWhoMod(login);
             }
             
             session.update(riMaster);
@@ -107,9 +133,19 @@ public class RiMasterDAO extends BaseDAO {
             
             session.save(hist);
         }
+        if(skipHist) {
+            RiSkipLotHist hist = new RiSkipLotHist();
+            PropertyHelper.copyProperties(riMaster, hist);
+            hist.setRevision(riMaster.getSkipRev());
+            hist.setDateModified(riMaster.getSkipDateMod());
+            hist.setWhoModified(riMaster.getSkipWhoMod());
+            
+            session.save(hist);
+        }
         return riMaster;
     }
     
+    @Transactional
     public List<RiMasterQueryResultRecordDTO> getRiMasterQueryResultList(String businessUnit, String partNumber, String partRevision, String supplier, String siteCode, String manufacturer, String partFamily, String partCriticalityCode, Date dateOfFirstReceipt,
             String currentLevel, String previous, String changeDirection, String revisedBy, String changeSource, String reasonChangedSampling, String currentLevelRevision, Date dateRevised,
             Long lotsSkipped, Long qualificationLots, Long skipLots, String reasonChangedSkipLot, Long qualifyingLotsRequested, Long overrideNumberOfDays, Date dateLastInspected, Date dateLastSkipped, String discontinueSampling, String recordUsedInSampling, String recordUsedInFirstReceiptChecking, String recordUsedInSkipLotChecking) {

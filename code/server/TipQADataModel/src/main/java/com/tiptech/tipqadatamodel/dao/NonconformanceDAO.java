@@ -1,4 +1,4 @@
-// LINT_TAG 1879F58B5D705BD5AEFFB6BF6DB2BADE73CDC307327B5D1EDB938D33A3D8C8FD
+// LINT_TAG C1BC687458A6F593DD4B14CC12C8D7F5DBA82347364FD2AEDEED3FC57D11BA8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1200,6 +1200,7 @@ public class NonconformanceDAO extends BaseDAO {
         return pwadmins;
     }
 
+    @Transactional
     public void mrbUpload(Nonconform aNonconformance, String holdStatus, String masterBusinessUnit) throws Exception {
         if(isNull(aNonconformance.getWorkOrder()) || aNonconformance.getWorkOrder().isEmpty()) {
             return;
@@ -1293,7 +1294,9 @@ public class NonconformanceDAO extends BaseDAO {
         String QtySubSelect = "(SELECT COALESCE(SUM(LINE_QTY), 0) as %s FROM NCLINE_D WHERE NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT "
                 + " and exists (select 1 from G_DISP_CODES where NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE and G_DISP_CODES.MRP_DIS_CODE = '%s')), ";
 
-        GWorkOrderOperationSteps steps = getUploadSteps(aNonconformance);
+        Session session = sessionFactory.getCurrentSession();
+        
+        GWorkOrderOperationSteps steps = getUploadSteps(session, aNonconformance);
 
         String hostOrg = "";
         String opControlInspection = "F";
@@ -1345,7 +1348,6 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" :OP_CONTROL_INSPECTION, :OP_CONTROL_MANUFACTURING, :OP_CONTROL_OSP, ");
         sql.append(" :HOLD_STATUS, :DATE_MODIFIED)");
 
-        Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.addEntity(GHostTrans.class);
 
@@ -1510,8 +1512,7 @@ public class NonconformanceDAO extends BaseDAO {
         query.executeUpdate();
     }
 
-    @Transactional
-    private GWorkOrderOperationSteps getUploadSteps(Nonconform aNonconformance) {
+    private GWorkOrderOperationSteps getUploadSteps(Session session, Nonconform aNonconformance) {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("select * ");  //HOST_ORGANIZATION, OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP
@@ -1523,7 +1524,6 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" and STEP_ORDER_SUB = :STEP_ORDER_SUB ");
         sql.append(" and ROUTE_REV = (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) ");
 
-        Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         Long stepOrder = aNonconformance.getStepOrder() == null ? 0 : aNonconformance.getStepOrder();
@@ -3191,6 +3191,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
     
+    @Transactional
     public NcHoldRel getHoldRelNc(long ncsn, String businessUnit) {
        Session session = sessionFactory.getCurrentSession();
        

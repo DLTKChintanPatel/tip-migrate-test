@@ -1,4 +1,4 @@
-// LINT_TAG D43DD1DEB015A87D55D35A712851E3B83A45EEEFEBA415CF9A8001CEA559DFDE
+// LINT_TAG 2D5B54A397986B6D7E89000D23E4159C02182B79C2393C83C7E8D8D2E84DCFB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -392,7 +392,7 @@ public class ComplaintHandlingService {
         else{
             chRecord = complaintHandlingDAO.getChRecord(aRequest.getChsn(), aRequest.getBusinessUnit());
         }
-        chResponse.setChIdentification(chRecord);
+        chResponse.setChRecord(chRecord);
         List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChComplaint> chComplaints = complaintHandlingDAO.getChComplaints(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chRecord.getChsn(), chRecord.getBusinessUnit());
@@ -409,8 +409,8 @@ public class ComplaintHandlingService {
         chResponse.setSerialMaster(serialMaster);
         chResponse.setSerialized(!serialMaster.isEmpty());
         
-        ChType chType = chTypeDAO.getChType(chResponse.getChIdentification().getChType(), chResponse.getChIdentification().getChTypeRev(), businessUnits);
-        chResponse.setChTypeObj(chType);
+        ChType chType = chTypeDAO.getChType(chResponse.getChRecord().getChType(), chResponse.getChRecord().getChTypeRev(), businessUnits);
+        chResponse.setChTypeObject(chType);
         
         ChPwadmin chPwadmin = this.getPwadmin(chRecord.getBusinessUnit());
         chResponse.setChPwadmin(chPwadmin);
@@ -435,7 +435,7 @@ public class ComplaintHandlingService {
         //TODO : Get codes based on CH Type relations
        
         if(!aRequest.isIsChViewOnly()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(chRecord.getChsn(), "CH", aRequest.getLoginId(), chRecord.getBusinessUnit());
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(chRecord.getChsn(), "CH", aRequest.getLoginId(), chRecord.getBusinessUnit(), false);
             if (!lockResponse.isSuccess()) {
                 chResponse.setRecordAlreadyLocked(true);
                 chResponse.setMessage(lockResponse.getMessage());

@@ -1,4 +1,4 @@
-// LINT_TAG 3970DA19E475C46172CBBF996403EDC3B584433CDB573A05621514E9D68C679B
+// LINT_TAG B9A6EF93D953DD6B88B728BB9A0FCF223C2CE067C92B3C2DD61B682303D08FCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,4 +96,13 @@ public final class TipUtils {
         return one.compareTo(two) == 0;
     }
 
+    public static boolean stringEqual(String one, String two) {
+        if ( one == null && two == null ) {
+            return true;
+        }
+        if ( one == null || two == null ) {
+            return false;
+        }
+        return one.equals(two);
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 618CA6C1BECE7DD181204EE8D7CF09BD812406E5C7912AE532ABE0E029D23421
+// LINT_TAG C035655211F243AC5FBC3A97E6A5B85F492AC465FDCF0109C23B919730F476C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,7 @@ import java.util.List;
 
 public class ComplaintHandlingDTO extends BaseDTO {
     
-    private ChIdentification chIdentification;
+    private ChIdentification chRecord;
     private List<ChProduct> chProducts;
     private List<ChComplaint> chComplaints;
     private List<ChEvaluation> chEvaluations;
@@ -39,7 +39,7 @@ public class ComplaintHandlingDTO extends BaseDTO {
     private List<ChAppr> chApprovals;
     private List<ChClosure> chClosures;
     private List<ChSerialMaster> serialMaster;
-    private ChType chTypeObj;
+    private ChType chTypeObject;
     private ChPwadmin chPwadmin;
     private List<ChCustomerType> customerTypes;
     private List<ChSource> sourceCodes;
@@ -55,12 +55,12 @@ public class ComplaintHandlingDTO extends BaseDTO {
     private boolean doNotLockRecord;
     private boolean serialized;
 
-    public ChIdentification getChIdentification() {
-        return chIdentification;
+    public ChIdentification getChRecord() {
+        return chRecord;
     }
 
-    public void setChIdentification(ChIdentification chIdentification) {
-        this.chIdentification = chIdentification;
+    public void setChRecord(ChIdentification chRecord) {
+        this.chRecord = chRecord;
     }
 
     public List<ChProduct> getChProducts() {
@@ -223,12 +223,12 @@ public class ComplaintHandlingDTO extends BaseDTO {
         this.doNotLockRecord = doNotLockRecord;
     }
 
-    public ChType getChTypeObj() {
-        return chTypeObj;
+    public ChType getChTypeObject() {
+        return chTypeObject;
     }
 
-    public void setChTypeObj(ChType chTypeObj) {
-        this.chTypeObj = chTypeObj;
+    public void setChTypeObject(ChType chTypeObject) {
+        this.chTypeObject = chTypeObject;
     }
 
     public boolean isSerialized() {
