@@ -1,4 +1,4 @@
-// LINT_TAG CC081299C1BEB3A749A0DCBCF6F7202B72C059419F2DC2A66217E6D4BF22ADF9
+// LINT_TAG BF519F06A99EAC5741CA47C25C2F4072F2B7DED56E1469DD032FF6A10D35A9E5
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -338,7 +338,7 @@ class ChLoginIdRelationController extends ApprovalGroupController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownLoginId(${options.rowIndex})" tolowercase="true"></i><i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i><i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
@@ -352,9 +352,12 @@ class ChLoginIdRelationController extends ApprovalGroupController {
             // e.component.selectRowsByIndexes( this.selectedRelationIndex );
 
             if ( e.dataField == "loginid" ) {
+                e.editorElement.addClass( "lowercase" );
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
-                    e.row.data.loginid = args.value;
+                    if ( args.value ) {
+                        e.row.data.loginid = args.value.toLowerCase();
+                    }
                     self.dataModified(true, true);
                 };
             }

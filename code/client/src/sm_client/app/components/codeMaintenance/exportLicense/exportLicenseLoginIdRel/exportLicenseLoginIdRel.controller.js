@@ -1,4 +1,4 @@
-// LINT_TAG 3DFBF0B4962C1C131065FBC3577865F79D913800DAD3F070BC4E7064CE380F00
+// LINT_TAG E38CFDF14D6AAAADD04FFDD892C30C7AE8BF2FA886734C43ED7311A75A0277BD
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -156,7 +156,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridLoginIdFieldModal(${options.rowIndex})" tolowercase="true"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridLoginIdFieldModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
@@ -166,7 +166,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
                 if ( e.dataField == 'loginid' ) {
-                    // e.editorElement.addClass( "uppercase" );
+                    e.editorElement.addClass( "lowercase" );
                     e.editorOptions.maxLength = 8;
                     self.columnValueChanged(e, "loginid");
                 }
@@ -237,6 +237,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             if(e.data.loginid){
+                e.data.loginid = e.data.loginid.toLowerCase();
                 if(!this.checkIfSameRecordExist(e.data.loginid)){
                     this.updateDomainRelationRecords();
                     e.cancel = false;
@@ -270,6 +271,9 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
             $log.info('onValueChanged', args);
+            if ( args.value && fieldName == 'loginid') {
+                args.value = args.value.toLowerCase();
+            }
             e.row.data[fieldName] = args.value;
             e.row.data.isUpdated = "T";
             self.dataChangedInGrid();

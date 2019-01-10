@@ -1,4 +1,4 @@
-// LINT_TAG 7C4532A039BE6E05C1AE52F6DF22AC20C815DAC8E792599BD6B634686373CA1C
+// LINT_TAG 23FD96CA072844B7EF25CAE5AE93FC3EC625FD9BA56C5D819BFBBF31C33E05A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1058,7 +1058,13 @@ class NonconformanceController extends ComponentController {
                 this.ncSubscriptionSavedRow = e.oldData;
             }
             e.newData.subscriptionIdent = e.newData.subscriptionIdent ? e.newData.subscriptionIdent.toUpperCase() : null;
+            e.newData.loginId = e.newData.loginId ? e.newData.loginId.toLowerCase() : null;
         };
+        gridConfig.onRowInserting = ( e ) => {
+            if ( e.newData.loginId ) {
+                e.newData.loginId = e.newData.loginId ? e.newData.loginId.toLowerCase() : null;
+            }
+	    };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
                 this.ncSubscriptionModified = true;
@@ -1073,6 +1079,7 @@ class NonconformanceController extends ComponentController {
                                                      e.row.data.ncSubscriptionRelationPk != this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) ) {
                     e.editorOptions.disabled = true;
                 } else if (e.dataField === 'loginId') {
+                    e.editorElement.addClass( "lowercase" );
                     if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
                         this.domain.getPwadmin().allowSubscribeAllLogin !== 'T') {
                         e.editorOptions.disabled = true;

@@ -1,4 +1,4 @@
-// LINT_TAG 923FA9A20B1C631D27B9A0249F0F77DCBEA9123D94411AB481D855115803F73
+// LINT_TAG 6D0B2C9A4D6A25EAE2718B86AEE3309DB02C1F0FCB947B7D271E60C1ADBC2CCA
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
@@ -66,8 +66,8 @@ export default angular.module('app.common', [
                             }
                         return lowercased;
                         }
-                        modelCtrl.$parsers.push(lowercase);
-                        lowercase(scope[attrs.ngModel]); // lowercase initial value
+                        modelCtrl.$parsers.push(tolowercase);
+                        tolowercase(scope[attrs.ngModel]); // lowercase initial value
                     }
                 });
             }
