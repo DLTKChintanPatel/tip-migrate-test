@@ -7662,6 +7662,7 @@ SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED = Suppress required Criteria M
 PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING = Please enter a Criteria Status before continuing
 PLEASE_ENTER_A_CRITERIA_CLASSIFICATION_BEFORE_CONTINUING = Please enter a Classification Code before continuing
 SKIPLOT_CAN_SKIP = Based on Skip Lot Criteria, Inspection for This Lot May be Skipped
+DO_YOU_WANT_TO_ASSIGN_SERIAL_NUMBERS = Do you want to assign Serial Numbers?
 SKIP = Skip
 DATE_LAST_SKIP = Date Last Skipped
 DATE_LAST_INSPECT = Date Last Inspected
