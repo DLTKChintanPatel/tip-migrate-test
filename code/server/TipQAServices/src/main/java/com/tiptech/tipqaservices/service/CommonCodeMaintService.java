@@ -1,4 +1,4 @@
-// LINT_TAG 4C2FB5FC858D5D543B97DC5D7DE057A400C53F111B9DF2A4758C9CBB0DF21AEE
+// LINT_TAG 1BC81E1ED684C7C550692E46B14957141C7B4FABFEF42E02159E3DC07739216D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
@@ -84,6 +85,7 @@ import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRe
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
+import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
@@ -361,6 +363,10 @@ import com.tiptech.tipqaservices.dto.ClauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
@@ -679,6 +685,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GSampleLevelsDAO gSampleLevelsDAO;
+    
+    @Autowired
+    private ChCostWorkTypeDAO chCostWorkTypeDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -4008,4 +4017,23 @@ public class CommonCodeMaintService {
         return response;
     }
     
+    public CostWorkTypeListResponseDTO getCostWorkTypeList(CostWorkTypeListRequestDTO request) {
+        CostWorkTypeListResponseDTO response = new CostWorkTypeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setCostWorkTypeList(chCostWorkTypeDAO.getCostWorkTypeList(request.getCostWorkType(), businessUnits, request.getrStatus()));
+        return response;
+    }
+
+    public CostWorkTypeUpdateResponseDTO updateSaveCostWorkType(CostWorkTypeUpdateRequestDTO request) throws Exception {
+        CostWorkTypeUpdateResponseDTO response = new CostWorkTypeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ChCostWorkType costWorkType = chCostWorkTypeDAO.getCostWorkType(request.getCostWorkType().getCostWorkType(), businessUnits);
+        if (costWorkType != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_CRITERIA_STATUS");
+        } else {
+            chCostWorkTypeDAO.saveOrUpdate(request.getCostWorkType());
+            response.setCostWorkType(chCostWorkTypeDAO.getCostWorkType(request.getCostWorkType().getCostWorkType(), businessUnits));
+        }
+        return response;
+    }
 }

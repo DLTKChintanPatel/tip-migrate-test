@@ -1,4 +1,4 @@
-// LINT_TAG 3F71D312267EA15897B06BDCE398BC6A5CA21A9F7A39569CBAD4693B43CC9FAA
+// LINT_TAG CA2A4A196656019380FC6F1F04C015B84ED181D598112CE73A96762179B20F36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -199,6 +199,10 @@ import com.tiptech.tipqaservices.dto.ClauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
@@ -2957,4 +2961,35 @@ public class CommonCodeMaintController {
         return response;
     }
     
+    @RequestMapping(value = "/cm/getCostWorkTypeList", method = RequestMethod.PUT)
+    public CostWorkTypeListResponseDTO getCostWorkTypeList(@RequestBody CostWorkTypeListRequestDTO request) {
+        CostWorkTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getCostWorkTypeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CostWorkTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveCostWorkType", method = RequestMethod.PUT)
+    public CostWorkTypeUpdateResponseDTO updateSaveCostWorkType(@RequestBody CostWorkTypeUpdateRequestDTO request) {
+        CostWorkTypeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveCostWorkType(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CostWorkTypeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
 }
