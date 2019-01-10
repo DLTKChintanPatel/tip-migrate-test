@@ -1,4 +1,4 @@
-// LINT_TAG C9EFBAEBBA4B82666DC4835D0C28F0EC88005E025276E31D883A0653898E0FB5
+// LINT_TAG 57424D897A683B111066ACEC821E8E8A89D32AF71F81D7D3E00FA962ACE4F8DE
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -374,7 +374,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             },
             {
                 "id":                "causeCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CAUSE_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -382,17 +382,21 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "causeCodeList",
                 "bindValue":         "causeCode",
-                "inputBindValue":    "causeCodeDescription",
-                "ngChangeEventName": "updateCauseCodeDescription",
+                //"inputBindValue":    "causeCodeDescription",
+                "codePropertyName":  "causeCode",
+                "descriptionPropertyName":  "causeLongDesc",
+
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "drawRedBorder":     false
             },
             {
                 "id":                "correctCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CA_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -400,13 +404,17 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "correctCodeList",
                 "bindValue":         "correctCode",
-                "inputBindValue":    "correctCodeDescription",
-                "ngChangeEventName": "updateCorrectCodeDescription",
+                //"inputBindValue":    "correctCodeDescription",
+                "codePropertyName":  "correctCode",
+                "descriptionPropertyName":  "correctLongDesc",
+
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "drawRedBorder":     false
             },
             {
                 "id":                "costOfQuality",

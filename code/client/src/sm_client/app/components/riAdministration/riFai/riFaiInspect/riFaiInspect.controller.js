@@ -1,6 +1,8 @@
-// LINT_TAG 73C81078B7EADD924D23C377F60A85976C9AFECD689926035D5B150F2D366735
+// LINT_TAG A905C4DD662565E1D408CE9A00B7E3A2CCE283CAAB433A469B2F2417733D3A0F
 'use strict';
 import $log from 'hlog';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
@@ -16,7 +18,12 @@ class RiFaiInspectController extends RiFaiController {
         super( 'riFaiInspect', dataService, rifaidomain, riFaiInspectService, $state, $stateParams, $q, $scope, $timeout );
 
         this.$stateParams = $stateParams;
-
+        this.gridContainer = this.enums.RI_FAI_LIST_GRID_CONTAINER;
+        this.riFaiTraceListGridName = this.enums.RI_FAI_LIST_GRID_GENERIC_NAME;
+        this.domain.mapSource = new DevExpress.data.DataSource( {
+            "store":    this.domain.currentRecord.riFAITransactList,
+            "paginate": false
+        } );
         if ( this.domain.isNewRecord ) {
             this.userCanEdit = this.domain.userCanEdit;
         } else {
@@ -33,12 +40,6 @@ class RiFaiInspectController extends RiFaiController {
         this.setSelections();
 
         this.activate();
-
-        this.domain.mapSource = new DevExpress.data.DataSource( {
-            "store":    this.domain.currentRecord.riFAITransactList,
-            "paginate": false
-        } );
-
         var self = this;
         $scope.$on( 'FAI_RECORD_CHANGED', function () {
             self.changeSelectedRow();
@@ -68,6 +69,7 @@ class RiFaiInspectController extends RiFaiController {
     }
 
     activate () {
+        this.riFaiTraceListGridConfig = this.getListGridConfig( this.vari[0] );
         if ( this.domain.isNewRecord ) {
             this.newRecord( this );
         } else {
@@ -94,6 +96,7 @@ class RiFaiInspectController extends RiFaiController {
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
+        gridConfig.height = 250;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
@@ -103,8 +106,8 @@ class RiFaiInspectController extends RiFaiController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
         };
-        gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.riFaiListGridName );
-        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.gridContainer, this.riFaiListGridName, this.gridConfigList, this.vari[0] );
+        gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.riFaiTraceListGridName );
+        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.gridContainer, this.riFaiTraceListGridName, this.gridConfigList, this.vari[0] );
 
         return gridConfig;
     }
@@ -249,10 +252,24 @@ class RiFaiInspectController extends RiFaiController {
         // validate required fields
         if ( self.validateRecord( self ) ) {
             $log.info( "saveRecord" );
+
+            let param = angular.copy(self.domain.currentRecord);
+            //Convert date object into mm/dd/yyyy format
+            param.dateCompleted = this.dateToFrmtDate( self.domain.currentRecord.dateCompleted );
+            param.dateModified = this.dateToFrmtDate( self.domain.currentRecord.dateModified );
+            param.firstDate = this.dateToFrmtDate( self.domain.currentRecord.firstDate );
+            param.reviewDate = this.dateToFrmtDate( self.domain.currentRecord.reviewDate );
+            if(this.domain.currentRecord.faiComplete == "true" || this.domain.currentRecord.faiComplete == 'T'){
+                param.faiComplete = 'T'
+            }else{
+                param.faiComplete = 'F'
+            }
+            
+            
             // save
             if ( self.domain.isNewRecord ) {
                 // new record
-                self.service.riFaiSaveUpdate( self.domain.currentRecord ).then( data => {
+                self.service.riFaiSaveUpdate( param ).then( data => {
                     $log.info( "saveRecord: ", data );
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
@@ -270,8 +287,9 @@ class RiFaiInspectController extends RiFaiController {
                 // existing record
                 if ( self.domain.currentRecord.faiScope != self.domain.selectedRow.faiScope ) {
                     self.domain.currentRecord.isFaiScopeTextRevised = 'T';
+                    param.isFaiScopeTextRevised = 'T';
                 }
-                this.service.riFaiSaveUpdate( self.domain.currentRecord ).then( data => {
+                this.service.riFaiSaveUpdate( param ).then( data => {
                     $log.info( "saveRecord: ", data );
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
@@ -283,6 +301,10 @@ class RiFaiInspectController extends RiFaiController {
                     }
                 } );
             }
+            self.domain.currentRecord.dateCompleted = this.frmtDateToDate( self.domain.currentRecord.dateCompleted );
+            self.domain.currentRecord.dateModified = this.frmtDateToDate( self.domain.currentRecord.dateModified );
+            self.domain.currentRecord.firstDate = this.frmtDateToDate( self.domain.currentRecord.firstDate );
+            self.domain.currentRecord.reviewDate = this.frmtDateToDate( self.domain.currentRecord.reviewDate );
         }
     }
 
@@ -592,6 +614,18 @@ class RiFaiInspectController extends RiFaiController {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    reviewClicked(){
+        if(this.domain.currentRecord.reviewDate || this.domain.currentRecord.reviewedBy){
+            this.isReviewed = true;
+            this.warningMessage = this.vari[0].FAI_REVIEW_QUESTION;
+            angular.element( '#reviewWarningMessYesNo' ).modal( 'hide' );
+        }else{
+            this.isReviewed = false;
+            this.warningMessage = this.vari[0].FAI_REVIEW_QUESTION;
+            angular.element( '#reviewWarningMessYesNo' ).modal( 'hide' );
+        }
     }
 }
 

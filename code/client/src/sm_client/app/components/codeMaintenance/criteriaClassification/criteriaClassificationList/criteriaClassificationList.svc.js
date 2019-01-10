@@ -1,3 +1,4 @@
+// LINT_TAG AB1C7E96C8AB6226495F46543C905A42EC8E9920D431A8AC0A24B29DFA6A0C1A
 'use strict';
 
 class CriteriaClassificationListService {
@@ -21,6 +22,16 @@ class CriteriaClassificationListService {
                 alignment: 'center',
                 dataField: 'classCriticalityCode',
                 caption: lang.CRITICALITY_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRevised',
+                caption: lang.DATE_REVISED
             },
             {
                 alignment: 'center',

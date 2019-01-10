@@ -45,15 +45,15 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.currentRecord.partNumber">
+                <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.currentRecord.partNumber" ng-disabled="!vm.domain.isNewRecord"><span ng-click="vm.openPartFind()" ng-hide="!vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-2 col-sm-6">
-            <div class="equal-margin has-feedback">
+            <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-                <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.partRevision">
+                <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.partRevision" ng-disabled="!vm.domain.isNewRecord">
             </div>
         </div>
     </div>
@@ -61,23 +61,23 @@
         <div class="col-md-4 col-sm-8">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentRecord.VNumber">
+                <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentRecord.VNumber" ng-disabled="!vm.domain.isNewRecord"><span ng-click="vm.openSupplierFindForm()" ng-hide="!vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-3 col-sm-6">
-            <div class="equal-margin has-feedback">
+            <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
-                <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.currentRecord.siteCode">
+                <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.currentRecord.siteCode" ng-disabled="!vm.domain.isNewRecord">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-4 col-sm-8">
-            <div class="equal-margin has-feedback">
+            <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{vm.vari[0].MANUFACTURER}}</label>
-                <input type="text" maxlength="25" class="form-control" ng-model="vm.domain.currentRecord.manufacturer">
+                <input type="text" maxlength="25" class="form-control" ng-model="vm.domain.currentRecord.manufacturer" readonly>
             </div>
         </div>
     </div>
@@ -143,3 +143,6 @@
 
 <!-- audit trail -->
 <div ng-include="'./app/common/html/global/auditTrail.html'"></div>
+
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>

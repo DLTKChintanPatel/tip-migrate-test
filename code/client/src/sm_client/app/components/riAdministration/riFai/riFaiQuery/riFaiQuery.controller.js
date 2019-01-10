@@ -1,7 +1,9 @@
-// LINT_TAG 2490B686E2EF6472938C38B4DD06583C2011FC1A9EB3B889AD697F3421CFE29E
+// LINT_TAG 463B139D07C8432AE7D1895788871F3F2C596499D51EBC5FB905E67F8087DD52
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import {openSupplierFindForm} from '../../../common/supplierFindForm/supplierFindForm.controller';
+import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller'
 
 import RiFaiController from '../riFai.controller';
 
@@ -140,10 +142,10 @@ class RiFaiQueryController extends RiFaiController {
 
     clearFaiQuery () {
         $log.info( "clearFaiQuery" );
-        // this.initQueryData();
-        this.domain.queryData = null;
+        this.initQueryData();
     }
 
+    //Find Forms
     openPartFind () {
         openPartNumberFindForm ( this, true );
     }
@@ -154,6 +156,40 @@ class RiFaiQueryController extends RiFaiController {
     partNumberFindFormClickCancel () {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
     }
+
+    openSupplierFindForm() {
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(selectedRow) {
+        if (selectedRow != null) {
+            this.domain.queryData.VNumber = selectedRow.supplierNumber;
+        }
+        angular.element('#supplierQuery').modal('hide');
+    }
+
+    validateSupplierAndGetSiteCodes () {
+    }
+
+    queryManufacturer() {
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
+
+    manufacturerFindFormGridClickOK(rows) {
+        this.domain.queryData.manufacturer = this.singleValueFromArray(rows, 'manufacturer');
+        angular.element( '#manufacturerQuery' ).modal( 'hide' );
+    }
+
+    manufacturerFindFormClickCancel() {
+        angular.element( '#manufacturerQuery' ).modal( 'hide' );
+    }
+
+    singleValueFromArray(array, field) {
+        return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
+    }
+
 }
 
 export default RiFaiQueryController;

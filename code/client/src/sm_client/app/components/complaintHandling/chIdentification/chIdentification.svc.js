@@ -1,4 +1,4 @@
-// LINT_TAG 1838CB9B70C199D504C679DE60C26E7E02CD7D9CE507BF053F086AB2860E7EA
+// LINT_TAG 4FBF2DF1B51C5841A41763A670860469448047E1DFBCE4AA3EEADEF7B7F40E74
 'use strict';
 
 class chIdentificationService {
@@ -10,12 +10,12 @@ class chIdentificationService {
         return this.dataService.saveChIdentification( request ).then( result => result.data );
     }
 
-    reassignNc ( request ) {
-        return this.dataService.reassignNc( request ).then( result => result.data );
+    reassignCh ( request ) {
+        return this.dataService.reassignCh( request ).then( result => result.data );
     }
 
-    getNcRecord ( request ) {
-        return this.dataService.getNcRecord( request ).then( result => result.data );
+    getChRecord ( request ) {
+        return this.dataService.getChRecord( request ).then( result => result.data );
     }
 
     validatePO ( params ) {
@@ -480,12 +480,12 @@ class chIdentificationService {
     //     return columns;
     // }
 
-    getSelectNcLetterGridColumns ( lang ) {
+    getSelectChLetterGridColumns ( lang ) {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'ncLetter',
-                "caption":   lang.NC_LETTER,
+                "dataField": 'chLetter',
+                "caption":   lang.CH_LETTER,
                 "width":     80
             },
             {
@@ -510,12 +510,12 @@ class chIdentificationService {
         return this.dataService.getSupplierName( params ).then( result => result.data );
     }
 
-    getNcMutipleReceivers ( params ) {
-        return this.dataService.getNcMutipleReceivers( params ).then( result => result.data );
+    getChMutipleReceivers ( params ) {
+        return this.dataService.getChMutipleReceivers( params ).then( result => result.data );
     }
 
-    saveNcMutipleReceivers ( params ) {
-        return this.dataService.saveNcMutipleReceivers( params ).then( result => result.data );
+    saveChMutipleReceivers ( params ) {
+        return this.dataService.saveChMutipleReceivers( params ).then( result => result.data );
     }
 
     getReceiverTracebility ( params ) {
@@ -526,8 +526,8 @@ class chIdentificationService {
         return this.dataService.autoAllocateReceiverTracebility( params ).then( result => result.data );
     }
 
-    saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate ( params ) {
-        return this.dataService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate( params ).then( result => result.data );
+    saveReceiverTracebilityToChSerialMasterAndChSerialCreate ( params ) {
+        return this.dataService.saveReceiverTracebilityToChSerialMasterAndChSerialCreate( params ).then( result => result.data );
     }
 
     updateAssociatedWorkOrders ( params ) {
@@ -542,12 +542,12 @@ class chIdentificationService {
         return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
     }
 
-    getSavedCustomElementDataForNc ( request ) {
-        return this.dataService.getSavedCustomElementDataForNc( request ).then( result => result.data );
+    getSavedCustomElementDataForCh ( request ) {
+        return this.dataService.getSavedCustomElementDataForCh( request ).then( result => result.data );
     }
 
-    saveCustomElementDataForNc ( request ) {
-        return this.dataService.saveCustomElementDataForNc( request ).then( result => result.data );
+    saveCustomElementDataForCh ( request ) {
+        return this.dataService.saveCustomElementDataForCh( request ).then( result => result.data );
     }
 
     static factory ( dataService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG A6D33C24DBBF07876B9776ECEE9281DEB78D8146AEAB4CDFCCD4ABE63E9CEBC1
+// LINT_TAG 28FB9FA85180224B7D33C5111CEBD05A4B19D08DDACBD549CF402D9FDD6AF7A2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -37,6 +37,10 @@ class CriteriaStatusController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        if(!this.$state.previousState.name.includes("app.codemaintenance.criteriastatus")){
+            this.domain.clear();
+        }
 
         this.setAccess();
     }

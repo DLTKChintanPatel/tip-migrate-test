@@ -1,4 +1,4 @@
-// LINT_TAG BDBCD3479D9F28245C8B95D65912702FF670F998DA7B00326E98D1BB7D2F8291
+// LINT_TAG 5ED1E844F89F887933A860F2AA1C6D7A916DE302B37C76FCEAA0A52A7437F99E
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller'
@@ -20,7 +20,9 @@ class ProjectQueryController extends ProjectController {
 
     clearQuery() {
         $log.info('clearQuery');
-        this.domain.queryData = {};
+        this.domain.queryData = {
+            contractType: ""
+        };
     }
 
     queryData() {
@@ -46,6 +48,7 @@ class ProjectQueryController extends ProjectController {
                     let modifiedData = data.contractList.map(row => {
                         row.appliesToFracas = row.appliesToFracas == 'T' ? true : false;
                         row.useProjMrbAppr = row.useProjMrbAppr == 'T' ? true : false;
+                        row.contractType = row.contractType ? row.contractType : '';
                         return row;
                     });
                     this.domain.originalGridData = modifiedData;

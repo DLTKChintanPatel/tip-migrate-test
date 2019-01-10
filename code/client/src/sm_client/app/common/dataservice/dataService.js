@@ -1,4 +1,4 @@
-// LINT_TAG 50B73CEE6E6A45C24EF0B7690341FD14465B4564DF907C0D5D61DF8199B24670
+// LINT_TAG 133C385DF4F05DC2E74F3E16A7162382040333D39D118F4A80D772D6909C288C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2094,6 +2094,65 @@ class DataService {
         return this.doPut('ch/getChSerialMasterList', params);
     }
 
+    unlockCh(params, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut('ch/Unlock', params);
+        } else {
+            return this.doPut('ch/Unlock', params);
+        }
+    }
+
+    complaintHandlingLock(nonconformanceGetRequestDto) {
+        return this.doPut('ch/Lock', nonconformanceGetRequestDto);
+    }
+
+    // processToNextNcStatus(params) {
+    //     return this.doPut('nc/processToNextNcState', params);
+    // }
+
+    // saveCaCoForNc(params) {
+    //     return this.doPut('nc/saveCaCoForNc', params);
+    // }
+
+    // sortNcApprovals(params) {
+    //     return this.doPut('nc/sortApprovals', params);
+    // }
+
+    // validateNcApprovedGrp(params) {
+    //     return this.doPut('nc/validateApprovedGrp', params);
+    // }
+
+    // saveNcTaskPlans(params, hideLoadPanel, sync) {
+    //     if (sync) {
+    //         return this.doSyncPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+    //     } else {
+    //         return this.doPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+    //     }
+    // }
+
+    // getNcTaskPlanTemplate(params) {
+    //     return this.doPut('nc/getNcTaskPlanTemplate', params);
+    // }
+
+    // saveNcDisposition(params) {
+    //     return this.doPut('nc/saveDisposition', params);
+    // }
+
+    // saveNcClosure(params) {
+    //     return this.doPut('nc/saveClosure', params);
+    // }
+
+    // saveAndCleanupNc(params, cleanup) {
+    //     if (cleanup) {
+    //         return this.doSyncPut('nc/cleanup', params);
+    //     }
+    // }
+
+    // reassignNc(params) {
+    //     return this.doPut('nc/reassigNonconformance', params);
+    // }
+
+
 
 
     //Nonconformance
@@ -4061,6 +4120,19 @@ class DataService {
         return this.doPut('cm/updateSaveCriteriaStatus', params);
     }
 
+    getCriteriaStatusHist(params) {
+        return this.doPut('cm/getCriteriaStatusHist', params);
+    }
+
+    //Standart Text
+    getStandardTextList(params) {
+        return this.doPut('cm/getStandardTextList', params);
+    }
+
+    updateSaveStandardText(params) {
+        return this.doPut('cm/updateSaveStandardText', params);
+    }
+
     getContractProgramData(params) {
         return this.doPut('ncGeneral/getContractProgramData', params);
     }
@@ -5356,6 +5428,10 @@ class DataService {
         return this.doPut("ri/getRiInspectAuxData", params);
     }
 
+    skipRiInspect(params) {
+        return this.doPut("ri/skipRiInspect", params);
+    }
+
     getCommonCriteriaListForRiProcess(params) {
         return this.doPut("ri/commonCriteriaList", params);
     }
@@ -5422,6 +5498,14 @@ class DataService {
 
     saveRiResult(params) {
         return this.doPut('ri/saveRiResult', params);
+    }
+
+    getRiMaster(params) {
+        return this.doPut('ri/getRiMaster', params);
+    }
+
+    saveRiMaster(params) {
+        return this.doPut('ri/saveRiMaster', params);
     }
 
     getTmJobTypeList(params) {

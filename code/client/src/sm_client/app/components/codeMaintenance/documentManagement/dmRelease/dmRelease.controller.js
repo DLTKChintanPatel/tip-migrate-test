@@ -1,4 +1,4 @@
-// LINT_TAG 1119CA734975AB2AC7180B542805658B1023F5674C2CBCF120208FEF0E1C10E2
+// LINT_TAG 1F99CB42727F5823FDAA5F8943EFCAC7AE4366889C852D7D39ECD8BB2BA54446
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -347,15 +347,17 @@ class dmReleaseController extends documentManagementController {
             },
             {
                 "id":                "defectCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "DEFECT_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncDefectCodes",
                 "bindValue":         "defectCode",
-                "inputBindValue":    "defectCodeDescription",
-                "ngChangeEventName": "changeDefectCodeDescription",
+                "codePropertyName":  "defectCode", 
+                "descriptionPropertyName":  "defLongDesc",
+               // "inputBindValue":    "defectCodeDescription",
+               "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
@@ -390,15 +392,17 @@ class dmReleaseController extends documentManagementController {
             },
             {
                 "id":                "disposition",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "PREDISPOSITION",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncPreDispCodes",
                 "bindValue":         "disposition",
-                "inputBindValue":    "preDispCodeDescription",
-                "ngChangeEventName": "updatePreDispCodeDescription",
+                "codePropertyName":  "disCode", 
+                "descriptionPropertyName":  "disLongDesc",
+               // "inputBindValue":    "defectCodeDescription",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
@@ -437,15 +441,17 @@ class dmReleaseController extends documentManagementController {
             },
             {
                 "id":                "causeCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "CAUSE_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncCauseCodes",
                 "bindValue":         "causeCode",
-                "inputBindValue":    "causeCodeDescription",
-                "ngChangeEventName": "updateCauseCodeDescription",
+                "codePropertyName":  "causeCode", 
+                "descriptionPropertyName":  "causeLongDesc",
+               // "inputBindValue":    "defectCodeDescription",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {
@@ -474,15 +480,17 @@ class dmReleaseController extends documentManagementController {
             },
             {
                 "id":                "processCode",
-                "elementType":       "dropdownInputCombo",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "PROCESS_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncProcessCodes",
                 "bindValue":         "processCode",
-                "inputBindValue":    "processCodeDescription",
-                "ngChangeEventName": "updateProcessCodeDescription",
+                "codePropertyName":  "processCode",
+                "descriptionPropertyName":  "processDesc",
+                //"inputBindValue":    "processCodeDescription",
+                "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
             {

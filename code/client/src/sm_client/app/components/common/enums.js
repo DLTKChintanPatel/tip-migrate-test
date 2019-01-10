@@ -1,4 +1,4 @@
-// LINT_TAG 9183C7262BCE2AC7E64FDBA291E2249355DC5503865A55F9E004A5F2F9F54C0A
+// LINT_TAG 32B57ACB81A8C9F6DC280F5A50C6C849760E52802F253FAB05BACE02A095D8E1
 'use strict';
 
 class Enums {
@@ -38,6 +38,7 @@ class Enums {
         this.SUPPLIER_STATUS_GRID_GENERIC_NAME = 'supplierstatus';
         this.CORRECTIVE_ACTION_LIST_GENERIC_NAME = 'calist';
         this.NONCONFORMANCE_LIST_GENERIC_NAME = 'nclist';
+        this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
         this.SOURCE_INSPECTION_LIST_GENERIC_NAME = 'silist';
         this.SOURCE_INSPECTION_RESULT_GENERIC_NAME = 'siresult';
         this.SOURCE_NC_GENERIC_NAME = 'sourcenccriteriaselect';
@@ -82,6 +83,9 @@ class Enums {
         this.IP_SETUP_TYPE_LIST_GRID_CONTAINER = "ipTypeSetupListGridContainer";
         this.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME = "ipTypeSetupListGridGenericName";
 
+        //RI Grids
+        this.RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer';
+        this.RI_FAI_LIST_GRID_GENERIC_NAME = 'rifailist';
         //TC grids
         this.TC_LIST_GRID_CONTAINER = 'tcGridContainer';
         this.TC_LIST_GRID_GENERIC_NAME = 'tclist';
@@ -630,7 +634,13 @@ class Enums {
         //CRITERIA STATUS
         this.CRITERIA_STATUS_GRID_CONTAINER = 'riCriteriaStatusGridContainer';
         this.CRITERIA_STATUS_GRID_GENERIC_NAME = 'riCriteriaStatusGridGenericName';
+        this.CRITERIA_STATUS_AUDIT_TRAIL_GRID_CONTAINER = 'criteriaStatusAuditTrailGridContainer';
+        this.CRITERIA_STATUS_AUDIT_TRAIL_GRID_GENERIC_NAME = 'criteriaStatusAuditTrailGridGenericName';
 
+        //Standard Text
+        this.STANDARD_TEXT_GRID_CONTAINER = 'standardTextGridContainer';
+        this.STANDARD_TEXT_GRID_GENERIC_NAME = 'standardTextGridGenericName';
+        
     }
 }
 
