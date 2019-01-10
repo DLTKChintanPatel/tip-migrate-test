@@ -1,4 +1,4 @@
-// LINT_TAG E3ADB53307899E230F020A5021C3E4F504DB887BF085D36C355277E2C870925F
+// LINT_TAG A8D7CA95F6D12FCCFB79B344569D7067F5245BFDD9C562FA9BACF0F9A40073BF
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller'
@@ -58,7 +58,7 @@ class ProjectFormViewController extends ProjectController {
         return this.domain.screenReadOnly ||
             (this.domain.newRecord == false &&
                 (this.objectIsEmpty(this.domain.currentSelectedRecord) ||
-                    this.domain.currentSelectedRecord.rstatus != 'A' ||
+                    this.domain.currentSelectedRecord.RStatus != 'A' ||
                     this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
                 )
             );
@@ -93,18 +93,11 @@ class ProjectFormViewController extends ProjectController {
                 ...this.record,
                 appliesToFracas: this.record.appliesToFracas == true ? 'T' : 'F',
                 useProjMrbAppr: this.record.useProjMrbAppr == true ? 'T' : 'F',
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                RStatus: this.domain.newRecord ? 'A' : this.record.RStatus
             },
             isNew: this.domain.newRecord,
             businessUnit: this.userData.businessUnit,
         };
-
-        if (this.domain.newRecord) {
-            params.contract = {
-                ...params.contract,
-                project: this.record.project
-            }
-        }
 
         this.projectService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {

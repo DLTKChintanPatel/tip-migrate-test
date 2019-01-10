@@ -1,4 +1,4 @@
-// LINT_TAG 144E2B05F9F199F5A52DBAAA6BC97992D68E4E6E1F7824ACF7C918ACBFCBAEC1
+// LINT_TAG 2767A24F80BB24EDBAA39B1EF2CC830892486AF67F178AE384A91BD6B8E1F6CE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3570,8 +3570,20 @@ class AppController extends ComponentController {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
                             {
+                                "name": lang.SAMPLE_SETUP,
                                 "li": [
-                                    
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmGSampleLevels99'),
+                                        "name": lang.INSPECTION_LEVEL,
+                                        "url": "app.codemaintenance.inspectionlevel.inspectionlevellist",
+                                        "accessType": this.userData.menuAccessMap.RIfrmGSampleLevels99 ? this.userData.menuAccessMap.RIfrmGSampleLevels99.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmGSamplePlans99'),
+                                        "name": lang.SAMPLE_METHOD,
+                                        "url": "app.codemaintenance.samplemethod.samplemethodlist",
+                                        "accessType": this.userData.menuAccessMap.RIfrmGSamplePlans99 ? this.userData.menuAccessMap.RIfrmGSamplePlans99.accessType : "N"
+                                    }
                                 ]
                             }
                         ]

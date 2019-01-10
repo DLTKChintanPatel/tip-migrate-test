@@ -1,4 +1,4 @@
-// LINT_TAG 888BCDF490531C62FD33CE2E0DF93A68520F258C2241E89F1225749EBEB93E37
+// LINT_TAG 839A0F5AA95656FF4BDB84BBD554B3A5132E67AD3D3B9CD761CFAB3662770D24
 'use strict';
 
 class Enums {
@@ -645,7 +645,15 @@ class Enums {
         //Standard Text
         this.STANDARD_TEXT_GRID_CONTAINER = 'standardTextGridContainer';
         this.STANDARD_TEXT_GRID_GENERIC_NAME = 'standardTextGridGenericName';
-        
+
+        // Inspection Level Codemaintenance
+        this.INSPECTION_LEVEL_LIST_GRID_CONTAINER = 'inspectionLevelCodeMaintenanceGridContainer';
+        this.INSPECTION_LEVEL_LIST_GENERIC_NAME = 'inspectionLevelCodeMaintenanceGridGenericName';
+
+        // Sample Method Codemaintenance
+        this.SAMPLE_METHOD_LIST_GRID_CONTAINER = 'sampleMethodCodeMaintenanceGridContainer';
+        this.SAMPLE_METHOD_LIST_GENERIC_NAME = 'sampleMethodCodeMaintenanceGridGenericName';
+
     }
 }
 

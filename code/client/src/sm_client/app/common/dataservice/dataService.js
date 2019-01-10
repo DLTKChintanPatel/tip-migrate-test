@@ -1,4 +1,4 @@
-// LINT_TAG C21C435D5E1DF82726C6C82725F2D0193ED3B6309056D2318A50672DF682E892
+// LINT_TAG E284C6299EB001CF3A4ED1CCD2D5E54E19FD0FAFBB5C04363E3682BE60CD24C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5638,6 +5638,14 @@ class DataService {
 
     saveOrUpdateProject(params) {
         return this.doPut('cm/updateSaveProject', params);
+    }
+
+    getInspectionLevelListForCodeMaintenance(params) {
+        return this.doPut('cm/getInspectionLevelList', params);
+    }
+
+    saveOrUpdateInspectionLevel(params) {
+        return this.doPut('cm/updateSaveInspectionLevel', params);
     }
 
     static factory($q, $http, restService) {
