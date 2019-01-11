@@ -1,0 +1,33 @@
+<div role="tabpanel" class="tab-pane active" id="tab_datedetail" style="margin-bottom: 100px">
+    <div id="RIDateDetailParentId" class="white-bk">
+        <div class="row" style="margin-bottom:10px;margin-top:10px;">
+            <div class="col-md-12">
+                <label>{{vm.vari[0].DELIVERY_DATE_DETAILS}}</label>
+            </div>
+            <div class="col-md-12">
+                <tipgrid gridconfig="vm.RIIdentDeliveryDateDetailGridConfig" results="vm.domain.riIdentRec.deliveryDateDetail"
+                    lang="vm.vari[0]" pagescope="vm">
+                </tipgrid>
+            </div>
+        </div>
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromRiUIConfig && vm.userData.isWebAdmin"></div>
+    </div>
+</div>
+
+<!-- Modal dialogs-->
+<div class="modal2 fade" id="warningMessRiIdent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

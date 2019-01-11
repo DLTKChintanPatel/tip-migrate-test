@@ -1,4 +1,4 @@
-// LINT_TAG A92B6DCDBB0005BD89F1D4FC655167CB1E51B3B75D6DAD6D53466E29B56323D9
+// LINT_TAG 5CE748DCD07054C0CAE14BF871B61A42A498249828563A2AA598F95A6BA0FDA4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -71,6 +71,7 @@ import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riDefaultCriteria/riDefaultCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
+import './riMaintenance/riMaintenance';
 import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskCode/dmTaskCode';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
@@ -94,6 +95,7 @@ import riPriorityByProject from './receivingInspection/riProcess/riPriorityByPro
 import riClause from './riAdministration/riClause/riClause';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
+import './ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
@@ -217,6 +219,7 @@ export default angular.module( 'app.components', [
     riClause.name,
     'app.ipglobalparams',
     'app.iptypeparams',
+    'app.ipdefaultcriteria',
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     'app.approvalgroup',
@@ -245,6 +248,7 @@ export default angular.module( 'app.components', [
     'app.assettransaction',
     'app.gtescalation',
     'app.issuetoupdate',
-    'app.rimasterrelation'
+    'app.rimasterrelation',
+    'app.rimaintenance'
 ] )
     .controller( 'ComponentController', ComponentController );

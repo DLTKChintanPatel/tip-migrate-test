@@ -1,4 +1,4 @@
-// LINT_TAG 17843AD1910B57AED7C1EF0B99869ED2AEDF8984BC466DD87A5CA37E396A9C7D
+// LINT_TAG 9ECE6B01921650E65536051D96F18B45C8D704944E8DCE88FC7394FA36A31265
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1299,7 +1299,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     data.data.fracasIdentifierStringList.forEach(function (code) {
-                        self.caRecord.fracasIdentifierList.push(code.fracasIdentifier);
+                        self.caRecord.fracasIdentifierList.push(code);
                     });
                 }
             });
