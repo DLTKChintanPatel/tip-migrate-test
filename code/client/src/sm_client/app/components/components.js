@@ -1,4 +1,4 @@
-// LINT_TAG 83E970C1C6EF001265DA2B8E3330E7ABD09152ECE45FD0624E01E35CBD5E0315
+// LINT_TAG 5CE748DCD07054C0CAE14BF871B61A42A498249828563A2AA598F95A6BA0FDA4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -95,6 +95,7 @@ import riPriorityByProject from './receivingInspection/riProcess/riPriorityByPro
 import riClause from './riAdministration/riClause/riClause';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
+import './ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
@@ -218,6 +219,7 @@ export default angular.module( 'app.components', [
     riClause.name,
     'app.ipglobalparams',
     'app.iptypeparams',
+    'app.ipdefaultcriteria',
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     'app.approvalgroup',

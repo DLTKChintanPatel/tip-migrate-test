@@ -1,4 +1,4 @@
-// LINT_TAG 5F579A01B74AC0EC25C84B01DEF0BF3FA5CF90953998E566A719CF6EB002F501
+// LINT_TAG 3B3B7034A5B5E4F46904C290043D09A37DF255997CF593886D9AD294C4A2815D
 'use strict';
 import template from './sampleMethodFormView.html!text';
 import controller from './sampleMethodFormView.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 70393A365D0211F07C47E718060D7D2F282F86AFE7CD11931C2D168909D04C51
+// LINT_TAG 2E1FC9EF189C9434FB5D66B5254554FBB9EED7A578FFDAC3BE997B2BD0D3F8AE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2076,7 +2076,13 @@ class AppController extends ComponentController {
                                         "name": lang.SPECIFIC_CRITERIA,
                                         "url": "app.specificcriteria.specificcriteriaquery",
                                         "accessType": this.userData.menuAccessMap.IPfrmIpCriteria121 ? this.userData.menuAccessMap.IPfrmIpCriteria121.accessType : "N"
-                                    }
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('IPfrmIpDefaultCriteria121'),
+                                        "name": lang.DEFAULT_CRITERIA,
+                                        "url": "app.ipdefaultcriteria",
+                                        "accessType": this.userData.menuAccessMap.IPfrmIpDefaultCriteria121 ? this.userData.menuAccessMap.IPfrmIpDefaultCriteria121.accessType : "N"
+                                    },
                                 ]
                             }
                         ]

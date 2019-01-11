@@ -1,4 +1,4 @@
-// LINT_TAG D1CCAEBC2856794DE296250576F7591A89850F0035E393BCAB7C88C159783DCC
+// LINT_TAG 104E94FC1BF6FC6428F9FCD80D981943C5DB6D7C040C099961849B7B9AF725E5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1527,6 +1527,10 @@ class DataService {
 
     getFracasIdentifierList(params) {
         return this.doPut('find/getActiveorDeactiveFracasIdentifierList', params);
+    }
+
+    getCustomerTypeList(params) {
+        return this.doPut('find/getActiveDeactiveCustomerType', params);
     }
 
     findManufacturerList(params) {
@@ -5646,6 +5650,19 @@ class DataService {
     saveOrUpdateInspectionLevel(params) {
         return this.doPut('cm/updateSaveInspectionLevel', params);
     }
+
+	getIpDefaultCriteria(params) {
+        return this.doPut('ip/getDefaultCriteria', params);
+    }
+
+    getIpCommCritDescriptionListsData(params) {
+        return this.doPut("ip/getCommonCritDetailDropDownInfo", params);
+    }
+
+    updateIpDefaultCriteriaRecord(params) {
+        return this.doPut('ip/updateIpDefaultCriteria', params);
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
