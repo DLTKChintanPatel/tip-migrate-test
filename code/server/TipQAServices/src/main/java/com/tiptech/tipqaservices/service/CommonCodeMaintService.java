@@ -1,4 +1,4 @@
-// LINT_TAG 901D728DD13449A4C24EAE3243FB4F666015C916E66C8A63DF707225F1C8C7A9
+// LINT_TAG 20424FE3880EAF327AC3DCB29D2F63CDAE6A5A81FC9DD51E9243DCB48AC9D56F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,8 @@ import com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.GActionCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
+import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
@@ -34,6 +36,7 @@ import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
@@ -88,6 +91,9 @@ import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
+import com.tiptech.tipqadatamodel.domain.GAqlSample;
+import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
+import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -123,6 +129,8 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GOperationStatusHist;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GSampleLetters;
+import com.tiptech.tipqadatamodel.domain.GSampleLettersExt;
 import com.tiptech.tipqadatamodel.domain.GSampleLevels;
 import com.tiptech.tipqadatamodel.domain.GSampleLevelsExt;
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
@@ -246,8 +254,14 @@ import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GAqlSampleDTO;
+import com.tiptech.tipqadatamodel.dto.GSampleLettersDTO;
 import com.tiptech.tipqadatamodel.dto.GSampleLevelsDTO;
 import com.tiptech.tipqadatamodel.dto.GSamplePlansDTO;
+import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetSampleMethodToSampleSizeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetSampleMethodToSampleSizeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
@@ -287,6 +301,7 @@ import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspToLotQtySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateRequestDTO;
@@ -321,6 +336,7 @@ import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SampleMethodToSampleSizeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeRequestDTO;
@@ -385,6 +401,7 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriahstResponseDTO;
@@ -460,7 +477,8 @@ import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import java.security.InvalidParameterException;
 import java.util.ArrayList;
 import static java.util.Objects.isNull;
-import org.springframework.beans.BeanUtils;
+import org.apache.commons.lang3.StringUtils;
+import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -701,6 +719,15 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GSamplePlanDAO gSamplePlanDAO;
+    
+    @Autowired
+    private GSampleLettersDAO gSampleLettersDAO;
+    
+    @Autowired
+    private GAqlSampleDAO gAqlSampleDAO;
+    
+    @Autowired
+    private GAutoLevelDAO gAutoLevelDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -2670,7 +2697,7 @@ public class CommonCodeMaintService {
                 return response;
             }
         } else if (!isNull(gtCommCrit)) {
-            BeanUtils.copyProperties(gtCommCrit, newGtCommCrit);
+            copyProperties(gtCommCrit, newGtCommCrit);
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
             return response;
@@ -2723,7 +2750,7 @@ public class CommonCodeMaintService {
                 return response;
             }
         } else if (!isNull(gtCalCriteria)) {
-            BeanUtils.copyProperties(gtCalCriteria, newgtCalCriteria);
+            copyProperties(gtCalCriteria, newgtCalCriteria);
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
             return response;
@@ -2988,7 +3015,7 @@ public class CommonCodeMaintService {
                 return response;
             }
         } else if (!isNull(gtType)) {
-            BeanUtils.copyProperties(gtType, newgtType);
+            copyProperties(gtType, newgtType);
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
             return response;
@@ -3242,7 +3269,7 @@ public class CommonCodeMaintService {
                 return response;
             }
         } else if (!isNull(gtRepair)) {
-            BeanUtils.copyProperties(gtRepair, newgtRepair);
+            copyProperties(gtRepair, newgtRepair);
         } else {
             response.setMessage("TOOL_NUM_NOT_FOUND");
             return response;
@@ -3446,7 +3473,7 @@ public class CommonCodeMaintService {
                 return response;
             }
         } else if (!isNull(gtInventory)) {
-            BeanUtils.copyProperties(gtInventory, newgtInventory);
+            copyProperties(gtInventory, newgtInventory);
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
             return response;
@@ -3932,11 +3959,12 @@ public class CommonCodeMaintService {
         if (classCode != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_CLASSIFICATION_CODE");
         } else {
+            gClassCodeDAO.saveOrUpdate(request.getClassCode());
             GClassCodeExt ext = new GClassCodeExt();
+            classCode = gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), businessUnits);
             PropertyHelper.copyProperties(request.getClassCode(), ext);
             ext.setDateRevised(dateUtils.getCurrentDBDate());
             ext.setRevisedBy(userInfo.getLoginId());
-            gClassCodeDAO.saveOrUpdate(request.getClassCode());
             gClassCodeDAO.saveOrUpdate(ext);
             response.setClassCode(gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), businessUnits));
             response.getClassCode().setRevisedBy(ext.getRevisedBy());
@@ -3960,9 +3988,10 @@ public class CommonCodeMaintService {
         if (manufacturer != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_MANUFACTURER");
         } else {
-            GManufacturerExt ext = new GManufacturerExt();
-            PropertyHelper.copyProperties(request.getManufacturer(), ext);
             gManufacturerDAO.saveOrUpdate(request.getManufacturer());
+            manufacturer = gManufacturerDAO.getManufacturer(request.getManufacturer().getManufacturer(), businessUnits);
+            GManufacturerExt ext = new GManufacturerExt();
+            PropertyHelper.copyProperties(manufacturer, ext);
             gManufacturerDAO.saveOrUpdate(ext);
             response.setManufacturer(gManufacturerDAO.getManufacturer(request.getManufacturer().getManufacturer(), businessUnits));
             response.getManufacturer().setIssuingAgencyCode(ext.getIssuingAgencyCode());
@@ -4047,7 +4076,8 @@ public class CommonCodeMaintService {
             PropertyHelper.copyProperties(request.getInspectionLevel(), sampleLevel);
             gSampleLevelsDAO.saveOrUpdate(sampleLevel);
             GSampleLevelsExt ext = new GSampleLevelsExt();
-            PropertyHelper.copyProperties(request.getInspectionLevel(), ext);
+            sampleLevel = gSampleLevelsDAO.getInspectionLevel(sampleLevel.getBusinessUnit(), sampleLevel.getInspectionLevel());
+            PropertyHelper.copyProperties(sampleLevel, ext);
             ext.setDateRevised(dateUtils.getCurrentDBDate());
             ext.setRevisedBy(userInfo.getLoginId());
             gSampleLevelsDAO.saveOrUpdate(ext);
@@ -4119,7 +4149,8 @@ public class CommonCodeMaintService {
             PropertyHelper.copyProperties(request.getSampleMethod(), samplePlan);
             gSamplePlanDAO.saveOrUpdate(samplePlan);
             GSamplePlansExt ext = new GSamplePlansExt();
-            PropertyHelper.copyProperties(request.getSampleMethod(), ext);
+            samplePlan = gSamplePlanDAO.getSamplePlan(samplePlan.getBusinessUnit(), samplePlan.getPlanCode());
+            PropertyHelper.copyProperties(samplePlan, ext);
             ext.setDateRevised(dateUtils.getCurrentDBDate());
             ext.setRevisedBy(userInfo.getLoginId());
             gSamplePlanDAO.saveOrUpdate(ext);
@@ -4131,6 +4162,135 @@ public class CommonCodeMaintService {
             response.setSampleMethod(responsePlan);
         }
 
+        return response;
+    }
+    
+    public GetInspToLotQtyListResponseDTO getInspToLotQtyList(GetInspToLotQtyListRequestDTO request){
+        GetInspToLotQtyListResponseDTO response = new GetInspToLotQtyListResponseDTO();
+        //List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<GSampleLettersDTO> sampleLettersList = new ArrayList<>();
+        List<GSampleLetters> letterList = gSampleLettersDAO.getGSampleLettersList(request.getBusinessUnit(), request.getInspectionLevel());
+        for(GSampleLetters temp : letterList){
+            GSampleLettersDTO mergedRecord = new GSampleLettersDTO();
+            copyProperties(temp, mergedRecord);
+            GSampleLettersExt ext = gSampleLettersDAO.getGSampleLettersExt(mergedRecord.getBusinessUnit(), mergedRecord.getgSampleLettersPk());
+            if(ext != null){
+                mergedRecord.setDateRevised(ext.getDateRevised());
+                mergedRecord.setRevisedBy(ext.getRevisedBy()); 
+            }
+            sampleLettersList.add(mergedRecord);
+        }
+        
+        response.setSampleLetterList(sampleLettersList);
+        return response;
+    }
+    
+    public GetInspToLotQtyListResponseDTO InspToLotQtySaveOrUpdate(InspToLotQtySaveOrUpdateRequestDTO request) throws SQLException{
+        GetInspToLotQtyListResponseDTO response = new GetInspToLotQtyListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GSampleLetters letter = gSampleLettersDAO.getGSampleLetters(businessUnitList, request.getSampleLetter().getInspectionLevel(), request.getSampleLetter().getCodeLetter());
+        if(request.isIsNew() && letter != null && !request.isUseHistory()){
+            //duplicate record already exists in history
+            response.setMessage("DUPLICATE_LOT_EXISTS_REACTIVATE");
+            return response;
+        } else if(request.isIsNew() && letter != null && request.isUseHistory()) {
+            //use history record ... which is the only option for using the same lot code
+            letter.setrStatus("A");
+            gSampleLettersDAO.saveOrUpdate(letter);
+            GSampleLettersExt extLetter = new GSampleLettersExt();
+            copyProperties(letter, extLetter);
+            extLetter.setDateRevised(dateUtils.getCurrentDBDate());
+            extLetter.setRevisedBy(userInfo.getLoginId());
+            gSampleLettersDAO.saveOrUpdate(extLetter);
+            
+            
+        } else {
+            //is new with no existing or updating/saveing ... has R Status so no hard delete is done
+            GSampleLetters letterRecord = new GSampleLetters();
+            copyProperties(request.getSampleLetter(), letterRecord);
+            gSampleLettersDAO.saveOrUpdate(letterRecord);
+            GSampleLettersExt extLetter = new GSampleLettersExt();
+            letterRecord = gSampleLettersDAO.getGSampleLetters(businessUnitList, letterRecord.getInspectionLevel(), letterRecord.getCodeLetter());
+            copyProperties(letterRecord, extLetter);
+            extLetter.setDateRevised(dateUtils.getCurrentDBDate());
+            extLetter.setRevisedBy(userInfo.getLoginId());
+            gSampleLettersDAO.saveOrUpdate(extLetter);
+        }
+        
+        if(StringUtils.isEmpty(response.getMessage())){
+            GetInspToLotQtyListRequestDTO requestResponse = new GetInspToLotQtyListRequestDTO();
+            requestResponse.setBusinessUnit(request.getBusinessUnit());
+            requestResponse.setInspectionLevel(request.getInspectionLevel());
+            response = getInspToLotQtyList(requestResponse);
+        }
+       return response;
+    }
+    
+    public GetSampleMethodToSampleSizeListResponseDTO getSampleMethodToSampleSizeList(GetSampleMethodToSampleSizeListRequestDTO request){
+        GetSampleMethodToSampleSizeListResponseDTO response = new GetSampleMethodToSampleSizeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<GAqlSampleDTO> aqlSampleList = new ArrayList<>();
+        List<GAqlSample> aqlList = gAqlSampleDAO.getAQLListByPlanCode(businessUnitList, request.getPlanCode());
+        for(GAqlSample temp : aqlList){
+            GAqlSampleDTO mergedRecord = new GAqlSampleDTO();
+            copyProperties(temp, mergedRecord);
+            GAqlSampleExt ext = gAqlSampleDAO.getAqlExt(mergedRecord.getBusinessUnit(), mergedRecord.getgAqlSamplePk());
+            if(ext != null){
+                mergedRecord.setDateRevised(ext.getDateRevised());
+                mergedRecord.setRevisedBy(ext.getRevisedBy()); 
+            }
+            aqlSampleList.add(mergedRecord);
+        }
+        
+        response.setAqlSampleList(aqlSampleList);
+        return response;
+    }
+    
+    public GetSampleMethodToSampleSizeListResponseDTO sampleMethodToSampleSizeSaveOrUpdate(SampleMethodToSampleSizeSaveOrUpdateRequestDTO request) throws SQLException{
+        GetSampleMethodToSampleSizeListResponseDTO response = new GetSampleMethodToSampleSizeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GAqlSample sample = gAqlSampleDAO.getAqlSample(businessUnitList, request.getAqlSample().getAql(), request.getAqlSample().getSampleCode());
+        if(request.isIsNew() && sample != null && !request.isUseHistory()){
+            //duplicate record already exists in history
+            response.setMessage("DUPLICATE_AQL_LOT_REACTIVATE");
+            return response;
+        } else if(request.isIsNew() && sample != null && request.isUseHistory()) {
+            //use history record ... which is the only option for using the same lot code
+            sample.setrStatus("A");
+            gAqlSampleDAO.saveOrUpdate(sample);
+            GAqlSampleExt extLetter = new GAqlSampleExt();
+            copyProperties(sample, extLetter);
+            extLetter.setDateRevised(dateUtils.getCurrentDBDate());
+            extLetter.setRevisedBy(userInfo.getLoginId());
+            gAqlSampleDAO.saveOrUpdate(extLetter);
+            
+            
+        } else {
+            //is new with no existing or updating/saveing ... has R Status so no hard delete is done
+            GAqlSample aqlRecord = new GAqlSample();
+            copyProperties(request.getAqlSample(), aqlRecord);
+            gAqlSampleDAO.saveOrUpdate(aqlRecord);
+            GAqlSampleExt extLetter = new GAqlSampleExt();
+            aqlRecord = gAqlSampleDAO.getAqlSample(businessUnitList, aqlRecord.getAql(), aqlRecord.getSampleCode());
+            copyProperties(aqlRecord, extLetter);
+            extLetter.setDateRevised(dateUtils.getCurrentDBDate());
+            extLetter.setRevisedBy(userInfo.getLoginId());
+            gAqlSampleDAO.saveOrUpdate(extLetter);
+        }
+        
+        if(StringUtils.isEmpty(response.getMessage())){
+            GetSampleMethodToSampleSizeListRequestDTO requestResponse = new GetSampleMethodToSampleSizeListRequestDTO();
+            requestResponse.setBusinessUnit(request.getBusinessUnit());
+            requestResponse.setPlanCode(request.getPlanCode());
+            response = getSampleMethodToSampleSizeList(requestResponse);
+        }
+       return response;
+    }
+    
+    public GetGAutoLevelListResponseDTO getGAutoLevelsList() {
+        GetGAutoLevelListResponseDTO response = new GetGAutoLevelListResponseDTO();
+        List<GAutoLevel> gAutoLevelList = gAutoLevelDAO.getAutoLevelsList(userInfo.getBusinessUnit());
+        response.setgAutoLevelList(gAutoLevelList);
         return response;
     }
 }

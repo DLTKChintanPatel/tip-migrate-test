@@ -103,16 +103,19 @@ import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomerTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
+import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.CustomerTypeService;
 import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.LookupService;
+import com.tiptech.tipqaweb.controller.codemaintenance.CommonCodeMaintController;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -146,6 +149,9 @@ public class LookupController {
     
     @Autowired
     private CustomerTypeService customerTypeService;
+    
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintenanceService;
     
     @RequestMapping(value = "find/binLocationList", method = RequestMethod.PUT)
     public @ResponseBody FindFormBinLocationResponseDTO findBinLocations(@RequestBody BinLocationDTO req) {
@@ -983,5 +989,18 @@ public class LookupController {
             response.setMessage(e.getMessage());
         }
         return response;
-    }    
+    }   
+    
+    @RequestMapping(value = "/getAutoLevelsList", method = RequestMethod.PUT)
+    public GetGAutoLevelListResponseDTO getGAutoLevelsList() {
+        GetGAutoLevelListResponseDTO response = null;
+        try {
+            response = commonCodeMaintenanceService.getGAutoLevelsList();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetGAutoLevelListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

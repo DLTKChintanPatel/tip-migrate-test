@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.RiCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
+import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
@@ -25,8 +26,12 @@ import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticleTransact;
+import com.tiptech.tipqadatamodel.domain.RiFirstRcptHist;
+import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
+import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
+import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
@@ -51,6 +56,8 @@ import com.tiptech.tipqadatamodel.dto.RiFaiTransactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiTransactResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultDTO;
+import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiPartGrpToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPgrpToComCritDTO;
 import com.tiptech.tipqadatamodel.dto.RiUpdateDefaultCritRequestDTO;
@@ -63,6 +70,13 @@ import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiFirstReceiptHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMasterMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMasterSaveUpdateDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponse;
@@ -159,6 +173,9 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     @Autowired
     private CriteriaDAO criteriaDAO;
+    
+    @Autowired
+    private RiMasterDAO riMasterDAO;
     
     
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
@@ -582,7 +599,15 @@ public class ReceivingInspectionCodeMaintenanceService {
     public RiGetDefaultCritResponseDTO updateDefaultCriteria(RiUpdateDefaultCritRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
         RiGetDefaultCritResponseDTO response = new RiGetDefaultCritResponseDTO();
         RiCriteria riCriteria = req.getCritRecord();
-                     
+        if("".equals(req.getParentBu())){
+            req.setParentBu(req.getBusinessUnit());
+        }
+        
+        //save old record as inactive
+        RiCriteria oldCriteria = riCriteriaDAO.getRiCriteria(riCriteria.getCritSn(), req.getParentBu());
+        oldCriteria.setRStatus("I");
+        riCriteriaDAO.saveOrUpdate(oldCriteria);
+        
         if(!isNull(riCriteria.getIsInstTextRevised()) && riCriteria.getIsInstTextRevised().equals("T")){
             long instMtsn = memoService.saveMemoHtml("RI", riCriteria.getBusinessUnit(), riCriteria.getInstText(), riCriteria.getInstMtsn());
             riCriteria.setInstMtsn(instMtsn);
@@ -591,9 +616,10 @@ public class ReceivingInspectionCodeMaintenanceService {
         riCriteria.setCritDate(dateUtils.getCurrentDBDate());
         riCriteria.setWhoModified(userInfo.getLoginId());
         riCriteria.setCritRev(riCriteria.getCritRev() + 1);
+        riCriteria.setRiCriteriaPk(0);
         
-        riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
-        
+        //riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
+        riCriteriaDAO.saveOrUpdate(riCriteria);
         riCriteria.setIsInstTextRevised("F");      
         
         return response;
@@ -926,6 +952,285 @@ public class ReceivingInspectionCodeMaintenanceService {
             response = getRiPartGrpToCommonCritRelList(requestResponse);
         }
        return response;
+    }
+    
+    public RiMasterQueryResultDTO getRiMasterQueryResult(RiMasterQueryRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
+        RiMasterQueryResultDTO response = new RiMasterQueryResultDTO();
+        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<RiMasterQueryResultRecordDTO> resultList =  riMasterDAO.getRiMasterQueryResultList(businessUnitList, req.getBusinessUnit(), req.getPartNumber(), req.getPartRev(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPartFamily(), req.getPartCriticalityCode(), req.getDateOfFirstReceipt(), req.getCurrentLevel(), req.getPreviousLevel(), 
+                                                            req.getChangeDirection(), req.getRevisedBy(), req.getChangeSource(), req.getReasonChangedSampling(), req.getCurrentLevelRevision(), req.getDateRevised(), req.getLotsSkipped(), req.getQualificationLots(), req.getSkipLots(), req.getReasonChangedSkipLot(), req.getQualifyingLotsReq(), req.getOverrideNumberOfDays(), req.getDateLastInspected(), req.getDateLastSkipped(), req.getDisContSampl(), req.getRecordUsedInSampling(), req.getRecordUsedInFirstRcptChk(), req.getRecordUsedInSkipLotChk());
+        response.setRiMasterRelationList(resultList);
+        return response;
+    }
+    
+    public RiSampleLevelListResponseDTO getRiSampleLevelList(RiSampleLevelListRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
+        RiSampleLevelListResponseDTO response = new RiSampleLevelListResponseDTO();
+        List<RiSampLevel> resultList =  riMasterDAO.getRiSampleLevelListForRiMaster(req.getRiMasterPk(), req.getBusinessUnit());
+        response.setRiSmapleLevelList(resultList);
+        return response;
+    }
+    
+    public RiFirstReceiptHistoryListResponseDTO getRiFirstReceiptHistoryList(RiFirstRcptSkipLotListRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
+        RiFirstReceiptHistoryListResponseDTO response = new RiFirstReceiptHistoryListResponseDTO();
+        List<RiFirstRcptHist> resultList =  riMasterDAO.getRiFirstRcptHistList(req.getPartNumber(), req.getPartRevision(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getBusinessUnit());
+        response.setRiFirstRcptHistList(resultList);
+        return response;
+    }
+    
+    public RiSkipLotHistoryListResponseDTO getRiSkipLotHistoryList(RiFirstRcptSkipLotListRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
+        RiSkipLotHistoryListResponseDTO response = new RiSkipLotHistoryListResponseDTO();
+        List<RiSkipLotHist> resultList =  riMasterDAO.getRiSkipLotHistList(req.getPartNumber(), req.getPartRevision(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getBusinessUnit());
+        response.setRiSkipLotHistList(resultList);
+        return response;
+    }
+    
+    public RiMasterSaveUpdateDeleteRequestDTO saveUpdateDeleteRiMaster(RiMasterSaveUpdateDeleteRequestDTO request) throws Exception {
+        RiSetup riSetup = riCriteriaDAO.getRiSetup( request.getBusinessUnit() );
+        RiMaster requestData = request.getRiMaster();
+        RiMaster riMaster = null;
+        long riMasterPk = 0;
+        if(request.isIsDeleting()){
+          riMaster = riMasterDAO.getRiMasterRecord(requestData.getPartNumber(), requestData.getSupplier(), requestData.getPartRevision(), requestData.getSiteCode(), requestData.getManufacturer(), requestData.getPartFamily(), requestData.getBusinessUnit());
+            riMaster.setRStatus("I");
+            riMasterDAO.saveUpdateDeleteRiMaster(riMaster, null, null,false);
+        }
+        else if(request.isIsUpdating() || request.isIsReactivating()){
+            riMaster = riMasterDAO.getRiMasterRecord(requestData.getPartNumber(), requestData.getSupplier(), requestData.getPartRevision(), requestData.getSiteCode(), requestData.getManufacturer(), requestData.getPartFamily(), requestData.getBusinessUnit());
+            if(!isNull(riMaster)){
+                riMasterPk = riMaster.getRiMasterPk();
+                if(request.isIsReactivating()){
+                    requestData.setRStatus("A");
+                }
+                this.initializeOrUpdateRiMaster(request, riMaster, riSetup);
+            }
+            else{
+                request.setMessage("RI_MASTER_NOT_FOUND");
+                request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return request;
+            }
+        }
+        else if(request.isIsCreating()){
+            RiMaster riMasterTemp =  new RiMaster();
+            org.springframework.beans.BeanUtils.copyProperties(requestData, riMasterTemp);
+            this.initializeOrUpdateRiMaster(request, riMasterTemp, riSetup);
+            riMaster = riMasterDAO.getRiMasterRecord(riMasterTemp.getPartNumber(), riMasterTemp.getSupplier(), riMasterTemp.getPartRevision(), riMasterTemp.getSiteCode(), riMasterTemp.getManufacturer(), riMasterTemp.getPartFamily(), riMasterTemp.getBusinessUnit());
+            if(!isNull(riMaster)){
+                if(riMaster.getRStatus().equals("A")){
+                    request.setMessage("ACTIVE_RI_MASTER_EXIST");
+                    request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return request;
+                }
+                else{
+                    request.setMessage("DEACTIVE_RI_MASTER_EXIST");
+                    request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    request.setRiMaster(riMaster);
+                    return request;
+                }
+            }
+            riMaster = new RiMaster();
+        }
+        
+        if(riMaster != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting()){
+            // TODO: Validate the data based on requirements
+            String[] excluded = {"riMasterPk", "lastSkipDate", "lastInspection", "firstDate", "changeDate","skipDateMod","frstRcptDateMod"};
+            org.springframework.beans.BeanUtils.copyProperties(requestData, riMaster, excluded);
+            riMaster.setLastSkipDate(requestData.getLastSkipDate());
+            riMaster.setLastInspection(requestData.getLastInspection());
+            riMaster.setFirstDate(requestData.getFirstDate());
+            riMaster.setChangeDate(requestData.getChangeDate());
+            riMaster.setSkipDateMod(requestData.getSkipDateMod());
+            riMaster.setFrstRcptDateMod(requestData.getFrstRcptDateMod());
+
+            if ( request.isIsCreating() ) {
+                // perform validations
+//                String message = validateRiCriteria( riCriteria, true, request.getUserAcceptedWarnings() );
+//                if ( StringUtils.isNotEmpty( message ) ) {
+//                    request.setMessage( message );
+//                    return request;
+//                }
+            }
+
+            if(riMasterPk != 0){
+                riMaster.setRiMasterPk(riMasterPk);
+            }
+            RiFirstRcptHist maxRevFirstRecpt = null; 
+            RiSkipLotHist maxRevSkipLot = null;
+    //            riMaster.setCritDate(dateUtils.getCurrentDBDate());
+    //            riCriteria.setWhoModified(userInfo.getLoginId());
+            if(request.isIsCreating()){
+                if(!isNull(requestData.getIsFirstReceiptModified()) && requestData.getIsFirstReceiptModified()){
+                    maxRevFirstRecpt = riMasterDAO.getMaxRevRiFirstRcptHist(riMaster.getPartNumber(), riMaster.getPartRevision(), riMaster.getSupplier(), riMaster.getManufacturer(), riMaster.getBusinessUnit(), riMaster.getSiteCode());
+                    if(isNull(maxRevFirstRecpt)){
+                        maxRevFirstRecpt = new RiFirstRcptHist();
+                        maxRevFirstRecpt.setRiFirstRcptHistPk(0);
+                    }
+                    this.updateFirstRcptData(maxRevFirstRecpt, riMaster);
+                }
+                if(!isNull(requestData.getIsSkipLotModified()) && riMaster.getIsSkipLotModified()){
+                    maxRevSkipLot = riMasterDAO.getMaxRevRiSkipLotHist(riMaster.getPartNumber(), riMaster.getPartRevision(), riMaster.getSupplier(), riMaster.getManufacturer(), riMaster.getBusinessUnit(), riMaster.getSiteCode());
+                    if(isNull(maxRevSkipLot)){
+                        maxRevSkipLot = new RiSkipLotHist();
+                        maxRevSkipLot.setRiSkipLotHistPk(0);
+                    }
+                    this.updateSkipLotData(maxRevSkipLot, riMaster);
+                }
+                riMasterDAO.saveUpdateDeleteRiMaster(riMaster, maxRevFirstRecpt, maxRevSkipLot, true);
+            }
+            else if(request.isIsUpdating()){
+                if(!isNull(requestData.getIsFirstReceiptModified()) && requestData.getIsFirstReceiptModified()){
+                    maxRevFirstRecpt = riMasterDAO.getMaxRevRiFirstRcptHist(riMaster.getPartNumber(), riMaster.getPartRevision(), riMaster.getSupplier(), riMaster.getManufacturer(), riMaster.getBusinessUnit(), riMaster.getSiteCode());
+                    if(isNull(maxRevFirstRecpt)){                        
+                        maxRevFirstRecpt = new RiFirstRcptHist();
+                        maxRevFirstRecpt.setRiFirstRcptHistPk(0);
+                    }
+                    this.updateFirstRcptData(maxRevFirstRecpt, riMaster);
+                }
+                if(!isNull(requestData.getIsSkipLotModified()) && riMaster.getIsSkipLotModified()){
+                    maxRevSkipLot = riMasterDAO.getMaxRevRiSkipLotHist(riMaster.getPartNumber(), riMaster.getPartRevision(), riMaster.getSupplier(), riMaster.getManufacturer(), riMaster.getBusinessUnit(), riMaster.getSiteCode());
+                    if(isNull(maxRevSkipLot)){
+                        maxRevSkipLot = new RiSkipLotHist();
+                        maxRevSkipLot.setRiSkipLotHistPk(0);
+                    }
+                    this.updateSkipLotData(maxRevSkipLot, riMaster);
+                }
+                riMasterDAO.saveUpdateDeleteRiMaster(riMaster, maxRevFirstRecpt, maxRevSkipLot, false);
+            }
+            riMaster.setIsFirstReceiptModified(false);
+            riMaster.setIsSkipLotModified(false);
+            request.setRiMaster(riMaster);
+        }
+        return request;   
+    }
+    
+    private void updateSkipLotData(RiSkipLotHist maxRevSkipLot, RiMaster recordToBeSaved) throws SQLException{
+        if(maxRevSkipLot.getRiSkipLotHistPk() > 0){
+            maxRevSkipLot.setRevision(maxRevSkipLot.getRevision() + 1);
+        }
+        else{
+            maxRevSkipLot.setRevision(1);
+        }
+        maxRevSkipLot.setUseAsSkipLot(recordToBeSaved.getUseAsSkipLot());
+        maxRevSkipLot.setLotsSkipped(recordToBeSaved.getLotsSkipped());
+        maxRevSkipLot.setSkipFrequency(recordToBeSaved.getSkipFrequency());
+        maxRevSkipLot.setQualLotsReq(recordToBeSaved.getQualLotsReq());
+        maxRevSkipLot.setQualLotsCompl(recordToBeSaved.getQualLotsCompl());
+        maxRevSkipLot.setLastSkipDate(recordToBeSaved.getLastSkipDate());
+        maxRevSkipLot.setLastSkipSn(recordToBeSaved.getLastSkipSn());
+        maxRevSkipLot.setLastInspection(recordToBeSaved.getLastInspection());
+        maxRevSkipLot.setAllowSkipLotTmpl(recordToBeSaved.getAllowSkipLotTmpl());
+        maxRevSkipLot.setSkipChngReason(recordToBeSaved.getSkipChngReason());
+        maxRevSkipLot.setSiteCode(recordToBeSaved.getSiteCode());
+        maxRevSkipLot.setPartNumber(recordToBeSaved.getPartNumber());
+        maxRevSkipLot.setPartRevision(recordToBeSaved.getPartRevision());
+        maxRevSkipLot.setSupplier(recordToBeSaved.getSupplier());
+        maxRevSkipLot.setManufacturer(recordToBeSaved.getManufacturer());
+        maxRevSkipLot.setBusinessUnit(recordToBeSaved.getBusinessUnit());
+        maxRevSkipLot.setWhoModified(userInfo.getLoginId());
+        maxRevSkipLot.setDateModified(dateUtils.getCurrentDBDate());
+        recordToBeSaved.setSkipRev(maxRevSkipLot.getRevision());
+        recordToBeSaved.setSkipDateMod(dateUtils.getCurrentDBDate());
+        recordToBeSaved.setSkipWhoMod(userInfo.getLoginId());
+    }
+    
+    private void updateFirstRcptData(RiFirstRcptHist maxRevRcptData, RiMaster recordToBeSaved) throws SQLException{
+        if(maxRevRcptData.getRiFirstRcptHistPk() > 0){
+            maxRevRcptData.setRevision(maxRevRcptData.getRevision() + 1);
+        }
+        else{
+            maxRevRcptData.setRevision(1);
+        }
+        maxRevRcptData.setPartNumber(recordToBeSaved.getPartNumber());
+        maxRevRcptData.setPartRevision(recordToBeSaved.getPartRevision());
+        maxRevRcptData.setSupplier(recordToBeSaved.getSupplier());
+        maxRevRcptData.setManufacturer(recordToBeSaved.getManufacturer());
+        maxRevRcptData.setBusinessUnit(recordToBeSaved.getBusinessUnit());
+        maxRevRcptData.setWhoModified(userInfo.getLoginId());
+        maxRevRcptData.setDateModified(dateUtils.getCurrentDBDate());
+        maxRevRcptData.setSiteCode(recordToBeSaved.getSiteCode());
+        maxRevRcptData.setUseAsFirstRcpt(recordToBeSaved.getUseAsFirstRcpt());
+        maxRevRcptData.setFirstDate(recordToBeSaved.getFirstDate());
+        maxRevRcptData.setForceFOnNextR(recordToBeSaved.getForceFOnNextR());
+        maxRevRcptData.setSiteCode(recordToBeSaved.getSiteCode());
+        recordToBeSaved.setFrstRcptRev(maxRevRcptData.getRevision());
+        recordToBeSaved.setFrstRcptDateMod(dateUtils.getCurrentDBDate());
+        recordToBeSaved.setFrstRcptWhoMod(userInfo.getLoginId());
+    }
+    
+    private void initializeOrUpdateRiMaster(RiMasterSaveUpdateDeleteRequestDTO request, RiMaster riMaster, RiSetup riSetup) {
+        if (request.isIsCreating()) {
+            String dfltKeyValue = isNullorEmpty(riSetup.getDfltKeyRelVal()) ? "N/A": riSetup.getDfltKeyRelVal();
+            if (isNullorEmpty(riMaster.getPartNumber())) {
+                riMaster.setPartNumber(dfltKeyValue);
+            }
+            if (isNullorEmpty(riMaster.getSupplier())) {
+                riMaster.setSupplier(dfltKeyValue);
+            }
+            if (isNullorEmpty(riMaster.getManufacturer())) {
+                riMaster.setManufacturer(dfltKeyValue);
+            }
+            if (isNullorEmpty(riMaster.getPartFamily())) {
+                riMaster.setPartFamily(dfltKeyValue);
+            }
+        }
+    }
+    
+    public RiMasterMassUpdateRequestDTO massUpdateRiMaster(RiMasterMassUpdateRequestDTO request) throws Exception { 
+        RiMasterMassUpdateRequestDTO response =  new RiMasterMassUpdateRequestDTO();
+        List<RiMaster> responseList = new ArrayList();
+        List<RiMaster> requestDataList = request.getRiMasterRecordList();
+        RiMaster massUpdateData = request.getMassUpdateParams();
+        for(RiMaster riMasterRecord: requestDataList){
+			boolean isSkipLotParamsModified = false;
+            if(!isNullorEmpty(massUpdateData.getUseAsSkipLot())){
+                riMasterRecord.setUseAsSkipLot(massUpdateData.getUseAsSkipLot());
+				isSkipLotParamsModified = true;
+            }
+            if(!isNullorEmpty(massUpdateData.getAllowSkipLotTmpl())){
+                riMasterRecord.setAllowSkipLotTmpl(massUpdateData.getAllowSkipLotTmpl());
+				isSkipLotParamsModified = true;
+            }
+            if(!isNull(massUpdateData.getSkipFrequency())){
+                riMasterRecord.setSkipFrequency(massUpdateData.getSkipFrequency());
+				isSkipLotParamsModified = true;
+            }
+            if(!isNull(massUpdateData.getQualLotsReq())){
+                riMasterRecord.setQualLotsReq(massUpdateData.getQualLotsReq());
+				isSkipLotParamsModified = true;
+            }
+            if(!isNull(massUpdateData.getOverrideDays())){
+                riMasterRecord.setOverrideDays(massUpdateData.getOverrideDays());
+				isSkipLotParamsModified = true;
+            }
+            if(!isNull(massUpdateData.getLotsSkipped())){
+                riMasterRecord.setLotsSkipped(massUpdateData.getLotsSkipped());
+				isSkipLotParamsModified = true;
+            }
+            if(!isNull(massUpdateData.getQualLotsCompl())){
+                riMasterRecord.setQualLotsCompl(massUpdateData.getQualLotsCompl());
+				isSkipLotParamsModified = true;
+            }
+            if(!isNullorEmpty(massUpdateData.getSkipChngReason())){
+                riMasterRecord.setSkipChngReason(massUpdateData.getSkipChngReason());
+				isSkipLotParamsModified = true;
+            }
+            if(isSkipLotParamsModified){
+				RiSkipLotHist maxRevSkipLot = null;
+				maxRevSkipLot = riMasterDAO.getMaxRevRiSkipLotHist(riMasterRecord.getPartNumber(), riMasterRecord.getPartRevision(), riMasterRecord.getSupplier(), riMasterRecord.getManufacturer(), riMasterRecord.getBusinessUnit(), riMasterRecord.getSiteCode());
+				if(isNull(maxRevSkipLot)){
+					maxRevSkipLot = new RiSkipLotHist();
+					maxRevSkipLot.setRiSkipLotHistPk(0);
+				}
+				this.updateSkipLotData(maxRevSkipLot, riMasterRecord);
+				riMasterDAO.saveUpdateDeleteRiMaster(riMasterRecord, null, maxRevSkipLot, false);
+			}
+            
+            riMasterRecord.setIsFirstReceiptModified(false);
+            riMasterRecord.setIsSkipLotModified(false);
+            responseList.add(riMasterRecord);
+        }
+        response.setRiMasterRecordList(responseList);
+        return response;
+        
     }
         
 }
