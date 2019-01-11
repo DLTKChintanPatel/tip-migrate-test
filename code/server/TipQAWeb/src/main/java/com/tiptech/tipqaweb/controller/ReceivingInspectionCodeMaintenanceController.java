@@ -17,14 +17,14 @@ import com.tiptech.tipqadatamodel.dto.RiFaiResultDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiTransactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiTransactResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.RiCriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponseListDTO;
@@ -71,13 +71,13 @@ public class ReceivingInspectionCodeMaintenanceController {
     }
     
     @RequestMapping(value = "/ri/getCommonCritDetailDropDownInfo", method = RequestMethod.PUT)
-    public @ResponseBody RiCriteriaDetailDropDownInfoResponseDTO getRiCritDetailDropDownInfo(){
-        RiCriteriaDetailDropDownInfoResponseDTO response = null;
+    public @ResponseBody CriteriaDetailDropDownInfoResponseDTO getRiCritDetailDropDownInfo(){
+        CriteriaDetailDropDownInfoResponseDTO response = null;
         try {
             response = riCodeMaintenanceService.getRiCritDetailDropDownInfo();
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new RiCriteriaDetailDropDownInfoResponseDTO();
+            response = new CriteriaDetailDropDownInfoResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -245,7 +245,7 @@ public class ReceivingInspectionCodeMaintenanceController {
     }
     
     @RequestMapping(value = "/ri/getDefaultCriteria", method = RequestMethod.PUT)
-    public @ResponseBody RiGetDefaultCritResponseDTO getDefaultCriteria(@RequestBody RiGetDefaultCritRequestDTO aRequest) {
+    public @ResponseBody RiGetDefaultCritResponseDTO getDefaultCriteria(@RequestBody GetDefaultCritRequestDTO aRequest) {
         RiGetDefaultCritResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {

@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
@@ -117,10 +118,14 @@ import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
 import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
+import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
@@ -155,6 +160,7 @@ import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.io.IOException;
 import java.security.InvalidParameterException;
+import java.sql.SQLException;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -4023,5 +4029,45 @@ public class InspectionService {
     public void deleteIpCommonCriteria(IpCommonCriteriaBaseRequestDTO request) throws Exception{
         IpCommCrit iprecord = inspectionDAO.getIpCommonCriteriaByCritCode(request.getCritCode(), request.getBusinessUnit());
         inspectionDAO.deleteIpCommonCriteria(iprecord);
+    }
+    
+    public IpGetDefaultCritResponseDTO getDefaultCriteria(GetDefaultCritRequestDTO req) {
+        IpGetDefaultCritResponseDTO response = new IpGetDefaultCritResponseDTO();
+        if("".equals(req.getParentBu())){
+            req.setParentBu(req.getBusinessUnit());
+        }
+        response.setCriteria(inspectionDAO.getIpCriteria(req.getCritSn(), req.getParentBu()));
+        return response;
+    }
+    
+    public CriteriaDetailDropDownInfoResponseDTO getIpCritDetailDropDownInfo(){
+        CriteriaDetailDropDownInfoResponseDTO response = new CriteriaDetailDropDownInfoResponseDTO();
+        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        response.setClassCodeList(gClassCodeDAO.getClassCodeList(businessUnitList));
+        response.setDefectLocationList(defectLocationDAO.getDefectLocations("IP", businessUnitList));
+        response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(userInfo.getBusinessUnit(),"",""));
+        response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), "IP"));
+        response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "IP","T", businessUnitList));
+        return response;
+    }
+    
+    public IpGetDefaultCritResponseDTO updateDefaultCriteria(IpUpdateDefaultCritRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
+        IpGetDefaultCritResponseDTO response = new IpGetDefaultCritResponseDTO();
+        IpCriteria ipCriteria = req.getCritRecord();
+                     
+        if(!isNull(ipCriteria.getIsInstTextRevised()) && ipCriteria.getIsInstTextRevised().equals("T")){
+            long instMtsn = memoService.saveMemoHtml("IP", ipCriteria.getBusinessUnit(), ipCriteria.getInstText(), ipCriteria.getInstMtsn());
+            ipCriteria.setInstMtsn(instMtsn);
+        }
+        
+        ipCriteria.setCritDate(dateUtils.getCurrentDBDate());
+        ipCriteria.setWhoModified(userInfo.getLoginId());
+        ipCriteria.setCritRev(ipCriteria.getCritRev() + 1);
+       
+        inspectionDAO.saveIpCriteria(ipCriteria);
+        
+        ipCriteria.setIsInstTextRevised("F");      
+        
+        return response;
     }
 }
