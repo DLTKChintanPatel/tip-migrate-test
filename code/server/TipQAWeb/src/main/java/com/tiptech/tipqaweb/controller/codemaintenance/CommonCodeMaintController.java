@@ -1,4 +1,4 @@
-// LINT_TAG 3F71D312267EA15897B06BDCE398BC6A5CA21A9F7A39569CBAD4693B43CC9FAA
+// LINT_TAG 75ACB05B3362FD26AB8F0E140A9E073E6A02CB168CA9DF922B15ECD6FE191C5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -155,6 +155,10 @@ import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SampleMethodListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordRequestDTO;
@@ -199,6 +203,10 @@ import com.tiptech.tipqaservices.dto.ClauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
@@ -2957,4 +2965,67 @@ public class CommonCodeMaintController {
         return response;
     }
     
+    @RequestMapping(value = "/cm/getCostWorkTypeList", method = RequestMethod.PUT)
+    public CostWorkTypeListResponseDTO getCostWorkTypeList(@RequestBody CostWorkTypeListRequestDTO request) {
+        CostWorkTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getCostWorkTypeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CostWorkTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveCostWorkType", method = RequestMethod.PUT)
+    public CostWorkTypeUpdateResponseDTO updateSaveCostWorkType(@RequestBody CostWorkTypeUpdateRequestDTO request) {
+        CostWorkTypeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveCostWorkType(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CostWorkTypeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getSampleMethodList", method = RequestMethod.PUT)
+    public SampleMethodListResponseDTO getSampleMethodList(@RequestBody SampleMethodListRequestDTO request) {
+        SampleMethodListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getSampleMethodList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SampleMethodListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveSampleMethod", method = RequestMethod.PUT)
+    public SampleMethodUpdateResponseDTO updateSaveSampleMethod(@RequestBody SampleMethodUpdateRequestDTO request) {
+        SampleMethodUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveSampleMethod(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SampleMethodUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG BC912C983031B4A7A15327C58E4AA52903CAD3C25919D3F8B71393CA7703CA27
+// LINT_TAG 3A88391EF29715C4E19C21457F30427F09AB5C817B1269FFD4BD9638161D904
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,12 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiClauseToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCommodityToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
@@ -19,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.RiFaiTransactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiTransactResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiPartGrpToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
@@ -367,6 +373,72 @@ public class ReceivingInspectionCodeMaintenanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetRiClauseToCommonCritListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getRiCommodityToCommonCritRelList", method = RequestMethod.PUT)
+    public @ResponseBody GetRiCommodityToCommonCritListResponseDTO getRiCommodityToCommonCritRelList(@RequestBody GetRiCommodityToCommonCritListRequestDTO request) {
+        GetRiCommodityToCommonCritListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riCodeMaintenanceService.getRiCommodityToCommonCritRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRiCommodityToCommonCritListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/riCommodityToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
+    public @ResponseBody GetRiCommodityToCommonCritListResponseDTO riCommodityToCommonCritSaveOrUpdate(@RequestBody RiCommodityToCritSaveOrUpdateRequestDTO request) {
+        GetRiCommodityToCommonCritListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riCodeMaintenanceService.riCommodityToCommonCritSaveOrUpdate(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRiCommodityToCommonCritListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getRiPartGrpToCommonCritRelList", method = RequestMethod.PUT)
+    public @ResponseBody GetRiPartGrpToCommonCritListResponseDTO getRiPartGrpToCommonCritRelList(@RequestBody GetRiPartGrpToCommonCritListRequestDTO request) {
+        GetRiPartGrpToCommonCritListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riCodeMaintenanceService.getRiPartGrpToCommonCritRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRiPartGrpToCommonCritListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/riPartGrpToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
+    public @ResponseBody GetRiPartGrpToCommonCritListResponseDTO riPartGrpToCommonCritSaveOrUpdate(@RequestBody RiPartGrpToCritSaveOrUpdateRequestDTO request) {
+        GetRiPartGrpToCommonCritListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riCodeMaintenanceService.riPartGrpToCommonCritSaveOrUpdate(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRiPartGrpToCommonCritListResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   

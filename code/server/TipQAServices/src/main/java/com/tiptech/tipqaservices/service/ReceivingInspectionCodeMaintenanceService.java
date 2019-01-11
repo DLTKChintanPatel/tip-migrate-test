@@ -1,4 +1,4 @@
-// LINT_TAG 4C2385ACC641A66705D3F0FA9FE614B709F3206119D76920B847B95353B8454B
+// LINT_TAG 57CD08D7697D1A6EA4513995B83B6D47082AEC7EA4D0E86F9CDDC01B16DFD5F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,17 +21,25 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
+import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticleTransact;
+import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiClauseToCommonCrit;
 import com.tiptech.tipqadatamodel.dto.RiClauseToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCommodityToCommonDTO;
+import com.tiptech.tipqadatamodel.dto.RiCommodityToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiCommonCritUsageResponse;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListRequestDTO;
@@ -43,6 +51,8 @@ import com.tiptech.tipqadatamodel.dto.RiFaiTransactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiTransactResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiPartGrpToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiPgrpToComCritDTO;
 import com.tiptech.tipqadatamodel.dto.RiUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -826,6 +836,94 @@ public class ReceivingInspectionCodeMaintenanceService {
             requestResponse.setBusinessUnit(request.getBusinessUnit());
             requestResponse.setClauseCode(request.getClauseCode());
             response = getRiClauseToCommonCritRelList(requestResponse);
+        }
+       return response;
+    }
+    
+    public GetRiCommodityToCommonCritListResponseDTO getRiCommodityToCommonCritRelList(GetRiCommodityToCommonCritListRequestDTO request){
+        GetRiCommodityToCommonCritListResponseDTO response = new GetRiCommodityToCommonCritListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<RiCommodityToCommonDTO> commodityToCommonCritList = new ArrayList<>();
+        List<RiCommToCrit> critList = criteriaDAO.getRiCommodityToCritList(request.getCommRefNum(), businessUnitList);
+        for(RiCommToCrit temp : critList){
+            RiCommodityToCommonDTO mergedRecord = new RiCommodityToCommonDTO();
+            copyProperties(temp, mergedRecord);
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
+            mergedRecord.setCritDesc(comCrit.getCritDesc());
+            mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+            commodityToCommonCritList.add(mergedRecord);
+        }
+        
+        response.setRiCommodityToCommList(commodityToCommonCritList);
+        return response;
+    }
+    
+    public GetRiCommodityToCommonCritListResponseDTO riCommodityToCommonCritSaveOrUpdate(RiCommodityToCritSaveOrUpdateRequestDTO request) throws SQLException{
+        GetRiCommodityToCommonCritListResponseDTO response = new GetRiCommodityToCommonCritListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        for (int i = 0; i < request.getRiCommodityToCommList().size(); i++) {
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, request.getRiCommodityToCommList().get(i).getCritCode());
+            if (!isNull(comCrit)) {
+                RiCommToCrit critRelRecord = new RiCommToCrit();
+                copyProperties(request.getRiCommodityToCommList().get(i), critRelRecord);
+                if (request.getRiCommodityToCommList().get(i).isIsDeleting()) {
+                    criteriaDAO.deleteObject(critRelRecord);
+                } else {
+                    criteriaDAO.saveOrUpdate(critRelRecord);
+                }
+            } else {
+                response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+            }
+        }
+        if(StringUtils.isEmpty(response.getMessage())){
+            GetRiCommodityToCommonCritListRequestDTO requestResponse = new GetRiCommodityToCommonCritListRequestDTO();
+            requestResponse.setBusinessUnit(request.getBusinessUnit());
+            requestResponse.setCommRefNum(request.getCommRefNum());
+            response = getRiCommodityToCommonCritRelList(requestResponse);
+        }
+       return response;
+    }
+    
+    public GetRiPartGrpToCommonCritListResponseDTO getRiPartGrpToCommonCritRelList(GetRiPartGrpToCommonCritListRequestDTO request){
+        GetRiPartGrpToCommonCritListResponseDTO response = new GetRiPartGrpToCommonCritListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<RiPgrpToComCritDTO> pgrpToCommonCritList = new ArrayList<>();
+        List<RiPgrpToCrit> critList = criteriaDAO.getRiPartGroupToCritList(request.getPartGroup(), businessUnitList);
+        for(RiPgrpToCrit temp : critList){
+            RiPgrpToComCritDTO mergedRecord = new RiPgrpToComCritDTO();
+            copyProperties(temp, mergedRecord);
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
+            mergedRecord.setCritDesc(comCrit.getCritDesc());
+            mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+            pgrpToCommonCritList.add(mergedRecord);
+        }
+        
+        response.setPartGrpToCommCritList(pgrpToCommonCritList);
+        return response;
+    }
+    
+    public GetRiPartGrpToCommonCritListResponseDTO riPartGrpToCommonCritSaveOrUpdate(RiPartGrpToCritSaveOrUpdateRequestDTO request) throws SQLException{
+        GetRiPartGrpToCommonCritListResponseDTO response = new GetRiPartGrpToCommonCritListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        for (int i = 0; i < request.getPartGrpToCommCritList().size(); i++) {
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, request.getPartGrpToCommCritList().get(i).getCritCode());
+            if (!isNull(comCrit)) {
+                RiPgrpToCrit critRelRecord = new RiPgrpToCrit();
+                copyProperties(request.getPartGrpToCommCritList().get(i), critRelRecord);
+                if (request.getPartGrpToCommCritList().get(i).isIsDeleting()) {
+                    criteriaDAO.deleteObject(critRelRecord);
+                } else {
+                    criteriaDAO.saveOrUpdate(critRelRecord);
+                }
+            } else {
+                response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+            }
+        }
+        if(StringUtils.isEmpty(response.getMessage())){
+            GetRiPartGrpToCommonCritListRequestDTO requestResponse = new GetRiPartGrpToCommonCritListRequestDTO();
+            requestResponse.setBusinessUnit(request.getBusinessUnit());
+            requestResponse.setPartGroup(request.getPartGroup());
+            response = getRiPartGrpToCommonCritRelList(requestResponse);
         }
        return response;
     }

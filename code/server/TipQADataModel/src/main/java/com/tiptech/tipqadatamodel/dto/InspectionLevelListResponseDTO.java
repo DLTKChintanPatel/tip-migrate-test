@@ -1,4 +1,4 @@
-// LINT_TAG 4D3085FB73371A111B1CB5E6616148C89048003BBD4B04B0C37CD8D51CE676BD
+// LINT_TAG 7B63232B8C3B3F05A460D0F9D47F6E9C4540F1759DC25AF6FDF885347549A438
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.GSampleLevels;
 import java.util.List;
 
 /**
@@ -14,13 +13,14 @@ import java.util.List;
  * @author rs
  */
 public class InspectionLevelListResponseDTO extends BaseDTO{
-    private List<GSampleLevels> inspectionLevelList;
+    private List<GSampleLevelsDTO> inspectionLevelList;
 
-    public List<GSampleLevels> getInspectionLevelList() {
+    public List<GSampleLevelsDTO> getInspectionLevelList() {
         return inspectionLevelList;
     }
 
-    public void setInspectionLevelList(List<GSampleLevels> inspectionLevelList) {
+    public void setInspectionLevelList(List<GSampleLevelsDTO> inspectionLevelList) {
         this.inspectionLevelList = inspectionLevelList;
     }
+
 }

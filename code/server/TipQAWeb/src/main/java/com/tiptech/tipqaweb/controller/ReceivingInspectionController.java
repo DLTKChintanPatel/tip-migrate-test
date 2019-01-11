@@ -180,7 +180,22 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-
+    
+    @RequestMapping(value = "ri/createRiIdentRecord", method = RequestMethod.PUT)
+    public RIIdentificationRecordDTO createRiIdentificationRecord(@RequestBody RIIdentificationRecordDTO req) {
+        RIIdentificationRecordDTO response = null;
+        try {
+            if(req != null) {
+                response = receivingInspectionService.createRiIdentificationRecord(req);
+            }
+        } catch (Throwable e) {
+            response = new RIIdentificationRecordDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "ri/updateRiIdentRecord", method = RequestMethod.PUT)
     public RIIdentificationRecordDTO updateRiIdentificationRecord(@RequestBody RIIdentificationRecordDTO req) {
         RIIdentificationRecordDTO response = null;

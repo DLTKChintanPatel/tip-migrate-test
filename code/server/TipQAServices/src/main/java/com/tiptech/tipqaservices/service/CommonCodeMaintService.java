@@ -1,4 +1,4 @@
-// LINT_TAG F815AE78C8BACF18B49A978E26A68F946A95B8C4F4793212DC33617E9EFD62AD
+// LINT_TAG 901D728DD13449A4C24EAE3243FB4F666015C916E66C8A63DF707225F1C8C7A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
@@ -34,6 +35,7 @@ import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
+import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
@@ -84,6 +86,7 @@ import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRe
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
+import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
@@ -121,6 +124,9 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatusHist;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GSampleLevels;
+import com.tiptech.tipqadatamodel.domain.GSampleLevelsExt;
+import com.tiptech.tipqadatamodel.domain.GSamplePlans;
+import com.tiptech.tipqadatamodel.domain.GSamplePlansExt;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
@@ -240,6 +246,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GSampleLevelsDTO;
+import com.tiptech.tipqadatamodel.dto.GSamplePlansDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
@@ -311,6 +319,10 @@ import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SampleMethodListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordRequestDTO;
@@ -361,6 +373,10 @@ import com.tiptech.tipqaservices.dto.ClauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
@@ -679,6 +695,12 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GSampleLevelsDAO gSampleLevelsDAO;
+    
+    @Autowired
+    private ChCostWorkTypeDAO chCostWorkTypeDAO;
+    
+    @Autowired
+    private GSamplePlanDAO gSamplePlanDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -3991,21 +4013,124 @@ public class CommonCodeMaintService {
     
     public InspectionLevelListResponseDTO getInspectionLevelList(InspectionLevelListRequestDTO request) throws Exception {
         InspectionLevelListResponseDTO response = new InspectionLevelListResponseDTO();
-        response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(request.getBusinessUnit(), request.getInspectionLevel(), request.getInspLevelName()));
+        List<GSampleLevels> sampleLevels = gSampleLevelsDAO.getInspectionLevelList(request.getBusinessUnit(), request.getInspectionLevel(), request.getInspLevelName());
+        List<GSampleLevelsDTO> sampleLevelDTO = new ArrayList<>();
+        for(GSampleLevels tempLevel : sampleLevels){
+            GSampleLevelsDTO tempDTO = new GSampleLevelsDTO();
+            PropertyHelper.copyProperties(tempLevel, tempDTO);
+            GSampleLevelsExt ext = gSampleLevelsDAO.getInspectionLevelExt(tempDTO.getGSampleLevelsPk(), tempDTO.getBusinessUnit());
+            if(ext != null){
+                tempDTO.setDateRevised(ext.getDateRevised());
+                tempDTO.setRevisedBy(ext.getRevisedBy());
+            }
+            sampleLevelDTO.add(tempDTO);
+        }
+        response.setInspectionLevelList(sampleLevelDTO);
         return response;
     }
 
     public InspectionLevelUpdateResponseDTO updateSaveInspectionLevel(InspectionLevelUpdateRequestDTO request) throws Exception {
         InspectionLevelUpdateResponseDTO response = new InspectionLevelUpdateResponseDTO();
-        GSampleLevels sample = gSampleLevelsDAO.getInspectionLevel(request.getInspectionLevel().getInspectionLevel(), request.getInspectionLevel().getInspLevelName());
+        GSampleLevels sample = gSampleLevelsDAO.getInspectionLevel(request.getInspectionLevel().getBusinessUnit(), request.getInspectionLevel().getInspectionLevel());
         if (sample != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_INSPECTION_LEVEL");
+        } else if (request.isIsDeleting()){
+            GSampleLevels sampleLevel = new GSampleLevels();
+            PropertyHelper.copyProperties(request.getInspectionLevel(), sampleLevel);
+            GSampleLevelsExt ext = gSampleLevelsDAO.getInspectionLevelExt(sampleLevel.getGSampleLevelsPk(), sampleLevel.getBusinessUnit());
+            gSampleLevelsDAO.deleteObject(sampleLevel);
+            if(ext != null){
+                gSampleLevelsDAO.deleteObject(ext);
+            }
         } else {
-            gSampleLevelsDAO.saveOrUpdate(request.getInspectionLevel());
-            response.setInspectionLevel(gSampleLevelsDAO.getInspectionLevel(request.getInspectionLevel().getInspLevelName(), request.getInspectionLevel().getBusinessUnit()));
+            GSampleLevels sampleLevel = new GSampleLevels();
+            PropertyHelper.copyProperties(request.getInspectionLevel(), sampleLevel);
+            gSampleLevelsDAO.saveOrUpdate(sampleLevel);
+            GSampleLevelsExt ext = new GSampleLevelsExt();
+            PropertyHelper.copyProperties(request.getInspectionLevel(), ext);
+            ext.setDateRevised(dateUtils.getCurrentDBDate());
+            ext.setRevisedBy(userInfo.getLoginId());
+            gSampleLevelsDAO.saveOrUpdate(ext);
+            
+            GSampleLevelsDTO responseLevels = new GSampleLevelsDTO();
+            PropertyHelper.copyProperties(sampleLevel, responseLevels);
+            responseLevels.setDateRevised(ext.getDateRevised());
+            responseLevels.setRevisedBy(ext.getRevisedBy());
+            response.setInspectionLevel(responseLevels);
         }
 
         return response;
     }
     
+    public CostWorkTypeListResponseDTO getCostWorkTypeList(CostWorkTypeListRequestDTO request) {
+        CostWorkTypeListResponseDTO response = new CostWorkTypeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setCostWorkTypeList(chCostWorkTypeDAO.getCostWorkTypeList(request.getCostWorkType(), businessUnits, request.getrStatus()));
+        return response;
+    }
+
+    public CostWorkTypeUpdateResponseDTO updateSaveCostWorkType(CostWorkTypeUpdateRequestDTO request) throws Exception {
+        CostWorkTypeUpdateResponseDTO response = new CostWorkTypeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ChCostWorkType costWorkType = chCostWorkTypeDAO.getCostWorkType(request.getCostWorkType().getCostWorkType(), businessUnits);
+        if (costWorkType != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_CRITERIA_STATUS");
+        } else {
+            chCostWorkTypeDAO.saveOrUpdate(request.getCostWorkType());
+            response.setCostWorkType(chCostWorkTypeDAO.getCostWorkType(request.getCostWorkType().getCostWorkType(), businessUnits));
+        }
+        return response;
+    }
+    
+    public SampleMethodListResponseDTO getSampleMethodList(SampleMethodListRequestDTO request) throws Exception {
+        SampleMethodListResponseDTO response = new SampleMethodListResponseDTO();
+        List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(), request.getPlanOrder());
+        List<GSamplePlansDTO> samplePlanDTO = new ArrayList<>();
+        for(GSamplePlans tempLevel : samplePlans){
+            GSamplePlansDTO tempDTO = new GSamplePlansDTO();
+            PropertyHelper.copyProperties(tempLevel, tempDTO);
+            GSamplePlansExt ext = gSamplePlanDAO.getSamplePlanExt(tempDTO.getGSamplePlansPk(), tempDTO.getBusinessUnit());
+            if(ext != null){
+                tempDTO.setDateRevised(ext.getDateRevised());
+                tempDTO.setRevisedBy(ext.getRevisedBy());
+            }           
+            samplePlanDTO.add(tempDTO);
+        }
+        response.setSampleMethodList(samplePlanDTO);
+        return response;
+    }
+    
+    public SampleMethodUpdateResponseDTO updateSaveSampleMethod(SampleMethodUpdateRequestDTO request) throws Exception {
+        SampleMethodUpdateResponseDTO response = new SampleMethodUpdateResponseDTO();
+        GSamplePlans sample = gSamplePlanDAO.getSamplePlan(request.getSampleMethod().getBusinessUnit(), request.getSampleMethod().getPlanCode());
+        if (sample != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_SAMPLE_METHOD");
+        } else if (request.isIsDeleting()){
+            GSamplePlans samplePlan = new GSamplePlans();
+            PropertyHelper.copyProperties(request.getSampleMethod(), samplePlan);
+            GSamplePlansExt ext = gSamplePlanDAO.getSamplePlanExt(samplePlan.getGSamplePlansPk(), samplePlan.getBusinessUnit());
+            gSamplePlanDAO.deleteObject(samplePlan);
+            if(ext != null){
+                gSamplePlanDAO.deleteObject(ext);
+            }
+            
+        } else {
+            GSamplePlans samplePlan = new GSamplePlans();
+            PropertyHelper.copyProperties(request.getSampleMethod(), samplePlan);
+            gSamplePlanDAO.saveOrUpdate(samplePlan);
+            GSamplePlansExt ext = new GSamplePlansExt();
+            PropertyHelper.copyProperties(request.getSampleMethod(), ext);
+            ext.setDateRevised(dateUtils.getCurrentDBDate());
+            ext.setRevisedBy(userInfo.getLoginId());
+            gSamplePlanDAO.saveOrUpdate(ext);
+            
+            GSamplePlansDTO responsePlan = new GSamplePlansDTO();
+            PropertyHelper.copyProperties(samplePlan, responsePlan);
+            responsePlan.setDateRevised(ext.getDateRevised());
+            responsePlan.setRevisedBy(ext.getRevisedBy());
+            response.setSampleMethod(responsePlan);
+        }
+
+        return response;
+    }
 }

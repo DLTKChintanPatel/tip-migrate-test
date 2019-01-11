@@ -17,12 +17,12 @@
           </key-property>
         </composite-id>
         <property name="issuingAgencyCode" type="string">
-          <column length="40" name="DATE_REVISED" not-null="false">
+          <column length="40" name="ISSUING_AGENCY_CODE" not-null="false">
             <comment>Issuing Agency Code</comment>
           </column>
         </property>
         <property name="enterpriseIdentifier" type="string">
-            <column length="40" name="REVISED_BY" not-null="false">
+            <column length="40" name="ENTERPRISE_IDENTIFIER" not-null="false">
               <comment>enterprise Identifier</comment>
             </column>
         </property>
