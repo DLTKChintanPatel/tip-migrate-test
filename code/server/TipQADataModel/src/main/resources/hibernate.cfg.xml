@@ -460,5 +460,6 @@
    <mapping resource="com/tiptech/tipqadatamodel/domain/DmSubscriptionRelation.hbm.xml"/>
    <mapping resource="com/tiptech/tipqadatamodel/domain/DmMemoText.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmMemoHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/DmProcessReport.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
