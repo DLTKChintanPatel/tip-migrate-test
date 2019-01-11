@@ -4054,6 +4054,15 @@ public class InspectionService {
     public IpGetDefaultCritResponseDTO updateDefaultCriteria(IpUpdateDefaultCritRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
         IpGetDefaultCritResponseDTO response = new IpGetDefaultCritResponseDTO();
         IpCriteria ipCriteria = req.getCritRecord();
+        
+        if("".equals(req.getParentBu())){
+            req.setParentBu(req.getBusinessUnit());
+        }
+        IpCriteria oldCriteria = inspectionDAO.getIpCriteria(ipCriteria.getCritSn(), req.getParentBu());
+        IpCriteriaHist histRecord = new IpCriteriaHist();
+        BeanUtils.copyProperties( oldCriteria, histRecord );
+        inspectionDAO.saveOrUpdate(histRecord);
+        
                      
         if(!isNull(ipCriteria.getIsInstTextRevised()) && ipCriteria.getIsInstTextRevised().equals("T")){
             long instMtsn = memoService.saveMemoHtml("IP", ipCriteria.getBusinessUnit(), ipCriteria.getInstText(), ipCriteria.getInstMtsn());
