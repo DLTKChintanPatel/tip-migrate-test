@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLetterDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingCaStatusDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingCaTypeDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
@@ -2321,5 +2322,27 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
         
         return response;
+    }
+    
+    public List<Correct> getCaEscList(CaListEscalationRequestDTO request, List<String> caTypeList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Correct.class);
+        if (!StringHelper.isNullorEmpty(request.getCaType())) {
+            cr.add(Restrictions.eq("caType", request.getCaType()));
+        } else {
+            cr.add(Restrictions.in("caType", caTypeList));
+        }
+        if (!StringHelper.isNullorEmpty(request.getCanumber())) {
+            cr.add(Restrictions.eq("canumber", request.getCanumber()));
+        }
+        if (request.getSelectedNcStatus().size() > 0) {
+            cr.add(Restrictions.in("caStatus", request.getSelectedNcStatus()));
+        }
+        if (!isNull(request.getNextEscDate())) {
+            cr.add(Restrictions.eq("nextEscDate", request.getNextEscDate()));
+        }
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        List<Correct> caRecord = cr.list();
+        return caRecord;
     }
 }

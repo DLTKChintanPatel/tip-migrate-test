@@ -67,6 +67,7 @@ import com.tiptech.tipqadatamodel.dto.CaFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -91,6 +92,7 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
+import com.tiptech.tipqadatamodel.dto.CorrectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
@@ -112,6 +114,7 @@ import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
@@ -2303,6 +2306,35 @@ public class CorrectiveActionService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GCaCode> caCodes = correctiveActionDAO.getCorrectiveActionCodeList(request.getCorrectCode(), request.getCorrectLongDesc(), request.getNcTrace(), request.getCaTrace(), request.getChTrace(), request.getAppliesToFracas(), request.getAppliesToSpr(), request.getRStatus(), businessUnitList);
         response.setCaCodeList(caCodes);
+        return response;
+    }
+    
+    public CorrectListResponseDTO getCaListForEsca(CaListEscalationRequestDTO request) {
+        CorrectListResponseDTO response = new CorrectListResponseDTO();
+        List<String> caTypeList = new ArrayList<>();
+        if (isNull(request.getCaType())) {
+            CaTypesResponseDTO caType = new CaTypesResponseDTO();
+            caType.setCaTypes(caTypeDAO.getCaTypeListForBU(request.getBusinessUnit()));
+            for (int i = 0; i < caType.getCaTypes().size(); i++) {
+                caTypeList.add(caType.getCaTypes().get(i).getType());
+            }
+        }
+
+        List<Correct> getCaListForEsca = correctiveActionDAO.getCaEscList(request, caTypeList);
+        response.setCaList(getCaListForEsca);
+
+        return response;
+    }
+    
+    public CorrectListResponseDTO saveCaEscalationData(SaveCaEscalationDataRequestDTO request) throws Exception {
+        CorrectListResponseDTO response = new CorrectListResponseDTO();
+        CaListEscalationRequestDTO req = new CaListEscalationRequestDTO();
+
+            boolean isSuccess = correctiveActionDAO.updateCaRecord(request.getCorrect());
+            if(isSuccess){
+                PropertyHelper.copyProperties(request, req);
+                response = getCaListForEsca(req);
+            }
         return response;
     }
 }
