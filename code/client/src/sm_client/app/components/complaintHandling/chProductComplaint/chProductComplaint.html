@@ -43,22 +43,64 @@
                 <label>{{vm.vari[0].DATE_REVISED}}</label><input type="text" class="form-control" ng-model="vm.chLineItem.ndate" readonly>
             </div> -->
         </div>
-        <tipadminuidrawer ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsCHDrawer" elements-array="vm.CHDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <!-- <tipadminuidrawer ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsCHDrawer" elements-array="vm.CHDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
+        <tipadminuidrawer sortable-obptions="vm.sortableOptionsCHDrawer" elements-array="vm.CHDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
-            <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}"  ng-repeat="element in vm.generalView">
+            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"   ng-repeat="element in vm.generalView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView" >
-            <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-hide="vm.isChNonTraceable">
-               <tipgrid gridcontainer="vm.serialAssignGridContainer" gridconfig="vm.serialAssignGridConfig" results="vm.serialAssignGridData"></tipgrid>
+        <div class="row">
+            <div class="col-md-2" ng-if="!vm.isChNonTraceable">
+                <tipgrid gridcontainer="vm.serialAssignGridContainer" gridconfig="vm.serialAssignGridConfig" results="vm.serialAssignGridData"></tipgrid>
             </div>
-            <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}"  ng-repeat="element in vm.standardView">
-                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div ng-class="{'col-md-12' : vm.isChNonTraceable, 'col-md-10' : !vm.isChNonTraceable}">
+                <div>
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li id="productTab" role="presentation" class="tablinks active" onclick="openTab(event, 'product')">
+                            <a id="snAssign" ng-attr-title="{{vm.vari[0].PRODUCT}}" class="inner_tab wrap-lablel " aria-controls="">
+                                {{vm.vari[0].PRODUCT}}
+                            </a>
+                        </li>
+                        <li id="complaintTab" role="presentation" class="tablinks" onclick="openTab(event, 'complaint')">
+                            <a id="snReassign" ng-attr-title="{{vm.vari[0].COMPLAINT}}" class="inner_tab wrap-lablel " aria-controls="">
+                                {{vm.vari[0].COMPLAINT}}
+                            </a>
+                        </li>
+                    </ul>
+                    <div id="product" class="tabcontent" style="display: block;">
+                        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsProductInfoView" ng-model="vm.productInfoView">
+                            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"   ng-repeat="element in vm.productInfoView">
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsProductCommentView" ng-model="vm.productCommentView">
+                            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"   ng-repeat="element in vm.productCommentView">
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                    </div>
+                    <div id="complaint" class="tabcontent" style="display: none;">
+                        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsComplaintView" ng-model="vm.complaintView" >
+                            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"   ng-repeat="element in vm.complaintView">
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsProblemDescriptionView" ng-model="vm.problemDescriptionView">
+                            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"   ng-repeat="element in vm.problemDescriptionView">
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div style="clear: both;"></div>
         </div>
+
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin"></div>
         <div class="fixed-footer-button" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin">
             <div class="div-display-inline">
