@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.RiFaiTransactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiTransactResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultDTO;
 import com.tiptech.tipqadatamodel.dto.RiPartGrpToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -31,6 +32,13 @@ import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiFirstReceiptHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMasterMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMasterSaveUpdateDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponseListDTO;
@@ -38,6 +46,7 @@ import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionCodeMaintenanceService;
+import com.tiptech.tipqaservices.service.RiMasterQueryRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -439,6 +448,103 @@ public class ReceivingInspectionCodeMaintenanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetRiPartGrpToCommonCritListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+     @RequestMapping(value = "/ri/riMasterRelationQuery", method = RequestMethod.PUT)
+    public @ResponseBody RiMasterQueryResultDTO riMasterRelationQuery(@RequestBody RiMasterQueryRequestDTO aRequest) {
+        RiMasterQueryResultDTO response = null;
+        try {
+//            if (aRequest != null && aRequest.validate()) {
+                response = riCodeMaintenanceService.getRiMasterQueryResult(aRequest);
+//            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RiMasterQueryResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ri/getRiSampleLevelListForRiMaster", method = RequestMethod.PUT)
+    public @ResponseBody RiSampleLevelListResponseDTO getRiSampleLevelListForRiMaster(@RequestBody RiSampleLevelListRequestDTO aRequest) {
+        RiSampleLevelListResponseDTO response = null;
+        try {
+//            if (aRequest != null && aRequest.validate()) {
+                response = riCodeMaintenanceService.getRiSampleLevelList(aRequest);
+//            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RiSampleLevelListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    
+    @RequestMapping(value = "/ri/getRiFirstReceiptHistoryList", method = RequestMethod.PUT)
+    public @ResponseBody RiFirstReceiptHistoryListResponseDTO getRiFirstReceiptHistoryList(@RequestBody RiFirstRcptSkipLotListRequestDTO aRequest) {
+        RiFirstReceiptHistoryListResponseDTO response = null;
+        try {
+//            if (aRequest != null && aRequest.validate()) {
+                response = riCodeMaintenanceService.getRiFirstReceiptHistoryList(aRequest);
+//            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RiFirstReceiptHistoryListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ri/getRiSkipLotHistoryList", method = RequestMethod.PUT)
+    public @ResponseBody RiSkipLotHistoryListResponseDTO getRiSkipLotHistoryList(@RequestBody RiFirstRcptSkipLotListRequestDTO aRequest) {
+        RiSkipLotHistoryListResponseDTO response = null;
+        try {
+//            if (aRequest != null && aRequest.validate()) {
+                response = riCodeMaintenanceService.getRiSkipLotHistoryList(aRequest);
+//            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RiSkipLotHistoryListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ri/saveUpdateDeleteRiMasterRecord", method = RequestMethod.PUT)
+    public @ResponseBody RiMasterSaveUpdateDeleteRequestDTO getRiSkipLotHistoryList(@RequestBody RiMasterSaveUpdateDeleteRequestDTO aRequest) {
+        RiMasterSaveUpdateDeleteRequestDTO response = null;
+        try {
+//            if (aRequest != null && aRequest.validate()) {
+                response = riCodeMaintenanceService.saveUpdateDeleteRiMaster(aRequest);
+//            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RiMasterSaveUpdateDeleteRequestDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/riMasterMassUpdate", method = RequestMethod.PUT)
+    public @ResponseBody RiMasterMassUpdateRequestDTO riMasterMassUpdate(@RequestBody RiMasterMassUpdateRequestDTO request) {
+        RiMasterMassUpdateRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riCodeMaintenanceService.massUpdateRiMaster(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RiMasterMassUpdateRequestDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   
