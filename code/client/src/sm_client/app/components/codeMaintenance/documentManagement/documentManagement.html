@@ -62,26 +62,25 @@
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4 has-feedback">
             <label>{{ vm.vari[0].DM_NUMBER}}</label>
-            <input type="text" id="operationCode" ng-model="vm.domain.headerData.operationCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" id="operationCode" ng-model="vm.domain.selectedListRow.dmsn" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-4 col-sm-4">
             <label>{{ vm.vari[0].DM_REVISION}}</label>
-            <input type="number" ng-model="vm.domain.headerData.stepOrder" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
+            <input type="text" ng-model="vm.domain.selectedListRow.docRev" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
         </div>
         <div class="col-md-4 col-sm-4">
             <label>{{ vm.vari[0].STATUS}}</label>
-            <input type="number" ng-model="vm.domain.headerData.stepOrderSub" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
+            <input type="text" ng-model="vm.domain.selectedListRow.dmStatus" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
         </div>
-        
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4 has-feedback">
                 <label>{{ vm.vari[0].ASSIGNED_TO}}</label>
-                <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" ng-model="vm.domain.selectedListRow.whoResp" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         <div class="col-md-8 col-sm-8 has-feedback">
             <label>{{ vm.vari[0].TITLE}}</label>
-            <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true">
+            <input type="text" ng-model="vm.domain.selectedListRow.docTitle" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true">
         </div>
     </div>
     <br><br>

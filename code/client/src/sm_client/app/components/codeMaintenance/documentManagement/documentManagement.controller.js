@@ -1,4 +1,4 @@
-// LINT_TAG 2CBE6DE34527CBCB0569316E6808CF87A8D2B0846F3B809F8063F547115E0CB2
+// LINT_TAG 6682CDB14B8ED151F2FC5DB18EACECF4198A7B72380FBE2957AB93D24BA66FFF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -457,7 +457,7 @@ class documentManagementController extends ComponentController {
             this.domain.isNcUpdating = false;
             this.domain.isNcCreating = false;
             this.setRecord( this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope );
-            this.scope.$broadcast( 'NC_RECORD_CHANGED' );
+            this.scope.$broadcast( 'DM_RECORD_CHANGED' );
         } else {
             this.domain.clear();
             this.domain.isNcUpdating = false;
@@ -530,7 +530,7 @@ class documentManagementController extends ComponentController {
                     if ( !data.message || data.messageType === 'INFO' ) {
                         this.domain.setNcData( data.data );
                         this.setHeaderInfo( data.data.ncRecord, scope );
-                        this.ncscope.$broadcast( 'NC_RECORD_CHANGED' );
+                        this.ncscope.$broadcast( 'DM_RECORD_CHANGED' );
                     }
                 } );
         }

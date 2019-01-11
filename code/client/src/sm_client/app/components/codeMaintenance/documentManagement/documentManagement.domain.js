@@ -1,4 +1,4 @@
-// LINT_TAG 2974E415EEFAC335CD5FB9BE91F3858BB6AEFF496FCE02D89450FF82DDCEB3EA
+// LINT_TAG 9967B5BF29A98E68FB324E803A72179CA4C793CE8461EEF4D5CC939B92F30EC0
 'use strict';
 import $log from 'hlog';
 
@@ -159,6 +159,14 @@ class DocumentManagementDomain {
 
     setSelectedListRow(selectedListRow) {
         this.selectedListRow = selectedListRow;
+    }
+
+    setDmList(dmList) {
+        this.dmResults = dmList;
+    }
+
+    getDmList() {
+        return this.dmResults;
     }
 
     setNcList(dmList) {
