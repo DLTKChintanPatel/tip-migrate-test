@@ -7715,3 +7715,5 @@ CANNOT_DELETE_A_TIP_DEFAULT_SAMPLE_METHOD = Cannot delete a Tip Default Sample M
 DELETE_SELECTED_SAMPLE_METHOD_RECORD = Delete selected Sample Method record?
 PLEASE_ENTER_A_SAMPLE_METHOD_BEFORE_CONTINUING = Please enter a Sample Method before continuing.
 ENTER_REASON_FOR_REACTIVATION = Please enter a Reason for Reactivation before continuing.
+DUPLICATE_AQL_LOT_REACTIVATE = A Duplicate AQL and Lot Code exists, would you like to reactivate it?
+DUPLICATE_LOT_EXISTS_REACTIVATE = A Duplicate Lot Code exists, would you like to reactivate it?

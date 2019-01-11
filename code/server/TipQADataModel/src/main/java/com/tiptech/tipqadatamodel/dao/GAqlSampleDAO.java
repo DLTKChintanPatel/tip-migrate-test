@@ -1,4 +1,4 @@
-// LINT_TAG 7CFA9882AC16F21323DC7B1B4C1424E5BD000EFDCA28C3D5E9E223F0F79CE02D
+// LINT_TAG 39AE59F3205A2EEBD554968DB3923E18DDD1EA9A8FF4F5EE6E07A19E1A8652B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
+import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -31,12 +32,12 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Dhaivat
  */
 @Repository(value = "GAqlSampleDAO")
-public class GAqlSampleDAO {
+@Transactional
+public class GAqlSampleDAO extends BaseDAO{
 
     @Autowired
     private SessionFactory sessionFactory;
 
-    @Transactional
     public List<GAqlSample> getAQLListByPlanCode(List<String> businessUnitList, String planCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GAqlSample.class);
@@ -51,7 +52,6 @@ public class GAqlSampleDAO {
         return repsonse;
     }
     
-    @Transactional
     public GAqlSample getGAqlSample(String busUnit, BigDecimal aql, String planCode, String sampleCode, String planType) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -88,5 +88,25 @@ public class GAqlSampleDAO {
         }
     
         return list.get(0);
+    }
+    
+    public GAqlSampleExt getAqlExt(String businessUnitList, long gAqlSamplePk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GAqlSampleExt.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("gAqlSamplePk", gAqlSamplePk));
+        GAqlSampleExt repsonse = (GAqlSampleExt) ca.uniqueResult();
+        return repsonse;
+    }
+    
+       
+    public GAqlSample getAqlSample(List<String> businessUnitList, BigDecimal aql, String sampleCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GAqlSample.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("aql", aql));
+        ca.add(Restrictions.eq("sampleCode", sampleCode));
+        GAqlSample repsonse = (GAqlSample) ca.uniqueResult();
+        return repsonse;
     }
 }

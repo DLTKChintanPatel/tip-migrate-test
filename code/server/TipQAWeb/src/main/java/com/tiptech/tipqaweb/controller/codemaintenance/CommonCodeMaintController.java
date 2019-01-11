@@ -1,4 +1,4 @@
-// LINT_TAG 75ACB05B3362FD26AB8F0E140A9E073E6A02CB168CA9DF922B15ECD6FE191C5B
+// LINT_TAG FEF0D4D9CEE7427143847D1AB6931B115C6414F80A9A390E6CBA9FC306C0A9D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -85,6 +85,10 @@ import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetSampleMethodToSampleSizeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetSampleMethodToSampleSizeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
@@ -124,6 +128,7 @@ import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspToLotQtySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateRequestDTO;
@@ -157,6 +162,7 @@ import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SampleMethodToSampleSizeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeRequestDTO;
@@ -3026,6 +3032,72 @@ public class CommonCodeMaintController {
             response.setMessage(e.getMessage());
             return response;
         }
+        return response;
+    }
+    
+    @RequestMapping(value = "cm/getInspToLotQtyList", method = RequestMethod.PUT)
+    public @ResponseBody GetInspToLotQtyListResponseDTO getInspToLotQtyList(@RequestBody GetInspToLotQtyListRequestDTO request) {
+        GetInspToLotQtyListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getInspToLotQtyList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetInspToLotQtyListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "cm/InspToLotQtySaveOrUpdate", method = RequestMethod.PUT)
+    public @ResponseBody GetInspToLotQtyListResponseDTO InspToLotQtySaveOrUpdate(@RequestBody InspToLotQtySaveOrUpdateRequestDTO request) {
+        GetInspToLotQtyListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.InspToLotQtySaveOrUpdate(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetInspToLotQtyListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "cm/getSampleMethodToSampleSizeList", method = RequestMethod.PUT)
+    public @ResponseBody GetSampleMethodToSampleSizeListResponseDTO getSampleMethodToSampleSizeList(@RequestBody GetSampleMethodToSampleSizeListRequestDTO request) {
+        GetSampleMethodToSampleSizeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getSampleMethodToSampleSizeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetSampleMethodToSampleSizeListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "cm/sampleMethodToSampleSizeSaveOrUpdate", method = RequestMethod.PUT)
+    public @ResponseBody GetSampleMethodToSampleSizeListResponseDTO sampleMethodToSampleSizeSaveOrUpdate(@RequestBody SampleMethodToSampleSizeSaveOrUpdateRequestDTO request) {
+        GetSampleMethodToSampleSizeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.sampleMethodToSampleSizeSaveOrUpdate(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetSampleMethodToSampleSizeListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
         return response;
     }
 }

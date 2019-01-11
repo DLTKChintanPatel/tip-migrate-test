@@ -253,7 +253,7 @@ public class RiCriteriaDAO extends BaseDAO{
             throw e;
         }
     }
-    
+         
     public List<Object[]> getSpecCritUsageList(String critCode, long critSn, List<String> businessUnitList){
         List<Object[]> response = null;
         StringBuilder sql = new StringBuilder(2048);
