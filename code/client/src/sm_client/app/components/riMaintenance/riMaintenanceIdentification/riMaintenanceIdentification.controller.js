@@ -1,4 +1,4 @@
-// LINT_TAG CAA5E1F16EA65E25CC492DC6AC92335EEDC91A1204B68BE881135D9CA7364AE1
+// LINT_TAG 5BA3E48DDDB27D730D10BF989D1CE7AB5358AB3CA3AE25D1A3B33EB596AC40AD
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -38,7 +38,7 @@ import {
 
 import {openRISerialNumberModal} from '../../receivingInspection/receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import {openRITraceabilityModal} from '../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability.controller';
-class ReceivingInspectionIdentificationController extends RiMaintenanceController {
+class RiMaintenanceIdentificationController extends RiMaintenanceController {
     constructor(riMaintenanceIdentificationService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $location, $timeout, riMaintenanceService, messageDialogBoxService, riParametersDomain) {
         super("riMaintenanceIdentification", riMaintenanceIdentificationService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
@@ -82,6 +82,9 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
         $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
             this.initializeUILayout();
         });
+        $scope.$on('SAVE_CHANGES_SUCCESSFUL', () => {
+            this.initializeUILayout();
+        });
         this.initializeUILayout();
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
             this.initializeRiIdentificationFields();
@@ -90,25 +93,26 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("RIIdentificationParentId", displayAdminPane);
 
-        if(stateParams.createNewRecord && stateParams.createInspOrigin) {
-            this.actuallyCreateNewRecord(stateParams.createInspOrigin);
+        if($stateParams.createNewRecord && $stateParams.createInspOrigin) {
+            this.actuallyCreateNewRecord($stateParams.createInspOrigin);
         }
 
-        if(stateParams.focusId) {
-            setTimeout(() => { $(`#${stateParams.focusId}`).focus(); }, 500);
+        if($stateParams.focusId) {
+            setTimeout(() => { $(`#${$stateParams.focusId}`).focus(); }, 500);
         }
     }
 
     initializeRiIdentificationFields() {
-        this.loadRiComment();
+        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI);
         this.initializeUILayout();
-        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus == 'W';
+        this.enableDisableFields();
     }
 
     actuallyCreateNewRecord(createInspOrigin) {
         this.domain.modifiedRiIdentRec = {
             riRecord: {
                 inspOrigin: createInspOrigin,
+                inspStatus: 'W',
                 lotQty: 0,
                 qtyOpen: 0,
                 qtyAccepted: 0,
@@ -124,7 +128,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 unitOfMeasure: '',
                     // poUnitCode: 0, // No field found
                 timeSpent: 0,
-                srcTotalQtyRcvd: 'F',
+                srcFullyReceived: 'F',
                 auditCommentsMtsn: 0,
                 dateRec: null,
                 dateInsp: null,
@@ -133,24 +137,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 businessUnit: this.userData.businessUnit
             }
         };
-    }
-
-    loadRiComment() {
-        let memoTextReqDto = {
-            "moduleType": "RI",
-            "rStatus": "A",
-            "mtsn": this.domain.modifiedRiIdentRec.auditCommentsMtsn,
-            "businessUnit": this.userData.businessUnit
-        };
-        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            this.dataService.getMemoText(memoTextReqDto)
-                .then(data => {
-                    if (data.data && data.data.text !== null && data.data.text !== "") {
-                        this.domain.modifiedRiIdentRec.riRecord.riComment = data.data.text;
-                        this.domain.riCommentOld = data.data.text;
-                    }
-                });
-        }
+        this.recordNew = true;
     }
 
     initializeUILayout() {
@@ -176,7 +163,9 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
     }
 
     enableDisableFields() {
-        this.lookUpUIElementById.srcTotalQtyRcvd.isReadOnly = this.domain.modifiedRiIdentRec.riRecord.inspOrigin === 'S';
+        if(this.lookUpUIElementById) {
+            this.lookUpUIElementById.srcFullyReceived.isReadOnly = this.domain.modifiedRiIdentRec.riRecord ? this.domain.modifiedRiIdentRec.riRecord.inspOrigin !== 'S' : true;
+        }
     }
 
     activateTypeCodeSetup() {
@@ -467,7 +456,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "PART_NUMBER",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -523,8 +512,8 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "SUPPLIER",
                 "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": this.domain.riSetup.supplierValidate == 'V',
+                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isRequired": false, // this.domain.riSetup.supplierValidate == 'V',
                 "drawRedBorder": this.domain.drawRedBorderRiIdent['supplier'],
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
@@ -543,7 +532,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "SUPPLIER_NAME",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec",
@@ -561,8 +550,8 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "dropdown",
                 "displayLabelID": "SITE_CODE",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly || this.domain.riSetup.lockSiteCode == 'T',
-                "isRequired": this.domain.riSetup.supplierValidate == 'V' && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
+                "isReadOnly": this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockSiteCode == 'T',
+                "isRequired": false, // this.domain.riSetup.supplierValidate == 'V' && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
                 "drawRedBorder": this.domain.drawRedBorderRiIdent['siteCode'],
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
@@ -580,7 +569,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "PRIORITY",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -617,8 +606,8 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "PO_NUMBER",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly || this.domain.riSetup.lockPoFld == 'T',
-                "isRequired": this.domain.riSetup.poNumberValidate == 'V',
+                "isReadOnly": this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockPoFld == 'T',
+                "isRequired": false, // this.domain.riSetup.poNumberValidate == 'V',
                 "drawRedBorder": this.domain.drawRedBorderRiIdent['poNumber'],
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
@@ -635,8 +624,8 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "RELEASE_NUMBER",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly || this.domain.riSetup.lockPoFld == 'T',
-                "isRequired": this.domain.riSetup.poNumberValidate == 'V',
+                "isReadOnly": this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockPoFld == 'T',
+                "isRequired": false, // this.domain.riSetup.poNumberValidate == 'V',
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
@@ -671,8 +660,8 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "PO_LINE_NUMBER",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly || this.domain.riSetup.lockPoLineFld == 'T',
-                "isRequired": this.domain.riSetup.poNumberValidate == 'V',
+                "isReadOnly": this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockPoLineFld == 'T',
+                "isRequired": false, // this.domain.riSetup.poNumberValidate == 'V',
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
@@ -689,7 +678,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "RECEIVER_NUMBER",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.recordNew,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -707,7 +696,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "ENTERPRISE_IDENTIFIER",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -743,7 +732,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "RECEIPT_LINE",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -761,7 +750,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "WORK_ORDER",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -779,7 +768,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "number",
                 "displayLabelID": "LOT_QUANTITY",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -798,7 +787,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "number",
                 "displayLabelID": "QUANTITY_OPEN",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -817,7 +806,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "number",
                 "displayLabelID": "QUANTITY_ACCEPTED",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -836,7 +825,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "number",
                 "displayLabelID": "QUANTITY_RTV",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -855,7 +844,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "number",
                 "displayLabelID": "QUANTITY_NCR",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -874,7 +863,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "number",
                 "displayLabelID": "QUANTITY_SCRAPPED",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -893,7 +882,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "number",
                 "displayLabelID": "QUANTITY_DESTROYED_IN_TEST",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -912,7 +901,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "number",
                 "displayLabelID": "QUANTITY_STOCKED",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -927,15 +916,15 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "isValidationIconVisible": false
             },
             {
-                "id": "srcTotalQtyRcvd",
+                "id": "srcFullyReceived",
                 "elementType": "checkbox",
                 "displayLabelID": "TOTAL_RECEIPT_QUANTITY_HAS_BEEN_RECEIVED",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "srcTotalQtyRcvd",
+                "bindValue": "srcFullyReceived",
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -948,7 +937,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "UNIT_OF_MEASURE",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1022,8 +1011,8 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "searchableinput",
                 "displayLabelID": "PROJECT",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly || this.domain.riSetup.lockProjectFld == 'T',
-                "isRequired": this.domain.riSetup.projectValidate == 'V',
+                "isReadOnly": this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockProjectFld == 'T',
+                "isRequired": false, // this.domain.riSetup.projectValidate == 'V',
                 "drawRedBorder": this.domain.drawRedBorderRiIdent['wdsProject'],
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
@@ -1077,8 +1066,8 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "searchableinput",
                 "displayLabelID": "CONTRACT",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly || this.domain.riSetup.lockContractFld == 'T',
-                "isRequired": this.domain.riSetup.contractValidate == 'V',
+                "isReadOnly": this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockContractFld == 'T',
+                "isRequired": false, // this.domain.riSetup.contractValidate == 'V',
                 "drawRedBorder": this.domain.drawRedBorderRiIdent['contract'],
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
@@ -1168,7 +1157,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "checkbox",
                 "displayLabelID": "FROM_HOST",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1186,7 +1175,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "INSPECTED_BY",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1204,7 +1193,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "COUNTRY",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1222,7 +1211,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "COUNTRY_OF_MELT",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1258,7 +1247,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "date",
                 "displayLabelID": "DATE_INSPECTION_STARTED",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly || this.domain.riSetup.alwDtEntOnLot == 'F',
+                "isReadOnly": this.domain.isFieldsReadOnly, // || this.domain.riSetup.alwDtEntOnLot == 'F',
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1332,7 +1321,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "HOST_ORGANIZATION",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1368,7 +1357,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "HOST_ORDER_NUMBER",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1386,7 +1375,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "PART_REVISION",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly || this.domain.riSetup.allowModPartRev == 'F',
+                "isReadOnly": this.domain.isFieldsReadOnly, // || this.domain.riSetup.allowModPartRev == 'F',
                 "isRequired": false,
                 "drawRedBorder": this.domain.drawRedBorderRiIdent['partRevision'],
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1404,7 +1393,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "CURRENT_OPERATION",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1422,7 +1411,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "CURRENT_OPERATION_DESCRIPTION",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1441,7 +1430,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "displayLabelID": "FACTORY_CODE",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
-                "isRequired": this.domain.riSetup.factoryValidate == 'V',
+                "isRequired": false, // this.domain.riSetup.factoryValidate == 'V',
                 "drawRedBorder": this.domain.drawRedBorderRiIdent['factoryCode'],
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
@@ -1460,7 +1449,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "displayLabelID": "PROGRAM_CODE",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
-                "isRequired": this.domain.riSetup.programValidate == 'V',
+                "isRequired": false, // this.domain.riSetup.programValidate == 'V',
                 "drawRedBorder": this.domain.drawRedBorderRiIdent['programCode'],
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
@@ -1479,7 +1468,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "displayLabelID": "LOCATION_CODE",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
-                "isRequired": this.domain.riSetup.locationValidate == 'V',
+                "isRequired": false, // this.domain.riSetup.locationValidate == 'V',
                 "drawRedBorder": this.domain.drawRedBorderRiIdent['location'],
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
@@ -1536,7 +1525,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "ISSUING_AGENCY_CODE",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1572,7 +1561,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "number",
                 "displayLabelID": "TIME_SPENT",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1590,7 +1579,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "PO_CONTRACT_HEADER",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec",
@@ -1608,7 +1597,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "PO_CONTRACT_LINE_ITEM",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec",
@@ -1680,7 +1669,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "PO_PRIORITY_RATING",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec",
@@ -1699,7 +1688,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "displayLabelID": "MANUFACTURER",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
-                "isRequired": this.domain.riSetup.manufactrValidate == 'V',
+                "isRequired": false, // this.domain.riSetup.manufactrValidate == 'V',
                 "drawRedBorder": this.domain.drawRedBorderRiIdent['manufacturer'],
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
@@ -1790,7 +1779,7 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "CUSTOMER",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1810,8 +1799,8 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
                 "elementType": "input",
                 "displayLabelID": "PART_FAMILY",
                 "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": this.domain.riSetup.partFamilyValidate,
+                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isRequired": false, // this.domain.riSetup.partFamilyValidate,
                 "drawRedBorder": this.domain.drawRedBorderRiIdent['partFamily'],
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
@@ -1826,9 +1815,9 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
             {
                 "id": "riComment",
                 "elementType": "textarea",
-                "displayLabelID": "RI_SUMMARY",
+                "displayLabelID": "RI_COMMENTS",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "maxlength": '255',
@@ -2043,4 +2032,4 @@ class ReceivingInspectionIdentificationController extends RiMaintenanceControlle
     }
 }
 
-export default ReceivingInspectionIdentificationController;
+export default RiMaintenanceIdentificationController;

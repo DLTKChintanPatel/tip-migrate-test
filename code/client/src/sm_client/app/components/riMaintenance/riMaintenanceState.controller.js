@@ -1,4 +1,4 @@
-// LINT_TAG FABEA85D90BCDE47E25364FF63AD38EECE2CC8A204FD00BBDD309A99A5B66231
+// LINT_TAG EFAF21C4A9C6975D77F413AEA9B174DDB2B27245A38DF6DE35B3A31036AA3DC9
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller'
@@ -32,7 +32,7 @@ import {
 } from '../grid/grid.controller';
 
 
-class ReceivingInspectionStateController extends RiMaintenanceController {
+class RiMaintenanceStateController extends RiMaintenanceController {
     constructor(dataService, riMaintenanceDomain, riMaintenanceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
         super('riMaintenance', riMaintenanceService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
@@ -56,59 +56,59 @@ class ReceivingInspectionStateController extends RiMaintenanceController {
     prevRecord() {
         if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
 
-        if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1 && this.domain.currentRIIndex > 0) {
+        if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1 && this.domain.currentRIIndex > 0) {
             this.domain.currentRIIndex--;
-            this.setRecord(this.domain.currentReceivingInspectionGridResults[this.domain.currentRIIndex]);
+            this.setRecord(this.domain.currentRiMaintenanceGridResults[this.domain.currentRIIndex]);
         }
     }
 
     nextRecord() {
         if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
 
-        if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1 && this.domain.currentRIIndex < this.domain.currentReceivingInspectionGridResults.length - 1) {
+        if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1 && this.domain.currentRIIndex < this.domain.currentRiMaintenanceGridResults.length - 1) {
             this.domain.currentRIIndex++;
-            this.setRecord(this.domain.currentReceivingInspectionGridResults[this.domain.currentRIIndex]);
+            this.setRecord(this.domain.currentRiMaintenanceGridResults[this.domain.currentRIIndex]);
         }
     }
 
     firstRecord() {
         if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
 
-        if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1) {
+        if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1) {
             this.domain.currentRIIndex = 0;
-            this.setRecord(this.domain.currentReceivingInspectionGridResults[this.domain.currentRIIndex]);
+            this.setRecord(this.domain.currentRiMaintenanceGridResults[this.domain.currentRIIndex]);
         }
     }
 
     lastRecord() {
         if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
 
-        if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1) {
-            this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.length - 1;
-            this.setRecord(this.domain.currentReceivingInspectionGridResults[this.domain.currentRIIndex]);
+        if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1) {
+            this.domain.currentRIIndex = this.domain.currentRiMaintenanceGridResults.length - 1;
+            this.setRecord(this.domain.currentRiMaintenanceGridResults[this.domain.currentRIIndex]);
         }
     }
 
     setRecord(record) {
         this.domain.currentSelectedRI = record;
-        this.initializeRiIdentificationFields();
+        this.initializeRiRecord();
         //this.segmentScope.$broadcast('RI_MAINTENANCE_RECORD_CHANGED');
     }
 
     allowFirst(){
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentRiMaintenanceGridResults.length;
     }
     
     allowPrev(){
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentRiMaintenanceGridResults.length;
     }
     
     allowNext(){
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length-1 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentRiMaintenanceGridResults.length-1 && this.domain.currentRiMaintenanceGridResults.length;
     }
 
     allowLast() {
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length-1 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentRiMaintenanceGridResults.length-1 && this.domain.currentRiMaintenanceGridResults.length;
     }
 
     canSave() {
@@ -139,6 +139,7 @@ class ReceivingInspectionStateController extends RiMaintenanceController {
                 return;
             }
             if(params.riRecord.riComment !== this.domain.riCommentOld) {
+                console.log(`params.riRecord.riComment: ${params.riRecord.riComment}`);
                 params.riRecord.isTextRevised = 'T';
                 params.auditCommentsText = params.riRecord.riComment;
             } else {
@@ -150,13 +151,15 @@ class ReceivingInspectionStateController extends RiMaintenanceController {
             this.saveFunction = this.saveChanges;
             params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
             let promise;
-            if(params.risn) {
+            if(params.riRecord.risn) {
                 promise = this.riMaintenanceService.updateRiIdentificationRecord(params).then(data => {
                     if(data.message) {
                         this.handleSaveError(data);
                     } else {
                         this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                        this.domain.recordNew = false;
                         this.domain.clearIdentificationTab();
+                        this.state.$broadcast('SAVE_CHANGES_SUCCESSFUL');
                     }
                 });
             } else {
@@ -165,7 +168,9 @@ class ReceivingInspectionStateController extends RiMaintenanceController {
                         this.handleSaveError(data);
                     } else {
                         this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                        this.domain.recordNew = false;
                         this.domain.clearIdentificationTab();
+                        this.state.$broadcast('SAVE_CHANGES_SUCCESSFUL');
                     }
                 });
             }
@@ -179,25 +184,6 @@ class ReceivingInspectionStateController extends RiMaintenanceController {
             }
         });
         this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
-    }
-
-    initializeRiIdentificationFields() {
-        let params = {};
-        params.risn = this.domain.currentSelectedRI.risn;
-        params.businessUnit = this.userData.businessUnit;
-        this.riMaintenanceIdentificationService.getRIIdent(params).then(data => {
-            $log.info("getRIIdent results: ", data);
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element('#warningMessRiIdent').modal('show');
-            } else {
-                data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
-                this.domain.riIdentRec = data;
-                this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
-                this.scope.$broadcast('RI_MAINTENANCE_RECORD_CHANGED');
-            }
-        });
-        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus == 'W';
     }
 
     focusIdentificationField(id) {
@@ -903,4 +889,4 @@ class ReceivingInspectionStateController extends RiMaintenanceController {
 
 }
 
-export default ReceivingInspectionStateController;
+export default RiMaintenanceStateController;

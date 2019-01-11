@@ -1,4 +1,4 @@
-// LINT_TAG AC59BD4C90806F77CEA4C4DB3BC6246AFE437DBA5B40FB92DFB0B695008E3C27
+// LINT_TAG F20585CEA16542D131F16052D3F57C235985455D3E814CFE66F0CB364F089609
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -159,12 +159,14 @@ class RiMaintenanceController extends ComponentController {
     }
 
     createRecord() {
-        this.createInspOrigin = 'R';
-        angular.element('#createRiModal').modal('show');
+        if(!this.domain.isIdentificationTabEdited) {
+            this.createInspOrigin = 'R';
+            angular.element('#createRiModal').modal('show');
+        }
     }
 
     doCreateRecord() {
-        this.$state.$go('app.rimaintenance.rimaintenanceidentification', { createNewRecord: true, createInspOrigin: this.createInspOrigin });
+        this.$state.go('app.rimaintenance.rimaintenanceidentification', { createNewRecord: true, createInspOrigin: this.createInspOrigin });
     }
     
     saveRITransactList(serialOnly = false) {
@@ -289,6 +291,45 @@ class RiMaintenanceController extends ComponentController {
         return this.domain.currentSelectedRI.isSerialized == 'T' || this.domain.currentSelectedRI.isLotControlled == 'T';
     }
 
+    initializeRiRecord() {
+        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI);
+        this.domain.recordNew = false;
+        let params = {};
+        params.risn = this.domain.currentSelectedRI.risn;
+        params.businessUnit = this.userData.businessUnit;
+        this.riMaintenanceService.getRIIdent(params).then(data => {
+            $log.info("getRIIdent results: ", data);
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#warningMessRiIdent').modal('show');
+            } else {
+                data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
+                this.domain.riIdentRec = data;
+                this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                this.loadRiComment();
+                this.scope.$broadcast('RI_MAINTENANCE_RECORD_CHANGED');
+            }
+        });
+    }
+
+
+    loadRiComment() {
+        let memoTextReqDto = {
+            "moduleType": "RI",
+            "rStatus": "A",
+            "mtsn": this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn,
+            "businessUnit": this.userData.businessUnit
+        };
+        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+            this.dataService.getMemoText(memoTextReqDto)
+                .then(data => {
+                    if (data.data && data.data.text !== null && data.data.text !== "") {
+                        this.domain.modifiedRiIdentRec.riRecord.riComment = data.data.text;
+                        this.domain.riCommentOld = data.data.text;
+                    }
+                });
+        }
+    }
 }
 
 export default RiMaintenanceController;
