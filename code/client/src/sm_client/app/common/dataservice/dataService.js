@@ -1,4 +1,4 @@
-// LINT_TAG CE5D5744781147CE766A7A3B9F3482D0F013513F2C6C07B52B3A5DF761851B0E
+// LINT_TAG 20C1365A873342E4869C5DA92AE9763EEA9BF930C1EC76D10932BB1F64220B4B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1529,6 +1529,10 @@ class DataService {
         return this.doPut('find/getActiveorDeactiveFracasIdentifierList', params);
     }
 
+    getCustomerTypeList(params) {
+        return this.doPut('find/getActiveDeactiveCustomerType', params);
+    }
+
     findManufacturerList(params) {
         return this.doPut('find/manufacturer', params);
     }
@@ -2846,11 +2850,6 @@ class DataService {
         return this.doPut('sm/getQualitativeAnanlysisData', params);
     }
 
-    getCompanyDisplayName() {
-        //TODO call server to get client companies name
-        //return this.doPut('/getClientCompanyName');
-        return 'MK Aeroplanes';
-    }
     getDmDocumentList(params) {
         return this.doPut('/sm/dmDocumentList', params);
     }
@@ -4655,6 +4654,10 @@ class DataService {
         return this.doPut("ri/saveRiTransactList", params);
     }
 
+    createRiIdentificationRecord(params) {
+        return this.doPut('ri/createRiIdentRecord', params);
+    }
+
     updateRiIdentificationRecord(params) {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
@@ -5640,7 +5643,15 @@ class DataService {
         return this.doPut('cm/updateSaveProject', params);
     }
 
-    getIpDefaultCriteria(params) {
+    getInspectionLevelListForCodeMaintenance(params) {
+        return this.doPut('cm/getInspectionLevelList', params);
+    }
+
+    saveOrUpdateInspectionLevel(params) {
+        return this.doPut('cm/updateSaveInspectionLevel', params);
+    }
+
+	getIpDefaultCriteria(params) {
         return this.doPut('ip/getDefaultCriteria', params);
     }
 
@@ -5651,6 +5662,7 @@ class DataService {
     updateIpDefaultCriteriaRecord(params) {
         return this.doPut('ip/updateIpDefaultCriteria', params);
     }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -1,4 +1,4 @@
-// LINT_TAG 59E9908B44996247DD4EAC954B1D9961F96D563AED8F3818E408F75912C2F0B6
+// LINT_TAG B68FABE089039FDE2B42AE5D440189926CD6CE7B9EB74EF1FC630A81DB5D5EA1
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1877,10 +1877,20 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.getDefaultContacts();
         }
         if (this.domain.isChCreating) {
-            this.chRecord.chInspector = this.userData.loginId;
+            this.chRecord.chAuthor = this.userData.loginId;
+            this.chRecord.chWhoResp = this.userData.loginId;
             this.chRecord.chDateCreat = this.getCurrentDate();
+            this.chRecord.chDateAware = this.getCurrentDate();
             this.chRecord.customerNumber = this.userData.restrictCustomer;
+            this.chRecord.customerType = this.chType.dfltCustomerType;
+            this.chRecord.sourceCode = this.chType.dfltSourceCode;
+            this.chRecord.chQtyCh = this.chType.dfltChQtyCh;
+            this.chRecord.chnumber = this.chType.chType + '-NEW'
+            this.chRecord.systemic = "T";
             this.chRecord.chStatus = 'NEW';
+            this.chRecord.chRev = 'A';
+            this.chRecord.revision = 1;
+            this.setHeaderInfo( this.chRecord, this.parentScope );
         }
         this.formatDate();
         this.loadUILayout();
@@ -1893,18 +1903,45 @@ class ChIdentificationController extends ComplaintHandlingController {
     }
 
     populateCodes() {
-
-        this.chRecord.customerTypeList = this.chData.customerTypes;
-
         let self = this;
+        if(this.chData.customerTypes) {
+            this.chRecord.customerTypeList = this.chData.customerTypes;
+        } else {
+            let params = {
+                "rStatus": "A",
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getCustomerTypeList(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    self.chRecord.customerTypeList = data.data.customerTypeList;
+                }
+            });
+        }
+
         this.chRecord.fracasIdentifierList = [""];
 
-        if (!super.objectIsEmpty(this.chData)) {
-            if (this.chData.gFracasIdentifierList) {
-                this.chData.gFracasIdentifierList.forEach(function (code) {
-                    self.chRecord.fracasIdentifierList.push(code.fracasIdentifier);
-                });
-            }
+        if (!super.objectIsEmpty(this.chData) && this.chData.gFracasIdentifierList) {
+            this.chData.gFracasIdentifierList.forEach(function (code) {
+                self.chRecord.fracasIdentifierList.push(code.fracasIdentifier);
+            });
+        } else {
+            let params = {
+                "rStatus": "A",
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getFracasIdentifierList(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    data.data.fracasIdentifierStringList.forEach(function (code) {
+                        self.chRecord.fracasIdentifierList.push(code);
+                    });
+                }
+            });
         }
     }
 

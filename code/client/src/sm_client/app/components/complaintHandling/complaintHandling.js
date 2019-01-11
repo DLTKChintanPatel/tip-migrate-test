@@ -1,4 +1,4 @@
-// LINT_TAG 82F811AA33EA3A6E82A73D7592E0B679739941F02736EA73BFB4C4BBE45533C7
+// LINT_TAG D0876F2744947A1CB27B5E4D935F1D0F0D90DC949C0FB363AA7FFD3627079255
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,7 +9,7 @@ import chIdentification from './chIdentification/chIdentification';
 // import ncCauseCorrectiveAction from './ncCauseCorrectiveAction/ncCauseCorrectiveAction';
 // import ncClosure from './ncClosure/ncClosure';
 // import ncApprovals from './ncApprovals/ncApprovals';
-// import ncDiscrepancy from './ncDiscrepancy/ncDiscrepancy';
+import chProductComplaint from './chProductComplaint/chProductComplaint';
 // import ncTaskPlan from './ncTaskPlan/ncTaskPlan';
 // import ncDisposition from './ncDisposition/ncDisposition';
 // import ncTypeList from './ncTypeList/ncTypeList';
@@ -38,7 +38,7 @@ let complaintHandling = angular.module( 'app.complainthandling', [
     'ui.bootstrap',
     chList.name,
     chIdentification.name,
-    // ncDiscrepancy.name,
+    chProductComplaint.name,
     // ncCauseCorrectiveAction.name,
     // ncApprovals.name,
     // ncTaskPlan.name,

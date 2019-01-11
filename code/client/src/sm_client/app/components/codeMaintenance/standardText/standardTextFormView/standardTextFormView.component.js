@@ -1,4 +1,4 @@
-// LINT_TAG BFAA4BAB07864A42EB5334A835A0A3DB6197445C57F5C8CAB5C8B33A12566BD8
+// LINT_TAG 722F2ECA96E4484AB1D8F4D90C3BE6205C129AE3B5444B66DAAE5A779BBECCCD
 'use strict';
 import template from './standardTextFormView.html!text';
 import controller from './standardTextFormView.controller';

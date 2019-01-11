@@ -1,4 +1,4 @@
-// LINT_TAG 81C7BA56843F8C4FA20DC843BF0D3C949D3DADE792A73EF2D631BE03FCCD9B54
+// LINT_TAG CD206A9501F2A298FAA2AB9C9861662F7207D28EBD2584E97AFFD04FB2BE688D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1924,7 +1924,7 @@ class AppController extends ComponentController {
                             }
                         ]
                     }
-                ]
+                ]   
                 }, {
                     "menuName": lang.ADMINISTRATION,
                     "ul": [{
@@ -1939,6 +1939,12 @@ class AppController extends ComponentController {
                     {
                         "name": lang.GENERAL,
                         "li": [
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRiRecord70'),
+                                "name": lang.RECEIVING_INSPECTION_MAINTENANCE,
+                                "url": "app.rimaintenance.rimaintenancelist",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiRecord70 ? this.userData.menuAccessMap.RIfrmRiRecord70.accessType : "N"
+                            },
                             {
                                 "isVisible": true,
                                 "name": lang.COMMODITY_TO_COMMON_RELATION,
@@ -3576,8 +3582,20 @@ class AppController extends ComponentController {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
                             {
+                                "name": lang.SAMPLE_SETUP,
                                 "li": [
-                                    
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmGSampleLevels99'),
+                                        "name": lang.INSPECTION_LEVEL,
+                                        "url": "app.codemaintenance.inspectionlevel.inspectionlevellist",
+                                        "accessType": this.userData.menuAccessMap.RIfrmGSampleLevels99 ? this.userData.menuAccessMap.RIfrmGSampleLevels99.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmGSamplePlans99'),
+                                        "name": lang.SAMPLE_METHOD,
+                                        "url": "app.codemaintenance.samplemethod.samplemethodlist",
+                                        "accessType": this.userData.menuAccessMap.RIfrmGSamplePlans99 ? this.userData.menuAccessMap.RIfrmGSamplePlans99.accessType : "N"
+                                    }
                                 ]
                             }
                         ]
