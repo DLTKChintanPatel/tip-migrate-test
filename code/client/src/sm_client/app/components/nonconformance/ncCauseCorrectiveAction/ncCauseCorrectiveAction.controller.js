@@ -331,46 +331,25 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     populateCodes () {
         this.ncLineItem.causeCodeList = [];
         if ( this.ncDomainData.ncCauseCodes ) {
-            for ( let i = 0; i < this.ncDomainData.ncCauseCodes.length; i++ ) {
-                this.ncLineItem.causeCodeList.push( this.ncDomainData.ncCauseCodes[i].causeCode );
-            }
+
+           
+            this.ncLineItem.causeCodeList= this.ncDomainData.ncCauseCodes;
         }
         this.ncLineItem.correctCodeList = [];
         if ( this.ncDomainData.ncCaCodes ) {
-            for ( let i = 0; i < this.ncDomainData.ncCaCodes.length; i++ ) {
-                this.ncLineItem.correctCodeList.push( this.ncDomainData.ncCaCodes[i].correctCode );
-            }
+           
+            this.ncLineItem.correctCodeList =  this.ncDomainData.ncCaCodes;
+
         }
         this.ncLineItem.subtierSupplierList = [];
         if ( this.ncDomainData.subtierSuppliers ) {
             this.ncLineItem.subtierSupplierList.push( "" );
-            for ( let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++ ) {
-                this.ncLineItem.subtierSupplierList.push( this.ncDomainData.subtierSuppliers[i] );
-            }
+            
+            this.ncLineItem.subtierSupplierList = this.ncDomainData.subtierSuppliers;
         }
     }
 
-    updateCauseCodeDescription () {
-        if ( this.ncDomainData.ncCauseCodes ) {
-            for ( let i = 0; i < this.ncDomainData.ncCauseCodes.length; i++ ) {
-                if ( this.ncLineItem.caCode == this.ncDomainData.ncCauseCodes[i].causeCode ) {
-                    this.ncLineItem.causeCodeDescription = this.ncDomainData.ncCauseCodes[i].causeLongDesc;
-                }
-            }
-            this.dataModified();
-        }
-    }
-
-    updateCorrectCodeDescription () {
-        if ( this.ncDomainData.ncCaCodes ) {
-            for ( let i = 0; i < this.ncDomainData.ncCaCodes.length; i++ ) {
-                if ( this.ncLineItem.corrCode == this.ncDomainData.ncCaCodes[i].correctCode ) {
-                    this.ncLineItem.correctCodeDescription = this.ncDomainData.ncCaCodes[i].correctLongDesc;
-                }
-            }
-            this.dataModified();
-        }
-    }
+   
 
     saveData ( cleanup ) {
         let ncLineList = angular.copy( this.ncDomainData.nclinesCaCo );
@@ -505,8 +484,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
         // this.formatDate();
         this.populateCodes();
-        this.updateCauseCodeDescription();
-        this.updateCorrectCodeDescription();
         this.causeAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
         this.resetMemoTextFlags();

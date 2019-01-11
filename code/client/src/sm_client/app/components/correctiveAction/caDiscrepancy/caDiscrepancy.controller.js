@@ -1,4 +1,4 @@
-// LINT_TAG A067B0BCFB27C134ED0E3621EB8F794132DEBA38BE1C29BF1D98D02339A3EB9A
+// LINT_TAG 78EB185BBC554419949F4987F5F0608A957D7988AAFEDB88B18A2A74156AB5B1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -102,12 +102,6 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
-            },
-            "receive": () => {
-                this.receiving = true;
-            },
-            "update": () => {
-                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateCaType, this);
             }
         };
         this.sortableOptionsGeneralView = {
@@ -351,13 +345,16 @@ class caDiscrepancyController extends CorrectiveActionController {
             },
             {
                 "id":                "defectLocation",
-                "elementType":       "dropdown",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "DEFECT_LOCATION",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "caLineItem",
                 "bindValue":         "defectLocation",
                 "dropdownselection": "caLocationCode",
+                "codePropertyName":  "defectLocation",/*new Added fields*/
+                "descriptionPropertyName":  "defectLocation",/*new Added fields*/
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
@@ -588,7 +585,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "riskAssessmentList",
                 "bindValue":         "riskAssessmentLevel",
-                "inputBindValue":    "",
+                 "inputBindValue":    "",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -741,21 +738,19 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem.caCategoryCode = [];
         var i = 0;
         if ( this.caDiscrepancyData.caCategories ) {
-            for ( i = 0; i < this.caDiscrepancyData.caCategories.length; i++ ) {
-                this.caLineItem.caCategoryCode.push( this.caDiscrepancyData.caCategories[i].caCategory );
-            }
+          
+
+            this.caLineItem.caCategoryCode = this.caDiscrepancyData.caCategories;
         }
         this.caLineItem.caProcessCode = [];
         if ( this.caDiscrepancyData.caProcessCodes ) {
-            for ( i = 0; i < this.caDiscrepancyData.caProcessCodes.length; i++ ) {
-                this.caLineItem.caProcessCode.push( this.caDiscrepancyData.caProcessCodes[i].processCode );
-            }
+             
+            this.caLineItem.caProcessCode = this.caDiscrepancyData.caProcessCodes;
         }
         this.caLineItem.caLocationCode = [];
         if ( this.caDiscrepancyData.caDefectLocation ) {
-            for ( i = 0; i < this.caDiscrepancyData.caDefectLocation.length; i++ ) {
-                this.caLineItem.caLocationCode.push( this.caDiscrepancyData.caDefectLocation[i].defectLocation );
-            }
+             
+            this.caLineItem.caLocationCode = this.caDiscrepancyData.caDefectLocation;
         }
         this.caLineItem.riskAssessmentList = [];
         if ( this.caDiscrepancyData.riskAssessmentLevels ) {
@@ -1160,7 +1155,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem.riskAttachmentGrp = attachmentGrp;
         this.caLineItem.isRiskAttachmentRevised = 'T';
     }
-
+    
     setResetEra () {
         let today = new Date();
         this.caLineItem.eraImplemented === 'T' ? this.caLineItem.dateEraComplete = this.dateToFrmtDate( today ) : this.caLineItem.dateEraComplete = null;
@@ -1215,18 +1210,18 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
-    updateProcessCodeDescription ( ignoreUpdate ) {
-        if ( this.caDiscrepancyData.caProcessCodes ) {
-            for ( var i = 0; i < this.caDiscrepancyData.caProcessCodes.length; i++ ) {
-                if ( this.caLineItem.processCode == this.caDiscrepancyData.caProcessCodes[i].processCode ) {
-                    this.caLineItem.processCodeDescription = this.caDiscrepancyData.caProcessCodes[i].processDesc;
-                    if ( !ignoreUpdate ) {
-                        this.dataModified();
-                    }
-                }
-            }
-        }
-    }
+    // updateProcessCodeDescription ( ignoreUpdate ) {
+    //     if ( this.caDiscrepancyData.caProcessCodes ) {
+    //         for ( var i = 0; i < this.caDiscrepancyData.caProcessCodes.length; i++ ) {
+    //             if ( this.caLineItem.processCode == this.caDiscrepancyData.caProcessCodes[i].processCode ) {
+    //                 this.caLineItem.processCodeDescription = this.caDiscrepancyData.caProcessCodes[i].processDesc;
+    //                 if ( !ignoreUpdate ) {
+    //                     this.dataModified();
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
 
     resetMemoTextFlags () {
         if ( this.caDiscrepancyData.calineD ) {
@@ -1429,7 +1424,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
-        if (self.userData.isWebAdmin) {
+        if (this.userData.isWebAdmin) {
             self.caType.categoryValidate = self.lookUpUIElementById.caCategory.validationType;
             self.caType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
             self.caType.lockCategoryFld = self.lookUpUIElementById.caCategory.isLocked ? "T" : "F";
