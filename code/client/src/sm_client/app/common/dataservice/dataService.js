@@ -1,4 +1,4 @@
-// LINT_TAG C21C435D5E1DF82726C6C82725F2D0193ED3B6309056D2318A50672DF682E892
+// LINT_TAG CE5D5744781147CE766A7A3B9F3482D0F013513F2C6C07B52B3A5DF761851B0E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5638,6 +5638,18 @@ class DataService {
 
     saveOrUpdateProject(params) {
         return this.doPut('cm/updateSaveProject', params);
+    }
+
+    getIpDefaultCriteria(params) {
+        return this.doPut('ip/getDefaultCriteria', params);
+    }
+
+    getIpCommCritDescriptionListsData(params) {
+        return this.doPut("ip/getCommonCritDetailDropDownInfo", params);
+    }
+
+    updateIpDefaultCriteriaRecord(params) {
+        return this.doPut('ip/updateIpDefaultCriteria', params);
     }
 
     static factory($q, $http, restService) {
