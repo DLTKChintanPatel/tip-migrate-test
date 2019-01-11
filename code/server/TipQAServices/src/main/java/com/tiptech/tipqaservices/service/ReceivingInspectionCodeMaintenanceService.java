@@ -582,7 +582,15 @@ public class ReceivingInspectionCodeMaintenanceService {
     public RiGetDefaultCritResponseDTO updateDefaultCriteria(RiUpdateDefaultCritRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
         RiGetDefaultCritResponseDTO response = new RiGetDefaultCritResponseDTO();
         RiCriteria riCriteria = req.getCritRecord();
-                     
+        if("".equals(req.getParentBu())){
+            req.setParentBu(req.getBusinessUnit());
+        }
+        
+        //save old record as inactive
+        RiCriteria oldCriteria = riCriteriaDAO.getRiCriteria(riCriteria.getCritSn(), req.getParentBu());
+        oldCriteria.setRStatus("I");
+        riCriteriaDAO.saveOrUpdate(oldCriteria);
+        
         if(!isNull(riCriteria.getIsInstTextRevised()) && riCriteria.getIsInstTextRevised().equals("T")){
             long instMtsn = memoService.saveMemoHtml("RI", riCriteria.getBusinessUnit(), riCriteria.getInstText(), riCriteria.getInstMtsn());
             riCriteria.setInstMtsn(instMtsn);
@@ -591,9 +599,10 @@ public class ReceivingInspectionCodeMaintenanceService {
         riCriteria.setCritDate(dateUtils.getCurrentDBDate());
         riCriteria.setWhoModified(userInfo.getLoginId());
         riCriteria.setCritRev(riCriteria.getCritRev() + 1);
+        riCriteria.setRiCriteriaPk(0);
         
-        riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
-        
+        //riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
+        riCriteriaDAO.saveOrUpdate(riCriteria);
         riCriteria.setIsInstTextRevised("F");      
         
         return response;
