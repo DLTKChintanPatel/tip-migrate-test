@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -14,7 +15,7 @@ import java.util.Date;
  */
 public class GDmItemMasterRel  extends DomainBase {
 
-
+     @JsonProperty("GDmItemMasterRelPk") 
      private long GDmItemMasterRelPk;
      private long dmsn;
      private String partNumber;

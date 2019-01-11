@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -20,6 +24,8 @@ private BigDecimal dmChildDocsPk;
     private String businessUnit;
     private BigDecimal childUseGroup;
     private String childDocRev;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String parentTitile;
@@ -44,7 +50,7 @@ private BigDecimal dmChildDocsPk;
         this.parentTitile = (String) element[8];
         this.docRev = (String) element[9];
         this.dmStaus = (String) element[10];
-        this.childDocRev1 = (String) element[11];
+        this.childDocRev = (String) element[11];
         this.childTitile = (String) element[12];
         this.childDmStaus = (String) element[13];
         this.fileName = (String) element[14];

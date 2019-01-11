@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GDmCustomerRel;
 import com.tiptech.tipqadatamodel.dto.GDmCustomerRelResponseDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -128,7 +127,10 @@ public class GDmCustomerRelDAO {
             cr.add(Restrictions.eq("siteId", siteId));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
-        GCustomerSites gCustomers = (GCustomerSites) cr.uniqueResult();
-        return gCustomers;
+       List<GCustomerSites> gCustomersList = (List<GCustomerSites>) cr.list();
+       if (gCustomersList.isEmpty()) {
+            return null;
+        }
+        return gCustomersList.get(0);
     }
 }
