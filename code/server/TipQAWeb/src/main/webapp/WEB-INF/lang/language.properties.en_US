@@ -7386,8 +7386,9 @@ RECALCULATED_CALIBRATION_DUE_DATE_ OUT_TRANSACTIONS = Recalculate Calibration Du
 RECALCULATE_CALIBRATION_STATUS_DATE = Recalculate_Calibration_Status_Date
 DISPLAY THE FOLLOWING MESSAGE ON CHECK_TRANSFER OUT = Display The Following Message On Check/ Transfer Out 
 TOOL LIMITATION COMMENTS = Tool Limitation Comments
-
-
+PRODUCT_COMPLAINT = Product / Complaint
+DATE_OF_INCIDENT = Date of Incident
+DATE_SHIPPED = Date Shipped
 CALIBRATION_INSTPECTION = Calibration / Instpection
 
 CALIBRATE_INTERNAL_EXTERNAL = Calibrate (I)nternal, (E)xternal
@@ -7666,7 +7667,7 @@ RECEIVING_INSPECTION_MAINTENANCE = Receiving Inspection Maintenance
 CREATE_RECEIVING_INSPECTION = Create Receiving Inspection
 QUANTITY_STOCKED = Quantity Stocked
 TOTAL_RECEIPT_QUANTITY_HAS_BEEN_RECEIVED = Total Receipt Quantity has been Received - Source Inspection will be Excluded from Use on Future Receipts
-RI_SUMMARY = Summary
+RI_COMMENTS = Comments
 PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING = Please enter a comment before continuing
 SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY = The sum of the Quantities (Open + Accepted + RTV + Scrap + NCR + Destroyed) must be equal to the Lot Quantity
 LOT_QUANTITY_CANNOT_BE_ZERO = The Lot Quantity cannot be zero '0'
@@ -7682,7 +7683,8 @@ SKIP = Skip
 DATE_LAST_SKIP = Date Last Skipped
 DATE_LAST_INSPECT = Date Last Inspected
 SKIPLOT_PROCESSING_NOT_VALID = Skip Lot processing not valid at this time.
-CONTINUE = ContinueDUPLICATE_STANDARD_TEXT_DESCRIPTION = A duplicate Standard Text record exists. Please re-enter
+CONTINUE = Continue
+DUPLICATE_STANDARD_TEXT_DESCRIPTION = A duplicate Standard Text record exists. Please re-enter
 ENTER_VALID_STANDARD_TEXT = Please Enter Valid Standard Text
 DUPLICATE_INSPECTION_LEVEL = A duplicate Inspection Level exists. Please re-enter
 ENTER_VALID_INSPECTION_LEVEL = Please Enter Valid Inspection Level
@@ -7712,5 +7714,6 @@ DELETE_SELECTED_INSPECTION_LEVEL_RECORD = Delete selected Inspection Level recor
 CANNOT_DELETE_A_TIP_DEFAULT_SAMPLE_METHOD = Cannot delete a Tip Default Sample Method.
 DELETE_SELECTED_SAMPLE_METHOD_RECORD = Delete selected Sample Method record?
 PLEASE_ENTER_A_SAMPLE_METHOD_BEFORE_CONTINUING = Please enter a Sample Method before continuing.
+ENTER_REASON_FOR_REACTIVATION = Please enter a Reason for Reactivation before continuing.
 DUPLICATE_AQL_LOT_REACTIVATE = A Duplicate AQL and Lot Code exists, would you like to reactivate it?
 DUPLICATE_LOT_EXISTS_REACTIVATE = A Duplicate Lot Code exists, would you like to reactivate it?

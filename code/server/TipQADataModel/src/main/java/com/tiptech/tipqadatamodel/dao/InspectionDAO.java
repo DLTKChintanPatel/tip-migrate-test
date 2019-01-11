@@ -2538,4 +2538,24 @@ public class InspectionDAO extends BaseDAO {
             }
         }
     }
+    
+    public IpCriteria getIpCriteria(long critSn, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpCriteria> criteria = builder.createQuery(IpCriteria.class);
+        Root<IpCriteria> root = criteria.from(IpCriteria.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), busUnit),
+                builder.equal(root.get("critSn"), critSn)
+//                builder.equal(root.get("RStatus"), "A")
+        );
+        List<IpCriteria> critList = session.createQuery(criteria).getResultList();
+        
+        if(!critList.isEmpty()) {
+            return critList.get(0);
+        }
+        return null;
+    }
+    
 }

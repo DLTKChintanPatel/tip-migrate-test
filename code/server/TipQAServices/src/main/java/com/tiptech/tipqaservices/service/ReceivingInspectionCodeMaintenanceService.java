@@ -49,7 +49,7 @@ import com.tiptech.tipqadatamodel.dto.RiFaiResultDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiTransactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiTransactResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiPartGrpToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPgrpToComCritDTO;
@@ -62,7 +62,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.RiCriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponse;
@@ -174,8 +174,8 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
     
-    public RiCriteriaDetailDropDownInfoResponseDTO getRiCritDetailDropDownInfo(){
-        RiCriteriaDetailDropDownInfoResponseDTO response = new RiCriteriaDetailDropDownInfoResponseDTO();
+    public CriteriaDetailDropDownInfoResponseDTO getRiCritDetailDropDownInfo(){
+        CriteriaDetailDropDownInfoResponseDTO response = new CriteriaDetailDropDownInfoResponseDTO();
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         response.setClassCodeList(gClassCodeDAO.getClassCodeList(businessUnitList));
         response.setDefectLocationList(defectLocationDAO.getDefectLocations("RI", businessUnitList));
@@ -570,8 +570,11 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
     
-    public RiGetDefaultCritResponseDTO getDefaultCriteria(RiGetDefaultCritRequestDTO req) {
+    public RiGetDefaultCritResponseDTO getDefaultCriteria(GetDefaultCritRequestDTO req) {
         RiGetDefaultCritResponseDTO response = new RiGetDefaultCritResponseDTO();
+        if("".equals(req.getParentBu())){
+            req.setParentBu(req.getBusinessUnit());
+        }
         response.setCriteria(riCriteriaDAO.getRiCriteria(req.getCritSn(), req.getParentBu()));
         return response;
     }
@@ -587,7 +590,8 @@ public class ReceivingInspectionCodeMaintenanceService {
         
         riCriteria.setCritDate(dateUtils.getCurrentDBDate());
         riCriteria.setWhoModified(userInfo.getLoginId());
-       
+        riCriteria.setCritRev(riCriteria.getCritRev() + 1);
+        
         riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
         
         riCriteria.setIsInstTextRevised("F");      
