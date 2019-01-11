@@ -1,4 +1,4 @@
-// LINT_TAG 6E2C3D564467D3CA29DC6BA7A89A8735598EBF26AC6B35F36FB5D42D1F2CB181
+// LINT_TAG 880DB83D5D37A26BB01F256E5F4FABD0FECDB326853652EE4A8DE61914AA16C2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -345,6 +345,12 @@ class RiFaiInspectController extends RiFaiController {
         if ( this.domain.currentRecord.faiType == 'P' && !this.domain.currentRecord.reason ) {
             self.warningMessage = self.vari[0].PARTIALREASON_REQUIRED;
             self.focusId = "reason";
+            res = false;
+            angular.element( '#warningMess' ).modal( 'show' );
+        }
+        if ( this.domain.currentRecord.forceFiOnNextR == 'T' && !this.domain.currentRecord.reasonForReactivation ) {
+            self.warningMessage = self.vari[0].ENTER_REASON_FOR_REACTIVATION;
+            self.focusId = "reasonForReactivation";
             res = false;
             angular.element( '#warningMess' ).modal( 'show' );
         }
