@@ -111,6 +111,16 @@ public class CaTypeDAO {
         return response;
     }
     
+    public List<CaType> getCaTypeListForBU(String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaType.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.asc("type"));
+        cr.addOrder(Order.asc("typeOrder"));
+        List<CaType> caTypeList = cr.list();
+        return caTypeList;
+    }
+    
     public List<CaTypeHist> getCaTypeHistList(String type, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
