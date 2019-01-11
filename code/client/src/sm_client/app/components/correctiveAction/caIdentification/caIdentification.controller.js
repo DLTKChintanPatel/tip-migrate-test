@@ -1,4 +1,4 @@
-// LINT_TAG 17843AD1910B57AED7C1EF0B99869ED2AEDF8984BC466DD87A5CA37E396A9C7D
+// LINT_TAG 370152823DFDB5ECDC358EFF7EDD1CF67D5B849FF92D90DC2F30624C08BEC298
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -169,6 +169,12 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
+            },
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateCaType, this);
             }
         };
         this.sortableOptionsCriticalView = {
@@ -1293,7 +1299,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     data.data.fracasIdentifierStringList.forEach(function (code) {
-                        self.caRecord.fracasIdentifierList.push(code.fracasIdentifier);
+                        self.caRecord.fracasIdentifierList.push(code);
                     });
                 }
             });
@@ -1934,7 +1940,7 @@ class CaIdentificationController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
-        if (this.userData.isWebAdmin) {
+        if (self.userData.isWebAdmin) {
             self.caType.contractValidate = self.lookUpUIElementById.caContract.validationType;
             self.caType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
             self.caType.factryCdValidate = self.lookUpUIElementById.caFactoryCode.validationType;

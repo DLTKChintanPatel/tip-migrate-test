@@ -1,4 +1,4 @@
-// LINT_TAG 637702318ACBE15A665C83930AF9257C9F660EF6DA71E7ACF1076C49784DBA69
+// LINT_TAG F156A64DEFACB7E5A88C1328F7C42FE4668623B83993ED069923530E8032D414
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1529,6 +1529,10 @@ class DataService {
         return this.doPut('find/getActiveorDeactiveFracasIdentifierList', params);
     }
 
+    getCustomerTypeList(params) {
+        return this.doPut('find/getActiveDeactiveCustomerType', params);
+    }
+
     findManufacturerList(params) {
         return this.doPut('find/manufacturer', params);
     }
@@ -2104,6 +2108,10 @@ class DataService {
 
     complaintHandlingLock(nonconformanceGetRequestDto) {
         return this.doPut('ch/Lock', nonconformanceGetRequestDto);
+    }
+
+    getChTypeList(params) {
+        return this.doPut('ch/getChTypes', params);
     }
 
     // processToNextNcStatus(params) {
@@ -2842,11 +2850,6 @@ class DataService {
         return this.doPut('sm/getQualitativeAnanlysisData', params);
     }
 
-    getCompanyDisplayName() {
-        //TODO call server to get client companies name
-        //return this.doPut('/getClientCompanyName');
-        return 'MK Aeroplanes';
-    }
     getDmDocumentList(params) {
         return this.doPut('/sm/dmDocumentList', params);
     }
@@ -4651,6 +4654,10 @@ class DataService {
         return this.doPut("ri/saveRiTransactList", params);
     }
 
+    createRiIdentificationRecord(params) {
+        return this.doPut('ri/createRiIdentRecord', params);
+    }
+
     updateRiIdentificationRecord(params) {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
@@ -5635,6 +5642,35 @@ class DataService {
     saveOrUpdateProject(params) {
         return this.doPut('cm/updateSaveProject', params);
     }
+
+    getInspectionLevelListForCodeMaintenance(params) {
+        return this.doPut('cm/getInspectionLevelList', params);
+    }
+
+    saveOrUpdateInspectionLevel(params) {
+        return this.doPut('cm/updateSaveInspectionLevel', params);
+    }
+
+	getIpDefaultCriteria(params) {
+        return this.doPut('ip/getDefaultCriteria', params);
+    }
+
+    getIpCommCritDescriptionListsData(params) {
+        return this.doPut("ip/getCommonCritDetailDropDownInfo", params);
+    }
+
+    updateIpDefaultCriteriaRecord(params) {
+        return this.doPut('ip/updateIpDefaultCriteria', params);
+    }
+
+    getCaListForEsca(params) {
+        return this.doPut('caGeneral/getCaListForEsca', params);
+    }
+
+    saveCaEscalationData(params) {
+        return this.doPut('ncGeneral/saveCaEscalationData', params);
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

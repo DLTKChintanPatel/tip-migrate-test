@@ -1,4 +1,4 @@
-// LINT_TAG EC46356CB8ADE282AAECE64437D7AFB01F74B5276D29A36259A5EFF4B8FA9F13
+// LINT_TAG 5556FC4BE6A713FE5AAA520484E278A2BF430D4CF9A5E09C0734552534F64B02
 'use strict';
 
 class ComplaintHandlingService {
@@ -6,70 +6,70 @@ class ComplaintHandlingService {
         this.dataService = dataService;
     }
 
-    getNcTypeList ( modLinkFrom, typeSrClass ) {
+    getChTypeList ( modLinkFrom, typeSrClass ) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "businessUnit": userData.businessUnit,
             "modLinkFrom":  modLinkFrom,
             "typeSrClass":  typeSrClass ? typeSrClass : "",
         };
-        return this.dataService.getNcTypeList( request ).then( result => result.data );
+        return this.dataService.getChTypeList( request ).then( result => result.data );
     }
 
-    reverseNc ( params ) {
-        return this.dataService.reverseNc( params ).then( result => result.data );
+    reverseCh ( params ) {
+        return this.dataService.reverseCh( params ).then( result => result.data );
     }
 
-    getNcSubscriptionList ( params ) {
-        return this.dataService.getNcSubscriptionList( params ).then( result => result.data );
+    getChSubscriptionList ( params ) {
+        return this.dataService.getChSubscriptionList( params ).then( result => result.data );
     }
 
-    updateNcSubscriptionRelation ( params ) {
-        return this.dataService.updateNcSubscriptionRelation( params ).then( result => result.data );
+    updateChSubscriptionRelation ( params ) {
+        return this.dataService.updateChSubscriptionRelation( params ).then( result => result.data );
     }
 
-    saveNcSubscriptionRelation ( params ) {
-        return this.dataService.saveNcSubscriptionRelation( params ).then( result => result.data );
+    saveChSubscriptionRelation ( params ) {
+        return this.dataService.saveChSubscriptionRelation( params ).then( result => result.data );
     }
 
-    deleteNcSubscriptionRelation ( params ) {
-        return this.dataService.deleteNcSubscriptionRelation( params ).then( result => result.data );
+    deleteChSubscriptionRelation ( params ) {
+        return this.dataService.deleteChSubscriptionRelation( params ).then( result => result.data );
     }
 
-    getNcKeyData ( params ) {
-        return this.dataService.getNcKeyData ( params ).then( result => result.data  );
+    getChKeyData ( params ) {
+        return this.dataService.getChKeyData ( params ).then( result => result.data  );
     }
 
-    updateNcKeyData ( params ) {
-        return this.dataService.updateNcKeyData ( params ).then( result => result.data  );
+    updateChKeyData ( params ) {
+        return this.dataService.updateChKeyData ( params ).then( result => result.data  );
     }
 
     getSubscriptionIdentifierList(params) {
         return this.dataService.getSubscriptionIdentsForCodeMaintenance(params).then(result => result.data);
     }
 
-    getNcTypeListGridColumns ( lang ) {
+    getChTypeListGridColumns ( lang ) {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'typeCode',
-                "caption":   lang.NC_TYPE
+                "dataField": 'chType',
+                "caption":   lang.CH_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.NC_TYPE_DESCRIPTION
+                "caption":   lang.CH_TYPE_DESCRIPTION
             },
             {
                 "alignment": 'center',
-                "dataField": 'typeSrClass',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
     }
 
-    getNcSubscriptionGridColumns ( lang ) {
+    getChSubscriptionGridColumns ( lang ) {
         let columns = [
             {
                 "alignment": 'center',

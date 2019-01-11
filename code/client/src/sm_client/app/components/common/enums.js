@@ -1,4 +1,4 @@
-// LINT_TAG B0CAA47187D48B6B0DB8C123E034299171D7F08F82CA5CC19AE116A8FDAF0844
+// LINT_TAG 14D5C5151F2A936F44E55D80E076F752B0FE676C00BF27768444FF20755A8FF5
 'use strict';
 
 class Enums {
@@ -8,6 +8,7 @@ class Enums {
         this.MODULE_NAME.AM = 'AM';
         this.MODULE_NAME.NC = 'NC';
         this.MODULE_NAME.CA = 'CA';
+        this.MODULE_NAME.CH = 'CH';
         this.MODULE_NAME.DM = 'DM';
         this.MODULE_NAME.SFE = 'SFE';
 
@@ -38,7 +39,6 @@ class Enums {
         this.SUPPLIER_STATUS_GRID_GENERIC_NAME = 'supplierstatus';
         this.CORRECTIVE_ACTION_LIST_GENERIC_NAME = 'calist';
         this.NONCONFORMANCE_LIST_GENERIC_NAME = 'nclist';
-        this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
         this.SOURCE_INSPECTION_LIST_GENERIC_NAME = 'silist';
         this.SOURCE_INSPECTION_RESULT_GENERIC_NAME = 'siresult';
         this.SOURCE_NC_GENERIC_NAME = 'sourcenccriteriaselect';
@@ -52,6 +52,11 @@ class Enums {
         this.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME = 'smsubtiers';
 
         this.SUPPLIER_BID_CALCULATOR_GENERIC_NAME = 'supplierbidcalc';
+
+        //CH Grids
+        this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
+        this.CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer';
+        this.CH_TYPE_LIST_GRID_GENERIC_NAME = 'chtypelist';
         // PMR ProcessMonthlyResults
         this.SUPPLIER_PMR_DELIVERY_GENERIC_NAME = 'suppmrdelivery';
         this.SUPPLIER_PMR_QUALITY_GENERIC_NAME = 'suppmrquality';
@@ -493,6 +498,10 @@ class Enums {
         this.RI_PURCHASING_DETAILS_GRID_CONTAINER = "RiPurchasingDetailsListGridContainer";
         this.RI_NC_HISTORY_LIST_GRID_CONTAINER = "RiNcHistoryListGridContainer";
         this.RI_MODIFY_KEY_DATA_GRID_CONTAINER = "RiModifyKeyDataListGridContainer";
+        
+        // RI Maintenance
+        this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";
+        this.RI_MAINTENANCE_LIST_GENERIC_NAME = "riMaintenanceGridGenericName";
 
         // RI Paramaters
         this.RI_PARAMS_REVISION_HISTORY_GRID_CONTAINER = "RIParamasRevisionHistoryGridContainer";
@@ -640,7 +649,18 @@ class Enums {
         //Standard Text
         this.STANDARD_TEXT_GRID_CONTAINER = 'standardTextGridContainer';
         this.STANDARD_TEXT_GRID_GENERIC_NAME = 'standardTextGridGenericName';
-        
+
+        // Inspection Level Codemaintenance
+        this.INSPECTION_LEVEL_LIST_GRID_CONTAINER = 'inspectionLevelCodeMaintenanceGridContainer';
+        this.INSPECTION_LEVEL_LIST_GENERIC_NAME = 'inspectionLevelCodeMaintenanceGridGenericName';
+
+        // Sample Method Codemaintenance
+        this.SAMPLE_METHOD_LIST_GRID_CONTAINER = 'sampleMethodCodeMaintenanceGridContainer';
+        this.SAMPLE_METHOD_LIST_GENERIC_NAME = 'sampleMethodCodeMaintenanceGridGenericName';
+
+        // RI Maintenance
+        this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER = "riMaintenanceClauseCodeListGridContainer";
+        this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME = "riMaintenanceClauseCodeListGenericName";
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 63170E7A9936D825F142A2B494D52E8C7AB24CA5C66200B79C7D1A93BFD233D8
+// LINT_TAG E7862068E774823105B7BFAB0BABE9B99100BF5FFF066F65654E244A06E8ECEC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -92,6 +92,12 @@ class CaClosureController extends CorrectiveActionController {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+            },
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateCaType, this);
             }
         };
         this.sortableOptionsGeneralView = {

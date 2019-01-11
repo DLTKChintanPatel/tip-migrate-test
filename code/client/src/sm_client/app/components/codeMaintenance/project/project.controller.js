@@ -1,4 +1,4 @@
-// LINT_TAG C461424A96AD8E4C45C694E555EA943174C0D4BFFD7556EEA8933BE224E0A7D9
+// LINT_TAG C6E8C9197D1BA0B3C16D6EDCD3DD15066BB1FD349D5E16011A6F7ED10223CBE5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -123,7 +123,7 @@ class ProjectController extends ComponentController {
                 ...this.domain.currentSelectedRecord,
                 appliesToFracas: this.domain.currentSelectedRecord.appliesToFracas == true ? 'T' : 'F',
                 useProjMrbAppr: this.domain.currentSelectedRecord.useProjMrbAppr == true ? 'T' : 'F',
-                rstatus: reactivate ? 'A' : 'I',
+                RStatus: reactivate ? 'A' : 'I',
             },
             isNew: false,
             businessUnit: this.userData.businessUnit,

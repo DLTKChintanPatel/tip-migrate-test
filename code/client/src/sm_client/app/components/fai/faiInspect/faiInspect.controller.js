@@ -1,4 +1,4 @@
-// LINT_TAG 951A3F8B93E16402F7C0AA0902608CE32351A628D243718F556DE449AEB4891C
+// LINT_TAG C11A80A7C6CFDC2288D9C7D2DD6B096A7526938FE8A536CD91CAF2AE546C2E8D
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -308,6 +308,30 @@ class FaiInspectController extends FaiController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "reason",
+                "ngChangeEventName": "valChanged"
+            },
+            {
+                "id":                "forceFiOnNextR",
+                "elementType":       "uicheckbox",
+                "displayLabelID":    "REACTIVATE_FAI",
+                "isVisible":         true,
+                "isReadOnly":        this.userViewOnly,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.currentRecord",
+                "bindValue":         "forceFiOnNextR",
+                "ngChangeEventName": "valChanged"
+            },
+            {
+                "id":                "reasonForReactivation",
+                "elementType":       "input",
+                "displayLabelID":    "REACTIVATE_REASON",
+                "isVisible":         true,
+                "isReadOnly":        this.userViewOnly,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.currentRecord",
+                "bindValue":         "reasonForReactivation",
                 "ngChangeEventName": "valChanged"
             },
             {
@@ -767,6 +791,12 @@ class FaiInspectController extends FaiController {
         if ( this.domain.currentRecord.faiType == 'P' && !this.domain.currentRecord.reason ) {
             self.warningMessage = self.vari[0].PARTIALREASON_REQUIRED;
             self.focusId = "reason";
+            res = false;
+            angular.element( '#warningMess' ).modal( 'show' );
+        }
+        if ( this.domain.currentRecord.forceFiOnNextR == 'T' && !this.domain.currentRecord.reasonForReactivation ) {
+            self.warningMessage = self.vari[0].ENTER_REASON_FOR_REACTIVATION;
+            self.focusId = "reasonForReactivation";
             res = false;
             angular.element( '#warningMess' ).modal( 'show' );
         }

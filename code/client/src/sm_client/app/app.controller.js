@@ -1,4 +1,4 @@
-// LINT_TAG 144E2B05F9F199F5A52DBAAA6BC97992D68E4E6E1F7824ACF7C918ACBFCBAEC1
+// LINT_TAG 6D6E0EEE549545AF61FA3C7024AAFDFB95D669A0799E28910FA5223E311F457
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1924,7 +1924,7 @@ class AppController extends ComponentController {
                             }
                         ]
                     }
-                ]
+                ]   
                 }, {
                     "menuName": lang.ADMINISTRATION,
                     "ul": [{
@@ -1939,6 +1939,12 @@ class AppController extends ComponentController {
                     {
                         "name": lang.GENERAL,
                         "li": [
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRiRecord70'),
+                                "name": lang.RECEIVING_INSPECTION_MAINTENANCE,
+                                "url": "app.rimaintenance.rimaintenancelist",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiRecord70 ? this.userData.menuAccessMap.RIfrmRiRecord70.accessType : "N"
+                            },
                             {
                                 "isVisible": true,
                                 "name": lang.COMMODITY_TO_COMMON_RELATION,
@@ -2070,7 +2076,13 @@ class AppController extends ComponentController {
                                         "name": lang.SPECIFIC_CRITERIA,
                                         "url": "app.specificcriteria.specificcriteriaquery",
                                         "accessType": this.userData.menuAccessMap.IPfrmIpCriteria121 ? this.userData.menuAccessMap.IPfrmIpCriteria121.accessType : "N"
-                                    }
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('IPfrmIpDefaultCriteria121'),
+                                        "name": lang.DEFAULT_CRITERIA,
+                                        "url": "app.ipdefaultcriteria",
+                                        "accessType": this.userData.menuAccessMap.IPfrmIpDefaultCriteria121 ? this.userData.menuAccessMap.IPfrmIpDefaultCriteria121.accessType : "N"
+                                    },
                                 ]
                             }
                         ]
@@ -2690,7 +2702,15 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": lang.GENERAL
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaEscalation160'),
+                                        "name": lang.ESCALATION,
+                                        "url": "app.caescalation.caescalationquery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaEscalation160 ? this.userData.menuAccessMap.CAfrmCaEscalation160.accessType : "N"
+                                    },
+                                ]
                             },
                             {
                                 "name": lang.MODULE_SETUP,
@@ -3570,8 +3590,20 @@ class AppController extends ComponentController {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
                             {
+                                "name": lang.SAMPLE_SETUP,
                                 "li": [
-                                    
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmGSampleLevels99'),
+                                        "name": lang.INSPECTION_LEVEL,
+                                        "url": "app.codemaintenance.inspectionlevel.inspectionlevellist",
+                                        "accessType": this.userData.menuAccessMap.RIfrmGSampleLevels99 ? this.userData.menuAccessMap.RIfrmGSampleLevels99.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmGSamplePlans99'),
+                                        "name": lang.SAMPLE_METHOD,
+                                        "url": "app.codemaintenance.samplemethod.samplemethodlist",
+                                        "accessType": this.userData.menuAccessMap.RIfrmGSamplePlans99 ? this.userData.menuAccessMap.RIfrmGSamplePlans99.accessType : "N"
+                                    }
                                 ]
                             }
                         ]
