@@ -1,4 +1,4 @@
-// LINT_TAG E0F0C65729571A21DFCA9A6CF1613855FB2107DE63D9AB54F23EAF8638488AFF
+// LINT_TAG 78E24CEBD35C52122CACB9267D9A6DF2CF5B9FAADDBA5A9560182B0E5F517CAD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4716,6 +4716,11 @@ class DataService {
     getKeywordList(params) {
         return this.doPut('dm/getGKeyword', params);
     }
+
+    queryDmDocument(params) {
+        return this.doPut('dm/queryDmDocList', params);
+    }
+    
     queryAmSpecificCriteria(params) {
         return this.doPut('audit/getAmSpecificCriteriaList', params);
     }
