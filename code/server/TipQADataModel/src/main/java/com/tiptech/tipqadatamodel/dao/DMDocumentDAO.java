@@ -1,4 +1,4 @@
-// LINT_TAG E5EF245E72287FD23A530D789D07005E4803B28D285D43BFAD885D1BE2ACA0FC
+// LINT_TAG AE9E11F706E03EF760394FD64F83CC98EF26CB55E8AD592438DDAD3E6DAA5D7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
@@ -870,6 +871,21 @@ public class DMDocumentDAO extends BaseDAO {
             // from dm_released
             i++;
             dto.setDocumentStoredAs((String)item[i]);
+            
+            // additional fields?
+            List<CustomDataDTO> addFields = new ArrayList<>();
+            if ( selects.size() > 0 ) {
+                int z = 80;
+                for ( SelectDTO s : selects ) {
+                    z++;
+                    CustomDataDTO data = new CustomDataDTO();
+                    data.setName(s.getSelectAs());
+                    data.setDisplayName(s.getDisplayKey());
+                    data.setCustomValue(item[z]);
+                    addFields.add(data);
+                }
+            }
+            dto.setAdditionalFields(addFields);
             
             response.add(dto);
         }

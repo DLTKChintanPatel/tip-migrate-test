@@ -1,4 +1,4 @@
-// LINT_TAG 7BCA1E4FD2E2E1F9031650C45A366D5CA63A64C59423278AB11792A8A8535CA0
+// LINT_TAG 91C9429098EE884BB4081981E967C87253C71532634FAD811942AFEA8486DA28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -134,6 +135,8 @@ public class DmDocumentResultDTO {
     private String alwViewObsDoc;
     private String typeRestricted;
     private String docRevIndex;
+    
+    private List<CustomDataDTO> additionalFields;
     
     
     public DmDocumentResultDTO() {
@@ -849,6 +852,14 @@ public class DmDocumentResultDTO {
 
     public void setViewOnly(boolean viewOnly) {
         this.viewOnly = viewOnly;
+    }
+
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
     }
 
 }
