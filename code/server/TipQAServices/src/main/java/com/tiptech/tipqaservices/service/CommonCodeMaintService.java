@@ -584,7 +584,7 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GtStdUsedDAO gtStdUsedDAO;
-    
+
     @Autowired
     private GtVendUseDAO gtVendUseDAO;
 
@@ -2855,6 +2855,61 @@ public class CommonCodeMaintService {
         } else {
             String[] excluded = {"gtMasterPk", "whoModified"};
             req.setRStatus("A");
+            if (!StringHelper.isNullorEmpty(req.getStockRoom())) {
+                GtStockRoom gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(), "A", businessUnits);
+                if (gtStockRoom == null) {
+                    response.setMessage("WRONG STOCKROOM");
+                }
+            }
+            if (!StringHelper.isNullorEmpty(req.getLocation())) {
+                GtLocation location = gtLocationDAO.getStockRoomLocation(req.getLocation(), "A", businessUnits);
+                if (location == null) {
+                    response.setMessage("WRONG STOCKROOM lOCATION");
+                }
+            }
+            if (!StringHelper.isNullorEmpty(req.getGtStatusCode())) {
+                GtStatus gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(), "A", businessUnits);
+                if (gtStatus == null) {
+                    response.setMessage("WRONG TOOL STATUS");
+                }
+            }
+            if (!StringHelper.isNullorEmpty(req.getToolCriticalityCode())) {
+                GtToolCriticality gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), "A", businessUnits);
+                if (gtToolCriticality == null) {
+                    response.setMessage("WRONG TOOL CRITICALITY CODE");
+                }
+
+            }
+            if (!StringHelper.isNullorEmpty(req.getToolClass())) {
+                GtToolClass gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), "A", businessUnits);
+
+                if (gtToolClass == null) {
+                    response.setMessage("WRONG TOOL CLASSIFICATION CODE");
+                }
+
+            }
+
+            if (!StringHelper.isNullorEmpty(req.getToolLimitationCode())) {
+                GtToolLimitations gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), "A", businessUnits);
+                if (gtToolLimitations == null) {
+                    response.setMessage("WRONG TOOL LIMITATION CODE");
+                }
+
+            }
+
+            if (!StringHelper.isNullorEmpty(req.getToolFamily())) {
+                GtToolFamily gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), "A", businessUnits);
+                if (gtToolFamily == null) {
+                    response.setMessage("WRONG TOOL FAMILY");
+                }
+            }
+            if (!StringHelper.isNullorEmpty(req.getGtype())) {
+                GtType gtType = gtTypeDAO.getGtType(req.getGtype(), businessUnits);
+                if (gtType == null) {
+                    response.setMessage("WRONG TOOL TYPE");
+                }
+            }
+
             PropertyHelper.copyProperties(req, newGtMaster, excluded);
             newGtMaster.setWhoModified(userInfo.getLoginId());
 
@@ -3547,7 +3602,7 @@ public class CommonCodeMaintService {
 
     }
 
-   public GtCommCritResponseDTO deleteGtCommCrit(GtCommCritRequestDTO req) {
+    public GtCommCritResponseDTO deleteGtCommCrit(GtCommCritRequestDTO req) {
         GtCommCritResponseDTO response = new GtCommCritResponseDTO();
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtCommCrit gtCommCrit = null;
@@ -3559,6 +3614,7 @@ public class CommonCodeMaintService {
         PropertyHelper.copyProperties(req, response);
         return response;
     }
+
     public GtVendUseResponseListDTO getVendUse(GtVendUseRequestDTO req) {
         GtVendUseResponseListDTO response = new GtVendUseResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -3573,7 +3629,7 @@ public class CommonCodeMaintService {
         response.setGtVendUseList(venduseList);
         return response;
     }
-       
+
     public GtVendUseResponseDTO saveOrUpdateVendUse(GtVendUseRequestDTO req) throws Exception {
         GtVendUseResponseDTO response = new GtVendUseResponseDTO();
         GtVendUse gtVendUse = new GtVendUse();
@@ -3583,9 +3639,9 @@ public class CommonCodeMaintService {
         if (gtVendUse != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_GT_VEND_USE");
         } else {
-            
+
             if (req.isIsNew()) {
-              PropertyHelper.copyProperties(req, newGtVendUse);
+                PropertyHelper.copyProperties(req, newGtVendUse);
                 gtVendUseDAO.saveOrUpdateVendUse(newGtVendUse, req.isIsNew());
             } else {
                 PropertyHelper.copyProperties(req, gtVendUse);
@@ -3597,19 +3653,19 @@ public class CommonCodeMaintService {
         return response;
 
     }
-    
+
     public GtCommToCritResponseDTO deleteGtCommToCrit(GtCommToCritRequestDTO req) {
-         GtCommToCritResponseDTO response = new GtCommToCritResponseDTO();
-         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-         GtCommToCrit gtCommToCrit= null;
-         gtCommToCrit =gtCommToCritDAO.getCommonRelation(req.getCritCode(), req.getCommRefNum(), businessUnit);
-         if (gtCommToCrit == null) {
+        GtCommToCritResponseDTO response = new GtCommToCritResponseDTO();
+        List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GtCommToCrit gtCommToCrit = null;
+        gtCommToCrit = gtCommToCritDAO.getCommonRelation(req.getCritCode(), req.getCommRefNum(), businessUnit);
+        if (gtCommToCrit == null) {
             response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
         }
         gtCommToCritDAO.deleteCommonCalibration(gtCommToCrit);
         PropertyHelper.copyProperties(req, response);
         return response;
-         
-     }
-       
+
+    }
+
 }

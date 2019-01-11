@@ -5,15 +5,19 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
  *
  * @author SriHarsha
  */
-public class GtTstStationRequestDTO extends BaseDTO{
-   private String toolNum;
+public class GtTstStationRequestDTO extends BaseDTO {
+
+    private String toolNum;
     private String subToolNum;
     private String businessUnit;
     private String location;
@@ -21,7 +25,8 @@ public class GtTstStationRequestDTO extends BaseDTO{
     private String gtStatusCode;
     private String manufacturerSn;
     private String partNumber;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date calDueDate;
     private String whoModified;
     private String gtype;
@@ -33,7 +38,7 @@ public class GtTstStationRequestDTO extends BaseDTO{
     private String locationCmnts;
     private String modelNum;
     private String rangeNum;
-    private  boolean isNew;
+    private boolean isNew;
 
     /**
      * @return the toolNum
@@ -314,6 +319,5 @@ public class GtTstStationRequestDTO extends BaseDTO{
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
-    
-    
+
 }
