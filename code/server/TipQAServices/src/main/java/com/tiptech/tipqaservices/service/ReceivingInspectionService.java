@@ -1,4 +1,4 @@
-// LINT_TAG 8D96D6413D0A9C11E050B46F18FC3E982AAC7D9D673DEE6401DB78E9798B5527
+// LINT_TAG 8EF6514FD0F6DB68643567180F8D42DCA1FD0C66960ED566F481978DF1A91E42
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2445,13 +2445,13 @@ public class ReceivingInspectionService {
         PropertyHelper.copyProperties(dtoRec, riRecord, ignoreArray);
         
         if("T".equals(dtoRec.getIsTextRevised())) {
-            riRecord.setAuditCommentsMtsn(memoService.saveMemo("RI", dtoRec.getBusinessUnit(), dto.getAuditCommentsText(), dtoRec.getAuditCommentsMtsn()));
+            riRecord.setAuditCommentsMtsn(memoService.saveMemoHtml("RI", dtoRec.getBusinessUnit(), dto.getAuditCommentsText(), dtoRec.getAuditCommentsMtsn()));
         }
         
         if(riRecord.getLotQty().compareTo(BigDecimal.ONE) < 0) {
             response.setMessage("LOT_QUANTITY_CANNOT_BE_ZERO");
             return response;
-        } else if(riRecord.getLotQty().compareTo(riRecord.getQtyOpen().add(riRecord.getQtyAccepted()).add(riRecord.getQtyRejected()).add(riRecord.getQtyScrap()).add(riRecord.getQtyMrb()).add(riRecord.getQtyDestroyed())) == 0) {
+        } else if(riRecord.getLotQty().compareTo(riRecord.getQtyOpen().add(riRecord.getQtyAccepted()).add(riRecord.getQtyRejected()).add(riRecord.getQtyScrap()).add(riRecord.getQtyMrb()).add(riRecord.getQtyDestroyed())) != 0) {
             response.setMessage("SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY");
             return response;            
         } else if(isNullorEmpty(riRecord.getReceiverNum()) || "".equals(riRecord.getReceiverNum().trim())) {
