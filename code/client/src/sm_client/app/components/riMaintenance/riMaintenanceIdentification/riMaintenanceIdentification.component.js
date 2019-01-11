@@ -1,4 +1,4 @@
-// LINT_TAG 259B6A1AB39C2AEDE24ACC1BD2A309770F676B62734430C48B4EF7C7097D4048
+// LINT_TAG 8966CD1D4BD88024E1667021EC07974CAB83FA3999F07942AEF5D9D0E0FFC0FB
 'use strict';
 import template from './riMaintenanceIdentification.html!text';
 import controller from './riMaintenanceIdentification.controller';
