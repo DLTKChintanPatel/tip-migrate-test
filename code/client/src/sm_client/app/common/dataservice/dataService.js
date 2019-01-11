@@ -1,4 +1,4 @@
-// LINT_TAG AE96CA2D11551A10169063A370EBB8B28B891D0C2D1A686D63A71D9E6657106C
+// LINT_TAG F156A64DEFACB7E5A88C1328F7C42FE4668623B83993ED069923530E8032D414
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5661,6 +5661,14 @@ class DataService {
 
     updateIpDefaultCriteriaRecord(params) {
         return this.doPut('ip/updateIpDefaultCriteria', params);
+    }
+
+    getCaListForEsca(params) {
+        return this.doPut('caGeneral/getCaListForEsca', params);
+    }
+
+    saveCaEscalationData(params) {
+        return this.doPut('ncGeneral/saveCaEscalationData', params);
     }
 
 
