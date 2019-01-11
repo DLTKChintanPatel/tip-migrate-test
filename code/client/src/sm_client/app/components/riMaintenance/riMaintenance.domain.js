@@ -1,9 +1,9 @@
-// LINT_TAG 509A6385C7E0620AF23610373BF0FEE0E1BA748679D06A51F6841B1A4227F75C
+// LINT_TAG 9BADBC8F1D0E4FCDD4C07BE0B40089793D2D23FEC3F84B7685FCE3F4C9CE6642
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
-class ReceivingInspectionDomain {
+class RiMaintenanceDomain {
     constructor() {
         AP.set(this, {});
         // Global
@@ -26,7 +26,7 @@ class ReceivingInspectionDomain {
 
         // List Tab
         this.riMaintenanceListData = [];
-        this.currentReceivingInspectionGridResults = [];
+        this.currentRiMaintenanceGridResults = [];
         this.currentRIIndex = 0;
         this.firstRILoad = false;
         this.currentSelectedRI = {};
@@ -86,6 +86,7 @@ class ReceivingInspectionDomain {
 
         this.riCommentOld = null;
         this.isFieldsReadOnly = true;
+        this.recordNew = false;
     }
 
     clearQueryCheckBoxData() {
@@ -111,6 +112,7 @@ class ReceivingInspectionDomain {
 
     cancelChanges() {
         this.recordIsEdited = false;
+        this.recordNew = false;
         this.clearIdentificationTab();
         this.clearCriteriaTab();
     }
@@ -144,8 +146,8 @@ class ReceivingInspectionDomain {
     }
 
     static factory() {
-        return new ReceivingInspectionDomain();
+        return new RiMaintenanceDomain();
     }
 }
 
-export default ReceivingInspectionDomain;
+export default RiMaintenanceDomain;

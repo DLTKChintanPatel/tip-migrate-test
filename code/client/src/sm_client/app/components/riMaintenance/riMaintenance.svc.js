@@ -1,4 +1,4 @@
-// LINT_TAG 5CF53102E41849D10CB8345960BF5CF557D6C5BE33F5C801A0D74D2CE5E6C0AC
+// LINT_TAG 961217272D5E262E6E296A2475A8420032220F631250670F6E7C391F821CB2C4
 'use strict';
 
 class ReceivingInspectionService {
@@ -6,12 +6,16 @@ class ReceivingInspectionService {
         this.dataService = dataService;
     }
 
+    getRIIdent(params) {
+        return this.dataService.getRIIdent(params).then(result => result.data);
+    }
+
     updateRiIdentificationRecord(params) {
         return this.dataService.updateRiIdentificationRecord(params).then(result => result.data);
     }
 
-    saveRiIdentificationRecord(params) {
-        return this.dataService.saveRiIdentificationRecord(params).then(result => result.data);
+    createRiIdentificationRecord(params) {
+        return this.dataService.createRiIdentificationRecord(params).then(result => result.data);
     }
 
     saveRITransactList(params) {

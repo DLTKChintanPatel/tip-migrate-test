@@ -1,4 +1,4 @@
-// LINT_TAG 6EEA91C5801CC5AA4963D73F1AB99E16628994DA83E2DF37CE6E0FDB511EE2AA
+// LINT_TAG 1E36F2B1FE20BBBB714F72147A1A4F3FA47B0D8A2277957CA3ED005AAA363916
 'use strict';
 import template from './chProductComplaint.html!text';
 import controller from './chProductComplaint.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 42998058B40AD5E2E3BB0646E1770F383C5D452DB54D576B46005D235597C4F9
+// LINT_TAG A1F64D646691B469B3E736034160B00561894F1EEEE966AC1DBBBE0FEBB08037
 'use strict';
 import template from './standardTextQuery.html!text';
 import controller from './standardTextQuery.controller';
