@@ -941,14 +941,14 @@ public class DMDocumentDAO extends BaseDAO {
         int count = 0;
         if(succes){
          String sql = "select COUNT(1) as cnt from DM_APPR "
-                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND approval_status is null";
+                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN";
           SQLQuery query = session.createSQLQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
            query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("DMSN", dmsn);
         count = (Integer) query.uniqueResult();
         }else{
          String sql = "select COUNT(1) as cnt from DM_APPR "
-                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND approval_status is not null";
+                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND approval_status is not null and approval_status <>'REJ' ";
           SQLQuery query = session.createSQLQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
            query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("DMSN", dmsn);
