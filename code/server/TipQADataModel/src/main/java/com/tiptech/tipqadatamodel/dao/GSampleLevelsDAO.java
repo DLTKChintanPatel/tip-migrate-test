@@ -1,4 +1,4 @@
-// LINT_TAG FE19BE0E182702DA4AD1EF02D02CE00333FB600C727EA70DD8A8BFFED0D6288D
+// LINT_TAG C4E27AE08E1BD2546F3AC4E28D69233F6D10F2D838DDBAF9D3EA6EA1D2329251
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSampleLevels;
+import com.tiptech.tipqadatamodel.domain.GSampleLevelsExt;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -65,6 +66,16 @@ public class GSampleLevelsDAO extends BaseDAO{
         cr.add(Restrictions.eq("businessUnit", businessUnit));      
         cr.add(Restrictions.eq("inspectionLevel", inspectionLevel));
         GSampleLevels resultList = (GSampleLevels) cr.uniqueResult();
+        return resultList;
+    }
+    
+    @Transactional
+    public GSampleLevelsExt getInspectionLevelExt( long GSampleLevelsPk, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSampleLevelsExt.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));      
+        cr.add(Restrictions.eq("GSampleLevelsPk", GSampleLevelsPk));
+        GSampleLevelsExt resultList = (GSampleLevelsExt) cr.uniqueResult();
         return resultList;
     }
 }
