@@ -1,4 +1,4 @@
-// LINT_TAG 732857D94FAB530DB6D44D6C235B984ED414D50B4966DD9E17F2F8CC5C13E54
+// LINT_TAG C33681450CA33372C942BD5BDD46819974DB30B7055E833D907177F39E03C12F
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -123,6 +123,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                     self.riMaintenanceRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.riMaintenanceRowData) {
                         this.domain.currentSelectedRI = self.riMaintenanceRowData
+                        super.initializeRiRecord();
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
