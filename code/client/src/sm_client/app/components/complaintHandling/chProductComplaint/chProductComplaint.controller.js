@@ -1,4 +1,4 @@
-// LINT_TAG B7F4C161A3D6AEC0552A2F07306111EC2FA0C50BE468EE2EEC512CC0F483AB89
+// LINT_TAG 9BD2C96C244110C53D7009E78F2FA033B7DE2D351F85A586DE1973080AD532C
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -47,7 +47,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setChType( this.nctypesetupdomain.chType );
         }
-        this.creatingNC = false;
+        this.creatingCH = false;
         this.caChanged = new Set();
         this.oldCaValues = new Map();
         this.userClickedOkayForChDescWarning = [];
@@ -90,23 +90,23 @@ class ChProductComplaintController extends ComplaintHandlingController {
             }
         } );
         let self = this;
-        $scope.$on( 'NC_RECORD_CHANGED', () => {
+        $scope.$on( 'CH_RECORD_CHANGED', () => {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             // Activate not needed, state.go reloads the page & data already
             // this.activate();
         } );
 
         $scope.$on( 'RECORD_CHANGED', function () {
-            //Called from UI config tab of NC Type Setup
+            //Called from UI config tab of CH Type Setup
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
 
         
-        $scope.$on( 'NC_MODIFY_KEY_DATA_UPDATED', () => {
+        $scope.$on( 'CH_MODIFY_KEY_DATA_UPDATED', () => {
             this.getAllocatedBasedOnLetter();
         } );
 
-        $scope.$on( 'NC_RECORD_SAVE', () => {
+        $scope.$on( 'CH_RECORD_SAVE', () => {
             this.saveCustomElementsData(this.chLineItem.chLetter);
             //this.validateChlinesData().then( () => {
                 this.saveData();
@@ -114,7 +114,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             //} );
         } );
 
-        $scope.$on( 'NC_RECORD_PROCESS', () => {
+        $scope.$on( 'CH_RECORD_PROCESS', () => {
             this.process();
         } );
 
@@ -189,7 +189,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
         let self = this;
-        this.sortableOptionsNCDrawer = {
+        this.sortableOptionsCHDrawer = {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper": 'clone',
@@ -214,7 +214,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 }
             }
         };
-        this.sortableOptionsStandardView = {
+        this.sortableOptionsComplaintView = {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper": 'clone',
@@ -223,7 +223,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             },
             "update": () => {
                 if( this.receiving ) {
-                    this.standardView.map( function ( i ) {
+                    this.complaintView.map( function ( i ) {
                         if( i.validationType == 'D' ) {
                             i.validationType = 'O';
                             self.updateChType( self );
@@ -234,21 +234,89 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 }
             }
         };
-
+        this.sortableOptionsProductInfoView = {
+            "connectWith": '#CHProductComplaintParentId .tipitem',
+            'ui-floating': true,
+            "helper": 'clone',
+            "receive":        () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if( this.receiving ) {
+                    this.productInfoView.map( function ( i ) {
+                        if( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateChType( self );
+                        }
+                        return i.id;
+                    } )
+                    this.receiving = false;
+                }
+            }
+        };
+        this.sortableOptionsProductCommentView = {
+            "connectWith": '#CHProductComplaintParentId .tipitem',
+            'ui-floating': true,
+            "helper": 'clone',
+            "receive":        () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if( this.receiving ) {
+                    this.productCommentView.map( function ( i ) {
+                        if( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateChType( self );
+                        }
+                        return i.id;
+                    } )
+                    this.receiving = false;
+                }
+            }
+        };
+        this.sortableOptionsProblemDescriptionView = {
+            "connectWith": '#CHProductComplaintParentId .tipitem',
+            'ui-floating': true,
+            "helper": 'clone',
+            "receive":        () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if( this.receiving ) {
+                    this.problemDescriptionView.map( function ( i ) {
+                        if( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateChType( self );
+                        }
+                        return i.id;
+                    } )
+                    this.receiving = false;
+                }
+            }
+        };
         if ( this.userData.isWebAdmin == false ) {
-            this.sortableOptionsNCDrawer = {
+            this.sortableOptionsCHDrawer = {
                 "disabled": true
             };
             this.sortableOptionsGeneralView = {
                 "disabled": true
             };
-            this.sortableOptionsStandardView = {
+            this.sortableOptionsComplaintView = {
+                "disabled": true
+            };
+            this.sortableOptionsProductInfoView = {
+                "disabled": true
+            };
+            this.sortableOptionsProductCommentView = {
+                "disabled": true
+            };
+            this.sortableOptionsProblemDescriptionView = {
                 "disabled": true
             };
         }
     }
 
-    limitByNCQty() {
+    limitByCHQty() {
         let limit = this.chRecord.chQtyCh;
         if ( this.chLineItem.lineQty > limit) {
             this.chLineItem.lineQty = limit;
@@ -267,7 +335,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     initAttachmentBars () {
         this.discrepancyAttachSettings = {
             "isViewOnly":          false,
-            "moduleType":          "NC",
+            "moduleType":          "CH",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -279,7 +347,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
         this.standardDispoAttachSettings = {
             "isViewOnly":          false,
-            "moduleType":          "NC",
+            "moduleType":          "CH",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -291,7 +359,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
         this.investigationAttachSettings = {
             "isViewOnly":          false,
-            "moduleType":          "NC",
+            "moduleType":          "CH",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -306,10 +374,13 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.setupAttachBars( this.investigationAttachSettings );
     }
 
-    assignViewDataSources ( generalView, standardView, NCDrawerView ) {
+    assignViewDataSources ( generalView, complaintView, productInfoView, productCommentView, problemDescriptionView, CHDrawerView ) {
         this.assignUILayoutDataSources( generalView );
-        this.assignUILayoutDataSources( standardView );
-        this.assignUILayoutDataSources( NCDrawerView );
+        this.assignUILayoutDataSources( complaintView );
+        this.assignUILayoutDataSources( productInfoView );
+        this.assignUILayoutDataSources( productCommentView );
+        this.assignUILayoutDataSources( problemDescriptionView );
+        this.assignUILayoutDataSources( CHDrawerView );
     }
 
     dataModified () {
@@ -323,7 +394,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     defaultUiFields () {
-        this.NCDrawerView = [
+        this.CHDrawerView = [
 
         ];
         this.generalView = [
@@ -355,36 +426,470 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "bindValue":      "lineQty",
                 "drawRedBorder":  false,
                 "numMinValue": 0,
-                "ngBlurEventName": "limitByNCQty",
+                "ngBlurEventName": "limitByCHQty",
             },
         ]
 
-        this.generalView = [
+        this.productInfoView = [
             {
-                "id":                "workOrder",
-                "elementType":       "input",
-                "displayLabelID":    "WORK_ORDER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "chLineItem",
-                "bindValue":         "workOrder",
-                "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false
+                "id": "workOrder",
+                "elementType": "searchableinputwithaddbutton",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "workOrder",
+                "ngChangeEventName": "workOrderModified",
+                "ngClickEventName": "openWorkOrderFindForm",
+                "isAddButtonEnable": false,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             },
             {
-                "id":                "partNumber",
-                "elementType":       "input",
-                "displayLabelID":    "PART_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "chLineItem",
-                "bindValue":         "partNumber",
+                "id": "partNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "partNumber",
+                "ngClickEventName": "insertPartNumber",
+                "ngBlurEventName": "findPartNumberDetails",
                 "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "partDescription",
+                "elementType": "input",
+                "displayLabelID": "PART_DESCRIPTION",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true, // never editable
+                "dataSourceName": "chLineItem",
+                "bindValue": "partDescription",
+            },
+            {
+                "id":                "casn",
+                "elementType":       "input",
+                "displayLabelID":    "CANUMBER",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "dataSourceName":    "chLineItem",
+                "bindValue":         "casn",
+                // "ngChangeEventName": "handleCaChange",
+                // "ngClickEventName":  "handleCaSearch"
+            },
+            {
+                "id": "partNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "partNumber",
+                "ngClickEventName": "insertPartNumber",
+                "ngBlurEventName": "findPartNumberDetails",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "manufactureSite",
+                "elementType": "searchableinput",
+                "displayLabelID": "MANUFACTURER_SITE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "manufactureSite",
+                "ngClickEventName": "openManufacturingSiteFindForm",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
+            },
+            {
+                "id": "locateCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "LOCATION_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "locateCode",
+                "ngClickEventName": "openLocationFindForm",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "workSupervisor",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "WORK_SUPERVISOR",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "workSupervisor",
+                "ngChangeEventName": "dataModified",
+                "isDrilldown": true,
+                "drilldownClickEventName": "drilldownSupervisor",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "deviceType",
+                "elementType": "input",
+                "displayLabelID": "DEVICE_TYPE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "deviceType",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "productModelNum",
+                "elementType": "input",
+                "displayLabelID": "MODEL_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "productModelNum",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "lotNumber",
+                "elementType": "input",
+                "displayLabelID": "LOT_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "lotNumber",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "other",
+                "elementType": "input",
+                "displayLabelID": "OTHER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "other",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "supplierPartNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "SUPPLIER_PART_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "supplierPartNumber",
+                "ngChangeEventName": "dataModified",
+                "ngClickEventName": "openSupPartFindForm",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "mfgPartNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "MFG_PART_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSourceName": "chLineItem",
+                "bindValue": "mfgPartNumber",
+                "ngChangeEventName": "dataModified",
+                "ngClickEventName": "openMfgPartFindForm",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "contract",
+                "elementType": "searchableinput",
+                "displayLabelID": "CONTRACT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "contract",
+                "ngChangeEventName": "dataModified",
+                "ngClickEventName": "openContractFindForm",
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
+            },
+            {
+                "id": "ncProject",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROJECT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "ncProject",
+                "ngChangeEventName": "dataModified",
+                "ngClickEventName": "openProjectFindForm",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "returnAuthNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "RMA_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "returnAuthNumber",
+                "ngChangeEventName": "dataModified",
+                "ngClickEventName": "openRmaFindForm",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "toBeReturned",
+                "elementType": "checkbox",
+                "displayLabelID": "TO_BE_RETURNED",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "toBeReturned",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "dateExpectReturn",
+                "elementType": "date",
+                "displayLabelID": "DATE_OF_EXPECTED_RETURN",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "dateExpectReturn",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "dateActualReturn",
+                "elementType": "date",
+                "displayLabelID": "DATE_OF_ACTUAL_RETURN",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "dateActualReturn",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "orgSalesOrderNumber",
+                "elementType": "input",
+                "displayLabelID": "SALES_ORDER_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "orgSalesOrderNumber",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "orgSalesLineItemNumber",
+                "elementType": "input",
+                "displayLabelID": "SALES_ORDER_LINE_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "orgSalesLineItemNumber",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "invoiceDocNumber",
+                "elementType": "input",
+                "displayLabelID": "INVOICE_DOCUMENT_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "invoiceDocNumber",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "customerQarNumber",
+                "elementType": "input",
+                "displayLabelID": "CUSTOMER_QAR_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "customerQarNumber",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "value",
+                "elementType": "input",
+                "displayLabelID": "CUSTOMER_QAR_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "value",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "quantityShipped",
+                "elementType": "input",
+                "displayLabelID": "QUANTITY_SHIPPED",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "quantityShipped",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             }
         ];
 
-        this.standardView = [
+        this.productCommentView = [
+            {
+                "id":                      "productCommentsText",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "COMMENTS",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "width":                   'col-xs-12 col-sm-12 col-md-12 col-md-12',
+                "dataSourceName":          "chLineItem",
+                "bindValue":               "productCommentsText",
+                "attachmentSettingsName":  "productAttachSettings",
+                "attachmentSaveEventName": "saveProductAttachments",
+                "ngChangeEventName":       "updateProductCommentsText",
+                "drawRedBorder":           false
+            },
+        ];
+
+        this.problemDescriptionView = [
+            {
+                "id":                      "problemDescriptionText",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "EVENT_PROBLEM_DESCRIPTION",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "width":                   'col-xs-12 col-sm-12 col-md-12 col-md-12',
+                "dataSourceName":          "chLineItem",
+                "bindValue":               "problemDescriptionText",
+                "attachmentSettingsName":  "problemAttachSettings",
+                "attachmentSaveEventName": "saveProblemAttachments",
+                "ngChangeEventName":       "updateProductCommentsText",
+                "drawRedBorder":           false
+            },
+        ];
+
+
+        this.complaintView = [
             {
                 "id":                      "dateOfIncident",
                 "elementType":             "date",
@@ -409,6 +914,127 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "ngChangeEventName":       "dataModified",
                 "drawRedBorder":           false
             },
+            {
+                "id":                      "elaspedTimeIndicator",
+                "elementType":             "input",
+                "displayLabelID":          "ELAPSED_TIME_DAYS",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "dataSourceName":          "chLineItem",
+                "bindValue":               "elaspedTimeIndicator",
+                "ngChangeEventName":       "dataModified",
+                "drawRedBorder":           false
+            },
+            {
+                "id":                      "dateWarrantyExp",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_WARRANTY_EXPIRES",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "dataSourceName":          "chLineItem",
+                "bindValue":               "dateWarrantyExp",
+                "ngChangeEventName":       "dataModified",
+                "drawRedBorder":           false
+            },
+            {
+                "id":                      "eventLocation",
+                "elementType":             "date",
+                "displayLabelID":          "EVENT_LOCATION",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "dataSourceName":          "chLineItem",
+                "bindValue":               "eventLocation",
+                "ngChangeEventName":       "dataModified",
+                "drawRedBorder":           false
+            },
+            {
+                "id": "programCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROGRAM_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chLineItem",
+                "bindValue": "programCode",
+                "ngChangeEventName": "dataModified",
+                "ngClickEventName": "openProgramFindForm",
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
+            },
+            {
+                "id":                "complaintCode",
+                "elementType":       "codeWithDescription",
+                "displayLabelID":    "COMPLAINT_CODE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "chLineItem",
+                "dropdownselection": "complaintCodeList",
+                "bindValue":         "complaintCode",
+                "codePropertyName":  "complaintCode",
+                "descriptionPropertyName":  "complaintCodeDesc",
+                "ngChangeEventName": "dataModified",
+                "drawRedBorder":     false
+            },  
+            {
+                "id":                "productGroup",
+                "elementType":       "codeWithDescription",
+                "displayLabelID":    "PRODUCT_GROUP",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "chLineItem",
+                "dropdownselection": "productGroupList",
+                "bindValue":         "productGroup",
+                "codePropertyName":  "productGroup",
+                "descriptionPropertyName":  "productGroupDesc",
+                "ngChangeEventName": "dataModified",
+                "drawRedBorder":     false
+            },  
+            {
+                "id":                "productSubGroup",
+                "elementType":       "codeWithDescription",
+                "displayLabelID":    "PRODUCT_SUB_GROUP",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "chLineItem",
+                "dropdownselection": "productSubGroupList",
+                "bindValue":         "productSubGroup",
+                "codePropertyName":  "productSubGroup",
+                "descriptionPropertyName":  "productSubGroupDesc",
+                "ngChangeEventName": "dataModified",
+                "drawRedBorder":     false
+            },  
+            {
+                "id":                "environment",
+                "elementType":       "codeWithDescription",
+                "displayLabelID":    "ENVIRONMENT",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "chLineItem",
+                "dropdownselection": "environmentList",
+                "bindValue":         "environment",
+                "codePropertyName":  "environment",
+                "descriptionPropertyName":  "environmentDesc",
+                "ngChangeEventName": "dataModified",
+                "drawRedBorder":     false
+            },  
+            {
+                "id":                      "deviceSiteLoc",
+                "elementType":             "input",
+                "displayLabelID":          "DEVICE_SITE_LOCATION",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "dataSourceName":          "chLineItem",
+                "bindValue":               "deviceSiteLoc",
+                "ngChangeEventName":       "dataModified",
+                "drawRedBorder":           false
+            }
         ];
     }
 
@@ -452,9 +1078,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
     handleCaSearch () {
         angular.element( '#correctiveActionQuery' ).modal( 'show' );
         if ( this.chType.useTypeToCaTypeRel === 'T' ) {
-            openCorrectiveActionFindForm( this, 'NC', this.chType.typeCode );
+            openCorrectiveActionFindForm( this, 'CH', this.chType.typeCode );
         } else {
-            openCorrectiveActionFindForm( this, 'NC', null );
+            openCorrectiveActionFindForm( this, 'CH', null );
         }
     }
 
@@ -523,18 +1149,18 @@ class ChProductComplaintController extends ComplaintHandlingController {
             if ( this.chRecord.chSerials == 'T' || this.chRecord.chLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
-            this.chLineItem = this.getNCLine( 0 );
+            this.chLineItem = this.getCHLine( 0 );
             // this.checkModifyChline();    //TODO - Rework
             // this.formatDate();
             if ( !this.objectIsEmpty( this.chLineItem ) ) {
                 this.scope.currentNumber = 0;
-                this.scope.letterHighest = this.getHighestNCLine().chLetter;
+                this.scope.letterHighest = this.getHighestCHLine().chLetter;
                 this.chLineItemOrig = jQuery.extend( true, {}, this.chLineItem );
                 this.getAllocatedBasedOnLetter();
             } else {
                 //Create one if no letter exist
                 this.scope.currentNumber = -1;
-                this.creatingNC = true;
+                this.creatingCH = true;
                 this.clickAdd();
             }
         }
@@ -597,8 +1223,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if ( validateValue == 'D' ) {
             let alreadyHidden = false;
-            for(let i = 0; i < this.NCDrawerView.length; i++) {
-                let hiddenElement = this.NCDrawerView[i];
+            for(let i = 0; i < this.CHDrawerView.length; i++) {
+                let hiddenElement = this.CHDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -611,8 +1237,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
                 this.generalView = this.generalView.filter(function(el) { return el.id != element; });
-                this.standardView = this.standardView.filter(function(el) { return el.id != element; });
-                this.NCDrawerView.push(elmentToMove);
+                this.complaintView = this.complaintView.filter(function(el) { return el.id != element; });
+                this.productInfoView = this.productInfoView.filter(function(el) { return el.id != element; });
+                this.productCommentView = this.productCommentView.filter(function(el) { return el.id != element; });
+                this.problemDescriptionView = this.problemDescriptionView.filter(function(el) { return el.id != element; });
+                this.CHDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
         }
@@ -620,86 +1249,86 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     enableDisableFields() {
         if (this.lookUpUIElementById) {
-            this.setElementState("defectQty", "F", "O", this.chType.forceDefectQty);
-            this.setElementState("defectLocation", this.chType.lockDefLocFld, this.chType.defLocValidate, "F");
-            this.setElementState("dispPn", this.chType.lockDispPnFld, this.chType.dispPnValidate, "F");
-            this.setElementState("dispPnSn", this.chType.lockDispSnFld, this.chType.dispSnValidate, "F");
-            this.setElementState("referenceDesignator", "F", this.chType.dispRefDesigValidate, this.chType.forceReferenceDesig);
-            this.setElementState("chDesc", "F", "O", (this.chType.mustEnterNonconformDesc == "P") ? "T" : "F", this.chType.editChDescOnCreateTab);
+        //     this.setElementState("defectQty", "F", "O", this.chType.forceDefectQty);
+        //     this.setElementState("defectLocation", this.chType.lockDefLocFld, this.chType.defLocValidate, "F");
+        //     this.setElementState("dispPn", this.chType.lockDispPnFld, this.chType.dispPnValidate, "F");
+        //     this.setElementState("dispPnSn", this.chType.lockDispSnFld, this.chType.dispSnValidate, "F");
+        //     this.setElementState("referenceDesignator", "F", this.chType.dispRefDesigValidate, this.chType.forceReferenceDesig);
+        //     this.setElementState("chDesc", "F", "O", (this.chType.mustEnterNonconformDesc == "P") ? "T" : "F", this.chType.editChDescOnCreateTab);
 
-        // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
-        // however a line qty is ALWAYS required
-            if( this.chRecord ) {
+        // // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
+        // // however a line qty is ALWAYS required
+        //     if( this.chRecord ) {
 
-                this.isChNonTraceable = ( this.chRecord.chSerials == 'F' && this.chRecord.chLotControlled == 'F' );
-                let lineQtyReadOnly = this.isChNonTraceable == false ? "T" : "F";
-                this.setElementState("lineQty", lineQtyReadOnly, "O", "F");
-                this.lookUpUIElementById.lineQty.isRequired = true;
+                this.isChNonTraceable = this.chRecord.chSerials == 'F';
+        //         let lineQtyReadOnly = this.isChNonTraceable == false ? "T" : "F";
+        //         this.setElementState("lineQty", lineQtyReadOnly, "O", "F");
+        //         this.lookUpUIElementById.lineQty.isRequired = true;
         
-                let validate = "O";
-                validate = (this.chType.activateDis == 'T' || this.chType.activateDispositionManager == 'T') ? "O" : "D";
-                if (this.chRecord.chStatus == "WD") {
-                    this.setElementState("detailTaskPlanReq", (this.chPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", "D", "F");
-                } else {
-                    this.setElementState("detailTaskPlanReq", (this.chPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
-                }
+        //         let validate = "O";
+        //         validate = (this.chType.activateDis == 'T' || this.chType.activateDispositionManager == 'T') ? "O" : "D";
+        //         if (this.chRecord.chStatus == "WD") {
+        //             this.setElementState("detailTaskPlanReq", (this.chPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", "D", "F");
+        //         } else {
+        //             this.setElementState("detailTaskPlanReq", (this.chPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
+        //         }
 
-                // if (validate == "O") {
-                //     this.lookUpUIElementById.detailTaskPlanReq.dataSource.detailTaskPlanReq = this.chType.activateTaskPlanningDis;
-                // }
+        //         // if (validate == "O") {
+        //         //     this.lookUpUIElementById.detailTaskPlanReq.dataSource.detailTaskPlanReq = this.chType.activateTaskPlanningDis;
+        //         // }
         
-                let readOnly = (this.chPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
-                validate = (this.chPwAdmin.allowEditInvestigation == "1" || this.chPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
-                this.setElementState("chInvestigation", readOnly, validate, (this.chType.mustEnterInvestigation == "P") ? "T" : "F", this.chType.editInvestOnCreateTab);
-                this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
-                if ((this.chRecord.chStatus != 'WCL') && (this.chRecord.chStatus != 'CLS')) {
-                    let allowCaNumberEdit = this.chType.allowCaAssociation === 'T';
-                    this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
-                    this.lookUpUIElementById.canumber.showSearch = !this.lookUpUIElementById.canumber.isReadOnly;
-                    this.lookUpUIElementById.canumber.showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && !this.chData.recordAlreadyLocked;
-                }
-                if(this.chType.activateTaskPlanningDis == 'F'){
-                    this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
-                }
+        //         let readOnly = (this.chPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
+        //         validate = (this.chPwAdmin.allowEditInvestigation == "1" || this.chPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
+        //         this.setElementState("chInvestigation", readOnly, validate, (this.chType.mustEnterInvestigation == "P") ? "T" : "F", this.chType.editInvestOnCreateTab);
+        //         this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
+        //         if ((this.chRecord.chStatus != 'WCL') && (this.chRecord.chStatus != 'CLS')) {
+        //             let allowCaNumberEdit = this.chType.allowCaAssociation === 'T';
+        //             this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
+        //             this.lookUpUIElementById.canumber.showSearch = !this.lookUpUIElementById.canumber.isReadOnly;
+        //             this.lookUpUIElementById.canumber.showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && !this.chData.recordAlreadyLocked;
+        //         }
+        //         if(this.chType.activateTaskPlanningDis == 'F'){
+        //             this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
+        //         }
         
-                switch (this.chRecord.chStatus) {
-                    case "NEW":
-                        this.setElementState("causeCode", "F", "O", this.chType.fillCcNew, this.chType.editCauseOnCreateTab);
-                        this.setElementState("defectCode", "F", "O", this.chType.fillDefNew, this.chType.editDefectOnCreateTab);
-                        this.setElementState("disposition", "F", "O", this.chType.fillDisNew, this.chType.editDispOnCreateTab);
-                        this.setElementState("processCode", "F", "O", this.chType.fillPcNew, this.chType.editProcessOnCreateTab);
-                        this.setElementState("defectLocation", this.chType.lockDefLocFld, "O", this.chType.fillDefLocNew, this.chType.editDefectLocOnCreateTab);
-                        this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
-                        break;
-                    case "SPR":
-                        this.setElementState("causeCode", "F", "O", this.chType.fillCcSpr, this.chType.editCauseOnCreateTab);
-                        this.setElementState("defectCode", "F", "O", this.chType.fillDefSpr, this.chType.editDefectOnCreateTab);
-                        this.setElementState("disposition", "F", "O", this.chType.fillDisSpr, this.chType.editDispOnCreateTab);
-                        this.setElementState("processCode", "F", "O", this.chType.fillPcSpr, this.chType.editProcessOnCreateTab);
-                        this.setElementState("defectLocation", this.chType.lockDefLocFld, "O", this.chType.fillDefLocSpr, this.chType.editDefectLocOnCreateTab);
-                        break;
-                    // case "WPD":
-                    default:
-                        this.setElementState("causeCode", "F", "O", this.chType.fillCcWpd, this.chType.editCauseOnCreateTab);
-                        this.setElementState("defectCode", "F", "O", this.chType.fillDefWpd, this.chType.editDefectOnCreateTab);
-                        this.setElementState("disposition", "F", "O", this.chType.fillDisWpd, this.chType.editDispOnCreateTab);
-                        this.setElementState("processCode", "F", "O", this.chType.fillPcWpd, this.chType.editProcessOnCreateTab);
-                        this.setElementState("defectLocation", this.chType.lockDefLocFld, "O", this.chType.fillDefLocWpd, this.chType.editDefectLocOnCreateTab);
-                        break;
-                    // default:
-                    //     this.setElementState("causeCode", "T", "O", "F");
-                    //     this.setElementState("defectCode", "T", "O", "F");
-                    //     this.setElementState("disposition", "T", "O", "F");
-                    //     this.setElementState("processCode", "T", "O", "F");
-                    //     break;
-                }
-            }
+        //         switch (this.chRecord.chStatus) {
+        //             case "NEW":
+        //                 this.setElementState("causeCode", "F", "O", this.chType.fillCcNew, this.chType.editCauseOnCreateTab);
+        //                 this.setElementState("defectCode", "F", "O", this.chType.fillDefNew, this.chType.editDefectOnCreateTab);
+        //                 this.setElementState("disposition", "F", "O", this.chType.fillDisNew, this.chType.editDispOnCreateTab);
+        //                 this.setElementState("processCode", "F", "O", this.chType.fillPcNew, this.chType.editProcessOnCreateTab);
+        //                 this.setElementState("defectLocation", this.chType.lockDefLocFld, "O", this.chType.fillDefLocNew, this.chType.editDefectLocOnCreateTab);
+        //                 this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
+        //                 break;
+        //             case "SPR":
+        //                 this.setElementState("causeCode", "F", "O", this.chType.fillCcSpr, this.chType.editCauseOnCreateTab);
+        //                 this.setElementState("defectCode", "F", "O", this.chType.fillDefSpr, this.chType.editDefectOnCreateTab);
+        //                 this.setElementState("disposition", "F", "O", this.chType.fillDisSpr, this.chType.editDispOnCreateTab);
+        //                 this.setElementState("processCode", "F", "O", this.chType.fillPcSpr, this.chType.editProcessOnCreateTab);
+        //                 this.setElementState("defectLocation", this.chType.lockDefLocFld, "O", this.chType.fillDefLocSpr, this.chType.editDefectLocOnCreateTab);
+        //                 break;
+        //             // case "WPD":
+        //             default:
+        //                 this.setElementState("causeCode", "F", "O", this.chType.fillCcWpd, this.chType.editCauseOnCreateTab);
+        //                 this.setElementState("defectCode", "F", "O", this.chType.fillDefWpd, this.chType.editDefectOnCreateTab);
+        //                 this.setElementState("disposition", "F", "O", this.chType.fillDisWpd, this.chType.editDispOnCreateTab);
+        //                 this.setElementState("processCode", "F", "O", this.chType.fillPcWpd, this.chType.editProcessOnCreateTab);
+        //                 this.setElementState("defectLocation", this.chType.lockDefLocFld, "O", this.chType.fillDefLocWpd, this.chType.editDefectLocOnCreateTab);
+        //                 break;
+        //             // default:
+        //             //     this.setElementState("causeCode", "T", "O", "F");
+        //             //     this.setElementState("defectCode", "T", "O", "F");
+        //             //     this.setElementState("disposition", "T", "O", "F");
+        //             //     this.setElementState("processCode", "T", "O", "F");
+        //             //     break;
+        //         }
+        //    }
         } else {
             setTimeout(() => this.enableDisableFields());
         }
     }
 
-    /**Prepare for Ch Type setup. This function will be called only if user is coming from NC Type setup */
+    /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
@@ -708,26 +1337,26 @@ class ChProductComplaintController extends ComplaintHandlingController {
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType( scope ) {
         let self = scope;
-        self.chType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired? "T" : "F";
-        self.chType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
-        self.chType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked? "T" : "F";
-        self.chType.dispPnValidate = self.lookUpUIElementById.dispPn.validationType;
-        self.chType.lockDispPnFld = self.lookUpUIElementById.dispPn.isLocked? "T" : "F";
-        self.chType.dispSnValidate = self.lookUpUIElementById.dispPnSn.validationType;
-        self.chType.lockDispSnFld = self.lookUpUIElementById.dispPnSn.isLocked? "T" : "F";
-        self.chType.dispRefDesigValidate = self.lookUpUIElementById.referenceDesignator.validationType;
-        self.chType.forceReferenceDesig = self.lookUpUIElementById.referenceDesignator.forceRequired? "T" : "F";
+        // self.chType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired? "T" : "F";
+        // self.chType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
+        // self.chType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked? "T" : "F";
+        // self.chType.dispPnValidate = self.lookUpUIElementById.dispPn.validationType;
+        // self.chType.lockDispPnFld = self.lookUpUIElementById.dispPn.isLocked? "T" : "F";
+        // self.chType.dispSnValidate = self.lookUpUIElementById.dispPnSn.validationType;
+        // self.chType.lockDispSnFld = self.lookUpUIElementById.dispPnSn.isLocked? "T" : "F";
+        // self.chType.dispRefDesigValidate = self.lookUpUIElementById.referenceDesignator.validationType;
+        // self.chType.forceReferenceDesig = self.lookUpUIElementById.referenceDesignator.forceRequired? "T" : "F";
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView ];
         super.activateTypeCodeSetup( combinedArrayOfAllSection );
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the chType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView ];
         super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateChType );
     }
 
@@ -899,7 +1528,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     validateChlinesRequired ( index, deferred ) {
         if ( index < this.chData.chlines.length ) {
             this.scope.currentNumber = index;
-            this.chLineItem = this.getNCLine( index );
+            this.chLineItem = this.getCHLine( index );
 
             if ( this.isRequired( "causeCode", this.chLineItem.causeCode, this.vari[0].CAUSE_CODE_REQUIRED ) ) {
                 this.checkModifyChline();
@@ -1031,7 +1660,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         } else {
             // let previousLetter = angular.copy(this.chLineItem.chLetter);
             this.scope.currentNumber = this.origIdx;
-            this.chLineItem = this.getNCLine( this.scope.currentNumber );
+            this.chLineItem = this.getCHLine( this.scope.currentNumber );
             // if( previousLetter != this.chLineItem.chLetter ) {
                 // this.loadCustomElementsData(this.chLineItem.chLetter);   //TODO - Need to implement
             // }
@@ -1111,7 +1740,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                             angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                         } else {
                             self.chData.chlines = data.chLineList;
-                            self.chLineItem = self.getNCLine( self.scope.currentNumber );
+                            self.chLineItem = self.getCHLine( self.scope.currentNumber );
                             self.resetMemoTextFlags();
                             super.chDataWasSaved();
                             this.checkModifyChline();
@@ -1126,7 +1755,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                                             "oldCaSn":      null,
                                             "caNumber":     newCaNumber,
                                             "caSn":         null,
-                                            "modLinkFrom":  'NC',
+                                            "modLinkFrom":  'CH',
                                             "modLinkSn":    this.chRecord.chsn,
                                             "modLinkNum":   this.chRecord.chnumber,
                                             "isMaster":     'F',
@@ -1258,7 +1887,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     }
                     if ( data.isCreateApprovalGroup ) {
                         self.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                        openPersonApprovalGroupModal( self, "NC_APPROVALS" );
+                        openPersonApprovalGroupModal( self, "CH_APPROVALS" );
                     } else {
                         let reqParams = {
                             "chnumber":       data.chRecord.chnumber,
@@ -1322,16 +1951,16 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
-            this.chLineItem = this.getNCLine( index );
-            this.loadCustomElementsData(this.chLineItem.chLetter);
+            this.chLineItem = this.getCHLine( index );
+            // this.loadCustomElementsData(this.chLineItem.chLetter); //TODO
             this.checkModifyChline();
             this.getAllocatedBasedOnLetter();
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
             //this.validateChlinesData( () => {
                 this.saveData().then( () => {
-                    this.chLineItem = this.getNCLine( index );
-                    this.loadCustomElementsData(this.chLineItem.chLetter);
+                    this.chLineItem = this.getCHLine( index );
+                    // this.loadCustomElementsData(this.chLineItem.chLetter);   //TODO
                     this.checkModifyChline();
                     this.getAllocatedBasedOnLetter();
                 } );
@@ -1486,9 +2115,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
             if ( this.scope.currentNumber > 0 ) {
                 this.scope.currentNumber--;
             }
-            this.chLineItem = this.getNCLine( this.scope.currentNumber );
+            this.chLineItem = this.getCHLine( this.scope.currentNumber );
             this.loadCustomElementsData(this.chLineItem.chLetter);
-            this.scope.letterHighest = this.getHighestNCLine().chLetter ? this.getHighestNCLine().chLetter : '';
+            this.scope.letterHighest = this.getHighestCHLine().chLetter ? this.getHighestCHLine().chLetter : '';
             this.checkModifyChline();
             this.updateViews();
             this.saveData();
@@ -1523,7 +2152,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         }
     }
 
-    getNCLine ( index ) {
+    getCHLine ( index ) {
         // this.resetMemoTextFlags();
         if ( index > -1 ) {
             if ( this.chData.chlines && this.chData.chlines.length > 0 ) {
@@ -1558,15 +2187,15 @@ class ChProductComplaintController extends ComplaintHandlingController {
         }
     }
 
-    getHighestNCLine () {
+    getHighestCHLine () {
         if ( this.chData.chlines && this.chData.chlines.length > 0 ) {
-            let largestNCLineIndex = 0;
+            let largestCHLineIndex = 0;
             for ( let i = 0; i < this.chData.chlines.length; i++ ) {
-                if ( this.getNumberFromLetter( this.chData.chlines[i].chLetter ) > this.getNumberFromLetter( this.chData.chlines[largestNCLineIndex].chLetter ) ) {
-                    largestNCLineIndex = i;
+                if ( this.getNumberFromLetter( this.chData.chlines[i].chLetter ) > this.getNumberFromLetter( this.chData.chlines[largestCHLineIndex].chLetter ) ) {
+                    largestCHLineIndex = i;
                 }
             }
-            return this.chData.chlines[largestNCLineIndex];
+            return this.chData.chlines[largestCHLineIndex];
         }
         return {};
     }
@@ -1585,7 +2214,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.investigationAttachSettings.attachmentGrp = this.chLineItem.attachmentGrpInvestigation;
         let promise1 = this.loadMemosForLine( this.scope.currentNumber );
         promise1.then( () => {
-            this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
+            this.assignViewDataSources( this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView );
         } );
     }
 
@@ -1621,7 +2250,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.textLoadedSet.add( lineIndex );
             // ComplaintHandling Description
             let memoTextReqDto = {
-                "moduleType":   "NC",
+                "moduleType":   "CH",
                 "rStatus":      "A",
                 "mtsn":         this.chData.chlines[lineIndex].chlineMtsn,
                 "businessUnit": this.userData.businessUnit
@@ -1645,7 +2274,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                         } );
                 }
             } else {
-                if ( !this.creatingNC ) {
+                if ( !this.creatingCH ) {
                     if ( this.chType.autofillChdescWithSummary == 'T' && this.chLineItem.chLetter == 'A' && !this.chData.chlines[lineIndex].chDesc) {
                         this.chData.chlines[lineIndex].chDesc = this.chRecord.chSummary;
                         this.chData.chlines[lineIndex].isTextRevised = 'T';
@@ -1675,7 +2304,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.investTextLoadedSet.add( lineIndex );
             // Investigation Description
             let memoTextReqDto = {
-                "moduleType":   "NC",
+                "moduleType":   "CH",
                 "rStatus":      "A",
                 "mtsn":         this.chData.chlines[lineIndex].investigationMtsn,
                 "businessUnit": this.userData.businessUnit
@@ -1701,7 +2330,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                         } );
                 }
             } else {
-                // if ( !this.creatingNC && this.chData.chlines[lineIndex].chInvestigation === null ) {
+                // if ( !this.creatingCH && this.chData.chlines[lineIndex].chInvestigation === null ) {
                 //     this.chData.chlines[lineIndex].chInvestigation = '';
                 // }
                 deferred.resolve( [] );
@@ -1749,7 +2378,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.discrepancyAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -1784,16 +2413,25 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     let uiLayoutObj = angular.fromJson( result.layoutObject );
                     if ( uiLayoutObj ) {
                         $log.info( "Loading custom layout from server" );
-                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView ] );
-                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.standardView, this.NCDrawerView ] );
+                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.complaintView, uiLayoutObj.productInfoView, uiLayoutObj.productCommentView, uiLayoutObj.problemDescriptionView, uiLayoutObj.CHDrawerView ] );
+                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView ] );
                         if ( uiLayoutObj.generalView ) {
                             this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
                         }
-                        if ( uiLayoutObj.standardView ) {
-                            this.standardView = this.mergeUiLayout( uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements );
+                        if ( uiLayoutObj.complaintView ) {
+                            this.complaintView = this.mergeUiLayout( uiLayoutObj.complaintView, this.complaintView, allSavedElements, allDefaultElements );
                         }
-                        if ( uiLayoutObj.NCDrawerView ) {
-                            this.NCDrawerView = this.mergeUiLayout( uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements );
+                        if ( uiLayoutObj.productInfoView ) {
+                            this.productInfoView = this.mergeUiLayout( uiLayoutObj.productInfoView, this.productInfoView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.productCommentView ) {
+                            this.productCommentView = this.mergeUiLayout( uiLayoutObj.productCommentView, this.productCommentView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.problemDescriptionView ) {
+                            this.problemDescriptionView = this.mergeUiLayout( uiLayoutObj.problemDescriptionView, this.problemDescriptionView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.CHDrawerView ) {
+                            this.CHDrawerView = this.mergeUiLayout( uiLayoutObj.CHDrawerView, this.CHDrawerView, allSavedElements, allDefaultElements );
                         }
                     }
                 } else {
@@ -1802,8 +2440,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                         $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
-                let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+                this.assignViewDataSources( this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView );
+                let combinedArrayOfAllSection = [ this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.chRecord, this.parentScope );
@@ -1829,7 +2467,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                             }
                         }
                     }
-                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
+                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH ) ) ) {
                         this.setScreenViewOnly();
                     }
                 }
@@ -1842,7 +2480,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 if( this.isFromChUIConfig ) {
                     this.uiConfigSetup(); //Only for ChType maintenance
                 } else {
-                    this.loadCustomElementsData(this.chLineItem.chLetter);
+                    // this.loadCustomElementsData(this.chLineItem.chLetter);  //TODO - Need to implement
                 }
             } );
         });
@@ -1875,10 +2513,13 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 let chType = this.chType.typeCode;
                 let typeRev = this.chType.typeRev;
                 let generalView = this.getViewWithoutDataSources( this.generalView );
-                let standardView = this.getViewWithoutDataSources( this.standardView );
-                let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
+                let complaintView = this.getViewWithoutDataSources( this.complaintView );
+                let productInfoView = this.getViewWithoutDataSources( this.productInfoView );
+                let productCommentView = this.getViewWithoutDataSources( this.productCommentView );
+                let problemDescriptionView = this.getViewWithoutDataSources( this.problemDescriptionView );
+                let CHDrawerView = this.getViewWithoutDataSources( this.CHDrawerView );
         
-                let uiLayout = { "generalView": generalView, "standardView": standardView, "NCDrawerView": NCDrawerView };
+                let uiLayout = { "generalView": generalView, "complaintView": complaintView, "productInfoView" : productInfoView, "productCommentView": productCommentView, "problemDescriptionView" : problemDescriptionView, "CHDrawerView": CHDrawerView };
                 let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
         
                 let params = {
@@ -2220,7 +2861,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     getStandardDispoMemoText ( selectedRowData ) {
         $log.info( 'getStandardTextMemo()', angular.toJson( selectedRowData ) );
         let standardDispoMemoReqDto = {
-            "moduleType":   "NC",
+            "moduleType":   "CH",
             "rStatus":      "A",
             "mtsn":         selectedRowData.standardDispMtsn,
             "businessUnit": selectedRowData.businessUnit
@@ -2368,7 +3009,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */
-    createNCApprovalGroup ( newWhoResp ) {
+    createCHApprovalGroup ( newWhoResp ) {
         if ( newWhoResp ) {
             let params = {
 
