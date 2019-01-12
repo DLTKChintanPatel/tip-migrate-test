@@ -15,8 +15,17 @@ class DMTaskPlanTemplateController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.NCfrmNcTaskPlanTemplates199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcTaskPlanTemplates199.accessType ) {
-            this.domain.screenIsViewOnly = true;
+        // if ( this.userData.menuAccessMap.NCfrmNcTaskPlanTemplates199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcTaskPlanTemplates199.accessType ) {
+        //     this.domain.screenIsViewOnly = true;
+        // }
+        if (this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657) {
+            if (this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657.accessType == "E") {
+                this.domain.viewOnly = false;
+                this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
+            }
         }
     }
 
