@@ -1,4 +1,4 @@
-// LINT_TAG 313BD9997043378729FEA7B42A7B483A2D5592D7E46F60A3119646D2C84B1022
+// LINT_TAG 7E699E6349D3F918F60992A057276DAB68C4B6ADB3F94E77E72CA6317D45D331
 'use strict';
 
 class Enums {
@@ -530,6 +530,11 @@ class Enums {
         this.DM_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "dmTypeHistoryListGeneraicName";
         this.CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer";
         this.CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName";
+
+        // DM DOC LIST
+        this.DM_DOC_LIST_GRID_CONTAINER = "dmListGridContainer"
+        this.DM_DOC_LIST_GRID_GENERIC_NAME = "dmDocList";
+        
         // repair action
         this.REPAIR_LIST_GENERIC_NAME = "repairListGenericName";
         this.REPAIR_LIST_GRID_CONTAINER = "repairGridContainer";

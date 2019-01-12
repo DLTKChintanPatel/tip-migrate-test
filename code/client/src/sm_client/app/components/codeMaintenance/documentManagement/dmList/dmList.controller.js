@@ -1,4 +1,4 @@
-// LINT_TAG 75D60F8CE7E28F5FC1D1B2B2BE962BD51A73823CF891ABF965E1E5154FD7856F
+// LINT_TAG 4C560923E7B18F4620A3824FF59B9AB665185887748E13DD68E0B18D364C5D86
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -13,14 +13,11 @@ class dmListController extends documentManagementController {
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.dmListService = dmListService;
-        this.dmListGridContainer = 'dmListGridContainer';
-        this.dmListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
+        this.dmListGridContainer = this.enums.DM_DOC_LIST_GRID_CONTAINER;
+        this.dmListGenericName = this.enums.DM_DOC_LIST_GRID_GENERIC_NAME;
         this.internalUserOrAdmin = (this.userData.restrictSupplier == null ? true : false);
         this.parentScope = $scope.$parent.$parent.vm;
         this.pivotGridConfig = null;
-        this.ncPwAdmin = this.domain.pwAdmin;
-        this.domain.setProcessEnabled(false);
-        this.selectedCheckedStatus = null;
         this.repaintGrid = false;
         this.clickTimer = null;
         this.lastRowCLickedId = null;
@@ -28,32 +25,6 @@ class dmListController extends documentManagementController {
         this.$compile = $compile;
         this.win = $window;
         this.additionalColumns = [];
-
-        // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
-        //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
-        // Also want to force a reload of NC list when we switch back to NC from SFE
-        let prevState = this.$state.previousState.name;
-        if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) || !prevState.includes("nonconformance")) {
-            this.domain.setNcList([]);
-            this.domain.query = '';
-            this.domain.sfeWorkOrder = {};
-            this.domain.sfeOperation = {};
-        }
-
-        // as we add in more external links, we'll want to conditional assign of externalDomain
-        if (this.domain.isShopFloorNc) {
-            this.domain.externalDomain = shopfloorexecutiondomain;
-            if (this.domain.externalDomain) {
-                this.domain.externalDomain.tab = 'NC';
-            }
-        } else {
-            this.domain.externalDomain = null;
-        }
-
-        if (this.domain.isShopFloorNc && this.domain.externalDomain) {
-            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
-            // this.loadNcListGrid( this.domain.query );
-        }
 
         this.firstLoad = true;
         this.listViewType = 'summary';
@@ -82,23 +53,19 @@ class dmListController extends documentManagementController {
             }
         });
 
-        this.addCol = {};
-        this.addCol.showLine = { "val": false, "display": "SHOW_LINE_DET" };
-        this.addCol.showTrace = { "val": false, "display": "SHOW_TRACE" };
         this.queryArg = {
-            "queryType": 'NC',
+            "queryType": 'DM',
             "accessName": '',
             "useDefault": true,
-            "loadFunction": this.loadNcListGrid,
-            "autoLoad": this.domain.getNcList().length > 0 ? false : true,
-            "ctx": this,
-            "addCol": this.addCol
+            "loadFunction": this.loadDmListGrid,
+            "autoLoad": false,
+            "ctx": this
         };
 
         this.dmListGridData = [];
 
-        if (this.domain.getNcList().length > 0) {
-            this.dmListGridData = this.domain.getNcList();
+        if (this.domain.getDmList().length > 0) {
+            this.dmListGridData = this.domain.getDmList();
             this.pivotGridConfig = updatePivotGridConfig(this.dmListGridData);
             this.mapSource = new DevExpress.data.DataSource({
                 "store": this.dmListGridData,
@@ -109,35 +76,23 @@ class dmListController extends documentManagementController {
             if (this.domain.query) {
                 this.queryArg.autoLoad = false;
                 params = this.domain.query;
-                this.loadNcListGrid(params);
+                this.loadDmListGrid(params);
             }
         }
 
         this.dmListgridCanEdit = this.gridCanEdit;
         this.gridcanexport = false;
         this.userData = dataService.getUser().getUserData();
-        this.domain.setIsStateFromNcUIConfig(false);
-
-        //this.loadNcListGrid();
-
-        $('#ncDisposition').show();
-
+        
         $scope.$on('SEND_QB_PREP', function () {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
 
-        $scope.$on('NC_RECORD_CHANGED', function () {
+        $scope.$on('DM_RECORD_CHANGED', function () {
             self.changeSelectedRow();
         });
 
-        $scope.$on('SFE_RECORD_CHANGED', function () {
-            self.loadSfeQuery(self.domain.externalDomain.selectedWorkOrderData);
-            self.domain.setSelectedListRow(null);
-            if (self.domain.query) {
-                self.loadNcListGrid(self.domain.query);
-            }
-        });
     }
 
     setGridOptions() {
@@ -289,11 +244,6 @@ class dmListController extends documentManagementController {
                     e.component.selectRowsByIndexes(0);
                     self.ncRowData = e.component.getSelectedRowsData(0)[0];
                     self.domain.setSelectedListRow(self.ncRowData);
-                    if (self.ncPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL(self.ncRowData)) {
-                        $('#ncDisposition').hide();
-                    } else {
-                        $('#ncDisposition').show();
-                    }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
                 }
@@ -319,10 +269,6 @@ class dmListController extends documentManagementController {
                         });
                     // } else {
                     //     self_.firstLoad = false;
-                }
-
-                if (Object.keys(self.domain.getNcData()).length == 0) {
-                    self.loadSelectedListRow(self.domain.selectedListRow);
                 }
 
                 if (self.repaintGrid) { // grid isn't always loading showing all data
@@ -412,27 +358,25 @@ class dmListController extends documentManagementController {
         return config;
     }
 
-    loadNcListGrid(params) {
+    loadDmListGrid(params) {
         this.domain.lastQuery = params;
         var self = this;
         if (params) {
-            this.dmListGridData = this.dataService.queryNcList(params)
+            this.dmListGridData = this.dataService.queryDmDocument(params)
                 .then(data => {
-                    $log.info('loadNcListGrid Received: ', data);
+                    $log.info('loadDmListGrid Received: ', data);
                     if (data.data.message) {
                         self.$state.go('error', { "data": data.data.message });
                     } else {
-                        self.dmListGridData = data.data.dmList ? data.data.dmList : [];
+                        self.dmListGridData = data.data.resultList ? data.data.resultList : [];
                         self.buildAdditionalGridColumns(self);
                         self.pivotGridConfig = updatePivotGridConfig(self.dmListGridData);
                         self.mapSource = new DevExpress.data.DataSource({
                             "store": self.dmListGridData,
                             "paginate": false
                         });
-                        self.domain.pwAdmin = data.data.ncPwadmin;
-                        self.ncPwAdmin = data.data.ncPwadmin;
                         self.setGridOptions();
-                        self.domain.setNcList(data.data.dmList);
+                        self.domain.setDmList(data.data.resultList);
                         self.domain.currentRecordIndex = 0;
                         self.firstLoad = true;
                         self.repaintGrid = true;
@@ -447,7 +391,7 @@ class dmListController extends documentManagementController {
 
     refreshData() {
         if (this.domain.lastQuery) {
-            this.loadNcListGrid(this.domain.lastQuery);
+            this.loadDmListGrid(this.domain.lastQuery);
         }
     }
 
@@ -489,24 +433,7 @@ class dmListController extends documentManagementController {
     loadSelectedListRow(selectedListRow) {
         // self.ncsn = nonconformancedomain.selectedListRow.ncsn;
         if (selectedListRow) {
-            let request = {
-                "loginId": this.userData.loginId,
-                "businessUnit": this.userData.businessUnit,
-                "ncsn": selectedListRow.ncsn,
-                "ncnumber": selectedListRow.ncNumber,
-                "securityGroups": this.userData.securityGroups,
-                "siteCode": this.userData.restrictSupplierSite,
-                "supplierNumber": this.userData.restrictSupplier,
-                "isNcViewOnly": true
-            };
-            this.dataService.getNcRecord(request)
-                .then(data => {
-                    if (!data.message || data.messageType === 'INFO') {
-                        this.domain.setNcData(data.data);
-                        super.setHeaderInfo(data.data.ncRecord, this.parentScope);
-                        this.domain.setNcType(data.data.ncRecord.ncType);
-                    }
-                });
+            super.setHeaderInfo(selectedListRow, this.parentScope);
         }
     }
 
@@ -619,11 +546,6 @@ class dmListController extends documentManagementController {
     }
 
     changeSelectedRow() {
-        if (this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(this.domain.selectedListRow)) {
-            $('#ncDisposition').hide();
-        } else {
-            $('#ncDisposition').show();
-        }
         let dataGrid = getGridInstance(this.dmListGridContainer);
         dataGrid.selectRows(this.domain.selectedListRow, false);
         this.scrollToSelectedListRow(dataGrid, this.domain.currentNcRecordIndex);
