@@ -59,7 +59,7 @@ public class KeywordController {
         ResultDTO response = new ResultDTO();
         try {
                 if (req.getGkeywordPk()== 0) {
-                    if (keywordDAO.dmGKeywordCheck(req.getKeyword())!=null) {
+                    if (keywordDAO.dmGKeywordCheck(req.getKeyword(),req.getBusinessUnit())!=null) {
                             response.setMessage("DUPLICATE");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
                     }else {

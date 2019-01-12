@@ -894,11 +894,14 @@ public class DMDocumentDAO extends BaseDAO {
         return gContract;
     }
     
-    public List<DmDocumentHist> getDmDocumentHistoryList ( String businessUnit, long dmsn ) {
+    public List<DmDocumentHist> getDmDocumentHistoryList ( String businessUnit, long dmsn ,boolean isReleased) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria( DmDocumentHist.class );
         ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
         ca.add( Restrictions.eq( "dmsn", dmsn ) );
+        if(isReleased){
+        ca.add( Restrictions.isNotNull("dateReleased"));
+        }
         List<DmDocumentHist> resList = (List<DmDocumentHist>) ca.list();
         if ( resList == null ) {
             resList = new ArrayList<>();
@@ -956,5 +959,17 @@ public class DMDocumentDAO extends BaseDAO {
         
         }
        return count;
+    }
+    
+    public List<DmAging> getDmDocumentActionList ( String businessUnit, long dmsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmAging.class );
+        ca.add( Restrictions.in( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmsn", dmsn ) );
+        List<DmAging> resList = (List<DmAging>) ca.list();
+        if ( resList == null ) {
+            resList = new ArrayList<>();
+        }
+        return resList;
     }
 }
