@@ -649,7 +649,7 @@ public class DMDocumentService {
      public DmDcoumentManagementResponseDTO saveOrUpdateDmDocument(DmDocumentManagementRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
         String success = "";
-        DmDocument dmDocument = null;
+        DmDocument dmDocument = new DmDocument();
         DmDocument dmDocument1 = new DmDocument();
         DmDcoumentManagementResponseDTO dmDocument4 = new DmDcoumentManagementResponseDTO();
        // if(req.getDmsn()>0){
@@ -674,6 +674,12 @@ public class DMDocumentService {
                    saveOrUpdateDmDocumentToKeyword(req);
                    dmDocument1.setDmDocumentToKeywordList(req.getDmDocumentToKeywordList());
                }
+               String status = "_";
+               if (!status.equals(req.getDmStatus()) || !dmDocument1.getWhoResp().equals(dmDocument1.getWhoResp())) {
+            agingService.saveAgingInfo("DM", dmDocument1.getDmsn(), status, req.getDmStatus(),
+                                    dmDocument1.getWhoResp(), " ", dmDocument1.getDocRev(),
+                                    null, userInfo.getLoginId(), dmDocument1.getBusinessUnit());
+        }
                dmDocument4.setDmDocument(dmDocument1);
             } else {
                 DmDocument dmDocument2 = new DmDocument();
@@ -698,12 +704,13 @@ public class DMDocumentService {
                    dmDocument1.setDmDocumentToKeywordList(req.getDmDocumentToKeywordList());
                }
                 dmDocument4.setDmDocument(dmDocument1);
-            }
-             if (!dmDocument.getDmStatus().equals(req.getDmStatus()) || !dmDocument.getWhoResp().equals(dmDocument.getWhoResp())) {
-            agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), req.getDmStatus(),
-                                    dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
-                                    null, userInfo.getLoginId(), dmDocument.getBusinessUnit());
+                 if (!dmDocument.getDmStatus().equals(req.getDmStatus()) || !dmDocument1.getWhoResp().equals(dmDocument1.getWhoResp())) {
+            agingService.saveAgingInfo("DM", dmDocument1.getDmsn(), dmDocument1.getDmStatus(), req.getDmStatus(),
+                                    dmDocument1.getWhoResp(), " ", dmDocument1.getDocRev(),
+                                    null, userInfo.getLoginId(), dmDocument1.getBusinessUnit());
         }
+            }
+            
             success = req.getDmDocumentPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
             response.setMessage(success);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

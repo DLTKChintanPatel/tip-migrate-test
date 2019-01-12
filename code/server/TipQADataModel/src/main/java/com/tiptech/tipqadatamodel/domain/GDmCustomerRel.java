@@ -16,6 +16,7 @@ public class GDmCustomerRel extends DomainBase {
     @JsonProperty("GDmCustomerRelPk") 
     private long GDmCustomerRelPk;
     private long dmDocumentPk;
+    private long customerPk;
     private long siteId;
     private String businessUnit;
     private String whoModified;
@@ -88,6 +89,14 @@ public class GDmCustomerRel extends DomainBase {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public long getCustomerPk() {
+        return customerPk;
+    }
+
+    public void setCustomerPk(long customerPk) {
+        this.customerPk = customerPk;
     }
 
 }

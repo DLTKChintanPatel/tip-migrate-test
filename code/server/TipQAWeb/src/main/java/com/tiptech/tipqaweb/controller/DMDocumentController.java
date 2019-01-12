@@ -771,7 +771,8 @@ public class DMDocumentController {
         }
         return response;
     }
-
+    
+   @RequestMapping(value = "/dm/getDmDocumentReleasedList", method = RequestMethod.PUT)
  public DmDocumentHistoryResponseDTO getDmDocumentReleasedList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
         DmDocumentHistoryResponseDTO response = new DmDocumentHistoryResponseDTO();
         List<DmDocumentHist> dmDocuHistList = new ArrayList<>();
@@ -803,4 +804,5 @@ public class DMDocumentController {
             response.setMessage(e.getMessage());
         }
         return response;
-    }}}
+    }
+}
