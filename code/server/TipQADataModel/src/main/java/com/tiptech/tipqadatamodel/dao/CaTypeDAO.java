@@ -1,4 +1,4 @@
-// LINT_TAG 504C68931C63193CA1ED28C3FD9AC169C02A918B107BEE13497041FF804FFCBB
+// LINT_TAG ACD62FBAF11A5771225DC32C064873DE60EC902E16E4E8959E2D73D6C7D05E78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,6 +109,16 @@ public class CaTypeDAO {
             response.addAll(caTypes);
         }
         return response;
+    }
+    
+    public List<CaType> getCaTypeListForBU(String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaType.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.asc("type"));
+        cr.addOrder(Order.asc("typeOrder"));
+        List<CaType> caTypeList = cr.list();
+        return caTypeList;
     }
     
     public List<CaTypeHist> getCaTypeHistList(String type, List<String> businessUnitList) {

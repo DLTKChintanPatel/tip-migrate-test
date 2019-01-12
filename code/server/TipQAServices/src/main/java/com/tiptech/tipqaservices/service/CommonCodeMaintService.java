@@ -1,4 +1,4 @@
-// LINT_TAG 20424FE3880EAF327AC3DCB29D2F63CDAE6A5A81FC9DD51E9243DCB48AC9D56F
+// LINT_TAG 6645AABA1349A1DC9ECDEFA49BF6A98F032D31F10C46836449A91904581B1F41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.GActionCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
+import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
@@ -92,6 +93,7 @@ import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
+import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -399,6 +401,7 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriahstResponseDTO;
@@ -722,6 +725,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GAqlSampleDAO gAqlSampleDAO;
+    
+    @Autowired
+    private GAutoLevelDAO gAutoLevelDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -4279,5 +4285,12 @@ public class CommonCodeMaintService {
             response = getSampleMethodToSampleSizeList(requestResponse);
         }
        return response;
+    }
+    
+    public GetGAutoLevelListResponseDTO getGAutoLevelsList() {
+        GetGAutoLevelListResponseDTO response = new GetGAutoLevelListResponseDTO();
+        List<GAutoLevel> gAutoLevelList = gAutoLevelDAO.getAutoLevelsList(userInfo.getBusinessUnit());
+        response.setgAutoLevelList(gAutoLevelList);
+        return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 37742171FFCDD9AFACA8AF002C6014DFB360753CE4FB9E8F9BBDFEB7690BDBFB
+// LINT_TAG BC4DC4BB9BBC10B38A342A928E300C912AC2C08D89BC112982E0D9B45861C106
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -20,7 +20,6 @@ import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
-import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
@@ -4054,6 +4053,15 @@ public class InspectionService {
     public IpGetDefaultCritResponseDTO updateDefaultCriteria(IpUpdateDefaultCritRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
         IpGetDefaultCritResponseDTO response = new IpGetDefaultCritResponseDTO();
         IpCriteria ipCriteria = req.getCritRecord();
+        
+        if("".equals(req.getParentBu())){
+            req.setParentBu(req.getBusinessUnit());
+        }
+        IpCriteria oldCriteria = inspectionDAO.getIpCriteria(ipCriteria.getCritSn(), req.getParentBu());
+        IpCriteriaHist histRecord = new IpCriteriaHist();
+        BeanUtils.copyProperties( oldCriteria, histRecord );
+        inspectionDAO.saveOrUpdate(histRecord);
+        
                      
         if(!isNull(ipCriteria.getIsInstTextRevised()) && ipCriteria.getIsInstTextRevised().equals("T")){
             long instMtsn = memoService.saveMemoHtml("IP", ipCriteria.getBusinessUnit(), ipCriteria.getInstText(), ipCriteria.getInstMtsn());
