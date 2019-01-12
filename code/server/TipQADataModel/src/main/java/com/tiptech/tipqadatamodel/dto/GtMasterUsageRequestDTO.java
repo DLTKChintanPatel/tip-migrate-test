@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -19,6 +23,8 @@ public class GtMasterUsageRequestDTO extends BaseDTO {
     private String toolNum;
     private String receiverNum;
     private String partNumber;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateUsed;
     private String loginid;
     private String critCode;

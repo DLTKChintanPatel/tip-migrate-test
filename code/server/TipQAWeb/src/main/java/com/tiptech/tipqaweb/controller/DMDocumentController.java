@@ -1,4 +1,4 @@
-// LINT_TAG 40255DCC381654EE109979FFD599F5C27874CA946096063261C067FAEC2DB022
+// LINT_TAG E91A06CC2F0D9AC2433529622DD53C6C38C0CD879482425804F9FE9FDEF5EBD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ import com.tiptech.tipqadatamodel.dto.DmTypeToCategoryRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -206,7 +207,6 @@ public class DMDocumentController {
     public DmTypeResponseDTO saveOrUpdateDmType(@RequestBody DmTypePageHeaderRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
         DmTypeResponseDTO dmType = null;
-        Object object=null;
         try {
             dmType = dmDocumentService.saveOrUpdateDmType(request);
         } catch (Exception e) {
@@ -555,9 +555,9 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/getDmDocumentHistoryList", method = RequestMethod.PUT) // This method can be usefull for audittrail and released documnets
     public DmDocumentHistoryResponseDTO getDmDocumentHistoryList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
         DmDocumentHistoryResponseDTO response = new DmDocumentHistoryResponseDTO();
-        List<DmDocumentHist> dmDocuHistList = new ArrayList<>();
-        try {
+ List<DmDocumentHist> dmDocuHistList = new ArrayList<>();        try {
             if (req != null) {
+                
                 dmDocuHistList = dMDocumentDAO.getDmDocumentHistoryList(req.getBusinessUnit(), req.getDmsn(),false);
             }
             response.setDmDocumentHist(dmDocuHistList);
@@ -754,8 +754,25 @@ public class DMDocumentController {
         return response;
     }
     
-    @RequestMapping(value = "/dm/getDmDocumentReleasedList", method = RequestMethod.PUT)
-    public DmDocumentHistoryResponseDTO getDmDocumentReleasedList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
+ @RequestMapping(value = "/dm/queryDmDocList", method = RequestMethod.PUT)
+    public @ResponseBody DmDocumentListResultDTO queryDmDocList(@RequestBody QueryRequestDTO req) {
+        DmDocumentListResultDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.queryDmDocList(req);
+            } else {
+                response = new DmDocumentListResultDTO();
+                response.setMessage("Missing/Null parameters");
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new DmDocumentListResultDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+ public DmDocumentHistoryResponseDTO getDmDocumentReleasedList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
         DmDocumentHistoryResponseDTO response = new DmDocumentHistoryResponseDTO();
         List<DmDocumentHist> dmDocuHistList = new ArrayList<>();
         try {
@@ -786,5 +803,4 @@ public class DMDocumentController {
             response.setMessage(e.getMessage());
         }
         return response;
-    }
-}
+    }}}
