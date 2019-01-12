@@ -2131,6 +2131,7 @@ class documentManagementController extends ComponentController {
     }
 
     showDmObosolete() {
+        let abc = 'test';
         let params = angular.copy(this.domain.documentBean);
         params.dmStatus = 'OBS';
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
