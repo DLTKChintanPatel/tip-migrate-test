@@ -7717,3 +7717,4 @@ PLEASE_ENTER_A_SAMPLE_METHOD_BEFORE_CONTINUING = Please enter a Sample Method be
 ENTER_REASON_FOR_REACTIVATION = Please enter a Reason for Reactivation before continuing.
 DUPLICATE_AQL_LOT_REACTIVATE = A Duplicate AQL and Lot Code exists, would you like to reactivate it?
 DUPLICATE_LOT_EXISTS_REACTIVATE = A Duplicate Lot Code exists, would you like to reactivate it?
+DATE_DETAIL = Date Detail
