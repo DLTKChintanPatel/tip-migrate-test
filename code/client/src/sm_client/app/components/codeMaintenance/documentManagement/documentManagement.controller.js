@@ -1,4 +1,4 @@
-// LINT_TAG 6682CDB14B8ED151F2FC5DB18EACECF4198A7B72380FBE2957AB93D24BA66FFF
+// LINT_TAG 2CBE6DE34527CBCB0569316E6808CF87A8D2B0846F3B809F8063F547115E0CB2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -418,11 +418,21 @@ class documentManagementController extends ComponentController {
     // }
 
     allowSubscription () {
-        return this.ncSubscriptionNcsn && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
+        return (this.domain.documentBean.dmsn > 0) && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
     }
 
     allowModifyKeyData () {
-        return this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.ncData && this.domain.ncData.seralized);
+        return (this.domain.documentBean.dmsn > 0)  && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.ncData && this.domain.ncData.seralized);
+    }
+
+    allowProcess() {
+        if (this.domain.documentBean) {
+            if (this.domain.documentBean.dmsn > 0 && this.domain.documentBean.dmStatus === 'WE') {
+                return false;
+           } else {
+               return true;
+           }
+        }
     }
 
     checkCurrentPage ( pageName ) {
@@ -457,7 +467,7 @@ class documentManagementController extends ComponentController {
             this.domain.isNcUpdating = false;
             this.domain.isNcCreating = false;
             this.setRecord( this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope );
-            this.scope.$broadcast( 'DM_RECORD_CHANGED' );
+            this.scope.$broadcast( 'NC_RECORD_CHANGED' );
         } else {
             this.domain.clear();
             this.domain.isNcUpdating = false;
@@ -506,34 +516,8 @@ class documentManagementController extends ComponentController {
         this.scope.$broadcast( 'NC_RECORD_SAVE' );
     }
 
-    process () {
-        this.scope.$broadcast( 'NC_RECORD_PROCESS' );
-    }
-
-    setRecord ( record, scope ) {
-        if ( record ) {
-            this.domain.setSelectedListRow( record );
-            //this.setReassignButton();
-
-            let request = {
-                "loginId":        this.userData.loginId,
-                "businessUnit":   this.userData.businessUnit,
-                "ncsn":           record.ncsn,
-                "ncnumber":       record.ncNumber,
-                "securityGroups": this.userData.securityGroups,
-                "siteCode":       this.userData.restrictSupplierSite,
-                "supplierNumber": this.userData.restrictSupplier,
-                "isNcViewOnly":   record.isNcViewOnly
-            };
-            this.dataService.getNcRecord( request )
-                .then( data => {
-                    if ( !data.message || data.messageType === 'INFO' ) {
-                        this.domain.setNcData( data.data );
-                        this.setHeaderInfo( data.data.ncRecord, scope );
-                        this.ncscope.$broadcast( 'DM_RECORD_CHANGED' );
-                    }
-                } );
-        }
+    onprocessClick () {
+        this.scope.$broadcast( 'DM_PROCESS_SAVE' );
     }
 
     createNc () {
@@ -2079,57 +2063,6 @@ class documentManagementController extends ComponentController {
         return customElementDataDTO;
     }
 
-
-    /**Save screen to custom elements relation in database */
-    updateRecordsToElementsRelation ( ) {
-        let elementIds = {};
-        for ( let element in this.lookUpUIElementById) {
-            if( this.lookUpUIElementById[element].isCustomElement ) {
-                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-            }
-        }
-        if ( this.hasCustomElement && this.isCustomElementUpdated ) {
-            let params = {
-                "enableDataCapture": true,
-                "moduleFk":          this.ncType.ncTypePk,
-                "moduleRev":         this.ncType.typeRev,
-                "moduleName":        "NC",
-                "loginId":           this.userData.loginId,
-                "elementIds":        elementIds,
-                "screenName":        this.name,
-                "businessUnit":      this.userData.businessUnit
-            };
-            this.documentManagementservice.updateRecordsToElementsRelation( params ).then( data => {
-                let message = data.message;
-                if ( message ) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage( this.warningMessage );
-                } else {
-                    //
-                    this.isCustomElementUpdated = false;
-                }
-            } );
-        }
-    }
-
-    saveNcType(){
-        let params = this.nctypesetupdomain.getSaveNcTypeReqDto();
-        return this.dataService.saveOrUpdateNcType(params).then(data =>{
-            if(data.data.message){
-                this.displayErrorMessage( data.data.message );
-                return false
-            }
-            else{
-                if(data.data.ncType){
-                    this.nctypesetupdomain.saveNcTypeCallback( data.data.ncType, params.newNcType );
-                    this.domain.setNcType( data.data.ncType );
-                    this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-                }
-                return true;
-            }
-        })
-    }
-
     findDmTypeCodes (){
         this.departmentListGridData = [];
         let params ={
@@ -2149,7 +2082,7 @@ class documentManagementController extends ComponentController {
         });
     }
 
-    getDepartmentListGridConfig(){
+    getDepartmentListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getDepartmentListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -2197,18 +2130,46 @@ class documentManagementController extends ComponentController {
         return columns;
     }
 
+    showDmObosolete() {
+        let params = angular.copy(this.domain.documentBean);
+        params.dmStatus = 'OBS';
+            this.dataService.saveOrUpdateDmDocument(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.message
+                    angular.element("#warningMess").modal("show");
+                } else if(data.data.dmDocument) {
+                    this.domain.documentBean = data.data.dmDocument;
+                    this.dmDocumentToKeywordList = data.data.dmDocument.dmDocumentToKeywordList;
+                    this.domain.createNewDisable = false;
+                    this.domain.saveDataDisable = true;
+                }
+            });
+    }
+
     openDmTypeListGrid() {
         angular.element( '#DmTypeSelect' ).modal( 'show' );
     }
 
     dmTypeSelectOkClick() {
+        this.domain.documentBean = {};
+        angular.element( '#DmTypeSelect' ).modal( 'hide' );
         let dataGrid = getGridInstance(this.departmentListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        console.log(JSON.stringify(selectedRows));
         this.domain.dmTypeInDM = selectedRows[0];
-        this.domain.setDefaults(this.userData);
+        angular.element( '#DmRevisionSelect' ).modal( 'show' );
+        // this.Scope.$broadcast('OPEN_RECORD_REVISION');
+        //  this.Scope.$broadcast('OPEN_RECORD_REVISION');
+    }
+
+    revisionOk() {
+        angular.element( '#DmRevisionSelect' ).modal( 'hide' );
+        this.userData = this.dataService.getUser().getUserData();
+        this.domain.documentBean = {};
+        this.domain.setDefaults(this.userData, this.domain.dmTypeInDM);
         this.$state.go("app.documentmanagement.dmevaluation.dmparentdocument");
     }
+    
+
 
 }
 

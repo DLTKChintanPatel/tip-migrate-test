@@ -1,4 +1,4 @@
-// LINT_TAG 4E8C401DF69067F97E6F5AA32B4293C60DA114E3943934E1FBD0F7FD54D0CEA8
+// LINT_TAG 50EEF3B9D161889FB9C00972C36277C748AE5FF91477E1DD283A7C429B5D2A8C
 'use strict';
 import $log from 'hlog';
 
@@ -48,135 +48,284 @@ class dmListService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'dmsn',
-                caption: lang.DM_NUMBER
+                dataField: 'ncSupplier',
+                caption: lang.SUPPLIER
             },
             {
                 alignment: 'center',
-                dataField: 'documentIdentifier',
-                caption: lang.IDENTIFIER
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'docRev',
-                caption: lang.DM_REVISION
+                dataField: 'ncNumber',
+                caption: lang.NC_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'parentDocument',
-                caption: lang.PARENT_DOC
+                dataField: 'supplierName',
+                caption: lang.SUPPLIER_NAME
             },
             {
                 alignment: 'center',
-                dataField: 'dmStatus',
+                dataField: 'ncType',
+                caption: lang.TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncStatus',
                 caption: lang.STATUS
             },
             {
                 alignment: 'center',
-                dataField: 'whoResp',
-                caption: lang.ASSIGNED_TO
+                dataField: 'ncPartNumber',
+                caption: lang.PART_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'docTitle',
-                caption: lang.TITLE
+                dataField: 'partDescription',
+                caption: lang.PART_DESCRIPTION
             },
             {
                 alignment: 'center',
-                dataField: 'docAuthor',
-                caption: lang.AUTHOR
-            },
-            {
-                alignment: 'center',
-                dataField: 'owner',
-                caption: lang.OWNER
-            },
-            {
-                alignment: 'center',
-                dataField: 'dmCategory',
-                caption: lang.DM_CATEGORY_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'dmTypeCode',
-                caption: lang.DM_TYPE_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'deptNumber',
-                caption: lang.DEPARTMENT_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'checkedoutBy',
-                caption: lang.CHECKED_OUT_BY
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateCheckedout',
+                dataField: 'ncDateCreated',
                 dataType: "date",
-                caption: lang.DATE_CHECKED_OUT
+                caption: lang.DATE_CREATED
             },
             {
                 alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.FACTORY_CODE
+                dataField: 'delayMin',
+                caption: lang.DELAY_HOURS,
+                format: {
+                    formatter: function (value) {
+                        let hours = Math.trunc(value / 60);
+                        let mins = value % 60;
+                        return hours + " " + lang.HOUR_ABBREV + " " + mins + " " + lang.MIN_ABBREV;
+                    }
+                }
             },
             {
                 alignment: 'center',
-                dataField: 'location',
-                caption: lang.LOCATION_CODE
+                dataField: 'delayMin',
+                caption: lang.DELAY_DAYS,
+                format: {
+                    formatter: function (value) {
+                        let days = Math.trunc(value / (24 * 60));
+                        let remmin = value - (days * 24 * 60)
+                        let dayHours = Math.round(remmin / 60);
+                        return days + " " + lang.DAY_ABBREV + " " + dayHours + " " + lang.HOUR_ABBREV;
+                    }
+                }
             },
             {
                 alignment: 'center',
-                dataField: 'dmReferenceDoc',
-                caption: lang.REFERENCE_DOCUMENT
+                dataField: 'ncDateClosed',
+                dataType: "date",
+                caption: lang.NC_DATE_CLOSED
             },
             {
                 alignment: 'center',
-                dataField: 'documentRevision',
-                caption: lang.DOCUMENT_REVISION
+                dataField: 'ncSummary',
+                caption: lang.NC_SUMMARY
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncPo',
+                caption: lang.NC_PO
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncLn',
+                caption: lang.NC_PO_LN
+            },
+            {
+                alignment: 'center',
+                dataField: 'releaseNum',
+                caption: lang.RELEASE_NUM
             },
 
             {
                 alignment: 'center',
-                dataField: 'docSuperseded',
-                caption: lang.DOC_SUPERESED,
+                dataField: 'dateCheckedOut',
+                caption: lang.DATE_CHECKED_OUT,
+                visible: false,
             },
             {
                 alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                dataField: 'checkedOutBy',
+                caption: lang.CHECKED_OUT_BY,
+                visible: false,
+                // cellTemplate: (container, options) => {
+                //     if(options.data.checkedOutBy) {
+                //         container.append(`${options.data.checkedOutBy} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCheckedOutBy(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
-                dataField: 'docReviewDate',
-                caption: lang.DOC_REVIEW_DATE
+                dataField: 'dateCheckedIn',
+                caption: lang.DATE_CHECKED_IN,
+                visible: false,
             },
             {
                 alignment: 'center',
-                dataField: 'ownedByParent',
-                caption: lang.OWNED_BY_PARENT
+                dataField: 'checkedInBy',
+                caption: lang.CHECKED_IN_BY,
+                visible: false,
+                // cellTemplate: (container, options) => {
+                //     if(options.data.checkedInBy) {
+                //         container.append(`${options.data.checkedInBy} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCheckedInBy(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
-                dataField: 'parentDmsn',
-                caption: lang.PARENT_DM_NUMBER
+                dataField: 'dateReleased',
+                caption: lang.DATE_RELEASED,
+                visible: false,
             },
             {
                 alignment: 'center',
-                dataField: 'parentDocRev',
-                caption: lang.PARENT_DM_REVISION
+                dataField: 'releasedBy',
+                caption: lang.RELEASED_BY,
+                visible: false,
+                // cellTemplate: (container, options) => {
+                //     if(options.data.releasedBy) {
+                //         container.append(`${options.data.releasedBy} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownReleasedBy(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
-                dataField: 'docLinkFrom',
-                caption: lang.MODULE_CODE
+                dataField: 'checkedStatus',
+                caption: lang.PHYSICAL_ACCOUNTABILITY_STATUS,
+                visible: false,
             },
             {
                 alignment: 'center',
-                dataField: 'docLinkSn',
-                caption: lang.SEQUENCE_NUMBER
+                dataField: 'physicalAccountability',
+                caption: lang.PHYSICAL_ACCOUNTABILITY,
+                visible: false,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncLotQty',
+                caption: lang.LOT_QUANTITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncQtyNc',
+                caption: lang.QUANTITY_NC
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncWhoResp',
+                caption: lang.ASSIGNED_TO,
+                // cellTemplate: (container, options) => {
+                //     if(options.data.ncWhoResp) {
+                //         container.append(`${options.data.ncWhoResp} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
+            },
+            {
+                alignment: 'center',
+                dataField: 'assignedToName',
+                caption: lang.ASSIGNED_TO_NAME
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncInspector',
+                caption: lang.AUTHOR,
+                // cellTemplate: (container, options) => {
+                //     if(options.data.ncInspector) {
+                //         container.append(`${options.data.ncInspector} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAuthor(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
+            },
+            {
+                alignment: 'center',
+                dataField: 'authorName',
+                caption: lang.AUTHOR_NAME
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncPnRev',
+                caption: lang.PART_REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncBuyer',
+                caption: lang.Buyer
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncRecNum',
+                caption: lang.RECEIVER_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncCommodity',
+                caption: lang.COMMODITY_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncFactoryCode',
+                caption: lang.FACTORY_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncLocation',
+                caption: lang.LOCATION_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncContract',
+                caption: lang.CONTRACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncProject',
+                caption: lang.PROJECT
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncPriority',
+                caption: lang.PRIORITY_RATING
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncProgramcode',
+                caption: lang.PROGRAM_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncRev',
+                caption: lang.REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'planner',
+                caption: lang.PLANNER
+            },
+            {
+                alignment: 'center',
+                dataField: 'manufacturer',
+                caption: lang.MANUFACTURER
+            },
+            {
+                alignment: 'center',
+                dataField: 'lastEscLoginid',
+                caption: lang.LAST_ESC_ID
             },
             {
                 alignment: 'center',
@@ -186,81 +335,54 @@ class dmListService {
             },
             {
                 alignment: 'center',
-                dataField: 'escsn',
-                caption: lang.LAST_ESC_ID
+                dataField: 'customerNumber',
+                caption: lang.CUSTOMER_NUM
             },
             {
                 alignment: 'center',
-                dataField: 'poNumber',
-                caption: lang.PO_NUMBER
+                dataField: 'customerName',
+                caption: lang.CUSTOMER_NAME
             },
             {
                 alignment: 'center',
-                dataField: 'releaseNum',
-                caption: lang.RELEASE_NUM
-            },
-            {
-                alignment: 'center',
-                dataField: 'poLine',
-                caption: lang.PO_LINE
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateCreate',
+                dataField: 'ncDateCca',
                 dataType: "date",
-                caption: lang.DATE_CREATED
+                caption: lang.DATE_NC_CCA
             },
             {
                 alignment: 'center',
-                dataField: 'contract',
-                caption: lang.CONTRACT
-            },
-            {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT
-            },
-            {
-                alignment: 'center',
-                dataField: 'priorityRating',
-                caption: lang.PRIORITY_RATING
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateReleased',
+                dataField: 'ncDatePre',
                 dataType: "date",
-                caption: lang.DATE_RELEASED
+                caption: lang.DATE_NC_PRE
             },
             {
                 alignment: 'center',
-                dataField: 'documentStoredAs',
-                caption: lang.DOCUMENT_RELEASED
+                dataField: 'ncDateAppr',
+                dataType: "date",
+                caption: lang.DATE_APPROVED
             },
             {
                 alignment: 'center',
-                dataField: 'productGroup',
-                caption: lang.PRODUCT_GROUP
+                dataField: 'dateModified',
+                dataType: "date",
+                caption: lang.DATE_MODIFIED
             },
             {
                 alignment: 'center',
-                dataField: 'productSubgroup',
-                caption: lang.PROD_SUB_GROUP
+                dataField: 'dueDate',
+                dataType: "date",
+                caption: lang.DUE_DATE
             },
             {
                 alignment: 'center',
-                dataField: 'fracasIdentifier',
-                caption: lang.FRACAS_IDENTIFIER
+                dataField: 'ncDocumentPriority',
+                caption: lang.NC_DOCUMENT_PRIORITY
             },
             {
                 alignment: 'center',
-                dataField: 'programCode',
-                caption: lang.PROGRAM_CODE
+                dataField: 'customerNcnumber',
+                caption: lang.CUSTOMER_NC_NUMBER
             },
-            {
-                alignment: 'center',
-                dataField: 'detailTaskPlanReq',
-                caption: lang.TASK_PLAN_REQ
-            }
         ];
         return columns;
     }

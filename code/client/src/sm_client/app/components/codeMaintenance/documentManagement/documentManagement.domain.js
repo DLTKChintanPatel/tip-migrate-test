@@ -1,4 +1,4 @@
-// LINT_TAG 9967B5BF29A98E68FB324E803A72179CA4C793CE8461EEF4D5CC939B92F30EC0
+// LINT_TAG 2974E415EEFAC335CD5FB9BE91F3858BB6AEFF496FCE02D89450FF82DDCEB3EA
 'use strict';
 import $log from 'hlog';
 
@@ -26,6 +26,11 @@ class DocumentManagementDomain {
         this.reassignEnabled = false;
         this.lockedNcsn = 0;
         this.documentBean = {};
+        this.fracasIdentifierList = [];
+        this.todayDate = new Date();;
+        this.isProcessEnable = false;
+        this.createNewDisable = false;
+        this.saveDataDisable = true;
     }
 
     dumpToLog() {
@@ -38,21 +43,21 @@ class DocumentManagementDomain {
     }
 
     /**Call on new DM Type creation */
-    setDefaults(userData) {
+    setDefaults(userData, dmType) {
         this.documentBean = {
             "dmDocumentPk": 0,
             "dmsn": 0,
             "revision": 1,
             "docRev": "1A",
-            "dmStatus": "REL",
+            "dmStatus": "WE",
             "whoResp": "QENG",
-            "docAuthor": "admin",
-            "owner": "QENG",
-            "docTitle": "fishbone_template.xls",
+            "docAuthor": 'admin',
+            "owner": 'admin',
+            "docTitle": "fishbone_template20.xls",
             "dmCategory": "DEMO-TEMPLATES",
             "deptNumber": null,
-            "dmTypeCode": "",
-            "dateCheckedout": null,
+            "dmTypeCode": dmType.dmTypeCode,
+            "dateCheckedout": new Date(),
             "checkedoutBy": null,
             "evalMtsn": 1,
             "attachGrpEval": 0,
@@ -65,8 +70,8 @@ class DocumentManagementDomain {
             "verifiedBy": null,
             "docReviewDate": null,
             "isVerified": "F",
-            "businessUnit": "ORA",
-            "filename": "fishbone_template.xls",
+            "businessUnit": userData.businessUnit,
+            "filename": "fishbone_template20.xls",
             "approvalMtsn": 0,
             "attachGrpAppr": 0,
             "nextEscDate": null,
@@ -75,14 +80,14 @@ class DocumentManagementDomain {
             "dmrsn": 1,
             "docSuperseded": "F",
             "dateReleased": null,
-            "factoryCode": null,
+            "factoryCode": 'factory',
             "location": null,
             "dmReferenceDoc": null,
             "documentRevision": null,
             "documentIdentifier": "Fishbone-Excel",
             "isApprovalTextRevised": "F",
             "isApprovalAttachmentRevised": "F",
-            "parentDocument": "F",
+            "parentDocument": "T",
             "docLinkSn": null,
             "docLinkFrom": null,
             "docLinkActive": "F",
@@ -94,7 +99,7 @@ class DocumentManagementDomain {
             "project": null,
             "priorityRating": null,
             "allowViewFromPortal": "F",
-            "isFillInTemplate": "T",
+            "isFillInTemplate": "F",
             "productGroup": null,
             "productSubgroup": null,
             "fracasIdentifier": null,
@@ -141,6 +146,10 @@ class DocumentManagementDomain {
         this.pwAdmin = pwadmin;
     }
 
+    setProcessEnabled(status) {
+        this.isProcessEnable = status;
+    }
+
     getPwadmin() {
         return this.pwAdmin;
     }
@@ -159,14 +168,6 @@ class DocumentManagementDomain {
 
     setSelectedListRow(selectedListRow) {
         this.selectedListRow = selectedListRow;
-    }
-
-    setDmList(dmList) {
-        this.dmResults = dmList;
-    }
-
-    getDmList() {
-        return this.dmResults;
     }
 
     setNcList(dmList) {
