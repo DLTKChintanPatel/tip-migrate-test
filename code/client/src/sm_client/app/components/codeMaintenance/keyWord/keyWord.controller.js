@@ -41,10 +41,13 @@ class KeywordController extends ComponentController {
         // } else {
         //     this.readOnly = true;
         // }
-        if (this.userData.menuAccessMap.ACfrmGKeywords330) {
-            if (this.userData.menuAccessMap.ACfrmGKeywords330.accessType == "E") {
+        if (this.userData.menuAccessMap.DMfrmGKeyword649) {
+            if (this.userData.menuAccessMap.DMfrmGKeyword649.accessType == "E") {
                 this.domain.viewOnly = false;
                 this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmGKeyword649.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
             }
         }
         if (!this.vari) {

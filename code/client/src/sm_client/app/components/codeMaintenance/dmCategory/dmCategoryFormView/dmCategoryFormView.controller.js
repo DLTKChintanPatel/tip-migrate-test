@@ -118,7 +118,7 @@ class DMCategoryFormViewController extends DMCategoryController {
     }
 
     loadData () {
-        debugger;
+        //debugger;
         $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedRecord);
@@ -203,9 +203,9 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.relationNewRecord = true;
         let params = {
             businessUnit: this.userData.businessUnit,
-            asmntOrder: 0,
-            approvals: "F",
-            notification: "F",
+            asmntOrder: "",
+            approvals: "T",
+            notification: "T",
         }
         this.programToDMApprovalRelationGridData.push(params);
         this.selectedRelationIndex = this.programToDMApprovalRelationGridData.length - 1;

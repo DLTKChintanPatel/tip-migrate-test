@@ -18,6 +18,15 @@ class DMVoidDocumentController extends ComponentController {
         // if (this.userData.menuAccessMap.NCfrmNcVoidDocument199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcVoidDocument199.accessType) {
         //     this.domain.screenIsViewOnly = true;
         // }
+        if (this.userData.menuAccessMap.DMfrmDmVoid657) {
+            if (this.userData.menuAccessMap.DMfrmDmVoid657.accessType == "E") {
+                this.domain.viewOnly = false;
+                this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmDmVoid657.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
+            }
+        }
     }
     saveVoidDocumentData(){
         this.Scope.$broadcast('SAVE_ESCALATION_DATA');

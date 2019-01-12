@@ -18,6 +18,15 @@ class DMDepartmentToApprovalRelationController extends ComponentController {
         // if ( this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType ) {
         //     this.domain.screenIsViewOnly = true;
         // }
+        if (this.userData.menuAccessMap.DMfrmDepartmentToApproval657) {
+            if (this.userData.menuAccessMap.DMfrmDepartmentToApproval657.accessType == "E") {
+                this.domain.viewOnly = false;
+                this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmDepartmentToApproval657.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
+            }
+        }
     }
 
     getProgramData(programData, onClick) {
