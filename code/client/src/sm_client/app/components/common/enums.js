@@ -1,4 +1,4 @@
-// LINT_TAG 32F826614DE45953F5C5F9CA14793E2F777595EF1E514A1798DDFBA0FE9574EE
+// LINT_TAG E6C4B1AB68DA44AB70BA3B5BECF41D86D26F75E522C49FA6EDB14691D5B67F69
 'use strict';
 
 class Enums {
@@ -673,6 +673,10 @@ class Enums {
         //Customer Type
         this.CUSTOMER_TYPE_GRID_CONTAINER = 'customerTypeGridContainer';
         this.CUSTOMER_TYPE_GRID_GENERIC_NAME = 'customerTypeGridGenericName';
+
+        // Event Location
+        this.EVENT_LOCATION_LIST_GRID_CONTAINER = 'eventLocationCodeMaintenanceListGridContainer';
+        this.EVENT_LOCATION_LIST_GENERIC_NAME = 'eventLocationCodeMaintenanceListGridGenericName';
         
     }
 }

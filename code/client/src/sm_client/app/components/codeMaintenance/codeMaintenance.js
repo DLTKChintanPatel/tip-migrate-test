@@ -1,4 +1,4 @@
-// LINT_TAG 6CE558BE0E3E7466BE19F4B1000BABB3FD85FD328C044D812C81FFD4352E1BB
+// LINT_TAG 905DDC6E3F7760EB4F0B78579EAA5EAC33DF778A2D9AAD58DD8BB6FC411691F2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -74,6 +74,7 @@ import sampleMethod from "./sampleMethod/sampleMethod";
 import costWorkType from './costWorkType/costWorkType';
 import environment from "./environment/environment";
 import customerType from './customerType/customerType';
+import eventLocation from "./eventLocation/eventLocation";
 import 'angular-ui-sortable';
 
 
@@ -140,6 +141,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
         sampleMethod.name,
         costWorkType.name,
         environment.name,
+        eventLocation.name,
         customerType.name
         //dmTaskCode.name
 ])

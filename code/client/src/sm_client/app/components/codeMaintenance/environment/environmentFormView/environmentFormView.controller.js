@@ -1,4 +1,4 @@
-// LINT_TAG AFCF0F399F62D034A4823EAAFB5A76CCD29D3D237BE3F2582BA7AF647AD1BF06
+// LINT_TAG 7194217ACD095AF1051BFA747B78399EF18537B9A2ADFF356AAE07927B70C6C2
 'use strict';
 import $log from 'hlog';
 import EnvironmentController from '../environment.controller'
@@ -123,6 +123,13 @@ class EnvironmentFormViewController extends EnvironmentController {
                 }, 0);
             }
         })
+    }
+    
+    warningModalClickOK() {
+        if (this.focusId) {
+            $('#' + this.focusId).focus();
+            this.focusId = null;
+        }
     }
 }
 

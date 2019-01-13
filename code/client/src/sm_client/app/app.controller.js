@@ -1,4 +1,4 @@
-// LINT_TAG A646BDE4F02ABA86AE977F9EF8324B230D57E583CAE8B8FBBBA857C940E28ABB
+// LINT_TAG D89C2B7DBFF94C12A170E81E1460CEB1C1D5E3B9CC7912C69932FCBA1B395C1F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3191,7 +3191,13 @@ class AppController extends ComponentController {
                                         "name": lang.CUSTOMER_TYPE,
                                         "url": "app.codemaintenance.customertype.customertypequery",
                                         "accessType": (this.userData.menuAccessMap.CHfrmChCustomerTypeCode509 ? this.userData.menuAccessMap.CHfrmChCustomerTypeCode509.accessType : "N")
-                                    }
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChEventLocation509'),
+                                        "name": lang.EVENT_LOCATION,
+                                        "url": "app.codemaintenance.eventlocation.eventlocationquery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChEventLocation509 ? this.userData.menuAccessMap.CHfrmChEventLocation509.accessType : "N")
+                                    },
                                 ]
                             },
                             {
