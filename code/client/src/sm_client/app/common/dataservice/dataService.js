@@ -1,4 +1,4 @@
-// LINT_TAG F156A64DEFACB7E5A88C1328F7C42FE4668623B83993ED069923530E8032D414
+// LINT_TAG A80E0596C094E9262C7FB9C0AEA8F526A7F1A51BC118EDE23E5B94E8F44FD87B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5671,6 +5671,13 @@ class DataService {
         return this.doPut('ncGeneral/saveCaEscalationData', params);
     }
 
+    getSampleMethodListForCodeMaintenance(params) {
+        return this.doPut('cm/getSampleMethodList', params);
+    }
+
+    saveOrUpdateSampleMethod(params) {
+        return this.doPut('cm/updateSaveSampleMethod', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
