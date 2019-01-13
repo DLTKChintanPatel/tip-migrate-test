@@ -7771,3 +7771,6 @@ RI_MASTER_NOT_FOUND = Record not found in the database.
 PLEASE_ENTER_VALID_SUPPLIER = Please Enter valid Supplier.
 PLEASE_ENTER_A_ENVIRONMENT_BEFORE_CONTINUING = Please enter a Environment before continuing.
 DUPLICATE_ENVIRONMENT = A Duplicate Environment already exists in the database. Please re-enter.
+PLEASE_ENTER_A_CUSTOMER_TYPE_BEFORE_CONTINUING = Please enter a Customer Type before continuing
+DUPLICATE_COST_WORK_TYPE = A duplicate Cost Work Type already exists in the database. Please re-enter.
+DUPLICATE_CUSTOMER_TYPE = A duplicate Customer Type already exists in the database. Please re-enter.

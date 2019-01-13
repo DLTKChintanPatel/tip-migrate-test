@@ -1,4 +1,4 @@
-// LINT_TAG D031AB5561A54FD9F794603C04936EF39A03ED1442B2AF212C55ED75CB2F0C21
+// LINT_TAG F31F26A6B5E5F1D0D2221F8B7DE99911ED9B62EFEC8E56326C3CCBECC03C6AFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4122,7 +4122,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChCostWorkType costWorkType = chCostWorkTypeDAO.getCostWorkType(request.getCostWorkType().getCostWorkType(), businessUnits);
         if (costWorkType != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_CRITERIA_STATUS");
+            response.setMessage("DUPLICATE_COST_WORK_TYPE");
         } else {
             chCostWorkTypeDAO.saveOrUpdate(request.getCostWorkType());
             response.setCostWorkType(chCostWorkTypeDAO.getCostWorkType(request.getCostWorkType().getCostWorkType(), businessUnits));
@@ -4324,7 +4324,7 @@ public class CommonCodeMaintService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChCustomerType customerType = customerTypeDAO.getCustomerType(request.getCustomerType().getCustomerType(), businessUnitList);
         if(customerType != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_CRITERIA_STATUS");
+            response.setMessage("DUPLICATE_CUSTOMER_TYPE");
         } else {
             customerTypeDAO.saveOrUpdate(request.getCustomerType());
             response.setCustomerType(customerTypeDAO.getCustomerType(request.getCustomerType().getCustomerType(), businessUnitList));
