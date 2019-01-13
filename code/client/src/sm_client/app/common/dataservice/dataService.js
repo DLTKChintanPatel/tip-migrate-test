@@ -1,4 +1,4 @@
-// LINT_TAG 4E9458FBFFBD1D297D78D9180D9DA41A0ACBE2A09DC2A1009CBC3EB2575E660
+// LINT_TAG 17B882D34587B484D22B64D12223534C20E4EAF84932325C377F3C4E9E6540F7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5686,6 +5686,14 @@ class DataService {
 
     saveOrUpdateSampleMethod(params) {
         return this.doPut('cm/updateSaveSampleMethod', params);
+    }
+
+    getEnvironmentListForCodeMaintenance(params) {
+        return this.doPut('cm/getEnvironmentList', params);
+    }
+
+    saveOrUpdateEnvironment(params) {
+        return this.doPut('cm/updateSaveEnvironment', params);
     }
 
     static factory($q, $http, restService) {
