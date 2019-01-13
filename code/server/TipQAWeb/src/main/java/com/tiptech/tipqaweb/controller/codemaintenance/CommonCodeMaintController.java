@@ -1,4 +1,4 @@
-// LINT_TAG FEF0D4D9CEE7427143847D1AB6931B115C6414F80A9A390E6CBA9FC306C0A9D0
+// LINT_TAG CD2D4E0410D227E9C9F617A1C83E72B9542B4D496B2A3307C8BA6D4212F63B93
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -215,10 +215,18 @@ import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomerTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomerTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomerTypeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomerTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
+import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
+import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
@@ -3098,6 +3106,70 @@ public class CommonCodeMaintController {
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getCustomerTypeList", method = RequestMethod.PUT)
+    public CustomerTypeListResponseDTO getCustomerTypeList(@RequestBody CustomerTypeListRequestDTO request) {
+        CustomerTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getCustomerTypeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveCustomerType", method = RequestMethod.PUT)
+    public CustomerTypeUpdateResponseDTO updateSaveCustomerType(@RequestBody CustomerTypeUpdateRequestDTO request) {
+        CustomerTypeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveCustomerType(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerTypeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getEnvironmentList", method = RequestMethod.PUT)
+    public EnvironmentListResponseDTO getEnvironmentList(@RequestBody EnvironmentListRequestDTO request) {
+        EnvironmentListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getEnvironmentList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EnvironmentListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveEnvironment", method = RequestMethod.PUT)
+    public EnvironmentUpdateResponseDTO updateSaveEnvironment(@RequestBody EnvironmentUpdateRequestDTO request) {
+        EnvironmentUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveEnvironment(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EnvironmentUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
         return response;
     }
 }

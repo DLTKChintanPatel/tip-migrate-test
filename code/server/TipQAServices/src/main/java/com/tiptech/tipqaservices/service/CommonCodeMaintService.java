@@ -1,4 +1,4 @@
-// LINT_TAG 6645AABA1349A1DC9ECDEFA49BF6A98F032D31F10C46836449A91904581B1F41
+// LINT_TAG E6B33EFBC72763AC61EBC205138CE6D9B713BE2D0FE77F77557C5567228AAFAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,10 +8,12 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
+import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
@@ -90,6 +92,8 @@ import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
+import com.tiptech.tipqadatamodel.domain.ChCustomerType;
+import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
@@ -395,10 +399,18 @@ import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomerTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomerTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomerTypeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomerTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
+import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
+import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
@@ -728,6 +740,12 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GAutoLevelDAO gAutoLevelDAO;
+    
+    @Autowired
+    private CustomerTypeDAO customerTypeDAO;
+    
+    @Autowired
+    private ChEnvironmentDAO chEnvironmentDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -4291,6 +4309,46 @@ public class CommonCodeMaintService {
         GetGAutoLevelListResponseDTO response = new GetGAutoLevelListResponseDTO();
         List<GAutoLevel> gAutoLevelList = gAutoLevelDAO.getAutoLevelsList(userInfo.getBusinessUnit());
         response.setgAutoLevelList(gAutoLevelList);
+        return response;
+    }
+    
+    public CustomerTypeListResponseDTO getCustomerTypeList(CustomerTypeListRequestDTO request) {
+        CustomerTypeListResponseDTO response = new CustomerTypeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setCustomerTypeList(customerTypeDAO.getCustomerTypeList(request.getCustomerType(), request.getCustomerTypeDesc(), request.getrStatus(), businessUnitList));
+        return response;
+    }
+    
+    public CustomerTypeUpdateResponseDTO updateSaveCustomerType(CustomerTypeUpdateRequestDTO request) {
+        CustomerTypeUpdateResponseDTO response = new CustomerTypeUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ChCustomerType customerType = customerTypeDAO.getCustomerType(request.getCustomerType().getCustomerType(), businessUnitList);
+        if(customerType != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_CRITERIA_STATUS");
+        } else {
+            customerTypeDAO.saveOrUpdate(request.getCustomerType());
+            response.setCustomerType(customerTypeDAO.getCustomerType(request.getCustomerType().getCustomerType(), businessUnitList));
+        }
+        return response;
+    }
+    
+    public EnvironmentListResponseDTO getEnvironmentList(EnvironmentListRequestDTO request) {
+        EnvironmentListResponseDTO response = new EnvironmentListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setEnvironmentList(chEnvironmentDAO.getEnvironmentList(request.getEnvironment(), request.getEnvironmentDesc(), request.getrStatus(), businessUnitList));
+        return response;
+    }
+    
+    public EnvironmentUpdateResponseDTO updateSaveEnvironment(EnvironmentUpdateRequestDTO request) {
+        EnvironmentUpdateResponseDTO response = new EnvironmentUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ChEnvironment environment = chEnvironmentDAO.getEnvironment(request.getEnvironment().getEnvironment(), businessUnitList);
+        if(environment != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_CRITERIA_STATUS");
+        } else {
+            chEnvironmentDAO.saveOrUpdate(request.getEnvironment());
+            response.setEnvironment(chEnvironmentDAO.getEnvironment(request.getEnvironment().getEnvironment(), businessUnitList));
+        }
         return response;
     }
 }
