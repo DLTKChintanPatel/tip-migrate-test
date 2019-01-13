@@ -1,4 +1,4 @@
-// LINT_TAG E6B33EFBC72763AC61EBC205138CE6D9B713BE2D0FE77F77557C5567228AAFAE
+// LINT_TAG D031AB5561A54FD9F794603C04936EF39A03ED1442B2AF212C55ED75CB2F0C21
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4344,7 +4344,7 @@ public class CommonCodeMaintService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChEnvironment environment = chEnvironmentDAO.getEnvironment(request.getEnvironment().getEnvironment(), businessUnitList);
         if(environment != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_CRITERIA_STATUS");
+            response.setMessage("DUPLICATE_ENVIRONMENT");
         } else {
             chEnvironmentDAO.saveOrUpdate(request.getEnvironment());
             response.setEnvironment(chEnvironmentDAO.getEnvironment(request.getEnvironment().getEnvironment(), businessUnitList));

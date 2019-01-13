@@ -7769,3 +7769,5 @@ ACTIVE_RI_MASTER_EXIST =  A Duplicate Active RI Master record already exist in t
 DEACTIVE_RI_MASTER_EXIST = A Duplicate Deactive RI Master record already exist in the database. Please re-enter.
 RI_MASTER_NOT_FOUND = Record not found in the database.
 PLEASE_ENTER_VALID_SUPPLIER = Please Enter valid Supplier.
+PLEASE_ENTER_A_ENVIRONMENT_BEFORE_CONTINUING = Please enter a Environment before continuing.
+DUPLICATE_ENVIRONMENT = A Duplicate Environment already exists in the database. Please re-enter.
