@@ -1,4 +1,4 @@
-// LINT_TAG 68EC77FC25E9B6FBB060C3C7362CB44DA1E469D29E58BA9F4DC09802D546D1FA
+// LINT_TAG A646BDE4F02ABA86AE977F9EF8324B230D57E583CAE8B8FBBBA857C940E28ABB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3185,6 +3185,12 @@ class AppController extends ComponentController {
                                         "name": lang.ENVIRONMENT,
                                         "url": "app.codemaintenance.environment.environmentquery",
                                         "accessType": (this.userData.menuAccessMap.CHfrmChEnvironment509 ? this.userData.menuAccessMap.CHfrmChEnvironment509.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChCustomerTypeCode509'),
+                                        "name": lang.CUSTOMER_TYPE,
+                                        "url": "app.codemaintenance.customertype.customertypequery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChCustomerTypeCode509 ? this.userData.menuAccessMap.CHfrmChCustomerTypeCode509.accessType : "N")
                                     }
                                 ]
                             },
