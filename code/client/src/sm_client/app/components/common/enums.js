@@ -1,4 +1,4 @@
-// LINT_TAG 14D5C5151F2A936F44E55D80E076F752B0FE676C00BF27768444FF20755A8FF5
+// LINT_TAG 126F90302A1B412A57D0DADECB10D46BF48FAF33EA825953BF8247F71722186C
 'use strict';
 
 class Enums {
@@ -661,6 +661,11 @@ class Enums {
         // RI Maintenance
         this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER = "riMaintenanceClauseCodeListGridContainer";
         this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME = "riMaintenanceClauseCodeListGenericName";
+
+        //Cost Work Type
+        this.COST_WORK_TYPE_GRID_CONTAINER = 'costWorkTypeGridContainer';
+        this.COST_WORK_TYPE_GRID_GENERIC_NAME = 'costWorkTypeGridGenericName';
+        
     }
 }
 

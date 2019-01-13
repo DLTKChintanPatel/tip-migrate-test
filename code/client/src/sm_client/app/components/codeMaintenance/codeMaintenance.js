@@ -1,4 +1,4 @@
-// LINT_TAG 324C8F8084D58A20CE60D7405B6B26F23E8711C3BCBA954205A64A6FE77C43CA
+// LINT_TAG 1FA7533CC82EB8F845FB5BC50F66CDC8E360D0325733EFAA7456CF6605A8DFF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -71,6 +71,7 @@ import project from './project/project';
 import standardText from './standardText/standardText';
 import inspectionLevel from "./inspectionLevel/inspectionLevel";
 import sampleMethod from "./sampleMethod/sampleMethod";
+import costWorkType from './costWorkType/costWorkType';
 import 'angular-ui-sortable';
 
 
@@ -134,7 +135,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
         project.name,
         standardText.name,
         inspectionLevel.name,
-        sampleMethod.name
+        sampleMethod.name,
+        costWorkType.name
         //dmTaskCode.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {

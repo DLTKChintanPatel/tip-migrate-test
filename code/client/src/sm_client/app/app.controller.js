@@ -1,4 +1,4 @@
-// LINT_TAG 6D6E0EEE549545AF61FA3C7024AAFDFB95D669A0799E28910FA5223E311F457
+// LINT_TAG 88F7FA5DF5C672D1044A0B9766A5ABAD0861EA2BE354B6745C3C14FA9531F557
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3174,6 +3174,12 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChCostWorkType509'),
+                                        "name": lang.COST_WORK_TYPE,
+                                        "url": "app.codemaintenance.costworktype.costworktypequery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChCostWorkType509 ? this.userData.menuAccessMap.CHfrmChCostWorkType509.accessType : "N")
+                                    }
                                 ]
                             },
                             {
