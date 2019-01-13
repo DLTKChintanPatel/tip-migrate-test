@@ -1,4 +1,4 @@
-// LINT_TAG 48274BA242AA9909CBDE71043554257DD35401336540F7A046385D7B807F3C6D
+// LINT_TAG F917A685BE799FA4DE08F8388EACC503C39D3C8C16E4DFE38B60A5012A32B385
 'use strict';
 import $log from 'hlog';
 import InspectionLevelController from '../inspectionLevel.controller'
@@ -36,7 +36,6 @@ class InspectionLevelListController extends InspectionLevelController {
         $scope.$on('DELETE_INSPECTION_LEVEL_RECORD', function (event, arg) {
             self.inspectionLevelListData = self.domain.originalGridData;
             self.loadGridData();
-            self.changeSelectedRow();
         });
         this.loadGridData();
         if (this.domain.loadData) {

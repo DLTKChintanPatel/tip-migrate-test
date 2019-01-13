@@ -1,4 +1,4 @@
-// LINT_TAG 20922D77EA48B7C4AC9E2DDE7EDA215230F4A6F00A1B334EB9FDC466FD28CC78
+// LINT_TAG D8A0DF3B6838512C0B1D83D0AD01131A928BEF36227BEC55BC3986C036D42ED
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller'
@@ -36,7 +36,6 @@ class ProjectListController extends ProjectController {
         $scope.$on('DELETE_PROJECT_RECORD', function (event, arg) {
             self.projectListData = self.domain.originalGridData;
             self.loadData();
-            self.changeSelectedRow();
         });
         this.loadData();
     }

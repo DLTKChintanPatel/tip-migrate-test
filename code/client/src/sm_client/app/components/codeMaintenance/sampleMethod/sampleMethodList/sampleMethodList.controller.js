@@ -1,4 +1,4 @@
-// LINT_TAG 7C6CE48B0B7DF668F72C59FD2747CD746387DDF2EC1C83C0ACDEF1A171DF4596
+// LINT_TAG 27E0C2D6B3F323DC51C727C5688A0EA6C3FEA5590D4F35B5D50E601E8D6D2363
 'use strict';
 import $log from 'hlog';
 import SampleMethodController from '../sampleMethod.controller'
@@ -37,7 +37,6 @@ class SampleMethodListController extends SampleMethodController {
             self.sampleMethodListData = self.domain.originalGridData;
             $timeout(()=>{
                 self.loadGridData();
-                self.changeSelectedRow();
             },0);
         });
         this.loadGridData();

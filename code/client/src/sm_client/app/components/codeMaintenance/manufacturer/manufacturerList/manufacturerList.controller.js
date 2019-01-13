@@ -1,4 +1,4 @@
-// LINT_TAG E7F6D9E2C18AC638F12CBE92CA898B123A346B6CA88E2E0D49A00DAE6D53F8AF
+// LINT_TAG D8CBB3684C4C3974200891D2E189C118E7AE480434D32C72B65CCA8AAE263590
 'use strict';
 import $log from 'hlog';
 import ManufacturerController from '../manufacturer.controller'
@@ -36,7 +36,6 @@ class ManufacturerListController extends ManufacturerController {
         $scope.$on('DELETE_MANUFACTURER_RECORD', function (event, arg) {
             self.manufacturerListData = self.domain.originalGridData;
             self.loadData();
-            self.changeSelectedRow();
         });
         this.loadData();
     }
