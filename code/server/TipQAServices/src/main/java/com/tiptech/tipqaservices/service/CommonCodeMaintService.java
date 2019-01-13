@@ -1,4 +1,4 @@
-// LINT_TAG F31F26A6B5E5F1D0D2221F8B7DE99911ED9B62EFEC8E56326C3CCBECC03C6AFD
+// LINT_TAG 96E3C049BC6C34A9CCA39E26D90D52DDD32D337314B7E72EFF227E6BC8AAB3B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
+import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
@@ -94,6 +95,7 @@ import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEnvironment;
+import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
@@ -252,6 +254,10 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
+import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
@@ -746,6 +752,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private ChEnvironmentDAO chEnvironmentDAO;
+    
+    @Autowired
+    private ChEventLocationDao chEventLocationDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -4348,6 +4357,26 @@ public class CommonCodeMaintService {
         } else {
             chEnvironmentDAO.saveOrUpdate(request.getEnvironment());
             response.setEnvironment(chEnvironmentDAO.getEnvironment(request.getEnvironment().getEnvironment(), businessUnitList));
+        }
+        return response;
+    }
+    
+    public EventLocationListResponseDTO getEventLocationList(EventLocationListRequestDTO request) {
+        EventLocationListResponseDTO response = new EventLocationListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setEventLocationList(chEventLocationDAO.getEventLocationList(request.getEventLocation(), request.getEventLocDesc(), request.getrStatus(), businessUnitList));
+        return response;
+    }
+
+    public EventLocationUpdateResponseDTO updateSaveEventLocation(EventLocationUpdateRequestDTO request) {
+        EventLocationUpdateResponseDTO response = new EventLocationUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ChEventLocation eventLocation = chEventLocationDAO.getEventLocation(request.getEventLocation().getEventLocation(), businessUnitList);
+        if (eventLocation != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_EVENT_LOCATION");
+        } else {
+            chEventLocationDAO.saveOrUpdate(request.getEventLocation());
+            response.setEventLocation(chEventLocationDAO.getEventLocation(request.getEventLocation().getEventLocation(), businessUnitList));
         }
         return response;
     }

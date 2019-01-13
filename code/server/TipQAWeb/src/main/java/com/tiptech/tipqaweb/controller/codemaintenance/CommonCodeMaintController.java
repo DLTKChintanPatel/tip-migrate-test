@@ -1,4 +1,4 @@
-// LINT_TAG CD2D4E0410D227E9C9F617A1C83E72B9542B4D496B2A3307C8BA6D4212F63B93
+// LINT_TAG 2CD4DA8FB14A0BDB88BD22B0CE7091B2B4AF2D5C92E6ECC6AB0B1C9905D36CAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -227,6 +227,10 @@ import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
+import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
@@ -3167,6 +3171,38 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new EnvironmentUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getEventLocationList", method = RequestMethod.PUT)
+    public EventLocationListResponseDTO getEventLocationList(@RequestBody EventLocationListRequestDTO request) {
+        EventLocationListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getEventLocationList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EventLocationListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveEventLocation", method = RequestMethod.PUT)
+    public EventLocationUpdateResponseDTO updateSaveEventLocation(@RequestBody EventLocationUpdateRequestDTO request) {
+        EventLocationUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveEventLocation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EventLocationUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
