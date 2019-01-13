@@ -1,4 +1,4 @@
-// LINT_TAG E93908B579FED7C40B45B0B04CB84D9A2189D051A9354A61824574368ECCA384
+// LINT_TAG E7F6D9E2C18AC638F12CBE92CA898B123A346B6CA88E2E0D49A00DAE6D53F8AF
 'use strict';
 import $log from 'hlog';
 import ManufacturerController from '../manufacturer.controller'
@@ -48,7 +48,7 @@ class ManufacturerListController extends ManufacturerController {
             this.manufacturerListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.manufacturerListData,
+            store: this.manufacturerListData.slice(),
             paginate: false
         });
         this.manufacturerGridConfig = this.getListGridConfig(this);

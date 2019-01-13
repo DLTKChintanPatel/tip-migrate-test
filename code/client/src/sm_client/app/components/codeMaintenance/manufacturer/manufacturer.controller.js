@@ -1,4 +1,4 @@
-// LINT_TAG BD31D43BF18B557FE9B4C8ECDA1EFD839C009020D37E0A9FD6569D616CB390F5
+// LINT_TAG BD2DFAAF970A9E4A625A41DD5C4AC2BA0926544C2592C42DD463284972CE403
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -145,13 +145,13 @@ class ManufacturerController extends ComponentController {
         if (this.domain.currentManufacturerGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
-            this.segmentScope.$broadcast('DELETE_MANUFACTURER_RECORD');
         } else if (this.domain.currentRecordIndex == this.domain.currentManufacturerGridResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentManufacturerGridResults[this.domain.currentRecordIndex]);
         } else {
             this.setRecord(this.domain.currentManufacturerGridResults[this.domain.currentRecordIndex]);
         }
+        this.segmentScope.$broadcast('DELETE_MANUFACTURER_RECORD');
     }
 
     createNewManufacturer() {

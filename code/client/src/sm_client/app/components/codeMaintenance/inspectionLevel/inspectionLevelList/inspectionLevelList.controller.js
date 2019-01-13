@@ -1,4 +1,4 @@
-// LINT_TAG 5CE1B9BCEF6F0FAD3E471BC975D727968C6BF30172A5B347D1DE55C500AC4B6C
+// LINT_TAG 48274BA242AA9909CBDE71043554257DD35401336540F7A046385D7B807F3C6D
 'use strict';
 import $log from 'hlog';
 import InspectionLevelController from '../inspectionLevel.controller'
@@ -69,7 +69,7 @@ class InspectionLevelListController extends InspectionLevelController {
             this.inspectionLevelListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.inspectionLevelListData,
+            store: this.inspectionLevelListData.slice(),
             paginate: false
         });
         this.inspectionLevelGridConfig = this.getListGridConfig(this);

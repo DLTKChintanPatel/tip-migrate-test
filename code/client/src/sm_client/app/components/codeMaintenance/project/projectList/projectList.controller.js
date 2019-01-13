@@ -1,4 +1,4 @@
-// LINT_TAG 939B8745BED5379EC8DFA3A5E81A4436900AD46C67C29A129A8549BC20B9CB7C
+// LINT_TAG 20922D77EA48B7C4AC9E2DDE7EDA215230F4A6F00A1B334EB9FDC466FD28CC78
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller'
@@ -48,7 +48,7 @@ class ProjectListController extends ProjectController {
             this.projectListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.projectListData,
+            store: this.projectListData.slice(),
             paginate: false
         });
         this.projectGridConfig = this.getListGridConfig(this);
