@@ -1,4 +1,4 @@
-// LINT_TAG 3E00A9A4E0614FF849A9DF8F11D14639F456A9B5E6599C948A08A26EF0DE3E94
+// LINT_TAG 8D419D4FEF3EA748D1CF45192E1FA4FC807BD98EF9BB4EB6DCE718FE749AC081
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2699,6 +2699,12 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaEscalation160'),
+                                        "name": lang.CATEGORY,
+                                        "url": "app.cacategory.cacategoryquery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaEscalation160 ? this.userData.menuAccessMap.CAfrmCaEscalation160.accessType : "N"
+                                    },
                                 ]
                             },
                             {

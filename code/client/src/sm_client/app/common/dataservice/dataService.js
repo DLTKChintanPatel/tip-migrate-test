@@ -1,4 +1,4 @@
-// LINT_TAG 503C3D23C541CCE73291E7E6DA01992C61EB6E1599C62948DB66C3EDC7F172C8
+// LINT_TAG 5D590096B10279F836BD58E779DB57A6990D6D138F15476CF2E0DC5233987AEF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4973,7 +4973,7 @@ class DataService {
         return this.doPut('audit/getAmCommonCriteriaHist', params);
     }
 
-   saveDmCategoryData(params) {
+    saveDmCategoryData(params) {
         return this.doPut('dm/updateDMCategory', params);
     }
     saveKeywodFormView(params) {
@@ -5752,6 +5752,14 @@ class DataService {
 
     riCommodityToCommonCritSaveOrUpdate(params) {
         return this.doPut('ri/riCommodityToCommonCritSaveOrUpdate', params);
+    }
+
+    getCaCategoryListByQuery(params) {
+        return this.doPut('ca/getCaCategoryListByQuery', params);
+    }
+
+    saveCaCategoryData(params) {
+        return this.doPut('ca/updateCaCategory', params);
     }
 
     static factory($q, $http, restService) {

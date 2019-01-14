@@ -1,4 +1,4 @@
-// LINT_TAG D53BDF3CD9A62F3F6C5F1E5A2CA617B1DC644728A7AE704A2FA4B6B6383031C2
+// LINT_TAG C28237D895E28F2C8C1103ACE57359D2DAE2870DC4406108F6C6F89A291FD383
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -16,6 +16,7 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.dmCategoryFormViewService = dmCategoryFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.dmCategoryService = dmcategoryservice;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.domain = dmcategorydomain;
         super.activate();
         this.relationDataEdited = false;
@@ -118,7 +119,6 @@ class DMCategoryFormViewController extends DMCategoryController {
     }
 
     loadData () {
-        debugger;
         $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedRecord);
