@@ -208,37 +208,6 @@ class DmParentDocumentController extends DocumentManagementController {
         this.setupAttachBars(this.standardClosureAttachSettings);
     }
 
-
-    insertPartNumber() {
-        // angular.element( '#partNumberQuery' ).modal( 'show' );
-        // openPartNumberFindForm( this, true );
-    }
-
-    partNumberFindFormGridClickOK(selectedRow) {
-        // angular.element( '#partNumberQuery' ).modal( 'hide' );
-        // this.dataObject.partNumber = selectedRow[0].partNumber;
-    }
-
-    openCustomerFindForm() {
-        // angular.element( '#customerQuery' ).modal( 'show' );
-        // openCustomerFindForm( this );
-    }
-
-    customerFindFormGridClickOK(selectedRow) {
-        // angular.element( '#customerQuery' ).modal( 'hide' );
-        // // this.dataObject.customer = selectedRow[0].customer;
-    }
-
-    openCaSupplierFindForm() {
-        // angular.element( '#supplierQuery' ).modal( 'show' );
-        // openSupplierFindForm( this );
-    }
-
-    supplierFindFormGridClickOK(supplierRowData) {
-        //To differentiate incase of mutiple supplier fields, set a flag and then assign the value
-        // this.dataObject.supplier = supplierRowData.supplierNumber;
-    }
-
     openProjectFindForm() {
         let findFormParams = {};
         // findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
