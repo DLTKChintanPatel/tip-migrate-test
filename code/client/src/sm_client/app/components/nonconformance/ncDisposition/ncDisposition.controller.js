@@ -1,4 +1,4 @@
-// LINT_TAG 1FC1771B98543230CB3502DC8A2F64EC530E316EAEE80877C7CDFC6A95981FF6
+// LINT_TAG DD2E02E2127860601EFB1F29FC8ABF3CF34A09CFA0DD97E6CDCF83A88AA4100F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -725,16 +725,12 @@ class ncDispositionController extends NonconformanceController {
         if ( !super.objectIsEmpty( this.ncLineItem ) ) {
             this.ncLineItem.ncCauseCodes = [];
             if ( this.ncData.ncCauseCodes ) {
-               
-
                 this.ncLineItem.ncCauseCodes  = this.ncData.ncCauseCodes;
             }
 
             this.ncLineItem.dispositions = [];
-            if ( this.ncData.ncPreDispCodes ) {
-                 
+            if ( this.ncData.ncPreDispCodes ) { 
                 this.ncLineItem.dispositions = this.ncData.ncPreDispCodes;
-
             }
         }
     }

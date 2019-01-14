@@ -1,4 +1,4 @@
-// LINT_TAG 17C006F0C5A5B137674110B55C81339384A118C8447477D58701D19148D854D3
+// LINT_TAG 8D69E2ED0138F3E7AA14B797B6D35004A80CE80EA150D77D5018D1C0FE359CF2
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1570,7 +1570,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         } else {
             this.standardTextModalValue = '';
         }
-
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
