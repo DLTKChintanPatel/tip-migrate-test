@@ -1,4 +1,4 @@
-// LINT_TAG 8D0D04B6E916AFCB598B01AB6EB2D29376C5A3770001707F164402F2D5BD4E06
+// LINT_TAG A050EA4531AE348CF9ED268100560E48D577130C8282B3A37315EF922841212D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4151,12 +4151,21 @@ class DataService {
     }
 
     //Customer Type
-    getCustomerTypeList(params) {
+    getChCustomerTypeList(params) {
         return this.doPut('cm/getCustomerTypeList', params);
     }
 
     updateSaveCustomerType(params) {
         return this.doPut('cm/updateSaveCustomerType', params);
+    }
+
+    //Source Code
+    getSourceCodeList(params) {
+        return this.doPut('cm/getSourceCodeList', params);
+    }
+
+    updateSaveSourceCode(params) {
+        return this.doPut('cm/updateSaveSourceCode', params);
     }
 
     getContractProgramData(params) {

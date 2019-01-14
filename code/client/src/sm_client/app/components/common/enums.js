@@ -1,4 +1,4 @@
-// LINT_TAG AADDD28336AA3A4D7AFC8E03683660E45E651052A42C4F767B4F1C55001720C6
+// LINT_TAG D32BA1386319DA84A79CB64F072D73BCA2125FF9D458EB8F35EE4A51BF51E5B5
 'use strict';
 
 class Enums {
@@ -682,6 +682,10 @@ class Enums {
         this.MANUFACTURER_SITE_LIST_GRID_CONTAINER = 'manufacturerSiteCodeMaintenanceListGridContainer';
         this.MANUFACTURER_SITE_LIST_GENERIC_NAME = 'manufacturerSiteCodeMaintenanceListGridGenericName';
         
+        
+        //Source Code
+        this.SOURCE_CODE_GRID_CONTAINER = 'sourceCodeGridContainer';
+        this.SOURCE_CODE_GRID_GENERIC_NAME = 'sourceCodeGridGenericName';
     }
 }
 

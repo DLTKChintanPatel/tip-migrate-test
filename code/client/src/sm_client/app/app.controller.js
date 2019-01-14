@@ -1,4 +1,4 @@
-// LINT_TAG DE4B604DF8F4DA52C229730C75CCE36A1EFFCF7783FF0E8A69AC653B40FF3B83
+// LINT_TAG 3E00A9A4E0614FF849A9DF8F11D14639F456A9B5E6599C948A08A26EF0DE3E94
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3204,6 +3204,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.manufacturersite.manufacturersitequery",
                                         "accessType": (this.userData.menuAccessMap.CHfrmChManufacturerSite509 ? this.userData.menuAccessMap.CHfrmChManufacturerSite509.accessType : "N")
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChSourceCode509'),
+                                        "name": lang.SOURCE_CODE,
+                                        "url": "app.codemaintenance.sourcecode.sourcecodequery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChSourceCode509 ? this.userData.menuAccessMap.CHfrmChSourceCode509.accessType : "N")
+                                    }
                                 ]
                             },
                             {

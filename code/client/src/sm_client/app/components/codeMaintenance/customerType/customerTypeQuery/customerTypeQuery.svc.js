@@ -1,4 +1,4 @@
-// LINT_TAG 31F63E1EC45E21CED65D654AEEDDFBAC8ECC8AC6093FC49E102CE49FFD027FCF
+// LINT_TAG 66322A92E2992135406C57B593916A5A4CBB0B2B3C70D517D6923FA01CAA1B85
 'use strict';
 
 class CustomerTypeQueryService {
@@ -7,7 +7,7 @@ class CustomerTypeQueryService {
     }
 
     getCustomerTypeList(params) {
-        return this.dataService.getCustomerTypeList(params).then(result => result.data);
+        return this.dataService.getChCustomerTypeList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
