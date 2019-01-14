@@ -15,5 +15,6 @@ public class GOR
 	//Display View
 	public static final String img_DisplaylistView = "Displayed list view icon#xpath=//img[contains(@description,'List Display')]";
 	public static final String img_DisplayThumbnailView = "Displayed list view icon#xpath=//img[contains(@description,'Thumbnail Display')]";
-	
+	public static final String tableHeader = "Table Header Xpath#xpath=//div[@class='dx-datagrid-headers']//tr//td";
+
 }

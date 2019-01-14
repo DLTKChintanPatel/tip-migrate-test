@@ -18,7 +18,7 @@
 	<classpathentry kind="lib" path="ext/sqljdbc4-2.0.jar"/>
 	<classpathentry kind="lib" path="ext/testng-6.8.5.jar"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
-	<classpathentry kind="lib" path="ext/iSAFE_3.0_TIP_10112018.jar"/>
-	<classpathentry kind="lib" path="ext/selenium-server-standalone-3.5.3.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Autotest_dev1/eclipse-workspace/iSafe_3.0_TIP_JAR/ext/iSAFE_3.0_TIP_10112018.jar"/>
+	<classpathentry kind="lib" path="C:/Downloaded Files/selenium-server-standalone-3.5.3.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

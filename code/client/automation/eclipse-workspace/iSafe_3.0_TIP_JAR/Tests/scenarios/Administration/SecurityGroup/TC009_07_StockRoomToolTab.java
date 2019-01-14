@@ -7,7 +7,7 @@ import pages.Administration;
 import pages.Login_Logout;
 
 public class TC009_07_StockRoomToolTab extends ApplicationKeywords{
-	
+
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
@@ -19,9 +19,9 @@ public class TC009_07_StockRoomToolTab extends ApplicationKeywords{
 		this.obj=obj;
 
 	}
-	
-	
-	
+
+
+
 	/******
 	 * 
 	 * We will have some clarification about this test steps so we get put on hold.
@@ -30,8 +30,8 @@ public class TC009_07_StockRoomToolTab extends ApplicationKeywords{
 	 * 
 	 * 
 	 ******/
-	
-	
+
+
 	public void login() {
 
 

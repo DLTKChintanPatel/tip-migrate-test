@@ -8,7 +8,7 @@ import pages.Login_Logout;
 import pages.Setup;
 
 public class TC009_01_QueryTab extends ApplicationKeywords{
-	
+
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
@@ -21,177 +21,262 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		this.obj=obj;
 
 	}
-	
-	public void QueryTab()
+
+	public void queryTab()
 	{
 		obj.driver = driver;
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
+		setup = new Setup(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String securityGroup = retrieve("SecurityGroup");
 		String securityGroupDescription = retrieve("Description");
 		String newSecurityGroup = retrieve("CreatingNewSecurityGroup");
-		String newSecurityGroupDescription = retrieve("CreatingNewSecurityGroupDescription");
 		String loginId = retrieve("LoginId");
 		String masterBusinessUnit = retrieve("MasterBusinessUnit");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		
+
 		//WR-V-35484-0100.01
-		administration.clickOnTab("Menu Item Access");
+		testStepInfo("WR-V-35484-0100.01");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Security Group","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayNotPresent("Security Group");
-		
-		
+
+
 		//WR-V-35484-0100.02
-		administration.clickOnTab("Menu Item Access");
+		testStepInfo("WR-V-35484-0100.02");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Security Group","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Security Group");
 
 		//WR-V-35484-0100.03
-		administration.clickOnTab("Menu Item Access");
+		testStepInfo("WR-V-35484-0100.03");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Security Group","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Security Group");
-		administration.clickOnTab("Security Group");
+		clickOnAccessControlTab("Security Group");
+		administration.enterDatainInputBox("Security Group",securityGroup);
+		clickOnButton("Ok");
+		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup);
 		
 		//WR-V-35484-0100.04
-		administration.clickOnTab("List");
-		accessControl.clickonConfigurationButton("pageContent", "New");
-		administration.enterDatainInputBox("Security Group",securityGroup);	
-		accessControl.clickonConfigurationButton("pageContent", "Save");
-		administration.clickOnTab("List");
-		administration.verifyuserMayCreateRecord("acSecurityGroupGridContainer", newSecurityGroup);
-		
+		testStepInfo("WR-V-35484-0100.04");
+		administration.clickOnTabs("List");
+		clickOnConfigurationButton("New","pageContent");
+		administration.enterDatainInputBox("Security Group",newSecurityGroup);	
+		clickOnConfigurationButton("Save","pageContent");
+		administration.verifyqueryMayAlreadyExist("Ok", "Active security group already exist.", "pageContent", "Cancel",newSecurityGroup,"Security Group","QUERY");
+		administration.clickOnTabs("List");
+		verifyRecordIsInserted("Security Group",newSecurityGroup, "acSecurityGroupGridContainer");
 		//WR-V-35484-0100.05
+		testStepInfo("WR-V-35484-0100.05");
 		administration.clickOnExistingRow("Security Group", newSecurityGroup, "acSecurityGroupGridContainer");
-		accessControl.clickonConfigurationButton("pageContent", "Cancel");
-		clickOnTab("Query");
-		administration.enterDatainInputBox("Security Group",securityGroup);
+		clickOnConfigurationButton("Delete","pageContent");
+		administration.clickonPopupButton("Are you sure you wish to delete the selected record?", "Yes");
+		administration.clickOnTabs("QUERY");
+		administration.enterDatainInputBox("Security Group",newSecurityGroup);
 		administration.clickOnActiveCheckbox("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","acSecurityGroupGridContainer");
 
 		//WR-V-35484-0100.06
+		testStepInfo("WR-V-35484-0100.06");
 		administration.clickOnExistingRow("Security Group", newSecurityGroup, "acSecurityGroupGridContainer");
 		clickOnButton("Reactivate");
-		clickOnTab("Query");
-		administration.enterDatainInputBox("Security Group",newSecurityGroup,"reporting");
-		administration.clickOnActiveCheckbox("Active");
+		administration.clickOnTabs("QUERY");
+		administration.enterDatainInputBox("Security Group",newSecurityGroup);
+		administration.clickOnActiveCheckboxtoActive("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("Active","acSecurityGroupGridContainer");
-		
-		
-		administration.clickOnTab("Security Group");	
-		administration.verifyTabMayPresent("Query");
-		administration.verifyQueryTabByDefault("Query", "Security Group");
-		administration.verifyActiveCheckboxisActive(" Active");
+
+		//WR-V-35484-0100.07
+		testStepInfo("WR-V-35484-0100.07");
+		administration.clickOnTabs("QUERY");
+		administration.verifyTabMayPresent("QUERY");
+
+		//WR-V-35484-0100.09 & //WR-V-35484-0100.10
+		testStepInfo("WR-V-35484-0100.06 & WR-V-35484-0100.010");
+		administration.verifyQueryTabByDefault("QUERY", "Security Group");
+
+		//WR-V-35484-0100.18
+		testStepInfo("WR-V-35484-0100.18");
 		administration.verifyCheckboxHeaderLabel("ITAR Restrictions");
-		administration.verifyCheckboxisIntermediate("Allow Security Group to Use the Part Number Function", "mixed");
-		administration.verifyCheckboxisIntermediate("Allow Security Group to Use the Process Code Function", "mixed");
+		
+		//WR-V-35484-0100.19
+		testStepInfo("WR-V-35484-0100.19");
+		administration.verifyCheckboxisIntermediate("Allow Security Group to Use the Find Part Number Function", "mixed");
+		
+		//WR-V-35484-0100.20
+		testStepInfo("WR-V-35484-0100.20");
+		administration.verifyCheckboxisIntermediate("Allow Security Group to Use the Find Process Code Function", "mixed");
+		
+		//WR-V-35484-0100.21
+		testStepInfo("WR-V-35484-0100.21");
 		administration.verifyCheckboxHeaderLabel("Dashboard");
+		
+		//WR-V-35484-0100.22
+		testStepInfo("WR-V-35484-0100.22");
 		administration.verifyCheckboxisIntermediate("Allow user to maintain Dashboard Configuration", "mixed");
+		
+		//WR-V-35484-0100.23
+		testStepInfo("WR-V-35484-0100.23");
 		administration.verifyCheckboxHeaderLabel("General");
-		administration.verifyCheckboxisIntermediate("Allow security group to view / print attachments or Part Numbers marked as \"Proprietary\" or Export Restricted\"", "mixed");
+		
+		//WR-V-35484-0100.24
+		testStepInfo("WR-V-35484-0100.24");
+		administration.verifyCheckboxisIntermediate("Allow security group to view / print attachments or Part Numbers", "mixed");
+		
+		//WR-V-35484-0100.25
+		testStepInfo("WR-V-35484-0100.25");
 		administration.verifyCheckboxisIntermediate("Allow user to change the Issuing Agency Code and Enterprise Identifier during UID generation", "mixed");
+		
+		//WR-V-35484-0100.26
+		testStepInfo("WR-V-35484-0100.26");
 		administration.verifyCheckboxisIntermediate("Allow user to re-print a previously printed Serial Number Label", "mixed");
 		
-
-		
-		
-		administration.verifyCheckboxisIntermediate("Allow viewing of archive data", "mixed");
-		administration.verifyCheckboxisIntermediate("Allow user to Query Local Business Unit data from the Master Business Unit", "mixed");
+		//WR-V-35484-0100.31
+		testStepInfo("WR-V-35484-0100.31");
 		administration.verifyCheckboxHeaderLabel("Item Master Control");
+		
+		//WR-V-35484-0100.32
+		testStepInfo("WR-V-35484-0100.32");
 		administration.verifyCheckboxisIntermediate("Enable Part Number Control(View Only)", "mixed");
+	
+		//WR-V-35484-0100.33
+		testStepInfo("WR-V-35484-0100.33");
 		administration.verifyCheckboxisIntermediate("Allow Security Group user to Hold / Release Part Numbers", "mixed");
+	
+		//WR-V-35484-0100.34
+		testStepInfo("WR-V-35484-0100.34");
 		administration.verifyCheckboxHeaderLabel("Work Order Control");
+	
+		//WR-V-35484-0100.35
+		testStepInfo("WR-V-35484-0100.35");
 		administration.verifyCheckboxisIntermediate("Allow User to perform Repair and Work Order Close Verification", "mixed");
-		administration.verifyCheckboxisIntermediate("Limit user to current operation", "mixed");
+		
+		//WR-V-35484-0100.36
+		testStepInfo("WR-V-35484-0100.36");
 		administration.verifyCheckboxHeaderLabel("Process/Inspections");
+		
+		//WR-V-35484-0100.37
+		testStepInfo("WR-V-35484-0100.37");
 		administration.verifyProcessCheckboxisIntermediate("AM", "mixed");
 		administration.verifyProcessCheckboxisIntermediate("GT", "mixed");
 		administration.verifyProcessCheckboxisIntermediate("IP", "mixed");
 		administration.verifyProcessCheckboxisIntermediate("RI", "mixed");
+		
+		//WR-V-35484-0100.38
+		testStepInfo("WR-V-35484-0100.38");
 		administration.verifyCheckboxHeaderLabel("Routing Control");
+		
+		//WR-V-35484-0100.39
+		testStepInfo("WR-V-35484-0100.39");
 		administration.verifyCheckboxisIntermediate("Allow User to modify Alternate Operation checkbox on the Routing", "mixed");
+
+		//WR-V-35484-0100.111
+		testStepInfo("WR-V-35484-0100.111");
+		administration.verifyActiveCheckboxisActive(" Active");
+		administration.enterDatainInputBox("Security Group","");
 		clickOnButton("Ok");
 		administration.verifyListRecords("Active","acSecurityGroupGridContainer");
-		clickOnTab("Query");
+
+		//WR-V-35484-0100.08
+		testStepInfo("WR-V-35484-0100.08");
+		clickOnTab("QUERY");
 		administration.clickOnActiveCheckbox("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","acSecurityGroupGridContainer");
-		clickOnTab("Query");
+
+		//WR-V-35484-0100.110
+		testStepInfo("WR-V-35484-0100.110");
+		clickOnTab("QUERY");
 		administration.enterDatainInputBox("Security Group",securityGroup);
+		administration.clickOnActiveCheckboxtoActive("Active");
 		clickOnButton("Ok");
 		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup);
-		clickOnTab("Query");
+
+		//WR-V-35484-0100.12
+		testStepInfo("WR-V-35484-0100.12");
+		clickOnTab("QUERY");
 		administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
 		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup);
 
 		//WR-V-35484-0100.27
+		testStepInfo("WR-V-35484-0100.27");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Business Unit");
+		clickOnAccessControlTab("Business Unit");
 		setup.clickOnExistingColumn("Business Unit",masterBusinessUnit);
 		administration.clickOnTabs("Activation");
 		setup.clickOnCheckbox("Enable Data Archiving");
-		accessControl.clickonConfigurationButton("pageContent","Save");
+		clickOnConfigurationButton("Save","pageContent");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Security Group");
-		clickOnTab("Query");
+		clickOnAccessControlTab("Security Group");
+		clickOnTab("QUERY");
 		administration.verifyCheckboxisIntermediate("Allow viewing of archive data", "mixed");
 
 		//WR-V-35484-0100.29
+		testStepInfo("WR-V-35484-0100.29");
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		clickOnButton("Ok");
-		clickOnTab("Query");
+		clickOnTab("QUERY");
 		administration.verifyCheckboxisIntermediate("Allow user to Query Local Business Unit data from the Master Business Unit", "mixed");
 
-		
+		//In this we can uncheck Allow viewing of archiving data because we can further run it may conflicts
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Business Unit");
+		setup.clickOnExistingColumn("Business Unit",masterBusinessUnit);
+		administration.clickOnTabs("Activation");
+		setup.deselectCheckbox("Enable Data Archiving");
+		clickOnConfigurationButton("Save","pageContent");
+
+
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}
-		
-		
-	
+
+
+
 	}
 
 	public void login() {
-		
-		
+
+
 		try {
 			login_logout = new Login_Logout(obj);
 			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
