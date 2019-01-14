@@ -1,4 +1,4 @@
-// LINT_TAG CC5EED9EA2D9F6361DF18C473E41595A9C8F4B34C56A2221DAE348876DD1994A
+// LINT_TAG A194CA9340CF96B23AB43D6438450CA2B4435E633B3A5CBA874142F6F949B3D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -120,13 +120,14 @@ class SampleMethodController extends ComponentController {
             return;
         }
         let params = {
-            sampleMethodRecord: {
+            sampleMethod: {
                 ...this.domain.currentSelectedRecord,
                 samplForRiTrace: this.domain.currentSelectedRecord.samplForRiTrace ? 'T' : 'F',
                 samplForIpTrace: this.domain.currentSelectedRecord.samplForIpTrace ? 'T' : 'F',
             },
             isNew: false,
-            isDeleting: true
+            isDeleting: true,
+            businessUnit: this.userData.businessUnit
         };
 
         this.sampleMethodService.saveOrUpdateRecord(params).then(data => {
@@ -146,13 +147,13 @@ class SampleMethodController extends ComponentController {
         if (this.domain.currentSampleMethodGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
-            this.segmentScope.$broadcast('DELETE_SAMPLE_METHOD_RECORD');
         } else if (this.domain.currentRecordIndex == this.domain.currentSampleMethodGridResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex]);
         } else {
             this.setRecord(this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex]);
         }
+        this.segmentScope.$broadcast('DELETE_SAMPLE_METHOD_RECORD');
     }
 
     createNewSampleMethod() {

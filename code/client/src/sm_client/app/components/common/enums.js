@@ -1,4 +1,4 @@
-// LINT_TAG 14D5C5151F2A936F44E55D80E076F752B0FE676C00BF27768444FF20755A8FF5
+// LINT_TAG D32BA1386319DA84A79CB64F072D73BCA2125FF9D458EB8F35EE4A51BF51E5B5
 'use strict';
 
 class Enums {
@@ -661,6 +661,31 @@ class Enums {
         // RI Maintenance
         this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER = "riMaintenanceClauseCodeListGridContainer";
         this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME = "riMaintenanceClauseCodeListGenericName";
+
+        //Cost Work Type
+        this.COST_WORK_TYPE_GRID_CONTAINER = 'costWorkTypeGridContainer';
+        this.COST_WORK_TYPE_GRID_GENERIC_NAME = 'costWorkTypeGridGenericName';
+
+        // Environment
+        this.ENVIRONMENT_LIST_GRID_CONTAINER = 'environmentCodeMaintenanceListGridContainer';
+        this.ENVIRONMENT_LIST_GENERIC_NAME = 'environmentCodeMaintenanceListGridGenericName';
+
+        //Customer Type
+        this.CUSTOMER_TYPE_GRID_CONTAINER = 'customerTypeGridContainer';
+        this.CUSTOMER_TYPE_GRID_GENERIC_NAME = 'customerTypeGridGenericName';
+
+        // Event Location
+        this.EVENT_LOCATION_LIST_GRID_CONTAINER = 'eventLocationCodeMaintenanceListGridContainer';
+        this.EVENT_LOCATION_LIST_GENERIC_NAME = 'eventLocationCodeMaintenanceListGridGenericName';
+
+        // Manufacturer Site
+        this.MANUFACTURER_SITE_LIST_GRID_CONTAINER = 'manufacturerSiteCodeMaintenanceListGridContainer';
+        this.MANUFACTURER_SITE_LIST_GENERIC_NAME = 'manufacturerSiteCodeMaintenanceListGridGenericName';
+        
+        
+        //Source Code
+        this.SOURCE_CODE_GRID_CONTAINER = 'sourceCodeGridContainer';
+        this.SOURCE_CODE_GRID_GENERIC_NAME = 'sourceCodeGridGenericName';
     }
 }
 

@@ -1,9 +1,9 @@
-// LINT_TAG 9C57DAD3B089535B78850EE7E82421F072F8E92F1DB3F59F3628EFF48FF36E5
+// LINT_TAG 5AE616C9AD64079C720DDA43BDF52564570A57794E8F2BC9BF8457363A6BF910
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
-class CommodityToCommonRelationDomain {
+class ClauseToCommonRelationDomain {
     constructor () {
         AP.set( this, {} );
         this.mapSource = [];
@@ -18,42 +18,42 @@ class CommodityToCommonRelationDomain {
         $log.info( 'riClauseToCommonRelationDomain', AP.get( this ) );
     }
 
-    setCommodityList(data){
-        this.commodityList = data;
+    setClauseList(data){
+        this.clauseList = data;
     }
 
-    getCommodityList(){
-        return this.commodityList
+    getClauseList(){
+        return this.clauseList
     }
 
-    setCurrentCommodityCodeData(data){
-        this.currentRecordIndex = this.commodityListForUI.findIndex(commodity => commodity.commRefNum === data.commRefNum);
-        this.currentCommodityCodeData = data
+    setCurrentClauseCodeData(data){
+        this.currentRecordIndex = this.clauseListForUI.findIndex(clause => clause.commRefNum === data.commRefNum);
+        this.currentClauseCodeData = data
     }
 
-    getCurrentCommodityCodeData(){
-        return this.currentCommodityCodeData
+    getCurrentClauseCodeData(){
+        return this.currentClauseCodeData
     }
 
-    getCommodityListForUI(){
-        return this.commodityListForUI
+    getClauseListForUI(){
+        return this.clauseListForUI
     }
 
-    setCommodityListForUI(data){
-        this.commodityListForUI = data
+    setClauseListForUI(data){
+        this.clauseListForUI = data
     }
     
-    clearCommodityToCommCritDomain(){
-        this.commodityList = []
-        this.currentCommodityCodeData ={};
-        this.currentCommodityRecordIndex = 0
-        this.commodityListForUI =[]
-        this.commodityGridState = {}
+    clearClauseToCommCritDomain(){
+        this.clauseList = []
+        this.currentClauseCodeData ={};
+        this.currentClauseRecordIndex = 0
+        this.clauseListForUI =[]
+        this.clauseGridState = {}
     }
 
     static factory () {
-        return new CommodityToCommonRelationDomain();
+        return new ClauseToCommonRelationDomain();
     }
 }
 
-export default CommodityToCommonRelationDomain;
+export default ClauseToCommonRelationDomain;

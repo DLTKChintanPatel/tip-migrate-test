@@ -1,4 +1,4 @@
-// LINT_TAG 30D25022A78A01A8745C9E7E8463E10E9E7C58AC84FD303F8198FA8AD4AD2F24
+// LINT_TAG D530B68F3FB482430BF4587455445AB0183FFE5A23DB2E00E92DEE85F5107CD1
 'use strict';
 import $log from 'hlog';
 
@@ -55,11 +55,11 @@ class RiPartGroupToCommonCritService
     }
 
     saveRIPartGroupToCommonCritData(request){
-        return this.dataService.saveRIPartGroupToCommonCritData(request).then(result => result.data);
+        return this.dataService.riPartGrpToCommonCritSaveOrUpdate(request).then(result => result.data);
     }
 
     getRIPartGroupToCommonCriteriaList(request){
-        return this.dataService.getRIPartGroupToCommonCriteriaList(request).then(result => result.data);
+        return this.dataService.getRiPartGrpToCommonCritRelList(request).then(result => result.data);
     }
 
     static factory (dataService) {

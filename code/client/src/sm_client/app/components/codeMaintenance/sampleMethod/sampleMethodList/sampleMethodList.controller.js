@@ -1,4 +1,4 @@
-// LINT_TAG A0DD6F0B203F3020A61A74209ADB34F0D225DEF719FDF27587EDF73769032278
+// LINT_TAG 27E0C2D6B3F323DC51C727C5688A0EA6C3FEA5590D4F35B5D50E601E8D6D2363
 'use strict';
 import $log from 'hlog';
 import SampleMethodController from '../sampleMethod.controller'
@@ -35,8 +35,9 @@ class SampleMethodListController extends SampleMethodController {
         });
         $scope.$on('DELETE_SAMPLE_METHOD_RECORD', function (event, arg) {
             self.sampleMethodListData = self.domain.originalGridData;
-            self.loadGridData();
-            self.changeSelectedRow();
+            $timeout(()=>{
+                self.loadGridData();
+            },0);
         });
         this.loadGridData();
         if (this.domain.loadData) {
@@ -74,7 +75,7 @@ class SampleMethodListController extends SampleMethodController {
             this.sampleMethodListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.sampleMethodListData,
+            store: this.sampleMethodListData.slice(),
             paginate: false
         });
         this.sampleMethodGridConfig = this.getListGridConfig(this);

@@ -1,11 +1,11 @@
-// LINT_TAG D5DAA890BC5EADC5B0A37C81DB08C4273A4432DC4A1562CB1633D4F5AC1A822D
+// LINT_TAG C96748E0D18A3FC02C3C655B967933D01863BB355B6C1F24932220FCE955A0FA
 'use strict';
 import $log from 'hlog';
-import CommodityToCommonRelationController from './riClauseToCommonRelation.controller';
+import ClauseToCommonRelationController from './riClauseToCommonRelation.controller';
 
-//This controller is used by the documentViewer directive.  It just passes the name to CommodityToCommmonRelationrController
-//Place any required functionality for CommodityToCommmonRelation state in CommodityToCommmonRelationController, not here.
-class CommodityToCommonRelationStateController extends CommodityToCommonRelationController {
+//This controller is used by the documentViewer directive.  It just passes the name to ClauseToCommmonRelationrController
+//Place any required functionality for ClauseToCommmonRelation state in ClauseToCommmonRelationController, not here.
+class ClauseToCommonRelationStateController extends ClauseToCommonRelationController {
     constructor ( dataService, riclausetocommonrelationdomain, riclausetocommonrelationservice, $state, $stateParams, $q, $scope, $timeout ) {
         super( 'riclausetocommonrelation', dataService, riclausetocommonrelationdomain, riclausetocommonrelationservice, $state, $stateParams, $q, $scope, $timeout );
         this.scope = $scope;
@@ -16,4 +16,4 @@ class CommodityToCommonRelationStateController extends CommodityToCommonRelation
     }
 }
 
-export default CommodityToCommonRelationStateController;
+export default ClauseToCommonRelationStateController;

@@ -72,6 +72,18 @@
                 {{vm.vari[0].IDENTIFICATION}}
             </a>
         </li>
+       <li id="auditDateDetail" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].DATE_DETAIL}}" class="inner_tab wrap-lablel" ui-sref="app.rimaintenance.rimaintenancedatedetail"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].DATE_DETAIL}}
+            </a>
+        </li>
+       <li id="auditClauseCode" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].CLAUSE_ID}}" class="inner_tab wrap-lablel" ui-sref="app.rimaintenance.rimaintenanceclausecode"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].CLAUSE_ID}}
+            </a>
+        </li>
         <!-- <li id="auditCriteria" role="presentation" ui-sref-active="active" style="max-width:12em">
             <a id="tab_2" ng-attr-title="{{vm.vari[0].CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.rimaintenance.rimaintenancecriteria"
                 aria-controls="tab_disposition" role="tab">

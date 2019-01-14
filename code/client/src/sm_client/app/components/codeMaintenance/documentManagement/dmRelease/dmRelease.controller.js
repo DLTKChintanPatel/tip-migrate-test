@@ -713,30 +713,38 @@ class dmReleaseController extends documentManagementController {
 
             this.ncLineItem.ncProcessCodes = [];
             if ( this.ncData.processCodes ) {
-                for ( let i = 0; i < this.ncData.processCodes.length; i++ ) {
-                    this.ncLineItem.ncProcessCodes.push( this.ncData.processCodes[i].processCode );
-                }
+                // for ( let i = 0; i < this.ncData.processCodes.length; i++ ) {
+                //     this.ncLineItem.ncProcessCodes.push( this.ncData.processCodes[i].processCode );
+                // }
+
+                this.ncLineItem.ncProcessCodes  = this.ncData.processCodes;
             }
 
             this.ncLineItem.ncCauseCodes = [];
             if ( this.ncData.ncCauseCodes ) {
-                for ( let i = 0; i < this.ncData.ncCauseCodes.length; i++ ) {
-                    this.ncLineItem.ncCauseCodes.push( this.ncData.ncCauseCodes[i].causeCode );
-                }
+                // for ( let i = 0; i < this.ncData.ncCauseCodes.length; i++ ) {
+                //     this.ncLineItem.ncCauseCodes.push( this.ncData.ncCauseCodes[i].causeCode );
+                // }
+                this.ncLineItem.ncCauseCodes = this.ncData.ncCauseCodes ;
             }
 
             this.ncLineItem.ncPreDispCodes = [];
             if ( this.ncData.ncPreDispCodes ) {
-                for ( let i = 0; i < this.ncData.ncPreDispCodes.length; i++ ) {
-                    this.ncLineItem.ncPreDispCodes.push( this.ncData.ncPreDispCodes[i].disCode );
-                }
+                // for ( let i = 0; i < this.ncData.ncPreDispCodes.length; i++ ) {
+                //     this.ncLineItem.ncPreDispCodes.push( this.ncData.ncPreDispCodes[i].disCode );
+                // }
+
+                this.ncLineItem.ncPreDispCodes = this.ncData.ncPreDispCodes;
             }
 
             this.ncLineItem.ncDefectLocations = [];
             if ( this.ncData.ncDefectLocation ) {
-                for ( let i = 0; i < this.ncData.ncDefectLocation.length; i++ ) {
-                    this.ncLineItem.ncDefectLocations.push( this.ncData.ncDefectLocation[i].defectLocation );
-                }
+                // for ( let i = 0; i < this.ncData.ncDefectLocation.length; i++ ) {
+                //     this.ncLineItem.ncDefectLocations.push( this.ncData.ncDefectLocation[i].defectLocation );
+                // }
+
+                this.ncLineItem.ncDefectLocations = this.ncData.ncDefectLocation; 
+
             }
         }
     }
@@ -750,67 +758,67 @@ class dmReleaseController extends documentManagementController {
         }
     }
 
-    updateDefectCodeDescription () {
-        if ( !super.objectIsEmpty( this.ncLineItem ) ) {
-            if ( this.ncData.ncDefectCodes && this.ncLineItem.defectCode ) {
-                for ( let i = 0; i < this.ncData.ncDefectCodes.length; i++ ) {
-                    if ( this.ncLineItem.defectCode == this.ncData.ncDefectCodes[i].defectCode ) {
-                        this.ncLineItem.defectCodeDescription = this.ncData.ncDefectCodes[i].defLongDesc;
-                    }
-                }
-            } else {
-                this.ncLineItem.defectCodeDescription = "";
-            }
-            this.dataModified();
-        }
-    }
+    // updateDefectCodeDescription () {
+    //     if ( !super.objectIsEmpty( this.ncLineItem ) ) {
+    //         if ( this.ncData.ncDefectCodes && this.ncLineItem.defectCode ) {
+    //             for ( let i = 0; i < this.ncData.ncDefectCodes.length; i++ ) {
+    //                 if ( this.ncLineItem.defectCode == this.ncData.ncDefectCodes[i].defectCode ) {
+    //                     this.ncLineItem.defectCodeDescription = this.ncData.ncDefectCodes[i].defLongDesc;
+    //                 }
+    //             }
+    //         } else {
+    //             this.ncLineItem.defectCodeDescription = "";
+    //         }
+    //         this.dataModified();
+    //     }
+    // }
 
-    updatePreDispCodeDescription () {
-        if ( !super.objectIsEmpty( this.ncLineItem ) ) {
-            if ( this.ncData.ncPreDispCodes && this.ncLineItem.disposition ) {
-                for ( let i = 0; i < this.ncData.ncPreDispCodes.length; i++ ) {
-                    if ( this.ncLineItem.disposition == this.ncData.ncPreDispCodes[i].disCode ) {
-                        this.ncLineItem.preDispCodeDescription = this.ncData.ncPreDispCodes[i].disLongDesc;
-                    }
-                }
-            } else {
-                this.ncLineItem.preDispCodeDescription = "";
-            }
-            this.dataModified();
-        }
-    }
+    // updatePreDispCodeDescription () {
+    //     if ( !super.objectIsEmpty( this.ncLineItem ) ) {
+    //         if ( this.ncData.ncPreDispCodes && this.ncLineItem.disposition ) {
+    //             for ( let i = 0; i < this.ncData.ncPreDispCodes.length; i++ ) {
+    //                 if ( this.ncLineItem.disposition == this.ncData.ncPreDispCodes[i].disCode ) {
+    //                     this.ncLineItem.preDispCodeDescription = this.ncData.ncPreDispCodes[i].disLongDesc;
+    //                 }
+    //             }
+    //         } else {
+    //             this.ncLineItem.preDispCodeDescription = "";
+    //         }
+    //         this.dataModified();
+    //     }
+    // }
 
-    updateCauseCodeDescription () {
-        if ( !super.objectIsEmpty( this.ncLineItem ) ) {
-            if ( this.ncData.ncCauseCodes && this.ncLineItem.causeCode ) {
-                for ( let i = 0; i < this.ncData.ncCauseCodes.length; i++ ) {
-                    if ( this.ncLineItem.causeCode == this.ncData.ncCauseCodes[i].causeCode ) {
-                        this.ncLineItem.causeCodeDescription = this.ncData.ncCauseCodes[i].causeLongDesc;
-                    }
-                }
-            } else {
-                this.ncLineItem.causeCodeDescription = "";
-            }
-            this.dataModified();
-        }
-    }
+    // updateCauseCodeDescription () {
+    //     if ( !super.objectIsEmpty( this.ncLineItem ) ) {
+    //         if ( this.ncData.ncCauseCodes && this.ncLineItem.causeCode ) {
+    //             for ( let i = 0; i < this.ncData.ncCauseCodes.length; i++ ) {
+    //                 if ( this.ncLineItem.causeCode == this.ncData.ncCauseCodes[i].causeCode ) {
+    //                     this.ncLineItem.causeCodeDescription = this.ncData.ncCauseCodes[i].causeLongDesc;
+    //                 }
+    //             }
+    //         } else {
+    //             this.ncLineItem.causeCodeDescription = "";
+    //         }
+    //         this.dataModified();
+    //     }
+    // }
 
-    updateProcessCodeDescription () {
-        if ( !super.objectIsEmpty( this.ncLineItem ) ) {
-            if ( this.ncData.processCodes && this.ncLineItem.processCode ) {
-                for ( let i = 0; i < this.ncData.processCodes.length; i++ ) {
-                    if ( this.ncLineItem.processCode == this.ncData.processCodes[i].processCode ) {
-                        this.ncLineItem.processCodeDescription = this.ncData.processCodes[i].processDesc;
-                    }
-                }
-            } else {
-                this.ncLineItem.processCodeDescription = "";
-            }
+    // updateProcessCodeDescription () {
+    //     if ( !super.objectIsEmpty( this.ncLineItem ) ) {
+    //         if ( this.ncData.processCodes && this.ncLineItem.processCode ) {
+    //             for ( let i = 0; i < this.ncData.processCodes.length; i++ ) {
+    //                 if ( this.ncLineItem.processCode == this.ncData.processCodes[i].processCode ) {
+    //                     this.ncLineItem.processCodeDescription = this.ncData.processCodes[i].processDesc;
+    //                 }
+    //             }
+    //         } else {
+    //             this.ncLineItem.processCodeDescription = "";
+    //         }
 
-            this.loadDefectCodeBasedOnProc();
-            this.dataModified();
-        }
-    }
+    //         this.loadDefectCodeBasedOnProc();
+    //         this.dataModified();
+    //     }
+    // }
 
     updateDefectCodeList () {
         let defectCodes = [];
