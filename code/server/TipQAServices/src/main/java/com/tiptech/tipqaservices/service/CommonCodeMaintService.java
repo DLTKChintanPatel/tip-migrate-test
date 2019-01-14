@@ -1,4 +1,4 @@
-// LINT_TAG 5B3C5EECA4149DFFDD39CD790AB996AFD61ADC7702EBCB6CD33FD0C8CE41D3EB
+// LINT_TAG F95E9341F40C9E38CEDC76CA45275F700DB112AED8381B6165E6AD584F2BFD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
 import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
+import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -97,6 +98,7 @@ import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
+import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
@@ -481,6 +483,10 @@ import com.tiptech.tipqaservices.dto.GtTstStationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTstStationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.IpTypeBaseRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
@@ -764,6 +770,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private ChSourceDAO chSourceDAO;
+    
+    @Autowired
+    private ChManufacturerSiteDao chManufacturerSiteDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -4406,6 +4415,26 @@ public class CommonCodeMaintService {
         } else {
             chSourceDAO.saveOrUpdate(request.getSource());
             response.setSource(chSourceDAO.getSourceCode(request.getSource().getSourceCode(), businessUnitList));
+        }
+        return response;
+    }
+    
+    public ManufacturerSiteListResponseDTO getManufacturerSiteList(ManufacturerSiteListRequestDTO request) {
+        ManufacturerSiteListResponseDTO response = new ManufacturerSiteListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setManufacturerSiteList(chManufacturerSiteDAO.getManufacturerSiteList(request.getManufactureSite(), request.getManufactureSiteDesc(), request.getrStatus(), businessUnitList));
+        return response;
+    }
+
+    public ManufacturerSiteUpdateResponseDTO updateSaveManufacturerSite(ManufacturerSiteUpdateRequestDTO request) {
+        ManufacturerSiteUpdateResponseDTO response = new ManufacturerSiteUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ChManufacturerSite manufacturerSite = chManufacturerSiteDAO.getManufacturerSite(request.getManufacturerSite().getManufactureSite(), businessUnitList);
+        if (manufacturerSite != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_MANUFACTURER_SITE");
+        } else {
+            chManufacturerSiteDAO.saveOrUpdate(request.getManufacturerSite());
+            response.setManufacturerSite(chManufacturerSiteDAO.getManufacturerSite(request.getManufacturerSite().getManufactureSite(), businessUnitList));
         }
         return response;
     }

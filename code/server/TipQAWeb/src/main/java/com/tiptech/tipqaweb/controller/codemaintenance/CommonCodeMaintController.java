@@ -1,4 +1,4 @@
-// LINT_TAG 5000BB987A1652B638314C7F2079FEB436E806B65EFF483BC1FE55466F5BBB05
+// LINT_TAG FC52C98A9B43464C1C12871FDE3E8B6987A45C8C0A89BF6EFF33143B2C6666A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -288,6 +288,10 @@ import com.tiptech.tipqaservices.dto.GtToolUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTstStationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.IpTypeBaseRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
@@ -3244,4 +3248,37 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/cm/getManufacturerSiteList", method = RequestMethod.PUT)
+    public ManufacturerSiteListResponseDTO getManufacturerSiteList(@RequestBody ManufacturerSiteListRequestDTO request) {
+        ManufacturerSiteListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getManufacturerSiteList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ManufacturerSiteListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveManufacturerSite", method = RequestMethod.PUT)
+    public ManufacturerSiteUpdateResponseDTO updateSaveManufacturerSite(@RequestBody ManufacturerSiteUpdateRequestDTO request) {
+        ManufacturerSiteUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveManufacturerSite(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ManufacturerSiteUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
 }
