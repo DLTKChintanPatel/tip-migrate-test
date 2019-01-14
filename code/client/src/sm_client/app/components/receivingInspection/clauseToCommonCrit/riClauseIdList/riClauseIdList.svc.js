@@ -1,4 +1,4 @@
-// LINT_TAG A5D6F5E373C39630EC440BCDBEAB7765D83D5347449142762A1D7376872E6355
+// LINT_TAG B266C319E1280CE9806B4A2C43A3411F18FD63F3085D0CAD6C52A2C20A193942
 'use strict';
 import $log from 'hlog';
 
@@ -10,16 +10,16 @@ class RiClauseIdListService
 
     
 
-    getCommodityListGridColumns(lang) {
+    getClauseListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'commRefNum',
+                dataField: 'clauseCode',
                 caption: lang.CLAUSE_ID
             }, 
             {
                 alignment: 'center',
-                dataField: 'commDesc',
+                dataField: 'clauseDesc',
                 caption: lang.DESCRIPTION
             }, 
             {

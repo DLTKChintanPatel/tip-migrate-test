@@ -1,4 +1,4 @@
-// LINT_TAG E36A67EC2DC25D020F88F04E7EE76DE9DA8E91664D5B647914AB1BCF2CD5C5F5
+// LINT_TAG CA4FE0205CC228C8B90BE2F3DD1A3C8BD7CF6C886E6A2B7E036098126E768D84
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -6,7 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 
 //insert code here
-class CommodityToCommonRelation extends ComponentController {
+class ClauseToCommonRelation extends ComponentController {
     constructor ( name, dataService, riclausetocommonrelationdomain, riClauseToCommonRelationService, $state, $stateParams, $q, $scope, $timeout ) {
         super( name, dataService, $state, $q, $scope, $timeout );
         this.domain = riclausetocommonrelationdomain;
@@ -38,38 +38,38 @@ class CommodityToCommonRelation extends ComponentController {
     }
 
     setRecord ( record, scope ) {
-        this.domain.setCurrentCommodityCodeData(record);
+        this.domain.setCurrentClauseCodeData(record);
         this.relationScope.$broadcast( 'CLAUSE_CHANGED' );
     }
 
     // Navigation
     prevRecord () {
-        if ( this.domain.commodityListForUI && this.domain.commodityListForUI.length > 1 && this.domain.currentRecordIndex > 0 ) {
+        if ( this.domain.clauseListForUI && this.domain.clauseListForUI.length > 1 && this.domain.currentRecordIndex > 0 ) {
             this.domain.currentRecordIndex--;
-            this.setRecord( this.domain.commodityListForUI[this.domain.currentRecordIndex], this.Scope );
+            this.setRecord( this.domain.clauseListForUI[this.domain.currentRecordIndex], this.Scope );
         }
     }
 
     nextRecord () {
-        if ( this.domain.commodityListForUI && this.domain.commodityListForUI.length > 1 && this.domain.currentRecordIndex < this.domain.commodityListForUI.length - 1 ) {
+        if ( this.domain.clauseListForUI && this.domain.clauseListForUI.length > 1 && this.domain.currentRecordIndex < this.domain.clauseListForUI.length - 1 ) {
             this.domain.currentRecordIndex++;
-            this.setRecord( this.domain.commodityListForUI[this.domain.currentRecordIndex], this.Scope );
+            this.setRecord( this.domain.clauseListForUI[this.domain.currentRecordIndex], this.Scope );
         }
     }
 
     firstRecord () {
-        if ( this.domain.commodityListForUI && this.domain.commodityListForUI.length > 1 ) {
+        if ( this.domain.clauseListForUI && this.domain.clauseListForUI.length > 1 ) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord( this.domain.commodityListForUI[this.domain.currentRecordIndex], this.Scope );
+            this.setRecord( this.domain.clauseListForUI[this.domain.currentRecordIndex], this.Scope );
         }
     }
 
     lastRecord () {
-        if ( this.domain.commodityListForUI && this.domain.commodityListForUI.length > 1 ) {
-            this.domain.currentRecordIndex = this.domain.commodityListForUI.length - 1;
-            this.setRecord( this.domain.commodityListForUI[this.domain.currentRecordIndex], this.Scope );
+        if ( this.domain.clauseListForUI && this.domain.clauseListForUI.length > 1 ) {
+            this.domain.currentRecordIndex = this.domain.clauseListForUI.length - 1;
+            this.setRecord( this.domain.clauseListForUI[this.domain.currentRecordIndex], this.Scope );
         }
     }
 }
 
-export default CommodityToCommonRelation;
+export default ClauseToCommonRelation;

@@ -1,4 +1,4 @@
-// LINT_TAG E3ADB53307899E230F020A5021C3E4F504DB887BF085D36C355277E2C870925F
+// LINT_TAG 388435ADF52D2FCD721F6284006E58DAF26C75B3E23B6C358941C3D04D3A6C54
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller'
@@ -58,7 +58,7 @@ class ProjectFormViewController extends ProjectController {
         return this.domain.screenReadOnly ||
             (this.domain.newRecord == false &&
                 (this.objectIsEmpty(this.domain.currentSelectedRecord) ||
-                    this.domain.currentSelectedRecord.rstatus != 'A' ||
+                    this.domain.currentSelectedRecord.RStatus != 'A' ||
                     this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
                 )
             );
@@ -93,18 +93,11 @@ class ProjectFormViewController extends ProjectController {
                 ...this.record,
                 appliesToFracas: this.record.appliesToFracas == true ? 'T' : 'F',
                 useProjMrbAppr: this.record.useProjMrbAppr == true ? 'T' : 'F',
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                RStatus: this.domain.newRecord ? 'A' : this.record.RStatus
             },
             isNew: this.domain.newRecord,
             businessUnit: this.userData.businessUnit,
         };
-
-        if (this.domain.newRecord) {
-            params.contract = {
-                ...params.contract,
-                project: this.record.project
-            }
-        }
 
         this.projectService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
@@ -128,6 +121,7 @@ class ProjectFormViewController extends ProjectController {
                 } else {
                     this.record = data.contract;
                     this.domain.originalGridData.push(this.record);
+                    this.domain.currentProjectGridResults.push(this.record);
                     this.domain.currentRecordIndex = this.domain.currentProjectGridResults.length - 1;
                     this.domain.currentSelectedRecord = this.domain.currentProjectGridResults[this.domain.currentRecordIndex];
                 }

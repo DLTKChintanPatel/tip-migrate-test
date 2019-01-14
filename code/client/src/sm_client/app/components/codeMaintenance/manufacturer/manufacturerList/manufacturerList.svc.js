@@ -1,4 +1,4 @@
-// LINT_TAG D3688FA413E31B03C5BCF0A6571340B9F41BDA7439C33B81733B7F45AFB9CC75
+// LINT_TAG 8E36DEFF7B336E92D0EA9AFE344E477BDEF122AE00229219C831DB1A3F2FE76C
 'use strict';
 
 class ManufacturerListService {
@@ -89,12 +89,12 @@ class ManufacturerListService {
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'enterpriseIdentifier',
                 caption: lang.ENTERPRISE_IDENTIFIER
             },
             {
                 alignment: 'center',
-                dataField: 'unknown',
+                dataField: 'issuingAgencyCode',
                 caption: lang.ISSUING_AGENCY_CODE
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 888BCDF490531C62FD33CE2E0DF93A68520F258C2241E89F1225749EBEB93E37
+// LINT_TAG D32BA1386319DA84A79CB64F072D73BCA2125FF9D458EB8F35EE4A51BF51E5B5
 'use strict';
 
 class Enums {
@@ -498,6 +498,10 @@ class Enums {
         this.RI_PURCHASING_DETAILS_GRID_CONTAINER = "RiPurchasingDetailsListGridContainer";
         this.RI_NC_HISTORY_LIST_GRID_CONTAINER = "RiNcHistoryListGridContainer";
         this.RI_MODIFY_KEY_DATA_GRID_CONTAINER = "RiModifyKeyDataListGridContainer";
+        
+        // RI Maintenance
+        this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";
+        this.RI_MAINTENANCE_LIST_GENERIC_NAME = "riMaintenanceGridGenericName";
 
         // RI Paramaters
         this.RI_PARAMS_REVISION_HISTORY_GRID_CONTAINER = "RIParamasRevisionHistoryGridContainer";
@@ -607,6 +611,11 @@ class Enums {
         this.DM_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "dmTypeHistoryListGeneraicName";
         this.CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer";
         this.CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName";
+
+        // DM DOC LIST
+        this.DM_DOC_LIST_GRID_CONTAINER = "dmListGridContainer"
+        this.DM_DOC_LIST_GRID_GENERIC_NAME = "dmDocList";
+        
         // repair action
         this.REPAIR_LIST_GENERIC_NAME = "repairListGenericName";
         this.REPAIR_LIST_GRID_CONTAINER = "repairGridContainer";
@@ -645,7 +654,43 @@ class Enums {
         //Standard Text
         this.STANDARD_TEXT_GRID_CONTAINER = 'standardTextGridContainer';
         this.STANDARD_TEXT_GRID_GENERIC_NAME = 'standardTextGridGenericName';
+
+        // Inspection Level Codemaintenance
+        this.INSPECTION_LEVEL_LIST_GRID_CONTAINER = 'inspectionLevelCodeMaintenanceGridContainer';
+        this.INSPECTION_LEVEL_LIST_GENERIC_NAME = 'inspectionLevelCodeMaintenanceGridGenericName';
+
+        // Sample Method Codemaintenance
+        this.SAMPLE_METHOD_LIST_GRID_CONTAINER = 'sampleMethodCodeMaintenanceGridContainer';
+        this.SAMPLE_METHOD_LIST_GENERIC_NAME = 'sampleMethodCodeMaintenanceGridGenericName';
+
+        // RI Maintenance
+        this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER = "riMaintenanceClauseCodeListGridContainer";
+        this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME = "riMaintenanceClauseCodeListGenericName";
+
+        //Cost Work Type
+        this.COST_WORK_TYPE_GRID_CONTAINER = 'costWorkTypeGridContainer';
+        this.COST_WORK_TYPE_GRID_GENERIC_NAME = 'costWorkTypeGridGenericName';
+
+        // Environment
+        this.ENVIRONMENT_LIST_GRID_CONTAINER = 'environmentCodeMaintenanceListGridContainer';
+        this.ENVIRONMENT_LIST_GENERIC_NAME = 'environmentCodeMaintenanceListGridGenericName';
+
+        //Customer Type
+        this.CUSTOMER_TYPE_GRID_CONTAINER = 'customerTypeGridContainer';
+        this.CUSTOMER_TYPE_GRID_GENERIC_NAME = 'customerTypeGridGenericName';
+
+        // Event Location
+        this.EVENT_LOCATION_LIST_GRID_CONTAINER = 'eventLocationCodeMaintenanceListGridContainer';
+        this.EVENT_LOCATION_LIST_GENERIC_NAME = 'eventLocationCodeMaintenanceListGridGenericName';
+
+        // Manufacturer Site
+        this.MANUFACTURER_SITE_LIST_GRID_CONTAINER = 'manufacturerSiteCodeMaintenanceListGridContainer';
+        this.MANUFACTURER_SITE_LIST_GENERIC_NAME = 'manufacturerSiteCodeMaintenanceListGridGenericName';
         
+        
+        //Source Code
+        this.SOURCE_CODE_GRID_CONTAINER = 'sourceCodeGridContainer';
+        this.SOURCE_CODE_GRID_GENERIC_NAME = 'sourceCodeGridGenericName';
     }
 }
 

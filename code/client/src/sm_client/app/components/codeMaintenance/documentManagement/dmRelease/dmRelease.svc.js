@@ -7,24 +7,8 @@ class dmReleaseService {
         this.dataService = dataService;
     }
 
-    verifyCorrectiveAction(request) {
-        return this.dataService.verifyCorrectiveAction(request).then(result => result.data);
-    }
-
-    insertCaLinkedDocument(request) {
-        return this.dataService.insertCaLinkedDocument(request).then(result => result.data);
-    }
-
     getMemoText(request) {
         return this.dataService.getMemo(request).then(result => result.data);
-    }
-
-    reassignNc(request){
-        return this.dataService.reassignNc(request).then(result => result.data);
-    }
-
-    getNcSerialMaster(request){
-        return this.dataService.getNcSerialMaster(request).then(result => result.data);
     }
 
     getAllocatedBasedOnLetter(request){
@@ -83,28 +67,39 @@ class dmReleaseService {
         let columns = [
           {
                 alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY
+                dataField: 'approvalGroup',
+                caption: lang.APPROVAL_GROUP,
+                allowEditing: true
             },
             {
                 alignment: 'center',
-                dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER
+                dataField: 'nextEscDate',
+                caption: lang.DATE_NEXT_EXCALATION_DUE
             },
             {
                 alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE
+                dataField: 'lastEscLoginid',
+                caption: lang.LAST_EXCALATION_ID
             },
             {
                 alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE
+                dataField: 'isVerified',
+                caption: lang.IS_DOCUMENT_VIEWED
             },
             {
                 alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE
+                dataField: 'docReviewDate',
+                caption: lang.DATE_DOCUMENT_VIEWED
+            },
+            {
+                alignment: 'center',
+                dataField: 'Status',
+                caption: lang.VIEWING_STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                caption: lang.DOCUMENT_REVISION
             }
         ];
         return columns;

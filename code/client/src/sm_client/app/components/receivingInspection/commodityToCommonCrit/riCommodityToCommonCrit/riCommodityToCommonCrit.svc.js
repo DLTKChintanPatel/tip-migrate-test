@@ -1,4 +1,4 @@
-// LINT_TAG 7E9C75C8F6433015E94159E482F1E99BBC87519DDBE877B4DADA09DB881510
+// LINT_TAG 8E6FCD9D19A8AE4E910B585D31A9E428F8F96D881C41E16505CA4596153494C8
 'use strict';
 import $log from 'hlog';
 
@@ -55,11 +55,11 @@ class RiCommodityToCommonCritService
     }
 
     saveCommodityToCommonCritData(request){
-        return this.dataService.saveCommodityToCommonCritData(request).then(result => result.data);
+        return this.dataService.riCommodityToCommonCritSaveOrUpdate(request).then(result => result.data);
     }
 
     getCommodityToCommonCriteriaList(request){
-        return this.dataService.getCommodityToCommonCriteriaList(request).then(result => result.data);
+        return this.dataService.getRiCommodityToCommonCritRelList(request).then(result => result.data);
     }
 
     static factory (dataService) {

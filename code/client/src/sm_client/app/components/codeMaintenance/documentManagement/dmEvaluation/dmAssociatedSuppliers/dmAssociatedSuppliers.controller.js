@@ -11,10 +11,10 @@ import {
 } from './../../../../grid/grid.controller';
 
 import {openCaCategoryFindForm} from '../../../../common/caCategoryFindForm/caCategoryFindForm.controller';
-
+import {openSupplierFindForm} from '../../../../common/supplierFindForm/supplierFindForm.controller';
 class DmAssociatedSuppliersController extends DocumentManagementController {
-    constructor(dmAssociatedSuppliersService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, caTypeService, messageDialogBoxService) {
-        super("dmAssociatedSuppliers", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+    constructor(dmAssociatedSuppliersService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        super("dmAssociatedSuppliers", dataService, documentManagementdomain, dmAssociatedSuppliersService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -29,7 +29,8 @@ class DmAssociatedSuppliersController extends DocumentManagementController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.todayDate=new Date();
+        //this.userData = this.dataService.getUser().getUserData();
         this.gridContainer = "dmAssociatedSuppliers";
         if(this.userData.menuAccessMap.CAfrmCaTypeToCategory160 && this.userData.menuAccessMap.CAfrmCaTypeToCategory160.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
@@ -44,25 +45,26 @@ class DmAssociatedSuppliersController extends DocumentManagementController {
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+        //if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
-                type: this.domain.currentSelectedRecord.type,
-                businessUnit: this.domain.currentSelectedRecord.businessUnit
-            }
+                //type: this.domain.currentSelectedRecord.type,
+                dmsn:this.domain.documentBean.dmsn,
+                businessUnit: this.userData.businessUnit
+            };
 
-            this.dmAssociatedSuppliersService.getCaTypeCategoryCdRelList(params).then(data => {
+            this.dmAssociatedSuppliersService.getdmAssociateRelList(params).then(data => {
                 if(data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.caTypeCategoryCdRelList != null) {
-                        this.gridData = data.caTypeCategoryCdRelList;
+                    if(data != null) {
+                        this.gridData = data;
                     } else {
                         this.gridData = [];
                     }
                 }
             })
-        }
+        //}
     }
 
     getGridConfig() {
@@ -163,6 +165,18 @@ class DmAssociatedSuppliersController extends DocumentManagementController {
                         },
                     ];
                 }
+                if(col.dataField === 'supplier'){
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.supplier) {
+                            container.append(`${options.data.supplier} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit==self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openSupplierFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
             });
         };
 
@@ -187,12 +201,28 @@ class DmAssociatedSuppliersController extends DocumentManagementController {
             openCaCategoryFindForm(this, this.selectMultipleRelation);
         }
     }
-
+    openSupplierFindForm(index){
+        //this.selectMultipleRelation=false;
+        this.userData.restrictSupplier=false;
+       // if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+        //}
+    }
     insertMultipleRelation() {
         this.selectMultipleRelation = true;
         openCaCategoryFindForm(this, this.selectMultipleRelation);
     }
-
+    supplierFindFormGridClickOK(selectedRow){
+        //alert(selectedRow);
+        this.gridData[this.selectedRelationIndex].supplier=selectedRow.supplierNumber;
+        this.gridData[this.selectedRelationIndex].siteCode=selectedRow.siteCode;
+        this.gridData[this.selectedRelationIndex].srCategory=selectedRow.srCategory;
+        this.gridData[this.selectedRelationIndex].supplierName=selectedRow.vName;
+        this.gridData[this.selectedRelationIndex].supplierType=selectedRow.vType;
+        this.domain.relationDataEdited = true;
+        this.domain.relationDataEdited1 = false;
+    }
     caCategoryFindFormGridMutipleClickOK(selectedRows) {
         if(selectedRows && selectedRows.length > 0) {
             let exist = selectedRows.some(item => this.gridData.some(item2 => item2.caCategory == item.caCategory));
@@ -238,12 +268,15 @@ class DmAssociatedSuppliersController extends DocumentManagementController {
 
     addRelation() {
         this.isCreatingNewRelation = true;
-        this.domain.relationDataEdited = true;
+        this.domain.relationDataEdited = false;
+        this.domain.relationDataEdited1 = true;
         let newRelation = {
-            caType: this.domain.currentSelectedRecord.type,
-            caCategory: null,
-            categoryDesc: null,
-            origBusinessUnit: this.userData.businessUnit,
+            GDmVendorRelPk: 0,
+            dmsn: this.domain.documentBean.dmsn, 
+            supplier: null,
+            siteCode: null,
+            whoModified: null,
+            dateModified: null,
             businessUnit: this.userData.businessUnit
         }
         this.gridData.push(newRelation);
@@ -251,7 +284,8 @@ class DmAssociatedSuppliersController extends DocumentManagementController {
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-        this.openGridCategoryCodeFindForm(this.selectedRelationIndex);
+        //this.openGridCategoryCodeFindForm(this.selectedRelationIndex);
+        //this.openSupplierFindForm(this.selectedRelationIndex);
     }
 
     cancelRelationChanges() {
@@ -272,29 +306,53 @@ class DmAssociatedSuppliersController extends DocumentManagementController {
     }
 
     saveRelationChanges() {
-        let params = {
-            caTypeCategoryCdRelRecord: this.selectedRelation,
-            isNew: this.isCreatingNewRelation
-        };
-
-        if(params.caTypeCategoryCdRelRecord.caCategory) {
-            this.dmAssociatedSuppliersService.updateSaveCaTypeCategoryCdRelRecord(params).then(data => {
-                if(data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    let index = this.gridData.indexOf(this.selectedRelation);
-                    if(index != -1) {
-                        this.gridData[index] = data.caTypeCategoryCdRelRecord;
-                    }
-                    this.isCreatingNewRelation = false;
-                    this.domain.relationDataEdited = false;
-                }
-            })
-        } else {
-            let warningMessage = this.vari[0].ENTER_VALID_CATEGORY_CODE;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        let dataToSave = []; 
+        for(let i=0;i<this.gridData.length;i++){
+            let params={
+                GDmItemMasterRelPk:0,
+                dmsn:0,
+                supplier:this.gridData[this.selectedRelationIndex].supplier,
+                siteCode:this.gridData[this.selectedRelationIndex].siteCode,
+                businessUnit:this.userData.businessUnit,
+                whoModified:this.userData.loginId,
+                dateModified:this.dateToFrmtDate(this.todayDate),
+                dmsnBusinessUnit:this.userData.businessUnit
+            }
+            dataToSave.push(params);
         }
+        if(dataToSave.length>0)
+        {
+            let params = {
+                dmsn:this.domain.documentBean.dmsn,
+                dmVendorRelList:angular.copy(dataToSave)
+            };
+            if(params.dmsn>0) {
+                this.dmAssociatedSuppliersService.updateSavedmAssociateRecord(params).then(data => {
+                    if(data.message) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let index = this.gridData.indexOf(this.selectedRelation);
+                        if(index != -1) {
+                            this.gridData[index] = data.caTypeCategoryCdRelRecord;
+                        }
+                        this.isCreatingNewRelation = false;
+                        this.domain.relationDataEdited = false;
+                    }
+                })
+            } else {
+                //alert("Invalid Document Number");
+                let warningMessage = this.vari[0].ENTER_VALID_DOCUMENT_NUMBER;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        }
+        else{
+            let warningMessage = this.vari[0].ENTER_VALID_DOCUMENT_NUMBER;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+
+        let warningMessage = this.vari[0].NO_RECORD_FOUND;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     openDeleteRelationConfirmation() {
@@ -308,12 +366,13 @@ class DmAssociatedSuppliersController extends DocumentManagementController {
 
     deleteRelation() {
         let params = {
-            caType: this.selectedRelation.caType,
-            caCategory: this.selectedRelation.caCategory,
-            businessUnit: this.selectedRelation.businessUnit
+            supplier: this.gridData[this.selectedRelationIndex].supplier,
+            siteCode: this.gridData[this.selectedRelationIndex].siteCode,
+            dmsn:this.domain.documentBean.dmsn,
+            businessUnit: this.userData.businessUnit
         }
 
-        this.dmAssociatedSuppliersService.deleteCaTypeCategoryCdRelRecord(params).then(data => {
+        this.dmAssociatedSuppliersService.deleteAssociateSuplRecord(params).then(data => {
             if(data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

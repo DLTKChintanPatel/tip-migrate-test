@@ -1,4 +1,4 @@
-// LINT_TAG 1AA6FE25BE073366BC03B5C97CECB9F965365E2C8F70D1D5E059BEC28D0069BE
+// LINT_TAG DEE1C3671EED029ED8BCE23EB6F697976C6C8B1AAB7F6523B61E97A82668E9FA
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -99,6 +99,12 @@ class CaFollowUpController extends CorrectiveActionController {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+            },
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateCaType, this);
             }
         };
         this.sortableOptionsFollowUpView = {
@@ -888,7 +894,7 @@ class CaFollowUpController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
-        if (this.userData.isWebAdmin) {
+        if (self.userData.isWebAdmin) {
         }
     }
 

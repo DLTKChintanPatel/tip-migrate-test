@@ -43,32 +43,26 @@ class dmActionHistoryService {
             {
                 alignment:'center',
                 dataField:'delayMin',
-                caption: lang.ACTION_DELAY_TIME
-            },
-            {
-                alignment:'center',
-                dataField:'actionBy',
-                caption: lang.ACTION_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.actionBy) {
-                        container.append(`${options.data.actionBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownActionBy(${options.rowIndex})"></i>`)($scope));
-                    }
-                }
-            },
-            {
-                alignment:'center',
-                dataField:'revision',
-                caption: lang.REVISION
-            },
-            {
-                alignment:'center',
-                dataField:'agingMtsn',
-                caption: lang.HAS_COMMENTS,
+                caption: lang.ACTION_DELAY_TIME,
                 calculateCellValue: function (data) {
                     let cellvalue = data.agingMtsn ? 'X': '';
                     return cellvalue;
                     },
+            },
+            {
+                alignment:'center',
+                dataField:'actionBy',
+                caption: lang.ACTION_BY
+            },
+            {
+                alignment:'center',
+                dataField:'revision',
+                caption: lang.DM_REVISIOM
+            },
+            {
+                alignment:'center',
+                dataField:'agingMtsn',
+                caption: lang.HAS_COMMENTS
             }
         ];
         return columns;

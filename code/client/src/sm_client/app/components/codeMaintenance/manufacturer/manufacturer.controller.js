@@ -1,4 +1,4 @@
-// LINT_TAG D73F60382053E02BB56E15B3D4DBCD229DE5A8F7FC59166CED43073F83B9EB3B
+// LINT_TAG BD2DFAAF970A9E4A625A41DD5C4AC2BA0926544C2592C42DD463284972CE403
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -122,7 +122,7 @@ class ManufacturerController extends ComponentController {
         let params = {
             manufacturer: {
                 ...this.domain.currentSelectedRecord,
-                rstatus: reactivate ? 'A' : 'I'
+                RStatus: reactivate ? 'A' : 'I'
             },
             businessUnit: this.userData.businessUnit,
             isNew: false
@@ -145,13 +145,13 @@ class ManufacturerController extends ComponentController {
         if (this.domain.currentManufacturerGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
-            this.segmentScope.$broadcast('DELETE_MANUFACTURER_RECORD');
         } else if (this.domain.currentRecordIndex == this.domain.currentManufacturerGridResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentManufacturerGridResults[this.domain.currentRecordIndex]);
         } else {
             this.setRecord(this.domain.currentManufacturerGridResults[this.domain.currentRecordIndex]);
         }
+        this.segmentScope.$broadcast('DELETE_MANUFACTURER_RECORD');
     }
 
     createNewManufacturer() {

@@ -1,4 +1,4 @@
-// LINT_TAG 91EA7FFC731EC813B97803ACBA729468ED4B557DB3C6D12EF85FBFE919C73BAA
+// LINT_TAG 9263D86B3D857DBE02297615BFD2E99EDBD2C25656652D7E49EAF7F87939DEDC
 'use strict';
 import $log from 'hlog';
 import ManufacturerController from '../manufacturer.controller'
@@ -54,7 +54,7 @@ class ManufacturerFormViewController extends ManufacturerController {
         return this.domain.screenReadOnly 
                 || (this.domain.newRecord == false 
                     && (this.objectIsEmpty(this.domain.currentSelectedRecord)
-                        || this.domain.currentSelectedRecord.rstatus != 'A'
+                        || this.domain.currentSelectedRecord.RStatus != 'A'
                         || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
                         )
                     );
@@ -93,18 +93,11 @@ class ManufacturerFormViewController extends ManufacturerController {
         let params = {
             manufacturer: {
                 ...this.record,
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                RStatus: this.domain.newRecord ? 'A' : this.record.RStatus
             },
             isNew: this.domain.newRecord,
             businessUnit: this.userData.businessUnit,
         };
-
-        if (this.domain.newRecord) {
-            params.manufacturer = {
-                ...params.manufacturer,
-                manufacturer: this.record.manufacturer
-            }
-        }
 
         this.manufacturerService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
@@ -126,6 +119,7 @@ class ManufacturerFormViewController extends ManufacturerController {
                 } else {
                     this.record = data.manufacturer;
                     this.domain.originalGridData.push(this.record);
+                    this.domain.currentManufacturerGridResults.push(this.record);
                     this.domain.currentRecordIndex = this.domain.currentManufacturerGridResults.length - 1;
                     this.domain.currentSelectedRecord = this.domain.currentManufacturerGridResults[this.domain.currentRecordIndex];
                 }

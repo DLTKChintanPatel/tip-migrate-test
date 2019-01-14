@@ -1,4 +1,4 @@
-// LINT_TAG C461424A96AD8E4C45C694E555EA943174C0D4BFFD7556EEA8933BE224E0A7D9
+// LINT_TAG 5FC193D8FA441A08370F1B48402C7ACCBE4A75223364619E3A237FA9772EDA4C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -123,7 +123,7 @@ class ProjectController extends ComponentController {
                 ...this.domain.currentSelectedRecord,
                 appliesToFracas: this.domain.currentSelectedRecord.appliesToFracas == true ? 'T' : 'F',
                 useProjMrbAppr: this.domain.currentSelectedRecord.useProjMrbAppr == true ? 'T' : 'F',
-                rstatus: reactivate ? 'A' : 'I',
+                RStatus: reactivate ? 'A' : 'I',
             },
             isNew: false,
             businessUnit: this.userData.businessUnit,
@@ -146,13 +146,13 @@ class ProjectController extends ComponentController {
         if (this.domain.currentProjectGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
-            this.segmentScope.$broadcast('DELETE_PROJECT_RECORD');
         } else if (this.domain.currentRecordIndex == this.domain.currentProjectGridResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentProjectGridResults[this.domain.currentRecordIndex]);
         } else {
             this.setRecord(this.domain.currentProjectGridResults[this.domain.currentRecordIndex]);
         }
+        this.segmentScope.$broadcast('DELETE_PROJECT_RECORD');
     }
 
     createNewProject() {

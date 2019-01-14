@@ -60,12 +60,13 @@ class dmParentDocumentService {
         let columns = [
           {
                 alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.KEYWORD
+                dataField: 'keyword',
+                caption: lang.KEYWORD,
+                "allowEditing": true,
             },
             {
                 alignment: 'center',
-                dataField: 'serialNumber',
+                dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             }
             

@@ -1,4 +1,4 @@
-// LINT_TAG C9EFBAEBBA4B82666DC4835D0C28F0EC88005E025276E31D883A0653898E0FB5
+// LINT_TAG B46F76586B4A3E395EEAC3805B717DD82C826ACC73040B96882282CE528E3971
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -107,6 +107,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+            },
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateCaType, this);
             }
         };
         this.sortableOptionsGeneralView = {
@@ -791,19 +797,16 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     populateCodes () {
         this.caLineItem.causeCodeList = [];
-        var i = 0;
-
         if ( this.caData.caCauseCodes ) {
-            for ( i = 0; i < this.caData.caCauseCodes.length; i++ ) {
-                this.caLineItem.causeCodeList.push( this.caData.caCauseCodes[i].causeCode );
-            }
+            this.caLineItem.causeCodeList = this.caData.caCauseCodes ;
         }
+
         this.caLineItem.correctCodeList = [];
         if ( this.caData.caCode ) {
-            for ( i = 0; i < this.caData.caCode.length; i++ ) {
-                this.caLineItem.correctCodeList.push( this.caData.caCode[i].correctCode );
-            }
+             
+          this.caLineItem.correctCodeList = this.caData.caCode; 
         }
+        var i = 0;
         this.caLineItem.subtierSupplierList = [];
         if ( this.caData.subtierSuppliers ) {
             this.caLineItem.subtierSupplierList.push( "" );
@@ -926,8 +929,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.activateTaskPlanning();
         this.formatDate();
         this.populateCodes();
-        this.updateCauseCodeDescription( true );
-        this.updateCorrectCodeDescription( true );
         this.causeAttachSettings.attachmentGrp = this.caLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpCa;
         this.preventiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpPa;
@@ -1081,31 +1082,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.enableDisableFields();
     }
 
-    updateCauseCodeDescription ( ignoreUpdate ) {
-        if ( this.caData.caCauseCodes ) {
-            for ( var i = 0; i < this.caData.caCauseCodes.length; i++ ) {
-                if ( this.caLineItem.causeCode == this.caData.caCauseCodes[i].causeCode ) {
-                    this.caLineItem.causeCodeDescription = this.caData.caCauseCodes[i].causeLongDesc;
-                    if ( !ignoreUpdate ) {
-                        this.dataModified();
-                    }
-                }
-            }
-        }
-    }
+   
 
-    updateCorrectCodeDescription ( ignoreUpdate ) {
-        if ( this.caData.caCode ) {
-            for ( var i = 0; i < this.caData.caCode.length; i++ ) {
-                if ( this.caLineItem.correctCode == this.caData.caCode[i].correctCode ) {
-                    this.caLineItem.correctCodeDescription = this.caData.caCode[i].correctLongDesc;
-                    if ( !ignoreUpdate ) {
-                        this.dataModified();
-                    }
-                }
-            }
-        }
-    }
+  
 
     resetMemoTextFlags () {
         console.log( "resetMemoTextFlags" );
@@ -1431,7 +1410,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
-        if (this.userData.isWebAdmin) {
+        if (self.userData.isWebAdmin) {
             self.caType.lockHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.isLocked ? "T" : "F";
             self.caType.validateHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.validationType;
         }
@@ -1588,7 +1567,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         } else {
             this.standardTextModalValue = '';
         }
-
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
