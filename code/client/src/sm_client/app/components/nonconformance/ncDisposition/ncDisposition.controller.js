@@ -925,7 +925,8 @@ class ncDispositionController extends NonconformanceController {
             this.lookUpUIElementById[element].drawRedBorder = true;
             this.warningMessage = message + ": " + this.ncLineItem.ncLetter;
             this.focusId = element;
-            angular.element( '#warningMessNcDisp' ).modal( 'show' );
+            //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+            this.displayErrorMessage(this.warningMessage);
             this.checkViewUpdate();
             return true;
         } else {
@@ -944,6 +945,7 @@ class ncDispositionController extends NonconformanceController {
     preloadAllMemos () {
         var deferred = this.$q.defer();
         var promiseList = [];
+        if (this.ncData.nclinesD) {
         for ( let i = 0; i < this.ncData.nclinesD.length; i++ ) {
             let promise = this.loadMemosForLine( i );
             promiseList.push( promise );
@@ -952,6 +954,7 @@ class ncDispositionController extends NonconformanceController {
         Promise.all( promiseList ).then( function () {
             deferred.resolve( [] );
         } );
+        }
         return deferred.promise;
     }
 
@@ -1003,7 +1006,8 @@ class ncDispositionController extends NonconformanceController {
             if ((this.ncType.allowZeroSplit == 'F' && this.isNullOrEmpty(this.ncData.nclinesD[i].lineQty)) || (this.ncType.allowZeroSplit == 'T' && this.isMutipleReceiverAttachedWithNC)) {
                 this.lookUpUIElementById.lineQty.drawRedBorder = true;
                 this.warningMessage = this.vari[0].LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": " + this.ncData.nclinesD[i].letterAndLine;
-                angular.element('#warningMessNcDisp').modal('show');
+                //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                this.displayErrorMessage(this.warningMessage);
                 this.checkModifyNclineD();
                 this.checkViewUpdate();
                 return false;
@@ -1046,7 +1050,8 @@ class ncDispositionController extends NonconformanceController {
             }
             if (nclinesDQtyTotal != this.ncData.nclines[i].lineQty) {
                 this.warningMessage = this.vari[0].QTY_NOT_VALID_FOR_DIS + ' ' + this.ncData.nclines[i].ncLetter;
-                angular.element('#warningMessNcDisp').modal('show');
+                //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                this.displayErrorMessage(this.warningMessage);
                 return false;
             }
         }
@@ -1064,7 +1069,8 @@ class ncDispositionController extends NonconformanceController {
             this.dataService.getSupplierDefaultContacts( params ).then( data => {
                 if ( data.data.message ) {
                     self.warningMessage = self.vari[0].VIEW_PERSON_APPR_GRP;
-                    angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                    //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                    self.displayErrorMessage(self.warningMessage);
                 } else {
                     if ( data.data.contactList.length > 0 ) {
                         self.defaultContacts[0] = data.data.contactList[0];
@@ -1098,12 +1104,14 @@ class ncDispositionController extends NonconformanceController {
                     if ( message ) {
                         if ( message.indexOf( "exception" ) >= 0 ) {
                             this.warningMessage = message;
-                        angular.element('#warningMessNcDisp').modal('show');
+                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        this.displayErrorMessage(this.warningMessage);
                     } else if (message == "FORCE_TO_CREATE_CHILD_NC") {
                         this.processChildNc();
                         } else {
                             this.warningMessage = this.vari[0][message];
-                        angular.element('#warningMessNcDisp').modal('show');
+                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        this.displayErrorMessage(this.warningMessage);
                         }
                     } else {
                         let self = this;
@@ -1143,10 +1151,27 @@ class ncDispositionController extends NonconformanceController {
                 if ( data.data.message ) {
                     this.$state.go( 'error', { "data": data.data.message } );
                 } else {
-                    let ncType = data.data;
-                    this.domain.setNcType( ncType );
+                    let ncsn = this.ncData.ncRecord.ncsn;
+                    let parentSerials = this.ncRecord.ncSerials;
+                    this.ncData = {};
+                    this.ncData.ncRecord = {};
+                    this.ncData.ncRecord.ncsn = ncsn;
+                    this.ncData.ncRecord.ncSerials = parentSerials;
+                    if (this.ncLineItem.dispPn) {
+                        this.ncData.ncPn = this.ncLineItem.dispPn;
+                        this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
+                    }
+                    if (this.ncLineItem.dispPnSn) {
+                        this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+                        this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+                    }
+                    this.domain.setNcData(this.ncData);
+                    this.ncType = data.data;
+                    this.domain.setNcType(  this.ncType );
                     this.dataService.tempNcType = this.ncType;
                     this.dataService.tempNcData = this.ncData;
+                    this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                    this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                     this.dataService.childNcCreating = true;
                     this.dataService.priviousState = this.$state.current.name;
                     this.navigateToIdentification( null, true);
@@ -1213,6 +1238,8 @@ class ncDispositionController extends NonconformanceController {
                 this.domain.setNcType( ncType );
                 this.dataService.tempNcType = this.ncType;
                 this.dataService.tempNcData = this.ncData;
+                this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                 this.dataService.childNcCreating = true;
                 this.dataService.priviousState = this.$state.current.name;
                 this.navigateToIdentification( null, true);
@@ -1268,7 +1295,8 @@ class ncDispositionController extends NonconformanceController {
         this.ncDispositionService.getNextStatusAssignTo( params ).then( data => {
             if ( data.message ) {
                 self.warningMessage = data.message;
-                angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                self.displayErrorMessage(self.warningMessage);
             } else {
                 if ( data.approvalGroup && data.approvalGroup.length > 0 ) {
                     self.nextStatusAssignee = data.approvalGroup;
@@ -1284,7 +1312,8 @@ class ncDispositionController extends NonconformanceController {
                             .then( function () {
                                 if ( data.message ) {
                                     self.warningMessage = data.message;
-                                    angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                                    //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                                    self.displayErrorMessage(self.warningMessage);
                                 } else {
                                     self.loginIdGridData = data.loginIdList;
                                     if ( self.loginIdGridData && self.loginIdGridData.length > 0 ) {
@@ -1336,7 +1365,8 @@ class ncDispositionController extends NonconformanceController {
                     if ( !self.warningMessage ) {
                         self.warningMessage = self.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     }
-                    angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                    //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                    self.displayErrorMessage(self.warningMessage);
                 } else {
                     if(data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"){
                         this.ncScope.$emit("SET_WARNING_MESS",this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
@@ -1399,7 +1429,8 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         self.warningMessage = self.vari[0][message];
                     }
-                    angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                    //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                    self.displayErrorMessage(self.warningMessage);
                 } else {
                     angular.element( '#findAssigneeModel' ).modal( 'hide' );
                     self.ncData.ncRecord = data.ncRecord;
@@ -2070,7 +2101,7 @@ class ncDispositionController extends NonconformanceController {
                     }
                 }
             }
-            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))) {
+			if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold()) ) {
                 this.setScreenViewOnly();
             } else {
                 this.setIsStatusViewOnly(false);
@@ -2104,7 +2135,8 @@ class ncDispositionController extends NonconformanceController {
                 super.saveUILayout( params ).then( result => {
                     if ( result.message ) {
                         this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        this.displayErrorMessage(this.warningMessage);
                     }
                 } );
             }
@@ -2893,7 +2925,8 @@ class ncDispositionController extends NonconformanceController {
         this.ncDispositionService.getDispositionManagerAuditData(nonconformanceGetRequestDto).then(response => {
             if (response[0].message) {
                 this.warningMessage = this.vari[0][response[0].message] ? this.vari[0][response[0].message] : response[0].message;
-                angular.element('#warningMessNcDisp').modal('show');
+                //angular.element('#warningMessNcDisp').modal('show');
+                this.displayErrorMessage(this.warningMessage);
             } else {
                 this.ncDispositionManagerAuditData = response;
             }
