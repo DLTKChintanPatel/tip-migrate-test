@@ -1,4 +1,4 @@
-// LINT_TAG C035655211F243AC5FBC3A97E6A5B85F492AC465FDCF0109C23B919730F476C8
+// LINT_TAG 1621C8B1FEC835E721F021D02826C0B8C292910FA5E18DBBB75B85D42EFDA4E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,13 +10,11 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChCca;
 import com.tiptech.tipqadatamodel.domain.ChClosure;
-import com.tiptech.tipqadatamodel.domain.ChComplaint;
 import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
-import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
@@ -32,8 +30,7 @@ import java.util.List;
 public class ComplaintHandlingDTO extends BaseDTO {
     
     private ChIdentification chRecord;
-    private List<ChProduct> chProducts;
-    private List<ChComplaint> chComplaints;
+    private List<ChProductComplaintDTO> chProductComplaint;
     private List<ChEvaluation> chEvaluations;
     private List<ChCca> chCca;
     private List<ChAppr> chApprovals;
@@ -63,20 +60,12 @@ public class ComplaintHandlingDTO extends BaseDTO {
         this.chRecord = chRecord;
     }
 
-    public List<ChProduct> getChProducts() {
-        return chProducts;
+    public List<ChProductComplaintDTO> getChProductComplaint() {
+        return chProductComplaint;
     }
 
-    public void setChProducts(List<ChProduct> chProducts) {
-        this.chProducts = chProducts;
-    }
-
-    public List<ChComplaint> getChComplaints() {
-        return chComplaints;
-    }
-
-    public void setChComplaints(List<ChComplaint> chComplaints) {
-        this.chComplaints = chComplaints;
+    public void setChProductComplaint(List<ChProductComplaintDTO> chProductComplaint) {
+        this.chProductComplaint = chProductComplaint;
     }
 
     public List<ChEvaluation> getChEvaluations() {

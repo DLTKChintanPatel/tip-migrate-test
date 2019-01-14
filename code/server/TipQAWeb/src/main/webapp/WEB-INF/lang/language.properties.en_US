@@ -7624,6 +7624,7 @@ SALES_ORDER_LINE_NUMBER = Sales Order Line Number
 INVOICE_DOCUMENT_NUMBER = Invoice Document Number
 CUSTOMER_QAR_NUMBER = Customer QAR Number
 VALUE = Value
+DEVICE_TYPE = Device Type
 QUANTITY_SHIPPED = Quantity Shipped
 EVENT_PROBLEM_DESCRIPTION = Event / Problem Description
 ELAPSED_TIME_DAYS = Elapsed Time (Days)

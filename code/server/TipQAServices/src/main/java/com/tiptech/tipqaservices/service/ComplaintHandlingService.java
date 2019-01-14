@@ -1,4 +1,4 @@
-// LINT_TAG 2D5B54A397986B6D7E89000D23E4159C02182B79C2393C83C7E8D8D2E84DCFB1
+// LINT_TAG A4DEF8A505FBBCA83D65C26467C9C15C0BCF5BD48F71C858987888FC473353F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChCca;
 import com.tiptech.tipqadatamodel.domain.ChClosure;
 import com.tiptech.tipqadatamodel.domain.ChComplaint;
+import com.tiptech.tipqadatamodel.domain.ChComplaintStd;
 import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEnvironment;
@@ -32,6 +33,7 @@ import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
+import com.tiptech.tipqadatamodel.domain.ChProductStd;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
@@ -56,10 +58,13 @@ import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCcaListDTO;
+import com.tiptech.tipqaservices.dto.ChComplaintDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
 import com.tiptech.tipqaservices.dto.ChListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChProductComplaintDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
+import com.tiptech.tipqaservices.dto.ChProductDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
@@ -78,6 +83,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -394,14 +401,45 @@ public class ComplaintHandlingService {
         }
         chResponse.setChRecord(chRecord);
         List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(chRecord.getChsn(), chRecord.getBusinessUnit());
+        Map<String, ChProduct> chProductMap = chProducts.stream().collect(Collectors.toMap(ChProduct::getChLetter, Function.identity()));
+        List<ChProductStd> chProductsStd = complaintHandlingDAO.getChProductsStandard(chRecord.getChsn(), chRecord.getBusinessUnit());
+        Map<String, ChProductStd> chProductStdMap = chProductsStd.stream().collect(Collectors.toMap(ChProductStd::getChLetter, Function.identity()));
+        
         List<ChComplaint> chComplaints = complaintHandlingDAO.getChComplaints(chRecord.getChsn(), chRecord.getBusinessUnit());
+        Map<String, ChComplaint> chComplaintMap = chComplaints.stream().collect(Collectors.toMap(ChComplaint::getChLetter, Function.identity()));
+        List<ChComplaintStd> chComplaintsStd = complaintHandlingDAO.getChComplaintsStd(chRecord.getChsn(), chRecord.getBusinessUnit());
+        Map<String, ChComplaintStd> chComplaintStdMap = chComplaintsStd.stream().collect(Collectors.toMap(ChComplaintStd::getChLetter, Function.identity()));
+
+        List<ChProductComplaintDTO> chProductComplaintList = new ArrayList<>();
+        
+        for (String key : chProductMap.keySet()) {
+            ChProduct chProduct = chProductMap.get(key);
+            ChProductDTO chProductDto = new ChProductDTO();
+            BeanUtils.copyProperties(chProduct, chProductDto);
+
+            ChProductStd chProductStd = chProductStdMap.get(key);
+            BeanUtils.copyProperties(chProductStd, chProductDto);
+            
+            ChProductComplaintDTO chProductComplaintDto = new ChProductComplaintDTO();
+            chProductComplaintDto.setProduct(chProductDto);
+            if(chComplaintMap.get(key) != null) {
+                ChComplaint chComplaint = chComplaintMap.get(key);
+                ChComplaintDTO chComplaintDto = new ChComplaintDTO();
+                BeanUtils.copyProperties(chComplaint, chComplaintDto);
+
+                ChComplaintStd chComplaintStd = chComplaintStdMap.get(key);
+                BeanUtils.copyProperties(chComplaintStd, chComplaintDto);
+                chProductComplaintDto.setComplaint(chComplaintDto);
+            }
+            chProductComplaintList.add(chProductComplaintDto);
+        }
+        
         List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChCca> chCca = complaintHandlingDAO.getChCauseCorrectiveActions(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChAppr> chApprovals = complaintHandlingDAO.getChApprovals(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChClosure> chClosures = complaintHandlingDAO.getChClosures(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChSerialMaster> serialMaster = complaintHandlingDAO.getChSerialMaster(chRecord.getChsn(), chRecord.getBusinessUnit());
-        chResponse.setChProducts(chProducts);
-        chResponse.setChComplaints(chComplaints);
+        chResponse.setChProductComplaint(chProductComplaintList);
         chResponse.setChEvaluations(chEvaluations);
         chResponse.setChCca(chCca);
         chResponse.setChApprovals(chApprovals);
@@ -479,12 +517,12 @@ public class ComplaintHandlingService {
     public ChProductComplaintListDTO saveChProductComplaint(ChProductComplaintListDTO req) throws Exception {
         Date now = dateUtils.getCurrentDBDate();
         ChProductComplaintListDTO response = new ChProductComplaintListDTO();
-        List<ChProduct> chProductResponse = new ArrayList<>();
-        List<ChComplaint> chComplaintResponse = new ArrayList<>();
-        List<ChProduct> chProductList = req.getProducts();
-        List<ChComplaint> chComplaintList = req.getComplaints();
+        List<ChProductDTO> chProductResponse = new ArrayList<>();
+        List<ChComplaintDTO> chComplaintResponse = new ArrayList<>();   //NOPMD
+        List<ChProductDTO> chProductList = req.getProduct();
+        List<ChComplaintDTO> chComplaintList = req.getComplaint();
         List<ChProduct> chProductListFromDb = complaintHandlingDAO.getChProducts(req.getChsn(), req.getBusinessUnit());
-        List<ChComplaint> chComplaintListFromDb = complaintHandlingDAO.getChComplaints(req.getChsn(), req.getBusinessUnit());
+        List<ChComplaint> chComplaintListFromDb = complaintHandlingDAO.getChComplaints(req.getChsn(), req.getBusinessUnit());//NOPMD
         if(!isNull(chProductListFromDb)){
             chProductListFromDb.forEach((chProductsFromDb) -> {
                 boolean found = false;
@@ -506,15 +544,15 @@ public class ComplaintHandlingService {
             });
         }
         this.saveUpdateChProducts(chProductList, chProductListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit(), chProductResponse);
-        this.saveUpdateChComplaints(chComplaintList, chComplaintListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit(), chComplaintResponse);
-        response.setProducts(chProductResponse);
-        response.setComplaints(chComplaintList);
+//TODO        this.saveUpdateChComplaints(chComplaintList, chComplaintListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit(), chComplaintResponse);
+//TODO        response.setProducts(chProductResponse);
+//TODO        response.setComplaints(chComplaintList);
         return response;
     }
     
-   private void saveUpdateChProducts(List<ChProduct> chProductList, List<ChProduct> chProductListFromDb, long chsn, Date now, String loginId, String businessUnit, List<ChProduct> chProductResponse) throws IllegalAccessException, InvocationTargetException {
+   private void saveUpdateChProducts(List<ChProductDTO> chProductList, List<ChProduct> chProductListFromDb, long chsn, Date now, String loginId, String businessUnit, List<ChProductDTO> chProductResponse) throws IllegalAccessException, InvocationTargetException {//NOPMD
        if(chProductList != null){
-            for(ChProduct chProduct: chProductList){
+            for(ChProductDTO chProduct: chProductList){
                 ChProduct chProductUpdate = null;
                 ChProduct fetchedNcline = null;
                 chProduct.setChsn(chsn);
@@ -547,7 +585,7 @@ public class ComplaintHandlingService {
                     chProductUpdate = fetchedNcline;
                 }
                 if (!canSave) {
-                    chProductResponse.add(chProductUpdate);
+//TODO                    chProductResponse.add(chProductUpdate);
                 }
                 if (!canSave) {
                     continue;
@@ -565,12 +603,12 @@ public class ComplaintHandlingService {
                     chProductUpdate.setRevision(chProductUpdate.getRevision() + 1);
                     complaintHandlingDAO.updateChProduct(chProductUpdate, chProductUpdate.getCommentsText());
                 }
-                chProductResponse.add(chProductUpdate);
+//TODO                chProductResponse.add(chProductUpdate);
             }
         }
    }
     
-    private void saveUpdateChComplaints(List<ChComplaint> chComplaintList, List<ChComplaint> chComplaintListFromDb, long chsn, Date now, String loginId, String businessUnit, List<ChComplaint> chComplaintResponse) throws IllegalAccessException, InvocationTargetException {
+    private void saveUpdateChComplaints(List<ChComplaint> chComplaintList, List<ChComplaint> chComplaintListFromDb, long chsn, Date now, String loginId, String businessUnit, List<ChComplaint> chComplaintResponse) throws IllegalAccessException, InvocationTargetException {//NOPMD
         if(chComplaintList != null){
             for(ChComplaint chComplaint: chComplaintList){
                 ChComplaint chComplaintUpdate = null;
