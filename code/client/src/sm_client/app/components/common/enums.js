@@ -1,4 +1,4 @@
-// LINT_TAG E6C4B1AB68DA44AB70BA3B5BECF41D86D26F75E522C49FA6EDB14691D5B67F69
+// LINT_TAG AADDD28336AA3A4D7AFC8E03683660E45E651052A42C4F767B4F1C55001720C6
 'use strict';
 
 class Enums {
@@ -677,6 +677,10 @@ class Enums {
         // Event Location
         this.EVENT_LOCATION_LIST_GRID_CONTAINER = 'eventLocationCodeMaintenanceListGridContainer';
         this.EVENT_LOCATION_LIST_GENERIC_NAME = 'eventLocationCodeMaintenanceListGridGenericName';
+
+        // Manufacturer Site
+        this.MANUFACTURER_SITE_LIST_GRID_CONTAINER = 'manufacturerSiteCodeMaintenanceListGridContainer';
+        this.MANUFACTURER_SITE_LIST_GENERIC_NAME = 'manufacturerSiteCodeMaintenanceListGridGenericName';
         
     }
 }

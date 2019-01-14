@@ -1,4 +1,4 @@
-// LINT_TAG 9965EC67D5A0F56E5A48A8C823EB25C9E5B194F8DD7327AFDDEAFF5B1BB6864D
+// LINT_TAG 8D0D04B6E916AFCB598B01AB6EB2D29376C5A3770001707F164402F2D5BD4E06
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5711,6 +5711,14 @@ class DataService {
 
     saveOrUpdateEventLocation(params) {
         return this.doPut('cm/updateSaveEventLocation', params);
+    }
+
+    getManufacturerSiteListForCodeMaintenance(params) {
+        return this.doPut('cm/getManufacturerSiteList', params);
+    }
+
+    saveOrUpdateManufacturerSite(params) {
+        return this.doPut('cm/updateSaveManufacturerSite', params);
     }
 
     static factory($q, $http, restService) {

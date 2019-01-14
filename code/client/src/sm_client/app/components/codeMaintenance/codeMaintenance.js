@@ -1,4 +1,4 @@
-// LINT_TAG 905DDC6E3F7760EB4F0B78579EAA5EAC33DF778A2D9AAD58DD8BB6FC411691F2
+// LINT_TAG 8FFFAA01B998C66282F98BC147824404DDFF794BE8B8E660C6A5C50EE67E1463
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -75,6 +75,7 @@ import costWorkType from './costWorkType/costWorkType';
 import environment from "./environment/environment";
 import customerType from './customerType/customerType';
 import eventLocation from "./eventLocation/eventLocation";
+import manufacturerSite from "./manufacturerSite/manufacturerSite";
 import 'angular-ui-sortable';
 
 
@@ -142,7 +143,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
         costWorkType.name,
         environment.name,
         eventLocation.name,
-        customerType.name
+        customerType.name,
+        manufacturerSite.name,
         //dmTaskCode.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
