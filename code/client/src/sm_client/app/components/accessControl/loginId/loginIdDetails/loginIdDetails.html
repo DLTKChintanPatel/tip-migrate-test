@@ -7,7 +7,7 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isCreatingNew">{{vm.vari[0].LOGIN_ID}}</label>    
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="8" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isCreatingNew">
+                        <input type="text" class="form-control" maxlength="8" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isCreatingNew" tolowercase="true">
                     </div>
                     <div class="col-sm-2 col-md-2 text-right">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ALIAS}}">{{vm.vari[0].LOGIN_ALIAS}}</label>

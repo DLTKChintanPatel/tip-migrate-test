@@ -1506,8 +1506,8 @@ class AppController extends ComponentController {
         }
     }
 
-    navigateTo(stateUri) {
-        this.$state.go( stateUri );
+    navigateTo(stateUri, accessType) {
+        this.$state.go( stateUri, { accessType: accessType } );
     }
 
     updateOpenItems(clickedItem) {
@@ -1516,7 +1516,8 @@ class AppController extends ComponentController {
             id: clickedItem.url,    //Unchangeable
             url: clickedItem.url,   //It changes when we go to different tab in same screen
             name: clickedItem.name,
-            imageUri: angular.copy(this.clickedItemIconUri)
+            imageUri: angular.copy(this.clickedItemIconUri),
+            accessType: clickedItem.accessType
         }
         let isAlreadyExist = this.openItemsArray.find( x => x.id === clickedItem.url );
         if( !isAlreadyExist ) {
