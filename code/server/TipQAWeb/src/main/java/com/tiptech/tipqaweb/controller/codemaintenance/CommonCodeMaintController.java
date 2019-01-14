@@ -128,6 +128,7 @@ import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtVendUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspToLotQtySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelListResponseDTO;
@@ -245,6 +246,7 @@ import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritHistResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritHistResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCommToCritResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommToCritResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCustTransResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCustTransResponseListDTO;
@@ -287,6 +289,8 @@ import com.tiptech.tipqaservices.dto.GtToolUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTstStationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.GtVendUseResponseDTO;
+import com.tiptech.tipqaservices.dto.GtVendUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.IpTypeBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
@@ -2755,7 +2759,6 @@ public class CommonCodeMaintController {
         return response;
 
     }
-
     @RequestMapping(value = "/cm/deleteGtCommCrit", method = RequestMethod.PUT)
     public GtCommCritResponseDTO deleteGtCommCrit(@RequestBody GtCommCritRequestDTO req) {
          GtCommCritResponseDTO response = null;
@@ -2771,6 +2774,49 @@ public class CommonCodeMaintController {
 
     }
     
+
+
+     @RequestMapping(value = "/cm/getVendUse", method = RequestMethod.PUT)
+    public GtVendUseResponseListDTO getVendUse(@RequestBody GtVendUseRequestDTO req) {
+        GtVendUseResponseListDTO response = null;
+        try {
+            response = commonCodeMaintService.getVendUse(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtVendUseResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+      @RequestMapping(value = "/cm/saveOrUpdateVendUse", method = RequestMethod.PUT)
+    public GtVendUseResponseDTO saveOrUpdateVendUse(@RequestBody GtVendUseRequestDTO req) {
+        GtVendUseResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateVendUse(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtVendUseResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+
+}
+    @RequestMapping(value = "/cm/deleteGtCommToCrit", method = RequestMethod.PUT)
+    public GtCommToCritResponseDTO deleteGtCommToCrit(@RequestBody GtCommToCritRequestDTO req) {
+         GtCommToCritResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteGtCommToCrit(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCommToCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    } 
     @RequestMapping(value = "/cm/getOperationStatusList", method = RequestMethod.PUT)
     public  OperationStatusListResponseDTO getOperationStatusList(@RequestBody OperationStatusListRequestDTO request) {
          OperationStatusListResponseDTO response = null;

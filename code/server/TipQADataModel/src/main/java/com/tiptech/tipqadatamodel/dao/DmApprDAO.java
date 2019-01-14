@@ -49,20 +49,23 @@ public class DmApprDAO extends BaseDAO{
         DmAppr response = (DmAppr) cr.uniqueResult();
         return response;
     }
-    public DmAppr saveOrUpdate(DmAppr dmAppr,boolean isNew) throws Throwable{
-        
-                Transaction tx = null;
+    public DmAppr saveOrUpdate(DmAppr dmAppr) throws Throwable {
+
+        Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            if (isNew) {
-                session.save(dmAppr);
-//                for(DmCatToAprovals dmCatToAprovals: dmCatToAprovalsList){
-//                   session.save(dmCatToAprovals);
-//                }
-            } else {
-                session.update(dmAppr);
+            Criteria cr = session.createCriteria(DmAppr.class);
+            cr.add(Restrictions.eq("dmsn", dmAppr.getDmsn()));
+            cr.add(Restrictions.eq("businessUnit", dmAppr.getBusinessUnit()));
+            cr.add(Restrictions.eq("presp", dmAppr.getPresp()));
+            DmAppr result = (DmAppr)cr.uniqueResult();
+            if(result != null) {
+                session.flush();
+                session.clear();
+                dmAppr.setDmApprPk(result.getDmApprPk());
             }
+            session.saveOrUpdate(dmAppr);
             tx.commit();
         } catch (Throwable e) {
             if (tx != null) {

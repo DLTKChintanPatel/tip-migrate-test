@@ -1,4 +1,4 @@
-// LINT_TAG 40255DCC381654EE109979FFD599F5C27874CA946096063261C067FAEC2DB022
+// LINT_TAG E91A06CC2F0D9AC2433529622DD53C6C38C0CD879482425804F9FE9FDEF5EBD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DmApprDAO;
 import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
+import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
@@ -22,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
@@ -32,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentToKeywordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
@@ -47,16 +50,21 @@ import com.tiptech.tipqadatamodel.dto.DmTypeToCategoryRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqaservices.dto.DmApprResponseDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
+import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.DmDocumentNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
+import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
+import com.tiptech.tipqaservices.dto.ReassignDmRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignDmResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import java.util.ArrayList;
@@ -199,7 +207,6 @@ public class DMDocumentController {
     public DmTypeResponseDTO saveOrUpdateDmType(@RequestBody DmTypePageHeaderRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
         DmTypeResponseDTO dmType = null;
-        Object object=null;
         try {
             dmType = dmDocumentService.saveOrUpdateDmType(request);
         } catch (Exception e) {
@@ -491,11 +498,13 @@ public class DMDocumentController {
     }
     
     @RequestMapping(value = "/dm/saveOrUpdateDmChildDocument", method = RequestMethod.PUT)
-    public ResultDTO saveOrUpdateDmChildDocument(@RequestBody DmChildDocsRequestDTO request) throws Throwable {
+    public List<DmChildDocsResponseDTO> saveOrUpdateDmChildDocument(@RequestBody DmChildDocsRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
+        List<DmChildDocsResponseDTO> dmChildDocs = new ArrayList<>();
         try {
              if (request != null) {
             response = dmDocumentService.saveOrUpdateDmChildDocument(request);
+            dmChildDocs = dMDocumentDAO.getDmChildDocsList(request.getDmsn(),request.getBusinessUnit());
              }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -503,7 +512,7 @@ public class DMDocumentController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        return response;
+        return dmChildDocs;
     }
     
     @RequestMapping(value = "/dm/deleteDmChildDocument", method = RequestMethod.PUT)
@@ -543,15 +552,15 @@ public class DMDocumentController {
         return dmChildDocs;
     }
     
-    @RequestMapping(value = "/dm/getDmDocumentHistoryList", method = RequestMethod.PUT)
+    @RequestMapping(value = "/dm/getDmDocumentHistoryList", method = RequestMethod.PUT) // This method can be usefull for audittrail and released documnets
     public DmDocumentHistoryResponseDTO getDmDocumentHistoryList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
         DmDocumentHistoryResponseDTO response = new DmDocumentHistoryResponseDTO();
-        List<DmDocumentHist> dmTypeHistList = new ArrayList<>();
-        try {
+ List<DmDocumentHist> dmDocuHistList = new ArrayList<>();        try {
             if (req != null) {
-                dmTypeHistList = dMDocumentDAO.getDmDocumentHistoryList(req.getBusinessUnit(), req.getDmsn());
+                
+                dmDocuHistList = dMDocumentDAO.getDmDocumentHistoryList(req.getBusinessUnit(), req.getDmsn(),false);
             }
-            
+            response.setDmDocumentHist(dmDocuHistList);
         } catch (Exception e) { 
             logger.error(e.getMessage(), e);
             response = new DmDocumentHistoryResponseDTO();
@@ -631,13 +640,13 @@ public class DMDocumentController {
     }  
       
      @RequestMapping(value = "/dm/saveOrUpdateDmAppr", method = RequestMethod.PUT)
-    public DmApprResponseDTO saveOrUpdateDmAppr(@RequestBody DmApprRequestDTO request) throws Throwable {
-        DmApprResponseDTO response = new DmApprResponseDTO();
+    public DmDocumentNextStatusResponseDTO saveOrUpdateDmAppr(@RequestBody DmApprRequestDTO request) throws Throwable {
+        DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
         try {
             response = dmDocumentService.saveOrUpdateDmAppr(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new DmApprResponseDTO();
+            response = new DmDocumentNextStatusResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -664,4 +673,136 @@ public class DMDocumentController {
         return response;
     }
     
+     @RequestMapping(value = "/dm/getDmChildHistDocumentList", method = RequestMethod.PUT)
+    public List<DmChildDocsResponseDTO> getDmChildHistDocumentList(@RequestBody DmChildDocs req) throws Exception {
+        ResultDTO response = new ResultDTO();
+        List<DmChildDocsResponseDTO> dmChildDocsHist = new ArrayList<>();
+        try {
+            if (req != null) {
+                dmChildDocsHist = dMDocumentDAO.getDmChildDocsHistList(req.getDmsn(),req.getChildDmsn(),req.getBusinessUnit());
+            }
+           
+        } catch (Exception e) { 
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+        }
+        return dmChildDocsHist;
+        
+    }
+    
+     @RequestMapping(value = "/dm/documentProcessToNextStatus", method = RequestMethod.PUT)
+    public DmDocumentNextStatusResponseDTO documentProcessToNextStatus(@RequestBody DmDocumentRequestDTO req) throws Exception, Throwable {
+        DmDocumentNextStatusResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.documentProcessToNextStatus(req);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DmDocumentNextStatusResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/reassignDmDocument", method = RequestMethod.PUT)
+    public ReassignDmResponseDTO reassignDmDocument(@RequestBody ReassignDmRequestDTO req) throws Exception, Throwable {
+        ReassignDmResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.reassignDmDocument(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ReassignDmResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "dm/saveUpdateDmApprovalComments", method = RequestMethod.PUT)
+    public @ResponseBody
+    ReassignDmResponseDTO saveUpdateDmApprovalComments(@RequestBody DmApprovalCommentsRequestDTO req) throws Throwable {
+        ReassignDmResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.saveUpdatedDmApprovalComments(req);
+            }
+        } catch (Exception e) {
+            response = new ReassignDmResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dm/sortDmApprovals", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO sortDmApprovals(@RequestBody DmSortApprovalRequestDTO req) throws Throwable {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.getDmApprList() != null) {
+                response = dmDocumentService.sortDmApprovals(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+ @RequestMapping(value = "/dm/queryDmDocList", method = RequestMethod.PUT)
+    public @ResponseBody DmDocumentListResultDTO queryDmDocList(@RequestBody QueryRequestDTO req) {
+        DmDocumentListResultDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.queryDmDocList(req);
+            } else {
+                response = new DmDocumentListResultDTO();
+                response.setMessage("Missing/Null parameters");
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new DmDocumentListResultDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+   @RequestMapping(value = "/dm/getDmDocumentReleasedList", method = RequestMethod.PUT)
+ public DmDocumentHistoryResponseDTO getDmDocumentReleasedList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
+        DmDocumentHistoryResponseDTO response = new DmDocumentHistoryResponseDTO();
+        List<DmDocumentHist> dmDocuHistList = new ArrayList<>();
+        try {
+            if (req != null) {
+                dmDocuHistList = dMDocumentDAO.getDmDocumentHistoryList(req.getBusinessUnit(), req.getDmsn(),true);
+            }
+            response.setDmDocumentHist(dmDocuHistList);
+        } catch (Exception e) { 
+            logger.error(e.getMessage(), e);
+            response = new DmDocumentHistoryResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/getDmDocumentActionList", method = RequestMethod.PUT)
+    public DmDocumentHistoryResponseDTO getDmDocumentActionList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
+        DmDocumentHistoryResponseDTO response = new DmDocumentHistoryResponseDTO();
+        List<DmAging> dmDocuActionList = new ArrayList<>();
+        try {
+            if (req != null) {
+                dmDocuActionList = dMDocumentDAO.getDmDocumentActionList(req.getBusinessUnit(), req.getDmsn());
+            }
+            response.setDmDocumentActionList(dmDocuActionList);
+        } catch (Exception e) { 
+            logger.error(e.getMessage(), e);
+            response = new DmDocumentHistoryResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

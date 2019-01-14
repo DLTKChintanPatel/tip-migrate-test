@@ -42,7 +42,7 @@ public class GDmCustomerRelService {
                 return response;
             } else {
                 if(gDmCustomerRelObj.getSiteId()>0){
-                  GCustomerSites customer  = gDmCustomerRelDAO.getValidCustomer(gDmCustomerRelObj.getSiteId());
+                  GCustomerSites customer  = gDmCustomerRelDAO.getValidCustomer(gDmCustomerRelObj.getSiteId(),gDmCustomerRelObj.getBusinessUnit());
                   if(customer == null){
                    response.setMessage("CUSTOMER_IS_NOT_VALID");
                    return response;

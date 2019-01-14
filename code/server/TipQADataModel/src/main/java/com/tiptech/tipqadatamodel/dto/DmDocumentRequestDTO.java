@@ -16,6 +16,7 @@ public class DmDocumentRequestDTO {
      private String siteCode;
      private String businessUnit;
      private Long dmsn;
+     private String dmStatus; // This is used for dm processToNextStatus
 
     public long getDmsn() {
         return dmsn;
@@ -50,6 +51,14 @@ public class DmDocumentRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getDmStatus() {
+        return dmStatus;
+    }
+
+    public void setDmStatus(String dmStatus) {
+        this.dmStatus = dmStatus;
     }
      
     public boolean validate() throws Exception {
