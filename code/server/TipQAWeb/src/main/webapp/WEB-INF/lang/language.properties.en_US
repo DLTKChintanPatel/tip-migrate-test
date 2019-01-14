@@ -7776,3 +7776,4 @@ DUPLICATE_COST_WORK_TYPE = A duplicate Cost Work Type already exists in the data
 DUPLICATE_CUSTOMER_TYPE = A duplicate Customer Type already exists in the database. Please re-enter.
 PLEASE_ENTER_A_EVENT_LOCATION_BEFORE_CONTINUING = Please enter a Event Location before continuing.
 DUPLICATE_EVENT_LOCATION = A Duplicate Event Location already exists in the database. Please re-enter.
+DUPLICATE_SOURCE_CODE = A duplicate Source Code already exists in the database. Please re-enter.

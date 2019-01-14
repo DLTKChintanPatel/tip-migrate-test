@@ -1,4 +1,4 @@
-// LINT_TAG 2CD4DA8FB14A0BDB88BD22B0CE7091B2B4AF2D5C92E6ECC6AB0B1C9905D36CAB
+// LINT_TAG 5000BB987A1652B638314C7F2079FEB436E806B65EFF483BC1FE55466F5BBB05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -297,6 +297,10 @@ import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
@@ -3203,6 +3207,38 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new EventLocationUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getSourceCodeList", method = RequestMethod.PUT)
+    public SourceCodeListResponseDTO getSourceCodeList(@RequestBody SourceCodeListRequestDTO request) {
+        SourceCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getSourceCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SourceCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveSourceCode", method = RequestMethod.PUT)
+    public SourceCodeUpdateResponseDTO updateSaveSourceCode(@RequestBody SourceCodeUpdateRequestDTO request) {
+        SourceCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveSourceCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SourceCodeUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

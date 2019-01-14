@@ -1,4 +1,4 @@
-// LINT_TAG 96E3C049BC6C34A9CCA39E26D90D52DDD32D337314B7E72EFF227E6BC8AAB3B7
+// LINT_TAG 5B3C5EECA4149DFFDD39CD790AB996AFD61ADC7702EBCB6CD33FD0C8CE41D3EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
 import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
+import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
@@ -96,6 +97,7 @@ import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
+import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
@@ -488,6 +490,10 @@ import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import java.sql.SQLException;
 import java.util.List;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
@@ -755,6 +761,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private ChEventLocationDao chEventLocationDAO;
+    
+    @Autowired
+    private ChSourceDAO chSourceDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -4377,6 +4386,26 @@ public class CommonCodeMaintService {
         } else {
             chEventLocationDAO.saveOrUpdate(request.getEventLocation());
             response.setEventLocation(chEventLocationDAO.getEventLocation(request.getEventLocation().getEventLocation(), businessUnitList));
+        }
+        return response;
+    }
+    
+    public SourceCodeListResponseDTO getSourceCodeList(SourceCodeListRequestDTO request) {
+        SourceCodeListResponseDTO response = new SourceCodeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setSourceList(chSourceDAO.getSourceCodeList(request.getSourceCode(), request.getSourceDesc(), request.getrStatus(), businessUnitList));
+        return response;
+    }
+    
+    public SourceCodeUpdateResponseDTO updateSaveSourceCode(SourceCodeUpdateRequestDTO request) {
+        SourceCodeUpdateResponseDTO response = new SourceCodeUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ChSource chSource = chSourceDAO.getSourceCode(request.getSource().getSourceCode(), businessUnitList);
+        if(chSource != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_SOURCE_CODE");
+        } else {
+            chSourceDAO.saveOrUpdate(request.getSource());
+            response.setSource(chSourceDAO.getSourceCode(request.getSource().getSourceCode(), businessUnitList));
         }
         return response;
     }
