@@ -59,7 +59,9 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CACategorySaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
@@ -125,6 +127,7 @@ import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -2335,6 +2338,48 @@ public class CorrectiveActionService {
                 PropertyHelper.copyProperties(request, req);
                 response = getCaListForEsca(req);
             }
+        return response;
+    }
+    
+    public CaCategoryListResponseDTO getCaCategories(CaCategoryListRequestDTO request) {
+        CaCategoryListResponseDTO response = new CaCategoryListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<CaCategory> caCategoryList = caCategoryDAO.getCaCategoriesByQuery(request, businessUnitList);
+        response.setCaCategoryList(caCategoryList);
+        return response;
+    }
+    
+    public ResultDTO saveUpdateCaCategoryData(CACategorySaveUpdateRequestDTO request) throws Exception {
+        ResultDTO response = new ResultDTO();
+        
+        //If Delete
+        if(request.isIsDeleted() == true){
+            List<String> businessUnits = new ArrayList<>();
+            businessUnits.add(request.getBusinessUnit());
+            CaCategory caCategoryRecord = caCategoryDAO.getcaCategory(request.getCaCategory(), businessUnits);
+            if (!isNull(caCategoryRecord)) {
+                caCategoryDAO.deleteCaCategoryRecord(caCategoryRecord.getCaCategory(), caCategoryRecord.getBusinessUnit());
+            } else {
+                response.setMessage("CA_CATEGORY_REPORT_NOT_FOUND");
+            }
+        }else{
+            //Save or Update
+            if (request.getCaCategoryPk() == 0) {
+             List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+             CaCategory caCategory = caCategoryDAO.getcaCategory(request.getCaCategory(), businessUnitList);
+             if (caCategory != null) {
+                 response.setMessage(PropertyUtil.getString("DUPLICATE_CATEGORY_EXISTS"));
+                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                 return response;
+                }
+            }
+            CaCategory caCategory = new CaCategory();
+            PropertyHelper.copyProperties(request, caCategory);
+            boolean isSuccess = caCategoryDAO.updateCategoryRecord(caCategory);
+            
+            response.setSuccess(isSuccess);
+        }
+        
         return response;
     }
 }

@@ -7,14 +7,19 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
+import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,9 +48,80 @@ public class CaCategoryDAO {
             cr.add(Subqueries.propertyIn("caCategory", detachedCr));
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+            cr.add(Restrictions.eq("RStatus", "A"));
         List<CaCategory> CaCategories = cr.list();   
         return CaCategories;
-      }    
+      }
+     
+    public List<CaCategory> getCaCategoriesByQuery (CaCategoryListRequestDTO req, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaCategory.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!isNullorEmpty(req.getCaCategory())){
+            cr.add(Restrictions.eq("caCategory", req.getCaCategory()));
+        }
+        if(!isNullorEmpty(req.getCaCategoryDesc())){
+            cr.add(Restrictions.eq("caCategoryDesc", req.getCaCategoryDesc()));
+        }
+        if("I".equals(req.getrStatus())){
+            cr.add(Restrictions.eq("RStatus", "I"));
+        }else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        List<CaCategory> CaCategories = cr.list();   
+        return CaCategories;
+      }
+    
+    public CaCategory getcaCategory(String caCategory, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaCategory.class);
+        cr.add(Restrictions.eq("caCategory", caCategory));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        
+        CaCategory caCategoryRecord = (CaCategory) cr.uniqueResult();
+        if (isNull(caCategoryRecord)) {
+            return null;
+        }
+        return caCategoryRecord;
+    }
+    
+    public Boolean updateCategoryRecord(CaCategory caCategory) throws Exception{
+        Transaction tx = null;
+
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(caCategory);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
+    }
+    
+    public Boolean deleteCaCategoryRecord(String caCategory, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append("FROM CA_CATEGORY CA_CATEGORY \n");
+        sb.append("WHERE CA_CATEGORY.CA_CATEGORY = :caCategory \n");
+        sb.append("AND CA_CATEGORY.BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("caCategory", caCategory);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
     
 }
