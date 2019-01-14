@@ -124,7 +124,7 @@ class QueryBuilderController extends ComponentController {
         if ( op.valAllowed == "T" ) {
             element = this.lookUpUIElementById[-1];
             condition.criteriaValue = this.captureValue(this, element, op);
-            if (!this.validateCriteriaValueBasedOnValidationType(op.ValType, condition.criteriaValue)) {
+            if (!this.validateCriteriaValueBasedOnValidationType(op.valType, condition.criteriaValue)) {
 
                 this.warningMessage = this.vari[0].QUERY_CRIT_REQUIRED;
                 angular.element('#warningMess').modal('show');

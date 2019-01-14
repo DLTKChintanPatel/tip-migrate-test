@@ -14,7 +14,15 @@ class DMTaskCodeController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.dmTaskCodeService = dmtaskcodeservice;
         this.vari = this.dataService.returnLanguage();
-
+        if (this.userData.menuAccessMap.DMfrmGTaskCodes649) {
+            if (this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType == "E") {
+                this.domain.viewOnly = false;
+                this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
+            }
+        }
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }

@@ -20,6 +20,16 @@ class DMTypeController extends ComponentController {
         this.useHistory = false;
         this.newDMType = false;
 
+        if (this.userData.menuAccessMap.DMfrmDmType651) {
+            if (this.userData.menuAccessMap.DMfrmDmType651.accessType == "E") {
+                this.domain.viewOnly = false;
+                this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmDmType651.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
+            }
+        }
+
         if (!this.vari) {
             this.initLanguage($timeout);
         }

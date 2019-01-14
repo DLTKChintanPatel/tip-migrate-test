@@ -10,11 +10,12 @@ import dmAssociatedChildDocumentComponent from './dmAssociatedChildDocument.comp
 import dmAssociatedChildDocumentService from './dmAssociatedChildDocument.svc';
 import locationFindFormModule from '../../../../common/locationFindForm/locationFindForm';
 import reassigneeFindFormModule from '../../../../common/reassigneeFindForm/reassigneeFindForm';
-
+import  dmNumberFindForm  from '../../../../common/dmNumberFindForm/dmNumberFindForm';
 let dmAssociatedChildDocument = angular.module('dmAssociatedChildDocument', [
         'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
         locationFindFormModule.name,
-        reassigneeFindFormModule.name
+        reassigneeFindFormModule.name,
+        dmNumberFindForm.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

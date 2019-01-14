@@ -25,14 +25,14 @@ public class TC002_01 extends ApplicationKeywords {
 			String inputData = retrieve("InputData");
 
 			clickOnSideTab("Access Control");
-			clickOnTab("Login Id");
+			clickOnAccessControlTab("Login ID");	
 
 			// Enter and validate query details
 			accessControl.enterQueryDetails(fieldName, inputData);
 			clickOnButton("Ok");
 			accessControl.validateQueryDetails(fieldName, inputData);
-			clickOnTab("Query");
-			waitTime(10);
+			clickOnTab("QUERY");
+			waitTime(4);
 			clickOnButton("Clear");
 		} catch (Exception e) {
 			testStepFailed("Enter and validate query details case failed. ERROR :" + e.getMessage());

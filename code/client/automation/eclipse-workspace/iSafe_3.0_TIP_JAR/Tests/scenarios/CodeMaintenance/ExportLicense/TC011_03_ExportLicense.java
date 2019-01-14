@@ -20,7 +20,7 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 	}
 
 
-	public void CodeMaintainance_ExportLicense()
+	public void exportLicense_ExportLicense()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
@@ -32,11 +32,11 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		String countryCode=retrieve("CountryCode");
 		String exportLicense = retrieve("ExportLicense");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Export License");
+		clickOnAccessControlTab("Export License");
 		
 	
 		//WR-V-35484-0420.01
@@ -44,16 +44,16 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		
 		
 		//WR-V-35484-0420.29
-		accessControl.clickonConfigurationButton("pageContent","New");
+		clickOnConfigurationButton("New","pageContent");
 		administration.verifyExportLicenseTabMayPresent("Export License");
-		accessControl.clickonConfigurationButton("pageContent","Cancel");
+		clickOnConfigurationButton("Cancel","pageContent");
 		
 		
 		//WR-V-35484-0420.02
-		administration.clickOnTabs("Query");
+		administration.clickOnTabs("QUERY");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
 		clickOnButton("Ok");
-		administration.clickOnExistingColumn("Export License");
+		administration.clickOnExistingColumn("Export License",exportLicense);
 		administration.doubleClickOnElement("Export License",exportLicense);
 		administration.verifyExportLicenseTabisDisplayed("reporting","Export License");
 		
@@ -94,12 +94,12 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		//WR-V-35484-0420.32
 		administration.clickOnTabs("Export License");
 		administration.enterDatainInputBox("Export License","Sample","reporting");
-		accessControl.clickonConfigurationButton("pageContent","Cancel");
+		clickOnConfigurationButton("Cancel","pageContent");
 		administration.verifyModifyData("Export License", "Cancel", exportLicense);
 		
 		//WR-V-35484-0420.33
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
-		accessControl.clickonConfigurationButton("pageContent","Save");
+		clickOnConfigurationButton("Save","pageContent");
 		administration.verifyModifyData("Export License", "Save", exportLicense);
 
 		
@@ -123,12 +123,12 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		
 		//WR-V-35484-0420.26
 		administration.enterDatainCommentInputBox("Comments",comments);
-		accessControl.clickonConfigurationButton("pageContent","Save");
+		clickOnConfigurationButton("Save","pageContent");
 		clickOnButton("Audit Trail");
 		administration.verifyCommentBox("resultInstructionsContainer",comments);
 		
 		administration.clickOnTabs("List");
-		administration.clickOnExistingColumn("Export License");
+		administration.clickOnExistingColumn("Export License",exportLicense);
 		administration.doubleClickOnElement("Export License",exportLicense);
 		administration.verifyExportLicenseTabisDisplayed("reporting","Export License");
 
@@ -145,16 +145,16 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		
 		
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
-		accessControl.clickonConfigurationButton("pageContent","Save");
+		clickOnConfigurationButton("Save","pageContent");
 		
 		//WR-V-35484-0420.20
 		clickOnTab("Part Number Relation");
 		administration.clickonGridButton("pageContent","Insert Multiple");
 		accessControl.enterQueryDetailsofProjectAccess("Part Number",partNumber);
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		//administration.selectMultipleFromFindForm("findPartNumberQueryResult","Login Id",partNumber,"findPartNumberQueryResult");
 		administration.clickOnpopupOkButton("OK","findPartNumberRelationQueryResult");
-		accessControl.clickonConfigurationButton("pageContent","Save");
+		clickOnConfigurationButton("Save","pageContent");
 		clickOnTab("Export License");
 		clickOnButton("Audit Trail");
 	    administration.clickOnTabs("Part Number Relation");
@@ -166,11 +166,11 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		administration.clickonGridButton("pageContent","Insert Multiple");
 		accessControl.enterQueryDetailsofProjectAccess("Country Code",countryCode);
 		
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		//administration.selectMultipleFromFindForm("findPartNumberQueryResult","Login Id",partNumber,"findPartNumberQueryResult");
 		administration.clickOnpopupOkButton("OK","findCountryCodeQueryResult");
 		administration.clickOnpopupOkButton("OK","countryCodeRelWarningMess");
-		accessControl.clickonConfigurationButton("pageContent","Save");
+		clickOnConfigurationButton("Save","pageContent");
 		clickOnTab("Export License");
 		clickOnButton("Audit Trail");
 		clickOnTab("Country Code Relation");

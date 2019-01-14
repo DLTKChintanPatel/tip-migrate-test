@@ -20,7 +20,7 @@ public class TC011_02_List extends ApplicationKeywords{
 	}
 
 
-	public void CodeMaintainance_List()
+	public void exportLicense_List()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
@@ -30,55 +30,69 @@ public class TC011_02_List extends ApplicationKeywords{
 		String exportLicense = retrieve("ExportLicense");
 
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Export License");
+		clickOnAccessControlTab("Export License");
 		
 		//WR-V-35484-0410.01
+		testStepInfo("WR-V-35484-0410.01");
 		administration.verifyTabMayPresent("List");
 		
 		//WR-V-35484-0410.02
+		testStepInfo("WR-V-35484-0410.02");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
 		clickOnButton("Ok");
 		administration.verifyListTabisDisplayed("gridListContainer","Export License");
 		
 		//WR-V-35484-0410.03
+		testStepInfo("WR-V-35484-0410.03");
 		administration.verifyExportlicenseListColumnHeader("Export License");
 		
 		//WR-V-35484-0410.04
+		testStepInfo("WR-V-35484-0410.04");
 		administration.verifyExportlicenseListColumnHeader("Description");
 
 		//WR-V-35484-0410.05
+		testStepInfo("WR-V-35484-0410.05");
 		administration.verifyExportlicenseListColumnHeader("Issuing Agency");
 
 		//WR-V-35484-0410.06
+		testStepInfo("WR-V-35484-0410.06");
 		administration.verifyExportlicenseListColumnHeader("Destination Country");
 
 		//WR-V-35484-0410.07
+		testStepInfo("WR-V-35484-0410.07");
 		administration.verifyExportlicenseListColumnHeader("Date Prepared");
 
 		//WR-V-35484-0410.08
+		testStepInfo("WR-V-35484-0410.08");
 		administration.verifyExportlicenseListColumnHeader("License Valid Until");
 		
 		//WR-V-35484-0410.09
+		testStepInfo("WR-V-35484-0410.09");
 		administration.verifyExportlicenseListColumnHeader("License Type");
 
 		//WR-V-35484-0410.10
+		testStepInfo("WR-V-35484-0410.10");
 		administration.verifyExportlicenseListColumnHeader("PM/DDTC Applicant/Registrant Code");
-		administration.scrollSide("Business Unit");
+		//administration.scrollSide("Business Unit");
 
 		//WR-V-35484-0410.11
+		testStepInfo("WR-V-35484-0410.11");
 		administration.verifyExportlicenseListColumnHeader("Revision");
 
 		//WR-V-35484-0410.12
+		testStepInfo("WR-V-35484-0410.12");
 		administration.verifyExportlicenseListColumnHeader("Date Revised");
 
 		//WR-V-35484-0410.13
+		testStepInfo("WR-V-35484-0410.13");
 		administration.verifyExportlicenseListColumnHeader("Revised By");
 
 		//WR-V-35484-0410.14
+		testStepInfo("WR-V-35484-0410.14");
 		administration.verifyExportlicenseListColumnHeader("Business Unit");
 
 

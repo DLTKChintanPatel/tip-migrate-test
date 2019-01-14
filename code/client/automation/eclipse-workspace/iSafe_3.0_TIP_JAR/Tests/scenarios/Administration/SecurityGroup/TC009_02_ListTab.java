@@ -21,7 +21,7 @@ public class TC009_02_ListTab extends ApplicationKeywords{
 	}
 
 
-	public void ListTab()
+	public void listTab()
 	{
 		obj.driver = driver;
 
@@ -32,24 +32,43 @@ public class TC009_02_ListTab extends ApplicationKeywords{
 		String securityGroupDescription = retrieve("Description");
 		String loginId = retrieve("LoginId");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Security Group");
+		clickOnAccessControlTab("Security Group");
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
+		waitTime(5);
+
+		//WR-V-35484-0100.41
+		testStepInfo("WR-V-35484-0100.41");
 		administration.verifyTabMayPresent("List");
+
+		//WR-V-35484-0100.42
+		testStepInfo("WR-V-35484-0100.42");
 		administration.verifyListTabisDisplayed("acSecurityGroupGridContainer","Security Group");
+
+		//WR-V-35484-0100.43
+		testStepInfo("WR-V-35484-0100.43");
 		administration.verifyScreenHeaderData("col-md-4", securityGroup);
 		administration.verifyScreenHeaderData("col-md-6", securityGroupDescription);
+
+		//WR-V-35484-0100.45
+		testStepInfo("WR-V-35484-0100.45");
 		administration.verifySecurityGroupListColumnHeader("Security Group");
+
+		//WR-V-35484-0100.46
+		testStepInfo("WR-V-35484-0100.46");
 		administration.verifySecurityGroupListColumnHeader("Description");
-		administration.verifySecurityGroupListColumnHeader("Allow Security Group to Use the Part Number Function");
-		administration.verifySecurityGroupListColumnHeader("Allow Security Group to Use the Process Code Function");
-		administration.verifySecurityGroupListColumnHeader("Business Unit");
+
+		//WR-V-35484-0100.44
+		testStepInfo("WR-V-35484-0100.44");
 		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup);
+
+
+
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}

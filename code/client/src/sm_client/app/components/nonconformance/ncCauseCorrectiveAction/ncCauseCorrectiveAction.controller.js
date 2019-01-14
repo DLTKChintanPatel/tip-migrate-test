@@ -1,4 +1,4 @@
-// LINT_TAG B48A103F565E02D78F8AB6EB8E22FC94044ACA43E35160754FFBBB542E5C147D
+// LINT_TAG 2A1CC18F1A301CFEF92801F8007D650A9535E048E694973B9415CDF66B8295C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -236,7 +236,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection": "causeCodeList",
                 "bindValue":         "caCode",
-                //"inputBindValue":    "causeCodeDescription",
                 "codePropertyName":  "causeCode",
                 "descriptionPropertyName":  "causeLongDesc",
                 "ngChangeEventName": "dataModified",
@@ -252,9 +251,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection": "correctCodeList",
                 "bindValue":         "corrCode",
-               // "inputBindValue":    "correctCodeDescription",
-               "codePropertyName":  "correctCode",
-               "descriptionPropertyName":  "correctLongDesc",
+                "codePropertyName":  "correctCode",
+                "descriptionPropertyName":  "correctLongDesc",
                 "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
@@ -331,25 +329,21 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     populateCodes () {
         this.ncLineItem.causeCodeList = [];
         if ( this.ncDomainData.ncCauseCodes ) {
-
-           
             this.ncLineItem.causeCodeList= this.ncDomainData.ncCauseCodes;
         }
         this.ncLineItem.correctCodeList = [];
         if ( this.ncDomainData.ncCaCodes ) {
-           
             this.ncLineItem.correctCodeList =  this.ncDomainData.ncCaCodes;
-
         }
+        
         this.ncLineItem.subtierSupplierList = [];
         if ( this.ncDomainData.subtierSuppliers ) {
             this.ncLineItem.subtierSupplierList.push( "" );
-            
-            this.ncLineItem.subtierSupplierList = this.ncDomainData.subtierSuppliers;
+            for ( let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++ ) {
+                this.ncLineItem.subtierSupplierList.push( this.ncDomainData.subtierSuppliers[i] );
+            }
         }
     }
-
-   
 
     saveData ( cleanup ) {
         let ncLineList = angular.copy( this.ncDomainData.nclinesCaCo );
@@ -877,7 +871,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                             }
                         }
                     }
-                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
+					if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
                         this.setScreenViewOnly();
                     }
                 }

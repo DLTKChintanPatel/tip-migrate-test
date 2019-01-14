@@ -1,7 +1,5 @@
 package scenarios.Setup.GlobalProductParameters;
 
-import com.gargoylesoftware.htmlunit.javascript.host.Set;
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -25,7 +23,7 @@ public class TC013_03_PasswordRequirementsTab extends ApplicationKeywords{
 	}
 
 
-	public void PasswordRequirementsTab()
+	public void passwordRequirementsTab()
 	{		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
@@ -35,12 +33,12 @@ public class TC013_03_PasswordRequirementsTab extends ApplicationKeywords{
 		int minimumPasswordLengthMinValue = Integer.parseInt(retrieve("MinimumPasswordLengthDropdownMinimumValue"));
 		int minimumPasswordLengthMaxValue = Integer.parseInt(retrieve("MinimumPasswordLengthDropdownMaximumValue"));
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Global Product Parameters");
-		administration.clickOnTabs("Password Requirements");
+		clickOnAccessControlTab("Global Product Parameters");
+		clickOnTab("Password Requirements");
 
 		//WR-V-35484-0540.01
 		administration.verifyTabMayPresent("Password Requirements");

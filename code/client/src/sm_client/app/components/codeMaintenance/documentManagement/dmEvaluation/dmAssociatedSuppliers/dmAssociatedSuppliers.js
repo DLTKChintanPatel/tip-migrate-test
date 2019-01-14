@@ -9,10 +9,10 @@ import * as dx from 'DevExpress';
 import dmAssociatedSuppliersComponent from './dmAssociatedSuppliers.component';
 import dmAssociatedSuppliersService from './dmAssociatedSuppliers.svc';
 import caCategoryFindFormModule from '../../../../common/caCategoryFindForm/caCategoryFindForm';
-
+import supplierFindFormModule from '../../../../common/supplierFindForm/supplierFindForm';
 let dmAssociatedSuppliers = angular.module('dmAssociatedSuppliers', [
         'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-        caCategoryFindFormModule.name
+        caCategoryFindFormModule.name,supplierFindFormModule.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
