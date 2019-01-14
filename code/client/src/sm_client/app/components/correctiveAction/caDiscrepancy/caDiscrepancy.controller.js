@@ -1,4 +1,4 @@
-// LINT_TAG 8304434C562AE8B7B736CAA604815C6A599C7598607822421751D8F88F53157E
+// LINT_TAG C6761AF4AC8C84D50E1C4970FAFAA40F866E672C35A428675371EF93141A0765
 
 'use strict';
 import $log from 'hlog';
@@ -353,7 +353,6 @@ class caDiscrepancyController extends CorrectiveActionController {
             },
             {
                 "id":                "defectLocation",
-                "elementType":       "dropdown",
                 "elementType":       "codeWithDescription",
                 "displayLabelID":    "DEFECT_LOCATION",
                 "isVisible":         true,
@@ -594,8 +593,6 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "riskAssessmentList",
                 "bindValue":         "riskAssessmentLevel",
-                "inputBindValue":    "",
-                 "inputBindValue":    "",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1015,8 +1012,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.forcedProcessCode();
         this.formatDate();
         this.populateCodes();
-        this.updateCategoryCodeDescription( true );
-        this.updateProcessCodeDescription( true );
         this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
@@ -1033,8 +1028,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.forcedProcessCode();
         this.formatDate();
         this.populateCodes();
-        this.updateCategoryCodeDescription( true );
-        this.updateProcessCodeDescription( true );
         this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
@@ -1216,44 +1209,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem.isRiskTextRevised = 'T';
         this.dataModified();
     }
-
-    updateCategoryCodeDescription ( ignoreUpdate ) {
-        if ( this.caDiscrepancyData.caCategories ) {
-            for ( var i = 0; i < this.caDiscrepancyData.caCategories.length; i++ ) {
-                if ( this.caLineItem.caCategory == this.caDiscrepancyData.caCategories[i].caCategory ) {
-                    this.caLineItem.caCategoryDescription = this.caDiscrepancyData.caCategories[i].caCategoryDesc;
-                    if ( !ignoreUpdate ) {
-                        this.dataModified();
-                    }
-                }
-            }
-        }
-    }
-
-    updateProcessCodeDescription ( ignoreUpdate ) {
-        if ( this.caDiscrepancyData.caProcessCodes ) {
-            for ( var i = 0; i < this.caDiscrepancyData.caProcessCodes.length; i++ ) {
-                if ( this.caLineItem.processCode == this.caDiscrepancyData.caProcessCodes[i].processCode ) {
-                    this.caLineItem.processCodeDescription = this.caDiscrepancyData.caProcessCodes[i].processDesc;
-                    if ( !ignoreUpdate ) {
-                        this.dataModified();
-                    }
-                }
-            }
-        }
-    }
-    // updateProcessCodeDescription ( ignoreUpdate ) {
-    //     if ( this.caDiscrepancyData.caProcessCodes ) {
-    //         for ( var i = 0; i < this.caDiscrepancyData.caProcessCodes.length; i++ ) {
-    //             if ( this.caLineItem.processCode == this.caDiscrepancyData.caProcessCodes[i].processCode ) {
-    //                 this.caLineItem.processCodeDescription = this.caDiscrepancyData.caProcessCodes[i].processDesc;
-    //                 if ( !ignoreUpdate ) {
-    //                     this.dataModified();
-    //                 }
-    //             }
-    //         }
-    //     }
-    // }
 
     resetMemoTextFlags () {
         if ( this.caDiscrepancyData.calineD ) {
@@ -1466,6 +1421,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             self.caTyhpe.processValidate = self.lookUpUIElementById.processCode.validationType;
         }
     }
+}
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
