@@ -1,4 +1,4 @@
-// LINT_TAG 735E508DC19F392CD55014988B397605A016456DE563D47DDF6127AFC7FE2491
+// LINT_TAG 3A61070BBF5DBE4FC2DF17AF960DCE1637F1283D8690C323708D55D5F4005F1
 'use strict';
 import template from './inspectionLevel.html!text';
 import controller from './inspectionLevelState.controller';

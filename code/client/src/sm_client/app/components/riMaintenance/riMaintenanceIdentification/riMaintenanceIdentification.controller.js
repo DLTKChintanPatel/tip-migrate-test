@@ -1,4 +1,4 @@
-// LINT_TAG 394A5D3750DF60B80F8F0A6092C7547AD409A3D89E97031BF09788F5CF18A8BA
+// LINT_TAG 8C3D38890607FFD90A49B874F9B317DA6CC766E1202DFFB7B16B6CA058A1F008
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -11,6 +11,7 @@ import {
     updatePivotGridConfig
 } from '../../grid/grid.controller';
 
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import {
     openPartCriticalityFindForm
 } from '../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
@@ -58,7 +59,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         }
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
-        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus == 'W' || !this.editAccessBasedOnModuleSetup;
+        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus == 'W' || !this.editAccessBasedOnModuleSetup);
 
         let self = this;
 
@@ -86,16 +87,17 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             this.initializeUILayout();
         });
         this.initializeUILayout();
-        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
+
+        if($stateParams.createNewRecord && $stateParams.createInspOrigin) {
+            this.actuallyCreateNewRecord($stateParams.createInspOrigin);
+        }
+
+        if (this.domain.recordNew || (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false)) {
             this.initializeRiIdentificationFields();
         }
         
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("RIIdentificationParentId", displayAdminPane);
-
-        if($stateParams.createNewRecord && $stateParams.createInspOrigin) {
-            this.actuallyCreateNewRecord($stateParams.createInspOrigin);
-        }
 
         if($stateParams.focusId) {
             setTimeout(() => { $(`#${$stateParams.focusId}`).focus(); }, 500);
@@ -103,9 +105,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     }
 
     initializeRiIdentificationFields() {
-        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI);
+        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI));
         this.initializeUILayout();
-        this.enableDisableFields();
     }
 
     actuallyCreateNewRecord(createInspOrigin) {
@@ -137,7 +138,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 businessUnit: this.userData.businessUnit
             }
         };
-        this.recordNew = true;
+        this.domain.recordNew = true;
     }
 
     initializeUILayout() {
@@ -163,9 +164,6 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     }
 
     enableDisableFields() {
-        if(this.lookUpUIElementById) {
-            this.lookUpUIElementById.srcFullyReceived.isReadOnly = this.domain.modifiedRiIdentRec.riRecord ? this.domain.modifiedRiIdentRec.riRecord.inspOrigin !== 'S' : true;
-        }
     }
 
     activateTypeCodeSetup() {
@@ -453,7 +451,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         this.criticalView = [
             {
                 "id": "partNumber",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "PART_NUMBER",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -462,14 +460,15 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
                 "bindValue": "partNumber",
-                "ngChangeEventName": "valueChanged",
+                "ngChangeEventName": "handlePartNumberUpdate",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "isDrilldown": true,
-                "drilldownClickEventName": "partNumberDrillDownOpen"
+                //"drilldownClickEventName": "partNumberDrillDownOpen",
+                "ngClickEventName": "openPartFind"
             },
             {
                 "id": "partDesc",
@@ -593,7 +592,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
                 "bindValue": "partCriticalityCode",
-                "ngChangeEventName": "valueChanged",
+                "ngChangeEventName": "handlePartCriticalityCodeUpdate",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
@@ -678,7 +677,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType": "input",
                 "displayLabelID": "RECEIVER_NUMBER",
                 "isVisible": true,
-                "isReadOnly": this.domain.recordNew,
+                "isReadOnly": !this.domain.recordNew,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -920,7 +919,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType": "checkbox",
                 "displayLabelID": "TOTAL_RECEIPT_QUANTITY_HAS_BEEN_RECEIVED",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isReadOnly": this.domain.isFieldsReadOnly || (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord ? this.domain.modifiedRiIdentRec.riRecord.inspOrigin !== 'S' : true),
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1080,42 +1079,42 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isValidationIconVisible": true,
                 "ngClickEventName": "openContractFindForm"
             },
-            {
-                "id": "dateRec",
-                "elementType": "input",
-                "displayLabelID": "DATE_RECEIVED",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "maxlength": 255,
-                "bindValue": "dateRec",
-                "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
-            },
-            {
-                "id": "dueDate",
-                "elementType": "input",
-                "displayLabelID": "DATE_MRP_NEEDED",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "maxlength": 255,
-                "bindValue": "dueDate",
-                "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
-            },
+            // {
+            //     "id": "dateRec",
+            //     "elementType": "date",
+            //     "displayLabelID": "DATE_RECEIVED",
+            //     "isVisible": true,
+            //     "isReadOnly": true,
+            //     "isRequired": false,
+            //     "drawRedBorder": false,
+            //     "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+            //     "maxlength": 255,
+            //     "bindValue": "dateRec",
+            //     "ngChangeEventName": "valueChanged",
+            //     "isLockIconVisible": false,
+            //     "isRequiredIconVisible": false,
+            //     "isLookupIconVisible": false,
+            //     "isNullIconVisible": false,
+            //     "isValidationIconVisible": false
+            // },
+            // {
+            //     "id": "dueDate",
+            //     "elementType": "date",
+            //     "displayLabelID": "DATE_MRP_NEEDED",
+            //     "isVisible": true,
+            //     "isReadOnly": true,
+            //     "isRequired": false,
+            //     "drawRedBorder": false,
+            //     "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+            //     "maxlength": 255,
+            //     "bindValue": "dueDate",
+            //     "ngChangeEventName": "valueChanged",
+            //     "isLockIconVisible": false,
+            //     "isRequiredIconVisible": false,
+            //     "isLookupIconVisible": false,
+            //     "isNullIconVisible": false,
+            //     "isValidationIconVisible": false
+            // },
             {
                 "id": "inspOrigin",
                 "elementType": "input",
@@ -1242,24 +1241,24 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
             },
-            {
-                "id": "dateInsp",
-                "elementType": "date",
-                "displayLabelID": "DATE_INSPECTION_STARTED",
-                "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly, // || this.domain.riSetup.alwDtEntOnLot == 'F',
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "maxlength": 255,
-                "bindValue": "dateInsp",
-                "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
-            },
+            // {
+            //     "id": "dateInsp",
+            //     "elementType": "date",
+            //     "displayLabelID": "DATE_INSPECTION_STARTED",
+            //     "isVisible": true,
+            //     "isReadOnly": this.domain.isFieldsReadOnly, // || this.domain.riSetup.alwDtEntOnLot == 'F',
+            //     "isRequired": false,
+            //     "drawRedBorder": false,
+            //     "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+            //     "maxlength": 255,
+            //     "bindValue": "dateInsp",
+            //     "ngChangeEventName": "valueChanged",
+            //     "isLockIconVisible": false,
+            //     "isRequiredIconVisible": false,
+            //     "isLookupIconVisible": false,
+            //     "isNullIconVisible": false,
+            //     "isValidationIconVisible": false
+            // },
             {
                 "id": "startedBy",
                 "elementType": "input",
@@ -1280,24 +1279,24 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isDrilldown": true,
                 "drilldownClickEventName": "startedByDrillDownOpen"
             },
-            {
-                "id": "dateSourceInspDue",
-                "elementType": "input",
-                "displayLabelID": "DATE_SOURCE_INSERTED",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "maxlength": 255,
-                "bindValue": "dateSourceInspDue",
-                "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
-            },
+            // {
+            //     "id": "dateSourceInspDue",
+            //     "elementType": "date",
+            //     "displayLabelID": "DATE_SOURCE_INSERTED",
+            //     "isVisible": true,
+            //     "isReadOnly": true,
+            //     "isRequired": false,
+            //     "drawRedBorder": false,
+            //     "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+            //     "maxlength": 255,
+            //     "bindValue": "dateSourceInspDue",
+            //     "ngChangeEventName": "valueChanged",
+            //     "isLockIconVisible": false,
+            //     "isRequiredIconVisible": false,
+            //     "isLookupIconVisible": false,
+            //     "isNullIconVisible": false,
+            //     "isValidationIconVisible": false
+            // },
             {
                 "id": "srcsn",
                 "elementType": "input",
@@ -1839,7 +1838,69 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         super.valueChanged();
     }
 
+    handlePartNumberUpdate () {
+        this.valueChanged();
+        if (this.domain.modifiedRiIdentRec.riRecord.partNumber) {
+            let params = {
+                partNumber: this.domain.modifiedRiIdentRec.riRecord.partNumber,
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+            }
+            this.riMaintenanceIdentificationService.getItemMaster(params).then(data => {
+                if (!data.message) {
+                    this.domain.modifiedRiIdentRec.partDesc = data.itemMaster.partDesc;
+                    this.domain.modifiedRiIdentRec.riRecord.commRefNum = data.itemMaster.commRefNum;
+                    this.domain.modifiedRiIdentRec.riRecord.partBuyer = data.itemMaster.partBuyer;
+                    this.domain.modifiedRiIdentRec.riRecord.partGroup = data.itemMaster.partGroup;
+                    this.domain.modifiedRiIdentRec.riRecord.factoryCode = data.itemMaster.factoryCode;
+                    this.domain.modifiedRiIdentRec.riRecord.partRevision = data.itemMaster.partRevision;
+                    this.domain.modifiedRiIdentRec.riRecord.unitOfMeasure = data.itemMaster.unitOfMeasure;
+                    this.domain.modifiedRiIdentRec.riRecord.partFamily = data.itemMaster.partFamily;
+                    this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode = data.itemMaster.partCriticalityCode;
+                    this.handlePartCriticalityCodeUpdate();
+                    this.domain.modifiedRiIdentRec.riRecord.country = data.itemMaster.countryCode;
+                    this.domain.modifiedRiIdentRec.riRecord.drawingNumber = data.itemMaster.drawingNumber;
+                    this.domain.modifiedRiIdentRec.riRecord.partIsOnHold = data.itemMaster.partIsOnHold;
+                    this.domain.modifiedRiIdentRec.riRecord.hostOrganization = data.itemMaster.hostOrganization;
+                } else {
+                    this.domain.modifiedRiIdentRec.partDesc = null;
+                }
+            });
+        } else {
+            this.domain.modifiedRiIdentRec.partDesc = null;
+        }
+    }
+
+    handlePartCriticalityCodeUpdate () {
+        this.valueChanged();
+        if (this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode) {
+            let params = {
+                partCriticalityCode: this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode,
+                description: null,
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+            };
+            this.dataService.findPartCriticality(params).then(data => {
+                if (!data.data.message && data.data.partCriticalityList && data.data.partCriticalityList.length > 0) {
+                    this.domain.modifiedRiIdentRec.partCriticalityDesc = data.data.partCriticalityList[0].description;
+                } else {
+                    this.domain.modifiedRiIdentRec.partCriticalityDesc = null;
+                }
+            });
+        } else {
+            this.domain.modifiedRiIdentRec.partCriticalityDesc = null;
+        }
+    }
+
     // find form section
+
+    openPartFind () {
+        openPartNumberFindForm( this, true );
+    }
+
+    partNumberFindFormGridClickOK ( rowData ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        this.domain.modifiedRiIdentRec.riRecord.partNumber = rowData[0].partNumber;
+        this.handlePartNumberUpdate();
+    }
 
     openPartCriticalityFindForm() {
         openPartCriticalityFindForm(this);

@@ -1,4 +1,4 @@
-// LINT_TAG 1F5A55A41EE92CBCF0C5AE0E6589FE3A0B756FBE31D1BCA252C2E480CC5B16A2
+// LINT_TAG A6BAD98935A1F6EC4A7DE6A7761FE5FE85EF8B234E07637F8658596EB5A6E02F
 'use strict';
 import template from './riMaintenanceList.html!text';
 import controller from './riMaintenanceList.controller';

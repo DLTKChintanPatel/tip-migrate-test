@@ -1,4 +1,4 @@
-// LINT_TAG 813C634BBFA4A2DAC7BB0270AC6590B37AEA9A22A66E149276EF2464DDD2848C
+// LINT_TAG 9548BA68C5CC1FBC7EE05F6D47C9F65455AF542661973DF50BE72CD27EFFA35C
 'use strict';
 import $log from 'hlog';
 
@@ -8,7 +8,7 @@ class RiClauseToCommonCritService
         this.dataService = dataService;
     }
 
-    getCommodityToCommonCritListGridColumns(lang){
+    getClauseToCommonCritListGridColumns(lang){
         let columns = [
             {
                 alignment: 'center',
@@ -27,6 +27,11 @@ class RiClauseToCommonCritService
                 sortOrder: 'asc',
                 visible: false
             }, 
+            {            
+                 alignment: 'center',
+                 dataField: 'appliesToCertify',
+                 caption: lang.CERTIFIED
+            },
             {
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
@@ -54,12 +59,12 @@ class RiClauseToCommonCritService
 
     }
 
-    saveCommodityToCommonCritData(request){
-        return this.dataService.saveCommodityToCommonCritData(request).then(result => result.data);
+    saveClauseToCommonCritData(request){
+        return this.dataService.riClauseToCommonCritSaveOrUpdate(request).then(result => result.data);
     }
 
-    getCommodityToCommonCriteriaList(request){
-        return this.dataService.getCommodityToCommonCriteriaList(request).then(result => result.data);
+    getRiClauseToCommonCritRelList(request){
+        return this.dataService.getRiClauseToCommonCritRelList(request).then(result => result.data);
     }
 
     static factory (dataService) {

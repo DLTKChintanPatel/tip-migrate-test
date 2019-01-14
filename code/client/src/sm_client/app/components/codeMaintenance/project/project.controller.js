@@ -1,4 +1,4 @@
-// LINT_TAG 484AA04EFBE1055FDEACB5A995CB9C621AEB2697FF5FB04E168C5C19D9034A7B
+// LINT_TAG 5FC193D8FA441A08370F1B48402C7ACCBE4A75223364619E3A237FA9772EDA4C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -146,13 +146,13 @@ class ProjectController extends ComponentController {
         if (this.domain.currentProjectGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
-            this.segmentScope.$broadcast('DELETE_PROJECT_RECORD');
         } else if (this.domain.currentRecordIndex == this.domain.currentProjectGridResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentProjectGridResults[this.domain.currentRecordIndex]);
         } else {
             this.setRecord(this.domain.currentProjectGridResults[this.domain.currentRecordIndex]);
         }
+        this.segmentScope.$broadcast('DELETE_PROJECT_RECORD');
     }
 
     createNewProject() {

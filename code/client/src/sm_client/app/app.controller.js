@@ -1,4 +1,4 @@
-// LINT_TAG 2E1FC9EF189C9434FB5D66B5254554FBB9EED7A578FFDAC3BE997B2BD0D3F8AE
+// LINT_TAG 3E00A9A4E0614FF849A9DF8F11D14639F456A9B5E6599C948A08A26EF0DE3E94
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2702,7 +2702,15 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": lang.GENERAL
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaEscalation160'),
+                                        "name": lang.ESCALATION,
+                                        "url": "app.caescalation.caescalationquery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaEscalation160 ? this.userData.menuAccessMap.CAfrmCaEscalation160.accessType : "N"
+                                    },
+                                ]
                             },
                             {
                                 "name": lang.MODULE_SETUP,
@@ -3166,6 +3174,42 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChCostWorkType509'),
+                                        "name": lang.COST_WORK_TYPE,
+                                        "url": "app.codemaintenance.costworktype.costworktypequery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChCostWorkType509 ? this.userData.menuAccessMap.CHfrmChCostWorkType509.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChEnvironment509'),
+                                        "name": lang.ENVIRONMENT,
+                                        "url": "app.codemaintenance.environment.environmentquery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChEnvironment509 ? this.userData.menuAccessMap.CHfrmChEnvironment509.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChCustomerTypeCode509'),
+                                        "name": lang.CUSTOMER_TYPE,
+                                        "url": "app.codemaintenance.customertype.customertypequery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChCustomerTypeCode509 ? this.userData.menuAccessMap.CHfrmChCustomerTypeCode509.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChEventLocation509'),
+                                        "name": lang.EVENT_LOCATION,
+                                        "url": "app.codemaintenance.eventlocation.eventlocationquery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChEventLocation509 ? this.userData.menuAccessMap.CHfrmChEventLocation509.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChManufacturerSite509'),
+                                        "name": lang.MANUFACTURER_SITE,
+                                        "url": "app.codemaintenance.manufacturersite.manufacturersitequery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChManufacturerSite509 ? this.userData.menuAccessMap.CHfrmChManufacturerSite509.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChSourceCode509'),
+                                        "name": lang.SOURCE_CODE,
+                                        "url": "app.codemaintenance.sourcecode.sourcecodequery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChSourceCode509 ? this.userData.menuAccessMap.CHfrmChSourceCode509.accessType : "N")
+                                    }
                                 ]
                             },
                             {
