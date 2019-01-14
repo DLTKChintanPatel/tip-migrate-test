@@ -5942,6 +5942,8 @@ YES_NO_SELECTED_NC_HOLD = Do you wish to place the selected NC on hold?
 RELEASE_HOLD = Release Hold
 YES_NO_SELECTED_RELEASE_NC_HOLD = Do you wish to release the selected NC currently on hold?
 SELECTED_DISP_CODE_NC_CREATION_BUT_NOT_AUTH_TO_CREATE_NC = You have selected a Disposition Code that forces NC Creation but you are not authorized to create NC. Please select a different defect code.
+NcHoldRelHist = NC Hold Release Details
+SELECTED_DISP_CODE_NC_CREATION_BUT_NOT_AUTH_TO_CREATE_NC = You have selected a Disposition Code that forces NC Creation but you are not authorized to create NC. Please select a different defect code.
 PLEASE_ENTER_EXPORT_LICENSE = Please enter Export License before continuing.PLEASE_SELECT_THE_SERIAL_NUMBER = Please select the serial number.
 ADD_SERIAL_NUMBERS_NC = Add Serial Numbers to a Nonconformance
 

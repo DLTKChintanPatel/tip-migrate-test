@@ -2071,8 +2071,14 @@ public class NonconformanceDAO extends BaseDAO {
             Nonconform nonconform = getNonconformance(ncsn, businessUnit);
             BigDecimal newCount = nonconform.getNcLotQty().add(transQty);
             nonconform.setNcLotQty(newCount);
-            newCount = nonconform.getNcQtyInsp().add(transQty);
-            nonconform.setNcQtyInsp(newCount);
+            /**
+             * 01/04/2019 : The following logic seems to be wrong based on discussion with predrag.
+             * We are adding the serial master quantity to quantity inspected and this is what predrag 
+             * feels as wrong since the inspected quantity value can be different.
+             * Also, there is a NPE because the NCQtyInsp is NULL and we are adding a transqty to it.
+             */
+            //newCount = nonconform.getNcQtyInsp().add(transQty);
+            //nonconform.setNcQtyInsp(newCount);
             newCount = nonconform.getNcQtyNc().add(transQty);
             nonconform.setNcQtyNc(newCount);
             session.update(nonconform);
