@@ -20,7 +20,7 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 	}
 
 
-	public void ApprovalGroup_CA()
+	public void approvalGroup_CA()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
@@ -38,11 +38,11 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 		String login_IDs = retrieve("LoginIDs");
 		String inactiveLoginId = retrieve("InactiveLoginID");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Approval Group");
+		clickOnAccessControlTab("Approval Group");
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
@@ -51,54 +51,53 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 
 		//WR-V-35484-0340.01
 		administration.verifyGridMayPresent("tab_secGrpToNcType");
-		
-		//WR-V-35484-0340.09
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "New");
-		
-		//WR-V-35484-0340.25
-		 administration.verifyElipseIcon("Login ID", "right");
 
-		
+		//WR-V-35484-0340.09
+		clickOnConfigurationButton( "New","tab_secGrpToNcType");
+
+		//WR-V-35484-0340.25
+		administration.verifyElipseIcon("Login ID", "right");
+
+
 		//WR-V-35484-0340.13
 		administration.clickonRightScopeIcon("Login ID");
-			//WR-V-35484-0340.26 -------------------------------------
-				administration.verifyFindFormPresent("loginIdQuery");
-			//--------------------------------------------------------
+		//WR-V-35484-0340.26 -------------------------------------
+		administration.verifyFindFormPresent("loginIdQuery");
+		//--------------------------------------------------------
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginId);
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType","Save");
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 
 		//WR-V-35484-0340.06
 		administration.verifyApprovedGroupGridData("Revised By", loginId);
-		
+
 		//WR-V-35484-0340.07
 		administration.validateDateRevisedWithTime("Date Revised", loginId);
 
 		//WR-V-35484-0340.02
 		administration.verifyApprovedGroupGridData("Login ID", loginId);
-		
+
 		//WR-V-35484-0340.03
 		administration.verifyGridContainingCheckboxisDefaultValue("Primary CA Email Recipient", "false");
 		//WR-V-35484-0340.04
 		administration.verifyGridContainingCheckboxisDefaultValue("Use For CA Escalation", "true");
 		//WR-V-35484-0340.05
 		administration.verifyGridContainingCheckboxisDefaultValue("Applies to Approvals", "false");
-		
+
 		//WR-V-35484-0340.08
 		administration.verifyApprovedGroupGridData("Business Unit", currentBU);
-		
+
 		//WR-V-35484-0340.14
 		administration.verifyUserMaytoChangeGridCheckboxValue("Primary CA Email Recipient");
 		//WR-V-35484-0340.15
 		administration.verifyUserMaytoChangeGridCheckboxValue("Primary CA Email Recipient");
 		//WR-V-35484-0340.16
 		administration.verifyUserMaytoChangeGridCheckboxValue("Use for CA Escalation");
-		
-		
-		//TODO: WR-V-35484-0340.17
 
-		
+
+
+
 		//WR-V-35484-0340.18
 		administration.verifyUserMaytoChangeGridCheckboxValue("Use for CA Escalation");
 		//WR-V-35484-0340.19
@@ -107,74 +106,89 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 		administration.verifyUserMaytoChangeGridCheckboxValue("Applies to Approvals");
 
 		//WR-V-35484-0340.11
-		administration.clickOnExistingColumn("Login ID");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Delete");
+		administration.clickOnExistingColumn("Login ID",loginId);
+		clickOnConfigurationButton("Delete","tab_secGrpToNcType");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
 		
+		//WR-V-35484-0340.17
+		clickOnConfigurationButton("New","tab_secGrpToNcType");
+		administration.clickonRightScopeIcon("Login ID");
+		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginId3);
+		clickOnButton("QUERY");
+		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
+		administration.verifyGridContainingApprovalCheckboxisDefaultValue(loginId3,"Use for CA Escalation", "false");
+
+		//To delete all existing Rows	
+		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
+
 		//WR-V-35484-0340.10
 		//TODO: Wait and see if this requirement is staying as is or if the message is changing. But, for the requirement as-written currently (11/20/2018) the below test is complete.
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "New");
+		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIdMissingEmail);
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType","Save");
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		accessControl.verifyModalWindowIsDisplayed();
 		accessControl.verifyModalWindowText("Login ID "+loginIdMissingEmail+" does not have a corresponding email address in Login ID Setup. This user will not receive email notifications until this is corrected.");
 		clickOnButton("Ok");
 		//Not sure if we need below line of code for this test or not...
 		//accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Cancel");
-		
+
+
+
+
 		//WR-V-35484-0340.12
-		administration.clickOnExistingColumn("Login ID");
+		administration.clickOnExistingColumn("Login ID",loginId3);
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginId2);
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType","Save");
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		administration.verifyUserCanEditExistingRow("Login ID",loginId2, "tab_secGrpToNcType");
 
-		
+
 		//WR-V-35484-0340.23	
 		accessControl.isInsertMultipleButtonPresent("tab_secGrpToNcType");
-		
+
 
 		//WR-V-35484-0340.24
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType","Insert Multiple");
+		clickOnConfigurationButton("Insert Multiple","tab_secGrpToNcType");
 		administration.verifyFindFormPresent("loginIdQuery");
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		administration.selectMultipleFromFindForm("findLoginIdQueryResult","Login Id",login_IDs,"findLoginIdQueryResult");
 		clickOnButton("OK");
 		administration.verifyApprovedGroupGridData("Login ID", loginId3);
 		administration.verifyApprovedGroupGridData("Login ID", loginId4);
-		
+
 		//WR-V-35484-0340.27
 		//TODO: Wait and see if this requirement is staying as is or if the message is changing. But, for the requirement as-written currently (11/20/2018) the below test is complete.
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "New");
+		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIdEmailNotConfigured);
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType","Save");
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		accessControl.verifyModalWindowIsDisplayed();
 		//Unsure on module name/code that should be used for below message like "from this module CA". The requirements have it as "<module>", indicating it is a variable the application will fill in.
 		accessControl.verifyModalWindowText("Login ID "+loginIdEmailNotConfigured+" Is not configured to receive emails from this module CA. This user will not receive email notifications from CA until this is corrected.");
 		administration.clickOnOkButton("Ok","caLoginIdRelationWarningModal");
 		//Not sure if we need below line of code for this test or not...
 		//accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Cancel");
-		
-		
+
+
 		//WR-V-35484-0340.28
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "New");
+		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonFindFormIcon("Login ID");
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		administration.verifyFindFormDataNotPresent();
-		accessControl.clickonConfigurationButton("findDispositionCodeQueryResult", "Cancel");
-		accessControl.clickonConfigurationButton("tab_secGrpToDispCd", "Cancel");		
-		
+		clickOnConfigurationButton("Cancel","findDispositionCodeQueryResult");
+		clickOnConfigurationButton("Cancel","tab_secGrpToDispCd");		
+
 		//WR-V-35484-0340.21 - Possibly Out of Scope
 		//WR-V-35484-0340.22 - Possibly Out of Scope
-		
+
 
 
 

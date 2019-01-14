@@ -1,4 +1,4 @@
-// LINT_TAG 21C1D421E40B2E656421E678E541EB47F40CAEAD0F625C7C94697E4E9CCD33AE
+// LINT_TAG B4DE7B2615EAF175739CE7EDA6F6E11CEED5AD0DFE22C553F1F9AC2E33540D2C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1395,10 +1395,27 @@ class ncDiscrepancyController extends NonconformanceController {
                 if ( data.data.message ) {
                     this.$state.go( 'error', { "data": data.data.message } );
                 } else {
-                    let ncType = data.data;
-                    this.domain.setNcType( ncType );
+                    let ncsn = this.ncData.ncRecord.ncsn;
+                    let parentSerials = this.ncRecord.ncSerials;
+                    this.ncData = {};
+                    this.ncData.ncRecord = {};
+                    this.ncData.ncRecord.ncsn = ncsn;
+                    this.ncData.ncRecord.ncSerials = parentSerials;
+                    if (this.ncLineItem.dispPn) {
+                        this.ncData.ncPn = this.ncLineItem.dispPn;
+                        this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
+                    }
+                    if (this.ncLineItem.dispPnSn) {
+                        this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+                        this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+                    }
+                    this.domain.setNcData(this.ncData);
+                    this.ncType = data.data;
+                    this.domain.setNcType(  this.ncType );
                     this.dataService.tempNcType = this.ncType;
                     this.dataService.tempNcData = this.ncData;
+                    this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                    this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                     this.dataService.childNcCreating = true;
                     this.dataService.priviousState = this.$state.current.name;
                     this.navigateToIdentification( null, true);
@@ -1465,6 +1482,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.domain.setNcType( ncType );
                 this.dataService.tempNcType = this.ncType;
                 this.dataService.tempNcData = this.ncData;
+                this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                 this.dataService.childNcCreating = true;
                 this.dataService.priviousState = this.$state.current.name;
                 this.navigateToIdentification( null, true);
@@ -2143,7 +2162,7 @@ class ncDiscrepancyController extends NonconformanceController {
                             }
                         }
                     }
-                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
+					if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
                         this.setScreenViewOnly();
                     }
                 }

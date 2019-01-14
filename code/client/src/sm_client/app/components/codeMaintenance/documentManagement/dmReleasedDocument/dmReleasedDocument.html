@@ -1,5 +1,5 @@
 <div class="container-fluid white-bk">
-    <div class="row">
+    <!-- <div class="row">
         <div class="col-lg-3 col-md-4 col-sm-12">
             <button type="button" class="btn btn-primary" ng-click="vm.viewDocFamily()" ng-attr-title="{{vm.vari[0].VIEW_DOC_FAMILY}}">
                 <span class="fa fa-file-o"></span> {{vm.vari[0].VIEW_DOC_FAMILY}}</button>
@@ -7,7 +7,27 @@
         <div class="col-lg-9 col-md-8 col-sm-12">
             <p>{{vm.vari[0].DOUBLE_CLICK_TO_VIEW_DOC}}</p>
         </div>
-    </div>
+    </div> -->
+    <div class="row">
+            <div class="col-md-4 col-sm-6">
+                <div class="equal-margin pl128">
+                    <fieldset class="scheduler-border">
+                        <div class="col-md-12 col-sm-12">
+                            <div class="row" id="radioset">
+                                <div class="col-md-6 col-sm-6">
+                                    <input type="radio" id="radio1" name="radio" ng-model="vm.domain.queryData.exportType"
+                                        value="A"><label for="radio1">{{vm.vari[0].SHOW_TREE_VIEW}}</label>
+                                </div>
+                                <div class="col-md-6 col-sm-6">
+                                    <input type="radio" id="radio2" name="radio" ng-model="vm.domain.queryData.exportType"
+                                        value="P"><label for="radio1">{{vm.vari[0].SHOW_CHART_VIEW}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
     <br/>
     <div class="row">
         <div class="col-xs-12">

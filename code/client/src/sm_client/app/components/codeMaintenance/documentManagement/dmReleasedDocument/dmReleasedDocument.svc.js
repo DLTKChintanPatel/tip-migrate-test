@@ -1,4 +1,4 @@
-// LINT_TAG 245D516CA875728BE29B38281A25C3B88C04B0E824AF47CC30BC10F428EC8E69
+// LINT_TAG FF522349A19A85B54B02E22E9E42AEFD47C2D25E4CA0229AB63336DD0FDDA835
 'use strict';
 
 class dmReleasedDocumentService {
@@ -25,105 +25,38 @@ class dmReleasedDocumentService {
             {
                 alignment: "center",
                 dataField: 'dmStatus',
-                caption: lang.STATUS
-            },
-            {
-                alignment: "center",
-                dataField: 'docTitle',
-                caption: lang.TITLE
-            },
-            {
-                alignment: "center",
-                dataField: 'documentIdentifier',
                 caption: lang.IDENTIFIER
             },
             {
                 alignment: "center",
-                dataField: 'filename',
-                caption: lang.DOCUMENT
+                dataField: 'docTitle',
+                caption: lang.DM_REVISIOM
             },
             {
                 alignment: "center",
-                dataField: 'docRev',
-                caption: lang.DOCUMENT_REVISION,
-                "cellTemplate": function ( container, options ) {
-                    if ( options.data.docSuperseded == 'T' ) {
-                        container.addClass( 'tip-yellow-background' );
-                    }else if(options.data.dmStatus == 'OBS'){
-                        container.addClass( 'tip-red-background' );
-                    } 
-                    container[0].innerText = options.data.docRev ? options.data.docRev : "";
-                },
+                dataField: 'filename',
+                caption: lang.DOCUMENT,
+                cellTemplate: (container, options) => {
+                    if(options.data.actionBy) {
+                        container.append(`${options.data.actionBy} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownActionBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+                allowEditing: false,
+                cssClass:     'readonly',
+                calculateCellValue: function (data) {
+                    return self.dateToFrmtDate(data.dateModified);
+                }
             },
             {
                 alignment: "center",
                 dataField: 'dmReferenceDoc',
-                caption: lang.REFERENCE_DOCUMENT
-            },
-            {
-                alignment: "center",
-                dataField: 'revision',
-                caption: lang.DM_REVISION
-            },
-            {
-                alignment: "center",
-                dataField: 'dmTypeCode',
-                caption: lang.DM_TYPE_CODE
-            },
-            {
-                alignment: "center",
-                dataField: 'dmCategory',
-                caption: lang.DM_CATEGORY_CODE
-            },
-            {
-                alignment: "center",
-                dataField: 'whoResp',
-                caption: lang.ASSIGNED_TO
-            },
-            {
-                alignment: "center",
-                dataField: 'docAuthor',
-                caption: lang.AUTHOR
-            },
-            {
-                alignment: "center",
-                dataField: 'owner',
-                caption: lang.OWNER
-            },
-            {
-                alignment: "center",
-                dataField: 'dateReleased',
-                caption: lang.DOCUMENT_RELEASED
-            },
-            {
-                alignment: "center",
-                dataField: '', // NEED TO FIND
-                caption: lang.OWNED_BY_PARENT
-            },
-            {
-                alignment: "center",
-                dataField: 'parentDocument',
-                caption: lang.PARENT_DOC
-            },
-            {
-                alignment: "center",
-                dataField: '', // NEED TO FIND
-                caption: lang.PARENT_DM_NUMBER
-            },
-            {
-                alignment: "center",
-                dataField: '', // NEED TO FIND
-                caption: lang.PARENT_DM_REVISION
-            },
-            {
-                alignment: "center",
-                dataField: 'deptNumber',
-                caption: lang.DEPARTMENT_NUMBER
-            },
-            {
-                alignment: "center",
-                dataField: 'docSuperseded',
-                caption: lang.DOC_SUPERESED,
+                caption: lang.DOCUMENT_SUPERSEDED,
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true)? true: false;
@@ -132,99 +65,48 @@ class dmReleasedDocumentService {
             },
             {
                 alignment: "center",
-                dataField: 'dateCreate',
-                caption: lang.DATE_CREATED
+                dataField: 'revision',
+                caption: lang.SUPERSEDES_PREVIOUS,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true)? true: false;
+                    return cellvalue;
+                },
             },
             {
                 alignment: "center",
-                dataField: 'dateReleased',
-                caption: lang.DATE_RELEASED
-            },
-            {
-                alignment: "center",
-                dataField: 'docReviewDate',
-                caption: lang.DOC_REVIEW_DATE
-            },
-            {
-                alignment: "center",
-                dataField: 'contract',
-                caption: lang.CONTRACT
-            },
-            {
-                alignment: "center",
-                dataField: 'project',
-                caption: lang.PROJECT
-            },
-            {
-                alignment: "center",
-                dataField: 'priorityRating',
-                caption: lang.PRIORITY_RATING
-            },
-            {
-                alignment: "center",
-                dataField: 'factoryCode',
+                dataField: 'dmTypeCode',
                 caption: lang.FACTORY_CODE
             },
             {
                 alignment: "center",
-                dataField: 'location',
+                dataField: 'dmCategory',
                 caption: lang.LOCATION_CODE
             },
             {
                 alignment: "center",
-                dataField: 'programCode',
-                caption: lang.PROGRAM_CODE
+                dataField: 'whoResp',
+                caption: lang.REFERENCE_DOCUMENT
             },
             {
                 alignment: "center",
-                dataField: 'poNumber',
-                caption: lang.PO_NUMBER
+                dataField: 'docAuthor',
+                caption: lang.DOCUMENT_REVISION
             },
             {
                 alignment: "center",
-                dataField: 'poLine',
-                caption: lang.PO_LINE
-            },
-            {
-                alignment: "center",
-                dataField: 'productGroup',
-                caption: lang.PRODUCT_GROUP
-            },
-            {
-                alignment: "center",
-                dataField: 'productSubgroup',
-                caption: lang.PRODUCT_SUB_GROUP
-            },
-            {
-                alignment: "center",
-                dataField: 'fracasIdentifier',
-                caption: lang.FRACAS_IDENTIFIER
+                dataField: 'owner',
+                caption: lang.DMRSN
             },
             {
                 alignment: "center",
                 dataField: '', // NEED TO FIND
-                caption: lang.DISPLAY_DOC_PAST_DUE_DATE,
-                width: 200
+                caption: lang.NCSN
             },
             {
                 alignment: "center",
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            },
-            {
-                alignment: "center",
-                dataField: 'poNumber',
-                caption: lang.PO_NUMBER
-            },
-            {
-                alignment: "center",
-                dataField: '', // NEED TO FIND
-                caption: lang.RELEASE_NUMBER
-            },
-            {
-                alignment: "center",
-                dataField: 'poLine',
-                caption: lang.PO_LINE_NUMBER
+                dataField: 'dateReleased',
+                caption: lang.DOCUMENT_RELEASED
             }
         ];
     }

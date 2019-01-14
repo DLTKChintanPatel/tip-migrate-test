@@ -1,7 +1,5 @@
 package scenarios.Setup.GlobalProductParameters;
 
-import com.gargoylesoftware.htmlunit.javascript.host.Set;
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -25,7 +23,7 @@ public class TC013_02_CompanySetupTab extends ApplicationKeywords{
 	}
 
 
-	public void CompanySetupTab()
+	public void companySetupTab()
 	{		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
@@ -36,12 +34,12 @@ public class TC013_02_CompanySetupTab extends ApplicationKeywords{
 		String companyName = retrieve("CompanyName");
 		String location = retrieve("Location");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Global Product Parameters");
-		administration.clickOnTabs("Company Setup");
+		clickOnAccessControlTab("Global Product Parameters");
+		clickOnTab("Company Setup");
 
 		//WR-V-35484-0530.01
 		administration.verifyTabMayPresent("Company Setup");
@@ -78,7 +76,7 @@ public class TC013_02_CompanySetupTab extends ApplicationKeywords{
 		setup.validateInputFieldMayDisplayed("General", "Address Line 3");
 		setup.verifyInputFieldEnabled("Address Line 3");
 		//TODO: Requirement also states field should default to null, but not sure how to test this in a default state without creating new testing environment.
-		
+																																												
 		
 		//WR-V-35484.0530.09 through WR-V-35484.0530.60 are out of scope and marked as invalid requirements per dev comments.
 		

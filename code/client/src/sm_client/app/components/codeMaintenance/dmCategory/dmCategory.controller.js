@@ -1,4 +1,4 @@
-// LINT_TAG FD8B4A6D027525BB0B071BF406560BF4EB0C73FD46F731B606F2557DA5DFDD53
+// LINT_TAG A691F5CB5E51402CC10F7BFFE9C6739D50EBBC1C5712E389D83B31D5F389A33
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,13 +24,21 @@ class DMCategoryController extends ComponentController {
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
         this.domain.saveDataDisable = true;
-        if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
-            if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
+        // if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
+        //     if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
+        //         this.domain.viewOnly = false;
+        //         this.domain.createNewDisable = false;
+        //     }
+        // }
+        if (this.userData.menuAccessMap.DMfrmDmCategoryCode649) {
+            if (this.userData.menuAccessMap.DMfrmDmCategoryCode649.accessType == "E") {
                 this.domain.viewOnly = false;
                 this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmDmCategoryCode649.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
             }
         }
-
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }

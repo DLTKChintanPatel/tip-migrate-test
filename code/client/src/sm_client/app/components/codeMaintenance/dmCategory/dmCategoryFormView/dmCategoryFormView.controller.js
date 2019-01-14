@@ -1,4 +1,4 @@
-// LINT_TAG C28237D895E28F2C8C1103ACE57359D2DAE2870DC4406108F6C6F89A291FD383
+// LINT_TAG A04306EBA1C385D8CEABB8E8533DAE1ACD6154C77FD1041EEA545C22CA85D387
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -16,7 +16,6 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.dmCategoryFormViewService = dmCategoryFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.dmCategoryService = dmcategoryservice;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.domain = dmcategorydomain;
         super.activate();
         this.relationDataEdited = false;
@@ -40,7 +39,7 @@ class DMCategoryFormViewController extends DMCategoryController {
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             if (this.segmentRecord.dmCategory === '' && this.segmentRecord.dmCategory === null){
                 let warningMessage = "Please Enter a DM Category Code before continuing.";
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                angular.element("#agWarningModal").modal("show");
             } else {
                 self.saveFormData();
                 console.log('save: ' + 'dmCategoryFormView');
@@ -203,9 +202,9 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.relationNewRecord = true;
         let params = {
             businessUnit: this.userData.businessUnit,
-            asmntOrder: 0,
-            approvals: "F",
-            notification: "F",
+            asmntOrder: "",
+            approvals: "T",
+            notification: "T",
         }
         this.programToDMApprovalRelationGridData.push(params);
         this.selectedRelationIndex = this.programToDMApprovalRelationGridData.length - 1;

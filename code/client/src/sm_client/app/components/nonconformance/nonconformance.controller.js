@@ -1,4 +1,4 @@
-// LINT_TAG EDD4886F9A256C4FB05F506CDE55A0EC1B618281039A85238C950F6B1BC1EC9D
+// LINT_TAG FEFDC2DEB8441E5CAA4690B5D7DD66F1E0A4FC8C8467D626F13F6BC321228DC0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -121,7 +121,12 @@ class NonconformanceController extends ComponentController {
     }
 
     setReassignButton () {
-        this.domain.setReassignEnabled( this.domain.userHasEditAccess && this.Scope.name.indexOf( 'nclist' ) == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false && this.domain.getSelectedListRow().ncStatus != 'CLS' );
+        this.domain.setReassignEnabled( 
+            this.domain.userHasEditAccess && 
+            this.Scope.name.indexOf( 'nclist' ) == -1 && 
+            this.domain.getSelectedListRow() && 
+            this.domain.getSelectedListRow().isNcViewOnly == false && 
+            this.domain.getSelectedListRow().ncStatus != 'CLS' );
     }
 
     getPwadmin () {
@@ -163,7 +168,9 @@ class NonconformanceController extends ComponentController {
     getNc ( row ) {
         if ( row ) {
             if ( !row.isNcViewOnly ) {
-                row.isNcViewOnly = ( !this.domain.userHasEditAccess || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ? true : false;
+                row.isNcViewOnly = ( 
+                    !this.domain.userHasEditAccess || 
+                    !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ? true : false;
                 // ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
             }
             let request = {
@@ -358,7 +365,7 @@ class NonconformanceController extends ComponentController {
 
     allowReverse () {
         let row = this.domain.getSelectedListRow();
-        if ( !row ) {
+        if ( !row || this.domain.isNCOnHold()) {
             return false;
         }
         if ( row.ncStatus === 'NEW' || row.ncStatus === 'VD' ) {
@@ -398,11 +405,11 @@ class NonconformanceController extends ComponentController {
     }
 
     allowSubscription () {
-        return this.ncSubscriptionNcsn && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
+        return !this.domain.isNCOnHold() && this.ncSubscriptionNcsn && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
     }
 
     allowModifyKeyData () {
-        return this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.ncData && this.domain.ncData.seralized);
+        return !this.domain.isNCOnHold() && this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.ncData && this.domain.ncData.seralized);
     }
 
     checkCurrentPage ( pageName ) {
@@ -1051,7 +1058,13 @@ class NonconformanceController extends ComponentController {
                 this.ncSubscriptionSavedRow = e.oldData;
             }
             e.newData.subscriptionIdent = e.newData.subscriptionIdent ? e.newData.subscriptionIdent.toUpperCase() : null;
+            e.newData.loginId = e.newData.loginId ? e.newData.loginId.toLowerCase() : null;
         };
+        gridConfig.onRowInserting = ( e ) => {
+            if ( e.newData.loginId ) {
+                e.newData.loginId = e.newData.loginId ? e.newData.loginId.toLowerCase() : null;
+            }
+	    };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
                 this.ncSubscriptionModified = true;
@@ -1066,6 +1079,7 @@ class NonconformanceController extends ComponentController {
                                                      e.row.data.ncSubscriptionRelationPk != this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) ) {
                     e.editorOptions.disabled = true;
                 } else if (e.dataField === 'loginId') {
+                    e.editorElement.addClass( "lowercase" );
                     if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
                         this.domain.getPwadmin().allowSubscribeAllLogin !== 'T') {
                         e.editorOptions.disabled = true;

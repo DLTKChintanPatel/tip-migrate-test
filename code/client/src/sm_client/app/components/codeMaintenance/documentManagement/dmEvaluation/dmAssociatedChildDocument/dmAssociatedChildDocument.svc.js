@@ -1,4 +1,4 @@
-// LINT_TAG 2199799367E61CCD0BDFFCEB69656118147AE1FCD949C808BAEE003E3A69EBA8
+// LINT_TAG 1A9BD9BF1AED65FBBFA236C8477F98454A41939BBBE51323C8433A5AB845BB52
 'use strict';
 
 class DmAssociatedChildDocumentService {
@@ -23,28 +23,48 @@ class DmAssociatedChildDocumentService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'groupId',
-                caption: lang.APPROVAL_GROUP
+                dataField: 'childDmsn',
+                caption: lang.CHILD_DM_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'asmntOrder',
-                caption: lang.ASSIGNMENT_ORDER,
-                dataType: 'number',
+                dataField: 'childDocRev',
+                caption: lang.CHILD_DM_REVISION,
                 allowEditing: false,
                 cssClass:     'readonly'
             },
             {
                 alignment: 'center',
-                dataField: 'groupDesc',
-                caption: lang.DESCRIPTION,
+                dataField: 'childTitile',
+                caption: lang.CHILD_DM_TITLE,
                 allowEditing: false,
                 cssClass:     'readonly'
             },
             {
                 alignment: 'center',
-                dataField: 'locateCode',
-                caption: lang.LOCATION_CODE,
+                dataField: 'childDmStaus',
+                caption: lang.CHILD_DM_STATUS,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'dmsn',
+                caption: lang.PARENT_DM_NUMBER,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'docRev',
+                caption: lang.PARENT_DM_REVISION,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'dmStaus',
+                caption: lang.PARENT_DM_STATUS,
                 allowEditing: false,
                 cssClass:     'readonly'
             },
@@ -67,8 +87,15 @@ class DmAssociatedChildDocumentService {
             },
             {
                 alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
+                dataField: 'fileName',
+                caption: lang.DOCUMENT,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.OWNED_BY_PARENT,
                 allowEditing: false,
                 cssClass:     'readonly'
             }
@@ -96,7 +123,7 @@ class DmAssociatedChildDocumentService {
             let seconds = pad.substring( 0, pad.length - str.length ) + str;
             let amOrPm = hours >= 12 ? ' pm' : ' am';
 
-            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            let frmtDate = ( month + '/' + day + '/' + year);
             return frmtDate;
         } else {
             return null;

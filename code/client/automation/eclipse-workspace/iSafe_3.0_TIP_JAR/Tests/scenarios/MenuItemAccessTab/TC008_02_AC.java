@@ -18,45 +18,75 @@ public class TC008_02_AC extends ApplicationKeywords{
 	}
 	
 	
-	public void MenuItemAccessAC()
+	public void menuItemAccess_AC()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String fieldValue = retrieve("FieldValue");
-		String tableFieldLabel = retrieve("TableFieldLabel");
-		String tabelColumndata1 = retrieve("TabelColumndata1");
-		String tabelColumndata2 = retrieve("TabelColumndata2");
-		String tabelColumndata3 = retrieve("TabelColumndata3");
+		String tabelColumndata = retrieve("TabelColumndata");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		clickOnTab("Menu Item Access");	
+		clickOnAccessControlTab("Menu Item Access");	
+		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+
+		//WR-V-35484-0011.01
+		testStepInfo("WR-V-35484-0011.01");
 		accessControl.validateDropdownFields(fieldValue);
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
+
+		//WR-V-35484-0011.02
+		testStepInfo("WR-V-35484-0011.02");
 		accessControl.verifyDefaultDropdownOption("N");
-		accessControl.validateColumnDetailsMenuItemAccess(tableFieldLabel, tabelColumndata1, tabelColumndata2, tabelColumndata3);
+		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
+		
+		//WR-V-35484-0011.03
+		testStepInfo("WR-V-35484-0011.03");
 		clickOnButton("Module Setup");
-		accessControl.verifyMenuItemAccessTabACModulePopup("Login Id Setup Edit Capability");
-		accessControl.verifyMenuItemAccessTabACModulePopup("Limit to \"User Control\" Group Box Only");
-		accessControl.verifyMenuItemAccessTabACModulePopup("Full Access");
+		accessControl.verifyAccessControlSetupFormisDisplayed("Access Control Setup");
+		
+		//WR-V-35484-0011.05
+		testStepInfo("WR-V-35484-0011.05");
+		accessControl.verifyMenuItemAccessTabModulefieldHeader("Login Id Setup Edit Capability");
+		
+		//WR-V-35484-0011.06
+		testStepInfo("WR-V-35484-0011.06");
+		accessControl.verifyMenuItemAccessTabModulefieldHeader("Limit to \"User Control\" Group Box Only");
+		accessControl.verifyMenuItemAccessTabModulefieldHeader("Full Access");
+		
+		//WR-V-35484-0011.07
+		testStepInfo("WR-V-35484-0011.07");
 		accessControl.verifyFullAccessRadioisEnabled("col-sm-5","Full Access");
+		
+		//WR-V-35484-0011.08
+		testStepInfo("WR-V-35484-0011.08");
 		accessControl.verifyFullAccessCheckboxisEnabled("dx-checkbox-container", "Allow to Schedule and Approve Records for Purge");
-		accessControl.clickOnRadioButton("col-sm-7", "col-sm-5", "Full Access");
-		accessControl.clickOnOkButtonAccessControl("Ok");
+		
+		//WR-V-35484-0011.09
+		testStepInfo("WR-V-35484-0011.09");
+		accessControl.clickOnRadioButton("col-sm-7", "col-sm-5", "Limit to \"User Control\" Group Box Only");
+		accessControl.clickOnButtonAccessControl("Ok");
 		clickOnButton("Module Setup");
 		accessControl.verifyOkButtonSaveChanges("col-sm-7");
-		accessControl.clickOnOkButtonAccessControl("Ok");
-		clickOnButton("Module Setup");
+
+		//WR-V-35484-0011.10
+		testStepInfo("WR-V-35484-0011.10");
 		accessControl.clickOnRadioButton("col-sm-7", "col-sm-5", "Full Access");
-		accessControl.clickOnOkButtonAccessControl("Cancel");
+		accessControl.clickOnButtonAccessControl("Cancel");
 		clickOnButton("Module Setup");
 		accessControl.verifyCancelButtontoRestoreChanges("col-sm-5");
-		accessControl.clickOnOkButtonAccessControl("Ok");
+		accessControl.clickOnButtonAccessControl("Ok");
+		
+		//To make full access default. In above we can modify the radio buttons. so it may cause some changes in application. for that we make Full Access default.
+		clickOnButton("Module Setup");
+		accessControl.clickOnRadioButton("col-sm-7", "col-sm-5", "Full Access");
+		accessControl.clickOnButtonAccessControl("Ok");
+		waitTime(5);
 		
 		if(accessControl.testFailure) {
 			this.testFailure = true;

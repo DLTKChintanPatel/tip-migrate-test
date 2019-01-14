@@ -1,7 +1,5 @@
 package scenarios.Setup.GlobalProductParameters;
 
-import com.gargoylesoftware.htmlunit.javascript.host.Set;
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -25,7 +23,7 @@ public class TC013_05_MenuItemAccess extends ApplicationKeywords{
 	}
 
 
-	public void MenuItemAccess()
+	public void menuItemAccess()
 	{		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
@@ -33,21 +31,21 @@ public class TC013_05_MenuItemAccess extends ApplicationKeywords{
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 
 		//WR-V-35484-0510.01
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Global Product Parameters","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
@@ -55,35 +53,35 @@ public class TC013_05_MenuItemAccess extends ApplicationKeywords{
 		
 		
 		//WR-V-35484-0510.02
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Global Product Parameters","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Global Product Parameters");
 
 		//WR-V-35484-0510.03
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Global Product Parameters","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Global Product Parameters");
-		administration.clickOnTab("Global Product Parameters");
+		clickOnAccessControlTab("Global Product Parameters");
 		
 		
 		

@@ -21,7 +21,7 @@ public class TC015_01_General extends ApplicationKeywords{
 	}
 
 
-	public void Department_General()
+	public void department_General()
 	{
 		obj.driver = driver;
 
@@ -36,13 +36,13 @@ public class TC015_01_General extends ApplicationKeywords{
 		String mbu = retrieve("MasterBusinessUnit");
 		String cbu = retrieve("ChildBusinessUnit");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Department");
+		clickOnAccessControlTab("Department");
 		
 		//WR-35484-MK0030.08
-		administration.verifyQueryTabByDefault("Query", "Department Number");
+		administration.verifyQueryTabByDefault("QUERY", "Department Number");
 
 		//WR-35484-MK0030.07
-		administration.verifyTabMayPresent("Query");
+		administration.verifyTabMayPresent("QUERY");
 		administration.validateInputFieldDisplayed("Department Number");
 		administration.validateInputFieldDisplayed("Department Code");
 		administration.validateInputFieldDisplayed("Department Name");
@@ -62,7 +62,7 @@ public class TC015_01_General extends ApplicationKeywords{
 		clickOnButton("Reactivate"); //TODO: find out name of button; don't see it anywhere presently
 		
 		//Go back to query tab and reset check box to active for future test steps:
-		administration.clickOnTabs("Query");
+		administration.clickOnTabs("QUERY");
 		administration.clickOnDivCheckbox("Active");
 		administration.verifyDivCheckboxState("Active","true");
 		
@@ -134,15 +134,15 @@ public class TC015_01_General extends ApplicationKeywords{
 		
 		
 		//WR-35484-MK0030.01
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Department","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
@@ -150,35 +150,35 @@ public class TC015_01_General extends ApplicationKeywords{
 		
 		
 		//WR-35484-MK0030.02
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Department","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Department");
 
 		//WR-35484-MK0030.03
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Department","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Department");
-		administration.clickOnTab("Department");
+		clickOnAccessControlTab("Department");
 		
 		
 		

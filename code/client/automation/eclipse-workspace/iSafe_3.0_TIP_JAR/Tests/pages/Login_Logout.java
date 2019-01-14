@@ -9,7 +9,7 @@ public class Login_Logout extends ApplicationKeywords{
 		super(obj);
 	}
 	
-	private static final String txt_username = "This is the uername for LoginPage#id=loginid";
+	private static final String txt_username = "This is the username for LoginPage#id=loginid";
 	private static final String txt_password = "This is the password for LoginPage#id=pwd";
 	private static final String btn_login = "This is the login button for sign page#id=login";
 	

@@ -1,4 +1,4 @@
-// LINT_TAG 8D69E2ED0138F3E7AA14B797B6D35004A80CE80EA150D77D5018D1C0FE359CF2
+// LINT_TAG 3CFF80D6B87B0724D3AE239444BBC6313D71F4C5DC418B5E9D67A47635D112F5
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -494,8 +494,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "subtierSupplierList",
                 "bindValue":         "subtierSupplier",
-                "codePropertyName":  "causeCode",
-                "descriptionPropertyName":  "causeLongDesc",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -646,8 +644,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isReadOnly":        true,
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "humanFactorCategoryList",
-                "codePropertyName":  "causeCode",
-                "descriptionPropertyName":  "causeLongDesc",
                 "bindValue":         "humanFactorCategory",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       true,
@@ -801,28 +797,30 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     populateCodes () {
         this.caLineItem.causeCodeList = [];
-        var i = 0;
-
         if ( this.caData.caCauseCodes ) {
             this.caLineItem.causeCodeList = this.caData.caCauseCodes ;
         }
+
         this.caLineItem.correctCodeList = [];
         if ( this.caData.caCode ) {
              
-          this.caLineItem.correctCodeList= this.caData.caCode; 
+          this.caLineItem.correctCodeList = this.caData.caCode; 
         }
+        var i = 0;
         this.caLineItem.subtierSupplierList = [];
         if ( this.caData.subtierSuppliers ) {
             this.caLineItem.subtierSupplierList.push( "" );
-            
-            this.caLineItem.subtierSupplierList =  this.caData.subtierSuppliers;
+            for ( i = 0; i < this.caData.subtierSuppliers.length; i++ ) {
+                this.caLineItem.subtierSupplierList.push( this.caData.subtierSuppliers[i] );
+            }
         }
 
         this.caLineItem.humanFactorCategoryList = [];
         if ( this.caLineItem.humanFactorContribution ) {
             this.caLineItem.humanFactorCategoryList.push( "" );
-            
-            this.caLineItem.humanFactorCategoryList =  this.caLineItem.humanFactorContribution;
+            for ( i = 0; i < this.caData.caHumanFactorCategoryList.length; i++ ) {
+                this.caLineItem.humanFactorCategoryList.push( this.caData.caHumanFactorCategoryList[i].humanFactorCategory );
+            }
         }
     }
 
@@ -931,7 +929,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.activateTaskPlanning();
         this.formatDate();
         this.populateCodes();
-        this.updateCorrectCodeDescription( true );
         this.causeAttachSettings.attachmentGrp = this.caLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpCa;
         this.preventiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpPa;

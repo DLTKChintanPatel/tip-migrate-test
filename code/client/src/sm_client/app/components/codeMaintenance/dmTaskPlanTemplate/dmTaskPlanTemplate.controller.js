@@ -1,4 +1,4 @@
-// LINT_TAG ED011B5D099A4B1FBABC319937065AECE664862A70D4C00F232E20160CFADFCC
+// LINT_TAG F60C9D06D3F8AFD292F1003F93BC46F03D62EEB8DBFD9F658685E7015168AE06
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,8 +15,17 @@ class DMTaskPlanTemplateController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.NCfrmNcTaskPlanTemplates199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcTaskPlanTemplates199.accessType ) {
-            this.domain.screenIsViewOnly = true;
+        // if ( this.userData.menuAccessMap.NCfrmNcTaskPlanTemplates199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcTaskPlanTemplates199.accessType ) {
+        //     this.domain.screenIsViewOnly = true;
+        // }
+        if (this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657) {
+            if (this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657.accessType == "E") {
+                this.domain.viewOnly = false;
+                this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
+            }
         }
     }
 

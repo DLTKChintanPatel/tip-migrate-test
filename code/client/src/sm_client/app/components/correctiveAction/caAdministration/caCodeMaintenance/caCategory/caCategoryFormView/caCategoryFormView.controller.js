@@ -13,7 +13,6 @@ class CACategoryFormViewController extends CACategoryController {
         this.caCategoryFormViewService = caCategoryFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.caCategoryService = cacategoryservice;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.domain = cacategorydomain;
         super.activate();
         this.relationDataEdited = false;
@@ -47,7 +46,7 @@ class CACategoryFormViewController extends CACategoryController {
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             if (self.segmentRecord.caCategory === '' && self.segmentRecord.caCategory === null){
                 let warningMessage = self.vari[0].PLEASE_ENTER_CATEGORY;
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                angular.element("#agWarningModal").modal("show");
             } else {
                 self.saveFormData();
                 console.log('save: ' + 'caCategoryFormView');

@@ -23,7 +23,7 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 	}
 
 
-	public void QueryTab()
+	public void queryTab()
 	{
 		obj.driver = driver;
 
@@ -48,15 +48,15 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		clickOnSideTab("Access Control");
 		
 		//WR-35484-MK0020.01
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Warehouse","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
@@ -64,43 +64,43 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		
 		
 		//WR-35484-MK0020.02
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Warehouse","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Warehouse");
 
 		//WR-35484-MK0020.03
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Warehouse","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Warehouse");
-		administration.clickOnTab("Warehouse");
+		clickOnAccessControlTab("Warehouse");
 		
 		
 		clickOnSideTab("Master Data");
-		administration.clickOnTab("Warehouse");
+		clickOnAccessControlTab("Warehouse");
 		
 		
 		//WR-35484-MK0020.07 --------------------------------------------------------------------------------------------
-			administration.verifyTabMayPresent("Query");
+			administration.verifyTabMayPresent("QUERY");
 			administration.validateInputFieldDisplayed("Warehouse");
 			administration.validateInputFieldDisplayed("Location Code");
 			administration.validateInputFieldDisplayed("Country");
@@ -115,7 +115,7 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		//---------------------------------------------------------------------------------------------------------------
 
 		//WR-35484-MK0020.08
-		administration.verifyQueryTabByDefault("Query", "Location Code");
+		administration.verifyQueryTabByDefault("QUERY", "Location Code");
 
 		//WR-35484-MK0020.09
 		administration.clickOnDivCheckbox("Active");
@@ -126,7 +126,7 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		administration.clickOnExistingRow("Warehouse", inactiveWarehouse, listGridId);
 		clickOnButton("Reactivate"); //TODO: Not sure what the name of this button actually is; don't see it on this screen!
 		//Go back to query tab and reset check box to active for future test steps:
-		administration.clickOnTabs("Query");
+		administration.clickOnTabs("QUERY");
 		administration.clickOnDivCheckbox("Active");
 		administration.verifyDivCheckboxState("Active","true");
 		
@@ -210,7 +210,7 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		//WR-35484-MK0020.36
 		masterData.clickOnWarehouseElipseIcon("Accept Location Code");
 		administration.verifyFindFormPresent("locationQuery");
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		administration.verifyFindFormData(findLocationFormId, "Location Code", locationCode);
 		administration.clickOnExistingRow("Location Code", locationCode, findLocationGridId);
 		clickOnButton("OK");
@@ -220,7 +220,7 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		//WR-35484-MK0020.37
 		masterData.clickOnWarehouseElipseIcon("Default Location Code");
 		administration.verifyFindFormPresent("locationQuery");
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		administration.verifyFindFormData(findLocationFormId, "Location Code", locationCode);
 		administration.clickOnExistingRow("Location Code", locationCode, findLocationGridId);
 		clickOnButton("OK");

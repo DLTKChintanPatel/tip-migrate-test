@@ -1,4 +1,4 @@
-// LINT_TAG 5D590096B10279F836BD58E779DB57A6990D6D138F15476CF2E0DC5233987AEF
+// LINT_TAG BEEF55B322D699F0A1A062EF2CBF832FDB740EE0EEA68EC10486515F2F6239BF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4995,6 +4995,11 @@ class DataService {
     getKeywordList( params ){
         return this.doPut('dm/getGKeyword', params);
     }
+
+    queryDmDocument(params) {
+        return this.doPut('dm/queryDmDocList', params);
+    }
+    
     queryAmSpecificCriteria(params) {
         return this.doPut('audit/getAmSpecificCriteriaList', params);
     }
@@ -5401,6 +5406,89 @@ class DataService {
     }
     updateGtEscalationVoidDocument(params) {
         return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
+    }
+    getAssetFamilyList(params) {
+        return this.doPut('cm/getToolFamilyList', params);
+    }
+    getAssetNumberList(params) {
+        return this.doPut('gt/getGtMaster', params);
+    }
+
+    getDmDocumentHistoryList(params) {
+        return this.doPut("dm/getDmDocumentHistoryList", params);
+    }
+
+    saveOrUpdateDmChildDocument(params) {
+        return this.doPut("dm/saveOrUpdateDmChildDocument", params);
+    }
+
+    deleteDmChildDocument(params) {
+        return this.doPut("dm/deleteDmChildDocument", params);
+    }
+
+    getDmChildDocumentList(params) {
+        return this.doPut("dm/getDmChildDocumentList", params);
+    }
+
+    documentProcessToNextStatus(params) {
+        return this.doPut("dm/documentProcessToNextStatus", params);
+    }
+
+    getDmAppr(params) {
+        return this.doPut("dm/getDmAppr", params);
+    }
+
+    saveOrUpdateDmAppr(params) {
+        return this.doPut("dm/saveOrUpdateDmAppr", params);
+    }
+
+    saveOrUpdateDmNotifications(params) {
+        return this.doPut("dm/saveOrUpdateDmNotifications", params);
+    }
+
+    getDmDocumentReleasedList(params) {
+        return this.doPut("dm/getDmDocumentReleasedList", params);
+    }
+
+    getDmDocumentActionList(params) {
+        return this.doPut("dm/getDmDocumentActionList", params);
+    }
+
+    getdmAssociateRelList(params){
+        return this.doPut("dm/getGDmVendorRelList",params);
+    }
+    getdmAssocPartNumist(params){
+        return this.doPut("dm/getGDmItemMasterRelList",params);
+    }
+    updateSavedmAssociateRecord(params){
+        return this.doPut("dm/saveOrUpdateGDmVendorRel",params);
+    }
+    updateSavedmAssocPartNumberRecord(params){
+        return this.doPut("dm/saveOrUpdateGDmItemMasterRel",params);
+    }
+    updateSaveAssoCustRecord(params){
+        return this.doPut("dm/saveOrUpdateGDmCustomerRel",params);
+    }
+    getAssoCustList(params){
+        return this.doPut("dm/getGDmCustomerRelList",params);
+    }
+    getAssetFamilyList(params) {
+        return this.doPut('cm/getToolFamilyList', params);
+    }
+    getAssetNumberList(params) {
+        return this.doPut('gt/getGtMaster', params);
+    }
+    deleteAssociateSuplRecord(params){
+        return this.doPut('dm/deleteGDmVendorRel',params);
+    }
+    deleteAssociatePartNumRecord(params){
+        return this.doPut('dm/deleteGDmItemMasterRel',params);
+    }
+    saveUpdateGTMaster(params){
+        return this.doPut('gt/saveOrUpdateGtmaster',params);
+    }
+    deleteAssoCustRecord(params){
+        return this.doPut('dm/deleteGDmCustomerRel',params);
     }
 
     getRiPriorityList(params) {

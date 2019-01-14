@@ -1,4 +1,4 @@
-// LINT_TAG C6761AF4AC8C84D50E1C4970FAFAA40F866E672C35A428675371EF93141A0765
+// LINT_TAG 62BBE082F47B584312AE36255DD2C4C4C13FCB088DE9FF7758A0E7215948CE8B
 
 'use strict';
 import $log from 'hlog';
@@ -320,7 +320,6 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "caCategoryCode",
                 "bindValue":         "caCategory",
-                //"inputBindValue":    "caCategoryDescription",
                 "codePropertyName":  "caCategory",
                 "descriptionPropertyName":  "caCategoryDesc",
                 "ngChangeEventName": "dataModified",
@@ -340,11 +339,10 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "caProcessCode",
                 "bindValue":         "processCode",
-                //"inputBindValue":    "processCodeDescription",
-                "codePropertyName":  "processCode",/*new Added fields*/
-                "descriptionPropertyName":  "processDesc",/*new Added fields*/
+                "codePropertyName":  "processCode",
+                "descriptionPropertyName":  "processDesc",
                 "drawRedBorder":     false,
-                "ngChangeEventName": "dataModified", // value changed 
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false, // true,
                 "isLookupIconVisible":     true,
@@ -360,8 +358,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "bindValue":         "defectLocation",
                 "dropdownselection": "caLocationCode",
-                "codePropertyName":  "defectLocation",/*new Added fields*/
-                "descriptionPropertyName":  "defectLocation",/*new Added fields*/
+                "codePropertyName":  "defectLocation",
+                "descriptionPropertyName":  "defectLocation",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   true,
@@ -743,31 +741,19 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     populateCodes () {
         this.caLineItem.caCategoryCode = [];
-        var i = 0;
         if ( this.caDiscrepancyData.caCategories ) {
-            for ( i = 0; i < this.caDiscrepancyData.caCategories.length; i++ ) {
-                this.caLineItem.caCategoryCode.push( this.caDiscrepancyData.caCategories[i].caCategory );
-            }
-          
-
             this.caLineItem.caCategoryCode = this.caDiscrepancyData.caCategories;
         }
         this.caLineItem.caProcessCode = [];
         if ( this.caDiscrepancyData.caProcessCodes ) {
-            for ( i = 0; i < this.caDiscrepancyData.caProcessCodes.length; i++ ) {
-                this.caLineItem.caProcessCode.push( this.caDiscrepancyData.caProcessCodes[i].processCode );
-            }
-             
             this.caLineItem.caProcessCode = this.caDiscrepancyData.caProcessCodes;
         }
         this.caLineItem.caLocationCode = [];
         if ( this.caDiscrepancyData.caDefectLocation ) {
-            for ( i = 0; i < this.caDiscrepancyData.caDefectLocation.length; i++ ) {
-                this.caLineItem.caLocationCode.push( this.caDiscrepancyData.caDefectLocation[i].defectLocation );
-            }
-             
             this.caLineItem.caLocationCode = this.caDiscrepancyData.caDefectLocation;
         }
+
+        var i = 0;
         this.caLineItem.riskAssessmentList = [];
         if ( this.caDiscrepancyData.riskAssessmentLevels ) {
             for ( i = 0; i < this.caDiscrepancyData.riskAssessmentLevels.length; i++ ) {
@@ -1412,7 +1398,6 @@ class caDiscrepancyController extends CorrectiveActionController {
     updateCaType(scope) {
         let self = scope;
         if (self.userData.isWebAdmin) {
-        if (this.userData.isWebAdmin) {
             self.caType.categoryValidate = self.lookUpUIElementById.caCategory.validationType;
             self.caType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
             self.caType.lockCategoryFld = self.lookUpUIElementById.caCategory.isLocked ? "T" : "F";
@@ -1421,7 +1406,6 @@ class caDiscrepancyController extends CorrectiveActionController {
             self.caTyhpe.processValidate = self.lookUpUIElementById.processCode.validationType;
         }
     }
-}
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {

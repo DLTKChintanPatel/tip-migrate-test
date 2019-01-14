@@ -120,7 +120,7 @@ class CACategoryController extends ComponentController {
 
     deleteRecord(){
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        angular.element("#agWarningModal").modal("show");
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.updateRecord(this.domain.currentSelectedRecord, "A");

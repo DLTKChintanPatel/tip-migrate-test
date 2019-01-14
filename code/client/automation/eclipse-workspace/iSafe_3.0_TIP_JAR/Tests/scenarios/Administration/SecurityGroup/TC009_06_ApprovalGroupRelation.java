@@ -21,7 +21,7 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 	}
 
 
-	public void ApprovalGroupRelation()
+	public void approvalGroupRelation()
 	{
 		obj.driver = driver;
 
@@ -35,104 +35,118 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 		String approvalGroupDescription = retrieve("ApprovalGroupDescription");
 		String masterBU = retrieve("MasterBU");
 		String childBU = retrieve("ChildBU");
-		String inactiveApprovalGroup = retrieve("InactiveApprovalGroup");
+		//String inactiveApprovalGroup = retrieve("InactiveApprovalGroup");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Security Group");	
+		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
-		administration.clickOnSecurityGroupTabs("Approval Group Relation");
+		clickOnTab("Approval Group Relation");
 		administration.verifyTabMayPresent("Approval Group Relation");
 		//WR-V-35484-0130.11
+		testStepInfo("WR-V-35484-0130.11");
 		administration.verifyGridMayPresent("gridListContainer");
-		
+
 		//WR-V-35484-0140.01
+		testStepInfo("WR-V-35484-0140.01");
 		administration.verifySecurityGroupColumnHeader("Approval Group");
-		
+
 		//WR-V-35484-0140.02
+		testStepInfo("WR-V-35484-0140.02");
 		administration.verifySecurityGroupColumnHeader("Description");
-		
+
 		//WR-V-35484-0140.10
+		testStepInfo("WR-V-35484-0140.10");
 		administration.verifySecurityGroupColumnHeader("Revised By");
-		
+
 		//WR-V-35484-0140.11
+		testStepInfo("WR-V-35484-0140.11");
 		administration.verifySecurityGroupColumnHeader("Date Revised");
 
 		//WR-V-35484-0140.03
+		testStepInfo("WR-V-35484-0140.03");
 		administration.verifySecurityGroupGridConfigurationButton("New");
 		//WR-V-35484-0140.04
+		testStepInfo("WR-V-35484-0140.04");
 		administration.verifySecurityGroupGridConfigurationButton("Delete");
 
 		//WR-V-35484-0140.05
-		accessControl.clickonConfigurationButton("tab_secGrpToApproval", "New");
+		testStepInfo("WR-V-35484-0140.05");
+		clickOnConfigurationButton("New","tab_secGrpToApproval");
 		administration.verifyNewRowMayInserted("Approval Group");
-		
+
 		//WR-V-35484-0140.06 ----------------------------------------------------------------------
+		testStepInfo("WR-V-35484-0140.06");
 		administration.clickonFindFormIcon("Approval Group");
 		administration.verifyFindFormPresent("findAssigneeModel");
 		administration.clickOnApprovalGroupFindFormRadioButton("Approval Group");		
-		accessControl.clickonConfigurationButton("findAssigneeModel", "Query");
+		clickOnConfigurationButton("QUERY","findAssigneeModel");
 		administration.verifyFindFormData("findAssigneeModel","Appr Grp",approvalGroup);
-		
+
 		//Below two lines check for master and child business unit; this will change based on the current BU + database combination the user is logged into
 		administration.verifyFindFormData("findAssigneeModel","Business Unit",masterBU);
 		administration.verifyFindFormData("findAssigneeModel","Business Unit",childBU);
-		
+
 		administration.clickOnRow("Appr Grp", approvalGroup);
-		accessControl.clickonConfigurationButton("findAssigneeModel", "Ok");
-		accessControl.clickonConfigurationButton("tab_secGrpToApproval", "Save");
+		clickOnConfigurationButton("Ok","findAssigneeModel");
+		clickOnConfigurationButton("Save","tab_secGrpToApproval");
 		//-----------------------------------------------------------------------------------------
-		
-		
+
+
 		//WR-V-35484-0140.12 ----------------------------------------------------------------------
 		//Below code repeats from .05 and .06 above to try and add the same group a second time in a row (minus the verification steps from that test)
-		accessControl.clickonConfigurationButton("tab_secGrpToApproval", "New");
+		testStepInfo("WR-V-35484-0140.12");
+		clickOnConfigurationButton("tab_secGrpToApproval", "New");
 		administration.clickonFindFormIcon("Approval Group");
 		administration.clickOnApprovalGroupFindFormRadioButton("Approval Group");
-		clickOnButton("Query");
-		//accessControl.clickonConfigurationButton("findAssigneeModel", "Query");
-		
+		clickOnButton("QUERY");
+		//accessControl.clickonConfigurationButton("findAssigneeModel", "QUERY");
+
 		administration.clickOnRow("Appr Grp", approvalGroup);
-		accessControl.clickonConfigurationButton("findAssigneeModel", "Ok");
-		accessControl.clickonConfigurationButton("tab_secGrpToApproval", "Save");
+		clickOnConfigurationButton("Ok","findAssigneeModel");
+		clickOnConfigurationButton( "Save","tab_secGrpToApproval");
 		//Verify that the warning message displays, then dismiss it:
 		accessControl.verifyModalWindowIsDisplayed();
 		accessControl.verifyModalWindowText("A duplicate Approval Group Relation already exists. Please re-enter.");
 		clickOnButton("Ok");
-		accessControl.clickonConfigurationButton("tab_secGrpToApproval", "Cancel");
+		clickOnConfigurationButton("Cancel","tab_secGrpToApproval");
 		//-----------------------------------------------------------------------------------------
-		
+
 		//WR-V-35484-0140.07
+		testStepInfo("WR-V-35484-0140.07");
 		administration.verifyApprovalGroupData("Approval Group", approvalGroup);
 		administration.verifyApprovalGroupData("Description", approvalGroupDescription);
 
 		//WR-V-35484-0140.08
+		testStepInfo("WR-V-35484-0140.08");
 		administration.clickOnRow("Appr Grp", approvalGroup);
-		accessControl.clickonConfigurationButton("tab_secGrpToApproval", "Delete");
+		clickOnConfigurationButton("Delete","tab_secGrpToApproval");
 		clickOnButton("Yes");
 
-		
+
 		//WR-V-35484-0140.09
-		accessControl.clickonConfigurationButton("tab_secGrpToApproval", "New");
+		testStepInfo("WR-V-35484-0140.09");
+		clickOnConfigurationButton( "New","tab_secGrpToApproval");
 		accessControl.buttonIsEnabled("tab_secGrpToApproval", "Save");
 		accessControl.buttonIsEnabled("tab_secGrpToApproval", "Cancel");
-		accessControl.clickonConfigurationButton("tab_secGrpToApproval", "Cancel");
-		
+		clickOnConfigurationButton("Cancel","tab_secGrpToApproval");
+
 		//WR-V-35484-0140.13
-		accessControl.clickonConfigurationButton("tab_secGrpToApproval", "New");
+		testStepInfo("WR-V-35484-0140.13");
+		clickOnConfigurationButton("New","tab_secGrpToApproval");
 		administration.clickonFindFormIcon("Approval Group");
 		administration.clickOnApprovalGroupFindFormRadioButton("Approval Group");
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		administration.verifyFindFormDataNotPresent();
-		accessControl.clickonConfigurationButton("findAssigneeQueryResult", "Cancel");
-		accessControl.clickonConfigurationButton("tab_secGrpToDispCd", "Cancel");
+		clickOnConfigurationButton("Cancel","findAssigneeQueryResult");
+		clickOnConfigurationButton( "Cancel","tab_secGrpToDispCd");
 
-		
-		
+
+
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}

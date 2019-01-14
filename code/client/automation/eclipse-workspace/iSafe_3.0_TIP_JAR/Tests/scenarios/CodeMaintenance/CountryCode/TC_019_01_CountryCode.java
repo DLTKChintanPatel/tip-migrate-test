@@ -21,7 +21,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 	}
 
 
-	public void CountryCode_General()
+	public void countryCode_General()
 	{
 		obj.driver = driver;
 
@@ -41,13 +41,13 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		//WR-IV-AC/NC-0007.01
 		clickOnSideTab("Access Control");
 		administration.verifyTabMayPresent("Country Code");
-		administration.clickOnTab("Country Code");
+		clickOnAccessControlTab("Country Code");
 		
 		//WR-IV-AC/NC-0008.01
-		administration.verifyQueryTabByDefault("Query", "Country Code");
+		administration.verifyQueryTabByDefault("QUERY", "Country Code");
 
 		//No requirement for these steps???
-		administration.verifyTabMayPresent("Query");
+		administration.verifyTabMayPresent("QUERY");
 		administration.validateInputFieldDisplayed("Country Code");
 		administration.validateInputFieldDisplayed("Country Name");
 		administration.verifyButtonisDisplayed("OK");
@@ -69,7 +69,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.verifyTableDoesNotContain("Country Code", inactiveCountryCode, countryCodeGridId);
 		
 		//WR-IV-AC/NC-0008.03 - Continued from above
-		administration.clickOnTabs("Query");
+		administration.clickOnTabs("QUERY");
 		administration.clickOnDivCheckbox("Active");
 		administration.verifyDivCheckboxState("Active","true");
 		
@@ -121,7 +121,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.validateInputFieldDisplayed("Revised By");
 		
 		//WR-IV-AC/NC-0008.13 and WR-IV-AC/NC-0008.14 --------------------------------------------------------------------------------
-			administration.clickOnTabs("Query");
+			administration.clickOnTabs("QUERY");
 			clickOnButton("Clear");
 			clickOnButton("OK");
 			String value1 = administration.getFieldValue("Country Code");
@@ -206,22 +206,22 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 
 		
 		//WR-IV-AC/NC-0008.08
-		administration.clickOnTabs("Query");
+		administration.clickOnTabs("QUERY");
 		administration.enterDatainInputBox("Country Code", nonexistentCountryCode);
 		clickOnButton("OK");
 		administration.verifyTableIsEmpty(countryCodeGridId);
 		
 
 		//WR-IV-AC/NC-0007.03
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Country Code","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
@@ -229,35 +229,35 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		
 		
 		//WR-IV-AC/NC-0007.05
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Country Code","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Country Code");
 
 		//WR-IV-AC/NC-0007.04
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Country Code","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Country Code");
-		administration.clickOnTab("Country Code");
+		clickOnAccessControlTab("Country Code");
 
 		
 		
