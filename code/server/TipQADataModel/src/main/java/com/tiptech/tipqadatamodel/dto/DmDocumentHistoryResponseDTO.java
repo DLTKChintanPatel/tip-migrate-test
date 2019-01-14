@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import java.util.List;
 
@@ -15,6 +16,7 @@ import java.util.List;
 public class DmDocumentHistoryResponseDTO extends BaseDTO{
     
     private List<DmDocumentHist> dmDocumentHist;
+    private List<DmAging> dmDocumentActionList;
 
     public List<DmDocumentHist> getDmDocumentHist() {
         return dmDocumentHist;
@@ -22,6 +24,14 @@ public class DmDocumentHistoryResponseDTO extends BaseDTO{
 
     public void setDmDocumentHist(List<DmDocumentHist> dmDocumentHist) {
         this.dmDocumentHist = dmDocumentHist;
+    }
+
+    public List<DmAging> getDmDocumentActionList() {
+        return dmDocumentActionList;
+    }
+
+    public void setDmDocumentActionList(List<DmAging> dmDocumentActionList) {
+        this.dmDocumentActionList = dmDocumentActionList;
     }
     
 }

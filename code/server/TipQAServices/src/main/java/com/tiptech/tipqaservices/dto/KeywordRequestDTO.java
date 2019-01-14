@@ -6,7 +6,12 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 import org.apache.commons.lang3.StringUtils;
 
 /**
@@ -22,6 +27,10 @@ public class KeywordRequestDTO extends RequestDTO {
     private String appliesToDmViewer;
     private String rstatus;
     private boolean isDeleted;
+    private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModified;
 
     public long getGkeywordPk() {
         return gkeywordPk;
@@ -81,9 +90,22 @@ public class KeywordRequestDTO extends RequestDTO {
         this.isDeleted = isDeleted;
     }
 
-    
-    
-    
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
 
     @Override
     protected StringBuffer validateMsg() {

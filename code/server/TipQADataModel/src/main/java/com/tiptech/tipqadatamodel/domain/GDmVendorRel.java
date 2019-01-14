@@ -3,6 +3,11 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -10,13 +15,15 @@ import java.util.Date;
  */
 public class GDmVendorRel  extends DomainBase {
 
-
+    @JsonProperty("GDmVendorRelPk") 
      private long GDmVendorRelPk;
      private long dmsn;
      private String supplier;
      private String siteCode;
      private String businessUnit;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String dmsnBusinessUnit;
 
