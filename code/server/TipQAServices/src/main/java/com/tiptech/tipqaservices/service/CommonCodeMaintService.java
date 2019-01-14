@@ -4037,6 +4037,8 @@ public class CommonCodeMaintService {
             manufacturer = gManufacturerDAO.getManufacturer(request.getManufacturer().getManufacturer(), businessUnits);
             GManufacturerExt ext = new GManufacturerExt();
             PropertyHelper.copyProperties(manufacturer, ext);
+            ext.setEnterpriseIdentifier(request.getManufacturer().getEnterpriseIdentifier());
+            ext.setIssuingAgencyCode(request.getManufacturer().getIssuingAgencyCode());
             gManufacturerDAO.saveOrUpdate(ext);
             response.setManufacturer(gManufacturerDAO.getManufacturer(request.getManufacturer().getManufacturer(), businessUnits));
             response.getManufacturer().setIssuingAgencyCode(ext.getIssuingAgencyCode());
