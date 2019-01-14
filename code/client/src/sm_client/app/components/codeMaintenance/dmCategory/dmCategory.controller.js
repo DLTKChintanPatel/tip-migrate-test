@@ -24,13 +24,21 @@ class DMCategoryController extends ComponentController {
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
         this.domain.saveDataDisable = true;
-        if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
-            if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
+        // if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
+        //     if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
+        //         this.domain.viewOnly = false;
+        //         this.domain.createNewDisable = false;
+        //     }
+        // }
+        if (this.userData.menuAccessMap.DMfrmDmCategoryCode649) {
+            if (this.userData.menuAccessMap.DMfrmDmCategoryCode649.accessType == "E") {
                 this.domain.viewOnly = false;
                 this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmDmCategoryCode649.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
             }
         }
-
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }

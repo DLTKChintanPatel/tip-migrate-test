@@ -39,6 +39,11 @@ class dmSecondaryDocumentController extends DocumentManagementController {
                 self.springlogout();
             }
         });
+
+        $scope.$on('DM_PROCESS_SAVE', () => {
+            this.process();
+        });
+        
         this.activate();
     }
 

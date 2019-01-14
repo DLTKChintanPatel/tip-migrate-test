@@ -9,10 +9,10 @@ import * as dx from 'DevExpress';
 import dmAssociatedCustomersComponent from './dmAssociatedCustomers.component';
 import dmAssociatedCustomersService from './dmAssociatedCustomers.svc';
 import caTaskPlanTemplateFindFormModule from '../../../../common/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm';
-
+import customerFindFormModule from '../../../../common/customerFindForm/customerFindForm';
 let dmAssociatedCustomers = angular.module('dmAssociatedCustomers', [
         'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-        caTaskPlanTemplateFindFormModule.name
+        caTaskPlanTemplateFindFormModule.name,customerFindFormModule.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
