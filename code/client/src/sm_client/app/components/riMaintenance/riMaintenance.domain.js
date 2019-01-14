@@ -1,4 +1,4 @@
-// LINT_TAG 509A6385C7E0620AF23610373BF0FEE0E1BA748679D06A51F6841B1A4227F75C
+// LINT_TAG 29B0D70DA4486764EB4187DF4EA3BCF5CD9FDA6CB18ADA09E983F1CD431D78C1
 'use strict';
 import $log from 'hlog';
 
@@ -36,6 +36,7 @@ class RiMaintenanceDomain {
         this.riIdentRec = {};
         this.modifiedRiIdentRec = {};
         this.isIdentificationTabEdited = false;
+        this.isDateDetailTabEdtied = false;
         this.drawRedBorderRiIdent = {};
         this.displayLabelID = {
             supplier: 'SUPPLIER',
@@ -101,6 +102,7 @@ class RiMaintenanceDomain {
 
     clearIdentificationTab() {
         this.isIdentificationTabEdited = false;
+        this.isDateDetailTabEdited = false;
         this.drawRedBorderRiIdent = {};
         this.savedDataConfirmMsgs = [];
         this.modifiedRiIdentRec = angular.copy(this.riIdentRec);
@@ -118,7 +120,7 @@ class RiMaintenanceDomain {
     }
 
     checkEditStatusForAllTab() {
-        return this.isIdentificationTabEdited;
+        return this.isIdentificationTabEdited || this.isDateDetailTabEdited;
     }
 
     setRiSetup(riSetup) {

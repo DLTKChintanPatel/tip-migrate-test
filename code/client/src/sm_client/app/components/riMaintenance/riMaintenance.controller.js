@@ -1,4 +1,4 @@
-// LINT_TAG 48125D8D4796C9F083B6D03EFEAE0F48B6A459C29A76ACFF8CADB2128A08A814
+// LINT_TAG 760B43DE0B07276A4618CD900E0E942837E0248F40018DAB0632CAA5FDAE0415
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -90,11 +90,13 @@ class RiMaintenanceController extends ComponentController {
     }
 
     checkNavigationValidity() {
-        let tabs = ["riMaintenanceIdentification"];
-        if (tabs.indexOf(this.name) > -1) {
-            return this.domain.recordIsEdited;
+        let tabs = ["rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode"];
+        for(let tab of tabs) {
+            if(super.getGoingToState().includes(tab)) {
+                return true;
+            }
         }
-        return false;
+        return !this.domain.recordIsEdited;
     }
 
     openSaveCancelWarningModal() {
@@ -113,7 +115,7 @@ class RiMaintenanceController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (this.checkNavigationValidity()) {
+                if (!this.checkNavigationValidity()) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
@@ -292,7 +294,7 @@ class RiMaintenanceController extends ComponentController {
     }
 
     initializeRiRecord() {
-        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI);
+        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI));
         this.domain.recordNew = false;
         let params = {};
         params.risn = this.domain.currentSelectedRI.risn;
@@ -303,7 +305,13 @@ class RiMaintenanceController extends ComponentController {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessRiIdent').modal('show');
             } else {
+                data.riRecord.dateRec = new Date(data.riRecord.dateRec);
                 data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
+                data.riRecord.dateCompleted = new Date(data.riRecord.dateCompleted);
+                data.riRecord.dueDate = new Date(data.riRecord.dueDate);
+                data.riRecord.srcDateInserted = new Date(data.riRecord.srcDateInserted);
+                data.riRecord.dateSourceInspDue = new Date(data.riRecord.dateSourceInspDue);
+
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 this.loadRiComment();

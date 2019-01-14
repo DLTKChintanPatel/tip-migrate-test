@@ -1,4 +1,4 @@
-// LINT_TAG 104E94FC1BF6FC6428F9FCD80D981943C5DB6D7C040C099961849B7B9AF725E5
+// LINT_TAG 503C3D23C541CCE73291E7E6DA01992C61EB6E1599C62948DB66C3EDC7F172C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4141,6 +4141,33 @@ class DataService {
         return this.doPut('cm/updateSaveStandardText', params);
     }
 
+    //Cost Work Type
+    getCostWorkTypeList(params) {
+        return this.doPut('cm/getCostWorkTypeList', params);
+    }
+
+    updateSaveCostWorkType(params) {
+        return this.doPut('cm/updateSaveCostWorkType', params);
+    }
+
+    //Customer Type
+    getChCustomerTypeList(params) {
+        return this.doPut('cm/getCustomerTypeList', params);
+    }
+
+    updateSaveCustomerType(params) {
+        return this.doPut('cm/updateSaveCustomerType', params);
+    }
+
+    //Source Code
+    getSourceCodeList(params) {
+        return this.doPut('cm/getSourceCodeList', params);
+    }
+
+    updateSaveSourceCode(params) {
+        return this.doPut('cm/updateSaveSourceCode', params);
+    }
+
     getContractProgramData(params) {
         return this.doPut('ncGeneral/getContractProgramData', params);
     }
@@ -5651,7 +5678,7 @@ class DataService {
         return this.doPut('cm/updateSaveInspectionLevel', params);
     }
 
-	getIpDefaultCriteria(params) {
+    getIpDefaultCriteria(params) {
         return this.doPut('ip/getDefaultCriteria', params);
     }
 
@@ -5663,6 +5690,69 @@ class DataService {
         return this.doPut('ip/updateIpDefaultCriteria', params);
     }
 
+    getCaListForEsca(params) {
+        return this.doPut('caGeneral/getCaListForEsca', params);
+    }
+
+    saveCaEscalationData(params) {
+        return this.doPut('ncGeneral/saveCaEscalationData', params);
+    }
+
+    getSampleMethodListForCodeMaintenance(params) {
+        return this.doPut('cm/getSampleMethodList', params);
+    }
+
+    saveOrUpdateSampleMethod(params) {
+        return this.doPut('cm/updateSaveSampleMethod', params);
+    }
+
+    getEnvironmentListForCodeMaintenance(params) {
+        return this.doPut('cm/getEnvironmentList', params);
+    }
+
+    saveOrUpdateEnvironment(params) {
+        return this.doPut('cm/updateSaveEnvironment', params);
+    }
+
+    getEventLocationListForCodeMaintenance(params) {
+        return this.doPut('cm/getEventLocationList', params);
+    }
+
+    saveOrUpdateEventLocation(params) {
+        return this.doPut('cm/updateSaveEventLocation', params);
+    }
+
+    getManufacturerSiteListForCodeMaintenance(params) {
+        return this.doPut('cm/getManufacturerSiteList', params);
+    }
+
+    saveOrUpdateManufacturerSite(params) {
+        return this.doPut('cm/updateSaveManufacturerSite', params);
+    }
+
+    getRiClauseToCommonCritRelList(params) {
+        return this.doPut('ri/getRiClauseToCommonCritRelList', params);
+    }
+
+    riClauseToCommonCritSaveOrUpdate(params) {
+        return this.doPut('ri/riClauseToCommonCritSaveOrUpdate', params);
+    }
+
+    getRiPartGrpToCommonCritRelList(params) {
+        return this.doPut('ri/getRiPartGrpToCommonCritRelList', params);
+    }
+
+    riPartGrpToCommonCritSaveOrUpdate(params) {
+        return this.doPut('ri/riPartGrpToCommonCritSaveOrUpdate', params);
+    }
+
+    getRiCommodityToCommonCritRelList(params) {
+        return this.doPut('ri/getRiCommodityToCommonCritRelList', params);
+    }
+
+    riCommodityToCommonCritSaveOrUpdate(params) {
+        return this.doPut('ri/riCommodityToCommonCritSaveOrUpdate', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

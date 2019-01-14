@@ -1,4 +1,4 @@
-// LINT_TAG EF335D085C34FEFD2A8062BC33282579F0D79D676B86FE9F33D43EB813EA8DBA
+// LINT_TAG A88CB3F627F399F2D260A12E9AF595E7C083CEFCEAA70617010FD526714C6E66
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,7 +15,7 @@ import PivotGrid from '../../pivotGrid/pivotGrid';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
-let rimaintenanceclauseCode = angular.module('rimaintenanceclausecode', [
+let rimaintenanceclauseCode = angular.module('riMaintenanceClauseCode', [
     'ui.router','dx','ngSanitize','app.common','attachmentBar', 'ui.sortable', 'grid', 'pivotgrid'
     // 'adminuidrawer','tipqauicomponent'
 ])
@@ -23,7 +23,7 @@ let rimaintenanceclauseCode = angular.module('rimaintenanceclausecode', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.codemaintenance.rimaintenance.rimaintenanceclausecode', {
+            .state('app.rimaintenance.rimaintenanceclausecode', {
                 url: '/rimaintenanceclausecode',
                 template: '<rimaintenanceclausecode></rimaintenanceclausecode>'
             });

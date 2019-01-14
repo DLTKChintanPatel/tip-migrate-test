@@ -1,4 +1,4 @@
-// LINT_TAG E3C72012EA2BA5C1365F67D9175087112176DD2BC7DB57FB24A3B04FD6F3C314
+// LINT_TAG 9263D86B3D857DBE02297615BFD2E99EDBD2C25656652D7E49EAF7F87939DEDC
 'use strict';
 import $log from 'hlog';
 import ManufacturerController from '../manufacturer.controller'
@@ -119,6 +119,7 @@ class ManufacturerFormViewController extends ManufacturerController {
                 } else {
                     this.record = data.manufacturer;
                     this.domain.originalGridData.push(this.record);
+                    this.domain.currentManufacturerGridResults.push(this.record);
                     this.domain.currentRecordIndex = this.domain.currentManufacturerGridResults.length - 1;
                     this.domain.currentSelectedRecord = this.domain.currentManufacturerGridResults[this.domain.currentRecordIndex];
                 }

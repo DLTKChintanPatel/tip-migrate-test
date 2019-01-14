@@ -1,4 +1,4 @@
-// LINT_TAG 2F569FFD46509EAACAEE555CBE2AD5D18A10033B194AAEC9105A27F2A66F6ECA
+// LINT_TAG 4DCCA36DCEF718524F7FA8C5105FD9C0CA3B249785F43459FC33B5DE53D4C3CB
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -18,9 +18,9 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
         this.riMaintenanceClauseCodeService = riMaintenanceClauseCodeService;
         this.riMaintenanceService = riMaintenanceService
         this.$location = $location;
-        this.domain = commoditycodedomain;
+        this.domain = riMaintenanceDomain;
         this.warningMessage = "";
-        this.domain.firstLoad = false;
+        this.firstLoad = false;
         this.qyeryButton = false;
         this.riMaintenanceClauseCodeListGridContainer = this.enums.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER;
         this.riMaintenanceClauseCodeListGenericName = this.enums.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME;
@@ -32,32 +32,23 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
         this.gcommCodeToClauseRelPk = 0;
         this.clickOkAction = null;
 
+        this.createMapSource();
+
         this.loadData();
         let self_ = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self_.vari = self.dataService.returnLanguage();
         } );
-        $scope.$on( 'UPDATE_LANG', function ( ) {
-            self_.vari = self.dataService.returnLanguage();
-        } );
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self_.loadClauseCodeList();
-        } );
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            self_.saveData();
-        } );
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            self_.cancelData();
-        } );
-        $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self_.domain.recordEdited ) {
-                event.preventDefault();
-                self_.warningMessage = self_.vari[0].SAVE_DATA_WARNING;
-                angular.element('#riMaintenanceClauseCodeWarningModal').modal('show');
-            }
-            // transitionTo() promise will be rejected with
-            // a 'transition prevented' error
-        } );
+        $scope.$on('RI_MAINTENANCE_RECORD_CHANGED', (event, arg) => {
+            this.loadRiMaintenanceClauseCodeList();
+        });
+    }
+
+    createMapSource () {
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.riMaintenanceClauseCodeListData,
+            paginate: false
+        });
     }
 
     loadData () {
@@ -74,7 +65,6 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
             "useDmTemplate":       false
         };
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
-        this.getClauseList();
         this.loadRiMaintenanceClauseCodeList();
         this.riMaintenanceClauseCodeListGridConfig = this.riMaintenanceClauseCodeSetGridConfig( this );
     }
@@ -102,7 +92,7 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(this.riMaintenanceClauseCodeListGridContainer);
 
-            if (this.domain.riMaintenanceClauseCodeListData.length > 0) {
+            if (this.riMaintenanceClauseCodeListData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
@@ -113,7 +103,7 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
                     e.component.selectRowsByIndexes(0);
                     this.riMaintenanceClauseCodeListData = e.component.getSelectedRowsData(0)[0];
                     if (this.riMaintenanceClauseCodeListData) {
-                        this.domain.currentSelectedRI = this.riMaintenanceClauseCodeListData
+                        this.currentSelectedClauseCode = this.riMaintenanceClauseCodeListData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -130,7 +120,7 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
                             $log.info('My filtered datasource', items);
                             this.currentClauseCodeGridResults = items;
                             if (!this.firstLoad) {
-                                this.setRecord(this.currentClauseCodeGridResults[0]);
+                                this.setClauseCode(this.currentClauseCodeGridResults[0]);
                             } else {
                                 this.firstLoad = false;
                             }
@@ -139,15 +129,13 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
             }
         }; 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-            } else {
-                this.setRecord(e.data);
-            }
+            this.setClauseCode(e.data);
+            this.currentClauseCodeIndex = e.rowIndex;
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if(e.selectedRowKeys.length > 0) {
-                e.component.byKey(e.selectedRowKeys[0]).then(keyData => { this.loadComment(keyData); });
+                e.component.byKey(e.selectedRowKeys[0]).then(keyData => {this.loadComment(keyData); });
             } else {
                 $("#clauseCodeNotes").html("");
                 this.clauseCodeAttachmentSettings.attachmentGrp = 0;
@@ -185,36 +173,41 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
     prevRecord() {
         if (this.currentClauseCodeGridResults && this.currentClauseCodeGridResults.length > 1 && this.currentClauseCodeIndex > 0) {
             this.currentClauseCodeIndex--;
-            this.setRecord(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
+            this.setClauseCode(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
         }
     }
 
     nextRecord() {
         if (this.currentClauseCodeGridResults && this.currentClauseCodeGridResults.length > 1 && this.currentClauseCodeIndex < this.currentClauseCodeGridResults.length - 1) {
             this.currentClauseCodeIndex++;
-            this.setRecord(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
+            this.setClauseCode(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
         }
     }
 
     firstRecord() {
         if (this.currentClauseCodeGridResults && this.currentClauseCodeGridResults.length > 1) {
             this.currentClauseCodeIndex = 0;
-            this.setRecord(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
+            this.setClauseCode(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
         }
     }
 
     lastRecord() {
         if (this.currentClauseCodeGridResults && this.currentClauseCodeGridResults.length > 1) {
             this.currentClauseCodeIndex = this.currentClauseCodeGridResults.length - 1;
-            this.setRecord(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
+            this.setClauseCode(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
         }
     }
 
-    setRecord(record) {
+    setClauseCode(record) {
         this.currentSelectedClauseCode = record;
-        this.currentClauseCodeIndex = this.currentClauseCodeGridResults.indexOf(record);
-        this.loadComment(record);
-        this.changeSelectedRow();
+        if(record) {
+            this.loadComment(record);
+            this.changeSelectedRow();
+        } else {
+            $('#clauseCodeNotes').html('');
+            this.clauseCodeAttachmentSettings.attachmentGrp = 0;
+            this.setupAttachBars(this.clauseCodeAttachmentSettings);
+        }
     }
 
     loadComment(keyData) {
@@ -237,49 +230,31 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
     }
 
     loadRiMaintenanceClauseCodeList () {
-        if ( this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.commRefNum ) {
+        if ( this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.commRefNum ) {
             let params = {
-                "commRefNum": this.domain.modifiedRiIdentRec.commRefNum,
-                "businessUnit": this.domain.modifiedRiIdentRec.businessUnit,
+                "commRefNum": this.domain.modifiedRiIdentRec.riRecord.commRefNum,
+                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
             };
             this.listRiMaintenanceClauseCodes( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     angular.element( "#riMaintenanceClauseCodeWarningModal" ).modal( "show" );
                 } else {
+                    this.currentClauseCodeIndex = 0;
                     if ( data.relationList ) {
                         this.riMaintenanceClauseCodeListData = data.relationList;
+                        this.createMapSource();
+                        this.setClauseCode(this.riMaintenanceClauseCodeListData[0]);
                     } else {
                         this.riMaintenanceClauseCodeListData = [];
+                        this.createMapSource();
+                        this.setClauseCode(null);
                     }
                     this.originalClauseCodeData = angular.copy( this.riMaintenanceClauseCodeListData );
                     getGridInstance(this.riMaintenanceClauseCodeListGridContainer).refresh();
                 }
             } );
         }
-    }
-
-    getClauseList() {
-        let userData = this.dataService.getUser().getUserData();
-        let params = {
-            "loginId": userData.loginId,
-            "businessUnit": userData.businessUnit,
-            "masterBusinessUnit": userData.masterBusinessUnit,
-            "rStatus": 'A'
-        }
-        return this.dataService.getPurchasingDetailClauseList(params).then(data => {
-            let message = data.message;
-            if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
-                angular.element('#riMaintenanceClauseCodeWarningModal').modal('show');
-            } else {
-                this.clauseList = data.data;
-            }
-        });
     }
 
     warningModalOkClick() {
@@ -291,15 +266,7 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
     }
 
     listRiMaintenanceClauseCodes(params){
-        return this.dataService.listRiMaintenanceClauseCodes(params).then(result => result.data);
-    }
-
-    saveUpdateRiMaintenanceClauseCode(params){
-        return this.dataService.saveUpdateRiMaintenanceClauseCode(params).then(result => result.data);
-    }
-
-    listClauseCodes(params) {
-        return this.dataService.listClauseCodes(params).then(result => result.data);
+        return this.dataService.listCommodityCodeClauseCodeRelations(params).then(result => result.data);
     }
     
     getRiMaintenanceClauseCodeGridColumns(lang) {
