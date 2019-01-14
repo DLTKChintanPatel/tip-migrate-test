@@ -1,4 +1,4 @@
-// LINT_TAG F8184D718BE543F030183BEFB297A9FED739655B9CB839310180E5F182404EBE
+// LINT_TAG 3CCA544F88F30BDCFB26F57F6CF9D8354DE9C83E201707E95811944242F9B7E8
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -21,11 +21,9 @@ class RiCommodityQueryController extends CommodityToCommonRelation {
 
     query(){
         let params = {
-            description: this.description,
-            commodityCode: this.commodityCode ? this.commodityCode.toUpperCase(): this.commodityCode,
-            businessUnit: this.userData.businessUnit,
-            parentBusinessUnit: this.userData.masterBusinessUnit,
-            allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
+            commDesc: this.description,
+            commRefNum: this.commodityCode ? this.commodityCode.toUpperCase(): this.commodityCode,
+            businessUnit: this.userData.businessUnit
         }
         this.riCommodityQueryService.getCommodityListForCommToCommonRel(params).then(data =>{
             if(data.message){
@@ -34,7 +32,7 @@ class RiCommodityQueryController extends CommodityToCommonRelation {
             }
             else{
                 this.domain.clearCommodityToCommCritDomain();
-                this.domain.setCommodityListForUI(data.commodityCodeList);
+                this.domain.setCommodityListForUI(data.commCodeList);
                 this.$state.go('app.ricommoditytocommonrelation.ricommoditycodelist');
             }
         })

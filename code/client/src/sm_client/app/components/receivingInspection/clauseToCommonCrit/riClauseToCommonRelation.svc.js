@@ -1,16 +1,16 @@
-// LINT_TAG 3119D45F9FDE2326906540C95DD7146B2FB84C4DBEE9B3CF39EC130F8194F98F
+// LINT_TAG B4809347E61BFC09F4772EA6497A69FFE46A6793BDC2A156EE31EC6C3CEFF972
 'use strict';
 
-class CommodityToCommonRelationService {
+class ClauseToCommonRelationService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
 
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new CommodityToCommonRelationService( dataService );
+        return new ClauseToCommonRelationService( dataService );
     }
 }
 
-CommodityToCommonRelationService.factory.$inject = [ 'dataService' ];
-export default CommodityToCommonRelationService;
+ClauseToCommonRelationService.factory.$inject = [ 'dataService' ];
+export default ClauseToCommonRelationService;

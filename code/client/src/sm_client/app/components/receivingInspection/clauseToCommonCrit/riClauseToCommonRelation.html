@@ -1,13 +1,13 @@
 <div>
     <div class="row white-bk" style="margin:0">
         <div class="col-sm-2 col-xs-1">
-            <label>Commodity Code</label>
+            <label>Clause Code</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" id="commodityCode" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commRefNum" readonly>
+            <input type="text" id="clauseCode" class="form-control" ng-model="vm.domain.currentClauseCodeData.commRefNum" readonly>
         </div>
         <div class="col-sm-2">
-            <input type="text" id="commCodeDesc" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commCodeDesc" readonly>
+            <input type="text" id="commCodeDesc" class="form-control" ng-model="vm.domain.currentClauseCodeData.commCodeDesc" readonly>
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -28,7 +28,7 @@
             <li id="query" role="presentation" ui-sref-active="active" style="max-width:14em">
                 <a id="tab_1" ng-attr-title="" class="inner_tab wrap-lablel" ui-sref="app.riclausetocommonrelation.riclauseidlist"
                     aria-controls="" role="tab">
-                        Commodity Code List
+                        Clause Code List
                     </a>
             </li>
             <li id="comodityCodeList" role="presentation" ui-sref-active="active" style="max-width:15em">

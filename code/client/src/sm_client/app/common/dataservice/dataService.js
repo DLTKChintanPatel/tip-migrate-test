@@ -1,4 +1,4 @@
-// LINT_TAG A050EA4531AE348CF9ED268100560E48D577130C8282B3A37315EF922841212D
+// LINT_TAG 503C3D23C541CCE73291E7E6DA01992C61EB6E1599C62948DB66C3EDC7F172C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5678,7 +5678,7 @@ class DataService {
         return this.doPut('cm/updateSaveInspectionLevel', params);
     }
 
-	getIpDefaultCriteria(params) {
+    getIpDefaultCriteria(params) {
         return this.doPut('ip/getDefaultCriteria', params);
     }
 
@@ -5728,6 +5728,30 @@ class DataService {
 
     saveOrUpdateManufacturerSite(params) {
         return this.doPut('cm/updateSaveManufacturerSite', params);
+    }
+
+    getRiClauseToCommonCritRelList(params) {
+        return this.doPut('ri/getRiClauseToCommonCritRelList', params);
+    }
+
+    riClauseToCommonCritSaveOrUpdate(params) {
+        return this.doPut('ri/riClauseToCommonCritSaveOrUpdate', params);
+    }
+
+    getRiPartGrpToCommonCritRelList(params) {
+        return this.doPut('ri/getRiPartGrpToCommonCritRelList', params);
+    }
+
+    riPartGrpToCommonCritSaveOrUpdate(params) {
+        return this.doPut('ri/riPartGrpToCommonCritSaveOrUpdate', params);
+    }
+
+    getRiCommodityToCommonCritRelList(params) {
+        return this.doPut('ri/getRiCommodityToCommonCritRelList', params);
+    }
+
+    riCommodityToCommonCritSaveOrUpdate(params) {
+        return this.doPut('ri/riCommodityToCommonCritSaveOrUpdate', params);
     }
 
     static factory($q, $http, restService) {
