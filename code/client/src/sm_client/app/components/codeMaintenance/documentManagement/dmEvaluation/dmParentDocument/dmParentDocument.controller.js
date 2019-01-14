@@ -127,7 +127,6 @@ class DmParentDocumentController extends DocumentManagementController {
     }
 
     setDocumentAsPerDmSetUp() {
-        this.domain.documentBean.dateCheckedout = this.dateToFrmtDate(this.todayDate);
         this.domain.documentBean.dateModified = this.dateToFrmtDate(this.todayDate);
         if (this.domain.documentBean.dateCheckedout) {
 
