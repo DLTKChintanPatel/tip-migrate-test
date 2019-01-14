@@ -64,10 +64,11 @@ public class KeywordDAO extends BaseDAO{
     
     
     
-    public GKeyword dmGKeywordCheck(String gKeyword) {
+    public GKeyword dmGKeywordCheck(String gKeyword,String BusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GKeyword.class);
         cr.add(Restrictions.eq("keyword", gKeyword));
+        cr.add(Restrictions.eq("businessUnit", BusinessUnit));
         
         GKeyword gKeywordRecord = (GKeyword) cr.uniqueResult();
         if (isNull(gKeywordRecord)) {
