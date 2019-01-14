@@ -1,4 +1,4 @@
-// LINT_TAG 52B7E46048A7817A03B8293B16BF8F42BAD5F523664D489306C9D47E30BDCCF7
+// LINT_TAG 298DD5DA09F704BE081C1CA7BA37BDEB32A2672BA5406823B0B81F3AFA804E6A
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -490,7 +490,7 @@ class dmReleaseController extends documentManagementController {
                 "codePropertyName":  "processCode",
                 "descriptionPropertyName":  "processDesc",
                 //"inputBindValue":    "processCodeDescription",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "loadDefectCodeBasedOnProc",
                 "drawRedBorder":     false
             },
             {
@@ -640,6 +640,9 @@ class dmReleaseController extends documentManagementController {
                             angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                         } else {
                             this.ncData.ncDefectCodes = data.defectCodeList;
+                            if (this.ncLineItem) {
+                                this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                            }
                             this.dataModified();
                         }
                     } );
@@ -664,8 +667,14 @@ class dmReleaseController extends documentManagementController {
                             angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                         } else {
                             this.ncData.ncDefectCodes = data.defectCodeList;
+                            if (this.ncLineItem) {
+                                this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                            }
+                            this.dataModified();
                         }
                     } );
+            } else {
+                this.dataModified();
             }
         }
     }
@@ -740,8 +749,7 @@ class dmReleaseController extends documentManagementController {
     }
 
     changeDefectCodeDescription () {
-        this.updateDefectCodeDescription();
-
+        
         if ( this.ncType.ncShowDefDesc == 'T' && this.ncLineItem.defectCodeDescription ) {
             this.ncLineItem.ncDesc = ( this.ncLineItem.ncDesc || '' ) + '\n' + ( this.ncLineItem.defectCodeDescription || '' );
             this.ncLineItem.isTextRevised = 'T';
