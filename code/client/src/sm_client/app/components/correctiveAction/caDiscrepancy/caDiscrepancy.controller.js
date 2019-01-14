@@ -239,9 +239,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     defaultUiFields () {
-        this.adminDrawerView = [
-
-        ];
+        this.adminDrawerView = [];
         this.generalView = [
             {
                 "id":             "caLetter",
