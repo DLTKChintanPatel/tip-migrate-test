@@ -1,4 +1,4 @@
-// LINT_TAG E580FF5D2BB2988D109E5EAAD8D87C087DA5172746316E7B996D01D32695E3E8
+// LINT_TAG 3DC397CD48D963B4E35AAFADCA0E7BDB8EB35A40CA2D561BB61AA08219113AC8
 'use strict';
 import $log from 'hlog';
 import SampleMethodController from '../sampleMethod.controller'
@@ -19,7 +19,7 @@ class SampleMethodFormViewController extends SampleMethodController {
             businessUnit: this.userData.businessUnit,
             samplForRiTrace: false,
             samplForIpTrace: false,
-            tipDefault: false,
+            tipDefault: 'F',
         };
 
         if (this.domain.newRecord) {
@@ -93,7 +93,8 @@ class SampleMethodFormViewController extends SampleMethodController {
                 samplForRiTrace: this.record.samplForRiTrace ? 'T' : 'F',
                 samplForIpTrace: this.record.samplForIpTrace ? 'T' : 'F',
             },
-            isNew: this.domain.newRecord
+            isNew: this.domain.newRecord,
+            businessUnit: this.userData.businessUnit
         };
 
         this.sampleMethodService.saveOrUpdateRecord(params).then(data => {
@@ -101,7 +102,8 @@ class SampleMethodFormViewController extends SampleMethodController {
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
                 angular.element('#warningSampleMethodForm').modal('show');
-            } else if (data.sampleMethodRecord) {
+            } else if (data.sampleMethod) {
+                data.sampleMethodRecord = data.sampleMethod;
                 data.sampleMethodRecord.samplForRiTrace = data.sampleMethodRecord.samplForRiTrace == 'T' ? true : false;
                 data.sampleMethodRecord.samplForIpTrace = data.sampleMethodRecord.samplForIpTrace == 'T' ? true : false;
                 if (!params.isNew) {
@@ -118,6 +120,7 @@ class SampleMethodFormViewController extends SampleMethodController {
                 } else {
                     this.record = data.sampleMethodRecord;
                     this.domain.originalGridData.push(this.record);
+                    this.domain.currentSampleMethodGridResults.push(this.record);
                     this.domain.currentRecordIndex = this.domain.currentSampleMethodGridResults.length - 1;
                     this.domain.currentSelectedRecord = this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex];
                 }

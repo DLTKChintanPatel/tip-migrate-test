@@ -1,4 +1,4 @@
-// LINT_TAG ED51D91E34F6564DDB3FF515BD8B4D7B748B0FAC8808DEEF3F2A04221001BAAC
+// LINT_TAG 21C1D421E40B2E656421E678E541EB47F40CAEAD0F625C7C94697E4E9CCD33AE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1892,7 +1892,6 @@ class ncDiscrepancyController extends NonconformanceController {
         this.enableDisableTaskPlanButton();
         this.populateCodes();
         this.loadDefectCodeBasedOnDefLocation();
-        this.updateProcessCodeDescription();
         this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
         let promise1 = this.loadMemosForLine( this.scope.currentNumber );

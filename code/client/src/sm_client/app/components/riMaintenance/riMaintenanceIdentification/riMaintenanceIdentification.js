@@ -1,10 +1,11 @@
-// LINT_TAG 1845812679033EF98D5BAAEB809854CAF638289336C17BAFD680732C6CEC3B3D
+// LINT_TAG 594509F85C883271C50A6CAE63F7306306B46388AE4B213BF04A9FF183C6621D
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import riMaintenanceIdentificationComponent from './riMaintenanceIdentification.component';
 import riMaintenanceIdentificationService from './riMaintenanceIdentification.svc';
+import partNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import partCriticalityFindForm from '../../common/partCriticalityFindForm/partCriticalityFindForm';
 import projectFindForm from '../../common/projectFindForm/projectFindForm';
 import contractFindForm from '../../common/contractFindForm/contractFindForm';
@@ -17,6 +18,7 @@ import tipqauicomponent from '../../common/tipqaui/tipqaUi';
 
 let riMaintenanceIdentification = angular.module('riMaintenanceIdentification', [
     'ui.router','dx','ngSanitize','app.common', 'grid',
+    partNumberFindForm.name,
     partCriticalityFindForm.name,
     projectFindForm.name,
     contractFindForm.name,

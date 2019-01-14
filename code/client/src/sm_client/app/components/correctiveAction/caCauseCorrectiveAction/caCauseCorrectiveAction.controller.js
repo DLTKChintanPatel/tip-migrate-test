@@ -1,4 +1,4 @@
-// LINT_TAG 17C006F0C5A5B137674110B55C81339384A118C8447477D58701D19148D854D3
+// LINT_TAG 8D69E2ED0138F3E7AA14B797B6D35004A80CE80EA150D77D5018D1C0FE359CF2
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -494,6 +494,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "subtierSupplierList",
                 "bindValue":         "subtierSupplier",
+                "codePropertyName":  "causeCode",
+                "descriptionPropertyName":  "causeLongDesc",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -644,6 +646,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isReadOnly":        true,
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "humanFactorCategoryList",
+                "codePropertyName":  "causeCode",
+                "descriptionPropertyName":  "causeLongDesc",
                 "bindValue":         "humanFactorCategory",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       true,
@@ -800,30 +804,25 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         var i = 0;
 
         if ( this.caData.caCauseCodes ) {
-            for ( i = 0; i < this.caData.caCauseCodes.length; i++ ) {
-                this.caLineItem.causeCodeList.push( this.caData.caCauseCodes[i].causeCode );
-            }
+            this.caLineItem.causeCodeList = this.caData.caCauseCodes ;
         }
         this.caLineItem.correctCodeList = [];
         if ( this.caData.caCode ) {
-            for ( i = 0; i < this.caData.caCode.length; i++ ) {
-                this.caLineItem.correctCodeList.push( this.caData.caCode[i].correctCode );
-            }
+             
+          this.caLineItem.correctCodeList= this.caData.caCode; 
         }
         this.caLineItem.subtierSupplierList = [];
         if ( this.caData.subtierSuppliers ) {
             this.caLineItem.subtierSupplierList.push( "" );
-            for ( i = 0; i < this.caData.subtierSuppliers.length; i++ ) {
-                this.caLineItem.subtierSupplierList.push( this.caData.subtierSuppliers[i] );
-            }
+            
+            this.caLineItem.subtierSupplierList =  this.caData.subtierSuppliers;
         }
 
         this.caLineItem.humanFactorCategoryList = [];
         if ( this.caLineItem.humanFactorContribution ) {
             this.caLineItem.humanFactorCategoryList.push( "" );
-            for ( i = 0; i < this.caData.caHumanFactorCategoryList.length; i++ ) {
-                this.caLineItem.humanFactorCategoryList.push( this.caData.caHumanFactorCategoryList[i].humanFactorCategory );
-            }
+            
+            this.caLineItem.humanFactorCategoryList =  this.caLineItem.humanFactorContribution;
         }
     }
 
@@ -932,7 +931,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.activateTaskPlanning();
         this.formatDate();
         this.populateCodes();
-        this.updateCauseCodeDescription( true );
         this.updateCorrectCodeDescription( true );
         this.causeAttachSettings.attachmentGrp = this.caLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpCa;
@@ -1087,31 +1085,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.enableDisableFields();
     }
 
-    updateCauseCodeDescription ( ignoreUpdate ) {
-        if ( this.caData.caCauseCodes ) {
-            for ( var i = 0; i < this.caData.caCauseCodes.length; i++ ) {
-                if ( this.caLineItem.causeCode == this.caData.caCauseCodes[i].causeCode ) {
-                    this.caLineItem.causeCodeDescription = this.caData.caCauseCodes[i].causeLongDesc;
-                    if ( !ignoreUpdate ) {
-                        this.dataModified();
-                    }
-                }
-            }
-        }
-    }
+   
 
-    updateCorrectCodeDescription ( ignoreUpdate ) {
-        if ( this.caData.caCode ) {
-            for ( var i = 0; i < this.caData.caCode.length; i++ ) {
-                if ( this.caLineItem.correctCode == this.caData.caCode[i].correctCode ) {
-                    this.caLineItem.correctCodeDescription = this.caData.caCode[i].correctLongDesc;
-                    if ( !ignoreUpdate ) {
-                        this.dataModified();
-                    }
-                }
-            }
-        }
-    }
+  
 
     resetMemoTextFlags () {
         console.log( "resetMemoTextFlags" );
@@ -1594,7 +1570,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         } else {
             this.standardTextModalValue = '';
         }
-
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }

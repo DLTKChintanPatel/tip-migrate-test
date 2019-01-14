@@ -1,4 +1,4 @@
-// LINT_TAG 10A7ECC39A702F39C3D0DA312710FA3FAF9F9FA9E364396FAC2FA90BA230412A
+// LINT_TAG 520DC4AA27D74FE0CA586C1AC7649BCBE8E5908AF15519C28671BDE51B853940
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller'
@@ -130,7 +130,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
 
     saveChanges() {
         let Promises = [];
-        if (this.domain.isIdentificationTabEdited) {
+        if (this.domain.isIdentificationTabEdited || this.domain.isDateDetailTabEdited) {
             let params = angular.copy(this.domain.modifiedRiIdentRec);
             if(!params.riRecord.riComment) {
                 this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -149,7 +149,12 @@ class RiMaintenanceStateController extends RiMaintenanceController {
             delete params.riRecord.riComment;
             this.domain.suffixFocusId = '';
             this.saveFunction = this.saveChanges;
-            params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
+            // params.riRecord.dateRec = this.dateToFrmtDate(new Date(params.riRecord.dateRec));
+            // params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
+            // params.riRecord.dateCompleted = this.dateToFrmtDate(new Date(params.riRecord.dateCompleted));
+            // params.riRecord.dueDate = this.dateToFrmtDate(new Date(params.riRecord.dueDate));
+            // params.riRecord.srcDateInserted = this.dateToFrmtDate(new Date(params.riRecord.srcDateInserted));
+            // params.riRecord.dateSourceInspDue = this.dateToFrmtDate(new Date(params.riRecord.dateSourceInspDue));
             let promise;
             if(params.riRecord.risn) {
                 promise = this.riMaintenanceService.updateRiIdentificationRecord(params).then(data => {

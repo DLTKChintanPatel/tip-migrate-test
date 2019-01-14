@@ -1,4 +1,4 @@
-// LINT_TAG 1FC1771B98543230CB3502DC8A2F64EC530E316EAEE80877C7CDFC6A95981FF6
+// LINT_TAG DD2E02E2127860601EFB1F29FC8ABF3CF34A09CFA0DD97E6CDCF83A88AA4100F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -720,42 +720,17 @@ class ncDispositionController extends NonconformanceController {
         this.loadUILayout();
     }
 
-    updateDispCodeDescription () {
-        if ( this.ncData.ncPreDispCodes ) {
-            for ( let i = 0; i < this.ncData.ncPreDispCodes.length; i++ ) {
-                if ( this.ncLineItem.disposition == this.ncData.ncPreDispCodes[i].disCode ) {
-                    this.ncLineItem.dispCodeDescription = this.ncData.ncPreDispCodes[i].disLongDesc;
-                }
-            }
-            this.dataModified();
-        }
-    }
-
-    updateCauseCodeDescription () {
-        if ( this.ncData.ncCauseCodes ) {
-            for ( let i = 0; i < this.ncData.ncCauseCodes.length; i++ ) {
-                if ( this.ncLineItem.causeCode == this.ncData.ncCauseCodes[i].causeCode ) {
-                    this.ncLineItem.causeCodeDescription = this.ncData.ncCauseCodes[i].causeLongDesc;
-                }
-            }
-            this.dataModified();
-        }
-    }
 
     populateCodes () {
         if ( !super.objectIsEmpty( this.ncLineItem ) ) {
             this.ncLineItem.ncCauseCodes = [];
             if ( this.ncData.ncCauseCodes ) {
-                for ( let i = 0; i < this.ncData.ncCauseCodes.length; i++ ) {
-                    this.ncLineItem.ncCauseCodes.push( this.ncData.ncCauseCodes[i].causeCode );
-                }
+                this.ncLineItem.ncCauseCodes  = this.ncData.ncCauseCodes;
             }
 
             this.ncLineItem.dispositions = [];
-            if ( this.ncData.ncPreDispCodes ) {
-                for ( let i = 0; i < this.ncData.ncPreDispCodes.length; i++ ) {
-                    this.ncLineItem.dispositions.push( this.ncData.ncPreDispCodes[i].disCode );
-                }
+            if ( this.ncData.ncPreDispCodes ) { 
+                this.ncLineItem.dispositions = this.ncData.ncPreDispCodes;
             }
         }
     }

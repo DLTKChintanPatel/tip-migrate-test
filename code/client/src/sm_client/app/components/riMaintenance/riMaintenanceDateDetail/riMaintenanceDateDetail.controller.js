@@ -1,4 +1,4 @@
-// LINT_TAG 990438C4CE748D27091685B170A628FF7FA30DE7A4578BB10A0E6E8179B92E70
+// LINT_TAG 12D977A32B1949700BA731D70DB2C8021D9E4BCE08E3BBF0ECE8C48BCFFF6976
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -83,6 +83,9 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
             this.initializeUILayout();
         });
+        $scope.$on('SAVE_CHANGES_SUCCESSFUL', () => {
+            this.initializeUILayout();
+        });
         this.initializeUILayout();
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isDateDetailTabEdited == false) {
             this.initializeRiDateDetailFields();
@@ -91,28 +94,14 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("RIDateDetailParentId", displayAdminPane);
 
-        if(stateParams.focusId) {
-            setTimeout(() => { $(`#${stateParams.focusId}`).focus(); }, 500);
+        if($stateParams.focusId) {
+            setTimeout(() => { $(`#${$stateParams.focusId}`).focus(); }, 500);
         }
     }
 
     initializeRiDateDetailFields() {
-        let params = {};
-        params.risn = this.domain.currentSelectedRI.risn;
-        params.businessUnit = this.userData.businessUnit;
-        this.riMaintenanceDateDetailService.getRIIdent(params).then(data => {
-            $log.info("getRIIdent results: ", data);
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element('#warningMessRiIdent').modal('show');
-            } else {
-                data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
-                this.domain.riIdentRec = data;
-                this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
-                this.initializeUILayout();
-            }
-        });
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus == 'W';
+        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI);
+        this.initializeUILayout();
     }
 
     initializeUILayout() {
@@ -131,11 +120,9 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     }
 
     enableDisableFields() {
-        this.lookUpUIElementById.dateSourceInspDue.isReadOnly = this.domain.modifiedRiIdentRec.riRecord.inspOrigin !== 'S';
     }
 
     loadUILayout() {
-        this.siteCodeList = this.domain.modifiedRiIdentRec.riRecord? this.getSiteCode(this.domain.modifiedRiIdentRec.riRecord.supplier): [];
         let self = this;
         this.getDefaultUIConfig();
         if (self.isFromRiUIConfig && self.riParametersDomain.datedetailUILayoutChanged) {
@@ -278,6 +265,11 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         return gridConfig;
     }
 
+    valueChanged() {
+        this.domain.isDateDetailTabEdited = true;
+        super.valueChanged();
+    }
+
     getDefaultUIConfig() {
         this.RIDrawerView = [];
         this.criticalView = [
@@ -286,7 +278,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "elementType": "date",
                 "displayLabelID": "DATE_RECEIVED",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": true,
                 "drawRedBorder": true,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -304,7 +296,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "elementType": "date",
                 "displayLabelID": "DATE_INSPECTION_STARTED",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -322,7 +314,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "elementType": "date",
                 "displayLabelID": "DATE_MRP_NEEDED",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": true,
                 "drawRedBorder": true,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -340,7 +332,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "elementType": "date",
                 "displayLabelID": "DATE_INSPECTION_COMPLETED",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -358,25 +350,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "elementType": "date",
                 "displayLabelID": "DATE_SOURCE_INSERTED",
                 "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "srcDateInserted",
-                "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false,
-                "isDrilldown": true,
-            },
-            {
-                "id": "srcDateInserted",
-                "elementType": "date",
-                "displayLabelID": "DATE_SOURCE_INSERTED",
-                "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -394,7 +368,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "elementType": "date",
                 "displayLabelID": "DATE_SOURCE_INSPECTION_DUE",
                 "isVisible": true,
-                "isReadOnly": false,
+                "isReadOnly": this.domain.isFieldsReadOnly || (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspOrigin !== 'S'),
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
