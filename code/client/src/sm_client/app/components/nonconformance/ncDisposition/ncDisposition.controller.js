@@ -1,4 +1,4 @@
-// LINT_TAG DD2E02E2127860601EFB1F29FC8ABF3CF34A09CFA0DD97E6CDCF83A88AA4100F
+// LINT_TAG FC3F58BF8CB9BBA357BFE8C1841882BB0D439BEDCD9EC67AE12D2A437884F4A4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -579,9 +579,8 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "dispositions",
                 "bindValue":         "disposition",
-               // "inputBindValue":    "dispCodeDescription",
-               "codePropertyName":  "disCode",
-               "descriptionPropertyName":  "disLongDesc",
+                "codePropertyName":  "disCode",
+                "descriptionPropertyName":  "disLongDesc",
                 "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
@@ -595,12 +594,9 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "dropdownselection": "ncCauseCodes",
                 "bindValue":         "causeCode",
-                //"inputBindValue":    "causeCodeDescription",
-             
-               "codePropertyName":  "causeCode",
-               "descriptionPropertyName":  "causeLongDesc",
+                "codePropertyName":  "causeCode",
+                "descriptionPropertyName":  "causeLongDesc",
                 "ngChangeEventName": "dataModified",
-                
                 "drawRedBorder":     false
             },
             {
@@ -1847,8 +1843,6 @@ class ncDispositionController extends NonconformanceController {
         this.enableDisableTaskPlanButton();
         // this.formatDate();
         this.populateCodes();
-        this.updateDispCodeDescription();
-        this.updateCauseCodeDescription();
         this.dispositionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
         let promise1 = this.loadMemosForLine( this.scope.currentNumber );
