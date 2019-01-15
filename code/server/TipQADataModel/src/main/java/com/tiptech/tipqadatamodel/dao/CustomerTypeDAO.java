@@ -1,4 +1,4 @@
-// LINT_TAG 520FD3D4E38FC19466D972496E14FB32522DE18A0293D503BFCE1F29C7BB122A
+// LINT_TAG 616251954CBBBB76EC6A266B0C97B73B656756578113712EB502003987019390
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,13 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -19,7 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "CustomerTypeDAO")
 @Transactional
-public class CustomerTypeDAO {
+public class CustomerTypeDAO extends BaseDAO{
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -33,5 +39,54 @@ public class CustomerTypeDAO {
         
         List<ChCustomerType> customerTypeList = cr.list();
         return customerTypeList;     
+    }
+    
+    public ChCustomerType getCustomerType(String customerType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChCustomerType> criteria = builder.createQuery(ChCustomerType.class);
+        Root<ChCustomerType> root = criteria.from(ChCustomerType.class);
+        criteria.select(root).where(
+            builder.equal(root.get("customerType"), customerType),
+            builder.in(root.get("businessUnit")).value(businessUnitList)
+        );
+        ChCustomerType chCustomerType = session.createQuery(criteria).uniqueResult();
+        return chCustomerType;
+    }
+    
+    public List<ChCustomerType> getCustomerTypeList(String customerType, String customerTypeDesc, String rStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChCustomerType> criteria = builder.createQuery(ChCustomerType.class);
+        Root<ChCustomerType> root = criteria.from(ChCustomerType.class);
+        
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            predicates.add(builder.equal(root.get("RStatus"), rStatus));
+        }else{
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
+        }
+        
+        if(!StringHelper.isNullorEmpty(customerType)){
+            if(customerType.contains("%") || customerType.contains("_")){
+                predicates.add(builder.like(root.get("customerType"), customerType));
+            }else{
+                predicates.add(builder.equal(root.get("customerType"), customerType));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(customerTypeDesc)){
+            if(customerTypeDesc.contains("%") || customerTypeDesc.contains("_")){
+                predicates.add(builder.like(root.get("customerTypeDesc"), customerTypeDesc));
+            }else{
+                predicates.add(builder.equal(root.get("customerTypeDesc"), customerTypeDesc));
+            }
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<ChCustomerType> chCustomerTypeList = session.createQuery(criteria).getResultList();
+        return chCustomerTypeList;
     }
 }

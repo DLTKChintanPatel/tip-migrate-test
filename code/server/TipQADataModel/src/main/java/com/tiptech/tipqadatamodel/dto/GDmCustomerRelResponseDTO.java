@@ -1,3 +1,4 @@
+// LINT_TAG E5F67FA52837D7983D29D3A7F590040A693735B836B887FCF224989681A8A318
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,6 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -19,6 +24,8 @@ public class GDmCustomerRelResponseDTO {
     private BigDecimal siteId;
     private String businessUnit;
     private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String customerNumber;
     private String customerName;

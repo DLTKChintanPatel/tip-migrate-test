@@ -1,10 +1,16 @@
-// LINT_TAG 223F820DBFA5CE412CD5894443CD0FF16060C63B65AC52C21ECDBF174154F9C1
+// LINT_TAG 9823C86E10E5CF3CC8D2D63887A2297CA548CFFC3CE2A11ECA693A172C8FAFBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 
 /**
  *
@@ -20,6 +26,26 @@ public class RiCommodityToCommonDTO {
     private String critDesc;
     private String appliesToCertify;
     private boolean isDeleting;
+    private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateRevised;
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 
     public String getAppliesToCertify() {
         return appliesToCertify;

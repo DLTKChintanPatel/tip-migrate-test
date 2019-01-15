@@ -1,4 +1,4 @@
-// LINT_TAG E0F7552B0367B37B6A0C32CE1D61D564F87F8DE8ACFF60203E2B5E0AC5D3CDC1
+// LINT_TAG 43183D25DDD9FF3BD0D0E077978A3D7DE3A92EA3EAC005EAB5368C38CA1FDDB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +26,7 @@ public final class StringHelper {
     public static String IncRevLetter(String aLetter) {
         String tempLetter;
         
-        if ("".equals(aLetter)) {
+        if (isNullorEmpty(aLetter)) {
             tempLetter = "A";
         } else {
             tempLetter = aLetter.toUpperCase();

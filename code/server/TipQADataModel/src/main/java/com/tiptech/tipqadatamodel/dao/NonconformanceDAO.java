@@ -1,4 +1,4 @@
-// LINT_TAG C1BC687458A6F593DD4B14CC12C8D7F5DBA82347364FD2AEDEED3FC57D11BA8B
+// LINT_TAG 6EF056F1BB8767CC51BBEC7D4865E1A7425DD9650B26EA180EC5D2AD3AD483AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2071,8 +2071,14 @@ public class NonconformanceDAO extends BaseDAO {
             Nonconform nonconform = getNonconformance(ncsn, businessUnit);
             BigDecimal newCount = nonconform.getNcLotQty().add(transQty);
             nonconform.setNcLotQty(newCount);
-            newCount = nonconform.getNcQtyInsp().add(transQty);
-            nonconform.setNcQtyInsp(newCount);
+            /**
+             * 01/04/2019 : The following logic seems to be wrong based on discussion with predrag.
+             * We are adding the serial master quantity to quantity inspected and this is what predrag 
+             * feels as wrong since the inspected quantity value can be different.
+             * Also, there is a NPE because the NCQtyInsp is NULL and we are adding a transqty to it.
+             */
+            //newCount = nonconform.getNcQtyInsp().add(transQty);
+            //nonconform.setNcQtyInsp(newCount);
             newCount = nonconform.getNcQtyNc().add(transQty);
             nonconform.setNcQtyNc(newCount);
             session.update(nonconform);

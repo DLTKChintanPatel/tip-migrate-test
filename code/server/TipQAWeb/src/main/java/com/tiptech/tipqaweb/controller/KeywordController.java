@@ -1,4 +1,4 @@
-// LINT_TAG F9652E0B76BB11B56A005D05282FFD8C9DA823B05C0481ECE4CA5870607D5C47
+// LINT_TAG 3F07B8D5FDE8CFB5FED1D5D7D05DB9DC2AD8EBADA188D820644EBD7AD0CF2FBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,7 +59,7 @@ public class KeywordController {
         ResultDTO response = new ResultDTO();
         try {
                 if (req.getGkeywordPk()== 0) {
-                    if (keywordDAO.dmGKeywordCheck(req.getKeyword())!=null) {
+                    if (keywordDAO.dmGKeywordCheck(req.getKeyword(),req.getBusinessUnit())!=null) {
                             response.setMessage("DUPLICATE");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
                     }else {

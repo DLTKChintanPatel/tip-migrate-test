@@ -1,3 +1,4 @@
+// LINT_TAG 5E5324D292CB789C77B05668A7AB6C547FD17EA24DBE7DE0AFEF0423981BA878
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -19,9 +23,11 @@ public class GtMasterPropertyRecordRequestDTO extends BaseDTO {
     private String businessUnit;
     private String owningContract;
     private String contractAuthDoc;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date contractAuthDate;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date contractPostDate;
     private String owningOrganization;
     private String owningDepartment;
@@ -32,12 +38,15 @@ public class GtMasterPropertyRecordRequestDTO extends BaseDTO {
     private String loantype;
     private String industrialSecClass;
     private String custodian;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invDate;
     private String invRefDoc;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invRefDocDate;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invPostDate;
     private Long toolQuantity;
     private BigDecimal cost;
@@ -381,5 +390,4 @@ public class GtMasterPropertyRecordRequestDTO extends BaseDTO {
         this.fedSupplyClass = fedSupplyClass;
     }
 
-    
 }

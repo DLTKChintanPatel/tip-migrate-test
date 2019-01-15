@@ -1,4 +1,4 @@
-// LINT_TAG 487A48A5B4A09776CD162EB90A7852ED981D56A0FA964BB413A9FEA507A6BF1D
+// LINT_TAG 422F0D8E24D105431A834646D42F804DC007DD45D82CF36769544070E49206F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,10 +15,12 @@ import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
 import com.tiptech.tipqadatamodel.domain.ChComplaint;
 import com.tiptech.tipqadatamodel.domain.ChComplaintAudit;
+import com.tiptech.tipqadatamodel.domain.ChComplaintStd;
 import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChEvaluationAudit;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductAudit;
+import com.tiptech.tipqadatamodel.domain.ChProductStd;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
@@ -99,6 +101,20 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return chProducts;
     }
 
+        
+    public List<ChProductStd> getChProductsStandard(long chsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChProductStd> criteria = builder.createQuery(ChProductStd.class);
+        Root<ChProductStd> root = criteria.from(ChProductStd.class);
+        criteria.select(root).where(
+                builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit)
+        );
+        List<ChProductStd> chProductsStd = session.createQuery(criteria).getResultList();
+        return chProductsStd;
+    }
+    
     public List<ChComplaint> getChComplaints(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -112,6 +128,20 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return chComplaints;
     }
 
+    public List<ChComplaintStd> getChComplaintsStd(long chsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChComplaintStd> criteria = builder.createQuery(ChComplaintStd.class);
+        Root<ChComplaintStd> root = criteria.from(ChComplaintStd.class);
+        criteria.select(root).where(
+                builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit)
+        );
+        List<ChComplaintStd> chComplaints = session.createQuery(criteria).getResultList();
+        return chComplaints;
+    }
+    
+    
     public List<ChEvaluation> getChEvaluations(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();

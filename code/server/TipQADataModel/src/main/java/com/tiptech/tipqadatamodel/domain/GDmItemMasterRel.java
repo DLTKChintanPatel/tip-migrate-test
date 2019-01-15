@@ -1,8 +1,13 @@
-// LINT_TAG 59C614733B54C685F59B6960B0A9ADB2E183A77A528A245BDACCA546D5457535
+// LINT_TAG 2AB2CFD4EBC44C6140FBC7062A5EFDC4819CEBD7EFAB7D9D1B5A2D5B140B0651
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -10,12 +15,14 @@ import java.util.Date;
  */
 public class GDmItemMasterRel  extends DomainBase {
 
-
+     @JsonProperty("GDmItemMasterRelPk") 
      private long GDmItemMasterRelPk;
      private long dmsn;
      private String partNumber;
      private String businessUnit;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String dmsnBusinessUnit;
 

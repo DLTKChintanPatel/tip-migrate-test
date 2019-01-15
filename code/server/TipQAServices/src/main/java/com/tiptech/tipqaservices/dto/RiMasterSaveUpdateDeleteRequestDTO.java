@@ -1,4 +1,4 @@
-// LINT_TAG 29B632FFBF4B14D84B165519CB1F0D20AE0F6FF16EF8C4AC4106C95280040646
+// LINT_TAG BD7477DE1908584BEFE37B4DE40B9FDBA858AF243FD4BD35B628F3D9D71F447
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,10 @@ public class RiMasterSaveUpdateDeleteRequestDTO extends BaseDTO{
     private boolean isUpdating;
     private boolean isDeleting;
     private boolean isReactivating;
+    private boolean manufacturerDisabled;
+    private boolean partFamilyDisabled;
+    private boolean supplierSiteCodeDisabled;
+    private boolean partNumberDisabled;
 
     public RiMaster getRiMaster() {
         return riMaster;
@@ -63,10 +67,38 @@ public class RiMasterSaveUpdateDeleteRequestDTO extends BaseDTO{
 
     public boolean isIsReactivating() {
         return isReactivating;
+    }  
+
+    public boolean isManufacturerDisabled() {
+        return manufacturerDisabled;
     }
 
-    public void setIsReactivating(boolean isReactivating) {
-        this.isReactivating = isReactivating;
+    public void setManufacturerDisabled(boolean manufacturerDisabled) {
+        this.manufacturerDisabled = manufacturerDisabled;
+    }
+
+    public boolean isPartFamilyDisabled() {
+        return partFamilyDisabled;
+    }
+
+    public void setPartFamilyDisabled(boolean partFamilyDisabled) {
+        this.partFamilyDisabled = partFamilyDisabled;
+    }
+
+    public boolean isSupplierSiteCodeDisabled() {
+        return supplierSiteCodeDisabled;
+    }
+
+    public void setSupplierSiteCodeDisabled(boolean supplierSiteCodeDisabled) {
+        this.supplierSiteCodeDisabled = supplierSiteCodeDisabled;
+    }
+
+    public boolean isPartNumberDisabled() {
+        return partNumberDisabled;
+    }
+
+    public void setPartNumberDisabled(boolean partNumberDisabled) {
+        this.partNumberDisabled = partNumberDisabled;
     }
     
     

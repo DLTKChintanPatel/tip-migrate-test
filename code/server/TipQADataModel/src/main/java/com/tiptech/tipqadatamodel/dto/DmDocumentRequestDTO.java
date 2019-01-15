@@ -1,11 +1,10 @@
+// LINT_TAG A59CC7B0476E7BDD7505A22CDAA93A0A9C219462F0E5C37BE6B8B0EFE2D69434
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
-
-import static java.util.Objects.isNull;
 
 /**
  *
@@ -16,6 +15,7 @@ public class DmDocumentRequestDTO {
      private String siteCode;
      private String businessUnit;
      private Long dmsn;
+     private String dmStatus; // This is used for dm processToNextStatus
 
     public long getDmsn() {
         return dmsn;
@@ -50,6 +50,14 @@ public class DmDocumentRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getDmStatus() {
+        return dmStatus;
+    }
+
+    public void setDmStatus(String dmStatus) {
+        this.dmStatus = dmStatus;
     }
      
     public boolean validate() throws Exception {

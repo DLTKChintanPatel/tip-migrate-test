@@ -1,4 +1,4 @@
-// LINT_TAG 746C160073B5277BBF6E91F36D607731670762631869CCB1377A5DBE8FAC31F
+// LINT_TAG 20F2F618C4F773C996C58740C8715371931FCC42B54B67AFF1FF22FA9153DE67
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -63,6 +63,7 @@ public class RiMaster  extends DomainBase {
     //Non Db fields
      protected Boolean isFirstReceiptModified;
      protected Boolean isSkipLotModified;
+     protected Boolean isSamplingModified;
 
     public RiMaster() {
         super();
@@ -305,6 +306,16 @@ public class RiMaster  extends DomainBase {
     public void setIsSkipLotModified(Boolean isSkipLotModified) {
         this.isSkipLotModified = isSkipLotModified;
     }
+
+    public Boolean getIsSamplingModified() {
+        return isSamplingModified;
+    }
+
+    public void setIsSamplingModified(Boolean isSamplingModified) {
+        this.isSamplingModified = isSamplingModified;
+    }
+    
+    
 
 }
 

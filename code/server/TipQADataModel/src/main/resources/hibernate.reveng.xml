@@ -848,4 +848,5 @@
   <table-filter match-name="G_SEC_TO_DIS_CD_REL"/>
   <table-filter match-name="G_VENDOR_SUBTIERS"/>
   <table-filter match-name="NCHOLDREL"/>
+  <table-filter match-name="RI_SAMP_LEVEL_HIST"/>
 </hibernate-reverse-engineering>

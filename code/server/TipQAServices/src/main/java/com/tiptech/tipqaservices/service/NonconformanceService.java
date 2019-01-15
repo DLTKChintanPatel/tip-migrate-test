@@ -1,4 +1,4 @@
-// LINT_TAG D71ADEBFDDA292A8415068C10BFBE06665923DB79475C1FBCCFACC6A98D5861A
+// LINT_TAG B181E0522F3601EBFBC08E8916CE013651CED51321726CECA5892AAFD16C9498
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2258,7 +2258,7 @@ public class NonconformanceService {
             if(req.isIsNcUpdating()){
                 ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(),req.getBusinessUnit());
                 if(ncRecord == null){
-                    req.setMessage("NONCONFORMANCE_NOT_FOUND");
+                    req.setMessage(PropertyUtil.getString("NONCONFORMANCE_NOT_FOUND"));
                     req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return req;
                 }else{
@@ -2305,6 +2305,7 @@ public class NonconformanceService {
                     //Update Nc_Rev
                     String newNcRev = StringHelper.IncRevLetter(req.getNonconformance().getNcRev());
                     req.getNonconformance().setNcRev(newNcRev);
+                    ncRecord.setNcRev(newNcRev);
                 }
                 
                 this.initializeOrUpdateNc(req, ncRecord);
@@ -2321,6 +2322,28 @@ public class NonconformanceService {
 //                            return aRequest;
 //                        }
 //                    }
+
+                    //Save childNcsn in ncLine/ncLineD items on creation of child NC
+                    if(req.isCreateFromDiscrepancy()){
+                        Ncline ncLine = nonconformanceDAO.getNcline(req.getParentNcsn(), req.getParentNcLetter(), req.getBusinessUnit());
+                        if(ncLine != null){
+                            Ncline updatesNcline = new Ncline();
+                            BeanUtils.copyProperties(ncLine, updatesNcline, getNullPropertyNames(ncLine));
+                            updatesNcline.setChildDocNcsn(req.getParentNcsn());
+                            updatesNcline.setRevision(ncLine.getRevision() + 1);
+                            nonconformanceDAO.updateNcLine(updatesNcline, updatesNcline.getNcDesc(), updatesNcline.getNcInvestigation());
+                        }
+                    }else if(req.isCreateFromDisposition()){
+                        NclineD oldNclineD = nonconformanceDAO.getNclineD(req.getParentNcsn(), req.getBusinessUnit(), req.getParentNcLetter(), req.getParentLineNumber());
+                        if(oldNclineD != null){
+                            NclineD updatesNclineD = new NclineD();
+                            BeanUtils.copyProperties(oldNclineD, updatesNclineD, getNullPropertyNames(oldNclineD));
+                            updatesNclineD.setChildDocNcsn(req.getParentNcsn());
+                            updatesNclineD.setRevision(updatesNclineD.getRevision() + 1);
+                            nonconformanceDAO.updateNcLineD(updatesNclineD);
+                        }
+                    }
+                    
                     ncRecord.setNcDateCreat(dateUtils.getCurrentDBDate());
 
                     nonconformanceDAO.saveNonconformance(ncRecord);
@@ -2454,7 +2477,7 @@ public class NonconformanceService {
         String businessUnit = req.getBusinessUnit();
         Nonconform fetched = nonconformanceDAO.getNonconformance(req.getNcsn(), businessUnit);
         if(fetched == null) {
-            response.setMessage("NONCONFORMANCE_NOT_FOUND");
+            response.setMessage(PropertyUtil.getString("NONCONFORMANCE_NOT_FOUND"));
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
@@ -4451,7 +4474,7 @@ public class NonconformanceService {
             if(req.isIsNcUpdating()){
                 ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(),req.getBusinessUnit());
                 if(ncRecord == null){
-                    req.setMessage("NONCONFORMANCE_NOT_FOUND");
+                    req.setMessage(PropertyUtil.getString("NONCONFORMANCE_NOT_FOUND"));
                     req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return req;
                 }else{

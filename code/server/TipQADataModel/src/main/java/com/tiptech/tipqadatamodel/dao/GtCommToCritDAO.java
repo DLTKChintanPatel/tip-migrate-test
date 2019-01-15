@@ -1,3 +1,4 @@
+// LINT_TAG A8B67C3C4692E606D73AEDF62C6C80925E780F33053233505D55798D957C4C97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,5 +113,22 @@ public class GtCommToCritDAO extends BaseDAO{
         }
         
     }
+    
+     public void deleteCommonCalibration(GtCommToCrit gtCommToCrit) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
+            session.delete(gtCommToCrit);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+
+    }
+
     
 }

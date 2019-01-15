@@ -1,3 +1,4 @@
+// LINT_TAG C8D4108EA8458682017B9BC5EFFAAE554DF95A4CD0AE0D2D278CCA32ACC9AC7F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,6 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -19,10 +24,13 @@ public class DmApprRequestDTO extends BaseRequestDTO {
     private String docRev;
     private Long asmntOrder;
     private String approvedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date datetimeAppr;
     private String approvalStatus;
     private String businessUnit;
     private boolean isNew;
+    private String groupId;
 
     public long getDmApprPk() {
         return dmApprPk;
@@ -103,5 +111,13 @@ public class DmApprRequestDTO extends BaseRequestDTO {
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }   
+
+    public String getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(String groupId) {
+        this.groupId = groupId;
+    }
     
 }

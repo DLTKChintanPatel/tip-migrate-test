@@ -1,3 +1,4 @@
+// LINT_TAG 4CAD9EFAA0A690B0AAAAA14CBF2F5B7B413A3C6D0076D26B2557A3973DB13B06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -25,7 +29,8 @@ public class GtStdUsedRequestDTO extends BaseDTO {
     private String gtype;
     private String stockRoom;
     private String location;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date calDueDate;
     private String gtStatusCode;
     private String manufacturerSn;
@@ -41,7 +46,8 @@ public class GtStdUsedRequestDTO extends BaseDTO {
     private String category;
     private Long calUses;
     private String calIntOrExt;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date recalcCalStatusDate;
     private String lastCalBy;
     private String fixedAssetNumber;
@@ -49,9 +55,11 @@ public class GtStdUsedRequestDTO extends BaseDTO {
     private String useAsTstStation;
     private String toolFamily;
     private String skillLevel;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date statusCodeDate;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lastCalDate;
     private String partRevision;
     private boolean isNew;
@@ -573,7 +581,5 @@ public class GtStdUsedRequestDTO extends BaseDTO {
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
-    
-    
 
 }

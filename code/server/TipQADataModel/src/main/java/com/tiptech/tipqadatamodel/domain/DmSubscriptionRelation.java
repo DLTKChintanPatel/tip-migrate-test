@@ -1,8 +1,12 @@
-// LINT_TAG A9B5AC19905752D2C0197B27B1373F78F5782B22D71CDF34D8A0487F1464A688
+// LINT_TAG 12BE0E6FA5BB92E348731624877D107016C75D1E141A5AB8E8BC8C711425B422
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -15,6 +19,8 @@ public class DmSubscriptionRelation  extends DomainBase {
      private long dmsn;
      private String loginid;
      private String businessUnit;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String subscriptionIdent;

@@ -1,4 +1,4 @@
-// LINT_TAG D88757A708092C108645FCA0C93E9DCB3270625572F4EBCFE668CE76A578895F
+// LINT_TAG 3F56E1EC12C10E4BB4A178D12BCA6151FDE08618EF00C51EA622E2F0E5EDA986
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,30 +7,28 @@
 
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.ChComplaint;
-import com.tiptech.tipqadatamodel.domain.ChProduct;
 import java.util.List;
 
 
 public class ChProductComplaintListDTO extends ChBaseDTO {
     
-    private List<ChProduct> products;
-    private List<ChComplaint> complaints;
+    private List<ChProductDTO> product;
+    private List<ChComplaintDTO> complaint;
 
-    public List<ChProduct> getProducts() {
-        return products;
+    public List<ChProductDTO> getProduct() {
+        return product;
     }
 
-    public void setProducts(List<ChProduct> products) {
-        this.products = products;
+    public void setProduct(List<ChProductDTO> product) {
+        this.product = product;
     }
 
-    public List<ChComplaint> getComplaints() {
-        return complaints;
+    public List<ChComplaintDTO> getComplaint() {
+        return complaint;
     }
 
-    public void setComplaints(List<ChComplaint> complaints) {
-        this.complaints = complaints;
+    public void setComplaint(List<ChComplaintDTO> complaint) {
+        this.complaint = complaint;
     }
-    
+  
 }

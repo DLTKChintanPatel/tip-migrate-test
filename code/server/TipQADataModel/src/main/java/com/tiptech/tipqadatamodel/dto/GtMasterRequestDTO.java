@@ -1,3 +1,4 @@
+// LINT_TAG 68AEA9E32DE62A82F9C0C87AE2564B6EB8B6C9884A1761180953F1813E3C9AE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -22,6 +25,7 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String category;
     private String certificateNum;
     @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lastActivityDate;
     private String gaugeIdentity;
     private String location;
@@ -65,6 +69,7 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String calStatus;
     private String useAsTstStation;
     @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private Long toolNumRev;
@@ -72,11 +77,14 @@ public class GtMasterRequestDTO extends BaseDTO {
     private Long origFrequency;
     private String useAsFreqAdj;
     @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date freqChangeDate;
     @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date escCalibDate;
     private String escCalibLoginid;
     @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date escTransDate;
     private String escTransLoginid;
     private long attachmentGrp;
@@ -86,15 +94,20 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String owningContract;
     private String contractAuthDoc;
     @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date contractAuthDate;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date contractPostDate;
     @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invDate;
     private String invRefDoc;
     @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invRefDocDate;
     @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invPostDate;
     private String toolClass;
     private String unitOfMeasure;
@@ -116,6 +129,7 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String pmStatus;
     private String locationCode;
     @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateService;
     private String VNumber;
     private BigDecimal cost;
@@ -128,11 +142,13 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String technician;
     private String transOutDisplayMessage;
     @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dueDate;
     private String skillLevel;
     private String recalcCalDue;
     private String siteCode;
     @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date recalcCalStatusDate;
     private String passFail;
     private String nationalStockroomNumber;
@@ -142,6 +158,7 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String concatenatedUid;
     private String uidConfirmed;
     @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateConfirmed;
     private String whoConfirmed;
     private String toolCriticalityCode;
