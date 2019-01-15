@@ -1,6 +1,6 @@
+// LINT_TAG AE7EB7AE55E89F843B9B17DDFA93BE18C486BCC57CE60889F9C0017B5AB18EA7
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.dto.DmProcessReportRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -28,9 +28,6 @@ public class DmProcessReportController {
 
     @Autowired
     private DmProcessReportService dmProcessReportService;
-
-    @Autowired
-    private DmProcessReportDAO dmProcessReportDAO;
 
     @RequestMapping(value = "/dm/saveOrUpdateDmProcessReport", method = RequestMethod.PUT)
     public DmProcessReportResponseDTO saveOrUpdateDmProcessReport(@RequestBody DmProcessReportRequestDTO request) throws Throwable {
@@ -68,7 +65,6 @@ public class DmProcessReportController {
     public DmProcessReportResponseDTO getDmProcessReportList(@RequestBody DmProcessReportRequestDTO req) throws Exception {
        DmProcessReportResponseDTO dmProcessReportResponse = new DmProcessReportResponseDTO();
          List<DmProcessReport> dmProcessReportList = new ArrayList<>();
-        ResultDTO response = new ResultDTO();
         try {
             if (req != null) {
                 dmProcessReportList = dmProcessReportService.getDmProcessReportList(req);

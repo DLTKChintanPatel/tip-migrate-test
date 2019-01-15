@@ -50,11 +50,14 @@ import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
@@ -98,6 +101,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 
 @Service(value = "ComplaintHnadlingService")
@@ -106,29 +110,26 @@ public class ComplaintHandlingService {
     
     final static Logger logger = LogManager.getLogger(ComplaintHandlingService.class);
 
-//    @Autowired 
-//    private AgingDAO agingDAO;
-    
     @Autowired 
-    private ComplaintHandlingDAO complaintHandlingDAO;
-    
-    @Autowired 
-    private ChTypeDAO chTypeDAO;
+    private AgingService agingService;
     
     @Autowired 
     private BusinessUnitService businessUnitService;
     
     @Autowired 
-    private DateUtils dateUtils;
+    private ChCostWorkTypeDAO chCostWorkTypeDAO;
     
     @Autowired 
-    private AgingService agingService;
+    private ChEnvironmentDAO chEnvironmentDAO;
+    
+    @Autowired 
+    private ChSourceDAO chSourceDao;
     
     @Autowired
-    private NextDateInRange nextDateInRange;
+    private ChTypeDAO chTypeDAO;
     
     @Autowired
-    private UserInfo userInfo;
+    private ComplaintHandlingDAO complaintHandlingDAO;
     
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
@@ -137,37 +138,45 @@ public class ComplaintHandlingService {
     private CustomElementDAO customElementDao;
     
     @Autowired
-    private ValidationService validationService;
-    
-    @Autowired
-    private SecurityDAO securityDao;
-    
-    @Autowired
     private CustomerDAO customerDao;
     
     @Autowired
-    private ChSourceDAO chSourceDao;
+    private DateUtils dateUtils;
     
     @Autowired
-    private GComplaintCodeDAO complaintCodeDao;
-    
-    @Autowired
-    private ProductGroupDAO productGroupDao;
-    
-    @Autowired
-    private ChEnvironmentDAO chEnvironmentDAO;
-    
-    @Autowired
-    private ChCostWorkTypeDAO chCostWorkTypeDAO;
+    private ExportLicenseService exportLicenseSvc;
     
     @Autowired
     private FracasIdentifierDAO fracasIdentifierDAO;
     
     @Autowired
+    private GComplaintCodeDAO complaintCodeDao;
+    
+    @Autowired
+    private NextDateInRange nextDateInRange;
+    
+    @Autowired
+    private ProductGroupDAO productGroupDao;
+    
+    @Autowired
+    private QueryService queryService;
+    
+    @Autowired
     private RecordLockingService recordLockingService;
     
     @Autowired
+    private SecurityDAO securityDao;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
     private UserService userService;
+    
+    @Autowired
+    private ValidationService validationService;
+    
+    
     
 //    @Autowired
     
@@ -962,11 +971,685 @@ public class ComplaintHandlingService {
         }
     }
     
-    private ChListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean showLine, Boolean showTrace) throws Throwable {
+    private void addDetailJoins(QueryOptionsDTO qOptions) {
+        List<String> joins = qOptions.getJoins();
+        
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_IDENTIFICATION_MED ")) {
+            joins.add("LEFT JOIN CH_IDENTIFICATION_MED ON CH_IDENTIFICATION_MED.CHSN = CH_IDENTIFICATION.CHSN AND CH_IDENTIFICATION_MED.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_PRODUCT_STD ")) {
+            joins.add("LEFT JOIN CH_PRODUCT_STD ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_PRODUCT_MED ")) {
+            joins.add("LEFT JOIN CH_PRODUCT_MED ON CH_PRODUCT_MED.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_MED.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_MED.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_COMPLAINT ")) {
+            joins.add("LEFT JOIN CH_COMPLAINT ON CH_COMPLAINT.CHSN = CH_PRODUCT.CHSN AND CH_COMPLAINT.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_COMPLAINT.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_COMPLAINT_STD ")) {
+            joins.add("LEFT JOIN CH_COMPLAINT_STD ON CH_COMPLAINT_STD.CHSN = CH_PRODUCT.CHSN AND CH_COMPLAINT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_COMPLAINT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_COMPLAINT_MED ")) {
+            joins.add("LEFT JOIN CH_COMPLAINT_MED ON CH_COMPLAINT_MED.CHSN = CH_PRODUCT.CHSN AND CH_COMPLAINT_MED.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_COMPLAINT_MED.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_EVALUATION ")) {
+            joins.add("LEFT JOIN CH_EVALUATION ON CH_EVALUATION.CHSN = CH_PRODUCT.CHSN AND CH_EVALUATION.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_EVALUATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_EVALUATION_STD ")) {
+            joins.add("LEFT JOIN CH_EVALUATION_STD ON CH_EVALUATION_STD.CHSN = CH_PRODUCT.CHSN AND CH_EVALUATION_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_EVALUATION_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_EVALUATION_MED ")) {
+            joins.add("LEFT JOIN CH_EVALUATION_MED ON CH_EVALUATION_MED.CHSN = CH_PRODUCT.CHSN AND CH_EVALUATION_MED.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_EVALUATION_MED.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_CCA ")) {
+            joins.add("LEFT JOIN CH_CCA ON CH_CCA.CHSN = CH_PRODUCT.CHSN AND CH_CCA.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_CCA.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
+        }
+    }
+    
+    private void addDetail(QueryOptionsDTO qOptions) {
+        List<SelectDTO> selects = qOptions.getSelects();
+        SelectDTO dto;
+        
+        // add fields to select
+        // We'll be inserting starting at the beginning
+        int i = 0;
+        dto = new SelectDTO();
+        dto.setDbField("CH_IDENTIFICATION_MED.RPT_BY_HEALTH_PROF");
+        dto.setSelectAs("RPT_BY_HEALTH_PROF");
+        dto.setDisplayKey("HEALTH_PROFESSIONAL");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.CH_LETTER");
+        dto.setSelectAs("NEW_CH_LETTER");
+        dto.setDisplayKey("SLD_NEW_CH_LETTER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.LINE_QTY");
+        dto.setSelectAs("NEW_LINE_QTY");
+        dto.setDisplayKey("SLD_NEW_LINE_QUANTITY");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.WORK_ORDER");
+        dto.setSelectAs("NEW_WORK_ORDER");
+        dto.setDisplayKey("SLD_NEW_WORK_ORDER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.PART_NUMBER");
+        dto.setSelectAs("NEW_PART_NUMBER");
+        dto.setDisplayKey("SLD_NEW_PART_NUMBER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.MANUFACTURE_SITE");
+        dto.setSelectAs("NEW_MANUFACTURE_SITE");
+        dto.setDisplayKey("SLD_NEW_MANUFACTURER_SITE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.LOCATE_CODE");
+        dto.setSelectAs("NEW_LOCATE_CODE");
+        dto.setDisplayKey("SLD_NEW_LOCATION_CODE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.WORK_SUPERVISOR");
+        dto.setSelectAs("NEW_WORK_SUPERVISOR");
+        dto.setDisplayKey("SLD_NEW_WORK_SUPERVISOR");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.DEVICE_TYPE");
+        dto.setSelectAs("NEW_DEVICE_TYPE");
+        dto.setDisplayKey("SLD_NEW_DEVICE_TYPE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.PRODUCT_MODEL_NUM");
+        dto.setSelectAs("NEW_PRODUCT_MODEL_NUM");
+        dto.setDisplayKey("SLD_NEW_MODEL_NUMBER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.LOT_NUMBER");
+        dto.setSelectAs("NEW_LOT_NUMBER");
+        dto.setDisplayKey("SLD_NEW_LOT_NUMBER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.OTHER");
+        dto.setSelectAs("NEW_OTHER");
+        dto.setDisplayKey("OTHER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.TO_BE_RETURNED");
+        dto.setSelectAs("NEW_TO_BE_RETURNED");
+        dto.setDisplayKey("SLD_NEW_TO_BE_RETURNED");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.DATE_EXPECT_RETURN");
+        dto.setSelectAs("NEW_DATE_EXPECT_RETURN");
+        dto.setDisplayKey("SLD_NEW_DATE_OF_EXPECTED_RETURN");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.DATE_ACTUAL_RETURN");
+        dto.setSelectAs("NEW_DATE_ACTUAL_RETURN");
+        dto.setDisplayKey("SLD_NEW_DATE_OF_ACTUAL_RETURN");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT_STD.CONTRACT");
+        dto.setSelectAs("NEW_CONTRACT");
+        dto.setDisplayKey("SLD_NEW_CONTRACT");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT_STD.PROJECT");
+        dto.setSelectAs("NEW_PROJECT");
+        dto.setDisplayKey("SLD_NEW_PROJECT");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT_STD.RETURN_AUTH_NUMBER");
+        dto.setSelectAs("NEW_RETURN_AUTH_NUMBER");
+        dto.setDisplayKey("SLD_NEW_RMA_NUMBER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT_STD.ORG_SALES_ORDER_NUMBER");
+        dto.setSelectAs("NEW_ORG_SALES_ORDER_NUMBER");
+        dto.setDisplayKey("SLD_NEW_SALES_ORDER_NUMBER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT_STD.ORG_SALES_LINE_ITEM_NUMBER");
+        dto.setSelectAs("NEW_ORG_SALES_LINE_ITEM_NUMBER");
+        dto.setDisplayKey("SLD_NEW_SALES_ORDER_LINE_NUMBER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT_STD.INVOICE_DOC_NUMBER");
+        dto.setSelectAs("NEW_INVOICE_DOC_NUMBER");
+        dto.setDisplayKey("SLD_NEW_INVOICE_DOCUMENT_NUMBER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT_STD.CUSTOMER_QAR_NUMBER");
+        dto.setSelectAs("NEW_CUSTOMER_QAR_NUMBER");
+        dto.setDisplayKey("SLD_NEW_CUSTOMER_QAR_NUMBER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT_STD.VALUE");
+        dto.setSelectAs("NEW_VALUE");
+        dto.setDisplayKey("SLD_NEW_VALUE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT_STD.QUANTITY_SHIPPED");
+        dto.setSelectAs("NEW_QUANTITY_SHIPPED");
+        dto.setDisplayKey("SLD_NEW_QUANTITY_SHIPPED");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT_MED.OPERATOR_OF_DEVICE");
+        dto.setSelectAs("NEW_OPERATOR_OF_DEVICE");
+        dto.setDisplayKey("NEW_OPERATOR_OF_DEVICE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_PRODUCT.CASN");
+        dto.setSelectAs("NEW_CASN");
+        dto.setDisplayKey("SLD_NEW_CASN");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT.CH_LETTER");
+        dto.setSelectAs("WC_CH_LETTER");
+        dto.setDisplayKey("SLD_WC_CH_LETTER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT.COMPLAINT_CODE");
+        dto.setSelectAs("WC_COMPLAINT_CODE");
+        dto.setDisplayKey("SLD_WC_COMPLAINT_CODER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT.DEVICE_SITE_LOC");
+        dto.setSelectAs("WC_DEVICE_SITE_LOC");
+        dto.setDisplayKey("SLD_WC_DEVICE_SITE_LOCATION");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT.DATE_OF_INCIDENT");
+        dto.setSelectAs("WC_DATE_OF_INCIDENT");
+        dto.setDisplayKey("SLD_WC_DATE_OF_INCIDENT");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_STD.DATE_SHIPPED");
+        dto.setSelectAs("WC_DATE_SHIPPED");
+        dto.setDisplayKey("SLD_WC_DATE_SHIPPED");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_STD.DATE_WARRANTY_EXP");
+        dto.setSelectAs("WC_DATE_WARRANTY_EXP");
+        dto.setDisplayKey("SLD_WC_DATE_WARRANTY_EXPIRES");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT.EVENT_LOCATION");
+        dto.setSelectAs("WC_EVENT_LOCATION");
+        dto.setDisplayKey("SLD_WC_EVENT_LOCATION");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_STD.ELAPSED_TIME_INDICATOR");
+        dto.setSelectAs("WC_ELAPSED_TIME_INDICATOR");
+        dto.setDisplayKey("SLD_WC_ELAPSED_TIME_INDICATOR");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_STD.PRODUCT_GROUP");
+        dto.setSelectAs("WC_PRODUCT_GROUP");
+        dto.setDisplayKey("SLD_WC_PRODUCT_GROUP");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_STD.PRODUCT_SUB_GROUP");
+        dto.setSelectAs("WC_PRODUCT_SUB_GROUP");
+        dto.setDisplayKey("SLD_WC_PRODUCT_SUB_GROUP");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_STD.ENVIRONMENT");
+        dto.setSelectAs("WC_ENVIRONMENT");
+        dto.setDisplayKey("SLD_WC_ENVIRONMENT");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_STD.PROGRAM_CODE");
+        dto.setSelectAs("WC_PROGRAM_CODE");
+        dto.setDisplayKey("SLD_WC_PROGRAM_CODE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.PATIENT");
+        dto.setSelectAs("WC_PATIENT");
+        dto.setDisplayKey("WC_PATIENT_ID");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.DATE_OF_IMPLANT");
+        dto.setSelectAs("WC_DATE_OF_IMPLANT");
+        dto.setDisplayKey("WC_DATE_OF_IMPLANT");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.DATE_OF_EXPLANT");
+        dto.setSelectAs("WC_DATE_OF_EXPLANT");
+        dto.setDisplayKey("WC_DATE_OF_EXPLANT");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.PATIENT_REL_CODE1");
+        dto.setSelectAs("WC_PATIENT_REL_CODE1");
+        dto.setDisplayKey("WC_PATIENT_REL_CODE1");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.PATIENT_REL_CODE2");
+        dto.setSelectAs("WC_PATIENT_REL_CODE2");
+        dto.setDisplayKey("WC_PATIENT_REL_CODE2");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.PATIENT_REL_CODE3");
+        dto.setSelectAs("WC_PATIENT_REL_CODE3");
+        dto.setDisplayKey("WC_PATIENT_REL_CODE3");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.DEVICE_REL_CODE1");
+        dto.setSelectAs("WC_DEVICE_REL_CODE1");
+        dto.setDisplayKey("WC_DEVICE_REL_CODE1");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.DEVICE_REL_CODE2");
+        dto.setSelectAs("WC_DEVICE_REL_CODE2");
+        dto.setDisplayKey("WC_DEVICE_REL_CODE2");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.DEVICE_REL_CODE3");
+        dto.setSelectAs("WC_DEVICE_REL_CODE3");
+        dto.setDisplayKey("WC_DEVICE_REL_CODE3");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.AGE");
+        dto.setSelectAs("WC_AGE");
+        dto.setDisplayKey("WC_AGE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.AGE_UNITS");
+        dto.setSelectAs("WC_AGE_UNITS");
+        dto.setDisplayKey("WC_AGE_UNIT");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.GENDER");
+        dto.setSelectAs("WC_GENDER");
+        dto.setDisplayKey("WC_GENDER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.WEIGHT");
+        dto.setSelectAs("WC_WEIGHT");
+        dto.setDisplayKey("WC_WEIGHT");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.WEIGHT_UNITS");
+        dto.setSelectAs("WC_WEIGHT_UNITS");
+        dto.setDisplayKey("WC_WEIGHT_UNIT");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.COMPLAINT_IDENTIFICATION");
+        dto.setSelectAs("WC_COMPLAINT_IDENTIFICATION");
+        dto.setDisplayKey("WC_COMPLAINT_ID");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.OC_DEATH");
+        dto.setSelectAs("WC_OC_DEATH");
+        dto.setDisplayKey("WC_OC_DEATH");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.OC_LIFE_THREAT");
+        dto.setSelectAs("WC_OC_LIFE_THREAT");
+        dto.setDisplayKey("WC_OC_LIFE_THREAT");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.OC_HOSPITAL");
+        dto.setSelectAs("WC_OC_HOSPITAL");
+        dto.setDisplayKey("WC_OC_HOSPITAL");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.OC_DISABILITY");
+        dto.setSelectAs("WC_OC_DISABILITY");
+        dto.setDisplayKey("WC_OC_DISABILITY");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.OC_CONGENITAL");
+        dto.setSelectAs("WC_OC_CONGENITAL");
+        dto.setDisplayKey("WC_OC_CONGENITAL");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.OC_REQ_INTERVENE");
+        dto.setSelectAs("WC_OC_REQ_INTERVENE");
+        dto.setDisplayKey("WC_OC_INTERVENE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_COMPLAINT_MED.OC_OTHER");
+        dto.setSelectAs("WC_OC_OTHER");
+        dto.setDisplayKey("WC_OC_OTHER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_EVALUATION.CH_LETTER");
+        dto.setSelectAs("WE_CH_LETTER");
+        dto.setDisplayKey("SLD_WE_CH_LETTER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_EVALUATION.DATE_ACTUAL_RETURN");
+        dto.setSelectAs("WE_DATE_ACTUAL_RETURN");
+        dto.setDisplayKey("SLD_WE_DATE_OF_ACTUAL_RETURN");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_EVALUATION.NCSN");
+        dto.setSelectAs("WE_NCSN");
+        dto.setDisplayKey("SLD_WE_NCSN");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_EVALUATION_STD.COST_WORK_TYPE");
+        dto.setSelectAs("WE_COST_WORK_TYPE");
+        dto.setDisplayKey("SLD_WE_COST_WORK_TYPE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_EVALUATION_MED.CH_LOCATION");
+        dto.setSelectAs("WE_CH_LOCATION");
+        dto.setDisplayKey("WE_LOC_CODE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_EVALUATION_MED.MFG_LOT_NUMBER");
+        dto.setSelectAs("WE_MFG_LOT_NUMBER");
+        dto.setDisplayKey("WE_MFG_LOT_CODE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_EVALUATION.COMPLAINT_VALID");
+        dto.setSelectAs("WE_COMPLAINT_VALID");
+        dto.setDisplayKey("SLD_WE_COMPLAINT_VERIFIED");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_EVALUATION.COMPLAINT_CODE");
+        dto.setSelectAs("WE_COMPLAINT_CODE");
+        dto.setDisplayKey("SLD_WE_COMPLAINT_CODE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_EVALUATION.DEFECT_CODE");
+        dto.setSelectAs("WE_DEFECT_CODE");
+        dto.setDisplayKey("SLD_WE_DEFECT_CODE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_EVALUATION.RETURN_AUTH_NUMBER");
+        dto.setSelectAs("WE_RETURN_AUTH_NUMBER");
+        dto.setDisplayKey("SLD_WE_RMA_NUMBER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_EVALUATION.RPL_SALES_ORDER_NUMBER");
+        dto.setSelectAs("WE_RPL_SALES_ORDER_NUMBER");
+        dto.setDisplayKey("SLD_WE_REPLACEMENT_SALES_ORDER_NUMBER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_CCA.CH_LETTER");
+        dto.setSelectAs("CCA_CH_LETTER");
+        dto.setDisplayKey("SLD_CCA_CH_LETTER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_CCA.CAUSE_CODE");
+        dto.setSelectAs("CCA_CAUSE_CODE");
+        dto.setDisplayKey("SLD_CCA_CAUSE_CODE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("CH_CCA.CORRECT_CODE");
+        dto.setSelectAs("CCA_CORRECT_CODE");
+        dto.setDisplayKey("SLD_CCA_CORRECTIVE_ACTION_CODE");
+        selects.add(i, dto);
+        
+    }
+       
+    private void appToFracas(StringBuilder sql) {
+        sql.append("((EXISTS (SELECT CH_CCA.CHSN FROM CH_CCA \n");
+        sql.append("INNER JOIN G_CAUSE_CODES ON G_CAUSE_CODES.CAUSE_CODE = CH_CCA.CAUSE_CODE AND G_CAUSE_CODES.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("INNER JOIN CH_PRODUCT ON CH_PRODUCT.CHSN = CH_CCA.CHSN AND CH_PRODUCT.CH_LETTER = CH_CCA.CH_LETTER AND CH_PRODUCT.BUSINESS_UNIT = CH_CCA.BUSINESS_UNIT \n");
+        sql.append("WHERE CH_PRODUCT.CHSN = CH_IDENTIFICATION.CHSN AND CH_PRODUCT.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT AND G_CAUSE_CODES.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT CH_CCA.CHSN FROM CH_CCA \n");
+        sql.append("INNER JOIN G_CA_CODE ON G_CA_CODE.CORRECT_CODE = CH_CCA.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("INNER JOIN CH_PRODUCT ON CH_PRODUCT.CHSN = CH_CCA.CHSN AND CH_PRODUCT.CH_LETTER = CH_CCA.CH_LETTER AND CH_PRODUCT.BUSINESS_UNIT = CH_CCA.BUSINESS_UNIT \n");
+        sql.append("WHERE CH_PRODUCT.CHSN = CH_IDENTIFICATION.CHSN AND CH_PRODUCT.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT AND G_CA_CODE.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT CH_PRODUCT_STD.CHSN FROM CH_PRODUCT_STD \n");
+        sql.append("INNER JOIN CH_PRODUCT ON CH_PRODUCT.CHSN = CH_PRODUCT_STD.CHSN AND CH_PRODUCT.CH_LETTER = CH_PRODUCT_STD.CH_LETTER AND CH_PRODUCT.BUSINESS_UNIT = CH_PRODUCT_STD.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN G_CONTRACT ON (G_CONTRACT.CONTRACT = CH_PRODUCT_STD.CONTRACT OR G_CONTRACT.PROJECT = CH_PRODUCT_STD.PROJECT) AND G_CONTRACT.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE G_CONTRACT.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT CUSTOMER_NUMBER FROM G_CUSTOMER \n");
+        sql.append("WHERE G_CUSTOMER.CUSTOMER_NUMBER = CH_IDENTIFICATION.CUSTOMER_NUMBER AND G_CUSTOMER.BUSINESS_UNIT IN (:buList) AND G_CUSTOMER.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT CH_PRODUCT.CHSN FROM CH_PRODUCT \n");
+        sql.append("INNER JOIN G_ITEM_MASTER ON CH_PRODUCT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE CH_PRODUCT.CHSN = CH_IDENTIFICATION.CHSN AND CH_PRODUCT.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT AND G_ITEM_MASTER.APPLIES_TO_FRACAS = 'T'))) ");
+    }
+    
+    private void custAddress(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
+        List<String> columns = new ArrayList<>();
+        columns.add("CH_IDENTIFICATION.CUSTOMER_ADDR1");
+        columns.add("CH_IDENTIFICATION.CUSTOMER_ADDR2");
+        columns.add("CH_IDENTIFICATION.CUSTOMER_ADDR3");
+        columns.add("CH_IDENTIFICATION.CUSTOMER_ADDR4");
+        String key = "QBCHcustAddress";
+        queryService.textSpecial(columns, sql, curr, variables, key);
+    }
+    
+    private void reportByAddress(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
+        List<String> columns = new ArrayList<>();
+        columns.add("CH_IDENTIFICATION.REPORTED_BY_ADDR1");
+        columns.add("CH_IDENTIFICATION.REPORTED_BY_ADDR2");
+        columns.add("CH_IDENTIFICATION.REPORTED_BY_ADDR3");
+        String key = "QBCHreportByAddress";
+        queryService.textSpecial(columns, sql, curr, variables, key);
+    }
+    
+    private void chIdent(StringBuilder sql, QuerySpecificDTO curr) {
+        boolean first = true;
+        for(Object obj : curr.getValues()) {
+            String val = (String)obj;
+            if("SYSTEMIC".equals(val)) {
+                if(!first) {
+                    sql.append("AND ");
+                }
+                sql.append("CH_IDENTIFICATION.SYSTEMIC = 'T' \n");
+                first = false;
+            }
+            if("PRODUCT".equals(val)) {
+                if(!first) {
+                    sql.append("AND ");
+                }
+                sql.append("CH_IDENTIFICATION.PRODUCT = 'T' \n");
+                first = false;
+            }
+        }
+    }
+    
+    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+        int critIdx = -1;
+        int specIdx = -1;
+        List<String> criteria = qOptions.getCriteria();
+        for(String crit : criteria) {
+            critIdx++;
+            if(!crit.contains("SHAND_")) {
+                continue;
+            }
+            specIdx++;
+            QuerySpecificDTO curr = qOptions.getSpecialRequests().get(specIdx);
+            StringBuilder sql = new StringBuilder(256);
+            if(!curr.isFirst()) {
+                sql.append(curr.getRelation());
+                sql.append(" ");
+            }
+            switch(crit) {
+                case "SHAND_APP_TO_FRACAS":
+                    appToFracas(sql);
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_CH_IDENT":
+                    sql.append("(");
+                    chIdent(sql, curr);
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_CUSTOMER_ADDRESS":
+                    sql.append("(");
+                    custAddress(sql, curr, qOptions.getLists());
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_REPORTBY_ADDRESS":
+                    sql.append("(");
+                    reportByAddress(sql, curr, qOptions.getLists());
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                default:
+                    logger.error("Unknown special handling request: " + crit);
+                    if ( "AND".equals(curr.getRelation()) ) {
+                        sql.append("(1 = 1)"); // don't cause AND to fail
+                    } else {
+                        sql.append("(1 <> 1)"); // don't cause OR to succeed
+                    }
+                    criteria.set(critIdx, sql.toString());
+                    break;
+            }
+        }
+    }
+
+    
+    private ChListResponseDTO queryList(QueryOptionsDTO qOptions, String radioChoice) throws Throwable {
         logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
         
         ChListResponseDTO response = new ChListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> chTypesToView = allowDenyMap.get("CHTypesView");
         List<String> chTypesToEdit = allowDenyMap.get("CHTypesEdit");
@@ -974,50 +1657,30 @@ public class ComplaintHandlingService {
         logger.debug("queryList showLine: " + Long.toString(System.currentTimeMillis()));
         
         // handle showLine
-        if(showLine != null && showLine.booleanValue()) {
-//            addShowLineJoins(qOptions);
-//            // handle showTrace
-            if(showTrace != null && showTrace.booleanValue()) { //NOPMD
-//                addShowTrace(qOptions);
-//                addShowTraceJoins(qOptions);
+        if("DET".equals(radioChoice)) {
+            addDetailJoins(qOptions);
+            addDetail(qOptions);
             }
-//            addShowLine(qOptions);
-        }
 
         logger.debug("queryList special: " + Long.toString(System.currentTimeMillis()));
         
-//        if(!qOptions.getSpecialRequests().isEmpty()) {
-//            specialHandling(qOptions);
-//        }
+        if(!qOptions.getSpecialRequests().isEmpty()) {
+            specialHandling(qOptions);
+        }
 
-        List<ChListDTO> tempChRecords = complaintHandlingDAO.getListCh(userInfo.getBusinessUnit(), businessUnitList, chTypesToView, qOptions);        
+        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, chTypesToView, qOptions);        
         List<ChListDTO> chRecords = new ArrayList<>();
 
         //Filtering with export license
         logger.debug("queryList exportLicense: " + Long.toString(System.currentTimeMillis()));
         for(ChListDTO chRecord : tempChRecords){
-            //TODO- implement export control
-//            if(!exportLicenseSvc.exportRestricted(chRecord.getNcPartNumber(), "", Boolean.TRUE)){
+            if(StringUtils.isEmpty(chRecord.getPartNumber())){
                 chRecords.add(chRecord);
-//            }
+            } else if(!exportLicenseSvc.exportRestricted(chRecord.getPartNumber(), "", Boolean.TRUE)){
+                chRecords.add(chRecord);
+        }
         }
        
-        //Filter those which doesn't have cause code
-        logger.debug("queryList causeCode: " + Long.toString(System.currentTimeMillis()));
-//        if(ignoreSupplierRestriction != null && ignoreSupplierRestriction){
-//            ncRecords = ncRecordsWithCauseCode;
-//        }
-//        else{
-//            for(ChListDTO chRecord : ncRecordsWithCauseCode){
-//                if( "T".equalsIgnoreCase(chRecord.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(chRecord.getNcWhoResp())) {
-//                    ncRecords.add(chRecord);
-//                } else if("T".equals(chRecord.getHasCause()) && hasSite) {
-//                    ncRecords.add(chRecord);
-//                }
-//
-//            }
-//        }
-
         logger.debug("queryList viewOnly: " + Long.toString(System.currentTimeMillis()));
         
         HashMap<String, String> chTypesAvailableToViewOnly = new HashMap<>();
@@ -1036,26 +1699,31 @@ public class ComplaintHandlingService {
         for(ChListDTO chRecord : chRecords){
             if (chTypesAvailableToViewOnly.containsKey(chRecord.getChType())) {
                 chRecord.setIsChViewOnly(Boolean.TRUE); 
-            }else{
+            } else if(userInfo.getBusinessUnit().equals(chRecord.getBusinessUnit())) {
                 chRecord.setIsChViewOnly(Boolean.FALSE);
+            }else{
+                chRecord.setIsChViewOnly(Boolean.TRUE);
             }
         }
+       
+        response.setChList(chRecords); 
        
         //Set Pwadmin object for CA in response
         logger.debug("queryList pwAdmin: " + Long.toString(System.currentTimeMillis()));
         
         ChPwadmin chPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), ChPwadmin.class);
         response.setChPwadmin(chPwAdmin);
-        response.setChList(chRecords); 
+        
         logger.debug("queryList done: " + Long.toString(System.currentTimeMillis()));
         
         return response;
     }
     
     public ChListResponseDTO queryListCh(QueryRequestDTO request) throws Throwable {
-//        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        QueryOptionsDTO qOptions = new QueryOptionsDTO();   //TODO - Remove this line when query builder is ready
-        return queryList(qOptions, request.getShowLine(), request.getShowTrace());
+        
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+        
+        return queryList(qOptions, request.getRadioChoice());
     }
     
     public ChSerialMasterListResponseDTO getChSerialMasterFromChSerialProduct(ChSerialProductDTO req){

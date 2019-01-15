@@ -1,4 +1,4 @@
-// LINT_TAG AC9EA11A9FB373E8D6CD1D8691A7839C1585EAABFC0096FDD23C8A5E16D27029
+// LINT_TAG 1896A6AAF91142D66FFB4B04B76874659684D924BF299FDCD071CFDC807030D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.RiFirstRcptHist;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
+import com.tiptech.tipqadatamodel.domain.RiSampLevelHist;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultRecordDTO;
@@ -162,30 +163,30 @@ public class RiMasterDAO extends BaseDAO {
     @Transactional
     public List<RiMasterQueryResultRecordDTO> getRiMasterQueryResultList(List<String> businessUnitList, String businessUnit, String partNumber, String partRevision, String supplier, String siteCode, String manufacturer, String partFamily, String partCriticalityCode, Date dateOfFirstReceipt,
             String currentLevel, String previous, String changeDirection, String revisedBy, String changeSource, String reasonChangedSampling, String currentLevelRevision, Date dateRevised,
-            Long lotsSkipped, Long qualificationLots, Long skipLots, String reasonChangedSkipLot, Long qualifyingLotsRequested, Long overrideNumberOfDays, Date dateLastInspected, Date dateLastSkipped, String discontinueSampling, String recordUsedInSampling, String recordUsedInFirstReceiptChecking, String recordUsedInSkipLotChecking) {
+            Long lotsSkipped, Long qualificationLots, Long skipLots, String reasonChangedSkipLot, Long qualifyingLotsRequested, Long overrideNumberOfDays, Date dateLastInspected, Date dateLastSkipped, String discontinueSampling, String recordUsedInSampling, String recordUsedInFirstReceiptChecking, String recordUsedInSkipLotChecking, String rStatus) {
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT RI_MASTER.*,\n"
-                + "         G_ITEM_MASTER.PART_CRITICALITY_CODE,\n"
-                + "         RI_SAMP_LEVEL.PLAN_CODE,\n"
-                + "         RI_SAMP_LEVEL.CURR_LEVEL,\n"
-                + "         RI_SAMP_LEVEL.PREV_LEVEL,\n"
-                + "         RI_SAMP_LEVEL.CHANGE_DIRECTION,\n"
-                + "         RI_SAMP_LEVEL.CHANGE_ID,\n"
-                + "         RI_SAMP_LEVEL.CHANGE_DATE as CHANGE_DATE_SAMPLE,\n"
-                + "         RI_SAMP_LEVEL.CHANGE_SOURCE,\n"
-                + "         RI_SAMP_LEVEL.CHANGE_REASON,\n"
-                + "         RI_SAMP_LEVEL.CURR_LVL_REV,\n"
-                + "         RI_SAMP_LEVEL.USE_AS_SAMP,\n"
-                + "         RI_SAMP_LEVEL.DISCONTINUE,\n"
-                + "         RI_SAMP_LEVEL.CHANGE_EVENT\n"
+                + "         G_ITEM_MASTER.PART_CRITICALITY_CODE \n"
+//                + "         RI_SAMP_LEVEL.PLAN_CODE,\n"
+//                + "         RI_SAMP_LEVEL.CURR_LEVEL,\n"
+//                + "         RI_SAMP_LEVEL.PREV_LEVEL,\n"
+//                + "         RI_SAMP_LEVEL.CHANGE_DIRECTION,\n"
+//                + "         RI_SAMP_LEVEL.CHANGE_ID,\n"
+//                + "         RI_SAMP_LEVEL.CHANGE_DATE as CHANGE_DATE_SAMPLE,\n"
+//                + "         RI_SAMP_LEVEL.CHANGE_SOURCE,\n"
+//                + "         RI_SAMP_LEVEL.CHANGE_REASON,\n"
+//                + "         RI_SAMP_LEVEL.CURR_LVL_REV,\n"
+//                + "         RI_SAMP_LEVEL.USE_AS_SAMP,\n"
+//                + "         RI_SAMP_LEVEL.DISCONTINUE,\n"
+//                + "         RI_SAMP_LEVEL.CHANGE_EVENT\n"
                 + "    FROM RI_MASTER RI_MASTER\n"
                 + "         LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n"
                 + "             ON     (RI_MASTER.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n"
                 + "                AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n"
-                + "         LEFT JOIN RI_SAMP_LEVEL RI_SAMP_LEVEL\n"
-                + "             ON     (RI_MASTER.RI_MASTER_PK = RI_SAMP_LEVEL.RI_MASTER_PK)\n"
-                + "                AND (RI_MASTER.BUSINESS_UNIT = RI_SAMP_LEVEL.BUSINESS_UNIT)\n"
+//                + "         LEFT JOIN RI_SAMP_LEVEL RI_SAMP_LEVEL\n"
+//                + "             ON     (RI_MASTER.RI_MASTER_PK = RI_SAMP_LEVEL.RI_MASTER_PK)\n"
+//                + "                AND (RI_MASTER.BUSINESS_UNIT = RI_SAMP_LEVEL.BUSINESS_UNIT)\n"
                 + "   WHERE (RI_MASTER.BUSINESS_UNIT = :businessUnit)");
         
         if(!isNullorEmpty(partNumber)) {
@@ -288,6 +289,21 @@ public class RiMasterDAO extends BaseDAO {
             sql.append(" AND (RI_MASTER.LOTS_SKIPPED = :lotsSkipped)");
         }
         
+        if( dateOfFirstReceipt != null){
+            sql.append("         AND (RI_MASTER.FIRST_DATE >= :dateOfFirstReceiptFrom)\n" );
+            sql.append("         AND (RI_MASTER.FIRST_DATE < :dateOfFirstReceiptTo)\n" );
+        }
+        
+        if( dateLastInspected != null){
+            sql.append("         AND (RI_MASTER.LAST_INSPECTION >= :dateOfLastInspFrom)\n" );
+            sql.append("         AND (RI_MASTER.LAST_INSPECTION < :dateOfLastInspTo)\n" );
+        }
+                
+        if( dateLastSkipped != null){
+            sql.append("         AND (RI_MASTER.LAST_SKIP_DATE >= :dateLastSkippedFrom)\n" );
+            sql.append("         AND (RI_MASTER.LAST_SKIP_DATE < :dateLastSkippedTo)\n" );
+        }
+        
         if(!isNull(qualificationLots)) {
             sql.append(" AND (RI_MASTER.QUAL_LOTS_COMPL = :qualificationLots)");
         }
@@ -331,7 +347,7 @@ public class RiMasterDAO extends BaseDAO {
             sql.append(" AND (RI_MASTER.USE_AS_SKIP_LOT = :recordUsedInSkipLotChecking)");
         }
         
-        sql.append(" AND (RI_MASTER.R_STATUS = 'A')");
+        sql.append(" AND (RI_MASTER.R_STATUS = :rStatus)");
         sql.append(" ORDER BY RI_MASTER.PART_NUMBER,\n"
                 + "         RI_MASTER.PART_REVISION,\n"
                 + "         RI_MASTER.SUPPLIER,\n"
@@ -340,8 +356,10 @@ public class RiMasterDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         
-        query.addEntity(RiMasterQueryResultRecordDTO.class);
-        
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+                
         if(!isNullorEmpty(partNumber)) {
             query.setParameter("partNumber", partNumber);
         }
@@ -428,6 +446,21 @@ public class RiMasterDAO extends BaseDAO {
         
         if(!isNullorEmpty(recordUsedInFirstReceiptChecking)) {
             query.setParameter("recordUsedInFirstReceiptChecking", recordUsedInFirstReceiptChecking);
+        }
+        
+        if(dateOfFirstReceipt != null){
+            query.setParameter( "dateOfFirstReceiptFrom", dateOfFirstReceipt);
+            query.setParameter( "dateOfFirstRrom", dateUtils.addDay(dateOfFirstReceipt, 1));
+        }
+        
+        if(dateLastInspected != null){
+            query.setParameter( "dateLastInspectedFrom", dateLastInspected);
+            query.setParameter( "dateLastInspectedTo", dateUtils.addDay(dateLastInspected, 1));
+        }
+                
+        if(dateLastSkipped != null){
+            query.setParameter( "dateLastSkippedFrom", dateLastSkipped);
+            query.setParameter( "dateLastSkippedTo", dateUtils.addDay(dateLastSkipped, 1));
         }
         
         query.setParameterList("businessUnitList", businessUnitList);
@@ -618,6 +651,46 @@ public class RiMasterDAO extends BaseDAO {
                     session.save(riSkipLotHist);
                 }
             }
+            session.flush();
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
+    }
+    
+    @Transactional
+    public boolean saveUpdateRiSmapleLevel(List<RiSampLevel> riSampLevelList, long riMasterPk) throws Exception {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            for(RiSampLevel riSampLevel: riSampLevelList){
+                RiSampLevelHist riSampleLevelHist =  new RiSampLevelHist();
+                if(riSampLevel.getRiMasterPk() == 0){
+                    riSampLevel.setRiMasterPk(riMasterPk);
+                    riSampLevel.setCurrLvlRev(new Long(1));
+                    riSampLevel.setChangeDate(dateUtils.getCurrentDBDate());
+                    session.save(riSampLevel);
+                }
+                else{
+                    riSampLevel.setCurrLvlRev(riSampLevel.getCurrLvlRev()+1);
+                    riSampLevel.setChangeDate(dateUtils.getCurrentDBDate());
+                    session.update(riSampLevel);
+                }
+                org.springframework.beans.BeanUtils.copyProperties(riSampLevel, riSampleLevelHist);
+                session.save(riSampleLevelHist);
+                
+            }
 
             transaction.commit();
             session.close();
@@ -631,6 +704,17 @@ public class RiMasterDAO extends BaseDAO {
             throw e;
         }
         return isSuccess;
+    }
+    
+    @Transactional
+    public RiSampLevel getRiSampLevelRecord(String planCode, long riMasterPk, String businessUnit) {
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(RiSampLevel.class);
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
+       cr.add(Restrictions.eq("riMasterPk", riMasterPk));   
+       cr.add(Restrictions.eq("planCode", planCode));    
+       RiSampLevel riSampLevel = (RiSampLevel) cr.uniqueResult();
+       return riSampLevel;
     }
     
     @Transactional
@@ -681,8 +765,8 @@ public class RiMasterDAO extends BaseDAO {
        cr.add(Restrictions.eq("manufacturer", manufacturer)); 
        cr.add(Restrictions.eq("siteCode", siteCode)); 
        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-       RiSkipLotHist riFirstReceiptHist = (RiSkipLotHist) cr.uniqueResult();
-       return riFirstReceiptHist;
+       RiSkipLotHist riSkipLotHist = (RiSkipLotHist) cr.uniqueResult();
+       return riSkipLotHist;
     }
     
 }

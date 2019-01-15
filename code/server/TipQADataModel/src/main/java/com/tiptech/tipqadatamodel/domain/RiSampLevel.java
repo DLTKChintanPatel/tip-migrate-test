@@ -1,4 +1,4 @@
-// LINT_TAG 8066B33970C7FCDCF8D3CF8A8AE9249A3EC42F1CD4B3E5A1ACFFCA0B966AF8F0
+// LINT_TAG 7C80B48ECCC4581E16AA22578D4CBC3CDA694BC8D27CC63F58A51BF54EE87EB3
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -33,8 +33,9 @@ public class RiSampLevel implements Serializable {
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date changeEvent;
     private long riMasterPk;
-        //Non Db Field
+    //Non Db Field
     private String riSampleType;
+    private String isEdited; 
 
     public RiSampLevel() {
     }
@@ -166,5 +167,15 @@ public class RiSampLevel implements Serializable {
     public void setRiSampleType(String riSampleType) {
         this.riSampleType = riSampleType;
     }
+
+    public String getIsEdited() {
+        return isEdited;
+    }
+
+    public void setIsEdited(String isEdited) {
+        this.isEdited = isEdited;
+    }
+    
+    
 
 }

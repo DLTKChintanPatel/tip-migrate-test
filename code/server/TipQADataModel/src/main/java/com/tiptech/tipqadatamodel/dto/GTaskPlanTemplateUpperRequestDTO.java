@@ -1,4 +1,4 @@
-// LINT_TAG 95481E04EC9D5B625968786A1CD2AFD77ADF8E83EAA7452429AB771195DEE480
+// LINT_TAG 767B1EC717C13FCF6C9DE17BA44C4EFEEA461D1D7ACD2ACA78CA989832F75596
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
