@@ -1,4 +1,4 @@
-// LINT_TAG 6E0DDA1D5939BDA42C7959CB9985EEE5031BC624D0A2B6CAF9A54F78B9552068
+// LINT_TAG C22ED05A89D21629BE0A6B54040BB127619ACEC6A043F52F2F4D5CBBCE9EAAC
 'use strict';
 import $log from 'hlog';
 import DocumentManagementController from '../../documentManagement.controller'
@@ -11,10 +11,10 @@ import {
 } from './../../../../grid/grid.controller';
 
 import {openCauseCodeFindForm} from '../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
-
+import {openPartNumberFindForm} from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 class DmAssociatedPartNumbersController extends DocumentManagementController {
-    constructor(dmAssociatedPartNumbersService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, caTypeService, messageDialogBoxService) {
-        super("dmAssociatedPartNumbers", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+    constructor(dmAssociatedPartNumbersService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        super("dmAssociatedPartNumbers", dataService, documentManagementdomain, dmAssociatedPartNumbersService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -29,7 +29,8 @@ class DmAssociatedPartNumbersController extends DocumentManagementController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.todayDate=new Date();
+        //this.userData = this.dataService.getUser().getUserData();
         this.gridContainer = "dmAssociatedPartNumbers";
         if(this.userData.menuAccessMap.CAfrmCaTypeToCC160 && this.userData.menuAccessMap.CAfrmCaTypeToCC160.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
@@ -44,25 +45,26 @@ class DmAssociatedPartNumbersController extends DocumentManagementController {
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+        //if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
-                type: this.domain.currentSelectedRecord.type,
-                businessUnit: this.domain.currentSelectedRecord.businessUnit
+                dmsn: this.domain.documentBean.dmsn,
+                //dmsn: 19,
+                businessUnit: this.userData.businessUnit
             }
 
-            this.dmAssociatedPartNumbersService.getCaTypeCauseCdRelList(params).then(data => {
+            this.dmAssociatedPartNumbersService.getdmAssocPartNumist(params).then(data => {
                 if(data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.caTypeCauseCdRelList != null) {
-                        this.gridData = data.caTypeCauseCdRelList;
+                    if(data != null) {
+                        this.gridData = data;
                     } else {
                         this.gridData = [];
                     }
                 }
             })
-        }
+        //}
     }
 
     getGridConfig() {
@@ -163,6 +165,18 @@ class DmAssociatedPartNumbersController extends DocumentManagementController {
                         },
                     ];
                 }
+                if(col.dataField === 'partNumber'){
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.partNumber) {
+                            container.append(`${options.data.partNumber} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit==self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openPartNumberFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
             });
         };
 
@@ -188,11 +202,37 @@ class DmAssociatedPartNumbersController extends DocumentManagementController {
             openCauseCodeFindForm(this, 'CA', this.selectMultipleRelation);
         }
     }
-
-    insertMultipleRelation() {
+    openPartNumberFindForm(){
         this.selectMultipleRelation = true;
-        angular.element('#causeCodeQuery').modal('show');
-        openCauseCodeFindForm(this, 'CA', this.selectMultipleRelation);
+        angular.element('#partNumberQuery').modal('show');
+        openPartNumberFindForm(this,this.selectMultipleRelation);
+    }
+    partNumberFFindFormGridMutipleClickOK(res){
+        angular.element('#partNumberQuery').modal('hide');
+        this.gridData=res;
+    }
+    partNumberFindFormGridClickOK(res){
+        angular.element('#partNumberQuery').modal('hide');
+        this.gridData[this.selectedRelationIndex].partNumber=res.partNumber;
+        this.gridData[this.selectedRelationIndex].description=res.partDesc;
+        this.gridData[this.selectedRelationIndex].designAuthority=res.designAuthority;
+        this.gridData[this.selectedRelationIndex].partGroup=res.partGroup;
+        this.gridData[this.selectedRelationIndex].partCriticalityCode=res.partCriticalityCode;
+        this.gridData[this.selectedRelationIndex].buyer=res.partBuyer;
+        this.gridData[this.selectedRelationIndex].planner=res.partPlanner;
+        this.gridData[this.selectedRelationIndex].dateModified=this.dateToFrmtDate(this.todayDate);
+        this.gridData[this.selectedRelationIndex].whoModified=this.userData.loginID;
+        this.domain.relationDataEdited = true;
+        this.domain.relationDataEdited1 = false;
+        this.relationIsScreenReadOnly = false;
+    }
+    insertMultipleRelation() {
+        // this.selectMultipleRelation = true;
+        // angular.element('#causeCodeQuery').modal('show');
+        // openCauseCodeFindForm(this, 'CA', this.selectMultipleRelation);
+        this.selectMultipleRelation = false;
+        angular.element('#partNumberQuery').modal('show');
+        openPartNumberFindForm(this,this.selectMultipleRelation);
     }
 
     causeCodeFindFormGridMutipleClickOK(selectedRows) {
@@ -240,20 +280,37 @@ class DmAssociatedPartNumbersController extends DocumentManagementController {
 
     addRelation() {
         this.isCreatingNewRelation = true;
-        this.domain.relationDataEdited = true;
+        this.domain.relationDataEdited = false;
+        this.domain.relationDataEdited1 = true;
         let newRelation = {
-            caType: this.domain.currentSelectedRecord.type,
-            causeCode: null,
-            causeLongDesc: null,
-            origBusinessUnit: this.userData.businessUnit,
+            dmsn: this.domain.documentBean.dmsn, 
+            partNumber: null,
+            siteCode: null,
+            whoModified: null,
+            dateModified: null,
+            dmsnBusinessUnit:this.userData.businessUnit,
+            description:null,
+            designAuthority:null,
+            partCriticalityCode:null,
+            partGroup:null,
+            buyer:null,
+            planner:null,
+            comodityCode:null,
+            gdmItemMasterRelPk:null,
             businessUnit: this.userData.businessUnit
+            // caType: this.domain.currentSelectedRecord.type,
+            // causeCode: null,
+            // causeLongDesc: null,
+            // origBusinessUnit: this.userData.businessUnit,
+            // businessUnit: this.userData.businessUnit
         }
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-        this.openGridCauseCodeFindForm(this.selectedRelationIndex);
+        //this.openGridCauseCodeFindForm(this.selectedRelationIndex);
+        //this.openPartNumberFindForm();
     }
 
     cancelRelationChanges() {
@@ -274,29 +331,50 @@ class DmAssociatedPartNumbersController extends DocumentManagementController {
     }
 
     saveRelationChanges() {
-        let params = {
-            caTypeCauseCdRelRecord: this.selectedRelation,
-            isNew: this.isCreatingNewRelation
-        };
-
-        if(params.caTypeCauseCdRelRecord.causeCode) {
-            this.dmAssociatedPartNumbersService.updateSaveCaTypeCauseCdRelRecord(params).then(data => {
-                if(data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    let index = this.gridData.indexOf(this.selectedRelation);
-                    if(index != -1) {
-                        this.gridData[index] = data.caTypeCauseCdRelRecord;
-                    }
-                    this.isCreatingNewRelation = false;
-                    this.domain.relationDataEdited = false;
-                }
-            })
-        } else {
-            let warningMessage = this.vari[0].ENTER_VALID_CAUSE_CODE;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        let dataToSave = []; 
+        for(let i=0;i<this.gridData.length;i++){
+            let params={
+                GDmItemMasterRelPk:0,
+                dmsn:0,
+                partNumber:this.gridData[this.selectedRelationIndex].partNumber,
+                businessUnit:this.userData.businessUnit,
+                whoModified:this.userData.loginId,
+                dateModified:this.dateToFrmtDate(this.todayDate),
+                dmsnBusinessUnit:this.userData.businessUnit
+            }
+            dataToSave.push(params);
         }
+        if(dataToSave.length>0){
+            let params = {
+                dmsn:this.domain.documentBean.dmsn,
+                dmItemMasterRelList:angular.copy(dataToSave)
+            };
+            if(params.dmsn>0){
+                this.dmAssociatedPartNumbersService.updateSavedmAssocPartNumberRecord(params).then(data => {
+                    if(data.message) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let index = this.gridData.indexOf(this.selectedRelation);
+                        if(index != -1) {
+                            this.gridData[index] = data.caTypeCategoryCdRelRecord;
+                        }
+                        this.isCreatingNewRelation = false;
+                        this.domain.relationDataEdited = false;
+                    }
+                })
+            }else {
+                //alert("Invalid Document Number");
+                let warningMessage = this.vari[0].ENTER_VALID_DOCUMENT_NUMBER;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        }else{
+            let warningMessage = this.vari[0].ENTER_VALID_DOCUMENT_NUMBER;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+
+        let warningMessage = this.vari[0].NO_RECORD_FOUND;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     openDeleteRelationConfirmation() {
@@ -310,12 +388,12 @@ class DmAssociatedPartNumbersController extends DocumentManagementController {
 
     deleteRelation() {
         let params = {
-            caType: this.selectedRelation.caType,
-            causeCode: this.selectedRelation.causeCode,
-            businessUnit: this.selectedRelation.businessUnit
+            partNumber: this.gridData[this.selectedRelationIndex].partNumber,
+            dmsn: this.domain.documentBean.dmsn,
+            businessUnit: this.userData.businessUnit
         }
 
-        this.dmAssociatedPartNumbersService.deleteCaTypeCauseCdRelRecord(params).then(data => {
+        this.dmAssociatedPartNumbersService.deleteAssociatePartNumRecord(params).then(data => {
             if(data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,4 +1,4 @@
-// LINT_TAG BDD4D11544B68F11A3954CCE5C77499ED277770ED6F9043852C2A04B70C0F215
+// LINT_TAG 373A53ED3F02496EB747CD62D314820AA29CCFA1552B9A1176BB9C339467D45D
 'use strict';
 
 class SampleMethodService {
@@ -7,12 +7,7 @@ class SampleMethodService {
     }
 
     saveOrUpdateRecord(params) {
-        return new Promise((resolve, reject) => {
-            resolve({
-                sampleMethodRecord: params.sampleMethod
-            });
-        });
-        // return this.dataService.saveOrUpdateSampleMethod(params).then(result => result.data);
+        return this.dataService.saveOrUpdateSampleMethod(params).then(result => result.data);
     }
     
     static factory ( dataService ) {

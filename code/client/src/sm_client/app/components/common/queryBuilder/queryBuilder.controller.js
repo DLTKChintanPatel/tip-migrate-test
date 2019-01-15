@@ -1,4 +1,4 @@
-// LINT_TAG 8BDE6ED9A405847FAA58AB3746A693EE1279CCCACC272F5640FE3DCFDB4B3489
+// LINT_TAG 76DB009125BC9FAA212CECF63B1BA327E33ED5EAB798189F6E585E902BCEAA9B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -124,7 +124,7 @@ class QueryBuilderController extends ComponentController {
         if ( op.valAllowed == "T" ) {
             element = this.lookUpUIElementById[-1];
             condition.criteriaValue = this.captureValue(this, element, op);
-            if (!this.validateCriteriaValueBasedOnValidationType(op.ValType, condition.criteriaValue)) {
+            if (!this.validateCriteriaValueBasedOnValidationType(op.valType, condition.criteriaValue)) {
 
                 this.warningMessage = this.vari[0].QUERY_CRIT_REQUIRED;
                 angular.element('#warningMess').modal('show');

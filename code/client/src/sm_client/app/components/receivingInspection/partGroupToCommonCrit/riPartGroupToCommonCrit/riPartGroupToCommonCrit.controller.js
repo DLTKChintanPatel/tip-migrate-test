@@ -1,4 +1,4 @@
-// LINT_TAG AF589981E308C5B71364B5622A6D4387EDD567A0055E451D24143F622B1E83BD
+// LINT_TAG AA4153C19F4D146AA0C8E26CE7ED2627E8664C849FC926F8CA1CB6BB4D327E6C
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -56,9 +56,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         if(currentPartGroupCode){
             let params ={
                 partGroup: currentPartGroupCode.partGroup,
-                rStatus: "A",
-                activatedCriterias: !this.queryInactiveCriterias,
-                getAllRecords: false
+                businessUnit: this.userData.businessUnit
             }
             this.riPartGroupToCommonCritService.getRIPartGroupToCommonCriteriaList(params).then(data =>{
                 if(data.message){
@@ -67,8 +65,8 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                     modalElem.modal('show');
                 }
                 else{
-                    this.riPartGroupToCommonCritListGridData = data.partGroupToCommonCritList
-                    this.originalGridData = angular.copy(data.partGroupToCommonCritList)
+                    this.riPartGroupToCommonCritListGridData = data.partGrpToCommCritList
+                    this.originalGridData = angular.copy(data.partGrpToCommCritList)
                     this.refreshMapSource();
                     this.relationDataEdited = false;
                     if (this.riPartGroupToCommonCritListGridData.length) {
@@ -292,13 +290,9 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
     saveRIPartGroupToCommonCritList(criteriaList){
         if(this.riPartGroupToCommonCritListGridData && this.riPartGroupToCommonCritListGridData.length > 0){
             let params = {
-                auditPgrpToCommonCritList: criteriaList,
+                partGrpToCommCritList: criteriaList,
                 partGroup: this.domain.getCurrentPartGroupData().partGroup,
-                businessUnit: this.userData.businessUnit,
-                parentBusinessUnit: this.userData.masterBusinessUnit,
-                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-                loginId: this.userData.loginId,
-                activateCriterias: true
+                businessUnit: this.userData.businessUnit
             }
             this.riPartGroupToCommonCritService.saveRIPartGroupToCommonCritData(params).then(data =>{
                 if(data.message){
@@ -312,44 +306,44 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         }
     }
 
-    activatePartGroupToCommonCritData(){
-        let dataGrid = getGridInstance(this.riPartGroupToCommonCritListGridContainer);
-        let selectedCriterias = dataGrid.getSelectedRowsData();
-        let criteriasToBeActivated = []
-        if(selectedCriterias && selectedCriterias.length>0){
-            for(let i=0;i<selectedCriterias.length ; i++){
-                let criteriaObj ={
-                    amAuditToCritPk: selectedCriterias[i].amCommToCritPk,
-                    critCode: selectedCriterias[i].critCode,
-                    critDesc: selectedCriterias[i].critDesc,
-                    critCodeOrder: selectedCriterias[i].critCodeOrder,
-                    origBusinessUnit: selectedCriterias[i].origBusinessUnit,
-                    businessUnit: selectedCriterias[i].businessUnit,
-                    partGroup: this.domain.getCurrentPartGroupData().partGroup,
-                    rStatus: "A"
-                }
-                criteriasToBeActivated.push(criteriaObj)
-            }
-            let params = {
-                auditPgrpToCommonCritList:criteriasToBeActivated ,
-                partGroup: this.domain.getCurrentPartGroupData().partGroup,
-                businessUnit: this.userData.businessUnit,
-                parentBusinessUnit: this.userData.masterBusinessUnit,
-                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-                loginId: this.userData.loginId,
-                activateCriterias: true
-            }
-            this.riPartGroupToCommonCritService.saveRIPartGroupToCommonCritData(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#partGroupToCommonCritListWarningModal').modal('show');
-                }
-                else{
-                    this.loadCommonCritList()
-                }
-            })
-        }
-    }
+    // activatePartGroupToCommonCritData(){
+    //     let dataGrid = getGridInstance(this.riPartGroupToCommonCritListGridContainer);
+    //     let selectedCriterias = dataGrid.getSelectedRowsData();
+    //     let criteriasToBeActivated = []
+    //     if(selectedCriterias && selectedCriterias.length>0){
+    //         for(let i=0;i<selectedCriterias.length ; i++){
+    //             let criteriaObj ={
+    //                 amAuditToCritPk: selectedCriterias[i].amCommToCritPk,
+    //                 critCode: selectedCriterias[i].critCode,
+    //                 critDesc: selectedCriterias[i].critDesc,
+    //                 critCodeOrder: selectedCriterias[i].critCodeOrder,
+    //                 origBusinessUnit: selectedCriterias[i].origBusinessUnit,
+    //                 businessUnit: selectedCriterias[i].businessUnit,
+    //                 partGroup: this.domain.getCurrentPartGroupData().partGroup,
+    //                 rStatus: "A"
+    //             }
+    //             criteriasToBeActivated.push(criteriaObj)
+    //         }
+    //         let params = {
+    //             auditPgrpToCommonCritList:criteriasToBeActivated ,
+    //             partGroup: this.domain.getCurrentPartGroupData().partGroup,
+    //             businessUnit: this.userData.businessUnit,
+    //             parentBusinessUnit: this.userData.masterBusinessUnit,
+    //             allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+    //             loginId: this.userData.loginId,
+    //             activateCriterias: true
+    //         }
+    //         this.riPartGroupToCommonCritService.saveRIPartGroupToCommonCritData(params).then(data =>{
+    //             if(data.message){
+    //                 this.warningMessage = data.message
+    //                 angular.element('#partGroupToCommonCritListWarningModal').modal('show');
+    //             }
+    //             else{
+    //                 this.loadCommonCritList()
+    //             }
+    //         })
+    //     }
+    // }
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
@@ -364,15 +358,15 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
     deactivatePartGroupToCommonCritData(){
         let dataGrid = getGridInstance(this.riPartGroupToCommonCritListGridContainer);
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
+
+        selectedCriteriaRelationToBeDeactivated.forEach(crit => {
+            crit.isDeleting = true;
+        })
         if(selectedCriteriaRelationToBeDeactivated &&  selectedCriteriaRelationToBeDeactivated.length > 0 && selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit){
             let params = {
-                auditPgrpToCommonCritList: selectedCriteriaRelationToBeDeactivated,
+                partGrpToCommCritList: selectedCriteriaRelationToBeDeactivated,
                 partGroup: this.domain.getCurrentPartGroupData().partGroup,
                 businessUnit: this.userData.businessUnit,
-                parentBusinessUnit: this.userData.masterBusinessUnit,
-                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-                loginId: this.userData.loginId,
-                activateCriterias: false
             }
             this.riPartGroupToCommonCritService.saveRIPartGroupToCommonCritData(params).then(data =>{
                 if(data.message){

@@ -19,10 +19,10 @@ public class TC002_03 extends ApplicationKeywords {
 		try {
 			accessControl = new AccessControl(obj);
 
-			String input = retrieve("InputData");
+			//String input = retrieve("InputData");
 
 			clickOnSideTab("Access Control");
-			clickOnTab("Login Id");
+			clickOnAccessControlTab("Login Id");
 
 		} catch (Exception e) {
 			testStepFailed("Verify active status query results case failed. ERROR :" + e.getClass());

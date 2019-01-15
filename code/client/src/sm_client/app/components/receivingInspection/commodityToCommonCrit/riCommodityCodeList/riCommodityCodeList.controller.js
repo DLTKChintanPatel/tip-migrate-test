@@ -1,4 +1,4 @@
-// LINT_TAG A1C259FA01BBD08B123EDC6DE3E78B6F9FD921963BB8D106CC7BAC57F490DBE0
+// LINT_TAG AAC16C47E4C0C8BFD47E356D94BF826BDCFF257EAB95A37096EB083FF64F7CE6
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -15,7 +15,6 @@ class RiCommodityCodeListController extends CommodityToCommonRelation {
         this.ricommoditytocommonrelationdomain = ricommoditytocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
         this.riCommodityCodeListGridConfig = this.getGridConfig();
-        this.riCommodityListGridData = this.ricommoditytocommonrelationdomain.getCommodityListForUI();
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.riCommodityListGridData,
@@ -27,6 +26,7 @@ class RiCommodityCodeListController extends CommodityToCommonRelation {
         $scope.$on('COMMODITY_CHANGED',function(event,arg){
             self.changeSelectedRow();
          });
+        this.riCommodityListGridData = this.ricommoditytocommonrelationdomain.getCommodityListForUI();
     }
 
     getGridConfig(){

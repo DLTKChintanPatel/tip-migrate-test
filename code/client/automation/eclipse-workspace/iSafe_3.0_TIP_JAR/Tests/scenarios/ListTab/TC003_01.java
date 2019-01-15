@@ -16,7 +16,7 @@ public class TC003_01 extends ApplicationKeywords{
 		super(obj);
 		this.obj=obj;
 	}
-	public void QueryFormAutoFill()
+	public void queryFormAutoFill()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
@@ -28,7 +28,7 @@ public class TC003_01 extends ApplicationKeywords{
 		
 		
 		clickOnSideTab("Access Control");
-		clickOnTab("Login Id");
+		clickOnAccessControlTab("Login Id");
 
 		accessControl.enterQueryAndVerifyAutoFillElementPresent(loginIdFieldName, loginId,elementLabel);
 		

@@ -1,4 +1,4 @@
-// LINT_TAG 1513B612FEFD1A4A820F347C63AF29718BD7BD8C3394E9F50935EAD239F72A9B
+// LINT_TAG C7750BAEDC415E6E2DC8447AE8A77F6C8CF5E113938BBF15F58D6759815371E7
 'use strict';
 import $log from 'hlog';
 
@@ -6,31 +6,49 @@ const SC = new WeakMap();
 class IpTypeParamsDomain {
     constructor () {
         SC.set( this, {} );
+
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        this.recordCreationInProcess = false;
+
         this.newQueryExecuted = false;
         this.saveDataDisable = true;
         this.dataChanged = false;
         // this.isDefaultListsLoaded = false;
         // this.isAqlListDataLoaded = false
         // this.showIpTypeHistory = false;
-
+        this.queryObject = {};
         this.mapSource = [];  
-        this.ipTypeParamsGridData = [];
+        this.riMasterRelGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentIpTypeParamsRecordIndex = 0;
+        this.currentRiMasterRelRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
+        this.riSetup = null;
+
+        this.partNumberDisabled = false;
+        this.supplierSiteCodeDisabled = false;
+        this.partFamilyDisabled = false;
+        this.manufacturerDisabled = false;
         // this.criteriaStatusList = [];
     }
 
     clear () {
         this.mapSource = [];  
-        this.ipTypeParamsGridData = []
+        this.riMasterRelGridData = []
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentIpTypeParamsRecordIndex = 0
+        this.currentRiMasterRelRecordIndex = 0
         this.currentRecordIndex = 0
         this.currentGridResults = []
+    }
+
+    headerFlagsReset(){
+        this.partNumberDisabled = false;
+        this.supplierSiteCodeDisabled = false;
+        this.partFamilyDisabled = false;
+        this.manufacturerDisabled = false;
     }
 
     getSelectedListRow(){

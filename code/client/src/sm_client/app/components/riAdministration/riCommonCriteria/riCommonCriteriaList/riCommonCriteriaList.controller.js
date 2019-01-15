@@ -1,4 +1,4 @@
-// LINT_TAG 753CCB43DEA43DE71C4CB5880633D7024374B8D74909D22131725A88D30D532
+// LINT_TAG FDB9BEDF7F9B56C52EF166A3C137E5288E994C362EFFF512D9BFCD2A0BF31497
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riCommonCriteria.controller';
@@ -189,7 +189,7 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riCommonCriteriaListGridContainer, self.riCommonCriteriaListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riCommonCriteriaList );
         };
         return gridConfig;
     }

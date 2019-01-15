@@ -1,4 +1,4 @@
-// LINT_TAG E3CA6DE9017894AD080347ADF8D6EE36313CE4055262EC6D6F0367060F16F86A
+// LINT_TAG E2EC708D7DE158831D8FABF6BEB29EB79FFB29B093688DA957FE3EAFC995219B
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -21,8 +21,9 @@ class RiPartGroupQueryController extends PartGroupToCommonRelationController {
 
     query(){
         let params = {
-            description: this.partGroupDesc,
+            partGroupDesc: this.partGroupDesc,
             partGroup: this.partGroup ? this.partGroup.toUpperCase(): this.partGroup,
+            businessUnit: this.userData.businessUnit
         }
         this.riPartGroupQueryService.getPartGroupListForPartGroupToCommonRel(params).then(data =>{
             if(data.message){

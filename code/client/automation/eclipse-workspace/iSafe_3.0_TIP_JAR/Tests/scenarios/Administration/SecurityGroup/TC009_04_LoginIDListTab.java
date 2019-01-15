@@ -21,7 +21,7 @@ public class TC009_04_LoginIDListTab extends ApplicationKeywords{
 	}
 
 
-	public void LoginIDListTab()
+	public void loginIDListTab()
 	{
 		obj.driver = driver;
 
@@ -31,27 +31,50 @@ public class TC009_04_LoginIDListTab extends ApplicationKeywords{
 		String loginId = retrieve("LoginId");
 		String securityGroup = retrieve("SecurityGroup");
 		String securityGroupDescription = retrieve("Description");
+		//String inactiveLoginId = retrieve("InactiveLoginID");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Security Group");	
+		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
-		administration.clickOnSecurityGroupTabs("Login Id List");
+		waitTime(7);
+		clickOnTab("Login Id List");
+
+		testStepInfo("WR-V-35484-0120.01");
 		administration.verifyTabMayPresent("Login Id List");
+
+		testStepInfo("WR-V-35484-0120.03");
 		administration.verifySecurityGroupColumnHeader("Login ID");
+
+		testStepInfo("WR-V-35484-0120.04");
 		administration.verifySecurityGroupColumnHeader("Department Number");
+
+		testStepInfo("WR-V-35484-0120.05");
 		administration.verifySecurityGroupColumnHeader("First Name");
+
+		testStepInfo("WR-V-35484-0120.06");
 		administration.verifySecurityGroupColumnHeader("Last Name");
+
+		testStepInfo("WR-V-35484-0120.07");
 		administration.verifySecurityGroupColumnHeader("Supervisor");
+
+		testStepInfo("WR-V-35484-0120.08");
 		administration.verifySecurityGroupColumnHeader("Inspection Stamp");
 
+		//TODO:WR-V-35484-0120.09
+		/*		testStepInfo("WR-V-35484-0120.09");
+		administration.clickOnTabs("QUERY");
+		clickOnButton("Clear");
+		administration.verifyDivCheckboxState("Active", "checked");
+		clickOnButton("Ok");
+		administration.clickOnTabs("Login Id List");
+		administration.verifyTableDoesNotContain("Login ID", inactiveLoginId, "gridListContainer");*/
 
 
-		
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}

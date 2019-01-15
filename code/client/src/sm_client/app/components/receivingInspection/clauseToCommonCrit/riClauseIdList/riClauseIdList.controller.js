@@ -1,11 +1,11 @@
-// LINT_TAG 7DE7EB092065BE09E2564778A84A9AD8F5CAA98BA676DB4EA55456A0FECC41F0
+// LINT_TAG 79EF253025C886ABFEF8318543FF6D7BFC0EADB304C82A5190B6EE15DCC6ADA9
 'use strict';
 import $log from 'hlog';
-import CommodityToCommonRelation from '../riClauseToCommonRelation.controller';
+import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
-class RiClauseIdListController extends CommodityToCommonRelation {
+class RiClauseIdListController extends ClauseToCommonRelation {
     constructor(riClauseIdListService, dataService, $state, riclausetocommonrelationdomain, $stateParams, $q, $scope) {
         super('riClauseIdList', dataService, riclausetocommonrelationdomain, riClauseIdListService, $state, $stateParams, $q, $scope);
         // super.activate();
@@ -15,7 +15,7 @@ class RiClauseIdListController extends CommodityToCommonRelation {
         this.riclausetocommonrelationdomain = riclausetocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
         this.riClauseIdListGridConfig = this.getGridConfig();
-        this.riClauseListGridData = this.riclausetocommonrelationdomain.getCommodityListForUI();
+        this.riClauseListGridData = this.riclausetocommonrelationdomain.getClauseListForUI();
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.riClauseListGridData,
@@ -31,7 +31,7 @@ class RiClauseIdListController extends CommodityToCommonRelation {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.riClauseIdListService.getCommodityListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.riClauseIdListService.getClauseListGridColumns(this.vari[0]);
         gridConfig['paging'] = {
             pageSize: 10
         }
@@ -40,11 +40,11 @@ class RiClauseIdListController extends CommodityToCommonRelation {
             dataSource: 'vm.results',
         }
         gridConfig['onInitialized'] = (e) =>{
-            if(!this.isEmpty(this.riclausetocommonrelationdomain.commodityGridState)){
-                if(!this.isEmpty(this.riclausetocommonrelationdomain.currentCommodityCodeData)){
-                    this.riclausetocommonrelationdomain.commodityGridState.selectedRowKeys = this.riclausetocommonrelationdomain.currentCommodityCodeData
+            if(!this.isEmpty(this.riclausetocommonrelationdomain.clauseGridState)){
+                if(!this.isEmpty(this.riclausetocommonrelationdomain.currentClauseCodeData)){
+                    this.riclausetocommonrelationdomain.clauseGridState.selectedRowKeys = this.riclausetocommonrelationdomain.currentClauseCodeData
                 }
-                e.component.state(this.riclausetocommonrelationdomain.commodityGridState);
+                e.component.state(this.riclausetocommonrelationdomain.clauseGridState);
             }
         }
         let superOnContentReady = gridConfig['onContentReady'];
@@ -55,18 +55,18 @@ class RiClauseIdListController extends CommodityToCommonRelation {
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if(filter){
-                this.riclausetocommonrelationdomain.currentCommodityCodeData = {}
+                this.riclausetocommonrelationdomain.currentClauseCodeData = {}
             }
-            if(!this.isEmpty(this.riclausetocommonrelationdomain.currentCommodityCodeData)){
+            if(!this.isEmpty(this.riclausetocommonrelationdomain.currentClauseCodeData)){
                 this.changeSelectedRow();
             }else{
                 e.component.selectRowsByIndexes(0);
-                this.riclausetocommonrelationdomain.currentCommodityCodeData = e.component.getSelectedRowsData()[0]
+                this.riclausetocommonrelationdomain.currentClauseCodeData = e.component.getSelectedRowsData()[0]
                 this.updateHeaderInfo(e.component.getSelectedRowsData()[0])
             }   
             this.mapSource.filter(filter ? filter: null);
             this.mapSource.sort(sortOptions ? sortOptions:null);
-            this.riclausetocommonrelationdomain.commodityList = this.mapSource.store()._array;
+            this.riclausetocommonrelationdomain.clauseList = this.mapSource.store()._array;
             // dataGrid.filter(filter);
             let self_ = this
             if (filter || sortOptions){
@@ -74,14 +74,14 @@ class RiClauseIdListController extends CommodityToCommonRelation {
                 .done(function (items) {
                     $log.info('My filtered datasource', items);
                     
-                    self_.riclausetocommonrelationdomain.commodityList= items;
+                    self_.riclausetocommonrelationdomain.clauseList= items;
                 });
             }
 
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            this.riclausetocommonrelationdomain.setCurrentCommodityCodeData(e.selectedRowsData[0]);
+            this.riclausetocommonrelationdomain.setCurrentClauseCodeData(e.selectedRowsData[0]);
             this.updateHeaderInfo(e.selectedRowsData[0]);
             
         }
@@ -94,7 +94,7 @@ class RiClauseIdListController extends CommodityToCommonRelation {
         }
         gridConfig['onDisposing'] = (e) => {
             
-            this.riclausetocommonrelationdomain.commodityGridState = e.component.state() ;
+            this.riclausetocommonrelationdomain.clauseGridState = e.component.state() ;
             $log.info('onDisposing', e);
             
         }
@@ -107,8 +107,8 @@ class RiClauseIdListController extends CommodityToCommonRelation {
 
     updateHeaderInfo(data){
         if(data){
-            this.riclausetocommonrelationdomain.currentCommodityRecordIndex = this.riclausetocommonrelationdomain.commodityListForUI.indexOf(data);
-            $("#commodityCode").val(data.commRefNum)
+            this.riclausetocommonrelationdomain.currentClauseRecordIndex = this.riclausetocommonrelationdomain.clauseListForUI.indexOf(data);
+            $("#clauseCode").val(data.commRefNum)
             $("#commCodeDesc").val(data.commDesc)
         }
 
@@ -116,7 +116,7 @@ class RiClauseIdListController extends CommodityToCommonRelation {
 
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.riClauseIdListGridContainer);
-        dataGrid.selectRows(this.riclausetocommonrelationdomain.currentCommodityCodeData, false);
+        dataGrid.selectRows(this.riclausetocommonrelationdomain.currentClauseCodeData, false);
     }
 
     isEmpty(obj) {

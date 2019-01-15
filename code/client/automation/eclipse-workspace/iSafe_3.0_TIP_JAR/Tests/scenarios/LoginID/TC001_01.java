@@ -20,7 +20,7 @@ public class TC001_01 extends ApplicationKeywords{
 	}
 
 
-	public void ApprovalGroup_AM()
+	public void accessControl_LoginId()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
@@ -29,22 +29,22 @@ public class TC001_01 extends ApplicationKeywords{
 		String loginId = retrieve("LoginId");
 		String bu = retrieve("BU");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		
 		//WR-V-35484-0001.01
 		//WR-V-35484-0001.21
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Form View","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
@@ -52,30 +52,30 @@ public class TC001_01 extends ApplicationKeywords{
 		
 		
 		//WR-V-35484-0001.03
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Form View","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Login ID");
 
 		//WR-V-35484-0001.02
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Form View","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
@@ -86,10 +86,10 @@ public class TC001_01 extends ApplicationKeywords{
 		
 		//WR-V-35484-0001.09
 		//TODO: Verify that this test is accurate; it seems that even if the setting this is tested is NOT set to "Full Access", the user can still edit the whole page on the Logins tab
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Form View","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
@@ -99,12 +99,12 @@ public class TC001_01 extends ApplicationKeywords{
 		clickOnButton("Ok");
 		administration.clickOnApprovalGroupFindFormRadioButton("Full Access");
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Approval Group");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		clickOnButton("Ok");
 		administration.clickOnExistingRow("Default Business Unit", bu, "accessControlLoginIdListGridContainer");
 		clickOnTab("Logins");
@@ -126,10 +126,10 @@ public class TC001_01 extends ApplicationKeywords{
 		administration.verifyButtonIsEnabled("reporting", "New");
 		
 		//WR-V-35484-0001.18
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Form View","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
@@ -139,12 +139,12 @@ public class TC001_01 extends ApplicationKeywords{
 		clickOnButton("Ok");
 		administration.clickOnApprovalGroupFindFormRadioButton("Limited to \"User Control\" Group Box Only");
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Approval Group");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		clickOnButton("Ok");
 		administration.clickOnExistingRow("Default Business Unit", bu, "accessControlLoginIdListGridContainer");
 		clickOnTab("Project Access");
@@ -154,173 +154,173 @@ public class TC001_01 extends ApplicationKeywords{
 		administration.verifyButtonIsEnabled("reporting", "New");
 		
 		//WR-V-35484-0001.22
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Current Business Unit","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.verifyTabisNotPresent("Current Business Unit");
 		
 		
 		//WR-V-35484-0001.04
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Current Business Unit","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.verifyTabPresent("Current Business Unit");
 
 		
 		//WR-V-35484-0001.23
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Supplier Access","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.verifyTabisNotPresent("Supplier Access");
 		
 		//WR-V-35484-0001.05
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Supplier Access","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.verifyTabPresent("Supplier Access");
 
 		
 		//WR-V-35484-0001.24
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Project Access","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.verifyTabisNotPresent("Project Access");
 		
 		//WR-V-35484-0001.06
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Project Access","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.verifyTabPresent("Project Access");
 
 		
 		//WR-V-35484-0001.25
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Security Groups","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.verifyTabisNotPresent("Security Group List");
 
 		
 		//WR-V-35484-0001.07
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Security Groups","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.verifyTabPresent("Security Group List");
 
 		
 		//WR-V-35484-0001.26
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Export License","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.verifyTabisNotPresent("Export License List");
 
 		//WR-V-35484-0001.08
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Export License","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.verifyTabPresent("Export License List");
 
 		
-		administration.clickOnTab("Approval Group");
+		clickOnAccessControlTab("Approval Group");
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}

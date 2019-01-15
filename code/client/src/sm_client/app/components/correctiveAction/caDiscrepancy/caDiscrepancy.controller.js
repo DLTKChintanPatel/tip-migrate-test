@@ -1,4 +1,5 @@
-// LINT_TAG 7AD0A1112C429C0BCA28A28DF7016B20BA77654FCFE116CCABE9411A8A075B26
+// LINT_TAG 80C0EC9EDFD47FDDC523A2AD61F2AEDF44946BAB4E5D80C003148460DAA1A41F
+
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -248,6 +249,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.adminDrawerView = [
 
         ];
+        this.adminDrawerView = [];
         this.generalView = [
             {
                 "id":             "caLetter",
@@ -318,7 +320,6 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "caCategoryCode",
                 "bindValue":         "caCategory",
-                //"inputBindValue":    "caCategoryDescription",
                 "codePropertyName":  "caCategory",
                 "descriptionPropertyName":  "caCategoryDesc",
                 "ngChangeEventName": "dataModified",
@@ -338,11 +339,10 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "caProcessCode",
                 "bindValue":         "processCode",
-                //"inputBindValue":    "processCodeDescription",
-                "codePropertyName":  "processCode",/*new Added fields*/
-                "descriptionPropertyName":  "processDesc",/*new Added fields*/
+                "codePropertyName":  "processCode",
+                "descriptionPropertyName":  "processDesc",
                 "drawRedBorder":     false,
-                "ngChangeEventName": "dataModified", // value changed 
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false, // true,
                 "isLookupIconVisible":     true,
@@ -351,13 +351,16 @@ class caDiscrepancyController extends CorrectiveActionController {
             },
             {
                 "id":                "defectLocation",
-                "elementType":       "dropdown",
+                "elementType":       "codeWithDescription",
                 "displayLabelID":    "DEFECT_LOCATION",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "caLineItem",
                 "bindValue":         "defectLocation",
                 "dropdownselection": "caLocationCode",
+                "codePropertyName":  "defectLocation",
+                "descriptionPropertyName":  "defectLocation",
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
@@ -588,7 +591,6 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "dropdownselection": "riskAssessmentList",
                 "bindValue":         "riskAssessmentLevel",
-                "inputBindValue":    "",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -739,24 +741,19 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     populateCodes () {
         this.caLineItem.caCategoryCode = [];
-        var i = 0;
         if ( this.caDiscrepancyData.caCategories ) {
-            for ( i = 0; i < this.caDiscrepancyData.caCategories.length; i++ ) {
-                this.caLineItem.caCategoryCode.push( this.caDiscrepancyData.caCategories[i].caCategory );
-            }
+            this.caLineItem.caCategoryCode = this.caDiscrepancyData.caCategories;
         }
         this.caLineItem.caProcessCode = [];
         if ( this.caDiscrepancyData.caProcessCodes ) {
-            for ( i = 0; i < this.caDiscrepancyData.caProcessCodes.length; i++ ) {
-                this.caLineItem.caProcessCode.push( this.caDiscrepancyData.caProcessCodes[i].processCode );
-            }
+            this.caLineItem.caProcessCode = this.caDiscrepancyData.caProcessCodes;
         }
         this.caLineItem.caLocationCode = [];
         if ( this.caDiscrepancyData.caDefectLocation ) {
-            for ( i = 0; i < this.caDiscrepancyData.caDefectLocation.length; i++ ) {
-                this.caLineItem.caLocationCode.push( this.caDiscrepancyData.caDefectLocation[i].defectLocation );
-            }
+            this.caLineItem.caLocationCode = this.caDiscrepancyData.caDefectLocation;
         }
+
+        var i = 0;
         this.caLineItem.riskAssessmentList = [];
         if ( this.caDiscrepancyData.riskAssessmentLevels ) {
             for ( i = 0; i < this.caDiscrepancyData.riskAssessmentLevels.length; i++ ) {
@@ -1001,8 +998,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.forcedProcessCode();
         this.formatDate();
         this.populateCodes();
-        this.updateCategoryCodeDescription( true );
-        this.updateProcessCodeDescription( true );
         this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
@@ -1019,8 +1014,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.forcedProcessCode();
         this.formatDate();
         this.populateCodes();
-        this.updateCategoryCodeDescription( true );
-        this.updateProcessCodeDescription( true );
         this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
@@ -1161,6 +1154,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem.isRiskAttachmentRevised = 'T';
     }
 
+    
     setResetEra () {
         let today = new Date();
         this.caLineItem.eraImplemented === 'T' ? this.caLineItem.dateEraComplete = this.dateToFrmtDate( today ) : this.caLineItem.dateEraComplete = null;
@@ -1200,32 +1194,6 @@ class caDiscrepancyController extends CorrectiveActionController {
     updateRiskAssessmentText () {
         this.caLineItem.isRiskTextRevised = 'T';
         this.dataModified();
-    }
-
-    updateCategoryCodeDescription ( ignoreUpdate ) {
-        if ( this.caDiscrepancyData.caCategories ) {
-            for ( var i = 0; i < this.caDiscrepancyData.caCategories.length; i++ ) {
-                if ( this.caLineItem.caCategory == this.caDiscrepancyData.caCategories[i].caCategory ) {
-                    this.caLineItem.caCategoryDescription = this.caDiscrepancyData.caCategories[i].caCategoryDesc;
-                    if ( !ignoreUpdate ) {
-                        this.dataModified();
-                    }
-                }
-            }
-        }
-    }
-
-    updateProcessCodeDescription ( ignoreUpdate ) {
-        if ( this.caDiscrepancyData.caProcessCodes ) {
-            for ( var i = 0; i < this.caDiscrepancyData.caProcessCodes.length; i++ ) {
-                if ( this.caLineItem.processCode == this.caDiscrepancyData.caProcessCodes[i].processCode ) {
-                    this.caLineItem.processCodeDescription = this.caDiscrepancyData.caProcessCodes[i].processDesc;
-                    if ( !ignoreUpdate ) {
-                        this.dataModified();
-                    }
-                }
-            }
-        }
     }
 
     resetMemoTextFlags () {

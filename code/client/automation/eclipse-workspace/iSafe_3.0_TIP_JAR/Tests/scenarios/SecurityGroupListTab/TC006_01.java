@@ -20,78 +20,103 @@ public class TC006_01 extends ApplicationKeywords{
 	}
 
 
-	public void SupplierAccessTab()
+	public void securityGroupList()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-
+		administration = new Administration(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String securityGroup = retrieve("SecurityGroupValue");
 		String securityGroupDescription = retrieve("SecurityGroupDescription");
-
-		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
-
+		String securityGroupGridValue = retrieve("SecurityGroupGridValue");
+		String securityGroupGridDescription = retrieve("SecurityGroupGridDescription");
+		clickOnSideTab("Access Control"); 
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnTab("Security Group List");
 		accessControl.deleteExistingGridRow("reporting", "Delete");
+		clickOnConfigurationButton("Save","pageContent");
 
-		//WR-V-35484-0008.06
-		//WR-V-35484-0008.09
-		accessControl.clickonConfigurationButton("reporting","New");
+		//WR-V-35484-0008.06 & WR-V-35484-0008.09
+		testStepInfo("WR-V-35484-0008.06 & WR-V-35484-0008.09 Both the requirements are been executed in this below steps");
+		clickOnConfigurationButton("New","reporting");
 		accessControl.enterQueryDetailsofProjectAccess("Security Group", securityGroup);
 		accessControl.enterQueryDetailsofProjectAccess("Description", securityGroupDescription);
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("findSecurityGroupQueryResult","Ok");
-		accessControl.clickonConfigurationButton("pageContent","Save");
+		clickOnConfigurationButton("Save","pageContent");
+		
+		
 		//WR-V-35484-0008.01
+		testStepInfo("WR-V-35484-0008.01");
 		accessControl.verifyGridConfigurationFieldLabels("Security Group");
+
 		//WR-V-35484-0008.02
+		testStepInfo("WR-V-35484-0008.02");
 		accessControl.verifyGridConfigurationFieldLabels("Description");
+
 		//WR-V-35484-0008.03
+		testStepInfo("WR-V-35484-0008.03");
 		accessControl.verifyGridConfigurationFieldLabels("Manage Public Grid Settings");
 		accessControl.validateManagePublicDefaultToFalse("Manage Public Grid Settings",securityGroup);
+
 		//WR-V-35484-0008.04
+		testStepInfo("WR-V-35484-0008.04");
 		accessControl.verifyGridConfigurationFieldLabels("Revised By");
+
 		//WR-V-35484-0008.05
+		testStepInfo("WR-V-35484-0008.05");
 		accessControl.verifyGridConfigurationFieldLabels("Date Revised");
 
 		//WR-V-35484-0008.10
-		accessControl.verifyColumnData("Security Group",securityGroup );
+		testStepInfo("WR-V-35484-0008.10");
+		accessControl.verifySecurityGroupColumnValues("Security Group",securityGroupGridValue );
+
 		//WR-V-35484-0008.11
-		accessControl.verifyColumnData("Description", securityGroupDescription);
+		testStepInfo("WR-V-35484-0008.11");
+		accessControl.verifySecurityGroupColumnValues("Description", securityGroupGridDescription);
+
 		//WR-V-35484-0008.12
-		accessControl.verifyLoginDetailsforSecurityRevisebByField(loginId, "Revised By", "ex12");
+		testStepInfo("WR-V-35484-0008.12");
+		accessControl.verifyLoginDetailsforSecurityRevisebByField(loginId, "Revised By", loginId);
+
 		//WR-V-35484-0008.13
+		testStepInfo("WR-V-35484-0008.13");
 		accessControl.validateSecurityDateRevised("Date Revised",securityGroup);
 
-
 		//WR-V-35484-0008.14
+		testStepInfo("WR-V-35484-0008.14");
 		accessControl.verifyConfigurationButtons("Audit Trail");
+
 		//WR-V-35484-0008.16
+		testStepInfo("WR-V-35484-0008.16");
 		accessControl.verifyConfigurationButtons("All Business Units");
 
 		//WR-V-35484-0008.15
+		testStepInfo("WR-V-35484-0008.15");
 		accessControl.validateSecurityGroupDateRevisedWithTime("Date Revised", securityGroup);
 
 		//WR-V-35484-0008.07
-		accessControl.clickonConfigurationButton("reporting","Delete");	
-		administration.clickonPopupButton("Delete the Record?", "Yes");
+		testStepInfo("WR-V-35484-0008.07");
+		clickOnConfigurationButton("Delete","reporting");	
+		clickOnConfigurationButton("Save","pageContent");
 
-
+		//To make Application stabilization. 
+		testStepInfo("To make Application stabilization");
+		clickOnConfigurationButton("New","reporting");
+		accessControl.enterQueryDetailsofProjectAccess("Security Group",securityGroup);
+		accessControl.enterQueryDetailsofProjectAccess("Description", securityGroupDescription);
+		clickOnButton("QUERY");
+		accessControl.clickOnOkButtonForFindProject("findSecurityGroupQueryResult","Ok");
+		clickOnConfigurationButton("Save","pageContent");
+		
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
 	public void login() {
-
-
 		try {
 			login_logout = new Login_Logout(obj);
 			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
@@ -104,7 +129,6 @@ public class TC006_01 extends ApplicationKeywords{
 		}
 
 	}
-
 	public void logout() {
 		try {
 			login_logout = new Login_Logout(obj);

@@ -1,4 +1,4 @@
-// LINT_TAG 9BD2C96C244110C53D7009E78F2FA033B7DE2D351F85A586DE1973080AD532C
+// LINT_TAG A978B0A9A49F7615FA6BE6137342DB1514BABD5E4ABF051D6FF14507C26DFF4C
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -33,7 +33,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.serialAssignGridData = [];
         this.location = $location;
         this.scope = {};
-        this.chLineItem = {};
+        this.chProductComplaint = {};
         this.scope.currentNumber = -1;
         this.scope.letterHighest = '';
         this.taskPlanEnable = true;
@@ -107,8 +107,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
         } );
 
         $scope.$on( 'CH_RECORD_SAVE', () => {
-            this.saveCustomElementsData(this.chLineItem.chLetter);
-            //this.validateChlinesData().then( () => {
+            this.saveCustomElementsData(this.chProductComplaint.product.chLetter);
+            //this.validateChProductComplaintData().then( () => {
                 this.saveData();
             //}, () => {
             //} );
@@ -145,13 +145,13 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
         this.chPwAdmin = this.domain.getPwadmin();
         this.oldCaValues.clear();
-        if(this.chData && this.chData.chlines){
-            for ( let i = 0; i < this.chData.chlines.length; i++ ) {
-                this.oldCaValues.set( i, this.chData.chlines[i].canumber );
-                this.chData.chlines[i].isTextRevised = 'F';
-                this.chData.chlines[i].isInvestTextRevised = 'F';
-                this.chData.chlines[i].isAttachmentRevised = 'F';
-                this.chData.chlines[i].isInvestAttachmentRevised = 'F';
+        if(this.chData && this.chData.chProductComplaint){
+            for ( let i = 0; i < this.chData.chProductComplaint.length; i++ ) {
+                // this.oldCaValues.set( i, this.chData.chProductComplaint[i].canumber );
+                this.chData.chProductComplaint[i].product.isTextRevised = 'F';
+                this.chData.chProductComplaint[i].product.isTextRevised = 'F';
+                this.chData.chProductComplaint[i].complaint.isAttachmentRevised = 'F';
+                this.chData.chProductComplaint[i].complaint.isAttachmentRevised = 'F';
             }
         }
         
@@ -318,17 +318,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     limitByCHQty() {
         let limit = this.chRecord.chQtyCh;
-        if ( this.chLineItem.lineQty > limit) {
-            this.chLineItem.lineQty = limit;
+        if ( this.chProductComplaint.product.lineQty > limit) {
+            this.chProductComplaint.product.lineQty = limit;
         }
-        if ( isNaN(this.chLineItem.lineQty) || this.chLineItem.lineQty < 0 ) {
-            this.chLineItem.lineQty = null;
-        }
-        if ( this.chLineItem.defectQty < this.chLineItem.lineQty) {
-            this.chLineItem.defectQty = this.chLineItem.lineQty;
-        }
-        if ( isNaN(this.chLineItem.defectQty) || this.chLineItem.defectQty < 0 ) {
-            this.chLineItem.defectQty = null;
+        if ( isNaN(this.chProductComplaint.product.lineQty) || this.chProductComplaint.product.lineQty < 0 ) {
+            this.chProductComplaint.product.lineQty = null;
         }
     }
 
@@ -390,7 +384,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     drilldownRevisedBy () {
-        this.viewInfoDrilldown( this.chLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.viewInfoDrilldown( this.chProductComplaint.product.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     defaultUiFields () {
@@ -404,7 +398,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "displayLabelID": "LETTER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue":      "chLetter",
             },
             {
@@ -422,7 +416,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "displayLabelID": "QUANTITY",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue":      "lineQty",
                 "drawRedBorder":  false,
                 "numMinValue": 0,
@@ -438,7 +432,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "workOrder",
                 "ngChangeEventName": "workOrderModified",
                 "ngClickEventName": "openWorkOrderFindForm",
@@ -456,7 +450,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "partNumber",
                 "ngClickEventName": "insertPartNumber",
                 "ngBlurEventName": "findPartNumberDetails",
@@ -474,7 +468,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": true, // never editable
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "partDescription",
             },
             {
@@ -483,28 +477,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "displayLabelID":    "CANUMBER",
                 "isVisible":         true,
                 "isReadOnly":        true,
-                "dataSourceName":    "chLineItem",
+                "dataSourceName":    "chProductComplaint.product",
                 "bindValue":         "casn",
                 // "ngChangeEventName": "handleCaChange",
                 // "ngClickEventName":  "handleCaSearch"
-            },
-            {
-                "id": "partNumber",
-                "elementType": "searchableinput",
-                "displayLabelID": "PART_NUMBER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "chLineItem",
-                "bindValue": "partNumber",
-                "ngClickEventName": "insertPartNumber",
-                "ngBlurEventName": "findPartNumberDetails",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
             },
             {
                 "id": "manufactureSite",
@@ -513,7 +489,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "manufactureSite",
                 "ngClickEventName": "openManufacturingSiteFindForm",
                 "ngChangeEventName": "dataModified",
@@ -530,7 +506,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "locateCode",
                 "ngClickEventName": "openLocationFindForm",
                 "ngChangeEventName": "dataModified",
@@ -546,7 +522,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "displayLabelID": "WORK_SUPERVISOR",
                 "isVisible": true,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "workSupervisor",
                 "ngChangeEventName": "dataModified",
                 "isDrilldown": true,
@@ -564,7 +540,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "deviceType",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
@@ -580,7 +556,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "productModelNum",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
@@ -596,7 +572,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "lotNumber",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
@@ -612,7 +588,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "other",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
@@ -628,7 +604,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "supplierPartNumber",
                 "ngChangeEventName": "dataModified",
                 "ngClickEventName": "openSupPartFindForm",
@@ -645,7 +621,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": true,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "mfgPartNumber",
                 "ngChangeEventName": "dataModified",
                 "ngClickEventName": "openMfgPartFindForm",
@@ -662,7 +638,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "contract",
                 "ngChangeEventName": "dataModified",
                 "ngClickEventName": "openContractFindForm",
@@ -679,7 +655,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "ncProject",
                 "ngChangeEventName": "dataModified",
                 "ngClickEventName": "openProjectFindForm",
@@ -696,7 +672,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "returnAuthNumber",
                 "ngChangeEventName": "dataModified",
                 "ngClickEventName": "openRmaFindForm",
@@ -713,7 +689,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "toBeReturned",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
@@ -729,7 +705,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "dateExpectReturn",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
@@ -745,7 +721,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "dateActualReturn",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
@@ -761,7 +737,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "orgSalesOrderNumber",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
@@ -777,7 +753,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "orgSalesLineItemNumber",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
@@ -793,7 +769,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "invoiceDocNumber",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
@@ -809,7 +785,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "customerQarNumber",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
@@ -825,7 +801,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "value",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
@@ -841,7 +817,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue": "quantityShipped",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
@@ -861,7 +837,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "width":                   'col-xs-12 col-sm-12 col-md-12 col-md-12',
-                "dataSourceName":          "chLineItem",
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "productCommentsText",
                 "attachmentSettingsName":  "productAttachSettings",
                 "attachmentSaveEventName": "saveProductAttachments",
@@ -879,7 +855,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "width":                   'col-xs-12 col-sm-12 col-md-12 col-md-12',
-                "dataSourceName":          "chLineItem",
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":               "problemDescriptionText",
                 "attachmentSettingsName":  "problemAttachSettings",
                 "attachmentSaveEventName": "saveProblemAttachments",
@@ -897,7 +873,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
-                "dataSourceName":          "chLineItem",
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":               "dateOfIncident",
                 "ngChangeEventName":       "dataModified",
                 "drawRedBorder":           false
@@ -909,7 +885,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
-                "dataSourceName":          "chLineItem",
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":               "dateShipped",
                 "ngChangeEventName":       "dataModified",
                 "drawRedBorder":           false
@@ -921,7 +897,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
-                "dataSourceName":          "chLineItem",
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":               "elaspedTimeIndicator",
                 "ngChangeEventName":       "dataModified",
                 "drawRedBorder":           false
@@ -933,22 +909,27 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
-                "dataSourceName":          "chLineItem",
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":               "dateWarrantyExp",
                 "ngChangeEventName":       "dataModified",
                 "drawRedBorder":           false
             },
             {
-                "id":                      "eventLocation",
-                "elementType":             "date",
-                "displayLabelID":          "EVENT_LOCATION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "dataSourceName":          "chLineItem",
-                "bindValue":               "eventLocation",
-                "ngChangeEventName":       "dataModified",
-                "drawRedBorder":           false
+                "id": "eventLocation",
+                "elementType": "dropdown",
+                "displayLabelID": "EVENT_LOCATION",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "chProductComplaint.complaint",
+                "bindValue": "eventLocation",
+                "dropdownselection": "eventLocationList",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             },
             {
                 "id": "programCode",
@@ -957,7 +938,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSourceName": "chLineItem",
+                "dataSourceName": "chProductComplaint.complaint",
                 "bindValue": "programCode",
                 "ngChangeEventName": "dataModified",
                 "ngClickEventName": "openProgramFindForm",
@@ -973,7 +954,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "displayLabelID":    "COMPLAINT_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
-                "dataSourceName":    "chLineItem",
+                "dataSourceName":    "chProductComplaint.complaint",
                 "dropdownselection": "complaintCodeList",
                 "bindValue":         "complaintCode",
                 "codePropertyName":  "complaintCode",
@@ -987,7 +968,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "displayLabelID":    "PRODUCT_GROUP",
                 "isVisible":         true,
                 "isReadOnly":        false,
-                "dataSourceName":    "chLineItem",
+                "dataSourceName":    "chProductComplaint.complaint",
                 "dropdownselection": "productGroupList",
                 "bindValue":         "productGroup",
                 "codePropertyName":  "productGroup",
@@ -1001,7 +982,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "displayLabelID":    "PRODUCT_SUB_GROUP",
                 "isVisible":         true,
                 "isReadOnly":        false,
-                "dataSourceName":    "chLineItem",
+                "dataSourceName":    "chProductComplaint.complaint",
                 "dropdownselection": "productSubGroupList",
                 "bindValue":         "productSubGroup",
                 "codePropertyName":  "productSubGroup",
@@ -1015,7 +996,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "displayLabelID":    "ENVIRONMENT",
                 "isVisible":         true,
                 "isReadOnly":        false,
-                "dataSourceName":    "chLineItem",
+                "dataSourceName":    "chProductComplaint.complaint",
                 "dropdownselection": "environmentList",
                 "bindValue":         "environment",
                 "codePropertyName":  "environment",
@@ -1030,7 +1011,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
-                "dataSourceName":          "chLineItem",
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":               "deviceSiteLoc",
                 "ngChangeEventName":       "dataModified",
                 "drawRedBorder":           false
@@ -1038,37 +1019,21 @@ class ChProductComplaintController extends ComplaintHandlingController {
         ];
     }
 
-    handleChLineItemPartNumberBarcode () {
-        this.handleBarcode( this.chLineItem.dispPn,
+    handleChProductComplaintPartNumberBarcode () {
+        this.handleBarcode( this.chProductComplaint.product.partNumber,
             value => {
-                this.chLineItem.dispPn = value;
+                this.chProductComplaint.product.partNumber = value;
             },
             value => {
-                this.chLineItem.dispPnSn = value;
+                this.chProductComplaint.product.serialNum = value;
             } );
-    }
-
-    handleChLineItemSerialNumberBarcode () {
-        this.handleBarcode( this.chLineItem.dispPnSn,
-            value => {
-                this.chLineItem.dispPn = value;
-            },
-            value => {
-                this.chLineItem.dispPnSn = value;
-            } );
-    }
-
-    handleCaChange () {
-        if ( this.scope.currentNumber >= 0 && this.scope.currentNumber < this.chData.chlines.length ) {
-            this.caChanged.add( this.scope.currentNumber );
-        }
     }
 
     // handleCaRemove () {
-    //     if ( this.scope.currentNumber >= 0 && this.scope.currentNumber < this.chData.chlines.length && this.chLineItem.canumber ) {
-    //         this.chLineItem.canumber = null;
+    //     if ( this.scope.currentNumber >= 0 && this.scope.currentNumber < this.chData.chProductComplaint.length && this.chProductComplaint.product.canumber ) {
+    //         this.chProductComplaint.product.canumber = null;
     //         this.caChanged.add( this.scope.currentNumber );
-    //         this.validateChlinesData().then( () => {
+    //         this.validateChProductComplaintData().then( () => {
     //             this.saveData();
     //         }, () => {
     //         } );
@@ -1084,58 +1049,51 @@ class ChProductComplaintController extends ComplaintHandlingController {
         }
     }
 
-    correctiveActionFindFormGridClickOK ( row ) {
-        if ( row && row.caNumber && this.chLineItem ) {
-            this.chLineItem.canumber = row.caNumber;
-            this.caChanged.add( this.scope.currentNumber );
-        }
-    }
-
     loadDefectCodeBasedOnDefLocation () {
-        let chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
-        if ( chType ) {
-            if ( chType.useDefectLocRel == "T" && this.chLineItem.defectLocation ) {
-                let req = {
-                    "defectLocation": this.chLineItem.defectLocation,
-                    "businessUnit":   this.userData.businessUnit
-                };
-                this.chProductComplaintService.getDefectCodeBasedOnDefLocationForCh( req )
-                    .then( data =>{
-                        if ( data.message ) {
-                            this.warningMessage = data.message;
-                            angular.element( '#warningMessChDiscrep' ).modal( 'show' );
-                        } else {
-                            this.chData.chDefectCodes = data.defectCodeList;
-                            this.updateDefectCodeList();
-                            this.dataModified();
-                        }
-                    } );
-            } else {
-                this.dataModified();
-            }
-        }
+        // let chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
+        // if ( chType ) {
+        //     if ( chType.useDefectLocRel == "T" && this.chProductComplaint.product.defectLocation ) {
+        //         let req = {
+        //             "defectLocation": this.chProductComplaint.product.defectLocation,
+        //             "businessUnit":   this.userData.businessUnit
+        //         };
+        //         this.chProductComplaintService.getDefectCodeBasedOnDefLocationForCh( req )
+        //             .then( data =>{
+        //                 if ( data.message ) {
+        //                     this.warningMessage = data.message;
+        //                     angular.element( '#warningMessChDiscrep' ).modal( 'show' );
+        //                 } else {
+        //                     this.chData.chDefectCodes = data.defectCodeList;
+        //                     this.updateDefectCodeList();
+        //                     this.dataModified();
+        //                 }
+        //             } );
+        //     } else {
+        //         this.dataModified();
+        //     }
+        // }
     }
 
     loadDefectCodeBasedOnProc () {
-        let chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
-        if ( chType ) {
-            if ( chType.useProcessToDefect == "T" && this.chLineItem.processCode ) {
-                let req = {
-                    "processCode":  this.chLineItem.processCode,
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.chProductComplaintService.getDefectCodesBasedOnProcCodeForCh( req )
-                    .then( data =>{
-                        if ( data.message ) {
-                            this.warningMessage = data.message;
-                            angular.element( '#warningMessChDiscrep' ).modal( 'show' );
-                        } else {
-                            this.chData.chDefectCodes = data.defectCodeList;
-                            this.updateDefectCodeList();
-                        }
-                    } );
-            }
-        }
+        // let chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
+        // if ( chType ) {
+        //     if ( chType.useProcessToDefect == "T" && this.chProductComplaint.product.processCode ) {
+        //         let req = {
+        //             "processCode":  this.chProductComplaint.product.processCode,
+        //             "businessUnit": this.userData.businessUnit
+        //         };
+        //         this.chProductComplaintService.getDefectCodesBasedOnProcCodeForCh( req )
+        //             .then( data =>{
+        //                 if ( data.message ) {
+        //                     this.warningMessage = data.message;
+        //                     angular.element( '#warningMessChDiscrep' ).modal( 'show' );
+        //                 } else {
+        //                     this.chData.chDefectCodes = data.defectCodeList;
+        //                     this.updateDefectCodeList();
+        //                 }
+        //             } );
+        //     }
+        // }
     }
 
     loadCHProductComplaintData () {
@@ -1149,13 +1107,13 @@ class ChProductComplaintController extends ComplaintHandlingController {
             if ( this.chRecord.chSerials == 'T' || this.chRecord.chLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
-            this.chLineItem = this.getCHLine( 0 );
-            // this.checkModifyChline();    //TODO - Rework
+            this.chProductComplaint = this.getChProductComplaint( 0 );
+            // this.checkModifyChProductComplaint();    //TODO - Rework
             // this.formatDate();
-            if ( !this.objectIsEmpty( this.chLineItem ) ) {
+            if ( !this.objectIsEmpty( this.chProductComplaint ) ) {
                 this.scope.currentNumber = 0;
-                this.scope.letterHighest = this.getHighestCHLine().chLetter;
-                this.chLineItemOrig = jQuery.extend( true, {}, this.chLineItem );
+                this.scope.letterHighest = this.getHighestChProductComplaint().product.chLetter;
+                this.chProductComplaintOrig = jQuery.extend( true, {}, this.chProductComplaint );
                 this.getAllocatedBasedOnLetter();
             } else {
                 //Create one if no letter exist
@@ -1169,20 +1127,20 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     populateCodes () {
-        if ( !super.objectIsEmpty( this.chLineItem ) ) {
-            this.chLineItem.chDefectCodes = [];
+        if ( !super.objectIsEmpty( this.chProductComplaint ) ) {
+            this.chProductComplaint.product.chDefectCodes = [];
             if ( this.chData.chDefectCodes ) {
                 for ( let i = 0; i < this.chData.chDefectCodes.length; i++ ) {
-                    this.chLineItem.chDefectCodes.push( this.chData.chDefectCodes[i].defectCode );
+                    this.chProductComplaint.product.chDefectCodes.push( this.chData.chDefectCodes[i].defectCode );
                 }
             }
         }
     }
 
     changeDefectCodeDescription () {
-        if ( this.chType.chShowDefDesc == 'T' && this.chLineItem.defectCodeDescription ) {
-            this.chLineItem.chDesc = ( this.chLineItem.chDesc || '' ) + '\n' + ( this.chLineItem.defectCodeDescription || '' );
-            this.chLineItem.isTextRevised = 'T';
+        if ( this.chType.chShowDefDesc == 'T' && this.chProductComplaint.product.defectCodeDescription ) {
+            this.chProductComplaint.product.commentsText = ( this.chProductComplaint.product.commentsText || '' ) + '\n' + ( this.chProductComplaint.product.defectCodeDescription || '' );
+            this.chProductComplaint.product.isTextRevised = 'T';
         }
     }
 
@@ -1193,16 +1151,16 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 defectCodes.push( this.chData.chDefectCodes[i].defectCode );
             }
         }
-        this.chLineItem.chDefectCodes = defectCodes;
+        this.chProductComplaint.product.chDefectCodes = defectCodes;
         this.updateDefectCodeDescription();
     }
 
     enableDisableTaskPlanButton () {
         this.taskPlanEnable = true;
         // if ( this.chType.activateDis == 'F' ) {
-            if ( ( this.chLineItem && this.chLineItem.detailTaskPlanReq == 'F' ) ) {
+            if ( ( this.chProductComplaint && this.chProductComplaint.product.detailTaskPlanReq == 'F' ) ) {
                 this.taskPlanEnable = false;
-            } else if ( this.chLineItem.detailTaskPlanReq == 'T' ) {
+            } else if ( this.chProductComplaint.product.detailTaskPlanReq == 'T' ) {
                 this.taskPlanEnable = true;
             }
         // }
@@ -1254,7 +1212,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         //     this.setElementState("dispPn", this.chType.lockDispPnFld, this.chType.dispPnValidate, "F");
         //     this.setElementState("dispPnSn", this.chType.lockDispSnFld, this.chType.dispSnValidate, "F");
         //     this.setElementState("referenceDesignator", "F", this.chType.dispRefDesigValidate, this.chType.forceReferenceDesig);
-        //     this.setElementState("chDesc", "F", "O", (this.chType.mustEnterNonconformDesc == "P") ? "T" : "F", this.chType.editChDescOnCreateTab);
+        //     this.setElementState("commentsText", "F", "O", (this.chType.mustEnterNonconformDesc == "P") ? "T" : "F", this.chType.editChDescOnCreateTab);
 
         // // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
         // // however a line qty is ALWAYS required
@@ -1392,8 +1350,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     process () {
         this.processClick = true;
-        this.saveCustomElementsData(this.chLineItem.chLetter);
-        this.validateChlinesData().then( () => {
+        this.saveCustomElementsData(this.chProductComplaint.product.chLetter);
+        this.validateChProductComplaintData().then( () => {
             this.saveData().then( () => {
                 this.validateQty().then( () => {
                     this.processToNextChStatus();
@@ -1405,9 +1363,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     clickWarningYes () {
-        if ( this.focusId == "chDesc" ) {
+        if ( this.focusId == "commentsText" ) {
             this.userClickedOkayForChDescWarning.push( this.currentLineIndex );
-            this.lookUpUIElementById.chDesc.drawRedBorder = false;
+            this.lookUpUIElementById.commentsText.drawRedBorder = false;
         } else if ( this.focusId == "chInvestigation" ) {
             this.userClickedOkayForChInvestWarning.push( this.currentLineIndex );
             this.lookUpUIElementById.chInvestigation.drawRedBorder = false;
@@ -1415,7 +1373,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
         angular.element( '#warningMessYesNoChDiscrep' ).modal( 'hide' );
         this.focusId = '';
-        this.validateChlinesDataWithoutMemos().then( () => {
+        this.validateChProductComplaintDataWithoutMemos().then( () => {
             this.saveData().then( () => {
             } );
         }, () => {
@@ -1423,7 +1381,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     clickWarningNo () {
-        if ( this.focusId == "chDesc" ) {
+        if ( this.focusId == "commentsText" ) {
             let index = this.userClickedOkayForChDescWarning.indexOf( this.currentLineIndex );
             if ( index > -1 ) {
                 this.userClickedOkayForChDescWarning.splice( index, 1 );
@@ -1452,7 +1410,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         $log.info( "isValidField" );
         if ( this.lookUpUIElementById[element].isRequired && this.isNullOrEmpty( value ) ) {
             this.lookUpUIElementById[element].drawRedBorder = true;
-            this.warningMessage = message + ": " + this.chLineItem.chLetter;
+            this.warningMessage = message + ": " + this.chProductComplaint.product.chLetter;
             this.focusId = element;
             angular.element( '#warningMessChDiscrep' ).modal( 'show' );
             this.checkViewUpdate();
@@ -1467,7 +1425,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         $log.info( "isRequiredQty" );
         if ( this.lookUpUIElementById[element].isRequired && ( this.isNullOrEmpty( value ) || value <= 0 ) ) {
             this.lookUpUIElementById[element].drawRedBorder = true;
-            this.warningMessage = message + ": " + this.chLineItem.chLetter;
+            this.warningMessage = message + ": " + this.chProductComplaint.product.chLetter;
             this.focusId = element;
             angular.element( '#warningMessChDiscrep' ).modal( 'show' );
             this.checkViewUpdate();
@@ -1488,7 +1446,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     preloadAllMemos () {
         var deferred = this.$q.defer();
         var promiseList = [];
-        for ( let i = 0; i < this.chData.chlines.length;i++ ) {
+        for ( let i = 0; i < this.chData.chProductComplaint.length;i++ ) {
             let promise = this.loadMemosForLine( i );
             promiseList.push( promise );
         }
@@ -1499,172 +1457,140 @@ class ChProductComplaintController extends ComplaintHandlingController {
         return deferred.promise;
     }
 
-    validateChlinesData () {
-        // $log.info("validateChlinesData");
+    validateChProductComplaintData () {
+        // $log.info("validateChProductComplaintData");
         let deferred = this.$q.defer();
         this.origIdx = this.scope.currentNumber;
         let promise1 = this.preloadAllMemos();
         promise1.then( () => {
-            this.validateChlinesRequired( 0, deferred );
+            this.validateChProductComplaintRequired( 0, deferred );
         }, () => {
-            deferred.reject( "chlines not valid" );
+            deferred.reject( "chProductComplaint not valid" );
         } );
 
         return deferred.promise;
     }
 
-    validateChlinesDataWithoutMemos () {
+    validateChProductComplaintDataWithoutMemos () {
         let deferred = this.$q.defer();
         this.origIdx = this.scope.currentNumber;
         setTimeout( () => {
-            this.validateChlinesRequired( 0, deferred );
+            this.validateChProductComplaintRequired( 0, deferred );
         }, () => {
-            deferred.reject( "chlines not valid" );
+            deferred.reject( "chProductComplaint not valid" );
         }, 1 );
 
         return deferred.promise;
     }
 
-    validateChlinesRequired ( index, deferred ) {
-        if ( index < this.chData.chlines.length ) {
+    validateChProductComplaintRequired ( index, deferred ) {
+        if ( index < this.chData.chProductComplaint.length ) {
             this.scope.currentNumber = index;
-            this.chLineItem = this.getCHLine( index );
+            this.chProductComplaint = this.getChProductComplaint( index );
 
-            if ( this.isRequired( "causeCode", this.chLineItem.causeCode, this.vari[0].CAUSE_CODE_REQUIRED ) ) {
-                this.checkModifyChline();
-                deferred.reject( "chlines validation failed" );
+            if ( this.isRequired( "causeCode", this.chProductComplaint.product.causeCode, this.vari[0].CAUSE_CODE_REQUIRED ) ) {
+                this.checkModifyChProductComplaint();
+                deferred.reject( "chProductComplaint validation failed" );
                 return;
             }
-            if ( this.isRequired( "defectCode", this.chLineItem.defectCode, this.vari[0].DEFECT_CODE_REQUIRED ) ) {
-                this.checkModifyChline();
-                deferred.reject( "chlines validation failed" );
+            if ( this.isRequired( "defectCode", this.chProductComplaint.product.defectCode, this.vari[0].DEFECT_CODE_REQUIRED ) ) {
+                this.checkModifyChProductComplaint();
+                deferred.reject( "chProductComplaint validation failed" );
                 return;
             }
-            if ( this.isRequired( "disposition", this.chLineItem.disposition, this.vari[0].DISPOSITION_REQUIRED ) ) {
-                this.checkModifyChline();
-                deferred.reject( "chlines validation failed" );
+            if ( this.isRequired( "disposition", this.chProductComplaint.product.disposition, this.vari[0].DISPOSITION_REQUIRED ) ) {
+                this.checkModifyChProductComplaint();
+                deferred.reject( "chProductComplaint validation failed" );
                 return;
             }
-            if ( this.isRequired( "processCode", this.chLineItem.processCode, this.vari[0].PROCESS_CODE_REQUIRED ) ) {
-                this.checkModifyChline();
-                deferred.reject( "chlines validation failed" );
+            if ( this.isRequired( "processCode", this.chProductComplaint.product.processCode, this.vari[0].PROCESS_CODE_REQUIRED ) ) {
+                this.checkModifyChProductComplaint();
+                deferred.reject( "chProductComplaint validation failed" );
                 return;
             }
-            if ( this.isRequired( "defectLocation", this.chLineItem.defectLocation, this.vari[0].DEFECT_LOC_REQUIRED ) ) {
-                this.checkModifyChline();
-                deferred.reject( "chlines validation failed" );
+            if ( this.isRequired( "defectLocation", this.chProductComplaint.product.defectLocation, this.vari[0].DEFECT_LOC_REQUIRED ) ) {
+                this.checkModifyChProductComplaint();
+                deferred.reject( "chProductComplaint validation failed" );
                 return;
             }
-            if ( this.isRequired( "dispPn", this.chLineItem.dispPn, this.vari[0].PART_NUMBER ) ) {
-                this.checkModifyChline();
-                deferred.reject( "chlines validation failed" );
+            if ( this.isRequired( "dispPn", this.chProductComplaint.product.dispPn, this.vari[0].PART_NUMBER ) ) {
+                this.checkModifyChProductComplaint();
+                deferred.reject( "chProductComplaint validation failed" );
                 return;
             }
-            if ( this.isRequired( "referecheDesignator", this.chLineItem.referenceDesignator, this.vari[0].REFERENCE_DESIGNATOR_REQUIRED ) ) {
-                this.checkModifyChline();
-                deferred.reject( "chlines validation failed" );
+            if ( this.isRequired( "referecheDesignator", this.chProductComplaint.product.referenceDesignator, this.vari[0].REFERENCE_DESIGNATOR_REQUIRED ) ) {
+                this.checkModifyChProductComplaint();
+                deferred.reject( "chProductComplaint validation failed" );
                 return;
             }
-            if ( this.isRequiredQty( "lineQty", this.chLineItem.lineQty, this.vari[0].QUANTITY_REQUIRED ) ) {
-                this.checkModifyChline();
-                deferred.reject( "chlines validation failed" );
+            if ( this.isRequiredQty( "lineQty", this.chProductComplaint.product.lineQty, this.vari[0].QUANTITY_REQUIRED ) ) {
+                this.checkModifyChProductComplaint();
+                deferred.reject( "chProductComplaint validation failed" );
                 return;
             }
-            if ( this.isRequiredQty( "defectQty", this.chLineItem.defectQty, this.vari[0].DEFECT_QTY_REQUIRED ) ) {
-                this.checkModifyChline();
-                deferred.reject( "chlines validation failed" );
-                return;
-            }
-
-            if ( this.lookUpUIElementById.defectQty.isRequired && this.chLineItem.defectQty < this.chLineItem.lineQty ) {
-                this.lookUpUIElementById.defectQty.drawRedBorder = true;
-                this.warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": " + this.chLineItem.chLetter;
-                this.focusId = "defectQty";
-                angular.element( '#warningMessChDiscrep' ).modal( 'show' );
-                this.checkModifyChline();
-                this.checkViewUpdate();
-                deferred.reject( "chlines validation failed" );
+            if ( this.isRequiredQty( "defectQty", this.chProductComplaint.product.defectQty, this.vari[0].DEFECT_QTY_REQUIRED ) ) {
+                this.checkModifyChProductComplaint();
+                deferred.reject( "chProductComplaint validation failed" );
                 return;
             }
 
-            if ( this.isRequired( "chDesc", this.chLineItem.chDesc, this.vari[0].NC_DESC_REQUIRED ) ) {
-                deferred.reject( "chlines validation failed" );
+            // if ( this.lookUpUIElementById.defectQty.isRequired && this.chProductComplaint.product.defectQty < this.chProductComplaint.product.lineQty ) {
+            //     this.lookUpUIElementById.defectQty.drawRedBorder = true;
+            //     this.warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": " + this.chProductComplaint.product.chLetter;
+            //     this.focusId = "defectQty";
+            //     angular.element( '#warningMessChDiscrep' ).modal( 'show' );
+            //     this.checkModifyChProductComplaint();
+            //     this.checkViewUpdate();
+            //     deferred.reject( "chProductComplaint validation failed" );
+            //     return;
+            // }
+
+            if ( this.isRequired( "commentsText", this.chProductComplaint.product.commentsText, this.vari[0].NC_DESC_REQUIRED ) ) {
+                deferred.reject( "chProductComplaint validation failed" );
                 return;
-            } else if ( this.chType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty( this.chLineItem.chDesc ) ) {
+            } else if ( this.chType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty( this.chProductComplaint.product.commentsText ) ) {
                 if ( !this.userClickedOkayForChDescWarning.includes( index ) ) {
-                    this.lookUpUIElementById.chDesc.drawRedBorder = true;
-                    this.warningMessage = this.vari[0].NC_DESC_NOT_ENTERED + ": " + this.chLineItem.chLetter;
+                    this.lookUpUIElementById.commentsText.drawRedBorder = true;
+                    this.warningMessage = this.vari[0].NC_DESC_NOT_ENTERED + ": " + this.chProductComplaint.product.chLetter;
                     this.currentLineIndex = index;
-                    this.focusId = "chDesc";
+                    this.focusId = "commentsText";
                     angular.element( '#warningMessYesNoChDiscrep' ).modal( 'show' );
-                    this.checkModifyChline();
+                    this.checkModifyChProductComplaint();
                     this.checkViewUpdate();
-                    deferred.reject( "chlines validation failed" );
+                    deferred.reject( "chProductComplaint validation failed" );
                     return;
                 }
             }
 
             if ( this.lookUpUIElementById.chInvestigation.isVisible ) {
-                if ( this.isRequired( "chInvestigation", this.chLineItem.chInvestigation, this.vari[0].NC_INVEST_REQUIRED ) ) {
-                    deferred.reject( "chlines validation failed" );
+                if ( this.isRequired( "chInvestigation", this.chProductComplaint.product.chInvestigation, this.vari[0].NC_INVEST_REQUIRED ) ) {
+                    deferred.reject( "chProductComplaint validation failed" );
                     return;
-                } else if ( this.chType.mustEnterInvestigation == "M" && this.isNullOrEmpty( this.chLineItem.chInvestigation ) ) {
+                } else if ( this.chType.mustEnterInvestigation == "M" && this.isNullOrEmpty( this.chProductComplaint.product.chInvestigation ) ) {
                     if ( !this.userClickedOkayForChInvestWarning.includes( index ) ) {
                         this.lookUpUIElementById.chInvestigation.drawRedBorder = true;
-                        this.warningMessage = this.vari[0].NC_INVEST_NOT_ENTERED + ": " + this.chLineItem.chLetter;
+                        this.warningMessage = this.vari[0].NC_INVEST_NOT_ENTERED + ": " + this.chProductComplaint.product.chLetter;
                         this.currentLineIndex = index;
                         this.focusId = "chInvestigation";
                         angular.element( '#warningMessYesNoChDiscrep' ).modal( 'show' );
-                        this.checkModifyChline();
+                        this.checkModifyChProductComplaint();
                         this.checkViewUpdate();
-                        deferred.reject( "chlines validation failed" );
+                        deferred.reject( "chProductComplaint validation failed" );
                         return;
                     }
                 }
             }
 
-            if ( this.chLineItem.canumber && this.lookUpUIElementById.canumber.isVisible && !this.lookUpUIElementById.canumber.readOnly ) {
-                let params = {
-                    "caNumber":     this.chLineItem.canumber,
-                    "businessUnit": this.userData.businessUnit
-                };
-                if ( this.chType.useTypeToCaTypeRel === 'T' ) {
-                    params.chTypeToLimitTo = this.chType.typeCode;
-                }
-                this.chProductComplaintService.verifyCorrectiveAction( params ).then( data => {
-                    if ( !data.found ) {
-                        this.lookUpUIElementById.canumber.drawRedBorder = true;
-                        this.warningMessage = this.vari[0].CA_NUMBER_NOT_FOUND + ": " + this.chLineItem.chLetter;
-                        this.focusId = "canumber";
-                        angular.element( '#warningMessChDiscrep' ).modal( 'show' );
-                        this.checkModifyChline();
-                        this.checkViewUpdate();
-                        deferred.reject( "chlines validation failed" );
-                        return;
-                    } else if ( this.chType.useTypeToCaTypeRel === 'T' && !data.inChTypeToCaTypeRelation ) {
-                        this.lookUpUIElementById.canumber.drawRedBorder = true;
-                        this.warningMessage = this.vari[0].CA_TYPE_FOR_CA_NUMBER_NOT_IN_REL + ": " + this.chLineItem.chLetter;
-                        this.focusId = "canumber";
-                        angular.element( '#warningMessChDiscrep' ).modal( 'show' );
-                        this.checkModifyChline();
-                        this.checkViewUpdate();
-                        deferred.reject( "chlines validation failed" );
-                        return;
-                    } else {
-                        this.validateChlinesRequired( index + 1, deferred );
-                    }
-                } );
-            } else {
-                this.validateChlinesRequired( index + 1, deferred );
-            }
+            this.validateChProductComplaintRequired( index + 1, deferred );
+
         } else {
-            // let previousLetter = angular.copy(this.chLineItem.chLetter);
+            // let previousLetter = angular.copy(this.chProductComplaint.product.chLetter);
             this.scope.currentNumber = this.origIdx;
-            this.chLineItem = this.getCHLine( this.scope.currentNumber );
-            // if( previousLetter != this.chLineItem.chLetter ) {
-                // this.loadCustomElementsData(this.chLineItem.chLetter);   //TODO - Need to implement
+            this.chProductComplaint = this.getChProductComplaint( this.scope.currentNumber );
+            // if( previousLetter != this.chProductComplaint.product.chLetter ) {
+                // this.loadCustomElementsData(this.chProductComplaint.product.chLetter);   //TODO - Need to implement
             // }
-            this.checkModifyChline();
+            this.checkModifyChProductComplaint();
             this.updateViews();
             deferred.resolve( [] );
         }
@@ -1675,8 +1601,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
         let chlinesQtyTotal = 0;
         if ( this.chRecord.chSerials != 'T' ) {
             //Do this for lot controlled and non serialized
-            for ( let i = 0; i < this.chData.chlines.length;i++ ) {
-                chlinesQtyTotal = chlinesQtyTotal + this.chData.chlines[i].lineQty;
+            for ( let i = 0; i < this.chData.chProductComplaint.length;i++ ) {
+                chlinesQtyTotal = chlinesQtyTotal + this.chData.chProductComplaint[i].product.lineQty;
             }
             if ( chlinesQtyTotal < this.chRecord.chQtyCh ) {
                 this.warningMessage = this.vari[0].QTY_DO_NOT_MATCH;
@@ -1711,13 +1637,13 @@ class ChProductComplaintController extends ComplaintHandlingController {
         var deferred = this.$q.defer();
         let self = this;
 
-        if ( this.chRecord.chsn && this.chData.chlines.length > 0 ) {
-            let chLineList = angular.copy( this.chData.chlines );
-            for ( let i = 0; i < chLineList.length; i++ ) {
-                chLineList[i].ndate = this.dateToFrmtDate( chLineList[i].ndate );
+        if ( this.chRecord.chsn && this.chData.chProductComplaint.length > 0 ) {
+            let chProductComplaintList = angular.copy( this.chData.chProductComplaint );
+            for ( let i = 0; i < chProductComplaintList.length; i++ ) {
+                chProductComplaintList[i].ndate = this.dateToFrmtDate( chProductComplaintList[i].ndate );
             }
             let params = {
-                "chLineList":   chLineList,
+                "chProductComplaintList":   chProductComplaintList,
                 "chsn":         this.chRecord.chsn,
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId
@@ -1739,38 +1665,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
                             }
                             angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                         } else {
-                            self.chData.chlines = data.chLineList;
-                            self.chLineItem = self.getCHLine( self.scope.currentNumber );
+                            self.chData.chProductComplaint = data.chProductComplaintList;
+                            self.chProductComplaint = self.getChProductComplaint( self.scope.currentNumber );
                             self.resetMemoTextFlags();
                             super.chDataWasSaved();
-                            this.checkModifyChline();
-                            this.caChanged.forEach( index => {
-                                if ( index < self.chData.chlines.length ) {
-                                    let line = self.chData.chlines[index];
-                                    let oldCaNumber = this.oldCaValues.get( index ) || null;
-                                    let newCaNumber = line.canumber || null;
-                                    if ( oldCaNumber != newCaNumber ) {
-                                        let params2 = {
-                                            "oldCaNumber":  oldCaNumber,
-                                            "oldCaSn":      null,
-                                            "caNumber":     newCaNumber,
-                                            "caSn":         null,
-                                            "modLinkFrom":  'CH',
-                                            "modLinkSn":    this.chRecord.chsn,
-                                            "modLinkNum":   this.chRecord.chnumber,
-                                            "isMaster":     'F',
-                                            "businessUnit": this.userData.businessUnit,
-                                            "loginId":      this.userData.loginId
-                                        };
-                                        this.chProductComplaintService.insertCaLinkedDocument( params2 );
-                                    }
-                                }
-                            } );
-                            this.caChanged.clear();
-                            this.oldCaValues.clear();
-                            for ( let i = 0; i < this.chData.chlines.length; i++ ) {
-                                this.oldCaValues.set( i, this.chData.chlines[i].canumber );
-                            }
+                            this.checkModifyChProductComplaint();
                             self.dataLoading = true;
                             this.textLoadedSet.clear();
                             this.investTextLoadedSet.clear();
@@ -1951,17 +1850,17 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
-            this.chLineItem = this.getCHLine( index );
-            // this.loadCustomElementsData(this.chLineItem.chLetter); //TODO
-            this.checkModifyChline();
+            this.chProductComplaint = this.getChProductComplaint( index );
+            // this.loadCustomElementsData(this.chProductComplaint.chLetter); //TODO
+            this.checkModifyChProductComplaint();
             this.getAllocatedBasedOnLetter();
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
-            //this.validateChlinesData( () => {
+            //this.validateChProductComplaintData( () => {
                 this.saveData().then( () => {
-                    this.chLineItem = this.getCHLine( index );
-                    // this.loadCustomElementsData(this.chLineItem.chLetter);   //TODO
-                    this.checkModifyChline();
+                    this.chProductComplaint = this.getChProductComplaint( index );
+                    // this.loadCustomElementsData(this.chProductComplaint.chLetter);   //TODO
+                    this.checkModifyChProductComplaint();
                     this.getAllocatedBasedOnLetter();
                 } );
             //}, () => {
@@ -2015,7 +1914,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             return;
         }
 
-        // this.validateChlinesData().then( () => {
+        // this.validateChProductComplaintData().then( () => {
             // this.saveData().then( () => {
             //     this.addLine();
             // } );
@@ -2029,67 +1928,99 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     addLine () {
         this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter( this.scope.letterHighest ) + 1 : 0;
-        this.chLineItem =
-            {
-                "chsn":                       this.chRecord.chsn,
-                "chLetter":                   this.getLetterFromNumber( this.scope.currentNumber ),
-                "lineQty":                    0,
-                "causeCode":                  '',
-                "disposition":                '',
-                "defectCode":                 '',
-                "chlineMtsn":                 0,
-                "loginid":                    null,
-                "ndate":                      null,
-                "canumber":                   '',
-                "chLetterOrd":                0,
-                "popupComplete":              'F',
-                "defectQty":                  0,
-                "attachmentGrp":              0,
-                "businessUnit":               this.userData.businessUnit,
-                "defectLocation":             '',
-                "complainCode":               '',
-                "revision":                   1,
-                "isTextRevised":              'F',
-                "dispPn":                     '',
-                "dispPnSn":                   '',
-                "childDocChsn":               0,
-                "processCode":                '',
-                "isPopupRevised":             'F',
-                "isAttachmentRevised":        'F',
-                "detailTaskPlanReq":          ((this.chType.activatePre == 'T')) ? this.chType.activateTaskPlanningDis : 'F',
-                "isLetterDeleted":            'F',
-                "referenceDesignator":        null,
-                "investigationMtsn":          0,
-                "attachmentGrpInvestigation": 0,
-                "isInvestTextRevised":        'F',
-                "isInvestAttachmentRevised":  'F',
-                "modLinkFrom":                null,
-                "modLinkSn":                  0,
-                "causeCodeDescription":       '',
-                "defectCodeDescription":      '',
-                "preDispCodeDescription":     '',
-                "processCodeDescription":     '',
-                "chDesc":                     '',
-                "chInvestigation":            ''
-            };
-        if ( this.chType.autofillChdescWithSummary == 'T' && this.chLineItem.chLetter == 'A' ) {
-            this.chLineItem.chDesc = this.chRecord.chSummary;
-            this.chLineItem.isTextRevised = 'T';
+        this.chProductComplaint = {};
+        this.chProductComplaint.product = {
+            attachmentGrp: 0,
+            businessUnit: this.userData.businessUnit,
+            casn: 0,
+            chLetter: this.getLetterFromNumber( this.scope.currentNumber ),
+            chLetterOrd: null,
+            chProductPk: 0,
+            chProductStdPk: 0,
+            chsn: this.chRecord.chsn,
+            commentsText: 0,
+            contract: "",
+            customerQarNumber: "",
+            dateActualReturn: null,
+            dateExpectReturn: null,
+            dateModified: null,
+            deviceType: "",
+            invoiceDocNumber: "",
+            isAttachmentRevised: "F",
+            isLetterDeleted: "F",
+            isTextRevised: "F",
+            lineQty: 0,
+            locateCode: null,
+            lotNumber: "",
+            manufactureSite: "",
+            mfgPartNumber: "",
+            orgSalesLineItemNumber: "",
+            orgSalesOrderNumber: "",
+            other: "",
+            partNumber: "",
+            productModelNum: "",
+            productMtsn: 0,
+            project: "",
+            quantityShipped: null,
+            returnAuthNumber: "",
+            revision: 1,
+            serialNum: null,
+            supplierPartNumber: "",
+            toBeReturned: "T",
+            value: 123,
+            whoModified: this.userData.loginId,
+            workOrder: "",
+            workSupervisor: ""
+        };
+        this.chProductComplaint.complaint = {
+            attachmentGrp: 0,
+            businessUnit: this.userData.businessUnit,
+            chComplaintPk: 0,
+            chComplaintStdPk: 0,
+            chLetter: this.getLetterFromNumber( this.scope.currentNumber ),
+            chLetterOrd: null,
+            chsn: this.chRecord.chsn,
+            complaintCode: "",
+            dateModified: null,
+            dateOfIncident: null,
+            dateShipped: null,
+            dateWarrantyExp: null,
+            deviceSiteLoc: "",
+            elapsedTimeIndicator: null,
+            environment: null,
+            eventLocation: "",
+            eventProbMtsn: 0,
+            eventProblemDescription: null,
+            isAttachmentRevised: "F",
+            isLetterDeleted: "F",
+            isPopupRevised: "F",
+            isTextRevised: "F",
+            lineQty: 0,
+            popupComplete: "F",
+            productGroup: null,
+            productSubGroup: null,
+            programCode: null,
+            revision: 1,
+            whoModified: this.userData.loginId
+        }
+        if ( this.chType.autofillChdescWithSummary == 'T' && this.chProductComplaint.product.chLetter == 'A' ) {
+            this.chProductComplaint.product.commentsText = this.chRecord.chSummary;
+            this.chProductComplaint.product.isTextRevised = 'T';
         }
         if ( this.chType.forceCcPre ) {
-            this.chLineItem.causeCode = this.chType.forceCcPre;
+            this.chProductComplaint.product.causeCode = this.chType.forceCcPre;
         }
         if ( this.chType.forceDisPre ) {
-            this.chLineItem.disposition = this.chType.forceDisPre;
+            this.chProductComplaint.product.disposition = this.chType.forceDisPre;
         }
         if ( this.chType.forceProcessPre ) {
-            this.chLineItem.processCode = this.chType.forceProcessPre;
+            this.chProductComplaint.product.processCode = this.chType.forceProcessPre;
         }
-        this.chData.chlines.push( this.chLineItem );
-        this.scope.letterHighest = this.chLineItem.chLetter;
+        this.chData.chProductComplaint.push( this.chProductComplaint );
+        this.scope.letterHighest = this.chProductComplaint.product.chLetter;
         this.customElementData = {};
-        this.loadCustomElementsData(this.chLineItem.chLetter);
-        this.checkModifyChline();
+        this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
+        this.checkModifyChProductComplaint();
         this.getAllocatedBasedOnLetter();
         this.updateViews();
         this.creatingCh = false;
@@ -2103,22 +2034,22 @@ class ChProductComplaintController extends ComplaintHandlingController {
             angular.element( '#warningMessChDiscrep' ).modal( 'show' );
             return;
         }
-        for ( let chlineD of this.chData.chlinesD ) {
-            if ( chLineItem.chLetter === chlineD.chLetter ) {
+        for ( let chEvaluation of this.chData.chEvaluations ) {
+            if ( chProductComplaint.product.chLetter === chEvaluation.chLetter ) {
                 this.warningMessage = this.vari[0].NC_MATCHING_DISCREPANCY_LETTER;
                 angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                 return;
             }
         }
         if ( this.scope.currentNumber > -1 ) {
-            this.chData.chlines.splice( this.scope.currentNumber, 1 );
+            this.chData.chProductComplaint.splice( this.scope.currentNumber, 1 );
             if ( this.scope.currentNumber > 0 ) {
                 this.scope.currentNumber--;
             }
-            this.chLineItem = this.getCHLine( this.scope.currentNumber );
-            this.loadCustomElementsData(this.chLineItem.chLetter);
-            this.scope.letterHighest = this.getHighestCHLine().chLetter ? this.getHighestCHLine().chLetter : '';
-            this.checkModifyChline();
+            this.chProductComplaint = this.getChProductComplaint( this.scope.currentNumber );
+            this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
+            this.scope.letterHighest = this.getHighestChProductComplaint().product.chLetter ? this.getHighestChProductComplaint().product.chLetter : '';
+            this.checkModifyChProductComplaint();
             this.updateViews();
             this.saveData();
             this.getAllocatedBasedOnLetter();
@@ -2128,36 +2059,36 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     clickCancel () {
         $log.info( 'clickCancel' );
-        this.chLineItem = this.chData.chlines[this.scope.currentNumber] = jQuery.extend( true, {}, this.chLineItemOrig );
-        this.loadCustomElementsData(this.chLineItem.chLetter);
-        this.checkModifyChline();
+        this.chProductComplaint = this.chData.chProductComplaint[this.scope.currentNumber] = jQuery.extend( true, {}, this.chProductComplaintOrig );
+        this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
+        this.checkModifyChProductComplaint();
         this.updateViews();
     }
     
-    checkModifyChline() {
-        if (this.chLineItem) {
+    checkModifyChProductComplaint() {
+        if (this.chProductComplaint) {
             this.hasDependency = true;
             this.enableDisableFields();
             let params = {
                 chsn: this.chRecord.chsn,
                 businessUnit: this.chRecord.businessUnit,
-                chLetter: this.chLineItem.chLetter
+                chLetter: this.chProductComplaint.product.chLetter
             };
-            this.chProductComplaintService.checkModifyChline(params).then(data => {
+            this.chProductComplaintService.checkModifyChProductComplaint(params).then(data => {
                 this.hasDependency = !data.modifiable;
                 this.enableDisableFields();
             });
         } else {
-            setTimeout(() => checkModifyChline(), 0);
+            setTimeout(() => checkModifyChProductComplaint(), 0);
         }
     }
 
-    getCHLine ( index ) {
+    getChProductComplaint ( index ) {
         // this.resetMemoTextFlags();
         if ( index > -1 ) {
-            if ( this.chData.chlines && this.chData.chlines.length > 0 ) {
+            if ( this.chData.chProductComplaint && this.chData.chProductComplaint.length > 0 ) {
                 this.scope.currentNumber = index;
-                return this.chData.chlines[index];
+                return this.chData.chProductComplaint[index];
             }
         }
         this.scope.currentNumber = -1;
@@ -2187,15 +2118,15 @@ class ChProductComplaintController extends ComplaintHandlingController {
         }
     }
 
-    getHighestCHLine () {
-        if ( this.chData.chlines && this.chData.chlines.length > 0 ) {
-            let largestCHLineIndex = 0;
-            for ( let i = 0; i < this.chData.chlines.length; i++ ) {
-                if ( this.getNumberFromLetter( this.chData.chlines[i].chLetter ) > this.getNumberFromLetter( this.chData.chlines[largestCHLineIndex].chLetter ) ) {
-                    largestCHLineIndex = i;
+    getHighestChProductComplaint () {
+        if ( this.chData.chProductComplaint && this.chData.chProductComplaint.length > 0 ) {
+            let largestChProductComplaintIndex = 0;
+            for ( let i = 0; i < this.chData.chProductComplaint.length; i++ ) {
+                if ( this.getNumberFromLetter( this.chData.chProductComplaint[i].product.chLetter ) > this.getNumberFromLetter( this.chData.chProductComplaint[largestChProductComplaintIndex].product.chLetter ) ) {
+                    largestChProductComplaintIndex = i;
                 }
             }
-            return this.chData.chlines[largestCHLineIndex];
+            return this.chData.chProductComplaint[largestChProductComplaintIndex];
         }
         return {};
     }
@@ -2206,12 +2137,12 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     updateViews () {
         $log.info( 'updateViews' );
-        this.chLineItemOrig = jQuery.extend( true, {}, this.chLineItem );
+        this.chProductComplaintOrig = jQuery.extend( true, {}, this.chProductComplaint );
         // this.formatDate();
         this.enableDisableTaskPlanButton();
         this.populateCodes();
-        this.discrepancyAttachSettings.attachmentGrp = this.chLineItem.attachmentGrp;
-        this.investigationAttachSettings.attachmentGrp = this.chLineItem.attachmentGrpInvestigation;
+        this.discrepancyAttachSettings.attachmentGrp = this.chProductComplaint.product.attachmentGrp;
+        this.investigationAttachSettings.attachmentGrp = this.chProductComplaint.product.attachmentGrpInvestigation;
         let promise1 = this.loadMemosForLine( this.scope.currentNumber );
         promise1.then( () => {
             this.assignViewDataSources( this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView );
@@ -2219,19 +2150,19 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     updateMemosTextForLetter () {
-        for ( let i = 0; i < this.chData.chlines.length; i++ ) {
-            if ( this.chData.chlines[i].isTextRevised == 'T' ) {
-                this.domain.setMemoText( this.chData.chlines[i].chlineMtsn, this.chData.chlines[i].chDesc );
+        for ( let i = 0; i < this.chData.chProductComplaint.length; i++ ) {
+            if ( this.chData.chProductComplaint[i].product.isTextRevised == 'T' ) {
+                this.domain.setMemoText( this.chData.chProductComplaint[i].productMtsn, this.chData.chProductComplaint[i].commentsText );
             }
-            if ( this.chData.chlines[i].isInvestTextRevised == 'T' ) {
-                this.domain.setMemoText( this.chData.chlines[i].investigationMtsn, this.chData.chlines[i].chInvestigation );
+            if ( this.chData.chProductComplaint[i].complaint.isTextRevised == 'T' ) {
+                this.domain.setMemoText( this.chData.chProductComplaint[i].eventProbMtsn, this.chData.chProductComplaint[i].eventProblemDescription );
             }
         }
     }
 
     loadMemosForLine ( lineIndex ) {
         var deferred = this.$q.defer();
-        if ( lineIndex > -1 && this.chData.chlines.length > lineIndex ) {
+        if ( lineIndex > -1 && this.chData.chProductComplaint.length > lineIndex ) {
             let promise1 = this.loadDescMemoTextForLetter( lineIndex );
             let promise2 = this.loadInvestMemoTextForLetter( lineIndex );
             Promise.all( [ promise1, promise2 ] ).then( function () {
@@ -2252,22 +2183,22 @@ class ChProductComplaintController extends ComplaintHandlingController {
             let memoTextReqDto = {
                 "moduleType":   "CH",
                 "rStatus":      "A",
-                "mtsn":         this.chData.chlines[lineIndex].chlineMtsn,
+                "mtsn":         this.chData.chProductComplaint[lineIndex].product.productMtsn,
                 "businessUnit": this.userData.businessUnit
             };
 
             // if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            if (this.chData.chlines[lineIndex].isTextRevised !== 'T') {
+            if (this.chData.chProductComplaint[lineIndex].isTextRevised !== 'T') {
                 let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
 
-                if ( this.chData.chlines[lineIndex].chlineMtsn !== 0 && memoText != null ) {
-                    this.chData.chlines[lineIndex].chDesc = memoText;
+                if ( this.chData.chProductComplaint[lineIndex].product.productMtsn !== 0 && memoText != null ) {
+                    this.chData.chProductComplaint[lineIndex].product.commentsText = memoText;
                     deferred.resolve( [] );
                 } else {
                     return this.chProductComplaintService.getMemoText( memoTextReqDto )
                         .then( data => {
                             if ( data && data.text !== null && data.text !== "" ) {
-                                this.chData.chlines[lineIndex].chDesc = data.text;
+                                this.chData.chProductComplaint[lineIndex].product.commentsText = data.text;
                                 this.domain.setMemoText( memoTextReqDto.mtsn, data.text );
                             }
                             deferred.resolve( [] );
@@ -2275,21 +2206,21 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 }
             } else {
                 if ( !this.creatingCH ) {
-                    if ( this.chType.autofillChdescWithSummary == 'T' && this.chLineItem.chLetter == 'A' && !this.chData.chlines[lineIndex].chDesc) {
-                        this.chData.chlines[lineIndex].chDesc = this.chRecord.chSummary;
-                        this.chData.chlines[lineIndex].isTextRevised = 'T';
+                    if ( this.chType.autofillChdescWithSummary == 'T' && this.chProductComplaint.product.chLetter == 'A' && !this.chData.chProductComplaint[lineIndex].product.commentsText) {
+                        this.chData.chProductComplaint[lineIndex].product.commentsText = this.chRecord.chSummary;
+                        this.chData.chProductComplaint[lineIndex].isTextRevised = 'T';
                     }
                     // } else {
-                    //     this.chData.chlines[lineIndex].chDesc = '';
+                    //     this.chData.chProductComplaint[lineIndex].product.commentsText = '';
                     // }
                 }else{
-                    this.chData.chlines[lineIndex].chDesc = '';
+                    this.chData.chProductComplaint[lineIndex].product.commentsText = '';
                 }
                 deferred.resolve( [] );
             }
         } else {
-            if ( this.chData.chlines[lineIndex].chlineMtsn == 0 ) {
-                this.chData.chlines[lineIndex].chDesc = '';
+            if ( this.chData.chProductComplaint[lineIndex].product.productMtsn == 0 ) {
+                this.chData.chProductComplaint[lineIndex].product.commentsText = '';
             }
             deferred.resolve( [] );
         }
@@ -2306,32 +2237,32 @@ class ChProductComplaintController extends ComplaintHandlingController {
             let memoTextReqDto = {
                 "moduleType":   "CH",
                 "rStatus":      "A",
-                "mtsn":         this.chData.chlines[lineIndex].investigationMtsn,
+                "mtsn":         this.chData.chProductComplaint[lineIndex].complaint.eventProbMtsn,
                 "businessUnit": this.userData.businessUnit
             };
 
             // if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            if (this.chData.chlines[lineIndex].isInvestTextRevised !== 'T' && memoTextReqDto.mtsn && memoTextReqDto.mtsn != 0) {
+            if (this.chData.chProductComplaint[lineIndex].isInvestTextRevised !== 'T' && memoTextReqDto.mtsn && memoTextReqDto.mtsn != 0) {
                 let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
 
                 if ( memoText != null ) {
                     if ( memoText !== "" ) {
-                        this.chData.chlines[lineIndex].chInvestigation = memoText;
+                        this.chData.chProductComplaint[lineIndex].complaint.eventProblemDescription = memoText;
                     }
                     deferred.resolve( [] );
                 } else {
                     return this.chProductComplaintService.getMemoText( memoTextReqDto )
                         .then( data => {
                             if ( data && data.text !== null && data.text !== "" ) {
-                                this.chData.chlines[lineIndex].chInvestigation = data.text;
+                                this.chData.chProductComplaint[lineIndex].complaint.eventProblemDescription = data.text;
                                 this.domain.setMemoText( memoTextReqDto.mtsn, data.text );
                             }
                             deferred.resolve( [] );
                         } );
                 }
             } else {
-                // if ( !this.creatingCH && this.chData.chlines[lineIndex].chInvestigation === null ) {
-                //     this.chData.chlines[lineIndex].chInvestigation = '';
+                // if ( !this.creatingCH && this.chData.chProductComplaint[lineIndex].complaint.eventProblemDescription === null ) {
+                //     this.chData.chProductComplaint[lineIndex].complaint.eventProblemDescription = '';
                 // }
                 deferred.resolve( [] );
             }
@@ -2342,32 +2273,32 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     saveDiscrepancyAttachments ( attachmentGrp ) {
-        this.chLineItem.attachmentGrp = attachmentGrp;
-        this.chLineItem.isAttachmentRevised = 'T';
+        this.chProductComplaint.product.attachmentGrp = attachmentGrp;
+        this.chProductComplaint.product.isAttachmentRevised = 'T';
     }
 
     saveInvestigationAttachments ( attachmentGrp ) {
-        this.chLineItem.attachmentGrpInvestigation = attachmentGrp;
-        this.chLineItem.isInvestAttachmentRevised = 'T';
+        this.chProductComplaint.product.attachmentGrpInvestigation = attachmentGrp;
+        this.chProductComplaint.product.isInvestAttachmentRevised = 'T';
     }
 
     updateDiscrepancyText () {
-        this.chLineItem.isTextRevised = 'T';
+        this.chProductComplaint.product.isTextRevised = 'T';
         this.dataModified();
     }
 
     updateInvestigationText () {
-        this.chLineItem.isInvestTextRevised = 'T';
+        this.chProductComplaint.product.isInvestTextRevised = 'T';
         this.dataModified();
     }
 
     resetMemoTextFlags () {
-        if ( this.chData.chlines ) {
-            for ( let i = 0; i < this.chData.chlines.length; i++ ) {
-                this.chData.chlines[i].isTextRevised = 'F';
-                this.chData.chlines[i].isAttachmentRevised = 'F';
-                this.chData.chlines[i].isInvestTextRevised = 'F';
-                this.chData.chlines[i].isInvestAttachmentRevised = 'F';
+        if ( this.chData.chProductComplaint ) {
+            for ( let i = 0; i < this.chData.chProductComplaint.length; i++ ) {
+                this.chData.chProductComplaint[i].product.isTextRevised = 'F';
+                this.chData.chProductComplaint[i].product.isAttachmentRevised = 'F';
+                this.chData.chProductComplaint[i].complaint.isTextRevised = 'F';
+                this.chData.chProductComplaint[i].complaint.isInvestAttachmentRevised = 'F';
             }
         }
     }
@@ -2480,7 +2411,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 if( this.isFromChUIConfig ) {
                     this.uiConfigSetup(); //Only for ChType maintenance
                 } else {
-                    // this.loadCustomElementsData(this.chLineItem.chLetter);  //TODO - Need to implement
+                    // this.loadCustomElementsData(this.chProductComplaint.product.chLetter);  //TODO - Need to implement
                 }
             } );
         });
@@ -2492,7 +2423,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             let params = {
                 "businessUnit":       this.userData.businessUnit,
                 "masterBusinessUnit": this.userData.masterBusinessUnit,
-                "partNumber":         this.chLineItem.dispPn
+                "partNumber":         this.chProductComplaint.product.partNumber
             };
             this.chProductComplaintService.validatePartNum( params )
                 .then( data =>{
@@ -2548,7 +2479,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     closeAllocateDeallocate () {
-        //this.validateChlinesData( () => {
+        //this.validateChProductComplaintData( () => {
             this.saveData();
         //}, () => {
         //} );
@@ -2661,7 +2592,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             for ( var i = 0; i < chSerialMasterListBasedOnLetterForTrace.length; i++ ) {
                 let element = {
                     "chsn":         chSerialMasterListBasedOnLetterForTrace[i].chsn,
-                    "chLetter":     this.chLineItem.chLetter,
+                    "chLetter":     this.chProductComplaint.product.chLetter,
                     "serialNumber": chSerialMasterListBasedOnLetterForTrace[i].sn,
                     "lotCode":      chSerialMasterListBasedOnLetterForTrace[i].lotCode,
                     "dateCode":     chSerialMasterListBasedOnLetterForTrace[i].dateCode,
@@ -2681,7 +2612,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             for ( var i = 0; i < chSerialMasterListBasedOnLetterForAssign.length; i++ ) {
                 let element = {
                     "chsn":         chSerialMasterListBasedOnLetterForAssign[i].chsn,
-                    "chLetter":     this.chLineItem.chLetter,
+                    "chLetter":     this.chProductComplaint.product.chLetter,
                     "serialNumber": chSerialMasterListBasedOnLetterForAssign[i].sn,
                     "lotCode":      chSerialMasterListBasedOnLetterForAssign[i].lotCode,
                     "dateCode":     chSerialMasterListBasedOnLetterForAssign[i].dateCode,
@@ -2702,7 +2633,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             let params = {
                 "chsn":         this.chRecord.chsn,
                 "businessUnit": this.userData.businessUnit,
-                "chLetter":     this.chLineItem.chLetter
+                "chLetter":     this.chProductComplaint.product.chLetter
             };
             this.chProductComplaintService.getAllocatedBasedOnLetter( params )
                 .then( data => {
@@ -2806,8 +2737,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
             for ( let i = 0; i < this.serialAssignGridData.length ; i++ ) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
             }
-            this.chLineItem.lineQty = quantity;
-            this.chLineItem.defectQty = quantity;
+            this.chProductComplaint.product.lineQty = quantity;
+            this.chProductComplaint.product.defectQty = quantity;
             // this.updateViews();
         }
     }
@@ -2879,7 +2810,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     appendStandardDispo () {
-        this.chLineItem.chDesc = ( this.chLineItem.chDesc || '' ) + '\n' + ( this.standardDispoModalValue || '' );
+        this.chProductComplaint.product.commentsText = ( this.chProductComplaint.product.commentsText || '' ) + '\n' + ( this.standardDispoModalValue || '' );
         this.updateDiscrepachyText();
 
         if ( this.standardDispoAttachSettings.attachmentGrp != 0 ) {
@@ -2900,8 +2831,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
             this.dataService.copyAttachments( copyAttachmentsDTO )
                 .then( result => {
-                    this.chLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
-                    this.chLineItem.isAttachmentRevised = 'T';
+                    this.chProductComplaint.product.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
+                    this.chProductComplaint.product.isAttachmentRevised = 'T';
                 } );
         }
     }
@@ -2972,7 +2903,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     break;
                 case "unloadHandler":
                 case "tip:logout":
-                    //this.validateChlinesData( () => {
+                    //this.validateChProductComplaintData( () => {
                         super.cleanup();
                         if ( this.chRecord && this.chRecord.chsn > 0 ) {
                             this.saveData( true );
@@ -3005,7 +2936,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     partNumberFindFormGridClickOK ( selectedRow ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        this.chLineItem.dispPn = selectedRow[0].partNumber;
+        this.chProductComplaint.product.dispPn = selectedRow[0].partNumber;
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */

@@ -1,4 +1,4 @@
-// LINT_TAG 6C613F48EB21AE43944424F13D4302603C86B9263933A05208E7BBD99900B940
+// LINT_TAG 4A2CD1ED686981EEF9258D2B9B0F6226569105CB4387382A74B436F260F3517B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19,6 +19,16 @@ class DMTypeController extends ComponentController {
         this.dmTypeListGenericName = this.enums.DM_TYPE_LIST_GRID_GENERIC_NAME;
         this.useHistory = false;
         this.newDMType = false;
+
+        if (this.userData.menuAccessMap.DMfrmDmType651) {
+            if (this.userData.menuAccessMap.DMfrmDmType651.accessType == "E") {
+                this.domain.viewOnly = false;
+                this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmDmType651.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
+            }
+        }
 
         if (!this.vari) {
             this.initLanguage($timeout);

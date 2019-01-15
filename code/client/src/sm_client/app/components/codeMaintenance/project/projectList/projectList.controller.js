@@ -1,4 +1,4 @@
-// LINT_TAG 939B8745BED5379EC8DFA3A5E81A4436900AD46C67C29A129A8549BC20B9CB7C
+// LINT_TAG 39201D20B0E716644A2877AD17F35B7C7FC1DB8224B448025E8AEEE7F8ECA01D
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller'
@@ -36,7 +36,6 @@ class ProjectListController extends ProjectController {
         $scope.$on('DELETE_PROJECT_RECORD', function (event, arg) {
             self.projectListData = self.domain.originalGridData;
             self.loadData();
-            self.changeSelectedRow();
         });
         this.loadData();
     }
@@ -48,7 +47,7 @@ class ProjectListController extends ProjectController {
             this.projectListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.projectListData,
+            store: this.projectListData.slice(),
             paginate: false
         });
         this.projectGridConfig = this.getListGridConfig(this);

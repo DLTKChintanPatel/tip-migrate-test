@@ -1,4 +1,4 @@
-// LINT_TAG 1680ED347F51FD6330D90EE0033C8245703B3C98BEF6967AF778563DD210DACB
+// LINT_TAG E8B46274A8A0F0FA1AE5AEB87C5E57CEB0DC891367AE271765B92492B6B674AE
 'use strict';
 
 class DmAssociatedSuppliersService {
@@ -6,39 +6,70 @@ class DmAssociatedSuppliersService {
         this.dataService = dataService;
     }
 
-    getCaTypeCategoryCdRelList(params) {
-        return this.dataService.getCaTypeCategoryCdRelList(params).then(result => result.data);
+    getdmAssociateRelList(params) {
+        return this.dataService.getdmAssociateRelList(params).then(result => result.data);
     }
 
-    updateSaveCaTypeCategoryCdRelRecord(params) {
-        return this.dataService.updateSaveCaTypeCategoryCdRelRecord(params).then(result => result.data);
+    updateSavedmAssociateRecord(params) {
+        return this.dataService.updateSavedmAssociateRecord(params).then(result => result.data);
     }
 
-    deleteCaTypeCategoryCdRelRecord(params) {
-        return this.dataService.deleteCaTypeCategoryCdRelRecord(params).then(result => result.data);
+    deleteAssociateSuplRecord(params) {
+        return this.dataService.deleteAssociateSuplRecord(params).then(result => result.data);
     }
 
     getGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'caCategory',
-                caption: lang.CATEGORY_CODE
+                dataField: 'supplier',
+                caption: lang.SUPPLIER
             },
             {
                 alignment: 'center',
-                dataField: 'categoryDesc',
-                caption: lang.DESCRIPTION,
+                dataField: 'supplierName',
+                caption: lang.SUPPLIER_NAME,
                 allowEditing: false,
                 cssClass:     'readonly'
             },
             {
                 alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE,
                 allowEditing: false,
                 cssClass:     'readonly'
-            }
+            },
+            {
+                alignment: 'center',
+                dataField: 'srCategory',
+                caption: lang.SR_CATEGORY,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplierType',
+                caption: lang.SUPPLIER_TYPE,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+                allowEditing: false,
+                cssClass:     'readonly',
+                // calculateCellValue: function (data) {
+                //     return self.dateToFrmtDate(data.dateModified);
+                // }
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
         ]
         return columns;
     }

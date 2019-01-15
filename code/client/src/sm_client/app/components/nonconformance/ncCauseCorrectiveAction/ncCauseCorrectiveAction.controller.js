@@ -1,4 +1,4 @@
-// LINT_TAG 28A91E47AECB529787D7697BA6CE10B37AF04B4FBFDA437D988A2B7392423EE5
+// LINT_TAG 3554B5998B6CD9E5C560352052133B23C64A8D65202061F6732BD1024E2F58
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -236,7 +236,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection": "causeCodeList",
                 "bindValue":         "caCode",
-                //"inputBindValue":    "causeCodeDescription",
                 "codePropertyName":  "causeCode",
                 "descriptionPropertyName":  "causeLongDesc",
                 "ngChangeEventName": "dataModified",
@@ -252,9 +251,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection": "correctCodeList",
                 "bindValue":         "corrCode",
-               // "inputBindValue":    "correctCodeDescription",
-               "codePropertyName":  "correctCode",
-               "descriptionPropertyName":  "correctLongDesc",
+                "codePropertyName":  "correctCode",
+                "descriptionPropertyName":  "correctLongDesc",
                 "ngChangeEventName": "dataModified",
                 "drawRedBorder":     false
             },
@@ -331,44 +329,19 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     populateCodes () {
         this.ncLineItem.causeCodeList = [];
         if ( this.ncDomainData.ncCauseCodes ) {
-            for ( let i = 0; i < this.ncDomainData.ncCauseCodes.length; i++ ) {
-                this.ncLineItem.causeCodeList.push( this.ncDomainData.ncCauseCodes[i].causeCode );
-            }
+            this.ncLineItem.causeCodeList= this.ncDomainData.ncCauseCodes;
         }
         this.ncLineItem.correctCodeList = [];
         if ( this.ncDomainData.ncCaCodes ) {
-            for ( let i = 0; i < this.ncDomainData.ncCaCodes.length; i++ ) {
-                this.ncLineItem.correctCodeList.push( this.ncDomainData.ncCaCodes[i].correctCode );
-            }
+            this.ncLineItem.correctCodeList =  this.ncDomainData.ncCaCodes;
         }
+        
         this.ncLineItem.subtierSupplierList = [];
         if ( this.ncDomainData.subtierSuppliers ) {
             this.ncLineItem.subtierSupplierList.push( "" );
             for ( let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++ ) {
                 this.ncLineItem.subtierSupplierList.push( this.ncDomainData.subtierSuppliers[i] );
             }
-        }
-    }
-
-    updateCauseCodeDescription () {
-        if ( this.ncDomainData.ncCauseCodes ) {
-            for ( let i = 0; i < this.ncDomainData.ncCauseCodes.length; i++ ) {
-                if ( this.ncLineItem.caCode == this.ncDomainData.ncCauseCodes[i].causeCode ) {
-                    this.ncLineItem.causeCodeDescription = this.ncDomainData.ncCauseCodes[i].causeLongDesc;
-                }
-            }
-            this.dataModified();
-        }
-    }
-
-    updateCorrectCodeDescription () {
-        if ( this.ncDomainData.ncCaCodes ) {
-            for ( let i = 0; i < this.ncDomainData.ncCaCodes.length; i++ ) {
-                if ( this.ncLineItem.corrCode == this.ncDomainData.ncCaCodes[i].correctCode ) {
-                    this.ncLineItem.correctCodeDescription = this.ncDomainData.ncCaCodes[i].correctLongDesc;
-                }
-            }
-            this.dataModified();
         }
     }
 
@@ -505,8 +478,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
         // this.formatDate();
         this.populateCodes();
-        this.updateCauseCodeDescription();
-        this.updateCorrectCodeDescription();
         this.causeAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
         this.resetMemoTextFlags();
@@ -678,7 +649,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     validateNcLinesCaCo () {
         this.warningMessage = '';
         this.origIdx = this.scope.currentNumber;
-
         for ( let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++ ) {
             if ( this.scope.currentNumber != i ) {
                 this.scope.currentNumber = i;
@@ -901,7 +871,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                             }
                         }
                     }
-                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
+					if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
                         this.setScreenViewOnly();
                     }
                 }

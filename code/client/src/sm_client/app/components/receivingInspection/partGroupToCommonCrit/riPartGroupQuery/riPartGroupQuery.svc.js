@@ -1,4 +1,4 @@
-// LINT_TAG 228DF42648F6C23A7D33AF1175DCCEA00F50B63195FB29BE7DEC1352ACB0965B
+// LINT_TAG CA42D5B12C10C48123C45A6EC22DA1095D140458755BF98FF80130762C5C9312
 'use strict';
 import $log from 'hlog';
 
@@ -9,7 +9,7 @@ class RiPartGroupQueryService
     }
 
     getPartGroupListForPartGroupToCommonRel(request){
-        return this.dataService.getPartGroupListForPartGroupToCommonRel(request).then(result => result.data);
+        return this.dataService.listPartGroups(request).then(result => result.data);
     }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG E93908B579FED7C40B45B0B04CB84D9A2189D051A9354A61824574368ECCA384
+// LINT_TAG C79667DC6024C105F6B9A2A7E7E731E7A0DC6520F7298566B100E645060F0E68
 'use strict';
 import $log from 'hlog';
 import ManufacturerController from '../manufacturer.controller'
@@ -36,7 +36,6 @@ class ManufacturerListController extends ManufacturerController {
         $scope.$on('DELETE_MANUFACTURER_RECORD', function (event, arg) {
             self.manufacturerListData = self.domain.originalGridData;
             self.loadData();
-            self.changeSelectedRow();
         });
         this.loadData();
     }
@@ -48,7 +47,7 @@ class ManufacturerListController extends ManufacturerController {
             this.manufacturerListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.manufacturerListData,
+            store: this.manufacturerListData.slice(),
             paginate: false
         });
         this.manufacturerGridConfig = this.getListGridConfig(this);

@@ -1,4 +1,4 @@
-// LINT_TAG A952C873B7BD377D4713F84B9A753730D3900623B91C31596DD9AB56E6B223DE
+// LINT_TAG 4E1C98120821DDC3BE39A7C95AF00035D05FA777799A33DAE249AE8C8E58BF50
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,15 +10,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import riMasterRelationService from './riMasterRelation.svc';
 import riMasterRelationQuery from './riMasterRelationQuery/riMasterRelationQuery';
-// import riMasterRelationList from './riMasterRelationList/riMasterRelationList';
-// import riMasterRelationIntegration from './riMasterRelationIntegration/riMasterRelationIntegration';
-// import riMasterRelationCodeUsage from './riMasterRelationCodeUsage/riMasterRelationCodeUsage';
-// import riMasterRelationCriteria from './riMasterRelationCriteria/riMasterRelationCriteria';
-// import riMasterRelationDefault from './riMasterRelationDefault/riMasterRelationDefault';
-// import riMasterRelationComments from './riMasterRelationComments/riMasterRelationComments';
-// import riMasterRelationReportSetup from './riMasterRelationReportSetup/riMasterRelationReportSetup';
-// import riMasterRelationValidation from './riMasterRelationValidation/riMasterRelationValidation';
-// import riMasterRelationUiConfig from './riMasterRelationUiConfig/riMasterRelationUiConfig';
+import riMasterRelationList from './riMasterRelationList/riMasterRelationList';
+import riMasterRelationSkipLot from './riMasterRelationSkipLot/riMasterRelationSkipLot';
+import riMasterRelationFirstReceipt from './riMasterRelationFirstReceipt/riMasterRelationFirstReceipt';
+import riMasterRelationSampling from './riMasterRelationSampling/riMasterRelationSampling';
 import riMasterRelationDomain from './riMasterRelation.domain';
 
 import 'angular-ui-sortable';
@@ -27,23 +22,17 @@ let riMasterRelation = angular.module('app.rimasterrelation', [
     'ui.router',
     'ui.bootstrap',
     riMasterRelationQuery.name,
-    // riMasterRelationList.name,
-    // riMasterRelationIntegration.name,
-    // riMasterRelationCodeUsage.name,
-    // riMasterRelationCriteria.name,
-    // riMasterRelationDefault.name,
-    // riMasterRelationComments.name,
-    // riMasterRelationReportSetup.name,
-    // riMasterRelationValidation.name,
-    // riMasterRelationUiConfig.name
-    
+    riMasterRelationList.name,
+    riMasterRelationSkipLot.name,
+    riMasterRelationFirstReceipt.name,
+    riMasterRelationSampling.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.rimasterrelation', {
-                // abstract: true,
+                abstract: true,
                 url: '/rimasterrelation',
                 template: '<rimasterrelation></rimasterrelation>'
             });

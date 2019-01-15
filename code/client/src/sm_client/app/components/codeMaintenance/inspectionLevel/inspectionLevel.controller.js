@@ -1,4 +1,4 @@
-// LINT_TAG AEBC79C779C20D6DC2C816F47BBDCA0DFA2863A3E66FCAA16A80307432A01B07
+// LINT_TAG 3B5782A0347744312F414EB6ECFC08F087BB4144527D0AA266DCD36894ADE091
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -144,13 +144,13 @@ class InspectionLevelController extends ComponentController {
         if (this.domain.currentInspectionLevelGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
-            this.segmentScope.$broadcast('DELETE_INSPECTION_LEVEL_RECORD');
         } else if (this.domain.currentRecordIndex == this.domain.currentInspectionLevelGridResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentInspectionLevelGridResults[this.domain.currentRecordIndex]);
         } else {
             this.setRecord(this.domain.currentInspectionLevelGridResults[this.domain.currentRecordIndex]);
         }
+        this.segmentScope.$broadcast('DELETE_INSPECTION_LEVEL_RECORD');
     }
 
     createNewInspectionLevel() {

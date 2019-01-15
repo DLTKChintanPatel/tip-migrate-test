@@ -1,4 +1,4 @@
-// LINT_TAG 9F4B4C380CEF4BC6B26A58393A3089624FC1E223EF7224EEC627545418B3D491
+// LINT_TAG B24160B463C676B7F3F16F35CD329AF747C156AC30514A094CFC78FD89212608
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,11 +10,12 @@ import dmAssociatedChildDocumentComponent from './dmAssociatedChildDocument.comp
 import dmAssociatedChildDocumentService from './dmAssociatedChildDocument.svc';
 import locationFindFormModule from '../../../../common/locationFindForm/locationFindForm';
 import reassigneeFindFormModule from '../../../../common/reassigneeFindForm/reassigneeFindForm';
-
+import  dmNumberFindForm  from '../../../../common/dmNumberFindForm/dmNumberFindForm';
 let dmAssociatedChildDocument = angular.module('dmAssociatedChildDocument', [
         'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
         locationFindFormModule.name,
-        reassigneeFindFormModule.name
+        reassigneeFindFormModule.name,
+        dmNumberFindForm.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

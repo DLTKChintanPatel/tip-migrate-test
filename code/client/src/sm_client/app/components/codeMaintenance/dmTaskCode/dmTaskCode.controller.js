@@ -1,4 +1,4 @@
-// LINT_TAG AF0BE75B79617A22AEB26D5B94E7283BC5DC4E6F078148A5661C57A3E3C15C49
+// LINT_TAG D23C6EFABD79781CEA9B102E64891C36F7FD25C47DAE7626ADC38BD47AB928AB
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -14,7 +14,15 @@ class DMTaskCodeController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.dmTaskCodeService = dmtaskcodeservice;
         this.vari = this.dataService.returnLanguage();
-
+        if (this.userData.menuAccessMap.DMfrmGTaskCodes649) {
+            if (this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType == "E") {
+                this.domain.viewOnly = false;
+                this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
+            }
+        }
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }

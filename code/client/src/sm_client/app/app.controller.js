@@ -1,4 +1,4 @@
-// LINT_TAG 6D6E0EEE549545AF61FA3C7024AAFDFB95D669A0799E28910FA5223E311F457
+// LINT_TAG E15E2945ADF734E14B843D328D59042885CF55D213ED147BC87B1429597468DE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1506,8 +1506,8 @@ class AppController extends ComponentController {
         }
     }
 
-    navigateTo(stateUri) {
-        this.$state.go( stateUri );
+    navigateTo(stateUri, accessType) {
+        this.$state.go( stateUri, { accessType: accessType } );
     }
 
     updateOpenItems(clickedItem) {
@@ -1516,7 +1516,8 @@ class AppController extends ComponentController {
             id: clickedItem.url,    //Unchangeable
             url: clickedItem.url,   //It changes when we go to different tab in same screen
             name: clickedItem.name,
-            imageUri: angular.copy(this.clickedItemIconUri)
+            imageUri: angular.copy(this.clickedItemIconUri),
+            accessType: clickedItem.accessType
         }
         let isAlreadyExist = this.openItemsArray.find( x => x.id === clickedItem.url );
         if( !isAlreadyExist ) {
@@ -2000,7 +2001,7 @@ class AppController extends ComponentController {
                             {
                                 "isVisible": this.userCanViewPage('RIfrmRiMaster70'),
                                 "name": lang.RI_MASTER_RELATION,
-                                "url": "app.rimasterrelation",
+                                "url": "app.rimasterrelation.rimasterrelationquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
                             }
                         ]
@@ -2122,21 +2123,17 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": false,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('DMfrmDmProcess646'),
                                         "name": lang.DOCUMENT_MANAGEMENT,
-                                        "url": "app.documentmanagement.dmlist"//TODO: need to update
+                                        "url": "app.documentmanagement.dmlist",
+                                        "accessType": this.userData.menuAccessMap["DMfrmDmProcess646"] ? this.userData.menuAccessMap["DMfrmDmProcess646"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('DMfrmDMSessionVars646'),
                                         "name": lang.SESSION_VARIABLES,
                                         "url": "app.sessionvariables",
-                                        //"accessType": this.userData.menuAccessMap["CAfrmCaLetter416"] ? this.userData.menuAccessMap["CAfrmCaLetter416"].accessType : "N"
-                                    },
-                                    // {
-                                    //     "isVisible": true,//TODO: need to update
-                                    //     "name": lang.SESSION_VARIABLES,
-                                    //     "url": "app.sessionvariables"//TODO: need to update
-                                    // }
+                                        "accessType": this.userData.menuAccessMap["DMfrmDMSessionVars646"] ? this.userData.menuAccessMap["DMfrmDMSessionVars646"].accessType : "N"
+                                    }
                                 ]
                             }
                         ]
@@ -2151,23 +2148,22 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
-                                        //"isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),  Please use DMfrmGTaskCodes649
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('DMfrmGTaskCodes649'),
                                         "name": lang.TASK_CODE,
                                         "url": "app.dmtaskcode.dmtaskcodequery",
-                                        //"accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["DMfrmGTaskCodes649"] ? this.userData.menuAccessMap["DMfrmGTaskCodes649"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('DMfrmDmCategoryCode649'),
                                         "name": lang.DM_CATEGORY,
-                                        "url": "app.dmcategory.dmcategoryquery" //dummy one
-                                     //   "accessType": this.userData.menuAccessMap["DMfrmDmCategoryCode649"] ? this.userData.menuAccessMap["DMfrmDmCategoryCode649"].accessType : "N"
+                                        "url": "app.dmcategory.dmcategoryquery",
+                                        "accessType": this.userData.menuAccessMap["DMfrmDmCategoryCode649"] ? this.userData.menuAccessMap["DMfrmDmCategoryCode649"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('DMfrmGKeyword649'),
                                         "name": lang.KEYWORD,
-                                        "url": "app.keyword.keywordquery", //dummy one
-                                       // "accessType": this.userData.menuAccessMap["DMfrmGKeyword649"] ? this.userData.menuAccessMap["DMfrmGKeyword649"].accessType : "N"
+                                        "url": "app.keyword.keywordquery", 
+                                        "accessType": this.userData.menuAccessMap["DMfrmGKeyword649"] ? this.userData.menuAccessMap["DMfrmGKeyword649"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('DMfrmDmCategoryCode649'),
@@ -2187,26 +2183,28 @@ class AppController extends ComponentController {
                                 "name": lang.GENERAL,
                                 "li": [
                                     {
-                                        "isVisible": false,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('DMfrmGTaskPlanTemplates657'),
                                         "name": lang.TASK_PLAN_TEMPLATE,
-                                        "url": "app.dmtaskplantemplate.dmtaskplantemplatequery"//TODO: need to update
+                                        "url": "app.dmtaskplantemplate.dmtaskplantemplatequery",
+                                        "accessType": this.userData.menuAccessMap["DMfrmGTaskPlanTemplates657"] ? this.userData.menuAccessMap["DMfrmGTaskPlanTemplates657"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('DMfrmDmEscalation657'),
                                         "name": lang.DM_ESCALATION,
-                                        "url": "app.dmescalation.dmescalationquery"//TODO: need to update
+                                        "url": "app.dmescalation.dmescalationquery",
+                                        "accessType": this.userData.menuAccessMap["DMfrmDmEscalation657"] ? this.userData.menuAccessMap["DMfrmDmEscalation657"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": true,//TODO: need to update
-                                        //"isVisible": this.userCanViewPage('DMfrmNcVoid199'),
+                                        "isVisible": this.userCanViewPage('DMfrmDmVoid657'),
                                         "name": lang.DM_VOID_DOCUMENT,
-                                        "url": "app.dmvoiddocument.dmvoiddocumentquery"//TODO: need to update
+                                        "url": "app.dmvoiddocument.dmvoiddocumentquery",
+                                        "accessType": this.userData.menuAccessMap["DMfrmDmVoid657"] ? this.userData.menuAccessMap["DMfrmDmVoid657"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": true,//TODO: need to update
-                                        //"isVisible": this.userCanViewPage('DMfrmNcVoid199'),
+                                        "isVisible": this.userCanViewPage('DMfrmDepartmentToApproval657'),
                                         "name": lang.DEPARTMENT_TO_APPROVAL_RELATION,
-                                        "url": "app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationquery"//TODO: need to update
+                                        "url": "app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationquery",
+                                        "accessType": this.userData.menuAccessMap["DMfrmDepartmentToApproval657"] ? this.userData.menuAccessMap["DMfrmDepartmentToApproval657"].accessType : "N"
                                     }
                                 ]
                             }
@@ -2219,14 +2217,17 @@ class AppController extends ComponentController {
                                 //"name": lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('DMfrmDmType651'),
                                         "name": lang.DM_TYPE,
-                                        "url": "app.dmtype.dmtypelist"//TODO: need to update
+                                        "url": "app.dmtype.dmtypelist",
+                                        "accessType": this.userData.menuAccessMap["DMfrmDmType651"] ? this.userData.menuAccessMap["DMfrmDmType651"].accessType : "N"
+
                                     },
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('DMfrmDMRptSetup651'),
                                         "name": lang.HEADER_PAGE_SETUP,
-                                        "url": ""//TODO: need to update
+                                        "url": "app.dmheaderpage.dmheaderpagequery",
+                                        "accessType": this.userData.menuAccessMap["DMfrmDMRptSetup651"] ? this.userData.menuAccessMap["DMfrmDMRptSetup651"].accessType : "N"
                     }
                 ]
             }
@@ -2699,6 +2700,12 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaEscalation160'),
+                                        "name": lang.CATEGORY,
+                                        "url": "app.cacategory.cacategoryquery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaEscalation160 ? this.userData.menuAccessMap.CAfrmCaEscalation160.accessType : "N"
+                                    },
                                 ]
                             },
                             {
@@ -3174,6 +3181,42 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChCostWorkType509'),
+                                        "name": lang.COST_WORK_TYPE,
+                                        "url": "app.codemaintenance.costworktype.costworktypequery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChCostWorkType509 ? this.userData.menuAccessMap.CHfrmChCostWorkType509.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChEnvironment509'),
+                                        "name": lang.ENVIRONMENT,
+                                        "url": "app.codemaintenance.environment.environmentquery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChEnvironment509 ? this.userData.menuAccessMap.CHfrmChEnvironment509.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChCustomerTypeCode509'),
+                                        "name": lang.CUSTOMER_TYPE,
+                                        "url": "app.codemaintenance.customertype.customertypequery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChCustomerTypeCode509 ? this.userData.menuAccessMap.CHfrmChCustomerTypeCode509.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChEventLocation509'),
+                                        "name": lang.EVENT_LOCATION,
+                                        "url": "app.codemaintenance.eventlocation.eventlocationquery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChEventLocation509 ? this.userData.menuAccessMap.CHfrmChEventLocation509.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChManufacturerSite509'),
+                                        "name": lang.MANUFACTURER_SITE,
+                                        "url": "app.codemaintenance.manufacturersite.manufacturersitequery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChManufacturerSite509 ? this.userData.menuAccessMap.CHfrmChManufacturerSite509.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChSourceCode509'),
+                                        "name": lang.SOURCE_CODE,
+                                        "url": "app.codemaintenance.sourcecode.sourcecodequery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChSourceCode509 ? this.userData.menuAccessMap.CHfrmChSourceCode509.accessType : "N")
+                                    }
                                 ]
                             },
                             {

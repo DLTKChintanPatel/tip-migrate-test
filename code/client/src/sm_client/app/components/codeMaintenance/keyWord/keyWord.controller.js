@@ -1,4 +1,4 @@
-// LINT_TAG D911407DD0DA5B8C5C774A95640A03146D7AEE9FEF6832A63FD9E8D09BF7BEB
+// LINT_TAG CB80586E2028329AB109C15E0EDF04E26A34750DD486F189523105AB893190D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -41,10 +41,13 @@ class KeywordController extends ComponentController {
         // } else {
         //     this.readOnly = true;
         // }
-        if (this.userData.menuAccessMap.ACfrmGKeywords330) {
-            if (this.userData.menuAccessMap.ACfrmGKeywords330.accessType == "E") {
+        if (this.userData.menuAccessMap.DMfrmGKeyword649) {
+            if (this.userData.menuAccessMap.DMfrmGKeyword649.accessType == "E") {
                 this.domain.viewOnly = false;
                 this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmGKeyword649.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
             }
         }
         if (!this.vari) {
@@ -114,7 +117,7 @@ class KeywordController extends ComponentController {
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let warningMessage = this.getVariMessage(data.data.message);;
+                let warningMessage = this.getVariMessage(data.data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
             .then(response => {
                 if (response === "Ok") {
@@ -136,7 +139,7 @@ class KeywordController extends ComponentController {
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else { 
-               let warningMessage = this.getVariMessage(data.data.message);;
+               let warningMessage = this.getVariMessage(data.data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
             .then(response => {
                 if (response === "Ok") {

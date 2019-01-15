@@ -1,4 +1,4 @@
-// LINT_TAG 2A5D17C1F4CA6E6ED4F960817E3FECAD39C00ADA970FF36553893D143790F3E0
+// LINT_TAG A6717E323E0C776663D24CA0B508F06A1FCA8200B2D3EF6D7F2B52A394EE225B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -18,6 +18,15 @@ class DMDepartmentToApprovalRelationController extends ComponentController {
         // if ( this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType ) {
         //     this.domain.screenIsViewOnly = true;
         // }
+        if (this.userData.menuAccessMap.DMfrmDepartmentToApproval657) {
+            if (this.userData.menuAccessMap.DMfrmDepartmentToApproval657.accessType == "E") {
+                this.domain.viewOnly = false;
+                this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmDepartmentToApproval657.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
+            }
+        }
     }
 
     getProgramData(programData, onClick) {

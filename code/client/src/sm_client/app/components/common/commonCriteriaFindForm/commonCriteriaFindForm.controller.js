@@ -1,4 +1,4 @@
-// LINT_TAG 623BBDB47A0EA7287F8BAB79AEDDFA96053B8A383E0949FCBDE78621EB2C83D7
+// LINT_TAG F55841D11F9468CCDFFF2879255A45B7F0286276EAE75AB5BE7E52771934B2DB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -45,7 +45,39 @@ class CommonCriteriaFindFormController {
         this.updateColumns();
         this.commonCriteriaListGridData = [];
         //if ( moduleType == "IP" ) {
-        if ( moduleType ) {
+        if ( moduleType && moduleType == "RI" ) {
+            let params = {
+                "critCode":       this.findForm.critCode,
+                "critDesc":       this.findForm.critDesc,
+                "classification": this.findForm.classification,
+                "businessUnit":   this.userData.businessUnit
+            };
+
+            this.dataService.getRiCommonCriteriaList(params).then(data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    this.commonCriteriaListGridData = data.data.riCommCritList;
+                }
+            } );
+        } else if( moduleType && moduleType == "AM" ) {
+            angular.element( '#commonCriteriaListTab' ).trigger( 'click' );
+            this.commonCriteriaListGridData = [];
+            let params = {
+                "critCode":       this.findForm.critCode,
+                "critDesc":       this.findForm.critDesc,
+                "businessUnit":   this.userData.businessUnit
+            };
+            this.dataService.findCommonCriteriaAmList( params ).then( data =>{
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    this.commonCriteriaListGridData = data.data.commonCriteriaList;
+                }
+            } );
+        } else if ( moduleType ) {
             if ( this.findForm.critCode ) {
                 this.dataService.addMRUEntry( "commonCriteriaMRU", this.findForm.critCode );
             }
@@ -63,42 +95,6 @@ class CommonCriteriaFindFormController {
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
                     this.commonCriteriaListGridData = data.data.gtCommCritList;
-                }
-            } );
-        }
-
-        if ( moduleType == "RI" ) {
-            let params = {
-                "critCode":       this.findForm.critCode,
-                "critDesc":       this.findForm.critDesc,
-                "classification": this.findForm.classification,
-                "businessUnit":   this.userData.businessUnit
-            };
-
-            this.dataService.getRiCommonCriteriaList(params).then(data => {
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
-                } else {
-                    this.commonCriteriaListGridData = data.data.riCommCritList;
-                }
-            } );
-        }
-
-        if( moduleType == "AM" ) {
-            angular.element( '#commonCriteriaListTab' ).trigger( 'click' );
-            this.commonCriteriaListGridData = [];
-            let params = {
-                "critCode":       this.findForm.critCode,
-                "critDesc":       this.findForm.critDesc,
-                "businessUnit":   this.userData.businessUnit
-            };
-            this.dataService.findCommonCriteriaAmList( params ).then( data =>{
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
-                } else {
-                    this.commonCriteriaListGridData = data.data.commonCriteriaList;
                 }
             } );
         }

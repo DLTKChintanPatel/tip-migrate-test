@@ -1,4 +1,4 @@
-// LINT_TAG E8E8AD30B5DF8D761671EAD67613CC2EC504E5EC4DF1EE6CCC05E2A09942362E
+// LINT_TAG 6978C2C3B761547D878620784A805259773B7A0AAC13BA42B7BB58AE8771B1BA
 'use strict';
 import $log from 'hlog';
 
@@ -8,8 +8,8 @@ class RiClauseQueryService
         this.dataService = dataService;
     }
 
-    getCommodityListForCommToCommonRel(request){
-        return this.dataService.getCommodityList(request).then(result => result.data);
+    listClauseCodes(request){
+        return this.dataService.listClauseCodes(request).then(result => result.data);
     }
 
 
