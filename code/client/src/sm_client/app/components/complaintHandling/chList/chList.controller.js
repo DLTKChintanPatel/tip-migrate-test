@@ -1,4 +1,4 @@
-// LINT_TAG 7F2F396C81E963F261476B68042A055EA9F72502B5B46C3370231760323069CC
+// LINT_TAG 78D87A3F396D742381F43B8A154F7605310A24762F3A5DAFF433BAE52D6D8818
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -82,8 +82,11 @@ class ChListController extends ComplaintHandlingController {
         });
 
         this.addCol = {};
-        this.addCol.showLine = { "val": false, "display": "SHOW_LINE_DET" };
-        this.addCol.showTrace = { "val": false, "display": "SHOW_TRACE" };
+        this.addCol.radio = {
+            "model": "SUM",
+            "radio1": { "val": "SUM", "display": "SUMMARY", "check": true },
+            "radio2": { "val": "DET", "display": "DETAIL", "check": false }
+        }
         this.queryArg = {
             "queryType": 'CH',
             "accessName": '',
@@ -408,7 +411,7 @@ class ChListController extends ComplaintHandlingController {
     loadChListGrid(params) {
         this.domain.lastQuery = params;
         var self = this;
-        params = {}; //TODO - Remove
+        //params = {}; //TODO - Remove
         if (params) {
             this.chListGridData = this.dataService.queryChList(params)
                 .then(data => {
