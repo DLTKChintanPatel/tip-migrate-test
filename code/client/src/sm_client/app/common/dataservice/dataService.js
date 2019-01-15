@@ -1,4 +1,4 @@
-// LINT_TAG BEEF55B322D699F0A1A062EF2CBF832FDB740EE0EEA68EC10486515F2F6239BF
+// LINT_TAG E2C875B441767BD444CA4E572B2B3EAE10E158C961FDA2F198529A0A7D4AE7DF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1754,6 +1754,10 @@ class DataService {
 
     findPartCriticality(params) {
         return this.doPut('find/partCriticality', params);
+    }
+
+    listPartCriticalities(params) {
+        return this.doPut('cm/listPartCriticalities', params);
     }
 
     //Corrective Action
