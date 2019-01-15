@@ -1,4 +1,4 @@
-// LINT_TAG DF11F0EE8D79DA66AB68F48919762B0E4FD7F593B50BCB4E60F7D98A9F221CA4
+// LINT_TAG 1BEC5CA01287FC549E251FE67685CA78B4F165FD12F2A004F405B44A2B6CA815
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,23 +12,16 @@ import java.util.List;
 
 public class ChProductComplaintListDTO extends ChBaseDTO {
     
-    private List<ChProductDTO> product;
-    private List<ChComplaintDTO> complaint;
+//    private List<ChProductDTO> product;
+//    private List<ChComplaintDTO> complaint;
+    private List<ChProductComplaintDTO> chProductComplaint;
 
-    public List<ChProductDTO> getProduct() {
-        return product;
+    public List<ChProductComplaintDTO> getChProductComplaint() {
+        return chProductComplaint;
     }
 
-    public void setProduct(List<ChProductDTO> product) {
-        this.product = product;
-    }
-
-    public List<ChComplaintDTO> getComplaint() {
-        return complaint;
-    }
-
-    public void setComplaint(List<ChComplaintDTO> complaint) {
-        this.complaint = complaint;
+    public void setChProductComplaint(List<ChProductComplaintDTO> chProductComplaint) {
+        this.chProductComplaint = chProductComplaint;
     }
   
 }

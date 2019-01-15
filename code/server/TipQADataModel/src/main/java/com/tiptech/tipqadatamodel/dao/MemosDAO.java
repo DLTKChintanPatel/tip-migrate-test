@@ -1,4 +1,4 @@
-// LINT_TAG 99591E02DCFFBAA04A04699722CF45300E507EEE1041B829FD2C37CFBA3193E5
+// LINT_TAG FE58BA78B3BA9BA620B482EADA6AA61AB5EE18523FDC396933E5ACBB93A26C89
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.domain.AcMemoText;
 import com.tiptech.tipqadatamodel.domain.AmMemoHist;
 import com.tiptech.tipqadatamodel.domain.AmMemoText;
 import com.tiptech.tipqadatamodel.domain.CaMemoText;
+import com.tiptech.tipqadatamodel.domain.ChMemoHist;
+import com.tiptech.tipqadatamodel.domain.ChMemoText;
 import com.tiptech.tipqadatamodel.domain.DmMemoHist;
 import com.tiptech.tipqadatamodel.domain.DmMemoText;
 import com.tiptech.tipqadatamodel.domain.GMemoHist;
@@ -60,6 +62,8 @@ public class MemosDAO extends BaseDAO {
         memoTextTableMap.put("AM_MEMO_HIST", AmMemoHist.class);
         memoTextTableMap.put("SR_MEMO_TEXT", SrMemoText.class);
         memoTextTableMap.put("CA_MEMO_TEXT", CaMemoText.class);
+        memoTextTableMap.put("CH_MEMO_TEXT", ChMemoText.class);
+        memoTextTableMap.put("CH_MEMO_HIST", ChMemoHist.class);
         memoTextTableMap.put("RI_MEMO_TEXT", RiMemoText.class);
         memoTextTableMap.put("RI_MEMO_HIST", RiMemoHist.class);
         memoTextTableMap.put("AC_MEMO_TEXT", AcMemoText.class);

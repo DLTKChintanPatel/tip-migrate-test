@@ -1,4 +1,4 @@
-// LINT_TAG 4364FFC0CDD3F69DAF97B6D49BFE06FEF8B3F6DF973A6B9AE34ECD9C769061D5
+// LINT_TAG C8F61ACEB3C63F40621A6BD374A0E8698411CD0B8502DB0A21B8B24E35CDD739
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,12 +18,16 @@ import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
 import com.tiptech.tipqadatamodel.domain.ChComplaint;
 import com.tiptech.tipqadatamodel.domain.ChComplaintAudit;
 import com.tiptech.tipqadatamodel.domain.ChComplaintStd;
+import com.tiptech.tipqadatamodel.domain.ChComplaintStdAudit;
 import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChEvaluationAudit;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductAudit;
 import com.tiptech.tipqadatamodel.domain.ChProductStd;
+import com.tiptech.tipqadatamodel.domain.ChProductStdAudit;
+import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
+import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
@@ -39,8 +43,13 @@ import java.util.Map;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projections;
+import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -315,20 +324,21 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return actionHistory;
     }
     
-    public void saveChProduct(ChProduct chProduct, String memoText) throws IllegalAccessException, InvocationTargetException {
-        writeChProduct(chProduct, memoText, true);
+    public void saveChProduct(ChProduct chProduct, ChProductStd chProductStd, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChProduct(chProduct, chProductStd, memoText, true);
     }
 
-    public void updateChProduct(ChProduct chProduct, String memoText) throws IllegalAccessException, InvocationTargetException {
-        writeChProduct(chProduct, memoText, false);
+    public void updateChProduct(ChProduct chProduct, ChProductStd chProductStd, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChProduct(chProduct, chProductStd, memoText, false);
     }
 
-    private void writeChProduct(ChProduct chProduct, String memoText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+    private void writeChProduct(ChProduct chProduct, ChProductStd chProductStd, String memoText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
         ChProductAudit chProductHist = new ChProductAudit();
+        ChProductStdAudit chProductStdHist = new ChProductStdAudit();
 
         try {
             long tempMtsn;
@@ -344,13 +354,16 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
             if(isNewRecord) {
                 session.save(chProduct);
+                session.save(chProductStd);
             } else {
                 session.update(chProduct);
+                session.update(chProductStd);
             }
 
             BeanUtils.copyProperties(chProduct, chProductHist);
+            BeanUtils.copyProperties(chProductStd, chProductStdHist);
             session.save(chProductHist);
-
+            session.save(chProductStd);
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -360,20 +373,21 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
     }
     
-    public void saveChComplaint(ChComplaint chComplaint, String memoText) throws IllegalAccessException, InvocationTargetException {
-        writeChComplaint(chComplaint, memoText, true);
+    public void saveChComplaint(ChComplaint chComplaint, ChComplaintStd chComplaintStd, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChComplaint(chComplaint, chComplaintStd, memoText, true);
     }
 
-    public void updateChComplaint(ChComplaint chComplaint, String memoText) throws IllegalAccessException, InvocationTargetException {
-        writeChComplaint(chComplaint, memoText, false);
+    public void updateChComplaint(ChComplaint chComplaint, ChComplaintStd chComplaintStd, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChComplaint(chComplaint, chComplaintStd, memoText, false);
     }
 
-    private void writeChComplaint(ChComplaint chComplaint, String memoText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+    private void writeChComplaint(ChComplaint chComplaint, ChComplaintStd chComplaintStd, String memoText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
         ChComplaintAudit chComplaintHist = new ChComplaintAudit();
+        ChComplaintStdAudit chComplaintStdHist = new ChComplaintStdAudit();
 
         try {
             long tempMtsn;
@@ -389,12 +403,16 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
             if(isNewRecord) {
                 session.save(chComplaint);
+                session.save(chComplaintStd);
             } else {
                 session.update(chComplaint);
+                session.update(chComplaintStd);
             }
 
             BeanUtils.copyProperties(chComplaint, chComplaintHist);
+            BeanUtils.copyProperties(chComplaintStd, chComplaintStdHist);
             session.save(chComplaintHist);
+            session.save(chComplaintStdHist);
 
             tx.commit();
             session.close();
@@ -717,5 +735,91 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         return response;
 
+    }
+    
+    public ChSerialProduct getChSerialProduct(long chsn, String aLetter, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChSerialProduct.class);
+        cr.add(Restrictions.eq("chsn", chsn));
+        cr.add(Restrictions.eq("chLetter", aLetter));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        ChSerialProduct record = (ChSerialProduct)cr.uniqueResult();
+        return record;
+    }
+    
+    public List<ChSerialMaster> getChSerialMasterFromChSerialProduct(long chsn, String aLetter, String businessUnit, boolean forAssigned) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChSerialMaster.class);
+        DetachedCriteria detachedCr = DetachedCriteria.forClass(ChSerialProduct.class);
+        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+        detachedCr.add(Restrictions.eq("chsn", chsn));
+        if(aLetter != null) {
+            detachedCr.add(Restrictions.eq("chLetter", aLetter));
+        }
+        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("sn")));
+        if(forAssigned) {
+            cr.add(Subqueries.propertyIn("sn", detachedCr));
+        } else {
+            cr.add(Subqueries.propertyNotIn("sn", detachedCr));
+        }
+        cr.add(Restrictions.eq("chsn", chsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<ChSerialMaster> chSerialMasterList = cr.list();
+        return chSerialMasterList;
+    }
+    
+    public List<ChSerialEvaluation> getChSerialMasterFromChSerialEvaluation(long chsn, String aLetter, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChSerialEvaluation.class);
+        cr.add(Restrictions.eq("chsn", chsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<ChSerialEvaluation> chSerialEvaluationList = cr.list();
+        return chSerialEvaluationList;
+    }
+    
+    public void saveChSerialProduct(ChSerialProduct traceableElement) throws IllegalAccessException, InvocationTargetException {
+        writeChSerialProduct(traceableElement, true);
+    }
+
+    public void updateChSerialProduct(ChSerialProduct traceableElement) throws IllegalAccessException, InvocationTargetException {
+        writeChSerialProduct(traceableElement, false);
+    }
+
+    private void writeChSerialProduct(ChSerialProduct traceableElement, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            if(isNewRecord) {
+                session.save(traceableElement);
+            } else {
+                session.update(traceableElement);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteChSerialProduct(ChSerialProduct traceableElement) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            session.delete(traceableElement);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
     }
 }

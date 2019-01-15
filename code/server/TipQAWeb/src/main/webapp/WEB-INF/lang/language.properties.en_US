@@ -8259,7 +8259,7 @@ DATE_OF_INVENTORY = Date Of Inventory
 DATE_INVENTORY_POSTED = Date Inventory Posted
 ACCOUNTED_FOR_DURING_AT_INVENTORY = Accounted For During At Inventory
 ASSET_TRANSACTION = Asset Transaction
-
+CH_DELETE_LETTER_CONFIRMATION = You are about to permanently delete the line item (Data) from this complaint including all associated tabs. Do you wish to continue?
 IN_EMP = In Employee
 OUT_EMP = Out Employee
 OUT_EMP_SUPERVISOR = Out Employee Supervisor

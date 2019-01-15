@@ -1,4 +1,4 @@
-// LINT_TAG A4DEF8A505FBBCA83D65C26467C9C15C0BCF5BD48F71C858987888FC473353F6
+// LINT_TAG 2A54D80968FAD702E39ED04BFB1482F417155FD74D0AA39D780D039EDC3430A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,14 +36,18 @@ import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductStd;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
+import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
@@ -66,6 +70,9 @@ import com.tiptech.tipqaservices.dto.ChProductComplaintDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChProductDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChSerialMasterListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
@@ -400,40 +407,8 @@ public class ComplaintHandlingService {
             chRecord = complaintHandlingDAO.getChRecord(aRequest.getChsn(), aRequest.getBusinessUnit());
         }
         chResponse.setChRecord(chRecord);
-        List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(chRecord.getChsn(), chRecord.getBusinessUnit());
-        Map<String, ChProduct> chProductMap = chProducts.stream().collect(Collectors.toMap(ChProduct::getChLetter, Function.identity()));
-        List<ChProductStd> chProductsStd = complaintHandlingDAO.getChProductsStandard(chRecord.getChsn(), chRecord.getBusinessUnit());
-        Map<String, ChProductStd> chProductStdMap = chProductsStd.stream().collect(Collectors.toMap(ChProductStd::getChLetter, Function.identity()));
-        
-        List<ChComplaint> chComplaints = complaintHandlingDAO.getChComplaints(chRecord.getChsn(), chRecord.getBusinessUnit());
-        Map<String, ChComplaint> chComplaintMap = chComplaints.stream().collect(Collectors.toMap(ChComplaint::getChLetter, Function.identity()));
-        List<ChComplaintStd> chComplaintsStd = complaintHandlingDAO.getChComplaintsStd(chRecord.getChsn(), chRecord.getBusinessUnit());
-        Map<String, ChComplaintStd> chComplaintStdMap = chComplaintsStd.stream().collect(Collectors.toMap(ChComplaintStd::getChLetter, Function.identity()));
-
-        List<ChProductComplaintDTO> chProductComplaintList = new ArrayList<>();
-        
-        for (String key : chProductMap.keySet()) {
-            ChProduct chProduct = chProductMap.get(key);
-            ChProductDTO chProductDto = new ChProductDTO();
-            BeanUtils.copyProperties(chProduct, chProductDto);
-
-            ChProductStd chProductStd = chProductStdMap.get(key);
-            BeanUtils.copyProperties(chProductStd, chProductDto);
-            
-            ChProductComplaintDTO chProductComplaintDto = new ChProductComplaintDTO();
-            chProductComplaintDto.setProduct(chProductDto);
-            if(chComplaintMap.get(key) != null) {
-                ChComplaint chComplaint = chComplaintMap.get(key);
-                ChComplaintDTO chComplaintDto = new ChComplaintDTO();
-                BeanUtils.copyProperties(chComplaint, chComplaintDto);
-
-                ChComplaintStd chComplaintStd = chComplaintStdMap.get(key);
-                BeanUtils.copyProperties(chComplaintStd, chComplaintDto);
-                chProductComplaintDto.setComplaint(chComplaintDto);
-            }
-            chProductComplaintList.add(chProductComplaintDto);
-        }
-        
+              
+        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChCca> chCca = complaintHandlingDAO.getChCauseCorrectiveActions(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChAppr> chApprovals = complaintHandlingDAO.getChApprovals(chRecord.getChsn(), chRecord.getBusinessUnit());
@@ -486,6 +461,43 @@ public class ComplaintHandlingService {
         return chResponse;
     }
     
+    private List<ChProductComplaintDTO> getChProductComplaintList(long chsn, String businessUnit) {
+        List<ChProductComplaintDTO> chProductComplaintList = new ArrayList<>();
+        
+        List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(chsn, businessUnit);
+        Map<String, ChProduct> chProductMap = chProducts.stream().collect(Collectors.toMap(ChProduct::getChLetter, Function.identity()));
+        List<ChProductStd> chProductsStd = complaintHandlingDAO.getChProductsStandard(chsn, businessUnit);
+        Map<String, ChProductStd> chProductStdMap = chProductsStd.stream().collect(Collectors.toMap(ChProductStd::getChLetter, Function.identity()));
+        
+        List<ChComplaint> chComplaints = complaintHandlingDAO.getChComplaints(chsn, businessUnit);
+        Map<String, ChComplaint> chComplaintMap = chComplaints.stream().collect(Collectors.toMap(ChComplaint::getChLetter, Function.identity()));
+        List<ChComplaintStd> chComplaintsStd = complaintHandlingDAO.getChComplaintsStd(chsn, businessUnit);
+        Map<String, ChComplaintStd> chComplaintStdMap = chComplaintsStd.stream().collect(Collectors.toMap(ChComplaintStd::getChLetter, Function.identity()));
+     
+        for (String key : chProductMap.keySet()) {
+            ChProduct chProduct = chProductMap.get(key);
+            ChProductDTO chProductDto = new ChProductDTO();
+            BeanUtils.copyProperties(chProduct, chProductDto);
+
+            ChProductStd chProductStd = chProductStdMap.get(key);
+            BeanUtils.copyProperties(chProductStd, chProductDto);
+            
+            ChProductComplaintDTO chProductComplaintDto = new ChProductComplaintDTO();
+            chProductComplaintDto.setProduct(chProductDto);
+            if(chComplaintMap.get(key) != null) {
+                ChComplaint chComplaint = chComplaintMap.get(key);
+                ChComplaintDTO chComplaintDto = new ChComplaintDTO();
+                BeanUtils.copyProperties(chComplaint, chComplaintDto);
+
+                ChComplaintStd chComplaintStd = chComplaintStdMap.get(key);
+                BeanUtils.copyProperties(chComplaintStd, chComplaintDto);
+                chProductComplaintDto.setComplaint(chComplaintDto);
+            }
+            chProductComplaintList.add(chProductComplaintDto);
+        }
+        return chProductComplaintList;
+    }
+    
     public ChApprovalsListResponseDTO getChApprovals(ChApprovalsListRequestDTO request) throws Exception{
         ChApprovalsListResponseDTO response = new ChApprovalsListResponseDTO();
         List<ChAppr> approvalGroups = complaintHandlingDAO.getChApprovals(request.getChsn(), request.getBusinessUnit());
@@ -517,76 +529,112 @@ public class ComplaintHandlingService {
     public ChProductComplaintListDTO saveChProductComplaint(ChProductComplaintListDTO req) throws Exception {
         Date now = dateUtils.getCurrentDBDate();
         ChProductComplaintListDTO response = new ChProductComplaintListDTO();
-        List<ChProductDTO> chProductResponse = new ArrayList<>();
-        List<ChComplaintDTO> chComplaintResponse = new ArrayList<>();   //NOPMD
-        List<ChProductDTO> chProductList = req.getProduct();
-        List<ChComplaintDTO> chComplaintList = req.getComplaint();
+//        List<ChProductDTO> chProductList = req.getProduct();
+//        List<ChComplaintDTO> chComplaintList = req.getComplaint();
+        List<ChProductComplaintDTO> chProductComplaintList = req.getChProductComplaint();
         List<ChProduct> chProductListFromDb = complaintHandlingDAO.getChProducts(req.getChsn(), req.getBusinessUnit());
+        List<ChProductStd> chProductStdListFromDb = complaintHandlingDAO.getChProductsStandard(req.getChsn(), req.getBusinessUnit());
         List<ChComplaint> chComplaintListFromDb = complaintHandlingDAO.getChComplaints(req.getChsn(), req.getBusinessUnit());//NOPMD
+        List<ChComplaintStd> chComplaintStdListFromDb = complaintHandlingDAO.getChComplaintsStd(req.getChsn(), req.getBusinessUnit());        
         if(!isNull(chProductListFromDb)){
             chProductListFromDb.forEach((chProductsFromDb) -> {
                 boolean found = false;
-                for(int i = 0; i < chProductList.size() && !found; i++) {
-                    found = chProductList.get(i).getChLetter().equals(chProductsFromDb.getChLetter());
+                for(int i = 0; i < chProductComplaintList.size() && !found; i++) {
+                    found = chProductComplaintList.get(i).getProduct().getChLetter().equals(chProductsFromDb.getChLetter());
                 }
                 if (!found) {
                     complaintHandlingDAO.deleteObject(chProductsFromDb);
                 }
             });
-            chProductListFromDb.forEach((chComplaintsFromDb) -> {
+            chProductStdListFromDb.forEach((chProductsFromDb) -> {
                 boolean found = false;
-                for(int i = 0; i < chComplaintList.size() && !found; i++) {
-                    found = chComplaintList.get(i).getChLetter().equals(chComplaintsFromDb.getChLetter());
+                for(int i = 0; i < chProductComplaintList.size() && !found; i++) {
+                    found = chProductComplaintList.get(i).getProduct().getChLetter().equals(chProductsFromDb.getChLetter());
+                }
+                if (!found) {
+                    complaintHandlingDAO.deleteObject(chProductsFromDb);
+                }
+            });
+            chComplaintListFromDb.forEach((chComplaintsFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < chProductComplaintList.size() && !found; i++) {
+                    found = chProductComplaintList.get(i).getComplaint().getChLetter().equals(chComplaintsFromDb.getChLetter());
+                }
+                if (!found) {
+                    complaintHandlingDAO.deleteObject(chComplaintsFromDb);
+                }
+            });
+            chComplaintStdListFromDb.forEach((chComplaintsFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < chProductComplaintList.size() && !found; i++) {
+                    found = chProductComplaintList.get(i).getComplaint().getChLetter().equals(chComplaintsFromDb.getChLetter());
                 }
                 if (!found) {
                     complaintHandlingDAO.deleteObject(chComplaintsFromDb);
                 }
             });
         }
-        this.saveUpdateChProducts(chProductList, chProductListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit(), chProductResponse);
-//TODO        this.saveUpdateChComplaints(chComplaintList, chComplaintListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit(), chComplaintResponse);
-//TODO        response.setProducts(chProductResponse);
-//TODO        response.setComplaints(chComplaintList);
+        this.saveUpdateChProducts(chProductComplaintList, chProductListFromDb, chProductStdListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit());
+        this.saveUpdateChComplaints(chProductComplaintList, chComplaintListFromDb, chComplaintStdListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit());
+        List<ChProductComplaintDTO> chProductComplaintResponse = getChProductComplaintList(req.getChsn(), req.getBusinessUnit());
+        response.setChProductComplaint(chProductComplaintResponse);
         return response;
     }
     
-   private void saveUpdateChProducts(List<ChProductDTO> chProductList, List<ChProduct> chProductListFromDb, long chsn, Date now, String loginId, String businessUnit, List<ChProductDTO> chProductResponse) throws IllegalAccessException, InvocationTargetException {//NOPMD
+   private void saveUpdateChProducts(List<ChProductComplaintDTO> chProductList, List<ChProduct> chProductListFromDb, List<ChProductStd> chProductStdListFromDb, long chsn, Date now, String loginId, String businessUnit) throws IllegalAccessException, InvocationTargetException {//NOPMD
        if(chProductList != null){
-            for(ChProductDTO chProduct: chProductList){
+            for(ChProductComplaintDTO chProduct: chProductList){
                 ChProduct chProductUpdate = null;
-                ChProduct fetchedNcline = null;
-                chProduct.setChsn(chsn);
-                //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+                ChProductStd chProductStdUpdate = null;
+                ChProduct fetchedChProduct = null;
+                ChProductStd fetchedChProductStd = null;
+                chProduct.getProduct().setChsn(chsn);
+                //ChProduct fetchedChProduct = nonconformanceDAO.getChProduct(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
                 boolean found = false;
                 for(int i = 0; i < chProductListFromDb.size() && !found; i++) {
-                    if (chProductListFromDb.get(i).getChLetter().equals(chProduct.getChLetter())) {
-                        fetchedNcline = chProductListFromDb.get(i);
+                    if (chProductListFromDb.get(i).getChLetter().equals(chProduct.getProduct().getChLetter())) {
+                        fetchedChProduct = chProductListFromDb.get(i);
                         found = true;
                     }
                 }
+                for(int i = 0; i < chProductStdListFromDb.size(); i++) {
+                    if (chProductStdListFromDb.get(i).getChLetter().equals(chProduct.getProduct().getChLetter())) {
+                        fetchedChProductStd = chProductStdListFromDb.get(i);
+                    }
+                }
 
-                boolean isNew = isNull(fetchedNcline);
+                boolean isNew = isNull(fetchedChProduct);
                 boolean canSave = false;
 
-                ChProduct updatesNcline = new ChProduct();
-                BeanUtils.copyProperties(chProduct, updatesNcline,PropertyHelper.getNullPropertyNames(chProduct));
-
+                ChProduct updatesChProduct = new ChProduct();
+                BeanUtils.copyProperties(chProduct.getProduct(), updatesChProduct,PropertyHelper.getNullPropertyNames(chProduct.getProduct()));
+                ChProductStd updatesChProductStd = new ChProductStd();
+                BeanUtils.copyProperties(chProduct.getProduct(), updatesChProductStd, PropertyHelper.getNullPropertyNames(chProduct.getProduct()));
+                
                 if (isNew) {
                     canSave = true;
-                    chProductUpdate = updatesNcline;
+                    chProductUpdate = updatesChProduct;
+                    chProductStdUpdate = updatesChProductStd;
                     //SET DEFAULT PEOPERTIES
                     setDeafultChProductFields(chProductUpdate);
                 } else {
-                    updatesNcline.setRevision(fetchedNcline.getRevision());
-                    String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chProductPk"};
-                    canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
-                            ("T".equalsIgnoreCase(chProduct.getIsTextRevised()))  ||
-                            ("T".equalsIgnoreCase(chProduct.getIsAttachmentRevised())));
-                    chProductUpdate = fetchedNcline;
+                    updatesChProduct.setRevision(fetchedChProduct.getRevision());
+                    updatesChProductStd.setRevision(fetchedChProductStd.getRevision());
+                    String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chProductPk", "dateModified", "whoModified"};
+                    canSave = (PropertyHelper.isModified(fetchedChProduct, updatesChProduct, false, excludedProperties) ||
+                            ("T".equalsIgnoreCase(chProduct.getProduct().getIsTextRevised()))  ||
+                            ("T".equalsIgnoreCase(chProduct.getProduct().getIsAttachmentRevised())));
+                    
+                    String[] excludedProperties2 = {"chProductStdPk", "dateModified", "whoModified"};
+                    canSave = canSave || (PropertyHelper.isModified(fetchedChProductStd, updatesChProductStd, false, excludedProperties2));
+                    chProductUpdate = fetchedChProduct;
+                    chProductStdUpdate = fetchedChProductStd;
                 }
-                if (!canSave) {
-//TODO                    chProductResponse.add(chProductUpdate);
-                }
+//                if (!canSave) {
+//                    BeanUtils.copyProperties(chProductUpdate, chProduct.getProduct());
+//                    BeanUtils.copyProperties(chProductStdUpdate, chProduct.getProduct());
+//                    chProductResponse.add(chProduct);
+//                }
                 if (!canSave) {
                     continue;
                 }
@@ -596,72 +644,102 @@ public class ComplaintHandlingService {
                 if (isNew) {
                     chProductUpdate.setRevision(1);
                     chProductUpdate.setBusinessUnit(businessUnit);
-                    complaintHandlingDAO.saveChProduct(chProductUpdate, chProductUpdate.getCommentsText());
+                    chProductStdUpdate.setRevision(1);
+                    chProductStdUpdate.setBusinessUnit(businessUnit);
+                    complaintHandlingDAO.saveChProduct(chProductUpdate, chProductStdUpdate, chProductUpdate.getCommentsText());
                 } else {
                     String[] excludedProperties = {"chProductPk"};
-                    BeanUtils.copyProperties(updatesNcline, chProductUpdate, excludedProperties);
+                    BeanUtils.copyProperties(updatesChProduct, chProductUpdate, excludedProperties);
                     chProductUpdate.setRevision(chProductUpdate.getRevision() + 1);
-                    complaintHandlingDAO.updateChProduct(chProductUpdate, chProductUpdate.getCommentsText());
+                    chProductStdUpdate.setRevision(chProductStdUpdate.getRevision() + 1);
+                    complaintHandlingDAO.updateChProduct(chProductUpdate, chProductStdUpdate, chProductUpdate.getCommentsText());
                 }
-//TODO                chProductResponse.add(chProductUpdate);
+//                BeanUtils.copyProperties(chProductUpdate, chProduct);
+//                BeanUtils.copyProperties(chProductStdUpdate, chProduct);
+//                chProductResponse.add(chProduct);
             }
         }
    }
     
-    private void saveUpdateChComplaints(List<ChComplaint> chComplaintList, List<ChComplaint> chComplaintListFromDb, long chsn, Date now, String loginId, String businessUnit, List<ChComplaint> chComplaintResponse) throws IllegalAccessException, InvocationTargetException {//NOPMD
+    private void saveUpdateChComplaints(List<ChProductComplaintDTO> chComplaintList, List<ChComplaint> chComplaintListFromDb, List<ChComplaintStd> chComplaintStdListFromDb, long chsn, Date now, String loginId, String businessUnit) throws IllegalAccessException, InvocationTargetException {//NOPMD
         if(chComplaintList != null){
-            for(ChComplaint chComplaint: chComplaintList){
+            for(ChProductComplaintDTO chComplaint: chComplaintList){
                 ChComplaint chComplaintUpdate = null;
-                ChComplaint fetchedNcline = null;
-                chComplaint.setChsn(chsn);
-                //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+                ChComplaintStd chComplaintStdUpdate = null;
+                ChComplaint fetchedChComplaint = null;
+                ChComplaintStd fetchedChComplaintStd = null;
+                chComplaint.getComplaint().setChsn(chsn);
+                //ChComplaint fetchedChComplaint = nonconformanceDAO.getChComplaint(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
                 boolean found = false;
                 for(int i = 0; i < chComplaintListFromDb.size() && !found; i++) {
-                    if (chComplaintListFromDb.get(i).getChLetter().equals(chComplaint.getChLetter())) {
-                        fetchedNcline = chComplaintListFromDb.get(i);
+                    if (chComplaintListFromDb.get(i).getChLetter().equals(chComplaint.getComplaint().getChLetter())) {
+                        fetchedChComplaint = chComplaintListFromDb.get(i);
                         found = true;
                     }
                 }
+                for(int i = 0; i < chComplaintStdListFromDb.size(); i++) {
+                    if (chComplaintStdListFromDb.get(i).getChLetter().equals(chComplaint.getComplaint().getChLetter())) {
+                        fetchedChComplaintStd = chComplaintStdListFromDb.get(i);
+                    }
+                }
 
-                boolean isNew = isNull(fetchedNcline);
+                boolean isNew = isNull(fetchedChComplaint);
                 boolean canSave = false;
 
-                ChComplaint updatesNcline = new ChComplaint();
-                BeanUtils.copyProperties(chComplaint, updatesNcline,PropertyHelper.getNullPropertyNames(chComplaint));
+                ChComplaint updatesChComplaint = new ChComplaint();
+                ChComplaintStd updatesChComplaintStd = new ChComplaintStd();
+                BeanUtils.copyProperties(chComplaint.getComplaint(), updatesChComplaint,PropertyHelper.getNullPropertyNames(chComplaint.getComplaint()));
+                BeanUtils.copyProperties(chComplaint.getComplaint(), updatesChComplaintStd,PropertyHelper.getNullPropertyNames(chComplaint.getComplaint()));
 
                 if (isNew) {
                     canSave = true;
-                    chComplaintUpdate = updatesNcline;
+                    chComplaintUpdate = updatesChComplaint;
+                    chComplaintStdUpdate = updatesChComplaintStd;
                     //SET DEFAULT PEOPERTIES    
                     setDeafultChComplaintFields(chComplaintUpdate);
                 } else {
-                    updatesNcline.setRevision(fetchedNcline.getRevision());
-                    String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chComplaintPk"};
-                    canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
-                            ("T".equalsIgnoreCase(chComplaint.getIsTextRevised()))  ||
-                            ("T".equalsIgnoreCase(chComplaint.getIsAttachmentRevised())));
-                    chComplaintUpdate = fetchedNcline;
+                    updatesChComplaint.setRevision(fetchedChComplaint.getRevision());
+                    String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chComplaintPk", "dateModified", "whoModified"};
+                    canSave = (PropertyHelper.isModified(fetchedChComplaint, updatesChComplaint, false, excludedProperties) ||
+                            ("T".equalsIgnoreCase(chComplaint.getComplaint().getIsTextRevised()))  ||
+                            ("T".equalsIgnoreCase(chComplaint.getComplaint().getIsAttachmentRevised())));
+                    String[] excludedProperties2 = {"chComplaintStdPk", "dateModified", "whoModified"};
+                    canSave = canSave || (PropertyHelper.isModified(fetchedChComplaintStd, updatesChComplaintStd, false, excludedProperties2) ||
+                            ("T".equalsIgnoreCase(chComplaint.getComplaint().getIsTextRevised()))  ||
+                            ("T".equalsIgnoreCase(chComplaint.getComplaint().getIsAttachmentRevised())));
+                    chComplaintUpdate = fetchedChComplaint;
+                    chComplaintStdUpdate = fetchedChComplaintStd;
                 }
-                if (!canSave) {
-                    chComplaintResponse.add(chComplaintUpdate);
-                }
+//                if (!canSave) {
+//                    BeanUtils.copyProperties(chComplaintUpdate, chComplaint);
+//                    BeanUtils.copyProperties(chComplaintStdUpdate, chComplaint);
+//                    chComplaintResponse.add(chComplaint);
+//                }
                 if (!canSave) {
                     continue;
                 }
 
                 chComplaintUpdate.setDateModified(now);
                 chComplaintUpdate.setWhoModified(loginId);
+                chComplaintStdUpdate.setDateModified(now);
+                chComplaintStdUpdate.setWhoModified(loginId);
                 if (isNew) {
                     chComplaintUpdate.setRevision(1);
                     chComplaintUpdate.setBusinessUnit(businessUnit);
-                    complaintHandlingDAO.saveChComplaint(chComplaintUpdate, chComplaintUpdate.getEventProblemDescription());
+                    chComplaintStdUpdate.setRevision(1);
+                    chComplaintStdUpdate.setBusinessUnit(businessUnit);
+                    complaintHandlingDAO.saveChComplaint(chComplaintUpdate, chComplaintStdUpdate, chComplaintUpdate.getEventProblemDescription());
                 } else {
                     String[] excludedProperties = {"chComplaintPk"};
-                    BeanUtils.copyProperties(updatesNcline, chComplaintUpdate, excludedProperties);
+                    BeanUtils.copyProperties(updatesChComplaint, chComplaintUpdate, excludedProperties);
                     chComplaintUpdate.setRevision(chComplaintUpdate.getRevision() + 1);
-                    complaintHandlingDAO.updateChComplaint(chComplaintUpdate, chComplaintUpdate.getEventProblemDescription());
+                    BeanUtils.copyProperties(updatesChComplaintStd, chComplaintStdUpdate, excludedProperties);
+                    chComplaintStdUpdate.setRevision(chComplaintStdUpdate.getRevision() + 1);
+                    complaintHandlingDAO.updateChComplaint(chComplaintUpdate, chComplaintStdUpdate, chComplaintUpdate.getEventProblemDescription());
                 }
-                chComplaintResponse.add(chComplaintUpdate);
+//                BeanUtils.copyProperties(chComplaintUpdate, chComplaint);
+//                BeanUtils.copyProperties(chComplaintStdUpdate, chComplaint);
+//                chComplaintResponse.add(chComplaint);
             }
         }
     }
@@ -978,5 +1056,57 @@ public class ComplaintHandlingService {
 //        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
         QueryOptionsDTO qOptions = new QueryOptionsDTO();   //TODO - Remove this line when query builder is ready
         return queryList(qOptions, request.getShowLine(), request.getShowTrace());
+    }
+    
+    public ChSerialMasterListResponseDTO getChSerialMasterFromChSerialProduct(ChSerialProductDTO req){
+        ChSerialMasterListResponseDTO response = new ChSerialMasterListResponseDTO();
+        List<ChSerialMaster> chSerialMasterList  = complaintHandlingDAO.getChSerialMasterFromChSerialProduct(req.getChsn(), req.getChLetter(), req.getBusinessUnit(), true);
+        List<ChSerialMaster> chSerialMasterListForUnassigned = complaintHandlingDAO.getChSerialMasterFromChSerialProduct(req.getChsn(), req.getChLetter(), req.getBusinessUnit(), false);
+        response.setChSerialMasterList(chSerialMasterList);
+        response.setChSerialMasterForUnassigned(chSerialMasterListForUnassigned);
+        return response;
+    }
+    
+    public ChSerialEvaluationListResponseDTO getChSerialMasterFromChSerialEvaluation(ChSerialProductDTO req){
+        ChSerialEvaluationListResponseDTO response = new ChSerialEvaluationListResponseDTO();
+        List<ChSerialEvaluation> chSerialEvaluationList  = complaintHandlingDAO.getChSerialMasterFromChSerialEvaluation(req.getChsn(), req.getChLetter(), req.getBusinessUnit());
+        response.setChSerialEvaluationList(chSerialEvaluationList);
+        return response;
+    }
+    
+    public BaseDTO deleteChSerialProductPerLetterPerTracebility(ChSerialProductListDTO req){
+        BaseDTO response = new BaseDTO();
+        for(ChSerialProductDTO tempObj : req.getChSerialProductList()){
+            ChSerialProduct record = complaintHandlingDAO.getChSerialProduct(tempObj.getChsn(), tempObj.getChLetter(), tempObj.getBusinessUnit());
+            complaintHandlingDAO.deleteChSerialProduct(record);
+        }
+        return response;
+    }
+    
+    public BaseDTO saveChSerialProductPerLetterPerTracebility(ChSerialProductListDTO req) throws IllegalAccessException, InvocationTargetException{
+        for(ChSerialProductDTO tempObj: req.getChSerialProductList()){
+            ChSerialProduct record = complaintHandlingDAO.getChSerialProduct(tempObj.getChsn(), tempObj.getChLetter(), tempObj.getBusinessUnit());
+            boolean isNew = false;
+            if (isNull(record)) {
+                record = new ChSerialProduct();
+                isNew = true;
+            }
+            record.setBusinessUnit(tempObj.getBusinessUnit());
+            record.setChLetter(tempObj.getChLetter());
+            record.setChsn(tempObj.getChsn());
+            record.setSn(tempObj.getSn());
+            record.setSn(tempObj.getSn());
+            record.setSn(tempObj.getSn());
+            record.setStoredUid(tempObj.getStoredUid());
+            record.setConcatenatedUid(tempObj.getConcatenatedUid());
+            record.setRawUid(tempObj.getRawUid());
+            if(isNew){
+                complaintHandlingDAO.saveChSerialProduct(record);
+            }else{
+                complaintHandlingDAO.updateChSerialProduct(record);
+            }
+        }
+        BaseDTO response = new BaseDTO();
+        return response;
     }
 }
