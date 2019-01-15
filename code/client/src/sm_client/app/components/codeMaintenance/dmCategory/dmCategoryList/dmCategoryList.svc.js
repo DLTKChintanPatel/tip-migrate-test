@@ -1,4 +1,4 @@
-// LINT_TAG 74B0B61ED607E3B42334A6141A9D987B9B90B1A9271E1249BC5DBC618CC77A6
+// LINT_TAG E97AC2034E098638F304C7FB528C262B0C848CD9CA5A3FA1E2E72EA1A4171952
 'use strict';
 
 class dmCategoryListService {
@@ -17,6 +17,21 @@ class dmCategoryListService {
                 alignment: 'center',
                 dataField: 'dmCategoryDesc',
                 caption: lang.DESCRIPTION
+            },
+            {
+                alignment:    'center',
+                dataField:    'whoModified' ? 'whoModified' : null,
+                caption:      lang.REVISED_BY,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment:    'center',
+                dataField:    'dateModified' ? 'dateModified' : null,
+                caption:      lang.DATE_REVISED,
+                allowEditing: false,
+                cssClass:     'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {            
                 alignment: 'center',

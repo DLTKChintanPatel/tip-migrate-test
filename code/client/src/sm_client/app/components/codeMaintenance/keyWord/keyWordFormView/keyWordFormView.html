@@ -4,7 +4,7 @@
             <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].KEYWORD}}">{{vm.vari[0].KEYWORD}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.keyword" ng-disabled="!vm.domain.newRecord || vm.readOnly"
-                    maxlength="20" />
+                    maxlength="20" capitalize="true"/>
             </div>
         </div>
     </div>

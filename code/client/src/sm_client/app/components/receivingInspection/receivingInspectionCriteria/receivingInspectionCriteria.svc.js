@@ -1,4 +1,4 @@
-// LINT_TAG B4F7FB834DDD80AA8A176CF5C80902242515BA2AC7E9A3A36E5DD16FABF59D79
+// LINT_TAG D6488DB640B4A62708375E2D1752563701F5B0F20D577D095D7DBB246C6B1A3D
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -71,6 +71,18 @@ class ReceivingInspectionCriteriaService {
 
     riGetRiFirstArticle(params) {
         return this.dataService.riGetRiFirstArticle(params).then(result => result.data);
+    }
+
+    riAddCriteriaRow(params) {
+        return this.dataService.riAddCriteriaRow(params).then(result => result.data);
+    }
+
+    riAddRemainingCriteriaRows(params) {
+        return this.dataService.riAddRemainingCriteriaRows(params).then(result => result.data);
+    }
+
+    riDeleteCriteriaRow(params) {
+        return this.dataService.riDeleteCriteriaRow(params).then(result => result.data);
     }
 
     getIpFaiDetailList(params){ // TODO:
@@ -326,8 +338,6 @@ class ReceivingInspectionCriteriaService {
                 alignment: 'center',
                 dataField: 'piece',
                 caption: lang.PIECE,
-                allowEditing: false,
-                cssClass: 'readonly',
             },
             {
                 alignment: 'center',

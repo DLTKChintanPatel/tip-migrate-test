@@ -1,4 +1,4 @@
-// LINT_TAG 1A728E9165846986C38B5514E174F2207AE1B19BF9F519E150473730F0919EB4
+// LINT_TAG 6AF5440F4EB35908E1B840EB034417E0C3928F4B71C64E52B612A1C82657A3FD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,8 +15,17 @@ class DMEscalationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if (this.userData.menuAccessMap.NCfrmNcEscalation199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcEscalation199.accessType) {
-            this.domain.screenIsViewOnly = true;
+        // if (this.userData.menuAccessMap.NCfrmNcEscalation199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcEscalation199.accessType) {
+        //     this.domain.screenIsViewOnly = true;
+        // }
+        if (this.userData.menuAccessMap.DMfrmDmEscalation657) {
+            if (this.userData.menuAccessMap.DMfrmDmEscalation657.accessType == "E") {
+                this.domain.viewOnly = false;
+                this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmDmEscalation657.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
+            }
         }
     }
     saveEscalationData(){

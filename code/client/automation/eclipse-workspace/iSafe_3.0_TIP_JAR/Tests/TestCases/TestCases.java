@@ -1,0 +1,1439 @@
+package TestCases;
+
+import java.lang.reflect.Method;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
+import org.testng.annotations.Parameters;
+import org.testng.annotations.Test;
+import automationFramework.GenericKeywords;
+import baseClass.BaseClass;
+import scenarios.LoginID.TC001_01;
+import scenarios.LoginID.TC001_02_LoginsTab;
+import scenarios.QueryTab.TC002_01;
+import scenarios.QueryTab.TC002_02;
+import scenarios.ListTab.TC003_01;
+import scenarios.ListTab.TC003_02;
+import scenarios.ListTab.TC003_03;
+import scenarios.CurrenBusinessUnitTab.TC003_05;
+import scenarios.SupplierAccessTab.TC004_01;
+import scenarios.ProjectAccessTab.TC005_01;
+import scenarios.SecurityGroupListTab.TC006_01;
+import scenarios.ExportLicenseList.TC007_01;
+import scenarios.MenuItemAccessTab.TC008_01;
+import scenarios.MenuItemAccessTab.TC008_02_AC;
+import scenarios.MenuItemAccessTab.TC008_03_AM;
+import scenarios.MenuItemAccessTab.TC008_04_CA;
+import scenarios.MenuItemAccessTab.TC008_05_CH;
+import scenarios.MenuItemAccessTab.TC008_06_GT;
+import scenarios.MenuItemAccessTab.TC008_07_IP;
+import scenarios.MenuItemAccessTab.TC008_08_NC;
+import scenarios.MenuItemAccessTab.TC008_09_RI;
+import scenarios.MenuItemAccessTab.TC008_10_SFE;
+import scenarios.MenuItemAccessTab.TC008_11_SN;
+import scenarios.MenuItemAccessTab.TC008_12_SPC;
+import scenarios.MenuItemAccessTab.TC008_13_SR;
+import scenarios.MenuItemAccessTab.TC008_14_TM;
+import scenarios.MenuItemAccessTab.TC008_15_MD;
+import scenarios.MenuItemAccessTab.TC008_16_DM;
+import scenarios.Administration.SecurityGroup.TC009_01_QueryTab;
+import scenarios.Administration.SecurityGroup.TC009_02_ListTab;
+import scenarios.Administration.SecurityGroup.TC009_03_SecurityView;
+import scenarios.Administration.SecurityGroup.TC009_04_LoginIDListTab;
+import scenarios.Administration.SecurityGroup.TC009_06_ApprovalGroupRelation;
+import scenarios.Administration.SecurityGroup.TC009_08_CA_Type_RelationTab;
+import scenarios.Administration.SecurityGroup.TC009_09_CH_Type_RelationTab;
+import scenarios.Administration.SecurityGroup.TC009_10_NC_Type_RelationTab;
+import scenarios.Administration.SecurityGroup.TC009_11_AM_Type_RelationTab;
+import scenarios.Administration.SecurityGroup.TC009_12_DM_Type_RelationTab;
+import scenarios.Administration.SecurityGroup.TC009_13_NC_Disposition_RelationTab;
+import scenarios.CodeMaintenance.ApprovalGroup.TC010_01_General;
+import scenarios.CodeMaintenance.ApprovalGroup.TC010_02_ApprovalGroup;
+import scenarios.CodeMaintenance.ApprovalGroup.TC010_03_ApprovalGroup_AM;
+import scenarios.CodeMaintenance.ApprovalGroup.TC010_04_ApprovalGroup_CA;
+import scenarios.CodeMaintenance.ApprovalGroup.TC010_05_ApprovalGroup_CH;
+import scenarios.CodeMaintenance.ApprovalGroup.TC010_06_ApprovalGroup_DM;
+import scenarios.CodeMaintenance.ApprovalGroup.TC010_07_ApprovalGroup_NC;
+import scenarios.CodeMaintenance.ApprovalGroup.TC010_08_ApprovalGroup_TM;
+import scenarios.CodeMaintenance.ApprovalGroup.TC010_09_ApprovalGroup_Approval;
+import scenarios.CodeMaintenance.ExportLicense.TC011_01_Query;
+import scenarios.CodeMaintenance.ExportLicense.TC011_02_List;
+import scenarios.CodeMaintenance.ExportLicense.TC011_03_ExportLicense;
+import scenarios.CodeMaintenance.ExportLicense.TC011_04_PartNumber_Relation;
+import scenarios.CodeMaintenance.ExportLicense.TC011_05_LoginID_Relation;
+import scenarios.CodeMaintenance.ExportLicense.TC011_06_CountryCode_Relation;
+import scenarios.Setup.BussinessUnit.TC012_01_BusinessUnitList;
+import scenarios.Setup.BussinessUnit.TC012_02_Activationtab;
+import scenarios.Setup.BussinessUnit.TC012_03_Integration;
+import scenarios.Setup.BussinessUnit.TC012_04_BusinessSetup;
+import scenarios.Setup.BussinessUnit.TC012_05_History;
+import scenarios.Setup.GlobalProductParameters.TC013_01_ActivationTab;
+import scenarios.Setup.GlobalProductParameters.TC013_02_CompanySetupTab;
+import scenarios.Setup.GlobalProductParameters.TC013_03_PasswordRequirementsTab;
+import scenarios.Setup.GlobalProductParameters.TC013_04_History;
+import scenarios.Setup.GlobalProductParameters.TC013_05_MenuItemAccess;
+import scenarios.MasterData.Warehouse.TC014_01_QueryTab;
+import scenarios.AccessControl.General.RecordLock.TC014_01_MenuItemAccess;
+import scenarios.AccessControl.General.RecordLock.TC014_02_Query_ListTabs;
+import scenarios.AccessControl.General.RecordLock.TC014_03_RecordLockTab;
+import scenarios.CodeMaintenance.Department.TC015_01_General;
+import scenarios.CodeMaintenance.SubscriptionIdentifier.TC016_01_General;
+import scenarios.CodeMaintenance.Title_Occupation.TC017_01_General;
+import scenarios.CodeMaintenance.WorkShift.TC018_01_General;
+import scenarios.CodeMaintenance.CountryCode.TC_019_01_CountryCode;
+
+@Listeners({ utilities.HtmlReport.class })
+public class TestCases {
+	private BaseClass obj;
+	
+
+	////////////////////////////////////////////////////////////////////////////////
+	// Function Name :
+	// Purpose :
+	// Parameters :
+	// Return Value :
+	// Created by :
+	// Created on :
+	// Remarks :
+	/////////////////////////////////////////////////////////////////////////////////
+
+	private void TestStart(String testCaseName) {
+
+		obj.currentTestCaseName = testCaseName;
+		obj.setEnvironmentTimeouts();
+		obj.reportStart();
+		obj.iterationCount.clear();
+		obj.iterationCountInTextData();
+
+	}
+
+	@BeforeClass
+	@Parameters({ "selenium.machinename", "selenium.host", "selenium.port", "selenium.browser", "selenium.os",
+			"selenium.browserVersion", "selenium.osVersion", "TestData.SheetNumber"})
+	public void precondition(String machineName, String host, String port, String browser, String os,
+			String browserVersion, String osVersion, String sheetNo) {
+		obj = new BaseClass();
+		if (os.contains("Android")) {
+			obj.startServer(host, port);
+			obj.waitTime(10);
+		}
+		obj.setup(machineName, host, port, browser, os, browserVersion, osVersion, sheetNo);
+	}
+
+	@AfterClass
+	public void closeSessions() {
+		obj.closeAllSessions();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC001_01(Method method) {
+
+		TestStart(method.getName());
+		TC001_01 accessControl_LoginId = new TC001_01(obj);
+		accessControl_LoginId.login();
+		for (int i = 0; i < accessControl_LoginId.iterationCount.size(); i++) {
+			accessControl_LoginId.dataRowNo = Integer.parseInt(accessControl_LoginId.iterationCount.get(i).toString());
+			accessControl_LoginId.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			accessControl_LoginId.accessControl_LoginId();
+		}
+		obj.testFailure = accessControl_LoginId.testFailure;
+		accessControl_LoginId.logout();
+		TestEnd();
+	}
+	
+	
+	@Test(alwaysRun = true)
+	public void TC001_02_LoginsTab(Method method) {
+
+		TestStart(method.getName());
+		TC001_02_LoginsTab logins = new TC001_02_LoginsTab(obj);
+		logins.login();
+		for (int i = 0; i < logins.iterationCount.size(); i++) {
+			logins.dataRowNo = Integer.parseInt(logins.iterationCount.get(i).toString());
+			logins.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			logins.logins();
+		}
+		obj.testFailure = logins.testFailure;
+		logins.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC002_01(Method method) {
+
+		TestStart(method.getName());
+		TC002_01 queryAccessControl = new TC002_01(obj);
+		queryAccessControl.login();
+		for (int i = 0; i < queryAccessControl.iterationCount.size(); i++) {
+			
+			queryAccessControl.dataRowNo = Integer.parseInt(queryAccessControl.iterationCount.get(i).toString());
+			queryAccessControl.testStepInfo(
+					"WR-V-35484-0002." + (i + 1) + "");
+			queryAccessControl.queryAccessControl();
+		}
+		obj.testFailure = queryAccessControl.testFailure;
+		queryAccessControl.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC002_02(Method method) {
+
+		TestStart(method.getName());
+		TC002_02 fillAndValidateQueryDetails = new TC002_02(obj);
+		fillAndValidateQueryDetails.login();
+		for (int i = 0; i < fillAndValidateQueryDetails.iterationCount.size(); i++) {
+			
+			fillAndValidateQueryDetails.dataRowNo = Integer.parseInt(fillAndValidateQueryDetails.iterationCount.get(i).toString());
+			fillAndValidateQueryDetails.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			fillAndValidateQueryDetails.fillAndValidateQueryDetails();
+		}
+		obj.testFailure = fillAndValidateQueryDetails.testFailure;
+		fillAndValidateQueryDetails.logout();
+		TestEnd();
+	}
+
+	@Test(alwaysRun = true)
+	public void TC003_01(Method method) {
+
+		TestStart(method.getName());
+		TC003_01 queryAccessControl = new TC003_01(obj);
+		queryAccessControl.login();
+		for (int i = 0; i < queryAccessControl.iterationCount.size(); i++) {
+			
+			queryAccessControl.dataRowNo = Integer.parseInt(queryAccessControl.iterationCount.get(i).toString());
+			queryAccessControl.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			queryAccessControl.queryFormAutoFill();
+		}
+		obj.testFailure = queryAccessControl.testFailure;
+		queryAccessControl.logout();
+		TestEnd();
+	}
+	
+	
+	@Test(alwaysRun = true)
+	public void TC003_02(Method method) {
+
+		TestStart(method.getName());
+		TC003_02 queryAccessControl = new TC003_02(obj);
+		queryAccessControl.login();
+		for (int i = 0; i < queryAccessControl.iterationCount.size(); i++) {
+			
+			queryAccessControl.dataRowNo = Integer.parseInt(queryAccessControl.iterationCount.get(i).toString());
+			queryAccessControl.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			queryAccessControl.queryFormAutoFill();
+		}
+		obj.testFailure = queryAccessControl.testFailure;
+		queryAccessControl.logout();
+		TestEnd();
+	}
+	
+	
+	@Test(alwaysRun = true)
+	public void TC003_03(Method method) {
+
+		TestStart(method.getName());
+		TC003_03 queryAccessControl = new TC003_03(obj);
+		queryAccessControl.login();
+		for (int i = 0; i < queryAccessControl.iterationCount.size(); i++) {
+			
+			queryAccessControl.dataRowNo = Integer.parseInt(queryAccessControl.iterationCount.get(i).toString());
+			queryAccessControl.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			queryAccessControl.queryFormAutoFill();
+		}
+		obj.testFailure = queryAccessControl.testFailure;
+		queryAccessControl.logout();
+		TestEnd();
+	}
+	
+	
+	
+	
+	@Test(alwaysRun = true)
+	public void TC003_05(Method method) {
+
+		TestStart(method.getName());
+		TC003_05 currentBusinessUnit = new TC003_05(obj);
+		currentBusinessUnit.login();
+		for (int i = 0; i < currentBusinessUnit.iterationCount.size(); i++) {
+			
+			currentBusinessUnit.dataRowNo = Integer.parseInt(currentBusinessUnit.iterationCount.get(i).toString());
+			currentBusinessUnit.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			currentBusinessUnit.currentBusinessUnit();
+		}
+		obj.testFailure = currentBusinessUnit.testFailure;
+		currentBusinessUnit.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC004_01(Method method) {
+
+		TestStart(method.getName());
+		TC004_01 suppilerAccess = new TC004_01(obj);
+		suppilerAccess.login();
+		for (int i = 0; i < suppilerAccess.iterationCount.size(); i++) {
+			
+			suppilerAccess.dataRowNo = Integer.parseInt(suppilerAccess.iterationCount.get(i).toString());
+			suppilerAccess.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			suppilerAccess.supplierAccessTab();
+		}
+		obj.testFailure = suppilerAccess.testFailure;
+		suppilerAccess.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC005_01(Method method) {
+
+		TestStart(method.getName());
+		TC005_01 projectAccess = new TC005_01(obj);
+		projectAccess.login();
+		for (int i = 0; i < projectAccess.iterationCount.size(); i++) {
+			
+			projectAccess.dataRowNo = Integer.parseInt(projectAccess.iterationCount.get(i).toString());
+			projectAccess.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			projectAccess.projectAccess();
+		}
+		obj.testFailure = projectAccess.testFailure;
+		projectAccess.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC006_01(Method method) {
+
+		TestStart(method.getName());
+		TC006_01 securityGroupList = new TC006_01(obj);
+		securityGroupList.login();
+		for (int i = 0; i < securityGroupList.iterationCount.size(); i++) {
+			
+			securityGroupList.dataRowNo = Integer.parseInt(securityGroupList.iterationCount.get(i).toString());
+			securityGroupList.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			securityGroupList.securityGroupList();
+		}
+		obj.testFailure = securityGroupList.testFailure;
+		securityGroupList.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC007_01(Method method) {
+
+		TestStart(method.getName());
+		TC007_01 exportLicenseList = new TC007_01(obj);
+		exportLicenseList.login();
+		for (int i = 0; i < exportLicenseList.iterationCount.size(); i++) {
+			
+			exportLicenseList.dataRowNo = Integer.parseInt(exportLicenseList.iterationCount.get(i).toString());
+			exportLicenseList.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			exportLicenseList.exportLicenseList();
+		}
+		obj.testFailure = exportLicenseList.testFailure;
+		exportLicenseList.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC008_01(Method method) {
+
+		TestStart(method.getName());
+		TC008_01 menuItemAccess_SecurityGroup = new TC008_01(obj);
+		menuItemAccess_SecurityGroup.login();
+		for (int i = 0; i < menuItemAccess_SecurityGroup.iterationCount.size(); i++) {
+			
+			menuItemAccess_SecurityGroup.dataRowNo = Integer.parseInt(menuItemAccess_SecurityGroup.iterationCount.get(i).toString());
+			menuItemAccess_SecurityGroup.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_SecurityGroup.menuItemAccess_SecurityGroup();
+		}
+		obj.testFailure = menuItemAccess_SecurityGroup.testFailure;
+		menuItemAccess_SecurityGroup.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC008_02_AC(Method method) {
+
+		TestStart(method.getName());
+		TC008_02_AC menuItemAccess_AC = new TC008_02_AC(obj);
+		menuItemAccess_AC.login();
+		for (int i = 0; i < menuItemAccess_AC.iterationCount.size(); i++) {
+			
+			menuItemAccess_AC.dataRowNo = Integer.parseInt(menuItemAccess_AC.iterationCount.get(i).toString());
+			menuItemAccess_AC.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_AC.menuItemAccess_AC();
+		}
+		obj.testFailure = menuItemAccess_AC.testFailure;
+		menuItemAccess_AC.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC008_03_AM(Method method) {
+
+		TestStart(method.getName());
+		TC008_03_AM menuItemAccess_AM = new TC008_03_AM(obj);
+		menuItemAccess_AM.login();
+		for (int i = 0; i < menuItemAccess_AM.iterationCount.size(); i++) {
+			
+			menuItemAccess_AM.dataRowNo = Integer.parseInt(menuItemAccess_AM.iterationCount.get(i).toString());
+			menuItemAccess_AM.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_AM.menuItemAccess_AM();
+		}
+		obj.testFailure = menuItemAccess_AM.testFailure;
+		menuItemAccess_AM.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC008_04_CA(Method method) {
+
+		TestStart(method.getName());
+		TC008_04_CA menuItemAccess_CA = new TC008_04_CA(obj);
+		menuItemAccess_CA.login();
+		for (int i = 0; i < menuItemAccess_CA.iterationCount.size(); i++) {
+			
+			menuItemAccess_CA.dataRowNo = Integer.parseInt(menuItemAccess_CA.iterationCount.get(i).toString());
+			menuItemAccess_CA.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_CA.menuItemAccess_CA();
+		}
+		obj.testFailure = menuItemAccess_CA.testFailure;
+		menuItemAccess_CA.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC008_05_CH(Method method) {
+
+		TestStart(method.getName());
+		TC008_05_CH menuItemAccess_CH = new TC008_05_CH(obj);
+		menuItemAccess_CH.login();
+		for (int i = 0; i < menuItemAccess_CH.iterationCount.size(); i++) {
+			
+			menuItemAccess_CH.dataRowNo = Integer.parseInt(menuItemAccess_CH.iterationCount.get(i).toString());
+			menuItemAccess_CH.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_CH.menuItemAccess_CH();
+		}
+		obj.testFailure = menuItemAccess_CH.testFailure;
+		menuItemAccess_CH.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC008_06_GT(Method method) {
+
+		TestStart(method.getName());
+		TC008_06_GT menuItemAccess_GT = new TC008_06_GT(obj);
+		menuItemAccess_GT.login();
+		for (int i = 0; i < menuItemAccess_GT.iterationCount.size(); i++) {
+			
+			menuItemAccess_GT.dataRowNo = Integer.parseInt(menuItemAccess_GT.iterationCount.get(i).toString());
+			menuItemAccess_GT.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_GT.menuItemAccess_GT();
+		}
+		obj.testFailure = menuItemAccess_GT.testFailure;
+		menuItemAccess_GT.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC008_07_IP(Method method) {
+
+		TestStart(method.getName());
+		TC008_07_IP menuItemAccess_IP = new TC008_07_IP(obj);
+		menuItemAccess_IP.login();
+		for (int i = 0; i < menuItemAccess_IP.iterationCount.size(); i++) {
+			
+			menuItemAccess_IP.dataRowNo = Integer.parseInt(menuItemAccess_IP.iterationCount.get(i).toString());
+			menuItemAccess_IP.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_IP.menuItemAccess_IP();
+		}
+		obj.testFailure = menuItemAccess_IP.testFailure;
+		menuItemAccess_IP.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC008_08_NC(Method method) {
+
+		TestStart(method.getName());
+		TC008_08_NC menuItemAccess_NC = new TC008_08_NC(obj);
+		menuItemAccess_NC.login();
+		for (int i = 0; i < menuItemAccess_NC.iterationCount.size(); i++) {
+			
+			menuItemAccess_NC.dataRowNo = Integer.parseInt(menuItemAccess_NC.iterationCount.get(i).toString());
+			menuItemAccess_NC.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_NC.menuItemAccess_NC();
+		}
+		obj.testFailure = menuItemAccess_NC.testFailure;
+		menuItemAccess_NC.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC008_09_RI(Method method) {
+
+		TestStart(method.getName());
+		TC008_09_RI menuItemAccess_RI = new TC008_09_RI(obj);
+		menuItemAccess_RI.login();
+		for (int i = 0; i < menuItemAccess_RI.iterationCount.size(); i++) {
+			
+			menuItemAccess_RI.dataRowNo = Integer.parseInt(menuItemAccess_RI.iterationCount.get(i).toString());
+			menuItemAccess_RI.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_RI.menuItemAccess_RI();
+		}
+		obj.testFailure = menuItemAccess_RI.testFailure;
+		menuItemAccess_RI.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC008_10_SFE(Method method) {
+
+		TestStart(method.getName());
+		TC008_10_SFE menuItemAccess_SFE = new TC008_10_SFE(obj);
+		menuItemAccess_SFE.login();
+		for (int i = 0; i < menuItemAccess_SFE.iterationCount.size(); i++) {
+			
+			menuItemAccess_SFE.dataRowNo = Integer.parseInt(menuItemAccess_SFE.iterationCount.get(i).toString());
+			menuItemAccess_SFE.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_SFE.menuItemAccess_SFE();
+		}
+		obj.testFailure = menuItemAccess_SFE.testFailure;
+		menuItemAccess_SFE.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC008_11_SN(Method method) {
+
+		TestStart(method.getName());
+		TC008_11_SN menuItemAccess_SN = new TC008_11_SN(obj);
+		menuItemAccess_SN.login();
+		for (int i = 0; i < menuItemAccess_SN.iterationCount.size(); i++) {
+			
+			menuItemAccess_SN.dataRowNo = Integer.parseInt(menuItemAccess_SN.iterationCount.get(i).toString());
+			menuItemAccess_SN.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_SN.menuItemAccess_SN();
+		}
+		obj.testFailure = menuItemAccess_SN.testFailure;
+		menuItemAccess_SN.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC008_12_SPC(Method method) {
+
+		TestStart(method.getName());
+		TC008_12_SPC menuItemAccess_SPC = new TC008_12_SPC(obj);
+		menuItemAccess_SPC.login();
+		for (int i = 0; i < menuItemAccess_SPC.iterationCount.size(); i++) {
+			
+			menuItemAccess_SPC.dataRowNo = Integer.parseInt(menuItemAccess_SPC.iterationCount.get(i).toString());
+			menuItemAccess_SPC.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_SPC.menuItemAccess_SPC();
+		}
+		obj.testFailure = menuItemAccess_SPC.testFailure;
+		menuItemAccess_SPC.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC008_13_SR(Method method) {
+
+		TestStart(method.getName());
+		TC008_13_SR menuItemAccess_SR = new TC008_13_SR(obj);
+		menuItemAccess_SR.login();
+		for (int i = 0; i < menuItemAccess_SR.iterationCount.size(); i++) {
+			
+			menuItemAccess_SR.dataRowNo = Integer.parseInt(menuItemAccess_SR.iterationCount.get(i).toString());
+			menuItemAccess_SR.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_SR.menuItemAccess_SR();
+		}
+		obj.testFailure = menuItemAccess_SR.testFailure;
+		menuItemAccess_SR.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC008_14_TM(Method method) {
+
+		TestStart(method.getName());
+		TC008_14_TM menuItemAccess_TM = new TC008_14_TM(obj);
+		menuItemAccess_TM.login();
+		for (int i = 0; i < menuItemAccess_TM.iterationCount.size(); i++) {
+			
+			menuItemAccess_TM.dataRowNo = Integer.parseInt(menuItemAccess_TM.iterationCount.get(i).toString());
+			menuItemAccess_TM.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_TM.menuItemAccess_TM();
+		}
+		obj.testFailure = menuItemAccess_TM.testFailure;
+		menuItemAccess_TM.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC008_15_MD(Method method) {
+
+		TestStart(method.getName());
+		TC008_15_MD menuItemAccess_MD = new TC008_15_MD(obj);
+		menuItemAccess_MD.login();
+		for (int i = 0; i < menuItemAccess_MD.iterationCount.size(); i++) {
+			
+			menuItemAccess_MD.dataRowNo = Integer.parseInt(menuItemAccess_MD.iterationCount.get(i).toString());
+			menuItemAccess_MD.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_MD.menuItemAccess_MD();
+		}
+		obj.testFailure = menuItemAccess_MD.testFailure;
+		menuItemAccess_MD.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC008_16_DM(Method method) {
+
+		TestStart(method.getName());
+		TC008_16_DM menuItemAccess_DM = new TC008_16_DM(obj);
+		menuItemAccess_DM.login();
+		for (int i = 0; i < menuItemAccess_DM.iterationCount.size(); i++) {
+			
+			menuItemAccess_DM.dataRowNo = Integer.parseInt(menuItemAccess_DM.iterationCount.get(i).toString());
+			menuItemAccess_DM.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess_DM.menuItemAccess_DM();
+		}
+		obj.testFailure = menuItemAccess_DM.testFailure;
+		menuItemAccess_DM.logout();
+		TestEnd();
+	}
+																																																																																																																																																		
+	@Test(alwaysRun = true)
+	public void TC009_01_QueryTab(Method method) {
+
+		TestStart(method.getName());
+		TC009_01_QueryTab queryTab = new TC009_01_QueryTab(obj);
+		queryTab.login();
+		for (int i = 0; i < queryTab.iterationCount.size(); i++) {
+			
+			queryTab.dataRowNo = Integer.parseInt(queryTab.iterationCount.get(i).toString());
+			queryTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			queryTab.queryTab();
+		}
+		obj.testFailure = queryTab.testFailure;
+		queryTab.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC009_02_ListTab(Method method) {
+
+		TestStart(method.getName());
+		TC009_02_ListTab listTab = new TC009_02_ListTab(obj);
+		listTab.login();
+		for (int i = 0; i < listTab.iterationCount.size(); i++) {
+			
+			listTab.dataRowNo = Integer.parseInt(listTab.iterationCount.get(i).toString());
+			listTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			listTab.listTab();
+		}
+		obj.testFailure = listTab.testFailure;
+		listTab.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC009_03_SecurityView(Method method) {
+
+		TestStart(method.getName());
+		TC009_03_SecurityView securityViewTab = new TC009_03_SecurityView(obj);
+		securityViewTab.login();
+		for (int i = 0; i < securityViewTab.iterationCount.size(); i++) {
+			
+			securityViewTab.dataRowNo = Integer.parseInt(securityViewTab.iterationCount.get(i).toString());
+			securityViewTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			securityViewTab.securityViewTab();
+		}
+		obj.testFailure = securityViewTab.testFailure;
+		securityViewTab.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC009_04_LoginIDListTab(Method method) {
+
+		TestStart(method.getName());
+		TC009_04_LoginIDListTab loginIDListTab = new TC009_04_LoginIDListTab(obj);
+		loginIDListTab.login();
+		for (int i = 0; i < loginIDListTab.iterationCount.size(); i++) {
+			
+			loginIDListTab.dataRowNo = Integer.parseInt(loginIDListTab.iterationCount.get(i).toString());
+			loginIDListTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			loginIDListTab.loginIDListTab();
+		}
+		obj.testFailure = loginIDListTab.testFailure;
+		loginIDListTab.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC009_06_ApprovalGroupRelation(Method method) {
+
+		TestStart(method.getName());
+		TC009_06_ApprovalGroupRelation approvalGroupRelation = new TC009_06_ApprovalGroupRelation(obj);
+		approvalGroupRelation.login();
+		for (int i = 0; i < approvalGroupRelation.iterationCount.size(); i++) {
+			
+			approvalGroupRelation.dataRowNo = Integer.parseInt(approvalGroupRelation.iterationCount.get(i).toString());
+			approvalGroupRelation.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			approvalGroupRelation.approvalGroupRelation();
+		}
+		obj.testFailure = approvalGroupRelation.testFailure;
+		approvalGroupRelation.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC009_08_CA_Type_RelationTab(Method method) {
+
+		TestStart(method.getName());
+		TC009_08_CA_Type_RelationTab caTypeRelationTab = new TC009_08_CA_Type_RelationTab(obj);
+		caTypeRelationTab.login();
+		for (int i = 0; i < caTypeRelationTab.iterationCount.size(); i++) {
+			
+			caTypeRelationTab.dataRowNo = Integer.parseInt(caTypeRelationTab.iterationCount.get(i).toString());
+			caTypeRelationTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			caTypeRelationTab.caTypeRelationTab();
+		}
+		obj.testFailure = caTypeRelationTab.testFailure;
+		caTypeRelationTab.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC009_09_CH_Type_RelationTab(Method method) {
+
+		TestStart(method.getName());
+		TC009_09_CH_Type_RelationTab chTypeRelationTab = new TC009_09_CH_Type_RelationTab(obj);
+		chTypeRelationTab.login();
+		for (int i = 0; i < chTypeRelationTab.iterationCount.size(); i++) {
+			
+			chTypeRelationTab.dataRowNo = Integer.parseInt(chTypeRelationTab.iterationCount.get(i).toString());
+			chTypeRelationTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			chTypeRelationTab.chTypeRelationTab();
+		}
+		obj.testFailure = chTypeRelationTab.testFailure;
+		chTypeRelationTab.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC009_10_NC_Type_RelationTab(Method method) {
+
+		TestStart(method.getName());
+		TC009_10_NC_Type_RelationTab ncTypeRelationTab = new TC009_10_NC_Type_RelationTab(obj);
+		ncTypeRelationTab.login();
+		for (int i = 0; i < ncTypeRelationTab.iterationCount.size(); i++) {
+			
+			ncTypeRelationTab.dataRowNo = Integer.parseInt(ncTypeRelationTab.iterationCount.get(i).toString());
+			ncTypeRelationTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			ncTypeRelationTab.ncTypeRelationTab();
+		}
+		obj.testFailure = ncTypeRelationTab.testFailure;
+		ncTypeRelationTab.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC009_11_AM_Type_RelationTab(Method method) {
+
+		TestStart(method.getName());
+		TC009_11_AM_Type_RelationTab amTypeRelationTab = new TC009_11_AM_Type_RelationTab(obj);
+		amTypeRelationTab.login();
+		for (int i = 0; i < amTypeRelationTab.iterationCount.size(); i++) {
+			
+			amTypeRelationTab.dataRowNo = Integer.parseInt(amTypeRelationTab.iterationCount.get(i).toString());
+			amTypeRelationTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			amTypeRelationTab.amTypeRelationTab();
+		}
+		obj.testFailure = amTypeRelationTab.testFailure;
+		amTypeRelationTab.logout();
+		TestEnd();
+		
+	}
+	@Test(alwaysRun = true)
+	public void TC009_12_DM_Type_RelationTab(Method method) {
+
+		TestStart(method.getName());
+		TC009_12_DM_Type_RelationTab dmTypeRelationTab = new TC009_12_DM_Type_RelationTab(obj);
+		dmTypeRelationTab.login();
+		for (int i = 0; i < dmTypeRelationTab.iterationCount.size(); i++) {
+			
+			dmTypeRelationTab.dataRowNo = Integer.parseInt(dmTypeRelationTab.iterationCount.get(i).toString());
+			dmTypeRelationTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			dmTypeRelationTab.dmTypeRelationTab();
+		}
+		obj.testFailure = dmTypeRelationTab.testFailure;
+		dmTypeRelationTab.logout();
+		TestEnd();
+		
+	}	
+	@Test(alwaysRun = true)
+	public void TC009_13_NC_Disposition_RelationTab(Method method) {
+
+		TestStart(method.getName());
+		TC009_13_NC_Disposition_RelationTab ncDispositionRelationTab = new TC009_13_NC_Disposition_RelationTab(obj);
+		ncDispositionRelationTab.login();
+		for (int i = 0; i < ncDispositionRelationTab.iterationCount.size(); i++) {
+			
+			ncDispositionRelationTab.dataRowNo = Integer.parseInt(ncDispositionRelationTab.iterationCount.get(i).toString());
+			ncDispositionRelationTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			ncDispositionRelationTab.ncDispositionRelationTab();
+		}
+		obj.testFailure = ncDispositionRelationTab.testFailure;
+		ncDispositionRelationTab.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC010_01_General(Method method) {
+
+		TestStart(method.getName());
+		TC010_01_General approvalGroupGeneral = new TC010_01_General(obj);
+		approvalGroupGeneral.login();
+		for (int i = 0; i < approvalGroupGeneral.iterationCount.size(); i++) {
+			
+			approvalGroupGeneral.dataRowNo = Integer.parseInt(approvalGroupGeneral.iterationCount.get(i).toString());
+			approvalGroupGeneral.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			approvalGroupGeneral.approvalGroupGeneral();
+		}
+		obj.testFailure = approvalGroupGeneral.testFailure;
+		approvalGroupGeneral.logout();
+		TestEnd();
+	}
+
+	
+	@Test(alwaysRun = true)
+	public void TC010_02_ApprovalGroup(Method method) {
+
+		TestStart(method.getName());
+		TC010_02_ApprovalGroup approvalGroup_ApprovalGroup = new TC010_02_ApprovalGroup(obj);
+		approvalGroup_ApprovalGroup.login();
+		for (int i = 0; i < approvalGroup_ApprovalGroup.iterationCount.size(); i++) {
+			
+			approvalGroup_ApprovalGroup.dataRowNo = Integer.parseInt(approvalGroup_ApprovalGroup.iterationCount.get(i).toString());
+			approvalGroup_ApprovalGroup.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			approvalGroup_ApprovalGroup.approvalGroup_ApprovalGroup();
+		}
+		obj.testFailure = approvalGroup_ApprovalGroup.testFailure;
+		approvalGroup_ApprovalGroup.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC010_03_ApprovalGroup_AM(Method method) {
+
+		TestStart(method.getName());
+		TC010_03_ApprovalGroup_AM approvalGroup_AM = new TC010_03_ApprovalGroup_AM(obj);
+		approvalGroup_AM.login();
+		for (int i = 0; i < approvalGroup_AM.iterationCount.size(); i++) {
+			
+			approvalGroup_AM.dataRowNo = Integer.parseInt(approvalGroup_AM.iterationCount.get(i).toString());
+			approvalGroup_AM.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			approvalGroup_AM.approvalGroup_AM();
+		}
+		obj.testFailure = approvalGroup_AM.testFailure;
+		approvalGroup_AM.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC010_04_ApprovalGroup_CA(Method method) {
+
+		TestStart(method.getName());
+		TC010_04_ApprovalGroup_CA approvalGroup_CA = new TC010_04_ApprovalGroup_CA(obj);
+		approvalGroup_CA.login();
+		for (int i = 0; i < approvalGroup_CA.iterationCount.size(); i++) {
+			
+			approvalGroup_CA.dataRowNo = Integer.parseInt(approvalGroup_CA.iterationCount.get(i).toString());
+			approvalGroup_CA.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			approvalGroup_CA.approvalGroup_CA();
+		}
+		obj.testFailure = approvalGroup_CA.testFailure;
+		approvalGroup_CA.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC010_05_ApprovalGroup_CH(Method method) {
+
+		TestStart(method.getName());
+		TC010_05_ApprovalGroup_CH approvalGroup_CH = new TC010_05_ApprovalGroup_CH(obj);
+		approvalGroup_CH.login();
+		for (int i = 0; i < approvalGroup_CH.iterationCount.size(); i++) {
+			
+			approvalGroup_CH.dataRowNo = Integer.parseInt(approvalGroup_CH.iterationCount.get(i).toString());
+			approvalGroup_CH.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			approvalGroup_CH.approvalGroup_CH();
+		}
+		obj.testFailure = approvalGroup_CH.testFailure;
+		approvalGroup_CH.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC010_06_ApprovalGroup_DM(Method method) {
+
+		TestStart(method.getName());
+		TC010_06_ApprovalGroup_DM approvalGroup_DM = new TC010_06_ApprovalGroup_DM(obj);
+		approvalGroup_DM.login();
+		for (int i = 0; i < approvalGroup_DM.iterationCount.size(); i++) {
+			
+			approvalGroup_DM.dataRowNo = Integer.parseInt(approvalGroup_DM.iterationCount.get(i).toString());
+			approvalGroup_DM.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			approvalGroup_DM.approvalGroup_DM();
+		}
+		obj.testFailure = approvalGroup_DM.testFailure;
+		approvalGroup_DM.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC010_07_ApprovalGroup_NC(Method method) {
+
+		TestStart(method.getName());
+		TC010_07_ApprovalGroup_NC approvalGroup_NC = new TC010_07_ApprovalGroup_NC(obj);
+		approvalGroup_NC.login();
+		for (int i = 0; i < approvalGroup_NC.iterationCount.size(); i++) {
+			
+			approvalGroup_NC.dataRowNo = Integer.parseInt(approvalGroup_NC.iterationCount.get(i).toString());
+			approvalGroup_NC.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			approvalGroup_NC.approvalGroup_NC();
+		}
+		obj.testFailure = approvalGroup_NC.testFailure;
+		approvalGroup_NC.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC010_08_ApprovalGroup_TM(Method method) {
+
+		TestStart(method.getName());
+		TC010_08_ApprovalGroup_TM approvalGroup_TM = new TC010_08_ApprovalGroup_TM(obj);
+		approvalGroup_TM.login();
+		for (int i = 0; i < approvalGroup_TM.iterationCount.size(); i++) {
+			
+			approvalGroup_TM.dataRowNo = Integer.parseInt(approvalGroup_TM.iterationCount.get(i).toString());
+			approvalGroup_TM.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			approvalGroup_TM.approvalGroup_TM();
+		}
+		obj.testFailure = approvalGroup_TM.testFailure;
+		approvalGroup_TM.logout();
+		TestEnd();
+	}
+	
+	
+	@Test(alwaysRun = true)
+	public void TC010_09_ApprovalGroup_Approval(Method method) {
+
+		TestStart(method.getName());
+		TC010_09_ApprovalGroup_Approval approvalGroup_Approval = new TC010_09_ApprovalGroup_Approval(obj);
+		approvalGroup_Approval.login();
+		for (int i = 0; i < approvalGroup_Approval.iterationCount.size(); i++) {
+			
+			approvalGroup_Approval.dataRowNo = Integer.parseInt(approvalGroup_Approval.iterationCount.get(i).toString());
+			approvalGroup_Approval.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			approvalGroup_Approval.approvalGroup_Approval();
+		}
+		obj.testFailure = approvalGroup_Approval.testFailure;
+		approvalGroup_Approval.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC011_01_Query(Method method) {
+
+		TestStart(method.getName());
+		TC011_01_Query exportLicense_Query = new TC011_01_Query(obj);
+		exportLicense_Query.login();
+		for (int i = 0; i < exportLicense_Query.iterationCount.size(); i++) {
+			
+			exportLicense_Query.dataRowNo = Integer.parseInt(exportLicense_Query.iterationCount.get(i).toString());
+			exportLicense_Query.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			exportLicense_Query.exportLicense_Query();
+		}
+		obj.testFailure = exportLicense_Query.testFailure;
+		exportLicense_Query.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC011_02_List(Method method) {
+
+		TestStart(method.getName());
+		TC011_02_List exportLicense_List = new TC011_02_List(obj);
+		exportLicense_List.login();
+		for (int i = 0; i < exportLicense_List.iterationCount.size(); i++) {
+			
+			exportLicense_List.dataRowNo = Integer.parseInt(exportLicense_List.iterationCount.get(i).toString());
+			exportLicense_List.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			exportLicense_List.exportLicense_List();
+		}
+		obj.testFailure = exportLicense_List.testFailure;
+		exportLicense_List.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC011_03_ExportLicense(Method method) {
+
+		TestStart(method.getName());
+		TC011_03_ExportLicense exportLicense_ExportLicense = new TC011_03_ExportLicense(obj);
+		exportLicense_ExportLicense.login();
+		for (int i = 0; i < exportLicense_ExportLicense.iterationCount.size(); i++) {
+			
+			exportLicense_ExportLicense.dataRowNo = Integer.parseInt(exportLicense_ExportLicense.iterationCount.get(i).toString());
+			exportLicense_ExportLicense.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			exportLicense_ExportLicense.exportLicense_ExportLicense();
+		}
+		obj.testFailure = exportLicense_ExportLicense.testFailure;
+		exportLicense_ExportLicense.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC011_04_PartNumber_Relation(Method method) {
+
+		TestStart(method.getName());
+		TC011_04_PartNumber_Relation exportLicense_PartNumberRelation = new TC011_04_PartNumber_Relation(obj);
+		exportLicense_PartNumberRelation.login();
+		for (int i = 0; i < exportLicense_PartNumberRelation.iterationCount.size(); i++) {
+			
+			exportLicense_PartNumberRelation.dataRowNo = Integer.parseInt(exportLicense_PartNumberRelation.iterationCount.get(i).toString());
+			exportLicense_PartNumberRelation.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			exportLicense_PartNumberRelation.exportLicense_PartNumberRelation();
+		}
+		obj.testFailure = exportLicense_PartNumberRelation.testFailure;
+		exportLicense_PartNumberRelation.logout();
+		TestEnd();
+	}
+	
+	
+	@Test(alwaysRun = true)
+	public void TC011_05_LoginID_Relation(Method method) {
+
+		TestStart(method.getName());
+		TC011_05_LoginID_Relation exportLicense_LoginIDRelation = new TC011_05_LoginID_Relation(obj);
+		exportLicense_LoginIDRelation.login();
+		for (int i = 0; i < exportLicense_LoginIDRelation.iterationCount.size(); i++) {
+			
+			exportLicense_LoginIDRelation.dataRowNo = Integer.parseInt(exportLicense_LoginIDRelation.iterationCount.get(i).toString());
+			exportLicense_LoginIDRelation.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			exportLicense_LoginIDRelation.exportLicense_LoginIDRelation();
+		}
+		obj.testFailure = exportLicense_LoginIDRelation.testFailure;
+		exportLicense_LoginIDRelation.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC011_06_CountryCode_Relation(Method method) {
+
+		TestStart(method.getName());
+		TC011_06_CountryCode_Relation exportLicense_CountryCodeRelation = new TC011_06_CountryCode_Relation(obj);
+		exportLicense_CountryCodeRelation.login();
+		for (int i = 0; i < exportLicense_CountryCodeRelation.iterationCount.size(); i++) {
+			
+			exportLicense_CountryCodeRelation.dataRowNo = Integer.parseInt(exportLicense_CountryCodeRelation.iterationCount.get(i).toString());
+			exportLicense_CountryCodeRelation.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			exportLicense_CountryCodeRelation.exportLicense_CountryCodeRelation();
+		}
+		obj.testFailure = exportLicense_CountryCodeRelation.testFailure;
+		exportLicense_CountryCodeRelation.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC012_01_BusinessUnitList(Method method) {
+
+		TestStart(method.getName());
+		TC012_01_BusinessUnitList businessUnitListTab = new TC012_01_BusinessUnitList(obj);
+		businessUnitListTab.login();
+		for (int i = 0; i < businessUnitListTab.iterationCount.size(); i++) {
+			
+			businessUnitListTab.dataRowNo = Integer.parseInt(businessUnitListTab.iterationCount.get(i).toString());
+			businessUnitListTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			businessUnitListTab.businessUnitListTab();
+		}
+		obj.testFailure = businessUnitListTab.testFailure;
+		businessUnitListTab.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC012_02_Activationtab(Method method) {
+
+		TestStart(method.getName());
+		TC012_02_Activationtab activationTab = new TC012_02_Activationtab(obj);
+		activationTab.login();
+		for (int i = 0; i < activationTab.iterationCount.size(); i++) {
+			
+			activationTab.dataRowNo = Integer.parseInt(activationTab.iterationCount.get(i).toString());
+			activationTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			activationTab.activationTab();
+		}
+		obj.testFailure = activationTab.testFailure;
+		activationTab.logout();
+		TestEnd();
+	}
+	
+	
+	@Test(alwaysRun = true)
+	public void TC012_03_Integration(Method method) {
+
+		TestStart(method.getName());
+		TC012_03_Integration integration = new TC012_03_Integration(obj);
+		integration.login();
+		for (int i = 0; i < integration.iterationCount.size(); i++) {
+			
+			integration.dataRowNo = Integer.parseInt(integration.iterationCount.get(i).toString());
+			integration.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			integration.integrationTab();
+		}
+		obj.testFailure = integration.testFailure;
+		integration.logout();
+		TestEnd();
+	}
+	
+	
+	@Test(alwaysRun = true)
+	public void TC012_04_BusinessSetup(Method method) {
+
+		TestStart(method.getName());
+		TC012_04_BusinessSetup businessSetup = new TC012_04_BusinessSetup(obj);
+		businessSetup.login();
+		for (int i = 0; i < businessSetup.iterationCount.size(); i++) {
+			
+			businessSetup.dataRowNo = Integer.parseInt(businessSetup.iterationCount.get(i).toString());
+			businessSetup.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			businessSetup.businessSetupTab();
+		}
+		obj.testFailure = businessSetup.testFailure;
+		businessSetup.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC012_05_History(Method method) {
+
+		TestStart(method.getName());
+		TC012_05_History history = new TC012_05_History(obj);
+		history.login();
+		for (int i = 0; i < history.iterationCount.size(); i++) {
+			
+			history.dataRowNo = Integer.parseInt(history.iterationCount.get(i).toString());
+			history.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			history.historyTab();
+		}
+		obj.testFailure = history.testFailure;
+		history.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC013_01_ActivationTab(Method method) {
+
+		TestStart(method.getName());
+		TC013_01_ActivationTab activationTab = new TC013_01_ActivationTab(obj);
+		activationTab.login();
+		for (int i = 0; i < activationTab.iterationCount.size(); i++) {
+			
+			activationTab.dataRowNo = Integer.parseInt(activationTab.iterationCount.get(i).toString());
+			activationTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			activationTab.activationTab();
+		}
+		obj.testFailure = activationTab.testFailure;
+		activationTab.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC013_02_CompanySetupTab(Method method) {
+
+		TestStart(method.getName());
+		TC013_02_CompanySetupTab companySetupTab = new TC013_02_CompanySetupTab(obj);
+		companySetupTab.login();
+		for (int i = 0; i < companySetupTab.iterationCount.size(); i++) {
+			
+			companySetupTab.dataRowNo = Integer.parseInt(companySetupTab.iterationCount.get(i).toString());
+			companySetupTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			companySetupTab.companySetupTab();
+		}
+		obj.testFailure = companySetupTab.testFailure;
+		companySetupTab.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC013_03_PasswordRequirementsTab(Method method) {
+
+		TestStart(method.getName());
+		TC013_03_PasswordRequirementsTab passwordRequirementsTab = new TC013_03_PasswordRequirementsTab(obj);
+		passwordRequirementsTab.login();
+		for (int i = 0; i < passwordRequirementsTab.iterationCount.size(); i++) {
+			
+			passwordRequirementsTab.dataRowNo = Integer.parseInt(passwordRequirementsTab.iterationCount.get(i).toString());
+			passwordRequirementsTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			passwordRequirementsTab.passwordRequirementsTab();
+		}
+		obj.testFailure = passwordRequirementsTab.testFailure;
+		passwordRequirementsTab.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC013_04_History(Method method) {
+
+		TestStart(method.getName());
+		TC013_04_History history = new TC013_04_History(obj);
+		history.login();
+		for (int i = 0; i < history.iterationCount.size(); i++) {
+			
+			history.dataRowNo = Integer.parseInt(history.iterationCount.get(i).toString());
+			history.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			history.history();
+		}
+		obj.testFailure = history.testFailure;
+		history.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void TC013_05_MenuItemAccess(Method method) {
+
+		TestStart(method.getName());
+		TC013_05_MenuItemAccess menuItemAccess = new TC013_05_MenuItemAccess(obj);
+		menuItemAccess.login();
+		for (int i = 0; i < menuItemAccess.iterationCount.size(); i++) {
+			
+			menuItemAccess.dataRowNo = Integer.parseInt(menuItemAccess.iterationCount.get(i).toString());
+			menuItemAccess.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess.menuItemAccess();
+		}
+		obj.testFailure = menuItemAccess.testFailure;
+		menuItemAccess.logout();
+		TestEnd();
+	}
+
+	@Test(alwaysRun = true)
+	public void TC014_01_QueryTab(Method method) {
+
+		TestStart(method.getName());
+		TC014_01_QueryTab queryTab = new TC014_01_QueryTab(obj);
+		queryTab.login();
+		for (int i = 0; i < queryTab.iterationCount.size(); i++) {
+			
+			queryTab.dataRowNo = Integer.parseInt(queryTab.iterationCount.get(i).toString());
+			queryTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			queryTab.queryTab();
+		}
+		obj.testFailure = queryTab.testFailure;
+		queryTab.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC014_01_MenuItemAccess(Method method) {
+
+		TestStart(method.getName());
+		TC014_01_MenuItemAccess menuItemAccess = new TC014_01_MenuItemAccess(obj);
+		menuItemAccess.login();
+		for (int i = 0; i < menuItemAccess.iterationCount.size(); i++) {
+			
+			menuItemAccess.dataRowNo = Integer.parseInt(menuItemAccess.iterationCount.get(i).toString());
+			menuItemAccess.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			menuItemAccess.menuItemAccess();
+		}
+		obj.testFailure = menuItemAccess.testFailure;
+		menuItemAccess.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC014_02_Query_ListTabs(Method method) {
+
+		TestStart(method.getName());
+		TC014_02_Query_ListTabs queryListTabs = new TC014_02_Query_ListTabs(obj);
+		queryListTabs.login();
+		for (int i = 0; i < queryListTabs.iterationCount.size(); i++) {
+			
+			queryListTabs.dataRowNo = Integer.parseInt(queryListTabs.iterationCount.get(i).toString());
+			queryListTabs.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			queryListTabs.queryListTabs();
+		}
+		obj.testFailure = queryListTabs.testFailure;
+		queryListTabs.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC014_03_RecordLockTab(Method method) {
+
+		TestStart(method.getName());
+		TC014_03_RecordLockTab recordLockTab = new TC014_03_RecordLockTab(obj);
+		recordLockTab.login();
+		for (int i = 0; i < recordLockTab.iterationCount.size(); i++) {
+			
+			recordLockTab.dataRowNo = Integer.parseInt(recordLockTab.iterationCount.get(i).toString());
+			recordLockTab.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			recordLockTab.recordLockTab();
+		}
+		obj.testFailure = recordLockTab.testFailure;
+		recordLockTab.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC015_01_General(Method method) {
+
+		TestStart(method.getName());
+		TC015_01_General department_General = new TC015_01_General(obj);
+		department_General.login();
+		for (int i = 0; i < department_General.iterationCount.size(); i++) {
+			
+			department_General.dataRowNo = Integer.parseInt(department_General.iterationCount.get(i).toString());
+			department_General.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			department_General.department_General();
+		}
+		obj.testFailure = department_General.testFailure;
+		department_General.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC016_01_General(Method method) {
+
+		TestStart(method.getName());
+		TC016_01_General subscriptionIdentifier_General = new TC016_01_General(obj);
+		subscriptionIdentifier_General.login();
+		for (int i = 0; i < subscriptionIdentifier_General.iterationCount.size(); i++) {
+			
+			subscriptionIdentifier_General.dataRowNo = Integer.parseInt(subscriptionIdentifier_General.iterationCount.get(i).toString());
+			subscriptionIdentifier_General.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			subscriptionIdentifier_General.subscriptionIdentifier_General();
+		}
+		obj.testFailure = subscriptionIdentifier_General.testFailure;
+		subscriptionIdentifier_General.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC017_01_General(Method method) {
+
+		TestStart(method.getName());
+		TC017_01_General title_Occupation_General = new TC017_01_General(obj);
+		title_Occupation_General.login();
+		for (int i = 0; i < title_Occupation_General.iterationCount.size(); i++) {
+			
+			title_Occupation_General.dataRowNo = Integer.parseInt(title_Occupation_General.iterationCount.get(i).toString());
+			title_Occupation_General.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			title_Occupation_General.title_Occupation_General();
+		}
+		obj.testFailure = title_Occupation_General.testFailure;
+		title_Occupation_General.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC018_01_General(Method method) {
+
+		TestStart(method.getName());
+		TC018_01_General workShift_General = new TC018_01_General(obj);
+		workShift_General.login();
+		for (int i = 0; i < workShift_General.iterationCount.size(); i++) {
+			
+			workShift_General.dataRowNo = Integer.parseInt(workShift_General.iterationCount.get(i).toString());
+			workShift_General.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			workShift_General.workShift_General();
+		}
+		obj.testFailure = workShift_General.testFailure;
+		workShift_General.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC_019_01_CountryCode(Method method) {
+
+		TestStart(method.getName());
+		TC_019_01_CountryCode countryCode_General = new TC_019_01_CountryCode(obj);
+		countryCode_General.login();
+		for (int i = 0; i < countryCode_General.iterationCount.size(); i++) {
+			
+			countryCode_General.dataRowNo = Integer.parseInt(countryCode_General.iterationCount.get(i).toString());
+			countryCode_General.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			countryCode_General.countryCode_General();
+		}
+		obj.testFailure = countryCode_General.testFailure;
+		countryCode_General.logout();
+		TestEnd();
+	}
+	private void TestEnd() {
+		obj.waitTime(1);
+		if (obj.testFailure) {
+			GenericKeywords.testFailed();
+		}
+	}
+
+	@BeforeMethod
+	public void before() {
+		obj.testFailure = false;
+	}
+	
+	
+}
+
+

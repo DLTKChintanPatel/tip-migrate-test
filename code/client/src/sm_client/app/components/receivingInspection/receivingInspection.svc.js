@@ -1,4 +1,4 @@
-// LINT_TAG 234F00981A6956309374378E7234F1523800D76DB79F512B90CD92B7AD667DC1
+// LINT_TAG CA2B349B4512512917B3735791C0102342EA13A2A49D80DDB5B2396CA339432C
 'use strict';
 
 class ReceivingInspectionService {
@@ -36,6 +36,10 @@ class ReceivingInspectionService {
 
     saveRiResult(params) {
         return this.dataService.saveRiResult(params).then(result => result.data);
+    }
+
+    saveRiMaster(params) {
+        return this.dataService.saveRiMaster(params).then(result => result.data);
     }
 
     riGetPurchasingDetail(params) {

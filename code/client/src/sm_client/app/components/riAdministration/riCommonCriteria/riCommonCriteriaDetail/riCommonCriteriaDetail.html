@@ -146,7 +146,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                            <input type="number" ng-model="vm.domain.selectedListRow.percentageQty" ng-disabled="vm.isScreenReadOnly || vm.percentageQtyDisable" ng-change="vm.dataChanged()" class="form-control" />                
+                            <input type="number" ng-model="vm.domain.selectedListRow.percentQty" ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control" />                
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -553,7 +553,7 @@
 </div>
 
 <!-- SPC Criteria -->
-<div class="modal2 fade" id="specCriteriaSpcCritModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="commonCriteriaSpcCritModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-md" role="document" style="margin-top: 50px;">
         <div class="modal-content" ng-disabled="vm.getDisabled()">
             <div class="modal-header">
@@ -604,10 +604,6 @@
                     <tr>
                         <th scope="row">{{vm.vari[0].LOGIN_ID}}</th>
                         <td ng-bind="vm.domain.selectedListRow.whoModified"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].SAMPLE_SIZE}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.quantity"></td>
                     </tr>
                     <tr>
                         <th scope="row">{{vm.vari[0].MINIMUM}}</th>

@@ -1,0 +1,58 @@
+// LINT_TAG A05ADB7B5D6B7E9F24295CDCAD974992513CF6A846494BF36C823EEEBA9CFE06
+'use strict';
+
+class ReceivingInspectionIdentificationService {
+    constructor(dataService) {
+        this.dataService = dataService;
+    }
+
+    getRIIdent(params) {
+        return this.dataService.getRIIdent(params).then(result => result.data);
+    }
+    
+    saveRITransactList(params) {
+        return this.dataService.saveRITransactList(params).then(result => result.data);
+    }
+
+    getItemMaster(params) {
+        return this.dataService.getItemMaster(params).then(result => result.data);
+    }
+
+    getListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'lotQty',
+                caption: lang.LOT_QUANTITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'scheduleDate',
+                caption: lang.DATE_SCHEDULED
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateOrgPromised',
+                caption: lang.DATE_ORIGINALLY_PROMISED
+            },
+            {
+                alignment: 'center',
+                dataField: 'hostOrderNumber',
+                caption: lang.HOST_ORDER_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'shipmentNum',
+                caption: lang.SHIPMENT_NUMBER
+            },
+        ]
+        return columns;
+    }
+
+    static factory(dataService) {
+        return new ReceivingInspectionIdentificationService(dataService);
+    }
+}
+
+ReceivingInspectionIdentificationService.factory.$inject = ['dataService'];
+export default ReceivingInspectionIdentificationService;

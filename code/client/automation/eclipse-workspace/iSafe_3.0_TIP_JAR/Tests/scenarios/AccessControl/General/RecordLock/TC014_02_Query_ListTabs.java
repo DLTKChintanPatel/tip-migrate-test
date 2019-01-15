@@ -1,0 +1,168 @@
+package scenarios.AccessControl.General.RecordLock;
+
+import baseClass.BaseClass;
+import iSAFE.ApplicationKeywords;
+import pages.AccessControl;
+import pages.Administration;
+import pages.Setup;
+import pages.Login_Logout;
+
+public class TC014_02_Query_ListTabs extends ApplicationKeywords {
+
+	BaseClass obj;
+	AccessControl accessControl;
+	Login_Logout login_logout;
+	Administration administration;
+	Setup setup;
+
+	public TC014_02_Query_ListTabs(BaseClass obj) {
+		super(obj);
+		this.obj = obj;
+
+	}
+
+
+	public void queryListTabs() {
+		obj.driver = driver;
+		accessControl = new AccessControl(obj);
+		administration = new Administration(obj);
+		setup = new Setup(obj);
+		String loginIdFieldName = retrieve("LoginIdFieldName");
+		String loginId = retrieve("LoginId");
+		String mbu = retrieve("MBU");
+		String cbu = retrieve("CBU");
+		String lockedRecord = retrieve("LockedRecordSequenceNumber");
+		String nonexistentRecord = retrieve("NonexistentRecord");
+		String firstRecord = retrieve("FirstRecord");
+		String recordLockGridId = "recordLockListGridData";
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnButton("Ok");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Record Lock");
+
+		//WR-AC/NC-JMW0002.01
+		testStepInfo("WR-AC/NC-JMW0002.01");
+		administration.verifyCurrentTab("QUERY");
+
+		//WR-AC/NC-JMW0002.02
+		testStepInfo("WR-AC/NC-JMW0002.02");
+		administration.verifyButtonisDisplayed("Clear");
+		administration.verifyButtonisDisplayed("OK");
+		administration.validateInputFieldDisplayed("Sequence Number");
+		administration.validateInputFieldDisplayed("Locked By");
+		administration.validateInputFieldDisplayed("Date Locked");
+		administration.validateInputFieldDisplayed("Module");
+		administration.validateDivCheckboxDisplayed("Lock Status");
+		administration.validateDivCheckboxDisplayed("Locked For Offline");
+
+		//WR-AC/NC-JMW0002.03
+		testStepInfo("WR-AC/NC-JMW0002.03");
+		administration.verifyDivCheckboxState("Lock Status", "checked");
+		administration.clickOnDivCheckbox("Lock Status");
+		clickOnButton("Clear");
+		administration.verifyDivCheckboxState("Lock Status", "checked");
+
+		//WR-AC/NC-JMW0002.04
+		testStepInfo("WR-AC/NC-JMW0002.04");
+		administration.clickOnDivCheckbox("Lock Status");
+		administration.verifyDivCheckboxState("Lock Status", "false");
+		administration.clickOnDivCheckbox("Lock Status");
+		administration.verifyDivCheckboxState("Lock Status", "checked");
+		administration.clickOnDivCheckbox("Locked For Offline");
+		administration.verifyDivCheckboxState("Lock Status", "checked");
+		administration.clickOnDivCheckbox("Locked For Offline");
+		administration.verifyDivCheckboxState("Lock Status", "false");
+		administration.clickOnDivCheckbox("Locked For Offline");
+		administration.verifyDivCheckboxState("Lock Status", "mixed");
+
+		clickOnButton("Clear");
+
+		//WR-AC/NC-JMW0002.05
+		testStepInfo("WR-AC/NC-JMW0002.05");
+		clickOnButton("OK");
+		administration.verifyTableContains("Business Unit", mbu, recordLockGridId);
+		administration.verifyTableContains("Business Unit", cbu, recordLockGridId);
+
+		//WR-AC/NC-JMW0002.06
+		testStepInfo("WR-AC/NC-JMW0002.06");
+		administration.verifyTableContains("Sequence Number", lockedRecord, recordLockGridId);
+
+		//WR-AC/NC-JMW0002.07
+		testStepInfo("WR-AC/NC-JMW0002.07");
+		administration.verifyColumnHeader("Sequence Number", recordLockGridId);
+		administration.verifyColumnHeader("Lock Value", recordLockGridId);
+		administration.verifyColumnHeader("Locked By", recordLockGridId);
+		administration.verifyColumnHeader("Date Locked", recordLockGridId);
+		administration.verifyColumnHeader("Module", recordLockGridId);
+		administration.verifyColumnHeader("Lock Status", recordLockGridId);
+		administration.verifyColumnHeader("Business Unit", recordLockGridId);
+		administration.verifyColumnHeader("Locked For Offline", recordLockGridId);
+
+		//WR-AC/NC-JMW0002.08
+		testStepInfo("WR-AC/NC-JMW0002.08");
+		administration.clickOnTabs("QUERY");
+		clickOnButton("Clear");
+		administration.enterDatainInputBox("Sequence Number", nonexistentRecord);
+		clickOnButton("OK");
+		administration.verifyTableIsEmpty(recordLockGridId);
+
+		//WR-AC/NC-JMW0002.10
+		testStepInfo("WR-AC/NC-JMW0002.10");
+		administration.clickOnTabs("QUERY");
+		clickOnButton("Clear");
+		administration.enterDatainInputBox("Sequence Number", firstRecord);
+		clickOnButton("OK");
+		administration.verifyRowIsSelected(recordLockGridId, "Sequence Number", firstRecord);
+
+		//WR-AC/NC-JMW0002.11
+		testStepInfo("WR-AC/NC-JMW0002.11");
+		administration.clickOnTabs("QUERY");
+		clickOnButton("Clear");
+		clickOnButton("OK");
+		administration.verifyHeaderButton("Beginning");
+		administration.verifyHeaderButton("Back");
+		administration.verifyHeaderButton("Forward");
+		administration.verifyHeaderButton("End");
+
+		//WR-AC/NC-JMW0002.09 - Out of Scope
+		testStepInfo("WR-AC/NC-JMW0002.09 - Out of Scope");
+
+		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
+			this.testFailure = true;
+		}
+
+	}
+
+	public void login() {
+
+
+		try {
+			login_logout = new Login_Logout(obj);
+			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
+			if (login_logout.testFailure) {
+				this.testFailure = true;
+			}
+		} catch (Exception e) {
+			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
+			e.printStackTrace();
+		}
+
+	}
+
+	public void logout() {
+		try {
+			login_logout = new Login_Logout(obj);
+			login_logout.logout();
+			if (login_logout.testFailure) {
+				this.testFailure = true;
+			}
+		} catch (Exception e) {
+			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
+			e.printStackTrace();
+		}
+
+	}
+
+}

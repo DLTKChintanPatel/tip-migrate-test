@@ -1,4 +1,4 @@
-// LINT_TAG 3873D04B0CEF35EDCCFE842A49A29FF79DA08A499D6C98A0F154F6B79582CD2D
+// LINT_TAG 94C608267D8718FEBA92E1B79ADD4573103F9225FAFED4D50FE0EE07F24C13F3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -7,7 +7,9 @@ import {getGridInstance} from '../../../grid/grid.controller';
 import {
     openManufacturerFindForm
 } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
-let childScope ;
+
+var ritc;
+
 class RITraceabilityController extends ReceivingInspectionController {
     constructor(RITraceabilityService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService,$compile) {
         super("RITraceability", RITraceabilityService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout)
@@ -21,7 +23,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         this.RTraceabilityGridContainer = this.enums.RI_ADD_REMOVE_TRACEABILITY_GRID_CONTAINER;
         this.$compile = $compile;
         this.riTraceGridCanEdit = true; // TODO:
-        childScope = this;
+        ritc = this;
         this.RiTraceCount = 0;
     }
 
@@ -185,7 +187,7 @@ class RITraceabilityController extends ReceivingInspectionController {
 }
 
 export function openRITraceabilityModal() {
-    childScope.loadTraceableGrid();
+    ritc.loadTraceableGrid();
     angular.element('#riTraceabilityModal').modal('show');
 }
 

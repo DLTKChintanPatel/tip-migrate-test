@@ -1,4 +1,4 @@
-// LINT_TAG 287B5CD003DC4EA3740E75E99999237AC1D805EB781AFCDF8207BA34976C627A
+// LINT_TAG 5041201EF0613E2B5F10A01958055C7C181669B68505ECE6FF9A2C1D79BA31E2
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -91,6 +91,7 @@ class NcIdentificationController extends NonconformanceController {
         this.hasDependency = true;
         this.workOrder = null;
         this.workOrderSerials = [];
+        this.ncIsOnHold = false;
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom
@@ -203,17 +204,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncData = this.domain.getNcData();
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.ncRecord = this.ncData.ncRecord;
-                        this.ncHoldRel = this.ncData.ncHoldRel;
-                        if(this.ncHoldRel == null  || this.ncHoldRel.isOnHold == 'F'){
-                            if(this.ncHoldRel == null ){
-                                this.ncHoldRel = {};
-                            }
-                            this.ncHoldRel.whoModified = "";
-                            this.ncHoldRel.dateModified = null;
-                            this.ncHoldRel.isOnHold == 'F'
-                        }else{
-                            this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.frmtDateToDate(this.ncHoldRel.dateModified) : null;
-                        }
+                        this.setHoldRelData();
                         //super.setHeaderInfo( this.ncRecord, this.parentScope );
                         // let row = {
                         //     "ncSupplier":    this.ncRecord.ncSupplier,
@@ -248,6 +239,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncData = this.domain.getNcData();
             this.ncsn = this.ncData.ncsn;
             this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+            this.setHoldRelData();
             this.initUISortingOptions();
             this.loadNcIdentificationData();
             this.serialsAlreadyAssigned = false;
@@ -281,7 +273,36 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.modLinkFrom = 'NC';
                 this.ncRecord.modLinkTransactSn = 0;
                 this.ncRecord.modLinkSn = this.dataService.tempNcData.ncRecord.ncsn;
+                /**
+                 * Clearing this value is necessary or 
+                 * else we will be saving the child NC with the parent's NCSN and corrupt the data.
+                 */
+                this.ncRecord.ncsn = 0; 
+                if(this.ncRecord.ncPn) {
+                    this.loadPartNumberDetails(this.ncRecord.ncPn);
             }
+                if(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum) {
+                    this.isTraceBySerial = true;
+                    this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null,  null, null);
+                    this.serialsAlreadyAssigned = true;
+        }
+    }
+        }
+    }
+
+    setHoldRelData() {
+        this.ncHoldRel = this.ncData.ncHoldRel;
+        if (this.ncHoldRel == null || this.ncHoldRel.isOnHold == 'F') {
+            if (this.ncHoldRel == null) {
+                this.ncHoldRel = {};
+            }
+            this.ncHoldRel.whoModified = "";
+            this.ncHoldRel.dateModified = null;
+            this.ncHoldRel.isOnHold == 'F'
+            this.ncIsOnHold = false;
+        } else {
+            this.ncIsOnHold = true;
+            this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.dateToFrmtDateDetailed(this.ncHoldRel.dateModified) : null;
         }
     }
 
@@ -603,7 +624,16 @@ class NcIdentificationController extends NonconformanceController {
             }
             ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             ncRecordParams.serialMaster = this.serialMasterList;
-
+            if(this.dataService.childNcCreating){
+                if(this.dataService.priviousState == "app.nonconformance.ncdisposition"){
+                    ncRecordParams.createFromDisposition = true;
+                }else if(this.dataService.priviousState == "app.nonconformance.ncdiscrepancy"){
+                    ncRecordParams.createFromDiscrepancy = true;
+                }
+                ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn;
+                ncRecordParams.parentNcLetter = this.dataService.tempNcData.ncLetter;
+                ncRecordParams.parentLineNumber = this.dataService.tempNcData.lineNumber;
+            }
             if (cleanup) {
                 if (!ncRecordParams.isNcCreating) {
                     super.saveAndCleanup(ncRecordParams, cleanup);
@@ -652,22 +682,15 @@ class NcIdentificationController extends NonconformanceController {
                     self.dataLoading = true;
                     if (this.ncRecord.ncsn) {
                         this.domain.setNcData(ncData);
+                        this.ncData = this.domain.getNcData();
                         this.ncRecord = ncData.ncRecord;
-                        this.ncHoldRel = ncData.ncHoldRel;
-                        if(this.ncHoldRel == null  || this.ncHoldRel.isOnHold == 'F'){
-                            if(this.ncHoldRel == null ){
-                                this.ncHoldRel = {};
-                            }
-                            this.ncHoldRel.whoModified = "";
-                            this.ncHoldRel.dateModified = null;
-                            this.ncHoldRel.isOnHold == 'F'
-                        }else{
-                            this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.frmtDateToDate(this.ncHoldRel.dateModified) : null;
-                        }
+                        this.setHoldRelData();
+                        
                         this.updateWithNcRecord(this.ncRecord);
                         this.formatDate();
                     } else {
                         this.domain.setNcData(ncData);
+                        this.ncData = this.domain.getNcData();
                         this.ncRecord = ncData.ncRecord;
                         this.addNewNcRecord(this.ncRecord);
                         this.formatDate();
@@ -1329,7 +1352,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
             }
-            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.ncHoldRel && this.ncHoldRel.isOnHold == 'T')) {
+            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
                 this.setScreenViewOnly();
             }
         }
@@ -1574,47 +1597,19 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.ncWhoResp = this.userData.loginId;
             this.domain.ncTypeModified = true;
         }
+        if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty == 1) {
+                this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+        } else if (this.ncRecord.ncRecNum && this.ncRecord.ncRecNum == 1) {
+                this.ncRecord.ncQtyNc = this.ncRecord.ncRecNum;
+    }
+
     }
 
     receiverModified(){
+        this.loadPartNumberDetails(this.ncRecord.ncPn);
         this.dataModified();
-        let params1 = {
-            partNumber: this.ncRecord.ncPn,
-            businessUnit: this.userData.businessUnit,
-            RStatus: 'A'
-        };
-        this.ncIdentificationService.getItemMasterList(params1).then(data1 => {
-            if (data1.message) {
-                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
-                angular.element('#warningMessNcIdent').modal('show');
-            } else {
-                if (data1.itemMasterList.length > 0) {
-                    let itemMaster = data1.itemMasterList[0];
-                    this.ncRecord.ncPnDesc = itemMaster.partDesc;
-                    this.ncRecord.ncPnRev = itemMaster.partRevision;
-                    this.ncRecord.ncCommodity = itemMaster.commRefNum;
-                    this.ncRecord.ncModelNumber = itemMaster.modelNumber;
-                    this.ncRecord.ncPartCriticality = itemMaster.partCriticalityCode;
-                    this.ncRecord.partFamily = itemMaster.partFamily;
-                    this.ncRecord.mslLevel = itemMaster.mslLevel;
-                    this.ncRecord.unitOfMeasure = itemMaster.unitOfMeasure;
-                    this.ncRecord.productGroup = itemMaster.prodGroup;
-                    this.ncRecord.productSubgroup = itemMaster.productSubgroup;
-                    this.ncRecord.ncEndItemSn = itemMaster.endingSerialNumber;
-                    if (this.ncRecord.ncRecNum == 1) {
-                        this.ncRecord.ncQtyNc = this.ncRecord.ncRecNum;
-                    } else {
-                        this.ncRecord.ncQtyNc = null;
+        
                     }
-                    // this.ncRecord.ncBuyer = itemMaster.partBuyer;
-                    // this.ncRecord.planner = itemMaster.partPlanner;
-                    // this.ncRecord.ncDrawNum = itemMaster.drawingNumber;
-                    // this.ncRecord.ncLocation = itemMaster.primaryLocation;
-                    // this.ncRecord.ncFactoryCode = itemMaster.factoryCode;
-                }
-            }
-        });
-    }
 
     workOrderModified() {
         if (!this.dataLoading) {
@@ -1636,8 +1631,18 @@ class NcIdentificationController extends NonconformanceController {
                         this.dataLoading = true;
                         this.ncRecord.ncPn = workOrder.partNumber;
                         setTimeout(() => { this.dataLoading = false; }, 600);
+                        this.loadPartNumberDetails(workOrder.partNumber);
+						this.dataModified();
+        
+                    }
+                });
+            }
+        }
+    }
+
+    loadPartNumberDetails(partNumber) {
                         let params1 = {
-                            partNumber: workOrder.partNumber,
+            partNumber: partNumber,
                             businessUnit: this.userData.businessUnit,
                             RStatus: 'A'
                         };
@@ -1659,25 +1664,10 @@ class NcIdentificationController extends NonconformanceController {
                                     this.ncRecord.productGroup = itemMaster.prodGroup;
                                     this.ncRecord.productSubgroup = itemMaster.productSubgroup;
                                     this.ncRecord.ncEndItemSn = itemMaster.endingSerialNumber;
-                                    if (this.ncRecord.ncLotQty == 1) {
-                                        this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
-                                    } else {
-                                        this.ncRecord.ncQtyNc = null;
                                     }
-                                    // this.ncRecord.ncBuyer = itemMaster.partBuyer;
-                                    // this.ncRecord.planner = itemMaster.partPlanner;
-                                    // this.ncRecord.ncDrawNum = itemMaster.drawingNumber;
-                                    // this.ncRecord.ncLocation = itemMaster.primaryLocation;
-                                    // this.ncRecord.ncFactoryCode = itemMaster.factoryCode;
                                 }
-                            }
                         });
                     }
-                });
-            }
-        }
-    }
-
     checkNcQuantity() {
         if (this.workOrder && this.workOrder.orderQty > 0) {
             if (!this.ncRecord.ncLotQty) {
@@ -3411,20 +3401,29 @@ class NcIdentificationController extends NonconformanceController {
 
     populateNcSerialMaster(gridData) {
         for (let i = 0; i < gridData.length; i++) {
+            this.createAndUpdateNcSerialMasterList(
+                gridData[i].serialNumber, 
+                gridData[i].dateCode, 
+                gridData[i].heatCode, 
+                gridData[i].lotCode,
+                gridData[i].quantity);
+        }
+    }
+    createAndUpdateNcSerialMasterList(serialNumber, dateCode, heatCode, lotCode, quantity) {
             let element = {
                 "businessUnit": this.userData.businessUnit,
                 "transactSn": 0,
-                "serialNumber": gridData[i].serialNumber ? gridData[i].serialNumber : null,
-                "dateCode": gridData[i].dateCode ? gridData[i].dateCode : null,
-                "heatCode": gridData[i].heatCode ? gridData[i].heatCode : null,
-                "lotCode": gridData[i].lotCode ? gridData[i].lotCode : null,
-                "quantity": gridData[i].quantity ? gridData[i].quantity : 1,
+            "serialNumber": serialNumber ? serialNumber : null,
+            "dateCode": dateCode ? dateCode : null,
+            "heatCode": heatCode ? heatCode : null,
+            "lotCode":  lotCode ? lotCode : null,
+            "quantity": quantity ? quantity : 1,
                 "modLinkTransactSn": null,
                 "modLinkFrom": null
             };
             this.serialMasterList.push(element);
+
         }
-    }
 
     defaultAll() {
         if (this.traceByLotGridData && this.traceByLotGridData.length > 0) {
@@ -3595,12 +3594,6 @@ class NcIdentificationController extends NonconformanceController {
         if (!this.addNewReceiversFlag) {
             this.ncRecord.ncRecNum = selectedRow.receiverNum;
             this.ncRecord.ncLotQty = selectedRow.lotQty;
-            if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty == 1) {
-                /** TODO This logic should be generic whenever the lot quantity is set to 1.
-                 * In that case we should also name nonconfirming qty field to readonly.
-                 * This is based on WR-MISC-JMW-3001.02 */
-                this.ncRecord.ncQtyNc = 1;
-            }
             this.ncRecord.ncPn = selectedRow.partNumber;
             this.ncRecord.ncPnRev = selectedRow.partRevision;
             this.ncRecord.ncLn = selectedRow.lineNumber;
@@ -3678,20 +3671,6 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.ncPriority = selectedRow.priorityRating;
             this.ncRecord.ncContract = selectedRow.contract;
             this.ncRecord.ncDrawNum = selectedRow.drawingNumber;
-            if (this.ncRecord.ncLotQty == 1) {
-                this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
-            }
-            
-            /**
-             * TODO - Discuss with Niraj why these values are not showing up on the screen
-             * even though the bindValue matches and dataModified is triggered.
-            this.ncRecord.ncModelNumber = "MODEL NUM";
-            this.ncRecord.ncPartCriticality = 'PART CRIT'; //drop down
-            this.ncRecord.partFamily = "partFamily";
-            this.ncRecord.productGroup = "PRD GRP";
-            this.ncRecord.productSubgroup = "PRD SUB GRP";
-            this.ncRecord.fracasIdentifier = "FRACAS"; //DROPDOWN
-             */
             this.workOrderModified();
         }
     }
@@ -4634,18 +4613,7 @@ class NcIdentificationController extends NonconformanceController {
         this.serialsAlreadyAssigned = (qty > 0);
         this.isTraceBySerial = true;
         for (let i = 0; i < serialNumbers.length; i++) {
-            let element = {
-                "businessUnit": this.userData.businessUnit,
-                "transactSn": 0,
-                "serialNumber": serialNumbers[i],
-                "dateCode": null,
-                "heatCode": null,
-                "lotCode": null,
-                "quantity": 1,
-                "modLinkTransactSn": null,
-                "modLinkFrom": null
-            };
-            this.serialMasterList.push(element);
+            this.createAndUpdateNcSerialMasterList( serialNumbers[i], null, null, null, 1);
         }
     }
 
@@ -4685,18 +4653,9 @@ class NcIdentificationController extends NonconformanceController {
                         self.dataLoading = true;
                         if (ncData) {
                             this.domain.setNcData(ncData);
+                            this.ncData = this.domain.getNcData();
                             this.ncRecord = ncData.ncRecord;
-                            this.ncHoldRel = this.ncData.ncHoldRel;
-                            if(this.ncHoldRel == null  || this.ncHoldRel.isOnHold == 'F'){
-                                if(this.ncHoldRel == null ){
-                                    this.ncHoldRel = {};
-                                }
-                                this.ncHoldRel.whoModified = "";
-                                this.ncHoldRel.dateModified = null;
-                                this.ncHoldRel.isOnHold == 'F';
-                            }else{
-                                this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? this.frmtDateToDate(this.ncHoldRel.dateModified) : null;
-                            }
+                            this.setHoldRelData();
                             this.updateWithNcRecord(this.ncRecord);
                             this.updateViews();
                         }
@@ -4824,7 +4783,7 @@ class NcIdentificationController extends NonconformanceController {
         ncHoldRelParams.businessUnit = this.userData.businessUnit;
         this.dataService.getCurrentDBTime().then( result => {
             let currentDate = new Date( result.data.currentDate );
-            ncHoldRelParams.dateModified = this.dateToFrmtDate(currentDate);
+            ncHoldRelParams.dateModified = this.dateToFrmtDateDetailed(currentDate);
             this.holdOrrelNc(ncHoldRelParams);
             angular.element( '#warningMessYesNoNcHoldWarning' ).modal( 'hide' );
         } );
@@ -4843,7 +4802,7 @@ class NcIdentificationController extends NonconformanceController {
         ncHoldRelParams.businessUnit = this.userData.businessUnit;
         this.dataService.getCurrentDBTime().then( result => {
             let currentDate = new Date( result.data.currentDate );
-            ncHoldRelParams.dateModified = this.dateToFrmtDate(currentDate);
+            ncHoldRelParams.dateModified = this.dateToFrmtDateDetailed(currentDate);
             this.holdOrrelNc(ncHoldRelParams);
             angular.element( '#warningMessYesNoReleaseNcHoldWarning' ).modal( 'hide' );
         } );
@@ -4866,7 +4825,6 @@ class NcIdentificationController extends NonconformanceController {
             }
         });
     }
-
 }
 
 export default NcIdentificationController;

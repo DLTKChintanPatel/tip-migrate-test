@@ -1,3 +1,4 @@
+// LINT_TAG 7D2B2DEA65FCF52B1D170751419D3721FAE4D2153A1399867F47B04FD9478D54
 'use strict';
 var correctiveAction = requirePO('CorrectiveAction');
 
@@ -11,7 +12,7 @@ var Discrepancy = function () {
     self.scope = self.parent.scope.$('cadiscrepancy');
 
     self.dropdownComboDiv = 'div[@ng-if="vm.element.elementType == \'dropdownInputCombo\'"]';
-
+   //self.codeWithDescriptionDiv = 'div[@ng-if="vm.element.elementType == \'codeWithDescription\'"]';
     //Common buttons:
     self.firstButton = self.scope.$('button[ng-click="vm.clickFirst()"]');
     self.previousButton = self.scope.$('button[ng-click="vm.clickPrevious()"]');

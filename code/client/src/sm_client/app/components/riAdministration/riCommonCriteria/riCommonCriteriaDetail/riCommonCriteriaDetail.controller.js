@@ -1,4 +1,4 @@
-// LINT_TAG 2D43CCCF23E7FFCC7503206EA6B460113D87CF0BD798C3B30B758AB3D1392A9E
+// LINT_TAG 277173FF99E447E01B49599E59D95FAA38C578EF5013E63E6E30A1A3D214D5F0
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -350,11 +350,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     enableDisableBasedOnPlanCode () {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
-        this.percentageQtyDisable = false;
+        this.percentQtyDisable = false;
         if ( this.domain.selectedListRow.planCode == "%" || this.domain.selectedListRow.planCode == "F" ) {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
-            this.percentageQtyDisable = false;
+            this.percentQtyDisable = false;
             this.aql= null;
         } else if ( this.domain.selectedListRow.planCode == "Z14" ) {
             if ( this.domain.riSetup.lockoutZCritAql == "T" ) {
@@ -376,11 +376,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 case 'Major':
                 case 'Critical':
                     this.aqlDisable = true;
-                    this.percentageQtyDisable = true;
+                    this.percentQtyDisable = true;
                     break;
                 default:
                     this.aqlDisable = false;
-                    this.percentageQtyDisable = false;
+                    this.percentQtyDisable = false;
                     break;
             }
         }
@@ -827,7 +827,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     toggleSpcCriteria(){
-        angular.element("#specCriteriaSpcCritModal").modal("show");
+        angular.element("#commonriteriaSpcCritModal").modal("show");
     }
 
     createSpcCriteria(){

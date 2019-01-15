@@ -1,3 +1,4 @@
+// LINT_TAG 40CA2B20F1132E4E18F2B4ECDB9337099276E4B4DE4176B48486ACB6C4F1E0F9
 'use strict';
 import $log from 'hlog';
 
@@ -34,19 +35,13 @@ class dmApprovalsService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'revision',
+                dataField: 'docRev',
                 caption: lang.REVISION
             },
             {
                 alignment: 'center',
                 dataField: 'presp',
-                caption: lang.RESPONSIBLE_APPRO,
-                cellTemplate: (container, options) => {
-                    if (options.data.approvedby) {
-                        container.append(`${options.data.approvedby} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownApprovedBy(${options.rowIndex})"></i>`)($scope));
-                    }
-                }
+                caption: lang.RESPONSIBLE_APPRO
             },
             {
                 alignment: 'center',
@@ -55,19 +50,12 @@ class dmApprovalsService {
             },
             {
                 alignment: 'center',
-                dataField: 'approvedby',
+                dataField: 'approvedBy',
                 caption: lang.TRANSACTED_BY,
-                cellTemplate: (container, options) => {
-                    if (options.data.approvedby) {
-                        container.append(`${options.data.approvedby} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownApprovedBy(${options.rowIndex})"></i>`)($scope));
-                    }
-                }
             },
-            
             {
                 alignment: 'center',
-                dataField: 'asmntOrder',
+                dataField: 'approvalStatus',
                 caption: lang.APPROVAL_STATUS,
             },
 

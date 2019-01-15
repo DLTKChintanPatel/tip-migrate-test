@@ -1,4 +1,4 @@
-// LINT_TAG 9BA81BFCEC5597855EB374EE417E57F75617D2B5BFDBA94815434A505861160E
+// LINT_TAG 314414A8D8404E78CDCE59A9E09525658376B9A8C847FBE82C4033396DDF4DC3
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,10 +9,10 @@ import * as dx from 'DevExpress';
 import dmAssociatedCustomersComponent from './dmAssociatedCustomers.component';
 import dmAssociatedCustomersService from './dmAssociatedCustomers.svc';
 import caTaskPlanTemplateFindFormModule from '../../../../common/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm';
-
+import customerFindFormModule from '../../../../common/customerFindForm/customerFindForm';
 let dmAssociatedCustomers = angular.module('dmAssociatedCustomers', [
         'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-        caTaskPlanTemplateFindFormModule.name
+        caTaskPlanTemplateFindFormModule.name,customerFindFormModule.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

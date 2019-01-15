@@ -1,4 +1,4 @@
-// LINT_TAG CC8C4B2FFB89AFD95F948695B6707C3E744B6A4DC72B1C792ACDC7A627906666
+// LINT_TAG 15736763849EA8F5E57477409CD1E04E2E92B752576349630B22CBBC49986269
 'use strict';
 
 class Enums {
@@ -8,6 +8,7 @@ class Enums {
         this.MODULE_NAME.AM = 'AM';
         this.MODULE_NAME.NC = 'NC';
         this.MODULE_NAME.CA = 'CA';
+        this.MODULE_NAME.CH = 'CH';
         this.MODULE_NAME.DM = 'DM';
         this.MODULE_NAME.SFE = 'SFE';
 
@@ -51,6 +52,11 @@ class Enums {
         this.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME = 'smsubtiers';
 
         this.SUPPLIER_BID_CALCULATOR_GENERIC_NAME = 'supplierbidcalc';
+
+        //CH Grids
+        this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
+        this.CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer';
+        this.CH_TYPE_LIST_GRID_GENERIC_NAME = 'chtypelist';
         // PMR ProcessMonthlyResults
         this.SUPPLIER_PMR_DELIVERY_GENERIC_NAME = 'suppmrdelivery';
         this.SUPPLIER_PMR_QUALITY_GENERIC_NAME = 'suppmrquality';
@@ -82,6 +88,9 @@ class Enums {
         this.IP_SETUP_TYPE_LIST_GRID_CONTAINER = "ipTypeSetupListGridContainer";
         this.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME = "ipTypeSetupListGridGenericName";
 
+        //RI Grids
+        this.RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer';
+        this.RI_FAI_LIST_GRID_GENERIC_NAME = 'rifailist';
         //TC grids
         this.TC_LIST_GRID_CONTAINER = 'tcGridContainer';
         this.TC_LIST_GRID_GENERIC_NAME = 'tclist';
@@ -497,6 +506,10 @@ class Enums {
         this.SKIP_LOT_HISTORY_LIST_GENERIC_NAME = "skipLotHistoryListGenericName";
         this.FIRST_RECEIPT_HISTORY_LIST_GRID_CONTAINER = "firstReceiptHistoryListContainer";
         this.FIRST_RECEIPT_HISTORY_LIST_GENERIC_NAME = "firstReceiptHistoryListGenericName";
+        
+        // RI Maintenance
+        this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";
+        this.RI_MAINTENANCE_LIST_GENERIC_NAME = "riMaintenanceGridGenericName";
 
         // RI Paramaters
         this.RI_PARAMS_REVISION_HISTORY_GRID_CONTAINER = "RIParamasRevisionHistoryGridContainer";
@@ -606,6 +619,11 @@ class Enums {
         this.DM_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "dmTypeHistoryListGeneraicName";
         this.CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer";
         this.CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName";
+
+        // DM DOC LIST
+        this.DM_DOC_LIST_GRID_CONTAINER = "dmListGridContainer"
+        this.DM_DOC_LIST_GRID_GENERIC_NAME = "dmDocList";
+        
         // repair action
         this.REPAIR_LIST_GENERIC_NAME = "repairListGenericName";
         this.REPAIR_LIST_GRID_CONTAINER = "repairGridContainer";
@@ -623,6 +641,64 @@ class Enums {
           this.KEYWORD_LIST_GENERIC_NAME = "keywordListGridGenericName";
           this.KEYWORD_LIST_GRID_CONTAINER = "keywordListGridContainer";
 
+        // Manufacturer Code maintenance
+        this.MANUFACTURER_LIST_GRID_CONTAINER = "manufacturerCodeMaintenanceGridContainer";
+        this.MANUFACTURER_LIST_GENERIC_NAME = "manufacturerCodeMaintenanceGridGenericName";
+
+        // Project Code maintenance
+        this.PROJECT_LIST_CODE_MAINTENANCE_GRID_CONTAINER = "projectCodeMaintenanceGridContainer";
+        this.PROJECT_LIST_CODE_MAINTENANCE_GENERIC_NAME = "projectCodeMaintenanceGridGenericName";
+
+	    //CRITERIA CLASSIFICATION
+        this.CRITERIA_CLASSIFICATION_GRID_CONTAINER = 'criteriaClassificationGridContainer';
+        this.CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = 'criteriaClassificationGridGenericName';
+
+        //CRITERIA STATUS
+        this.CRITERIA_STATUS_GRID_CONTAINER = 'riCriteriaStatusGridContainer';
+        this.CRITERIA_STATUS_GRID_GENERIC_NAME = 'riCriteriaStatusGridGenericName';
+        this.CRITERIA_STATUS_AUDIT_TRAIL_GRID_CONTAINER = 'criteriaStatusAuditTrailGridContainer';
+        this.CRITERIA_STATUS_AUDIT_TRAIL_GRID_GENERIC_NAME = 'criteriaStatusAuditTrailGridGenericName';
+
+        //Standard Text
+        this.STANDARD_TEXT_GRID_CONTAINER = 'standardTextGridContainer';
+        this.STANDARD_TEXT_GRID_GENERIC_NAME = 'standardTextGridGenericName';
+
+        // Inspection Level Codemaintenance
+        this.INSPECTION_LEVEL_LIST_GRID_CONTAINER = 'inspectionLevelCodeMaintenanceGridContainer';
+        this.INSPECTION_LEVEL_LIST_GENERIC_NAME = 'inspectionLevelCodeMaintenanceGridGenericName';
+
+        // Sample Method Codemaintenance
+        this.SAMPLE_METHOD_LIST_GRID_CONTAINER = 'sampleMethodCodeMaintenanceGridContainer';
+        this.SAMPLE_METHOD_LIST_GENERIC_NAME = 'sampleMethodCodeMaintenanceGridGenericName';
+
+        // RI Maintenance
+        this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER = "riMaintenanceClauseCodeListGridContainer";
+        this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME = "riMaintenanceClauseCodeListGenericName";
+
+        //Cost Work Type
+        this.COST_WORK_TYPE_GRID_CONTAINER = 'costWorkTypeGridContainer';
+        this.COST_WORK_TYPE_GRID_GENERIC_NAME = 'costWorkTypeGridGenericName';
+
+        // Environment
+        this.ENVIRONMENT_LIST_GRID_CONTAINER = 'environmentCodeMaintenanceListGridContainer';
+        this.ENVIRONMENT_LIST_GENERIC_NAME = 'environmentCodeMaintenanceListGridGenericName';
+
+        //Customer Type
+        this.CUSTOMER_TYPE_GRID_CONTAINER = 'customerTypeGridContainer';
+        this.CUSTOMER_TYPE_GRID_GENERIC_NAME = 'customerTypeGridGenericName';
+
+        // Event Location
+        this.EVENT_LOCATION_LIST_GRID_CONTAINER = 'eventLocationCodeMaintenanceListGridContainer';
+        this.EVENT_LOCATION_LIST_GENERIC_NAME = 'eventLocationCodeMaintenanceListGridGenericName';
+
+        // Manufacturer Site
+        this.MANUFACTURER_SITE_LIST_GRID_CONTAINER = 'manufacturerSiteCodeMaintenanceListGridContainer';
+        this.MANUFACTURER_SITE_LIST_GENERIC_NAME = 'manufacturerSiteCodeMaintenanceListGridGenericName';
+        
+        
+        //Source Code
+        this.SOURCE_CODE_GRID_CONTAINER = 'sourceCodeGridContainer';
+        this.SOURCE_CODE_GRID_GENERIC_NAME = 'sourceCodeGridGenericName';
     }
 }
 

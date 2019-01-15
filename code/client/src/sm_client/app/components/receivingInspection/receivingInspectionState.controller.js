@@ -1,8 +1,9 @@
-// LINT_TAG CB7BDD07C6AAB6809AB371FDE22846E6C35EFC19112E8BB2C36D4763F17A18C5
+// LINT_TAG 1D7C5B4FE7CE7A914BCDE9DB89F6886C28AAC55C251D0C111E9CE934723CEF26
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
 import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
+import {openRISkipLotModal} from './receivingInspectionModals/RISkipLot/RISkipLot.controller';
 import {
     openPartNumberFindForm
 } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -155,11 +156,45 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
     }
 
+    openSkipLotModal() {
+        openRISkipLotModal();
+    }
+
     openInitiationModal(){
         openRIInitiationModal(this);
     }
 
     RIInitiationClickOK() {
+        angular.element('#riinitiationmodal').modal('hide');
+        if(this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R" 
+                && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T"
+                && this.domain.skipMaster.qualLotsReq && this.domain.skipMaster.qualLotsReq > 0) {
+            let qlotReq = this.domain.skipMaster.qualLotsReq;
+            let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
+            let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
+            let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
+            if(qlotComplete >= qlotReq && lotsSkipped < skipLots) {
+                // show skip lot screen 
+                this.openSkipLotModal();
+            } else if(qlotComplete < qlotReq) {
+                // increment qualLotsCompl then initiate
+                qlotComplete++;
+                this.domain.skipMaster.qualLotsCompl = qlotComplete;
+                let params = {
+                    "riMaster": this.confirmModalClickNo.skipMaster
+                }
+                this.receivingInspectionService.saveRiMaster(params);
+                this.doInitiation();
+            } else {
+                this.doInitiation();
+            }
+        } else {
+            // need to inspect, initiate
+            this.doInitiation();
+        }
+    }
+
+    doInitiation() {
         this.domain.suffixFocusId = 'Initiation';
         let params = {
             ...this.domain.initiationData,
@@ -183,6 +218,28 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 } else {
                     this.$state.go('app.receivinginspection.receivinginspectioncriteria');
                 }
+            }
+        });
+    }
+
+    doSkipLot(params) {
+        params.risn = this.domain.modifiedRiIdentRec.riRecord.risn;
+        params.businessUnit = this.domain.modifiedRiIdentRec.riRecord.businessUnit;
+        params.transactList = this.domain.modifiedRiIdentRec.transactList;
+
+        $log.info("doSkipLot params: ", params);
+        
+        this.dataService.skipRiInspect(params).then(result => {
+            $log.info("skipRiInspect result: ", result);
+            let data = result.data;
+            
+            if(data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#riinspwarningmodal').modal('show');
+            } else {
+                angular.element('#riskiplotmodal').modal('hide');
+                this.domain.riIdentRec = data;
+                this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
             }
         });
     }
@@ -713,7 +770,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         gridConfig.onRowClick = (e) => {
             this.loadClauseIdNotes(e.data);
         };
-        gridConfig.height = 250;
+        gridConfig.height = 200;
         return gridConfig;
     }
 

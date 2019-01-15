@@ -1,4 +1,4 @@
-// LINT_TAG 45F7A8B31D10BA65E6C733D1BE39FA99EF37605D8DA5234B4B2269DDF5FBE389
+// LINT_TAG 3C4C103C8CD9137357D027A84C564D92F508BB79426D2DFEFF9CEE40A283C55
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,6 +12,12 @@ import controller from './trainingManagementState.controller';
 
 import tmJobType from './tmAdministration/tmCodeMaintenance/tmJobType/tmJobType';
 import tmPersonnelClass from './tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass';
+import tmPersonnelType from './tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType';
+import tmSkillClassification from './tmAdministration/tmCodeMaintenance/tmSkillClassification/tmSkillClassification';
+import tmTrainingMethod from './tmAdministration/tmCodeMaintenance/tmTrainingMethod/tmTrainingMethod';
+import tmSurveyFollowUpFreq from './tmAdministration/tmCodeMaintenance/tmSurveyFollowUpFreq/tmSurveyFollowUpFreq';
+import tmRoomSetup from './tmAdministration/tmCodeMaintenance/tmRoomSetup/tmRoomSetup';
+import tmTrainingType from './tmAdministration/tmCodeMaintenance/tmTrainingType/tmTrainingType';
 
 import tmSetup from './tmAdministration/tmSetup/tmSetup';
 
@@ -31,6 +37,12 @@ let trainingManagement = angular.module( 'app.trainingmanagement', [
     'ui.bootstrap',
     tmJobType.name,
     tmPersonnelClass.name,
+    tmPersonnelType.name,
+    tmSkillClassification.name,
+    tmTrainingMethod.name,
+    tmSurveyFollowUpFreq.name,
+    tmRoomSetup.name,
+    tmTrainingType.name,
     tmSetup.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

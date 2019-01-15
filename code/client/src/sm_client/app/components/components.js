@@ -1,4 +1,4 @@
-// LINT_TAG 15DBA5793E89135EC05F254046C958D11EC811B3B727CDCE3550910D4E5F5A95
+// LINT_TAG 7AFF3EB370329787B522296FF66E6BEDC66A7FE122256680F19620477DB392FF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -17,9 +17,11 @@ import './nonconformance/ncadministration/ncGeneral/projectToNcrApprovalRelation
 import './nonconformance/ncadministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
 import './nonconformance/ncadministration/ncGeneral/dayOfWeek/dayOfWeek';
 import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
+import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
+import './complaintHandling/complaintHandling';
 import './ncvoid/ncvoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -65,10 +67,12 @@ import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation'
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
+import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riDefaultCriteria/riDefaultCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
+import './riMaintenance/riMaintenance';
 import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskCode/dmTaskCode';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
@@ -92,6 +96,7 @@ import riPriorityByProject from './receivingInspection/riProcess/riPriorityByPro
 import riClause from './riAdministration/riClause/riClause';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
+import './ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
@@ -124,11 +129,13 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
 import './codeMaintenance/issuetoUpdate/issuetoUpdate';
+import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
+    'app.complainthandling',
     'app.ncvoid',
     'app.nctypesetup',
     'app.contracttolocationrelation',
@@ -146,6 +153,7 @@ export default angular.module( 'app.components', [
     'app.factorytodispositionrelation',
     'dayofweek',
     'app.ncescalation',
+    'app.caescalation',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
@@ -197,6 +205,7 @@ export default angular.module( 'app.components', [
     'app.amcommoncriteria',
     'app.amspecificcriteria',
     'app.riparameters',
+    'app.rifai',
     'app.ricommoncriteria',
     'app.ridefaultcriteria',
     'app.rispecificcriteria',
@@ -213,6 +222,7 @@ export default angular.module( 'app.components', [
     riClause.name,
     'app.ipglobalparams',
     'app.iptypeparams',
+    'app.ipdefaultcriteria',
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     'app.approvalgroup',
@@ -241,7 +251,8 @@ export default angular.module( 'app.components', [
     'app.assettransaction',
     'app.gtescalation',
     'app.issuetoupdate',
-    'app.rimasterrelation'
+    'app.rimasterrelation',
+    'app.rimaintenance',
+    'app.cacategory'
 ] )
     .controller( 'ComponentController', ComponentController );
-

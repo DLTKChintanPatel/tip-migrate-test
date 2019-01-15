@@ -1,3 +1,4 @@
+// LINT_TAG BD01C2FE22C14F97553056A9EE3E45C9533483CFF0C70781EF9D13437A709CA6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -34,13 +35,45 @@ class RiDefaultCriteriaController extends ComponentController {
         }else{
             this.isScreenReadOnly = true;
         }
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "RiDefaultCriteriaController tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
+
         this.initAttachmentBars();
         this.activate();
 
     }
 
     activate(){
+        this.getRiSetup();
         this.getDefaultCriteria();
+    }
+
+    getRiSetup () {
+        if ( !this.domain.riSetup ||  !this.domain.riSetup.risetupSn ) {
+            let params = {
+                businessUnit: this.userData.businessUnit
+            }
+            this.dataService.getRiSetup( params ).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
+                } else {
+                    this.domain.riSetup = data.data.riSetup;
+                }
+            } );
+        }
     }
 
     getDefaultCriteria(){
@@ -57,10 +90,11 @@ class RiDefaultCriteriaController extends ComponentController {
                 this.menuAccess();
             }
             else{
-                this.critRecord = data.criteria;
+                //this.critRecord = data.criteria;
                 this.domain.critRecord = angular.copy(this.critRecord);
                 this.loadDescriptionListsData().then( ()=>{
                     this.recordEdited = false;
+                    this.critRecord = data.criteria;
                     this.loadDataOnScreen();
                 } );
             }
@@ -127,6 +161,10 @@ class RiDefaultCriteriaController extends ComponentController {
             this.critRecord.isInstTextRevised = "F";
             this.critDate = this.frmtDateToDate( this.critRecord.critDate );
             this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
+            this.dateApproved = this.frmtDateToDate( this.critRecord.dateApproved );
+            this.dateCompleted = this.frmtDateToDate( this.critRecord.dateCompleted );
+            this.dateNextLoad = this.frmtDateToDate( this.critRecord.dateNextLoad );
+            this.hostLastImportDate = this.frmtDateToDate( this.critRecord.hostLastImportDate );
             // this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
             // this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
             // this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
@@ -231,6 +269,11 @@ class RiDefaultCriteriaController extends ComponentController {
     }
 
     saveDataToDb() {
+        this.critRecord.dateApproved = this.frmtDateDetailedToDate( this.critRecord.dateApproved, false );
+        this.critRecord.dateNextLoad = this.dateToFrmtDate( this.critRecord.dateNextLoad );
+        this.critRecord.hostLastImportDate = this.dateToFrmtDate( this.critRecord.hostLastImportDate );
+        this.critRecord.critDate = this.dateToFrmtDate( this.critRecord.critDate );
+        this.critRecord.dateExpires = this.critRecord.dateExpires ? this.dateToFrmtDate( this.critRecord.dateExpires ) : null;
         $log.info( "saveDataToDb" );
         let params = {
             "critRecord":           this.critRecord,
@@ -562,6 +605,23 @@ class RiDefaultCriteriaController extends ComponentController {
             angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
         }
         return isValid
+    }
+
+    visibleAttachmentSaveEvent(attachmentGrp) {
+        this.critRecord.attachmentGrpViewable = attachmentGrp;
+        this.critRecord.isVisibleAttachmentRevised = "T";
+        this.dataChanged();
+    }
+
+    dmTemplateAttachmentSaveEvent(attachmentGrp) {
+        this.critRecord.attachmentGrpTemplate = attachmentGrp;
+        this.critRecord.isDmAttachmentRevised = "T";
+        this.dataChanged();
+    }
+
+    instAttachmentSaveEvent(attachmentGrp) {
+        this.critRecord.attachmentGrp = attachmentGrp;
+        this.critRecord.isInstAttachmentRevised = "T";
     }
 }
 

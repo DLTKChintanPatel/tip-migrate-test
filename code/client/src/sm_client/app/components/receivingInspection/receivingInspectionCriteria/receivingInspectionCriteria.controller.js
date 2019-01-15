@@ -1,4 +1,4 @@
-// LINT_TAG 22956A2D25F687D303136A7703B9100AB2628E3D7AD16D1F1C7DB23362392D9E
+// LINT_TAG B5436299681597F56C754092AD77E304104381853F3118039FFBCF18E48FFC6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -165,6 +165,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             if(data.message) {
                 this.showWarningMessages(data.message);
             } else {
+                this.domain.currentRICriteriaIndex = 0;
+                this.domain.currentSelectedRICriteria = {};
                 this.domain.actualCriteriaGridData = data.riCriteriaRecords ? data.riCriteriaRecords : [];
                 this.domain.RICriteriaListData = angular.copy(this.domain.actualCriteriaGridData);
                 this.inspectionData.specificCriteriaDTOList = this.domain.RICriteriaListData;
@@ -511,6 +513,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.cancel = true;
                 }
             }
+
+            if (e.column.dataField == "piece") {
+                if (e.data.numCritType != 'I') {
+                    e.cancel =  true;
+                }
+            }
+
             let currentRow = this.domain.RICriteriaListData.indexOf(e.data);
             e.component.selectRowsByIndexes(currentRow);
         };
@@ -994,15 +1003,22 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         let row = gridGetSelectedRowsDataAll(this.RICriteriaGridContainer);
         // let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
         let insertCopyRow = row[0];
-
+        let rowIndex = this.domain.RICriteriaListData.indexOf(insertCopyRow);
         //copy the values from the current row.
         $log.info("Insert row.  Previous row is:", insertCopyRow);
-        let rowIndex = this.domain.RICriteriaListData.indexOf(insertCopyRow);
-        var newRow = angular.merge({}, this.domain.RICriteriaListData[rowIndex]); //SHALLOW COPY the row.
-        this.appendMeasurement(newRow, rowIndex);
-        newRow.isNewMeasurement = true;
-        this.saveRow(newRow).then(() => {
-            this.recalculateRowOrder();
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            risn: this.domain.currentSelectedRI.risn,
+            riCriteriaRecords: [insertCopyRow],
+            userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+        };
+        this.receivingInspectionCriteriaService.riAddCriteriaRow(params).then(data => {
+            if (data.message) {
+                this.showWarningMessages(data.message);
+            } else {
+                this.domain.RICriteriaListData.splice(rowIndex + 1, 0, data.riCriteriaRecords[0]);
+                this.recalculateRowOrder();
+            }
         });
     }
 
@@ -1011,30 +1027,23 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         let row = gridGetSelectedRowsDataAll(this.RICriteriaGridContainer);
         // let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
         let insertCopyRow = row[0];
+        let rowIndex = this.domain.RICriteriaListData.indexOf(insertCopyRow);
         //copy the values from the current row.
         $log.info("Insert row.  Previous row is:", insertCopyRow);
-        let rowIndex = this.domain.RICriteriaListData.indexOf(insertCopyRow);
-        var newRow = lodash.merge({}, this.domain.RICriteriaListData[rowIndex]); //SHALLOW COPY the row.
-
-        //get total number of rows
-        var critList = this.domain.RICriteriaListData.filter(c => {
-            return (c.riResultPk === newRow.riResultPk) && (c.critSn === newRow.critSn) && (c.critType === newRow.critType);
-        });
-
-        var rowList = [];
-        var remainingRows = this.inspectionData.riRecord.lotQty - critList.length;
-        for (var i = 0; i < remainingRows; i++) {
-            newRow = lodash.merge({}, this.domain.RICriteriaListData[rowIndex]);
-            this.appendMeasurement(newRow, rowIndex);
-            newRow.isNewMeasurement = true;
-            rowList.push(newRow);
-        }
-
-        if (rowList.length > 0) {
-            this.saveMultiRow(rowList).then(() => {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            risn: this.domain.currentSelectedRI.risn,
+            riCriteriaRecords: [insertCopyRow],
+            userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+        };
+        this.receivingInspectionCriteriaService.riAddRemainingCriteriaRows(params).then(data => {
+            if (data.message) {
+                this.showWarningMessages(data.message);
+            } else {
+                this.domain.RICriteriaListData.splice(rowIndex + 1, 0, ...data.riCriteriaRecords);
                 this.recalculateRowOrder();
-            });
-        }
+            }
+        });
     }
 
     appendMeasurement(newRow, rowIndex) {
@@ -1061,6 +1070,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         //Find current row
         let rows = gridGetSelectedRowsDataAll(this.RICriteriaGridContainer); //dataGrid.getSelectedRowsData();
         let selectedRow = rows[0];
+        let rowIndex = this.domain.RICriteriaListData.indexOf(selectedRow);
         let numRows = this.getMeasurementQtyRows(selectedRow).numRows;
         let measurementRows = 0;
         this.domain.RICriteriaListData.forEach(c => {
@@ -1070,27 +1080,31 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         });
         //Allow delete if the number of rows for the criteria is above the minimum requirement.
         if (measurementRows > numRows) {
-            let deleteRequest = {
-                "deleteCriteria": false, //Delete row not the entire criteria.
-                "businessUnit": this.inspectionData.riRecord.businessUnit,
-                "risn": this.inspectionData.riRecord.risn,
-                "riNumResultPk": this.domain.currentSelectedRICriteria.riNumResultPk,
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                risn: this.domain.currentSelectedRI.risn,
+                riCriteriaRecords: [selectedRow],
+                userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : []
             };
-            this.receivingInspectionCriteriaService.riDeleteCriteria(deleteRequest).then(data => {
-                if(data.message) {
+            this.receivingInspectionCriteriaService.riDeleteCriteriaRow(params).then(data => {
+                if (data.message) {
                     this.showWarningMessages(data.message);
                 } else {
-                    let rowIndex = gridGetRowIndexByKey(this.RICriteriaGridContainer, selectedRow); //dataGrid.getRowIndexByKey(selectedRow);
-                    gridDeleteRow(this.RICriteriaGridContainer, rowIndex); //dataGrid.deleteRow(rowIndex);
-                    gridSaveEditData(this.RICriteriaGridContainer); //dataGrid.saveEditData();
-                    let indexes = [];
-                    indexes.push(rowIndex - 1);
+                    this.domain.RICriteriaListData.splice(rowIndex, 1);
                     this.recalculateRowOrder();
-                    gridRefresh(this.RICriteriaGridContainer); //dataGrid.refresh();
-                    gridSelectRowsByIndexes(this.RICriteriaGridContainer, indexes); //dataGrid.selectRowsByIndexes(indexes);
+                    if (this.domain.RICriteriaListData.length == 0) {
+                        this.domain.currentSelectedRICriteria = {};
+                        this.domain.currentRICriteriaIndex = 0;
+                        return;
+                    }
+                    if (rowIndex == this.domain.RICriteriaListData.length) {
+                        rowIndex = this.domain.RICriteriaListData.length - 1;
+                    }
+                    this.domain.currentRICriteriaIndex = rowIndex;
+                    this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[rowIndex];
+                    this.changeSelectedRow();
                 }
             });
-
         } else {
             this.showWarningMessages("THE_ROW_CANNOT_BE_DELETED");
         }

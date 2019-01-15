@@ -1,0 +1,142 @@
+package scenarios.CodeMaintenance.ApprovalGroup;
+
+import baseClass.BaseClass;
+import iSAFE.ApplicationKeywords;
+import pages.AccessControl;
+import pages.Administration;
+import pages.Login_Logout;
+
+public class TC010_02_ApprovalGroup extends ApplicationKeywords{
+
+	BaseClass obj;
+	AccessControl accessControl;
+	Login_Logout login_logout;
+	Administration administration;
+
+	public TC010_02_ApprovalGroup(BaseClass obj) 
+	{
+		super(obj);
+		this.obj=obj;
+	}
+
+
+	public void approvalGroup_ApprovalGroup()
+	{
+		obj.driver = driver;
+		accessControl = new AccessControl(obj);
+		administration = new Administration(obj);
+		String loginIdFieldName = retrieve("LoginIdFieldName");
+		String loginId = retrieve("LoginId");
+		String approvalGroup = retrieve("ApprovalGroup");
+		String approvalGroupDescription = retrieve("Description");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");	
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnButton("Ok");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Approval Group");
+		
+		//WR-V-35484-0310.01
+		testStepInfo("WR-V-35484-0310.01");
+		administration.verifyCodeMaintainanceTabMayPresent("Approval Group","print-view-container");
+		
+		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
+		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
+		clickOnButton("Ok");
+		
+		//WR-V-35484-0310.02
+		testStepInfo("WR-V-35484-0310.02");
+		administration.clickOnApprovalGroupTab("Approval Group");
+		administration.verifyApprovalGroupHeader(approvalGroup, "col-md-4 col-sm-6");
+		//WR-V-35484-0310.03
+		testStepInfo("WR-V-35484-0310.03");
+		administration.verifyApprovalGroupHeader(approvalGroupDescription, "col-md-6 col-sm-6");
+		//WR-V-35484-0310.04
+		testStepInfo("WR-V-35484-0310.04");
+		administration.verifyApprovalGroupBussinessHeader("col-md-3", "col-md-2 col-sm-6");
+
+		//WR-V-35484-0310.05
+		testStepInfo("WR-V-35484-0310.05");
+		administration.verifyCheckboxDefaultingtoTrue("Force Login ID to be used when reassigning to this Approval Group");
+		//WR-V-35484-0310.06
+		testStepInfo("WR-V-35484-0310.06");
+		administration.verifyUserMayAllowtoChangeCheckboxOption("Force Login ID to be used when reassigning to this Approval Group");
+		//WR-V-35484-0310.07
+		testStepInfo("WR-V-35484-0310.07");
+		administration.verifyUserMayAllowtoChangeCheckboxOption("Force Login ID to be used when reassigning to this Approval Group");
+
+		//WR-V-35484-0310.08
+		testStepInfo("WR-V-35484-0310.08");
+		administration.verifyCheckboxDefaultingtoFalse("When not performing Escalations, send a reminder to the Last Action by user");
+		//WR-V-35484-0310.09
+		testStepInfo("WR-V-35484-0310.09");
+		administration.verifyUserMayAllowtoChangeCheckboxOption("When not performing Escalations, send a reminder to the Last Action by user");
+		//WR-V-35484-0310.10
+		testStepInfo("WR-V-35484-0310.10");
+		administration.verifyUserMayAllowtoChangeCheckboxOption("When not performing Escalations, send a reminder to the Last Action by user");
+		
+		//WR-V-35484-0310.11
+		testStepInfo("WR-V-35484-0310.11");
+		administration.verifyTabMayPresent("AM Login ID Relation");
+		//WR-V-35484-0310.12
+		testStepInfo("WR-V-35484-0310.12");
+		administration.verifyTabMayPresent("CA Login ID Relation");
+		//WR-V-35484-0310.13
+		testStepInfo("WR-V-35484-0310.13");
+		administration.verifyTabMayPresent("CH Login ID Relation");
+		//WR-V-35484-0310.14
+		testStepInfo("WR-V-35484-0310.14");
+		administration.verifyTabMayPresent("DM Login ID Relation");
+		//WR-V-35484-0310.15
+		testStepInfo("WR-V-35484-0310.15");
+		administration.verifyTabMayPresent("NC Login ID Relation");
+		//WR-V-35484-0310.16
+		testStepInfo("WR-V-35484-0310.16");
+		administration.verifyTabMayPresent("TM Login ID Relation");
+		//WR-V-35484-0310.17
+		testStepInfo("WR-V-35484-0310.17");
+		administration.verifyTabMayPresent("Approval Group Relation Overview");
+
+			
+
+
+
+		if(accessControl.testFailure || administration.testFailure) {
+			this.testFailure = true;
+		}
+
+
+
+	}
+
+	public void login() {
+
+
+		try {
+			login_logout = new Login_Logout(obj);
+			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
+			if(login_logout.testFailure) {
+				this.testFailure = true;
+			}
+		} catch (Exception e) {
+			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
+			e.printStackTrace();
+		}
+
+	}
+
+	public void logout() {
+		try {
+			login_logout = new Login_Logout(obj);
+			login_logout.logout();
+			if(login_logout.testFailure) {
+				this.testFailure = true;
+			}
+		} catch (Exception e) {
+			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
+			e.printStackTrace();
+		}
+
+	}
+
+}
