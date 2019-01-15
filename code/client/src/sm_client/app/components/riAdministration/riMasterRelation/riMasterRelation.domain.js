@@ -27,10 +27,10 @@ class IpTypeParamsDomain {
         this.currentGridResults = [];
         this.riSetup = null;
 
-        this.partNumberDisabled = false;
-        this.supplierSiteCodeDisabled = false;
-        this.partFamilyDisabled = false;
-        this.manufacturerDisabled = false;
+        this.partNumberDisabled = true;
+        this.supplierSiteCodeDisabled = true;
+        this.partFamilyDisabled = true;
+        this.manufacturerDisabled = true;
         // this.criteriaStatusList = [];
     }
 

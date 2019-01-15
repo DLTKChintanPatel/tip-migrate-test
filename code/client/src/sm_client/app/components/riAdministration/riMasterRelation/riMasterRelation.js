@@ -15,6 +15,14 @@ import riMasterRelationSkipLot from './riMasterRelationSkipLot/riMasterRelationS
 import riMasterRelationFirstReceipt from './riMasterRelationFirstReceipt/riMasterRelationFirstReceipt';
 import riMasterRelationSampling from './riMasterRelationSampling/riMasterRelationSampling';
 import riMasterRelationDomain from './riMasterRelation.domain';
+import partNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm'
+import  manufacturerFindForm from '../../common/manufacturerFindForm/manufacturerFindForm';
+import  partFamilyFindForm  from '../../common/partFamilyFindForm/partFamilyFindForm';
+import supplierFindForm  from '../../common/supplierFindForm/supplierFindForm';
+
+
+
+
 
 import 'angular-ui-sortable';
 
@@ -25,7 +33,11 @@ let riMasterRelation = angular.module('app.rimasterrelation', [
     riMasterRelationList.name,
     riMasterRelationSkipLot.name,
     riMasterRelationFirstReceipt.name,
-    riMasterRelationSampling.name
+    riMasterRelationSampling.name,
+    'partnumberfindform',
+    'manufacturerfindform',
+    'partFamilyfindform',
+    'supplierfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

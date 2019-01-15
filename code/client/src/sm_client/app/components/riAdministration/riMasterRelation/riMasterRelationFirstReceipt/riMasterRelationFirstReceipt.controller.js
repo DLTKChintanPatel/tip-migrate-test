@@ -62,8 +62,11 @@ class RiMasterRelationFirstReceiptController extends RiMasterRelationController 
     }
 
     loadData(){
-        this.domain.selectedListRow.firstDate = this.domain.selectedListRow? this.frmtDateToDate(this.domain.selectedListRow.firstDate): null;
-        this.frstRcptDateMod = this.domain.selectedListRow? this.dateToFrmtDateDetailed(this.domain.selectedListRow.frstRcptDateMod): null;
+        if(this.domain.selectedListRow){
+            this.domain.selectedListRow.firstDate = this.frmtDateToDate(this.domain.selectedListRow.firstDate);
+            this.frstRcptDateMod = this.dateToFrmtDateDetailed(this.domain.selectedListRow.frstRcptDateMod);
+        }
+        
     }
 
     getFirstReceiptAuditList(){
