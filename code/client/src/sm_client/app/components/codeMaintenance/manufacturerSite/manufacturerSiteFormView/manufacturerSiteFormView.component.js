@@ -1,4 +1,4 @@
-// LINT_TAG 3785CF819A14A81C9F3B1BE92D1D5B338F17335AA92532F4B95C97250077BE7F
+// LINT_TAG D79783D366AD4F4A77977C99329CB981841BEEFDA1178EF0AC7EF93BBE543A90
 'use strict';
 import template from './manufacturerSiteFormView.html!text';
 import controller from './manufacturerSiteFormView.controller';

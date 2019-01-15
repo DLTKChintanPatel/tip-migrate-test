@@ -1,4 +1,4 @@
-// LINT_TAG BEEF55B322D699F0A1A062EF2CBF832FDB740EE0EEA68EC10486515F2F6239BF
+// LINT_TAG 563BB50C52749AFF9A96AB3FB8092FFDF295728F42BE1FEAD9EF41FEB82DA331
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1756,6 +1756,10 @@ class DataService {
         return this.doPut('find/partCriticality', params);
     }
 
+    listPartCriticalities(params) {
+        return this.doPut('cm/listPartCriticalities', params);
+    }
+
     //Corrective Action
     // TODO Remove
     getCAList(params) {
@@ -2090,8 +2094,8 @@ class DataService {
         return this.doPut('ch/createOrUpdate', params);
     }
 
-    saveChDiscrepancy(params) {
-        return this.doPut('ch/saveDiscrepancy', params);
+    saveChProductComplaint(params) {
+        return this.doPut('ch/saveProductComplaint', params);
     }
 
     getChSerialMaster(params) {
@@ -2112,6 +2116,22 @@ class DataService {
 
     getChTypeList(params) {
         return this.doPut('ch/getChTypes', params);
+    }
+
+    getAllocatedBasedOnLetterForProduct(params) {
+        return this.doPut('ch/getChSerialMasterFromChSerialProduct', params);
+    }
+
+    getAllocatedBasedOnLetterForEvaluation(params) {
+        return this.doPut('ch/getChSerialMasterFromChSerialEvaluation', params);
+    }
+
+    saveChSerialProductPerLetterPerTracebility(params) {
+        return this.doPut('ch/saveChSerialProduct', params);
+    }
+
+    deleteChSerialProduct(params) {
+        return this.doPut('ch/deleteChSerialProduct', params);
     }
 
     // processToNextNcStatus(params) {
@@ -5009,7 +5029,7 @@ class DataService {
         return this.doPut('audit/getAmCommonCriteriaHist', params);
     }
 
-    saveDmCategoryData(params) {
+   saveDmCategoryData(params) {
         return this.doPut('dm/updateDMCategory', params);
     }
     saveKeywodFormView(params) {

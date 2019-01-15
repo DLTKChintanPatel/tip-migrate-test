@@ -1,4 +1,4 @@
-// LINT_TAG 9688FF961A1416A85BDF0BCDF7A4787A0291BF545BF3485345E82CD84851F2DB
+// LINT_TAG A975EAD9FB695111B33EBBB60389C252D74D5E11A47058A1605AEA17C65B0F8B
 'use strict';
 import template from './manufacturerSiteList.html!text';
 import controller from './manufacturerSiteList.controller';

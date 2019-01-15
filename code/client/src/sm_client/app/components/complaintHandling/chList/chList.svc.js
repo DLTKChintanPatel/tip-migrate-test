@@ -1,4 +1,4 @@
-// LINT_TAG 2EE7C115C20C65B8AC753D4DBC4FFA5C2113F778A1B5A493EE2513D2E654E895
+// LINT_TAG 4CE0B11920892D54F6BCB70EA19EF833BD5D43424B97E542D5C4743D5EC3F551
 'use strict';
 import $log from 'hlog';
 
@@ -38,7 +38,7 @@ class chListService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'chNumber',
+                dataField: 'chnumber',
                 caption: lang.CH_NUMBER
             },
             {

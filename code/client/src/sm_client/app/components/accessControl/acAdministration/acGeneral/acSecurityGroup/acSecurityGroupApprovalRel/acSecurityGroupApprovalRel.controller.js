@@ -1,4 +1,4 @@
-// LINT_TAG 3EB1FF3A3D50762573D8D0DD3C1FD1BFE94B874A646A6927B1729B3612E35AFF
+// LINT_TAG 7903E3479BC8593B46B371621E1309289788CF7EB69F989D7A40C0D3D7A097DB
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -365,7 +365,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                         "approvalGroup": data[i].approvalGroup,
                         "businessUnit": data[i].businessUnit,
                         "whoModified": this.userData.loginId,
-                        "dateModified": this.getCurrentDate()
+                        "dateModified": this.frmtDateDetailedToDate(this.getCurrentDate(), true)
                     };
                     params.secGrpToApprRelList.push(secGrpToApprRel);
                     params.isDeleting = false;
