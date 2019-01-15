@@ -22,10 +22,13 @@ import com.tiptech.tipqadatamodel.domain.IpPgrpToCritExt;
 import com.tiptech.tipqadatamodel.domain.IpProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.IpProcessToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
+import com.tiptech.tipqadatamodel.domain.RiClauseToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
+import com.tiptech.tipqadatamodel.domain.RiCommToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
+import com.tiptech.tipqadatamodel.domain.RiPgrpToCritExt;
 import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.dto.IpCommodityCodeToCommonCriteriaResponseListDTO;
@@ -615,6 +618,32 @@ public class CriteriaDAO extends BaseDAO{
         return comnCrit;
     }
     
+    public RiClauseToCritExt getRiClauseToCritExt (List<String> businessUnits, long riClauseToCritPk){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiClauseToCritExt.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("riClauseToCritPk", riClauseToCritPk));
+        RiClauseToCritExt crit = (RiClauseToCritExt) cr.uniqueResult();
+        return crit;
+    }
+    
+    public RiCommToCritExt getRiCommToCritExt (List<String> businessUnits, long riCommToCritPk){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiCommToCritExt.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("riCommToCritPk", riCommToCritPk));
+        RiCommToCritExt crit = (RiCommToCritExt) cr.uniqueResult();
+        return crit;
+    }
+    
+    public RiPgrpToCritExt getRiPgrpToCritExt (List<String> businessUnits, long riPgrpToCritPk){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPgrpToCritExt.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("riPgrpToCritPk", riPgrpToCritPk));
+        RiPgrpToCritExt crit = (RiPgrpToCritExt) cr.uniqueResult();
+        return crit;
+    }
     
     public List<AmProcessToCrit> getActiveOrDeactiveAmProcessToCritList(String processCode, List<String> businessUnits, boolean activatedCriterias){
         StringBuilder sql = new StringBuilder(2048);

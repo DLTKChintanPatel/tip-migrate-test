@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.domain.AcMemoText;
 import com.tiptech.tipqadatamodel.domain.AmMemoHist;
 import com.tiptech.tipqadatamodel.domain.AmMemoText;
 import com.tiptech.tipqadatamodel.domain.CaMemoText;
+import com.tiptech.tipqadatamodel.domain.DmMemoHist;
+import com.tiptech.tipqadatamodel.domain.DmMemoText;
 import com.tiptech.tipqadatamodel.domain.GMemoHist;
 import com.tiptech.tipqadatamodel.domain.GMemoText;
 import com.tiptech.tipqadatamodel.domain.IpMemoHist;
@@ -50,6 +52,8 @@ public class MemosDAO extends BaseDAO {
         memoTextTableMap.put("NC_MEMO_HIST", NcMemoHist.class);
         memoTextTableMap.put("G_MEMO_TEXT", GMemoText.class);
         memoTextTableMap.put("G_MEMO_HIST", GMemoHist.class);
+        memoTextTableMap.put("DM_MEMO_TEXT", DmMemoText.class);
+        memoTextTableMap.put("DM_MEMO_HIST", DmMemoHist.class);
         memoTextTableMap.put("SN_MEMO_TEXT", SnMemoText.class);
         memoTextTableMap.put("SN_MEMO_HIST", SnMemoHist.class);
         memoTextTableMap.put("AM_MEMO_TEXT", AmMemoText.class);

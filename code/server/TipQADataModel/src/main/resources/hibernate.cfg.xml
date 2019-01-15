@@ -637,7 +637,14 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtTstStation.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtTstStationHst.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtStdUsed.hbm.xml"/>
+   <mapping resource="com/tiptech/tipqadatamodel/domain/GtStdUsedHist.hbm.xml"/>   
+   <mapping resource="com/tiptech/tipqadatamodel/domain/GtVendUse.hbm.xml"/>
+   <mapping resource="com/tiptech/tipqadatamodel/domain/GtStdUsed.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtStdUsedHist.hbm.xml"/>
+   <mapping resource="com/tiptech/tipqadatamodel/domain/DmSubscriptionRelation.hbm.xml"/>
+   <mapping resource="com/tiptech/tipqadatamodel/domain/DmMemoText.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/DmMemoHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/DmProcessReport.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/ChCostWorkType.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/ChCustomerType.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/ChEnvironment.hbm.xml"/>
@@ -691,5 +698,9 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GAqlSampleExt.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiFirstRcptHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiSampLevelHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/ChManufacturerSite.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiClauseToCritExt.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiCommToCritExt.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiPgrpToCritExt.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

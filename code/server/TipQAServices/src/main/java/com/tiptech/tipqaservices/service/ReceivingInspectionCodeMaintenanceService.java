@@ -1,4 +1,4 @@
-// LINT_TAG 57CD08D7697D1A6EA4513995B83B6D47082AEC7EA4D0E86F9CDDC01B16DFD5F8
+// LINT_TAG A10C8F69260F7158FD5366EB1DC1D6E7DF73635710162613AE5583274362BEAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,15 +23,18 @@ import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
+import com.tiptech.tipqadatamodel.domain.RiClauseToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
+import com.tiptech.tipqadatamodel.domain.RiCommToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticleTransact;
 import com.tiptech.tipqadatamodel.domain.RiFirstRcptHist;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
+import com.tiptech.tipqadatamodel.domain.RiPgrpToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
@@ -843,6 +846,11 @@ public class ReceivingInspectionCodeMaintenanceService {
             copyProperties(temp, mergedRecord);
             RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
             mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+            RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(businessUnitList, temp.getRiClauseToCritPk());
+            if(clauseToCritExt != null) {
+                mergedRecord.setRevisedBy(clauseToCritExt.getRevisedBy());
+                mergedRecord.setDateRevised(clauseToCritExt.getDateRevised());
+            }
             clauseToCommonCritList.add(mergedRecord);
         }
         
@@ -852,7 +860,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     public GetRiClauseToCommonCritListResponseDTO riClauseToCommonCritSaveOrUpdate(RiClauseToCritSaveOrUpdateRequestDTO request) throws SQLException{
         GetRiClauseToCommonCritListResponseDTO response = new GetRiClauseToCommonCritListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         for (int i = 0; i < request.getClauseToCommonCritList().size(); i++) {
             RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, request.getClauseToCommonCritList().get(i).getCritCode());
             if (!isNull(comCrit)) {
@@ -860,8 +868,17 @@ public class ReceivingInspectionCodeMaintenanceService {
                 copyProperties(request.getClauseToCommonCritList().get(i), critRelRecord);
                 if (request.getClauseToCommonCritList().get(i).isIsDeleting()) {
                     criteriaDAO.deleteObject(critRelRecord);
+                    RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(businessUnitList, critRelRecord.getRiClauseToCritPk());
+                    if(clauseToCritExt != null) {
+                        criteriaDAO.deleteObject(clauseToCritExt);
+                    }
                 } else {
                     criteriaDAO.saveOrUpdate(critRelRecord);
+                    RiClauseToCritExt clauseToCritExt = new RiClauseToCritExt();
+                    copyProperties(critRelRecord, clauseToCritExt);
+                    clauseToCritExt.setDateRevised(utilDAO.getDBCurrentDate());
+                    clauseToCritExt.setRevisedBy(userInfo.getLoginId());
+                    criteriaDAO.saveOrUpdate(clauseToCritExt);
                 }
             } else {
                 response.setMessage("ENTER_VALID_COMMON_CRITERIA");
@@ -878,7 +895,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     public GetRiCommodityToCommonCritListResponseDTO getRiCommodityToCommonCritRelList(GetRiCommodityToCommonCritListRequestDTO request){
         GetRiCommodityToCommonCritListResponseDTO response = new GetRiCommodityToCommonCritListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<RiCommodityToCommonDTO> commodityToCommonCritList = new ArrayList<>();
         List<RiCommToCrit> critList = criteriaDAO.getRiCommodityToCritList(request.getCommRefNum(), businessUnitList);
         for(RiCommToCrit temp : critList){
@@ -887,6 +904,11 @@ public class ReceivingInspectionCodeMaintenanceService {
             RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
             mergedRecord.setCritDesc(comCrit.getCritDesc());
             mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+            RiCommToCritExt ext = criteriaDAO.getRiCommToCritExt(businessUnitList, temp.getRiCommToCritPk());
+            if(ext != null) {
+                mergedRecord.setRevisedBy(ext.getRevisedBy());
+                mergedRecord.setDateRevised(ext.getDateRevised());
+            }
             commodityToCommonCritList.add(mergedRecord);
         }
         
@@ -896,7 +918,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     public GetRiCommodityToCommonCritListResponseDTO riCommodityToCommonCritSaveOrUpdate(RiCommodityToCritSaveOrUpdateRequestDTO request) throws SQLException{
         GetRiCommodityToCommonCritListResponseDTO response = new GetRiCommodityToCommonCritListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         for (int i = 0; i < request.getRiCommodityToCommList().size(); i++) {
             RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, request.getRiCommodityToCommList().get(i).getCritCode());
             if (!isNull(comCrit)) {
@@ -904,8 +926,17 @@ public class ReceivingInspectionCodeMaintenanceService {
                 copyProperties(request.getRiCommodityToCommList().get(i), critRelRecord);
                 if (request.getRiCommodityToCommList().get(i).isIsDeleting()) {
                     criteriaDAO.deleteObject(critRelRecord);
+                    RiCommToCritExt ext = criteriaDAO.getRiCommToCritExt(businessUnitList, critRelRecord.getRiCommToCritPk());
+                    if(ext != null) {
+                        criteriaDAO.deleteObject(ext);
+                    }
                 } else {
                     criteriaDAO.saveOrUpdate(critRelRecord);
+                    RiCommToCritExt ext = new RiCommToCritExt();
+                    copyProperties(critRelRecord, ext);
+                    ext.setDateRevised(utilDAO.getDBCurrentDate());
+                    ext.setRevisedBy(userInfo.getLoginId());
+                    criteriaDAO.saveOrUpdate(ext);
                 }
             } else {
                 response.setMessage("ENTER_VALID_COMMON_CRITERIA");
@@ -922,7 +953,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     public GetRiPartGrpToCommonCritListResponseDTO getRiPartGrpToCommonCritRelList(GetRiPartGrpToCommonCritListRequestDTO request){
         GetRiPartGrpToCommonCritListResponseDTO response = new GetRiPartGrpToCommonCritListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<RiPgrpToComCritDTO> pgrpToCommonCritList = new ArrayList<>();
         List<RiPgrpToCrit> critList = criteriaDAO.getRiPartGroupToCritList(request.getPartGroup(), businessUnitList);
         for(RiPgrpToCrit temp : critList){
@@ -931,6 +962,11 @@ public class ReceivingInspectionCodeMaintenanceService {
             RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
             mergedRecord.setCritDesc(comCrit.getCritDesc());
             mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+            RiPgrpToCritExt ext = criteriaDAO.getRiPgrpToCritExt(businessUnitList, temp.getRiPgrpToCritPk());
+            if(ext != null) {
+                mergedRecord.setRevisedBy(ext.getRevisedBy());
+                mergedRecord.setDateRevised(ext.getDateRevised());
+            }
             pgrpToCommonCritList.add(mergedRecord);
         }
         
@@ -948,8 +984,17 @@ public class ReceivingInspectionCodeMaintenanceService {
                 copyProperties(request.getPartGrpToCommCritList().get(i), critRelRecord);
                 if (request.getPartGrpToCommCritList().get(i).isIsDeleting()) {
                     criteriaDAO.deleteObject(critRelRecord);
+                    RiPgrpToCritExt ext = criteriaDAO.getRiPgrpToCritExt(businessUnitList, critRelRecord.getRiPgrpToCritPk());
+                    if(ext != null) {
+                        criteriaDAO.deleteObject(ext);
+                    }
                 } else {
                     criteriaDAO.saveOrUpdate(critRelRecord);
+                    RiPgrpToCritExt ext = new RiPgrpToCritExt();
+                    copyProperties(critRelRecord, ext);
+                    ext.setDateRevised(utilDAO.getDBCurrentDate());
+                    ext.setRevisedBy(userInfo.getLoginId());
+                    criteriaDAO.saveOrUpdate(ext);
                 }
             } else {
                 response.setMessage("ENTER_VALID_COMMON_CRITERIA");
