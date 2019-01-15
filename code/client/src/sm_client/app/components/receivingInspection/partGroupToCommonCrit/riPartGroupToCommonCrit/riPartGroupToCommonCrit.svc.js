@@ -1,4 +1,4 @@
-// LINT_TAG D530B68F3FB482430BF4587455445AB0183FFE5A23DB2E00E92DEE85F5107CD1
+// LINT_TAG 7C507D407502267929B53902E8385B0D2FCF3E0F8307B5E2B3F2F85E9DF6F960
 'use strict';
 import $log from 'hlog';
 
@@ -39,14 +39,14 @@ class RiPartGroupToCommonCritService
             },
             {
                 alignment: 'center',
-                dataField: 'dateModified',
+                dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
                 dataType: 'date',
                 format: 'M/d/yyyy'
             },
             {
                 alignment: 'center',
-                dataField: 'whoModified',
+                dataField: 'revisedBy',
                 caption: lang.REVISED_BY
             }
         ];

@@ -1,4 +1,4 @@
-// LINT_TAG 3E00A9A4E0614FF849A9DF8F11D14639F456A9B5E6599C948A08A26EF0DE3E94
+// LINT_TAG 40AF1B00609228F168A67110F04CFA1693904B60699DD87EDD0550361474C50B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2001,7 +2001,7 @@ class AppController extends ComponentController {
                             {
                                 "isVisible": this.userCanViewPage('RIfrmRiMaster70'),
                                 "name": lang.RI_MASTER_RELATION,
-                                "url": "app.rimasterrelation",
+                                "url": "app.rimasterrelation.rimasterrelationquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
                             }
                         ]
@@ -2700,6 +2700,12 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaEscalation160'),
+                                        "name": lang.CATEGORY,
+                                        "url": "app.cacategory.cacategoryquery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaEscalation160 ? this.userData.menuAccessMap.CAfrmCaEscalation160.accessType : "N"
+                                    },
                                 ]
                             },
                             {

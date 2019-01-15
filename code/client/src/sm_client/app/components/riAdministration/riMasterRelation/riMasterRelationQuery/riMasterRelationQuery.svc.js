@@ -6,9 +6,9 @@ class riMasterRelationQueryService {
         this.dataService = dataService;
     }
 
-    // getSpecificCriteriaList(request){
-    //     return this.dataService.getSpecificCriteriaList(request).then(result => result.data);
-    // }
+    getRiMasterRelationQueryResult(request){
+        return this.dataService.getRiMasterRelationQueryResult(request).then(result => result.data);
+    }
 
     static factory ( dataService ) {
         return new riMasterRelationQueryService( dataService );

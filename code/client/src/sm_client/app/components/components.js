@@ -1,4 +1,4 @@
-// LINT_TAG DF43BEDAE664EB66A845DEEB72F86518B0FA1F7F39489280030C71936D23553D
+// LINT_TAG 7AFF3EB370329787B522296FF66E6BEDC66A7FE122256680F19620477DB392FF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -129,6 +129,7 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
 import './codeMaintenance/issuetoUpdate/issuetoUpdate';
+import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -251,6 +252,7 @@ export default angular.module( 'app.components', [
     'app.gtescalation',
     'app.issuetoupdate',
     'app.rimasterrelation',
-    'app.rimaintenance'
+    'app.rimaintenance',
+    'app.cacategory'
 ] )
     .controller( 'ComponentController', ComponentController );
