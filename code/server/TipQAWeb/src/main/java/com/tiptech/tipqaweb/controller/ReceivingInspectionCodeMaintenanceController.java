@@ -38,6 +38,7 @@ import com.tiptech.tipqaservices.dto.RiMasterMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSampleLevelListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSampleLevelListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritQueryRequestDTO;
@@ -545,6 +546,22 @@ public class ReceivingInspectionCodeMaintenanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RiMasterMassUpdateRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/ri/saveUpdateRiSampleLevelList", method = RequestMethod.PUT)
+    public @ResponseBody RiSampleLevelSaveUpdateRequestDTO saveUpdateRiSampleLevelList(@RequestBody RiSampleLevelSaveUpdateRequestDTO request) {
+        RiSampleLevelSaveUpdateRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riCodeMaintenanceService.saveUpdateRiSampleLevel(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RiSampleLevelSaveUpdateRequestDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   

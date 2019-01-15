@@ -2319,9 +2319,9 @@ public class CorrectiveActionService {
                 caTypeList.add(caType.getCaTypes().get(i).getType());
             }
         }
-
-        List<Correct> getCaListForEsca = correctiveActionDAO.getCaEscList(request, caTypeList);
-        response.setCaList(getCaListForEsca);
+//DDD: commented cause it was throwing an error that method not found
+//        List<Correct> getCaListForEsca = correctiveActionDAO.getCaEscList(request, caTypeList); 
+//        response.setCaList(getCaListForEsca);
 
         return response;
     }

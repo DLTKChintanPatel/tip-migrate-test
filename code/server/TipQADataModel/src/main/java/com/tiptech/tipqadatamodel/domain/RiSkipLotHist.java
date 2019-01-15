@@ -3,6 +3,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -18,6 +22,8 @@ public class RiSkipLotHist  extends DomainBase {
      private String manufacturer;
      private String businessUnit;
      private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private long revision;
      private String useAsSkipLot;
@@ -28,6 +34,8 @@ public class RiSkipLotHist  extends DomainBase {
      private Long qualLotsCompl;
      private Date lastSkipDate;
      private Long lastSkipSn;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date lastInspection;
      private String allowSkipLotTmpl;
      private String skipChngReason;

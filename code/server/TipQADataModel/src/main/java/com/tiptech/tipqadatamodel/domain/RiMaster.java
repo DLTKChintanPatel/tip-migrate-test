@@ -63,6 +63,7 @@ public class RiMaster  extends DomainBase {
     //Non Db fields
      protected Boolean isFirstReceiptModified;
      protected Boolean isSkipLotModified;
+     protected Boolean isSamplingModified;
 
     public RiMaster() {
         super();
@@ -305,6 +306,16 @@ public class RiMaster  extends DomainBase {
     public void setIsSkipLotModified(Boolean isSkipLotModified) {
         this.isSkipLotModified = isSkipLotModified;
     }
+
+    public Boolean getIsSamplingModified() {
+        return isSamplingModified;
+    }
+
+    public void setIsSamplingModified(Boolean isSamplingModified) {
+        this.isSamplingModified = isSamplingModified;
+    }
+    
+    
 
 }
 

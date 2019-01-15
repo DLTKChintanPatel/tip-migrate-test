@@ -33,8 +33,9 @@ public class RiSampLevel implements Serializable {
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date changeEvent;
     private long riMasterPk;
-        //Non Db Field
+    //Non Db Field
     private String riSampleType;
+    private String isEdited; 
 
     public RiSampLevel() {
     }
@@ -166,5 +167,15 @@ public class RiSampLevel implements Serializable {
     public void setRiSampleType(String riSampleType) {
         this.riSampleType = riSampleType;
     }
+
+    public String getIsEdited() {
+        return isEdited;
+    }
+
+    public void setIsEdited(String isEdited) {
+        this.isEdited = isEdited;
+    }
+    
+    
 
 }

@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -19,6 +23,8 @@ public class RiMasterQueryRequestDTO {
     private String manufacturer;
     private String defectLocation;
     private String partFamily;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOfFirstReceipt;
     private String partCriticalityCode;
     private String recordUsedInFirstRcptChk;
@@ -29,7 +35,11 @@ public class RiMasterQueryRequestDTO {
     private Long qualifyingLotsReq;
     private Long overrideNumberOfDays;
     private String reasonChangedSkipLot;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateLastInspected;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateLastSkipped;
     private String recordUsedInSkipLotChk;
 
@@ -40,6 +50,8 @@ public class RiMasterQueryRequestDTO {
     private String changeSource;
     private String reasonChangedSampling;
     private String currentLevelRevision;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
     private String disContSampl;
     private String recordUsedInSampling;
