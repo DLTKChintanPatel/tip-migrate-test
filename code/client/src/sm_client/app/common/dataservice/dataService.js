@@ -1756,6 +1756,10 @@ class DataService {
         return this.doPut('find/partCriticality', params);
     }
 
+    listPartCriticalities(params) {
+        return this.doPut('cm/listPartCriticalities', params);
+    }
+
     //Corrective Action
     // TODO Remove
     getCAList(params) {
@@ -3736,6 +3740,10 @@ class DataService {
         return this.doPut('/getMemoHist', params);
     }
 
+    getAutoLevelsList() {
+        return this.doPut('/getAutoLevelsList');
+    }
+
     ipInsertCommonCriteria(params) {
         return this.doPut('/IPInspection/insertcommoncriteria', params);
     }
@@ -4731,6 +4739,38 @@ class DataService {
 
     saveUpdateDeleteRiSpecificCriteriaRecord(params) {
         return this.doPut("/ri/saveDataRiSpecificCriteria", params);
+    }
+
+    getRiMasterRelationQueryResult(params){
+        return this.doPut("/ri/riMasterRelationQuery", params);
+    }
+
+    getRiSampleLevelListForRiMaster(params){
+        return this.doPut("/ri/getRiSampleLevelListForRiMaster", params);
+    }
+
+    getRiSampleLevelListForRiMaster(params){
+        return this.doPut("/ri/getRiSampleLevelListForRiMaster", params);
+    }
+
+    getRiFirstReceiptHistoryList(params){
+        return this.doPut("/ri/getRiFirstReceiptHistoryList", params);
+    }
+
+    getRiSkipLotHistoryList(params){
+        return this.doPut("/ri/getRiSkipLotHistoryList", params);
+    }
+
+    saveUpdateDeleteRiMasterRecord(params){
+        return this.doPut("/ri/saveUpdateDeleteRiMasterRecord", params);
+    }
+
+    riMasterMassUpdate(params){
+        return this.doPut("/ri/riMasterMassUpdate", params);
+    }
+
+    saveUpdateRiSampleLevelList(params){
+        return this.doPut("/ri/saveUpdateRiSampleLevelList", params);
     }
 
     getPartFamilies(params) {
@@ -5856,6 +5896,14 @@ class DataService {
 
     riCommodityToCommonCritSaveOrUpdate(params) {
         return this.doPut('ri/riCommodityToCommonCritSaveOrUpdate', params);
+    }
+
+    getCaCategoryListByQuery(params) {
+        return this.doPut('ca/getCaCategoryListByQuery', params);
+    }
+
+    saveCaCategoryData(params) {
+        return this.doPut('ca/updateCaCategory', params);
     }
 
     static factory($q, $http, restService) {

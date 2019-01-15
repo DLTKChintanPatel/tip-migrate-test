@@ -1,4 +1,4 @@
-// LINT_TAG D32BA1386319DA84A79CB64F072D73BCA2125FF9D458EB8F35EE4A51BF51E5B5
+// LINT_TAG 7C1871EF24278059B19037B5753A3A8A06AE932B42568CF565ECB211E94CAF43
 'use strict';
 
 class Enums {
@@ -498,6 +498,14 @@ class Enums {
         this.RI_PURCHASING_DETAILS_GRID_CONTAINER = "RiPurchasingDetailsListGridContainer";
         this.RI_NC_HISTORY_LIST_GRID_CONTAINER = "RiNcHistoryListGridContainer";
         this.RI_MODIFY_KEY_DATA_GRID_CONTAINER = "RiModifyKeyDataListGridContainer";
+        this.RI_MASTER_RELATION_LIST_GRID_CONTAINER = "riMasterRelationListGridContainer";
+        this.RI_MASTER_RELATION_LIST_GENERIC_NAME = "riMasterRelationListGenericName";
+        this.RI_MASTER_SAMPLING_LIST_GRID_CONTAINER = "riMasterRelationSamplingListGridContainer";
+        this.RI_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME = "riMasterRelationSamplingListGeneraicName";
+        this.SKIP_LOT_HISTORY_LIST_GRID_CONTAINER = "skipLotHistoryListGridContainer";
+        this.SKIP_LOT_HISTORY_LIST_GENERIC_NAME = "skipLotHistoryListGenericName";
+        this.FIRST_RECEIPT_HISTORY_LIST_GRID_CONTAINER = "firstReceiptHistoryListContainer";
+        this.FIRST_RECEIPT_HISTORY_LIST_GENERIC_NAME = "firstReceiptHistoryListGenericName";
         
         // RI Maintenance
         this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";

@@ -1,4 +1,4 @@
-// LINT_TAG 4AC1B51DB2FE2DB69894537B019E0D4C1C4D3C9144EDEDC2B04B937C255EBE3A
+// LINT_TAG CD2D23D5C2694EB20A86C8B976059D254242AC4372CAD3457E3658DB38F63F0E
 'use strict';
 import template from './customerTypeQuery.html!text';
 import controller from './customerTypeQuery.controller';

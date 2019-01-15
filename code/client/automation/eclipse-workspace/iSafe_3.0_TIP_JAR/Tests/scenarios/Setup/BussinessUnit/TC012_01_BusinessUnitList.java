@@ -1,6 +1,5 @@
 package scenarios.Setup.BussinessUnit;
 
-import com.gargoylesoftware.htmlunit.javascript.host.Set;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
@@ -25,7 +24,7 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	}
 
 
-	public void BusinessUnitListTab()
+	public void businessUnitListTab()
 	{		
 	obj.driver = driver;
 	accessControl = new AccessControl(obj);
@@ -37,18 +36,95 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	String masterBusinessUnit = retrieve("MasterBusinessUnit");
 	String childBussinessUnit = retrieve("ChildBussinessUnit");
 	String bussinessUnitType = retrieve("BussinessUnitType");
+	//String newBusinessUnit = retrieve("NewBusinessUnit");
 	clickOnSideTab("Access Control");
-	clickOnTab("Login ID");	
+	clickOnAccessControlTab("Login ID");	
 	accessControl.enterQueryDetails(loginIdFieldName, loginId);
 	clickOnButton("Ok");
 	clickOnSideTab("Access Control");
-	administration.clickOnTab("Business Unit");
+	clickOnAccessControlTab("Business Unit");
 
+	//WR-V-35484-0460.01
+	clickOnAccessControlTab("Menu Item Access");
+	accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+	accessControl.selectDropdownMenuItemAccessValue("AC");
+	clickOnTab("Menu Item Access");
+	administration.clickonMenuItemAccessDropdownIcon("Access Type","Business Unit","tab_identification","Form");
+	administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
+	administration.scrollUpMenuItemAccess();
+	administration.clickOnTabs("Menu Item Access");
+	clickOnConfigurationButton("Save","tab_identification");
+	logout();
+	login();
+	clickOnSideTab("Access Control");
+	administration.verifyACTabMayNotPresent("Security Group");
+	
+	
+	//WR-V-35484-0460.02
+	clickOnAccessControlTab("Menu Item Access");
+	accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+	accessControl.selectDropdownMenuItemAccessValue("AC");
+	clickOnTab("Menu Item Access");
+	administration.clickonMenuItemAccessDropdownIcon("Access Type","Business Unit","tab_identification","Form");
+	administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
+	administration.scrollUpMenuItemAccess();
+	administration.clickOnTabs("Menu Item Access");
+	clickOnConfigurationButton("Save","tab_identification");
+	logout();
+	login();
+	clickOnSideTab("Access Control");
+	administration.verifyACTabMayPresent("Security Group");
+
+	//WR-V-35484-0460.03
+	clickOnAccessControlTab("Menu Item Access");
+	accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+	accessControl.selectDropdownMenuItemAccessValue("AC");
+	clickOnTab("Menu Item Access");
+	administration.clickonMenuItemAccessDropdownIcon("Access Type","Business Unit","tab_identification","Form");
+	administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
+	administration.scrollUpMenuItemAccess();
+	administration.clickOnTabs("Menu Item Access");
+	clickOnConfigurationButton("Save","tab_identification");
+	logout();
+	login();
+	clickOnSideTab("Access Control");
+	administration.verifyACTabMayPresent("Security Group");
+	clickOnAccessControlTab("Business Unit");
+	
+	//TODO 04 , No id: 03,04
+	
+/*	//WR-V-35484-0460.04
+	accessControl.clickonConfigurationButton("pageContent", "New");
+	administration.enterDatainInputBox("Business Unit",newBusinessUnit);	
+	accessControl.clickonConfigurationButton("pageContent", "Save");
+	administration.verifyqueryMayAlreadyExist("Ok", "Active security group already exist.", "pageContent", "Cancel",newSecurityGroup,"Security Group","QUERY");
+	administration.clickOnTabs("List");
+	administration.verifyuserMayCreateRecord("acSecurityGroupGridContainer", newSecurityGroup);
+	
+	//No requirement id:1
+	administration.clickOnExistingRow("Security Group", newSecurityGroup, "acSecurityGroupGridContainer");
+	accessControl.clickonConfigurationButton("pageContent", "Delete");
+	administration.clickonPopupButton("Are you sure you wish to delete the selected record?", "Yes");
+	administration.clickOnTabs("QUERY");
+	administration.enterDatainInputBox("Security Group",newSecurityGroup);
+	administration.clickOnActiveCheckbox("Active");
+	clickOnButton("Ok");
+	administration.verifyListRecords("InActive","acSecurityGroupGridContainer");
+
+	//No requirement id:2
+	administration.clickOnExistingRow("Security Group", newSecurityGroup, "acSecurityGroupGridContainer");
+	clickOnButton("Reactivate");
+	administration.clickOnTabs("QUERY");
+	administration.enterDatainInputBox("Security Group",newSecurityGroup);
+	administration.clickOnActiveCheckboxtoActive("Active");
+	clickOnButton("Ok");
+	administration.verifyListRecords("Active","acSecurityGroupGridContainer");*/
+	
 	//WR-V-35484-0460.05
-	//administration.verifyTabMayPresent("Business Unit List");
+	administration.verifyTabMayPresent("Business Unit List");
 
 	//WR-V-35484-0460.06
-	/*administration.verifyGridMayPresent("businessUnitSetupListGridContainer");
+	administration.verifyGridMayPresent("businessUnitSetupListGridContainer");
 
 	setup.enteredAddBusinessUnit("Business Unit", "vm.addBusinessUnit.businessUnit",masterBusinessUnit,"MASTER");
 	administration.clickOnOkButton("Ok","buCreateModal");
@@ -56,7 +132,7 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 
 	administration.clickOnTabs("Activation");
 	setup.enterDatainDescription("Description", "vm.domain.currentBuRecord.businessUnitDesc", Description);		
-	accessControl.clickonConfigurationButton("pageContent", "Save");
+	clickOnConfigurationButton("Save","pageContent");
 	administration.clickOnTabs("Business Unit List");
 
 	//WR-V-35484-0460.07
@@ -77,9 +153,9 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	setup.verifyElipseData(loginId, "Revised By","OK");
 
 	//WR-V-35484-0460.13
-	accessControl.clickonConfigurationButton("pageContent", "New");
+	clickOnConfigurationButton("New","pageContent");
 	setup.verifyTextboxCharacterMaxLength("Business Unit", "vm.addBusinessUnit.businessUnit");
-	accessControl.clickonConfigurationButton("buCreateModal", "Ok");
+	clickOnConfigurationButton("Ok","buCreateModal");
 
 
 
@@ -124,32 +200,28 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 
 	//WR-V-35484-0460.24
 	setup.clickonLeftMostSideButton("Business Unit", masterBusinessUnit);
-	setup.verifyChildBusinessUnitNotDisplayed("Business Unit",masterBusinessUnit,"collapsed");*/
+	setup.verifyChildBusinessUnitNotDisplayed("Business Unit",masterBusinessUnit,"collapsed");
 	
-	//No requirement id:1
-	//No requirement id:2
-	clickOnSideTab("Access Control");
-	administration.verifyACTabMayPresent("Business Unit");
-	administration.clickOnTab("Business Unit");
+
 	
 	//No requirement id:3
-	accessControl.clickonConfigurationButton("pageContent", "New");
+	clickOnConfigurationButton("New","pageContent");
 	setup.enteredAddBusinessUnit("Business Unit", "vm.addBusinessUnit.businessUnit",masterBusinessUnit,"MASTER");
 	administration.clickOnOkButton("Ok","buCreateModal");
 	//administration.clickOnTabs("Business Unit List");
 	setup.clickOnExistingColumn("Business Unit",masterBusinessUnit);
 	
 	administration.clickOnTabs("Activation");
-	accessControl.clickonConfigurationButton("pageContent", "Delete");
+	clickOnConfigurationButton("Delete","pageContent");
 	administration.clickonDeletePopupButton("Delete the Business Unit?","Yes");
 	
 	//No requirement id:4
-	accessControl.clickonConfigurationButton("pageContent", "New");
+	clickOnConfigurationButton("New","pageContent");
 	setup.verifyTextboxCharacterMaxLength("Business Unit", "vm.addBusinessUnit.businessUnit");
 	//No requirement id:5
 	setup.verifyDropdownMayDisplayed("Business Unit Type");
 	
-	accessControl.clickonConfigurationButton("buCreateModal", "Ok");
+	clickOnConfigurationButton("Ok","buCreateModal");
 	//No requirement id:6
 	setup.validateDropDownOptions("Business Unit Type",bussinessUnitType);
 	//No requirement id:7

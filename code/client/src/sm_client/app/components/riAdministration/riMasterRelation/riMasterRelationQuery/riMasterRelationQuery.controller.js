@@ -1,4 +1,4 @@
-// LINT_TAG 879FAF0F9E7C88078AA98B7F65FC45DF07C72155C2210974FB356377BCBCA2DC
+// LINT_TAG 9ED99A5ED3C17D333AB2387C86CD3BE326CF015464508D9A132044B142CF88C2
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -42,22 +42,20 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
             this.vari = this.dataService.returnLanguage();
         }, this);
 
-        this.initializeVariables();
+        if (!this.$state.previousState.name.includes('rimasterrelation')) {
+            this.initializeVariables();
+        }
+
         this.domain.setCurrentGridResults(this.domain.currentGridResults);
 
     }
 
     initializeVariables(){
-        // this.operationMethodList ={
-        //     "": this.vari[0].BLANK,
-        //     "I": this.vari[0].IN_PROCESS_INSPECTION,
-        //     "S": this.vari[0].SIMPLE_TEST_INSPECTION,
-        //     "N": this.vari[0].NORMAL_MANUFACTURING,
-        // };
+
         this.directionArray =['','T','R'];
         this.sourceArray =['','I','N','R','U'];
+        this.domain.queryObject.rstatus = "T";
         // this.activeDeactive = true;
-
         this.domain.queryObject.partNumber = "";
         this.domain.queryObject.partRev ="";
         this.domain.queryObject.supplier = "";
@@ -67,7 +65,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
         this.domain.queryObject.partFamily = "";
         this.domain.queryObject.dateOfFirstReceipt = null;
         this.domain.queryObject.partCriticalityCode = "";
-        this.domain.queryObject.recordUsedInFirstRcptChk = null;
+        this.domain.queryObject.recordUsedInFirstRcptChk = undefined;
 
         this.domain.queryObject.lotsSkipped = null;
         this.domain.queryObject.qualificationLots = null;
@@ -77,26 +75,27 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
         this.domain.queryObject.reasonChangedSkipLot = "";
         this.domain.queryObject.dateLastInspected = null;
         this.domain.queryObject.dateLastSkipped = null;
-        this.domain.queryObject.recordUsedInSkipLotChk = null;
+        this.domain.queryObject.recordUsedInSkipLotChk = undefined;
 
         this.domain.queryObject.currentLevel = "";
         this.domain.queryObject.previousLevel = "";
         this.domain.queryObject.changeDirection = "";
         this.domain.queryObject.revisedBy = "";
         this.domain.queryObject.changeSource = "";
-        this.domain.queryObject.reasonChanged = "";
+        this.domain.queryObject.reasonChangedSampling = "";
         this.domain.queryObject.currentLevelRevision = "";
         this.domain.queryObject.dateRevised = null;
-        this.domain.queryObject.disContSampl = null;
-        this.domain.queryObject.recordUsedInSampling = null;
+        this.domain.queryObject.disContSampl = undefined;
+        this.domain.queryObject.recordUsedInSampling = undefined;
 
-        this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
-        this.domain.saveDataDisable = true;
+        // this.domain.deleteDisable = true;
+        // this.domain.createNewDisable = true;
+        // this.domain.saveDataDisable = true;
     }
 
     performQuery(){
         let params ={
+            businessUnit: this.userData.businessUnit,
             partNumber: this.domain.queryObject.partNumber,
             partRevision: this.domain.queryObject.partRevision,
             supplier: this.domain.queryObject.supplier,
@@ -125,24 +124,26 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
             recordUsedInSampling :  this.domain.queryObject.recordUsedInSampling? (this.domain.queryObject.recordUsedInSampling == true ? "T" : "F") : null,
             recordUsedInFirstRcptChk :  this.domain.queryObject.recordUsedInFirstRcptChk? (this.domain.queryObject.recordUsedInFirstRcptChk == true ? "T" : "F") : null,
             recordUsedInSkipLotChk :  this.domain.queryObject.recordUsedInSkipLotChk? (this.domain.queryObject.recordUsedInSkipLotChk == true ? "T" : "F") : null,
+            rStatus : this.domain.queryObject.rstatus == "T"? "A": "I"
         }
-        this.riMasterRelationQueryService.getRiMasterRelationList(params).then(data =>{
+        this.riMasterRelationQueryService.getRiMasterRelationQueryResult(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message;
-                angular.element("#specCriteriaQueryWarningModal").modal("show")
+                angular.element("#riMasterRelationQueryWarningModal").modal("show")
             }
             else{
                 this.domain.clear();
-                this.domain.currentGridResults = data.riMasterRelationList;
+                this.domain.headerFlagsReset();
+                this.domain.riMasterRelGridData = data.riMasterRelationList;
                 this.domain.newQueryExecuted = true
                 this.domain.modifiedCritRecord = null;
                 // this.domain.clear();
-                // this.$state.go( 'app.rimasterrelation.rimasterrelationlist' );
+                this.$state.go( 'app.rimasterrelation.rimasterrelationlist' );
             }
         })
     }
 
-    clear(){
+    clearScreen(){
         this.initializeVariables();
     }
 

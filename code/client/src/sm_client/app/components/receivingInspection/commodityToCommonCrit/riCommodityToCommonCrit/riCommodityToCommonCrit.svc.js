@@ -1,4 +1,4 @@
-// LINT_TAG 8E6FCD9D19A8AE4E910B585D31A9E428F8F96D881C41E16505CA4596153494C8
+// LINT_TAG FE36F9E345B60DF927C827E08FD196E8F0E9D51CD5D88963532FFB215052A78C
 'use strict';
 import $log from 'hlog';
 
@@ -39,14 +39,14 @@ class RiCommodityToCommonCritService
             },
             {
                 alignment: 'center',
-                dataField: 'dateModified',
+                dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
                 dataType: 'date',
                 format: 'M/d/yyyy'
             },
             {
                 alignment: 'center',
-                dataField: 'whoModified',
+                dataField: 'revisedBy',
                 caption: lang.REVISED_BY
             }
         ];

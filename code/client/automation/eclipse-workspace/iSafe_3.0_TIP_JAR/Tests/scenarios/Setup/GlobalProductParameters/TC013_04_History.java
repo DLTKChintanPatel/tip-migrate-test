@@ -1,7 +1,5 @@
 package scenarios.Setup.GlobalProductParameters;
 
-import com.gargoylesoftware.htmlunit.javascript.host.Set;
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -25,7 +23,7 @@ public class TC013_04_History extends ApplicationKeywords{
 	}
 
 
-	public void History()
+	public void history()
 	{		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
@@ -36,11 +34,11 @@ public class TC013_04_History extends ApplicationKeywords{
 		String addressLine1 = retrieve("AddressLine1");
 		String numberDays = retrieve("NumberDays");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Global Product Parameters");
+		clickOnAccessControlTab("Global Product Parameters");
 
 		//WR-V-35484-0560.01
 		administration.verifyCheckboxHeaderLabel("Revision");
@@ -62,17 +60,17 @@ public class TC013_04_History extends ApplicationKeywords{
 			setup.enterTextInGlobalProductParametersField("Organization Name", organizationName);
 			setup.globalProductParametersButtonIsEnabled("Save");
 			setup.globalProductParametersButtonIsEnabled("Cancel");
-			setup.clickonConfigurationButton("Cancel");
+			clickOnConfigurationButton("Cancel","pageContent");
 			administration.clickOnTabs("Company Setup");
 			setup.enterTextInGlobalProductParametersField("Address Line 1", addressLine1);
 			setup.globalProductParametersButtonIsEnabled("Save");
 			setup.globalProductParametersButtonIsEnabled("Cancel");
-			setup.clickonConfigurationButton("Cancel");
+			clickOnConfigurationButton("Cancel","pageContent");
 			administration.clickOnTabs("Password Requirements");
 			setup.enterTextInGlobalProductParametersField("Force Password Change Every (days)", numberDays);
 			setup.globalProductParametersButtonIsEnabled("Save");
 			setup.globalProductParametersButtonIsEnabled("Cancel");
-			setup.clickonConfigurationButton("Cancel");
+			clickOnConfigurationButton("Cancel","pageContent");
 		//-----------------------------------------------------------------------------------------------------
 		
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {

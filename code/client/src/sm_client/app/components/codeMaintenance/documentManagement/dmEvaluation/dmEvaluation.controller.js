@@ -1,3 +1,4 @@
+// LINT_TAG 7E7570D0E50A7E0BE560EE5DC095AB03506DF305AE77866D1AB40158A61F5F5E
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';

@@ -21,7 +21,7 @@ public class TC016_01_General extends ApplicationKeywords{
 	}
 
 
-	public void SubscriptionIdentifier_General()
+	public void subscriptionIdentifier_General()
 	{
 		obj.driver = driver;
 
@@ -35,13 +35,13 @@ public class TC016_01_General extends ApplicationKeywords{
 		String mbu = retrieve("MasterBusinessUnit");
 		String cbu = retrieve("ChildBusinessUnit");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Subscription Identifier");
+		clickOnAccessControlTab("Subscription Identifier");
 		
 		//WR-35484-MK0040.08
-		administration.verifyQueryTabByDefault("Query", "Subscription Identifier");
+		administration.verifyQueryTabByDefault("QUERY", "Subscription Identifier");
 
 		//WR-35484-MK0040.07
-		administration.verifyTabMayPresent("Query");
+		administration.verifyTabMayPresent("QUERY");
 		administration.validateInputFieldDisplayed("Subscription Identifier");
 		administration.validateInputFieldDisplayed("Description");
 		administration.verifyButtonisDisplayed("OK");
@@ -60,7 +60,7 @@ public class TC016_01_General extends ApplicationKeywords{
 		clickOnButton("Reactivate"); //TODO: find out name of button; don't see it anywhere presently
 		
 		//Go back to query tab and reset check box to active for future test steps:
-		administration.clickOnTabs("Query");
+		administration.clickOnTabs("QUERY");
 		administration.clickOnDivCheckbox("Active");
 		administration.verifyDivCheckboxState("Active","true");
 		
@@ -123,15 +123,15 @@ public class TC016_01_General extends ApplicationKeywords{
 		administration.verifyInputFieldEnabled("Description");
 
 		//WR-35484-MK0040.01
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Subscription Identifier","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
@@ -139,35 +139,35 @@ public class TC016_01_General extends ApplicationKeywords{
 		
 		
 		//WR-35484-MK0040.02
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Subscription Identifier","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Subscription Identifier");
 
 		//WR-35484-MK0040.03
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Subscription Identifier","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Subscription Identifier");
-		administration.clickOnTab("Subscription Identifier");
+		clickOnAccessControlTab("Subscription Identifier");
 		
 		//TODO: WR-35484-MK0040.11 - Must be logged in to MBU for this one
 		//TODO: WR-35484-MK0040.12 - Must be logged in to MBU for this one

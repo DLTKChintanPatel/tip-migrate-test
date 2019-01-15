@@ -5,6 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
+import pages.Setup;
 
 public class TC001_02_LoginsTab extends ApplicationKeywords{
 
@@ -12,6 +13,7 @@ public class TC001_02_LoginsTab extends ApplicationKeywords{
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Administration administration;
+	Setup setup;
 
 	public TC001_02_LoginsTab(BaseClass obj) 
 	{
@@ -20,7 +22,7 @@ public class TC001_02_LoginsTab extends ApplicationKeywords{
 	}
 
 
-	public void ApprovalGroup_AM()
+	public void logins()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
@@ -42,9 +44,10 @@ public class TC001_02_LoginsTab extends ApplicationKeywords{
 		String dateLastLoggedIn = retrieve("DateLastLoggedIn");
 		String password1 = retrieve("Password1");
 		String password2 = retrieve("Password2");
+		String countryCode = retrieve("CountryCode");
 		String incorrectPassword = retrieve("IncorrectPassword");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		administration.clickOnExistingRow("Login ID", loginId, loginListResultsGridId);
@@ -145,7 +148,15 @@ public class TC001_02_LoginsTab extends ApplicationKeywords{
 		//WR-V-35484-0004.32
 		administration.validateDivCheckboxDisplayed("Force Change Next Login");
 		administration.verifyDivCheckboxState("Force Change Next Login", "false");
-
+		//WR-V-35484-0004.33  
+		administration.enterDatainInputBox("Enter Your Password", password2);
+		administration.verifyTextValue(password2);
+		//WR-V-35484-0004.34
+		administration.enterDatainInputBox("New Password", password1);
+		administration.verifyTextValue(password1);
+		//WR-V-35484-0004.35
+		administration.enterDatainInputBox("Re-enter Password", password1);
+		administration.verifyTextValue(password1);
 		//TODO: WR-V-35484-0004.33 - Not sure how to test this one	
 		//TODO: WR-V-35484-0004.34 - Not sure how to test this one
 		//TODO: WR-V-35484-0004.35 - Not sure how to test this one
@@ -173,7 +184,28 @@ public class TC001_02_LoginsTab extends ApplicationKeywords{
 		administration.clickOnDivCheckbox("Force Change Next Login");
 		administration.verifyDivCheckboxState("Force Change Next Login", "true");
 		clickOnButton("Cancel");
-
+		//WR-V-35484-0004.39
+		clickOnButton("Ok");
+		logout();
+		login_logout.Login("UserName", "Password");
+		//WR-V-35484-0004.40
+		administration.verifyModelBox("Password Change Required");
+		//WR-V-35484-0004.45
+		administration.enterDatainInputBox("Old Password", incorrectPassword);
+		administration.enterDatainInputBox("New Password", password1);
+		administration.enterDatainInputBox("Confirm Password", password1);
+		administration.clickonPopupButton("Invalid Login id or Password", "Ok");
+		//WR-V-35484-0004.46
+		administration.enterDatainInputBox("Old Password", password1);
+		administration.enterDatainInputBox("New Password", password2);
+		administration.enterDatainInputBox("Confirm Password", incorrectPassword);
+		administration.clickonPopupButton("The passwords do not match.", "OK");
+		//WR-V-35484-0004.47	
+		administration.enterDatainInputBox("Old Password", password1);
+		administration.enterDatainInputBox("New Password", password2);
+		administration.enterDatainInputBox("Confirm Password", incorrectPassword);
+		administration.clickonPopupButton("Password has been successfully changed.", "OK");
+		
 		//-----------------------------------------------------------------------------------------------
 		//NOTE: The following group of requirements should all be run in order and require the user
 		//to login with an ID that will be forced to change its password on next login:
@@ -189,6 +221,15 @@ public class TC001_02_LoginsTab extends ApplicationKeywords{
 		//TODO: WR-V-35484-0004.47
 		//TODO: WR-V-35484-0004.48
 		//-----------------------------------------------------------------------------------------------
+		//WR-V-35484-0004.41
+		administration.validateInputFieldContains("Username", loginId);
+		//WR-V-35484-0004.42
+		administration.validateInputFieldContains("Old Password",password1);
+		//WR-V-35484-0004.43
+		administration.validateInputFieldContains("New Password",password2);
+		//WR-V-35484-0004.44
+		administration.validateInputFieldContains("Confirm Password",password2);
+		//WR-V-35484-0004.45
 		
 		//WR-V-35484-0004.49
 		administration.validateLabelDisplayed("Item Master");
@@ -239,11 +280,19 @@ public class TC001_02_LoginsTab extends ApplicationKeywords{
 
 		//WR-V-35484-0004.71
 		administration.verifyButtonisDisplayed("Remove Image");
+		//WR-V-35484-0004.73
+		administration.enterDatainInputBox("Mobile Phone Number", mobilePhoneNumber);
+		administration.verifyHeaderButtoninEditMode("Save");
+		administration.verifyHeaderButtoninEditMode("Cancel");
 		
 		//WR-V-35484-0004.74
 		//TODO: Create method to verify a button/field is "inside" a specific grouping like the "Revision" label below
 		administration.validateLabelDisplayed("Revision");
 		administration.verifyButtonisDisplayed("Audit Trail");
+		//WR-V-35484-0004.75
+		setup.verifyInputFieldisReadonly("Date Revised", "vm.domain.currentSelectedLoginIdDetail.dateModifiedText");
+		setup.verifyInputFieldisReadonly("Revised By", "vm.domain.currentSelectedLoginIdDetail.whoModified");
+		
 		
 		//WR-V-35484-0004.76
 		//TODO: Note - Must ensure that one of the steps somewhere above makes a change to the login ID and saves so this test will be accurate!
@@ -259,12 +308,24 @@ public class TC001_02_LoginsTab extends ApplicationKeywords{
 		administration.verifyColumnHeader("Country Code", countryCodeGridId);
 		//WR-V-35484-0004.82
 		administration.verifyColumnHeader("Country Name", countryCodeGridId);
-
-		//TODO: WR-V-35484-0004.83
-		//TODO: WR-V-35484-0004.84
-		//TODO: WR-V-35484-0004.86
-		//TODO: WR-V-35484-0004.87
-
+		testStepInfo("WR-V-35484-0004.83");
+		administration.clickOnButtonInCountryCodeGroup("Country Code","New");
+		testStepInfo("WR-V-35484-0004.84");
+		clickOnButton("QUERY");
+		accessControl.clickOnOkButtonForFindProject("countryCodeQuery","Ok");
+		testStepInfo("WR-V-35484-0004.85");
+		clickOnConfigurationButton("Save","pageContent");
+		administration.verifyTableContains("Country Code", countryCode, countryCodeGridId);
+		testStepInfo("WR-V-35484-0004.86");
+		administration.clickOnButtonInCountryCodeGroup("Country Code","Delete");
+		administration.verifyTableDoesNotContain("Country Code", countryCode, countryCodeGridId);
+		testStepInfo("WR-V-35484-0004.87");
+		administration.verifyAuditButtonInCountryCodeGroup("Audit");
+		testStepInfo("WR-V-35484-0004.13");
+		administration.getReadOnlyText("vm.domain.currentSelectedLoginIdDetail.lastLoggedInDateText");
+		testStepInfo("WR-V-35484-0004.63");
+		administration.verifyGroupOfElementsDisplayedInBorder();
+		
 		
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;

@@ -18,7 +18,7 @@ public class TC007_01 extends ApplicationKeywords{
 	}
 	
 	
-	public void ExportLicenseListTab()
+	public void exportLicenseList()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
@@ -26,15 +26,20 @@ public class TC007_01 extends ApplicationKeywords{
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
-		
-		
-		clickOnTab("Export License List");	
+		clickOnTab("Export License List");
+		//WR-V-35484-0009.01
+		testStepInfo("WR-V-35484-0009.01");
+		waitTime(4);
 		accessControl.verifyGridConfigurationFieldLabelsExportLicenseList("Export License");
+		//WR-V-35484-0009.02
+		testStepInfo("WR-V-35484-0009.02");
 		accessControl.verifyGridConfigurationFieldLabelsExportLicenseList("Description");
+		//WR-V-35484-0009.03
+		testStepInfo("WR-V-35484-0009.03");
 		accessControl.verifyGridConfigurationFieldLabelsExportLicenseList("Business Unit");
 
 

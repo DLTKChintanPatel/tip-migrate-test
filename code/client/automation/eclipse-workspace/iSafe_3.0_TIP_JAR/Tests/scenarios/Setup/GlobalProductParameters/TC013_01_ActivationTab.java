@@ -1,7 +1,5 @@
 package scenarios.Setup.GlobalProductParameters;
 
-import com.gargoylesoftware.htmlunit.javascript.host.Set;
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -25,7 +23,7 @@ public class TC013_01_ActivationTab extends ApplicationKeywords{
 	}
 
 
-	public void ActivationTab()
+	public void activationTab()
 	{		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
@@ -36,12 +34,12 @@ public class TC013_01_ActivationTab extends ApplicationKeywords{
 		String databaseVersion = retrieve("DatabaseVersion");
 		String tipqaDatabaseRevision = retrieve("TipQADatabaseRevision");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Global Product Parameters");
-		administration.clickOnTabs("Activation");
+		clickOnAccessControlTab("Global Product Parameters");
+		clickOnTab("Activation");
 
 		//WR-V-35484-0520.01
 		administration.verifyTabMayPresent("Activation");
