@@ -1966,7 +1966,7 @@ class AppController extends ComponentController {
                             {
                                 "isVisible": this.userCanViewPage('RIfrmRiMaster70'),
                                 "name": lang.RI_MASTER_RELATION,
-                                "url": "app.rimasterrelation",
+                                "url": "app.rimasterrelation.rimasterrelationquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
                             }
                         ]

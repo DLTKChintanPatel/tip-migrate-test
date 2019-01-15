@@ -39,10 +39,13 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         });
 
         $scope.$on('LANGUAGE_READY', function (event, arg) {
-            this.vari = this.dataService.returnLanguage();
+            self.vari = this.dataService.returnLanguage();
         }, this);
 
-        this.initializeVariables();
+        if (!this.$state.previousState.name.includes('specificcriteria')) {
+            this.initializeVariables();
+        }
+
         this.specificcriteriadomain.setCurrentGridResults(this.specificcriteriadomain.criteriaGridData);
 
     }

@@ -6,31 +6,49 @@ const SC = new WeakMap();
 class IpTypeParamsDomain {
     constructor () {
         SC.set( this, {} );
+
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        this.recordCreationInProcess = false;
+
         this.newQueryExecuted = false;
         this.saveDataDisable = true;
         this.dataChanged = false;
         // this.isDefaultListsLoaded = false;
         // this.isAqlListDataLoaded = false
         // this.showIpTypeHistory = false;
-
+        this.queryObject = {};
         this.mapSource = [];  
-        this.ipTypeParamsGridData = [];
+        this.riMasterRelGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentIpTypeParamsRecordIndex = 0;
+        this.currentRiMasterRelRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
+        this.riSetup = null;
+
+        this.partNumberDisabled = false;
+        this.supplierSiteCodeDisabled = false;
+        this.partFamilyDisabled = false;
+        this.manufacturerDisabled = false;
         // this.criteriaStatusList = [];
     }
 
     clear () {
         this.mapSource = [];  
-        this.ipTypeParamsGridData = []
+        this.riMasterRelGridData = []
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentIpTypeParamsRecordIndex = 0
+        this.currentRiMasterRelRecordIndex = 0
         this.currentRecordIndex = 0
         this.currentGridResults = []
+    }
+
+    headerFlagsReset(){
+        this.partNumberDisabled = false;
+        this.supplierSiteCodeDisabled = false;
+        this.partFamilyDisabled = false;
+        this.manufacturerDisabled = false;
     }
 
     getSelectedListRow(){

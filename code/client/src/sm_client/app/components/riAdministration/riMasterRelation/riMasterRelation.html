@@ -1,32 +1,93 @@
 
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-8 col-sm-12">
+        <div class="col-md-7 col-sm-12">
             <div class="row margin-btn-rows">
-                <div class="col-md-2 col-sm-6">
-                    <label style="float:right">{{ vm.vari[0].INSPECTION_TYPE}}</label>
-                </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.typeCode" class="form-control" ng-disabled="true">
+                    <label >{{ vm.vari[0].PART_NUMBER}}</label>
                 </div>
+                <div class="col-md-8 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.partNumber" class="form-control" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.partNumberDisabled">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.typeDesc"  ng-attr-title="{{vm.domain.selectedListRow.typeDesc}}" class="form-control" ng-disabled="true" >
+                    <label >{{ vm.vari[0].SUPPLIER}}</label>
                 </div>
-                
+                <div class="col-md-8 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.supplier" class="form-control" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.supplierSiteCodeDisabled" ng-blur="(vm.domain.selectedListRow && vm.domain.selectedListRow.riMasterPk == 0) && vm.validateSupplier()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-6">
+                    <label >{{ vm.vari[0].SITE_CODE}}</label>
+                </div>
+                <div class="col-md-8 col-sm-6" ng-hide="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.supplierSiteCodeDisabled">
+                    <select class="form-control" ng-model="vm.domain.selectedListRow.siteCode" >
+                        <option ng-repeat="select in vm.domain.siteCodeArray" value="{{select}}">{{select}}</option>
+                    </select> 
+                </div>
+                <div class="col-md-8 col-sm-6" ng-show="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0">
+                    <input type="text" ng-model="vm.domain.selectedListRow.siteCode" class="form-control" ng-disabled="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-6">
+                    <label >{{ vm.vari[0].PART_FAMILY}}</label>
+                </div>
+                <div class="col-md-8 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.partFamily" class="form-control" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.partFamilyDisabled">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-6">
+                    <label >{{ vm.vari[0].PART_CRITICALITY_CODE}}</label>
+                </div>
+                <div class="col-md-8 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.partCriticalityCode" class="form-control" ng-disabled="true">
+                </div>
             </div>
         </div>
-        <div class=" col-md-4  col-sm-12">
-            <div id="navBar">
-                    <!-- ||  vm.domain.selectedListRow.rstatus == 'I' || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.typeRev > 0) || vm.domain.selectedListRow.businessUnit != vm.userData.businessUnit -->
-                <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType != 'E' " ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="vm.domain.deleteDisable || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-click="vm.saveDataToDb()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+        <div class=" col-md-5  col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-12 col-sm-12">
+                            <!-- ||  vm.domain.selectedListRow.rstatus == 'I' || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.typeRev > 0) || vm.domain.selectedListRow.businessUnit != vm.userData.businessUnit -->
+                    <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="vm.domain.deleteDisable || vm.domain.accessType !='E' ||vm.domain.selectedListRow.rstatus == 'I' || !vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" ng-click="vm.saveDataToDb()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                    <button class="btn btn-md" title="Reactivate" ng-click="vm.saveDataToDb(false, true)" ng-hide="vm.domain.selectedListRow.rstatus != 'I' || vm.domain.accessType !='E' " >{{vm.vari[0].REACTIVATE}}</button>                      
+                </div>
             </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].MANUFACTURER}}</label>
+                </div>
+                <div class="col-md-8 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.manufacturer" class="form-control" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.manufacturerDisabled">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].PART_REVISION}}</label>
+                </div>
+                <div class="col-md-8 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.partRevision" class="form-control" ng-disabled="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].BUSINESS_UNIT}}</label>
+                </div>
+                <div class="col-md-8 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" ng-disabled="true">
+                </div>
+            </div>
+            
         </div>
     </div>
 </div>
@@ -34,65 +95,35 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="riMasterQuery" role="presentation" ui-sref-active="active" style="max-width:10em">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamslist" aria-controls="tab_disposition"
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.rimasterrelation.rimasterrelationquery" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].QUERY}}
             </a>
         </li>
-        <!-- <li id="ipTypeActivation" role="presentation" ui-sref-active="active" style="max-width:10em">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].ACTIVATION}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsactivation" aria-controls="tab_disposition"
+        <li id="riMasterList" role="presentation" ui-sref-active="active" style="max-width:10em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.rimasterrelation.rimasterrelationlist" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].ACTIVATION}}
+                {{vm.vari[0].LIST}}
             </a>
         </li>
-         <li id="ipTypeIntegration" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsintegration" aria-controls="tab_disposition"
+        <li id="riMasterSkipLot" role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SKIP_LOT}}" class="inner_tab wrap-lablel" ui-sref="app.rimasterrelation.rimasterrelationskiplot" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].INTEGRATION}}
+                {{vm.vari[0].SKIP_LOT}}
             </a>
         </li>
-       <li id="ipTypeCodeUsage" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_4" ng-attr-title="{{vm.vari[0].CODE_USAGE}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamscodeusage" aria-controls="tab_disposition"
+       <li id="riMasterFirstReceipt" role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_4" ng-attr-title="{{vm.vari[0].FIRST_RECEIPT}}" class="inner_tab wrap-lablel" ui-sref="app.rimasterrelation.rimasterrelationfirstreceipt" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].CODE_USAGE}}
+                {{vm.vari[0].FIRST_RECEIPT}}
             </a>
         </li>
         <li id="ipTypeValidation" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_5" ng-attr-title="{{vm.vari[0].VALIDATION}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsvalidation" aria-controls="tab_disposition"
+            <a id="tab_5" ng-attr-title="{{vm.vari[0].SAMPLING}}" class="inner_tab wrap-lablel" ui-sref="app.rimasterrelation.rimasterrelationsampling" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].VALIDATION}}
+                {{vm.vari[0].SAMPLING}}
             </a>
         </li>
-        <li id="ipTypeCriteria" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_6" ng-attr-title="{{vm.vari[0].CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamscriteria" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].CRITERIA}}
-            </a>
-        </li>
-         <li id="ipTypeDefault" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_7" ng-attr-title="{{vm.vari[0].DEFAULT}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsdefault" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].DEFAULT}}
-            </a>
-        </li>
-       <li id="ipTypeComments" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_8" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamscomments" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].COMMENTS}}
-            </a>
-        </li>
-        <li id="ipTypeReportSetup" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_9" ng-attr-title="{{vm.vari[0].REPORT_SETUP}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsreportsetup" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].REPORT_SETUP}}
-            </a>
-        </li>
-        <li id="ipTypeUiConfig" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_10" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].UI_CONFIG}}
-            </a>
-        </li> -->
     </ul>
     <ui-view></ui-view>
 </div>
@@ -100,7 +131,7 @@
 
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="ipTypeParamsParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="riMasterRelationParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -114,7 +145,7 @@
 </div>
 
 <!-- Yes/No Modal -->
-<div class="modal2 fade" id="ipTypeParamsYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="riMasterRelationYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

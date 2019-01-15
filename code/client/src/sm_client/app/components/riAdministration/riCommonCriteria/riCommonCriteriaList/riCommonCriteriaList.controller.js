@@ -189,7 +189,7 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riCommonCriteriaListGridContainer, self.riCommonCriteriaListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riCommonCriteriaList );
         };
         return gridConfig;
     }

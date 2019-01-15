@@ -39,10 +39,13 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
         });
 
         $scope.$on('LANGUAGE_READY', function (event, arg) {
-            this.vari = this.dataService.returnLanguage();
+            self.vari = this.dataService.returnLanguage();
         }, this);
 
-        this.initializeVariables();
+        if (!this.$state.previousState.name.includes('ricommoncriteria')) {
+            this.initializeVariables();
+        }
+
         this.domain.setCurrentGridResults(this.domain.criteriaGridData);
 
     }

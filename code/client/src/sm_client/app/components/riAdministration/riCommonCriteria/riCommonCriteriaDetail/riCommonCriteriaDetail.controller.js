@@ -216,67 +216,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    // convertStringToBoolean ( property ) {
-    //     return property == "T" ? true : false;
-    // }
-
-    // enableDisableFrequencyFields () {
-    //     if ( this.domain.selectedListRow.periodType == "N" ) {
-    //         this.dateExpiresDisable = true;
-    //         this.quantityDisable = true;
-    //         this.quantityTypeDisable = true;
-    //         this.frequencyDisable = true;
-    //         this.frequencyTypeDisable = true;
-    //         if ( !this.dataLoading ) {
-    //             this.domain.selectedListRow.dateExpires = null;
-    //             this.domain.selectedListRow.quantity = null;
-    //             this.domain.selectedListRow.quantityType = "";
-    //             this.domain.selectedListRow.frequency = null;
-    //             this.domain.selectedListRow.frequencyType = "";
-    //         }
-    //     } else if ( this.domain.selectedListRow.periodType == "S" ) {
-    //         this.dateExpiresDisable = true;
-    //         this.quantityDisable = true;
-    //         this.quantityTypeDisable = true;
-    //         this.frequencyDisable = false;
-    //         this.frequencyTypeDisable = false;
-    //         if ( !this.dataLoading ) {
-    //             this.domain.selectedListRow.dateExpires = null;
-    //             this.domain.selectedListRow.quantity = 0;
-    //             this.domain.selectedListRow.quantityType = "";
-    //             this.domain.selectedListRow.frequency = null;
-    //             this.domain.selectedListRow.frequencyType = "";
-    //         }
-    //     } else if ( this.domain.selectedListRow.periodType == "Q" ) {
-    //         this.dateExpiresDisable = true;
-    //         this.quantityDisable = false;
-    //         this.quantityTypeDisable = false;
-    //         this.frequencyDisable = true;
-    //         this.frequencyTypeDisable = true;
-    //         if ( !this.dataLoading ) {
-    //             this.domain.selectedListRow.dateExpires = null;
-    //             this.domain.selectedListRow.quantity = 0;
-    //             this.domain.selectedListRow.quantityType = "";
-    //             this.domain.selectedListRow.frequency = null;
-    //             this.domain.selectedListRow.frequencyType = "";
-    //         }
-    //     } else if ( this.domain.selectedListRow.periodType == "E" ) {
-    //         this.dateExpiresDisable = false;
-    //         this.quantityDisable = false;
-    //         this.quantityTypeDisable = false;
-    //         this.frequencyDisable = true;
-    //         this.frequencyTypeDisable = true;
-    //         if ( !this.dataLoading ) {
-    //             this.domain.selectedListRow.dateExpires = null;
-    //             this.domain.selectedListRow.quantity = 0;
-    //             this.domain.selectedListRow.quantityType = "";
-    //             this.domain.selectedListRow.frequency = null;
-    //             this.domain.selectedListRow.frequencyType = "";
-    //         }
-    //     }
-    //     this.dataChanged();
-    // }
-
     enableDisableMeasurmentReq () {
         if ( this.domain.selectedListRow.measurementType == "A" ) {
             this.toleranceControlDisable = true;
@@ -292,26 +231,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
-
-    // changeMeasurementReq () {
-    //     if ( this.domain.selectedListRow.measurementReq == "T" ) {
-    //         this.toleranceControlDisable = false;
-    //         if ( !this.dataLoading ) {
-    //             this.domain.selectedListRow.minimumDecimalPrecision = null;
-    //             this.domain.selectedListRow.gdtPrimary = null;
-    //             this.domain.selectedListRow.units2 = null;
-    //         }
-    //     } else {
-    //         this.toleranceControlDisable = true;
-    //         if ( !this.dataLoading ) {
-    //             this.domain.selectedListRow.minimumDecimalPrecision = null;
-    //             this.domain.selectedListRow.gdtPrimary = null;
-    //             this.domain.selectedListRow.units2 = null;
-    //         }
-    //     }
-
-    //     this.dataChanged();
-    // }
 
     loadDescriptionListsData () {
         this.skillLevelElementArrayList = [];

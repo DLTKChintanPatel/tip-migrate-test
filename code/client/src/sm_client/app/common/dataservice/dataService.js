@@ -3618,6 +3618,10 @@ class DataService {
         return this.doPut('/getMemoHist', params);
     }
 
+    getAutoLevelsList() {
+        return this.doPut('/getAutoLevelsList');
+    }
+
     ipInsertCommonCriteria(params) {
         return this.doPut('/IPInspection/insertcommoncriteria', params);
     }
@@ -4542,6 +4546,38 @@ class DataService {
 
     saveUpdateDeleteRiCommonCriteriaRecord(params){
         return this.doPut("/ri/saveDeleteRiCommonCriteria", params);
+    }
+
+    getRiMasterRelationQueryResult(params){
+        return this.doPut("/ri/riMasterRelationQuery", params);
+    }
+
+    getRiSampleLevelListForRiMaster(params){
+        return this.doPut("/ri/getRiSampleLevelListForRiMaster", params);
+    }
+
+    getRiSampleLevelListForRiMaster(params){
+        return this.doPut("/ri/getRiSampleLevelListForRiMaster", params);
+    }
+
+    getRiFirstReceiptHistoryList(params){
+        return this.doPut("/ri/getRiFirstReceiptHistoryList", params);
+    }
+
+    getRiSkipLotHistoryList(params){
+        return this.doPut("/ri/getRiSkipLotHistoryList", params);
+    }
+
+    saveUpdateDeleteRiMasterRecord(params){
+        return this.doPut("/ri/saveUpdateDeleteRiMasterRecord", params);
+    }
+
+    riMasterMassUpdate(params){
+        return this.doPut("/ri/riMasterMassUpdate", params);
+    }
+
+    saveUpdateRiSampleLevelList(params){
+        return this.doPut("/ri/saveUpdateRiSampleLevelList", params);
     }
 
     getPartFamilies(params) {
