@@ -1,4 +1,4 @@
-// LINT_TAG A007129C677B89C4E9F84D4E5E0F3BEF1A78BD2720254D4A6507C68D73E917EC
+// LINT_TAG F15AAE2ECCE86BB157B7F4B093A11166B428EB80C976D6FE73D46F54628E650B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ public class QueryRequestDTO extends RequestDTO {
     private Boolean ignoreSupplierRestriction;
     private Boolean showLine;
     private Boolean showTrace;
+    private String radioChoice;
     private Boolean waitingInspection;
     private Boolean startedInspection;
     private Boolean completedInspection;
@@ -92,6 +93,14 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setShowTrace(Boolean showTrace) {
         this.showTrace = showTrace;
+    }
+
+    public String getRadioChoice() {
+        return radioChoice;
+    }
+
+    public void setRadioChoice(String radioChoice) {
+        this.radioChoice = radioChoice;
     }
 
     public Boolean getWaitingInspection() {

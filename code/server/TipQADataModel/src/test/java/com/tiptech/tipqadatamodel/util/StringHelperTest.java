@@ -1,3 +1,4 @@
+// LINT_TAG CFFF04B523145337ABA58D9EB07B72EC5075A6F75114FB2077ED37D24DF0E5C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,10 +10,13 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.After;
 import org.junit.AfterClass;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
+
 
 /**
  *
@@ -119,6 +123,41 @@ public class StringHelperTest {
         assertFalse( StringHelper.isUpperCase( b ) );
         assertTrue( StringHelper.isUpperCase( c ) );
                 
+    }
+    
+    @Test
+    public void testGetConcatenatedString() {
+        String a = "ABRPQZ98";
+        String b = "ALL GOOD BOYs.";
+        String c = "123456789F";
+        String delim = ":";
+        
+        List<String> list = new ArrayList<>();
+        list.add(a);
+        list.add(b);
+        list.add(c);
+        assertEquals("ABRPQZ98:ALL GOOD BOYs.:123456789F", StringHelper.getConcatenatedString(list, delim));
+        
+        list = new ArrayList<>();
+        list.add(a);
+        list.add(null);
+        list.add(c);
+        assertEquals("ABRPQZ98:123456789F", StringHelper.getConcatenatedString(list, delim));
+        
+        list = new ArrayList<>();
+        list.add(a);
+        list.add(b);
+        assertEquals("ABRPQZ98:ALL GOOD BOYs.", StringHelper.getConcatenatedString(list, delim));
+        
+        list = new ArrayList<>();
+        list.add(a);
+        list.add(null);
+        assertEquals("ABRPQZ98", StringHelper.getConcatenatedString(list, delim));
+        
+        list = new ArrayList<>();
+        list.add(null);
+        list.add(b);
+        assertEquals("ALL GOOD BOYs.", StringHelper.getConcatenatedString(list, delim));
     }
     
 }

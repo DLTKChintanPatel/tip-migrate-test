@@ -1,4 +1,4 @@
-// LINT_TAG DC0A9CCC6D02086563ABD5F0921899ED99B4DD4588AF114233B93149E661F745
+// LINT_TAG E0F7552B0367B37B6A0C32CE1D61D564F87F8DE8ACFF60203E2B5E0AC5D3CDC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,6 +127,22 @@ public final class StringHelper {
             resultString.append(string2);
         }
         return (resultString.toString().trim());
+    }
+    
+    public static String getConcatenatedString(List<String> list, String delim) {
+        StringBuilder sb = new StringBuilder(128);
+        if(list == null || list.isEmpty()) {
+            return "";
+        }
+        for(String item : list) {
+            if(StringUtils.isNotEmpty(item)) {
+                if(sb.length() > 0) {
+                    sb.append(delim);
+                }
+                sb.append(item);
+            }
+        }
+        return sb.toString();
     }
     
     // true if all alphabetic characters are upper case. 
