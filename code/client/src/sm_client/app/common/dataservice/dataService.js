@@ -1,4 +1,4 @@
-// LINT_TAG 503C3D23C541CCE73291E7E6DA01992C61EB6E1599C62948DB66C3EDC7F172C8
+// LINT_TAG 563BB50C52749AFF9A96AB3FB8092FFDF295728F42BE1FEAD9EF41FEB82DA331
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2090,8 +2090,8 @@ class DataService {
         return this.doPut('ch/createOrUpdate', params);
     }
 
-    saveChDiscrepancy(params) {
-        return this.doPut('ch/saveDiscrepancy', params);
+    saveChProductComplaint(params) {
+        return this.doPut('ch/saveProductComplaint', params);
     }
 
     getChSerialMaster(params) {
@@ -2112,6 +2112,22 @@ class DataService {
 
     getChTypeList(params) {
         return this.doPut('ch/getChTypes', params);
+    }
+
+    getAllocatedBasedOnLetterForProduct(params) {
+        return this.doPut('ch/getChSerialMasterFromChSerialProduct', params);
+    }
+
+    getAllocatedBasedOnLetterForEvaluation(params) {
+        return this.doPut('ch/getChSerialMasterFromChSerialEvaluation', params);
+    }
+
+    saveChSerialProductPerLetterPerTracebility(params) {
+        return this.doPut('ch/saveChSerialProduct', params);
+    }
+
+    deleteChSerialProduct(params) {
+        return this.doPut('ch/deleteChSerialProduct', params);
     }
 
     // processToNextNcStatus(params) {

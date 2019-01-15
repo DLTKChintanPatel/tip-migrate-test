@@ -1,4 +1,4 @@
-// LINT_TAG 21C1D421E40B2E656421E678E541EB47F40CAEAD0F625C7C94697E4E9CCD33AE
+// LINT_TAG 9760C902A3EABA13FC0994C143D836033F17F410FC009B2555D14AB01A8649F9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1804,7 +1804,7 @@ class ncDiscrepancyController extends NonconformanceController {
             return;
         }
         for ( let nclineD of this.ncData.nclinesD ) {
-            if ( ncLineItem.ncLetter === nclineD.ncLetter ) {
+            if ( this.ncLineItem.ncLetter === nclineD.ncLetter ) {
                 this.warningMessage = this.vari[0].NC_MATCHING_DISCREPANCY_LETTER;
                 angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                 return;
