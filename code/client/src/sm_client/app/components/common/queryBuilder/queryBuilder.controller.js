@@ -1,4 +1,4 @@
-// LINT_TAG 6EFC8000BB10B4C8FEED9D9D6D358B70D407B61ECE3DD43E0197572F94E72DA1
+// LINT_TAG 2AEBCEA822AC325F247F471D42EDDDE128621387E0CC99381BA757336E2E92D6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -553,7 +553,7 @@ class QueryBuilderController extends ComponentController {
             if ( this.qbContext.addCol.showTrace ) {
                 params.showTrace = this.qbContext.addCol.showTrace.val;
             }
-            if ( this.qbContext.addCol.radio.model ) {
+            if ( this.qbContext.addCol.radio && this.qbContext.addCol.radio.model ) {
                 params.radioChoice = this.qbContext.addCol.radio.model;
             }
         }
