@@ -1,4 +1,4 @@
-// LINT_TAG 3E00A9A4E0614FF849A9DF8F11D14639F456A9B5E6599C948A08A26EF0DE3E94
+// LINT_TAG 4E4D4A264D7DAA2D26C4D3BC97368F701DE5D6688A0674485B379692322CBAF7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2048,10 +2048,22 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.IPfrmIpCommCrit121 ? this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType : "N"
                                     },
                                     {
+                                        "isVisible": this.userCanViewPage('IPfrmIpDefaultCriteria121'),
+                                        "name": lang.DEFAULT_CRITERIA,
+                                        "url": "app.ipdefaultcriteria",
+                                        "accessType": this.userData.menuAccessMap.IPfrmIpDefaultCriteria121 ? this.userData.menuAccessMap.IPfrmIpDefaultCriteria121.accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('IPfrmIpFirstReceipt121'),
                                         "name": lang.FAI_INSPECT,
                                         "url": "app.fai.faiquery",
                                         "accessType": this.userData.menuAccessMap.IPfrmIpFirstReceipt121 ? this.userData.menuAccessMap.IPfrmIpFirstReceipt121.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('IPfrmIpRecord121'),
+                                        "name": lang.INPROCESS_INSPECTION_MAINTENANCE,
+                                        "url": "app.ipmaintenance.ipmaintenancelist",
+                                        "accessType": this.userData.menuAccessMap.IPfrmIpRecord121 ? this.userData.menuAccessMap.IPfrmIpRecord121.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpOperationToCrit121'),
@@ -2077,12 +2089,6 @@ class AppController extends ComponentController {
                                         "name": lang.SPECIFIC_CRITERIA,
                                         "url": "app.specificcriteria.specificcriteriaquery",
                                         "accessType": this.userData.menuAccessMap.IPfrmIpCriteria121 ? this.userData.menuAccessMap.IPfrmIpCriteria121.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('IPfrmIpDefaultCriteria121'),
-                                        "name": lang.DEFAULT_CRITERIA,
-                                        "url": "app.ipdefaultcriteria",
-                                        "accessType": this.userData.menuAccessMap.IPfrmIpDefaultCriteria121 ? this.userData.menuAccessMap.IPfrmIpDefaultCriteria121.accessType : "N"
                                     },
                                 ]
                             }
