@@ -1,4 +1,4 @@
-// LINT_TAG 8B021DCD26181941A6E86F90F7CB4092137AAD3E5241E3D45561DC18465E718F
+// LINT_TAG 7A5C1780DC502715E8F7D8466289D87CEE696AF5AE31223C40EF141946BDEC76
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -39,10 +39,13 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         });
 
         $scope.$on('LANGUAGE_READY', function (event, arg) {
-            this.vari = this.dataService.returnLanguage();
+            self.vari = this.dataService.returnLanguage();
         }, this);
 
-        this.initializeVariables();
+        if (!this.$state.previousState.name.includes('specificcriteria')) {
+            this.initializeVariables();
+        }
+
         this.specificcriteriadomain.setCurrentGridResults(this.specificcriteriadomain.criteriaGridData);
 
     }

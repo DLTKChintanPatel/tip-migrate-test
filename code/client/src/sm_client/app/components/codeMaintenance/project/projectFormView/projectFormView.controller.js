@@ -1,4 +1,4 @@
-// LINT_TAG AC43BDE2BBF991168A041C39565C3B4329D889E2E56ED16B2FB6F0F9911022BF
+// LINT_TAG 9EC5DBDDD2B80FF56F2C65D0458836DF4AB6A4DA72083483205F81A1D0D1FD96
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller'
@@ -121,6 +121,7 @@ class ProjectFormViewController extends ProjectController {
                 } else {
                     this.record = data.contract;
                     this.domain.originalGridData.push(this.record);
+                    this.domain.currentProjectGridResults.push(this.record);
                     this.domain.currentRecordIndex = this.domain.currentProjectGridResults.length - 1;
                     this.domain.currentSelectedRecord = this.domain.currentProjectGridResults[this.domain.currentRecordIndex];
                 }

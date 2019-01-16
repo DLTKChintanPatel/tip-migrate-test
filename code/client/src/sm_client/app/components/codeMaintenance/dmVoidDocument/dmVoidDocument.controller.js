@@ -1,4 +1,4 @@
-// LINT_TAG B1D28B367743F5B3409748011544387B34B3A11CCF4DFA76661100518A63521B
+// LINT_TAG F727030419341FFCF019DD0E9C26287BBF481418D21D821DD9AB6545D92596DB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -18,6 +18,15 @@ class DMVoidDocumentController extends ComponentController {
         // if (this.userData.menuAccessMap.NCfrmNcVoidDocument199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcVoidDocument199.accessType) {
         //     this.domain.screenIsViewOnly = true;
         // }
+        if (this.userData.menuAccessMap.DMfrmDmVoid657) {
+            if (this.userData.menuAccessMap.DMfrmDmVoid657.accessType == "E") {
+                this.domain.viewOnly = false;
+                this.domain.createNewDisable = false;
+            } else if (this.userData.menuAccessMap.DMfrmDmVoid657.accessType == "V") {
+                this.domain.viewOnly = true;
+                this.domain.createNewDisable = true;
+            }
+        }
     }
     saveVoidDocumentData(){
         this.Scope.$broadcast('SAVE_ESCALATION_DATA');

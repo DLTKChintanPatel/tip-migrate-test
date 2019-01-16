@@ -1,4 +1,4 @@
-// LINT_TAG 17E27774E544C2C62B3A5EC235746C9C09CC9FC39A3951359B32789BF9F328E6
+// LINT_TAG 18D003958FE09AC541D23A3A46BA3F469C922193DE17C143624C49B3AAD39176
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -166,7 +166,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
                 if ( e.dataField == 'loginid' ) {
-                    // e.editorElement.addClass( "uppercase" );
+                    e.editorElement.addClass( "lowercase" );
                     e.editorOptions.maxLength = 8;
                     self.columnValueChanged(e, "loginid");
                 }
@@ -237,6 +237,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             if(e.data.loginid){
+                e.data.loginid = e.data.loginid.toLowerCase();
                 if(!this.checkIfSameRecordExist(e.data.loginid)){
                     this.updateDomainRelationRecords();
                     e.cancel = false;
@@ -270,6 +271,9 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
             $log.info('onValueChanged', args);
+            if ( args.value && fieldName == 'loginid') {
+                args.value = args.value.toLowerCase();
+            }
             e.row.data[fieldName] = args.value;
             e.row.data.isUpdated = "T";
             self.dataChangedInGrid();

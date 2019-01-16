@@ -1,3 +1,4 @@
+// LINT_TAG B1A12024AB9BBA5275C475CD8BEA0FC9C41052EA4010D24E2502BD0A1AEAFE9F
 'use strict';
 
 class dmParentDocumentService {
@@ -60,12 +61,13 @@ class dmParentDocumentService {
         let columns = [
           {
                 alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.KEYWORD
+                dataField: 'keyword',
+                caption: lang.KEYWORD,
+                "allowEditing": true,
             },
             {
                 alignment: 'center',
-                dataField: 'serialNumber',
+                dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             }
             

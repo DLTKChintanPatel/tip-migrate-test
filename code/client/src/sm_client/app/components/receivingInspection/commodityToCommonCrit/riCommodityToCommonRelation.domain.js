@@ -1,4 +1,4 @@
-// LINT_TAG ABE639BCA0194681E219DDA34FF7FD4AD34CBCE83BCDEBB0CEC7ED8E4AF4324A
+// LINT_TAG D0F9394DA5E908DBC9558E72037AE07C2213248BF24DD6438077445F64BD902D
 'use strict';
 import $log from 'hlog';
 
@@ -8,6 +8,7 @@ class CommodityToCommonRelationDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
+        this.commodityGridState = {}
     }
 
     clear () {

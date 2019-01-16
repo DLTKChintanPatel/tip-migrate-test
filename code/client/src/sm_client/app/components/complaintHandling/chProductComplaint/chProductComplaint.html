@@ -31,7 +31,6 @@
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromChUIConfig" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isChNonTraceable || !vm.canEditThisStatus">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
-                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-hide="vm.chRecord.chStatus == 'NEW' || vm.chLineItem.detailTaskPlanReq == 'F'" ng-disabled="vm.isStatusViewOnly || !vm.taskPlanEnable || vm.isFromChUIConfig">{{vm.vari[0].TASK_PLANNING}}</button>
                     </div>
                 </div>
             </div>
@@ -134,6 +133,21 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Delete warning Model -->
+<div class="modal" id="warningMessYesNoDeleteLetter" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickDelete(true)"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" data-dismiss="modal"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>

@@ -20,7 +20,7 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 	}
 
 
-	public void ApprovalGroup_DM()
+	public void approvalGroup_DM()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
@@ -35,11 +35,11 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 		String loginId4 = retrieve("LoginID4");
 		String login_IDs = retrieve("LoginIDs");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Approval Group");
+		clickOnAccessControlTab("Approval Group");
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
@@ -53,7 +53,7 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 		administration.verifyApprovedGroupGridData("Login ID", loginId);
 
 		//WR-V-35484-0360.09
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "New");
+		clickOnConfigurationButton("New","tab_secGrpToNcType");
 
 		//WR-V-35484-0360.03
 		administration.verifyElipseIcon("Login ID", "right");
@@ -64,9 +64,9 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 				administration.verifyFindFormPresent("loginIdQuery");
 			//--------------------------------------------------------
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", "bjh");
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType","Save");
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		
 		//WR-V-35484-0360.07
 		administration.verifyApprovalRevisedByField("Revised By",loginId);
@@ -74,9 +74,9 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 		
 		//WR-V-35484-0360.05
 		administration.verifyGridContainingCheckboxisDefaultValue("Primary DM Email Recipient", "true");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "New");
+		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.verifyGridContainingCheckboxisDefaultValue("Primary DM Email Recipient", "false");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Cancel");
+		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		//WR-V-35484-0360.13
 		administration.verifyUserMaytoChangeGridCheckboxValue("Primary DM Email Recipient");
 		//WR-V-35484-0360.14
@@ -84,9 +84,9 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 
 		//WR-V-35484-0360.06
 		administration.verifyGridContainingCheckboxisDefaultValue("Use for DM Escalation", "true");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "New");
+		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.verifyGridContainingCheckboxisDefaultValue("Use for DM Escalation", "false");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Cancel");
+		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		//WR-V-35484-0360.15
 		administration.verifyUserMaytoChangeGridCheckboxValue("Use for DM Escalation");
 		//WR-V-35484-0360.17
@@ -95,14 +95,14 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 		//WR-V-35484-0360.11
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", "bjh");
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType","Save");
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		administration.verifyUserCanEditExistingRow("Login ID","bjh", "tab_secGrpToNcType");
 
 		//WR-V-35484-0360.10
-		administration.clickOnExistingColumn("Login Id");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Delete");
+		administration.clickOnExistingColumn("Login Id",loginId);
+		clickOnConfigurationButton("Delete","tab_secGrpToNcType");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
 		
 		//WR-V-35484-0360.19
@@ -110,9 +110,9 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 		
 
 		//WR-V-35484-360.20
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType","Insert Multiple");
+		clickOnConfigurationButton("Insert Multiple","tab_secGrpToNcType");
 		administration.verifyFindFormPresent("loginIdQuery");
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		administration.selectMultipleFromFindForm("findLoginIdQueryResult","Login Id",login_IDs,"findLoginIdQueryResult");
 		clickOnButton("OK");
 		administration.verifyApprovedGroupGridData("Login ID", loginId3);
@@ -121,12 +121,12 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 		
 		//WR-V-35484-0360.21
 		//TODO: Wait and see if this requirement is staying as is or if the message is changing. But, for the requirement as-written currently (11/20/2018) the below test is complete.
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "New");
+		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIdMissingEmail);
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType","Save");
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		accessControl.verifyModalWindowIsDisplayed();
 		accessControl.verifyModalWindowText("Login ID "+loginIdMissingEmail+" does not have a corresponding email address in Login ID Setup. This user will not receive email notifications until this is corrected.");
 		clickOnButton("Ok");
@@ -135,12 +135,12 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 		
 		//WR-V-35484-0360.22
 		//TODO: Wait and see if this requirement is staying as is or if the message is changing. But, for the requirement as-written currently (11/20/2018) the below test is complete.
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "New");
+		clickOnConfigurationButton( "New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIdEmailNotConfigured);
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType","Save");
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		accessControl.verifyModalWindowIsDisplayed();
 		//Unsure on module name/code that should be used for below message like "from this module CA". The requirements have it as "<module>", indicating it is a variable the application will fill in.
 		accessControl.verifyModalWindowText("Login ID "+loginIdEmailNotConfigured+" Is not configured to receive emails from this module DM. This user will not receive email notifications from DM until this is corrected.");

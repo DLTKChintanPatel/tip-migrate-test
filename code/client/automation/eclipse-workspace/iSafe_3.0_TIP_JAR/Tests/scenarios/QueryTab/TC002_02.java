@@ -38,18 +38,18 @@ public class TC002_02 extends ApplicationKeywords {
 			clickOnButton("Ok");
 			administration.verifyTableDoesNotContain("Login ID", inactiveLoginId, loginGridId);
 			administration.verifyTableContains("Login ID", activeLoginId, loginGridId);
-			administration.clickOnTab("Query");
+			administration.clickOnTab("QUERY");
 			clickOnButton("Clear");
 			
 			//WR-V-35484-0002.33
-			administration.clickOnDivCheckbox("Active");
+			administration.clickOnActiveCheckbox("Active");
 			administration.verifyDivCheckboxState("Active", "false");
 			clickOnButton("Ok");
 			administration.verifyTableDoesNotContain("Login ID", activeLoginId, loginGridId);
 			administration.verifyTableContains("Login ID", inactiveLoginId, loginGridId);
 
 			//WR-V-35484-0002.34
-			administration.clickOnTab("Query");
+			administration.clickOnTab("QUERY");
 			clickOnButton("Clear");
 			administration.verifyDivCheckboxState("Active","checked");
 			administration.enterDatainInputBox("Login ID", partialSearchTerm);
@@ -125,7 +125,7 @@ public class TC002_02 extends ApplicationKeywords {
 			
 			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
 			clickOnSideTab("Access Control");
-			clickOnTab("Login Id");
+			clickOnAccessControlTab("Login Id");
 		} catch (Exception e) {
 			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
 			e.printStackTrace();

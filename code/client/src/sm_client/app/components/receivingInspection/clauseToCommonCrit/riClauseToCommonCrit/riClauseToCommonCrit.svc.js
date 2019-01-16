@@ -1,4 +1,4 @@
-// LINT_TAG 813C634BBFA4A2DAC7BB0270AC6590B37AEA9A22A66E149276EF2464DDD2848C
+// LINT_TAG 184E9DBC1787F9A897B73794FFB8E696FACA9E73C9E8B8717D33EB6D194E524E
 'use strict';
 import $log from 'hlog';
 
@@ -8,7 +8,7 @@ class RiClauseToCommonCritService
         this.dataService = dataService;
     }
 
-    getCommodityToCommonCritListGridColumns(lang){
+    getClauseToCommonCritListGridColumns(lang){
         let columns = [
             {
                 alignment: 'center',
@@ -27,6 +27,11 @@ class RiClauseToCommonCritService
                 sortOrder: 'asc',
                 visible: false
             }, 
+            {            
+                 alignment: 'center',
+                 dataField: 'appliesToCertify',
+                 caption: lang.CERTIFIED
+            },
             {
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
@@ -39,14 +44,14 @@ class RiClauseToCommonCritService
             },
             {
                 alignment: 'center',
-                dataField: 'dateModified',
+                dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
                 dataType: 'date',
                 format: 'M/d/yyyy'
             },
             {
                 alignment: 'center',
-                dataField: 'whoModified',
+                dataField: 'revisedBy',
                 caption: lang.REVISED_BY
             }
         ];
@@ -54,12 +59,12 @@ class RiClauseToCommonCritService
 
     }
 
-    saveCommodityToCommonCritData(request){
-        return this.dataService.saveCommodityToCommonCritData(request).then(result => result.data);
+    saveClauseToCommonCritData(request){
+        return this.dataService.riClauseToCommonCritSaveOrUpdate(request).then(result => result.data);
     }
 
-    getCommodityToCommonCriteriaList(request){
-        return this.dataService.getCommodityToCommonCriteriaList(request).then(result => result.data);
+    getRiClauseToCommonCritRelList(request){
+        return this.dataService.getRiClauseToCommonCritRelList(request).then(result => result.data);
     }
 
     static factory (dataService) {

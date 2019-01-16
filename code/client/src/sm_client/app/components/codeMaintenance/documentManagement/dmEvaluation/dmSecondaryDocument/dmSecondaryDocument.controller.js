@@ -1,4 +1,4 @@
-// LINT_TAG 35E55C75CCE7420D68EA88F7617C49ED328B1207BCEA1E3A2359BEC7094F2DB6
+// LINT_TAG A7CBB3606C7D5000BCE41953E57C6D7580F5E80F8764AA85A27CAB5557EA7EBC
 'use strict';
 import $log from 'hlog';
 import DocumentManagementController from '../../documentManagement.controller'
@@ -39,6 +39,11 @@ class dmSecondaryDocumentController extends DocumentManagementController {
                 self.springlogout();
             }
         });
+
+        $scope.$on('DM_PROCESS_SAVE', () => {
+            this.process();
+        });
+        
         this.activate();
     }
 

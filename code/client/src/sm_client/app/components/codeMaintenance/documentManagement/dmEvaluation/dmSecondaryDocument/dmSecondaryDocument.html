@@ -1,68 +1,76 @@
 <div class="white-bk">
     <div class="row">
-        <div class="col-md-4 col-sm-12">
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_TYPE_NUMBER}}">{{vm.vari[0].DM_CODE}}</label>
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.dmTypeCode" ng-disabled="vm.domain.screenIsViewOnly"><span
-                        ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
-                        class="form-control-feedback">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
-                </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess"
+                    ng-click="vm.clearQueryData()">{{vm.vari[0].INSERT}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess"
+                    ng-click="vm.queryNonconform()">{{vm.vari[0].UPDATE}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess"
+                    ng-click="vm.queryNonconform()">{{vm.vari[0].DELETE}}</button>
             </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_TYPE_CODE}}">{{vm.vari[0].DM_NUMBER}}</label>
-                </div>
-                <div class="row no-gutters col-sm-12 col-md-12">
-                    <div class="col-xs-6 col-sm-6 col-lg-5 col-md-5">
-                        <select class="form-control" style="width:80%;float:left;" ng-model="vm.queryData.dmsn" ng-options="option.typeCode as option.typeCode for option in vm.ncTypeList"
-                            ng-change="vm.NcTypeModified(vm.queryData.ncType)" ng-disabled="vm.domain.screenIsViewOnly"></select>
-                            <span
-                        ng-click="vm.openDmNumbersFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); border: 1px solid #ccc;border-radius: 4px;border-left: 0;"
-                        class="form-control-feedback">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.queryData.nextEscDate" ng-disabled="vm.domain.screenIsViewOnly">
-                </div><br />
-            </div><br />
-
         </div>
+    </div>
+    <div class="row">
         <div class="col-md-4">
             <div class="row">
-                <div class="col-xs-9 col-sm-9 col-lg-8 col-md-8">
+                <div class="col-xs-9 col-sm-9 col-lg-12 col-md-12">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].STATUS_SELECTED}}"
-                            title="{{vm.vari[0].STATUS_SELECTED}}">{{vm.vari[0].STATUS_SELECTED}}</legend>
-                        <!-- <label for="multipleSelect">{{vm.vari[0].STATUS_SELECTED}}</label><br/> -->
-                        <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button><br />
-                        <br />
-                        <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.dmStatusList"
-                            ng-disabled="vm.domain.screenIsViewOnly" style="height:130px;width: 100%;">
-                            <option value="WE">{{vm.vari[0].NC_STATUS_WE}}</option>
-                            <option value="WA">{{vm.vari[0].NC_STATUS_WA}}</option>
-                            <option value="WR">{{vm.vari[0].NC_STATUS_WR}}</option>
-                            <option value="REL">{{vm.vari[0].NC_STATUS_REL}}</option>
-                            <option value="OBS">{{vm.vari[0].NC_STATUS_OBS}}</option>
-                            <option value="VD">{{vm.vari[0].NC_STATUS_VD}}</option>
-                        </select><br />
+                            title="{{vm.vari[0].SECONDARY_DOCUMEN}}">{{vm.vari[0].SECONDARY_DOCUMENT}}</legend>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_DOCUMENT}}">{{vm.vari[0].SECONDARY_DOCUMENT}}</label>
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.filenameSecondary"
+                                    ng-disabled="vm.domain.screenIsViewOnly">
+                                <span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                                    class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_INSERTED}}">{{vm.vari[0].DATE_INSERTED}}</label>
+                                <input type="date" class="form-control" ng-model="vm.queryData.dateCreateSecondary"
+                                    ng-disabled="vm.domain.screenIsViewOnly">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.whoModifiedSecondary"
+                                    ng-disabled="vm.domain.screenIsViewOnly">
+                                <span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                                    class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                                <input type="date" class="form-control" ng-model="vm.queryData.dateModifiedSecondary"
+                                    ng-disabled="vm.domain.screenIsViewOnly">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILES_DATE_MODIFIED}}">{{vm.vari[0].FILES_DATE_MODIFIED}}</label>
+                                <input type="date" class="form-control" ng-model="vm.queryData.dateFileModifiedSecondary"
+                                    ng-disabled="vm.domain.screenIsViewOnly">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+                                <input type="number" class="form-control" ng-model="vm.queryData.dmrsnSecondary"
+                                    ng-disabled="vm.domain.screenIsViewOnly">
+                            </div>
+                        </div>
                     </fieldset>
 
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.clearQueryData()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.queryNonconform()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -86,5 +94,3 @@
 <tipdmnumberfindform lang="vm.vari[0]" pagescope="vm"></tipdmnumberfindform>
 <tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
 <tipdmnumbersfindform lang="vm.vari[0]" pagescope="vm"></tipdmnumbersfindform>
-
-

@@ -1,4 +1,4 @@
-package pages;
+/*package pages;
 
 import java.util.List;
 
@@ -82,12 +82,12 @@ public class CurrentBusinessUnit extends ApplicationKeywords {
 	}
 	
        
-	/**
+	*//**
 	 * Entering data in field name
 	 * 
 	 * @param fieldName
 	 * @param inputData
-	 */
+	 *//*
 	public void currentBuinessUnitdata(String fieldName, String inputData) {
 
 		try {
@@ -102,7 +102,7 @@ public class CurrentBusinessUnit extends ApplicationKeywords {
 		}
 
 		public int getAccessControlTableColumnIndex(String headerName) {
-			return getTableColumnIndex(count_of_buttons+"", count_of_buttons+"", headerName);  //temp fix for compile error
+			return getTableColumnIndex(count_of_buttons, count_of_buttons, headerName);
 	} 
 
 	
@@ -182,3 +182,4 @@ public class CurrentBusinessUnit extends ApplicationKeywords {
 
 
 }
+*/

@@ -1,4 +1,4 @@
-// LINT_TAG 2974E415EEFAC335CD5FB9BE91F3858BB6AEFF496FCE02D89450FF82DDCEB3EA
+// LINT_TAG 18F4D64DFD7DF23DCECD50DC3CD53B95B57B97E508465F9E2464344B99B914E7
 'use strict';
 import $log from 'hlog';
 
@@ -189,7 +189,7 @@ class NonconformanceDomain {
     }
 
     getProcessEnabled () {
-        return this.processEnabled;
+        return (this.processEnabled && !this.isNCOnHold());
     }
 
     setProcessEnabled ( processEnabled ) {
@@ -197,7 +197,11 @@ class NonconformanceDomain {
     }
 
     getReassignEnabled () {
-        return this.reassignEnabled;
+        return (this.reassignEnabled && !this.isNCOnHold());
+    }
+
+    isNCOnHold() {
+        return ((this.ncData && this.ncData.ncHoldRel && this.ncData.ncHoldRel.isOnHold == 'T')? true : false);
     }
 
     setReassignEnabled ( reassignEnabled ) {

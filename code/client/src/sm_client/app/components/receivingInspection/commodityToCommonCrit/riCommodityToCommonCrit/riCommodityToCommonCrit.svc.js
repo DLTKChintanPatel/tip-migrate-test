@@ -1,4 +1,4 @@
-// LINT_TAG 7E9C75C8F6433015E94159E482F1E99BBC87519DDBE877B4DADA09DB881510
+// LINT_TAG 658708B924A21C4CA0377C2E7946985CF49CC40F7BC1335D32E4E62D95358379
 'use strict';
 import $log from 'hlog';
 
@@ -39,14 +39,14 @@ class RiCommodityToCommonCritService
             },
             {
                 alignment: 'center',
-                dataField: 'dateModified',
+                dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
                 dataType: 'date',
                 format: 'M/d/yyyy'
             },
             {
                 alignment: 'center',
-                dataField: 'whoModified',
+                dataField: 'revisedBy',
                 caption: lang.REVISED_BY
             }
         ];
@@ -55,11 +55,11 @@ class RiCommodityToCommonCritService
     }
 
     saveCommodityToCommonCritData(request){
-        return this.dataService.saveCommodityToCommonCritData(request).then(result => result.data);
+        return this.dataService.riCommodityToCommonCritSaveOrUpdate(request).then(result => result.data);
     }
 
     getCommodityToCommonCriteriaList(request){
-        return this.dataService.getCommodityToCommonCriteriaList(request).then(result => result.data);
+        return this.dataService.getRiCommodityToCommonCritRelList(request).then(result => result.data);
     }
 
     static factory (dataService) {

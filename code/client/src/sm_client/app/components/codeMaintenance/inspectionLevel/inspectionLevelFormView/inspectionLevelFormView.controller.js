@@ -1,4 +1,4 @@
-// LINT_TAG 3EE66D87FF00CDAF0DBE6B4EDD31805B7CA0B526ABC1568D1606626DD6CCB199
+// LINT_TAG 95A4308AA5715F893BB8CA628A0C0279432495E381C37D6F92CE2AD92B21C8C3
 'use strict';
 import $log from 'hlog';
 import InspectionLevelController from '../inspectionLevel.controller'
@@ -114,6 +114,7 @@ class InspectionLevelFormViewController extends InspectionLevelController {
                 } else {
                     this.record = data.inspectionLevel;
                     this.domain.originalGridData.push(this.record);
+                    this.domain.currentInspectionLevelGridResults.push(this.record);
                     this.domain.currentRecordIndex = this.domain.currentInspectionLevelGridResults.length - 1;
                     this.domain.currentSelectedRecord = this.domain.currentInspectionLevelGridResults[this.domain.currentRecordIndex];
                 }

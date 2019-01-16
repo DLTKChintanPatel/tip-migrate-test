@@ -1,4 +1,4 @@
-// LINT_TAG 5CE1B9BCEF6F0FAD3E471BC975D727968C6BF30172A5B347D1DE55C500AC4B6C
+// LINT_TAG E264B71DFFD7775669594DA6BFAC71884A73411DA150816278B2A7749D4E8FA5
 'use strict';
 import $log from 'hlog';
 import InspectionLevelController from '../inspectionLevel.controller'
@@ -36,7 +36,6 @@ class InspectionLevelListController extends InspectionLevelController {
         $scope.$on('DELETE_INSPECTION_LEVEL_RECORD', function (event, arg) {
             self.inspectionLevelListData = self.domain.originalGridData;
             self.loadGridData();
-            self.changeSelectedRow();
         });
         this.loadGridData();
         if (this.domain.loadData) {
@@ -69,7 +68,7 @@ class InspectionLevelListController extends InspectionLevelController {
             this.inspectionLevelListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.inspectionLevelListData,
+            store: this.inspectionLevelListData.slice(),
             paginate: false
         });
         this.inspectionLevelGridConfig = this.getListGridConfig(this);

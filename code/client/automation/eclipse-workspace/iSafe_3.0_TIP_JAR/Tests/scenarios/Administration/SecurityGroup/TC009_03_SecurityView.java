@@ -23,45 +23,47 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 	}
 
 
-	public void SecurityViewTab()
+	public void securityViewTab()
 	{
 		obj.driver = driver;
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
+		setup = new Setup(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String securityGroup = retrieve("SecurityGroup");
 		String securityGroupDescription = retrieve("Description");
 		String masterBusinessUnit = retrieve("MasterBusinessUnit");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Security Group");	
+		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
-		administration.clickOnSecurityGroupTabs("Security View");
+		waitTime(3);
+		clickOnTab("Security View");
 		administration.verifyTabMayPresent("Security View");
 		administration.verifyScreenHeaderData("col-md-4", securityGroup);
 		administration.verifyScreenHeaderData("col-md-6", securityGroupDescription);
 		administration.verifyCheckboxHeaderLabel("ITAR Restrictions");
-		administration.verifyCheckboxDefaultingtoTrue("Allow Security Group to Use the Part Number Function");
-		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow Security Group to Use the Part Number Function");
-		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow Security Group to Use the Part Number Function");
-		administration.verifyCheckboxDefaultingtoTrue("Allow Security Group to Use the Process Code Function");
-		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow Security Group to Use the Process Code Function");
-		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow Security Group to Use the Process Code Function");
+		administration.verifyCheckboxDefaultingtoTrue("Allow Security Group to Use the Find Part Number Function");
+		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow Security Group to Use the Find Part Number Function");
+		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow Security Group to Use the Find Part Number Function");
+		administration.verifyCheckboxDefaultingtoTrue("Allow Security Group to Use the Find Process Code Function");
+		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow Security Group to Use the Find Process Code Function");
+		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow Security Group to Use the Find Process Code Function");
 		administration.verifyCheckboxHeaderLabel("Dashboard");
 		administration.verifyCheckboxDefaultingtoFalse("Allow user to maintain Dashboard Configuration");
 		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow user to maintain Dashboard Configuration");
 		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow user to maintain Dashboard Configuration");
 		administration.verifyCheckboxHeaderLabel("General");
-		administration.verifyCheckboxDefaultingtoFalse("Allow security group to view / print attachments or Part Numbers marked as \"Proprietary\" or Export Restricted\"");
-		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow security group to view / print attachments or Part Numbers marked as \"Proprietary\" or Export Restricted\"");
-		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow security group to view / print attachments or Part Numbers marked as \"Proprietary\" or Export Restricted\"");
+		administration.verifyCheckboxDefaultingtoFalse("Allow security group to view / print attachments or Part Numbers");
+		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow security group to view / print attachments or Part Numbers");
+		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow security group to view / print attachments or Part Numbers");
 		administration.verifyCheckboxDefaultingtoFalse("Allow user to change the Issuing Agency Code and Enterprise Identifier during UID generation");
 		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow user to change the Issuing Agency Code and Enterprise Identifier during UID generation");
 		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow user to change the Issuing Agency Code and Enterprise Identifier during UID generation");
@@ -110,33 +112,44 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 		administration.verifyCheckboxDefaultingtoTrue("Allow User to modify Alternate Operation checkbox on the Routing");
 		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow User to modify Alternate Operation checkbox on the Routing");
 		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow User to modify Alternate Operation checkbox on the Routing");
-		
+		clickOnConfigurationButton("Cancel","pageContent");
 		//WR-V-35484-0110.25
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Business Unit");
+		clickOnAccessControlTab("Business Unit");
 		setup.clickOnExistingColumn("Business Unit",masterBusinessUnit);
 		administration.clickOnTabs("Activation");
 		setup.clickOnCheckbox("Enable Data Archiving");
-		accessControl.clickonConfigurationButton("pageContent","Save");
+		accessControl.clickOnConfigurationButton("Save","pageContent");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Security Group");
-		clickOnTab("Query");
-		administration.verifyCheckboxDefaultingtoFalse("Allow viewing of archive data");
-		
-		//WR-V-35484-0110.29
+		clickOnAccessControlTab("Security Group");
+		clickOnTab("QUERY");
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		clickOnButton("Ok");
+		waitTime(10);
 		clickOnTab("Security View");
+		administration.verifyCheckboxDefaultingtoFalse("Allow viewing of archive data");
+
+		//WR-V-35484-0110.29
+
 		administration.verifyCheckboxDefaultingtoFalse("Allow user to Query Local Business Unit data from the Master Business Unit");
 
 		//WR-V-35484-0110.30
 		accessControl.verifycheckboxDisabled("Allow user to Query Local Business Unit data from the Master Business Unit");
-		
-		
+
+		//In this we can uncheck Allow viewing of archiving data because we can further run it may conflicts
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Business Unit");
+		setup.clickOnExistingColumn("Business Unit",masterBusinessUnit);
+		administration.clickOnTabs("Activation");
+		setup.deselectCheckbox("Enable Data Archiving");
+		accessControl.clickOnConfigurationButton("Save","pageContent");
+
+
+
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}
-		
+
 
 
 

@@ -1,11 +1,11 @@
-// LINT_TAG 29E77CCF4822076871A55FE8489F476F3249BC44CE59049D3E429D139C1DC219
+// LINT_TAG 388E765D5E823CD78EDB9562F29F1193AE86A67C364B4770CB90CAD44C31A380
 'use strict';
 import $log from 'hlog';
-import CommodityToCommonRelation from '../riClauseToCommonRelation.controller';
+import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
 
-class RiClauseQueryController extends CommodityToCommonRelation {
+class RiClauseQueryController extends ClauseToCommonRelation {
     constructor(riClauseQueryService, dataService, $state, riclausetocommonrelationdomain, $stateParams, $q, $scope) {
         super('riClauseQuery', dataService, riclausetocommonrelationdomain, riClauseQueryService, $state, $stateParams, $q, $scope);
         // super.activate();
@@ -22,19 +22,19 @@ class RiClauseQueryController extends CommodityToCommonRelation {
     query(){
         let params = {
             description: this.description,
-            commodityCode: this.commodityCode ? this.commodityCode.toUpperCase(): this.commodityCode,
+            clauseCode: this.clauseCode ? this.clauseCode.toUpperCase(): this.clauseCode,
             businessUnit: this.userData.businessUnit,
             parentBusinessUnit: this.userData.masterBusinessUnit,
             allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
         }
-        this.riClauseQueryService.getCommodityListForCommToCommonRel(params).then(data =>{
+        this.riClauseQueryService.listClauseCodes(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message
                 angular.element('#warningMessage').modal('show');
             }
             else{
-                this.domain.clearCommodityToCommCritDomain();
-                this.domain.setCommodityListForUI(data.commodityCodeList);
+                this.domain.clearClauseToCommCritDomain();
+                this.domain.setClauseListForUI(data.clauseCodeList);
                 this.$state.go('app.riclausetocommonrelation.riclauseidlist');
             }
         })
@@ -42,7 +42,7 @@ class RiClauseQueryController extends CommodityToCommonRelation {
     
     clearFields(){
         this.description = "";
-        this.commodityCode ="";
+        this.clauseCode ="";
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG ED51D91E34F6564DDB3FF515BD8B4D7B748B0FAC8808DEEF3F2A04221001BAAC
+// LINT_TAG AF2DE5AF9C9DA92B4CB9BF7BEAEBAB54AB7C449983252A4FE1D6976112B265F3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1395,10 +1395,27 @@ class ncDiscrepancyController extends NonconformanceController {
                 if ( data.data.message ) {
                     this.$state.go( 'error', { "data": data.data.message } );
                 } else {
-                    let ncType = data.data;
-                    this.domain.setNcType( ncType );
+                    let ncsn = this.ncData.ncRecord.ncsn;
+                    let parentSerials = this.ncRecord.ncSerials;
+                    this.ncData = {};
+                    this.ncData.ncRecord = {};
+                    this.ncData.ncRecord.ncsn = ncsn;
+                    this.ncData.ncRecord.ncSerials = parentSerials;
+                    if (this.ncLineItem.dispPn) {
+                        this.ncData.ncPn = this.ncLineItem.dispPn;
+                        this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
+                    }
+                    if (this.ncLineItem.dispPnSn) {
+                        this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+                        this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+                    }
+                    this.domain.setNcData(this.ncData);
+                    this.ncType = data.data;
+                    this.domain.setNcType(  this.ncType );
                     this.dataService.tempNcType = this.ncType;
                     this.dataService.tempNcData = this.ncData;
+                    this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                    this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                     this.dataService.childNcCreating = true;
                     this.dataService.priviousState = this.$state.current.name;
                     this.navigateToIdentification( null, true);
@@ -1465,6 +1482,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.domain.setNcType( ncType );
                 this.dataService.tempNcType = this.ncType;
                 this.dataService.tempNcData = this.ncData;
+                this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                 this.dataService.childNcCreating = true;
                 this.dataService.priviousState = this.$state.current.name;
                 this.navigateToIdentification( null, true);
@@ -1785,7 +1804,7 @@ class ncDiscrepancyController extends NonconformanceController {
             return;
         }
         for ( let nclineD of this.ncData.nclinesD ) {
-            if ( ncLineItem.ncLetter === nclineD.ncLetter ) {
+            if ( this.ncLineItem.ncLetter === nclineD.ncLetter ) {
                 this.warningMessage = this.vari[0].NC_MATCHING_DISCREPANCY_LETTER;
                 angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                 return;
@@ -1892,7 +1911,6 @@ class ncDiscrepancyController extends NonconformanceController {
         this.enableDisableTaskPlanButton();
         this.populateCodes();
         this.loadDefectCodeBasedOnDefLocation();
-        this.updateProcessCodeDescription();
         this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
         let promise1 = this.loadMemosForLine( this.scope.currentNumber );
@@ -2144,7 +2162,7 @@ class ncDiscrepancyController extends NonconformanceController {
                             }
                         }
                     }
-                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
+					if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
                         this.setScreenViewOnly();
                     }
                 }

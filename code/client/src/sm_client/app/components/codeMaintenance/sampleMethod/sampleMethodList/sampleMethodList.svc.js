@@ -1,4 +1,4 @@
-// LINT_TAG AB97B2C24CAB72B654C91A522FD08B31872DFACCA24A4949175DC79CAF9E020C
+// LINT_TAG 4109C9A36B13011593507771FA6704B8E8DAF38319950BED39F8AF40D64CAD
 'use strict';
 
 class SampleMethodListService {
@@ -61,22 +61,7 @@ class SampleMethodListService {
     }
 
     getSampleMethod(params) {
-        return new Promise((resolve, reject) => {
-            resolve({
-                sampleMethodList: [{
-                        planCode: 'A',
-                        tipDefault: 'T',
-                        samplForRiTrace: 'T',
-                        samplForIpTrace: 'F',
-                        businessUnit: 'ORA',
-                        dateRevised: '1/1/1',
-                        revisedBy: 'shakil'
-                    }
-                ]
-            })
-        });
-        
-        // return this.dataService.getSampleMethodListForCodeMaintenance(params).then(result => result.data);
+        return this.dataService.getSampleMethodListForCodeMaintenance(params).then(result => result.data);
     }
 
     static factory(dataService) {

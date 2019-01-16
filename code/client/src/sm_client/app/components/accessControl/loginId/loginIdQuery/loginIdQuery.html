@@ -3,7 +3,7 @@
         <div class="col-md-5 col-sm-5">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                <input type="text" class="form-control"  ng-model="vm.domain.loginIdQuery.loginid">
+                <input type="text" class="form-control"  ng-model="vm.domain.loginIdQuery.loginid" tolowercase="true">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PERSONNEL_ID}}">{{vm.vari[0].PERSONNEL_ID}}</label>
@@ -27,7 +27,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPERVISOR_LOGIN_ID}}">{{vm.vari[0].SUPERVISOR_LOGIN_ID}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.supervisorId">
+                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.supervisorId" tolowercase="true">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].INSPECTION_STAMP}}">{{vm.vari[0].INSPECTION_STAMP}}</label>

@@ -1,4 +1,4 @@
-// LINT_TAG 7BCE0C01BCCC0C8F4E84927A852471E60BA2DEB85B3CC8503186B89247883A8
+// LINT_TAG 52E713359B7F942C9A128223B5279134E57B09CE1384B6545FBC9B9D111A00B4
 'use strict';
 import $log from 'hlog';
 
@@ -9,7 +9,7 @@ class RiCommodityQueryService
     }
 
     getCommodityListForCommToCommonRel(request){
-        return this.dataService.getCommodityList(request).then(result => result.data);
+        return this.dataService.listCommodityCodes(request).then(result => result.data);
     }
 
 

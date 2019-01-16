@@ -1,4 +1,4 @@
-// LINT_TAG 638F9BF6921A780452AF5B0A6169FC51D211E1983B29B7E5E393AC3F39321C6B
+// LINT_TAG 92A25E9B524CAFF3DEBE5FE5704FC768485874CBE16EAFBAFE984394ECD774
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -349,9 +349,12 @@ class AmLoginIdRelationController extends ApprovalGroupController {
             // e.component.selectRowsByIndexes( this.selectedRelationIndex );
 
             if ( e.dataField == "loginid" ) {
+                e.editorElement.addClass( "lowercase" );
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
-                    e.row.data.loginid = args.value;
+                    if ( args.value ) {
+                        e.row.data.loginid = args.value.toLowerCase();
+                    }
                     self.dataModified(true, true);
                 };
             }

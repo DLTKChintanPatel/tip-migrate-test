@@ -20,7 +20,7 @@ public class TC011_01_Query extends ApplicationKeywords{
 	}
 
 
-	public void CodeMaintainance_Query()
+	public void exportLicense_Query()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
@@ -38,21 +38,22 @@ public class TC011_01_Query extends ApplicationKeywords{
 		String issuingAgency = retrieve("IssuingAgency");
 		String destinationCountry = retrieve("DestinationCountry");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 
 		//WR-V-35484-0400.01
-		administration.clickOnTab("Menu Item Access");
+		testStepInfo("WR-V-35484-0400.01");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Export License","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
@@ -60,122 +61,135 @@ public class TC011_01_Query extends ApplicationKeywords{
 
 
 		//WR-V-35484-0400.02
-		administration.clickOnTab("Menu Item Access");
+		testStepInfo("WR-V-35484-0400.02");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Export License","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Export License");
 
 		//WR-V-35484-0400.03
-		administration.clickOnTab("Menu Item Access");
+		testStepInfo("WR-V-35484-0400.03");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Export License","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Export License");
-		administration.clickOnTab("Export License");
+		clickOnAccessControlTab("Export License");
 
 		//WR-V-35484-0400.04
 		//WR-V-35484-0400.19
+		testStepInfo("WR-V-35484-0400.04 & WR-V-35484-0400.19 ");
 		clickOnTab("List");
-		accessControl.clickonConfigurationButton("pageContent", "New");
-		administration.enterDatainInputBox("Export License ",exportLicense,"reporting");
+		clickOnConfigurationButton( "New","pageContent");
+		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
 
-		accessControl.clickonConfigurationButton("pageContent", "Save");
-		administration.clickOnTab("List");
+		clickOnConfigurationButton( "Save","pageContent");
+		clickOnAccessControlTab("List");
 		administration.verifyuserMayCreateRecord("tab_secGrpToNcType", exportLicense);
 
 		//WR-V-35484-0400.05
 		//WR-V-35484-0400.20
+		testStepInfo("WR-V-35484-0400.05 & WR-V-35484-0400.20 ");
 		administration.clickOnExistingRow("Export License", exportLicense, "tab_identification");
-		accessControl.clickonConfigurationButton("pageContent", "Cancel");
-		clickOnTab("Query");
+		clickOnConfigurationButton("Cancel","pageContent");
+		clickOnTab("QUERY");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
 		administration.clickOnActiveCheckbox("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","tab_identification");
 
 		//WR-V-35484-0400.21
+		testStepInfo("WR-V-35484-0400.21");
 		administration.clickOnExistingRow("Export License", exportLicense, "tab_identification");
 		clickOnButton("Reactivate");
-		clickOnTab("Query");
+		clickOnTab("QUERY");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
 		administration.clickOnActiveCheckbox("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("Active","tab_identification");
-		administration.clickOnTab("Export License");
+		clickOnAccessControlTab("Export License");
 
 
 
 		//WR-V-35484-0400.07
-		administration.verifyTabMayPresent("Query");
+		testStepInfo("WR-V-35484-0400.07");
+		administration.verifyTabMayPresent("QUERY");
 
 		//WR-V-35484-0400.08
-		administration.verifyQueryTabByDefault("Query", "Export License");
+		testStepInfo("WR-V-35484-0400.08");
+		administration.verifyQueryTabByDefault("QUERY", "Export License");
 
 		//WR-V-35484-0400.26
+		testStepInfo("WR-V-35484-0400.26");
 		administration.verifyHeaderButton("Save");
 
-		//WR-V-35484-0400.27		
+		//WR-V-35484-0400.27	
+		testStepInfo("WR-V-35484-0400.27");
 		administration.verifyHeaderButton("Cancel");
 
 		//WR-V-35484-0400.17
+		testStepInfo("WR-V-35484-0400.17");
 		administration.clickOnActiveCheckbox(" Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","gridListContainer");
 
 
 		//WR-V-35484-0400.13
-		administration.clickOnExportLicenseTabs("Query");
+		testStepInfo("WR-V-35484-0400.13");
+		administration.clickOnExportLicenseTabs("QUERY");
 		administration.clickOnActiveCheckboxtoActive("Active");
 		administration.enterDateinInputBox("Date Prepared",datePreparedLesserThan,"reporting","preparesFromDate");
 		clickOnButton("Ok");
 		administration.verifyGridDataMayPresent("Lesser than", "Date Prepared");
 
-		administration.clickOnExportLicenseTabs("Query");
+		administration.clickOnExportLicenseTabs("QUERY");
 		administration.enterDateinInputBox("Date Prepared",datePreparedGreaterThan,"reporting","preparesFromDate");
 		clickOnButton("Ok");
 		administration.verifyGridDataMayPresent("greater than", "Date Prepared");	
 
-		administration.clickOnExportLicenseTabs("Query");
+		administration.clickOnExportLicenseTabs("QUERY");
 		administration.enterDateinInputBox("Date Prepared",datePreparedLesserThan,"reporting","preparesFromDate");
 		administration.enterDateinInputBox("Date Prepared",datePreparedGreaterThan,"reporting","preparesToDate");
 		clickOnButton("Ok");
 		administration.verifyGridDataMayPresent("Between", "Date Prepared");
 
 		//WR-V-35484-0400.14
-		administration.clickOnExportLicenseTabs("Query");
+		testStepInfo("WR-V-35484-0400.14");
+		administration.clickOnExportLicenseTabs("QUERY");
 		administration.enterDateinInputBox("License Valid Until",licenseValidLesserThan,"reporting","preparesFromDate");
 		clickOnButton("Ok");
 		administration.verifyGridDataMayPresent("Lesser than", "Date Prepared");
 
-		administration.clickOnExportLicenseTabs("Query");
+		administration.clickOnExportLicenseTabs("QUERY");
 		administration.enterDateinInputBox("License Valid Until",licenseValidGreaterThan,"reporting","preparesFromDate");
 		clickOnButton("Ok");
 		administration.verifyGridDataMayPresent("greater than", "Date Prepared");	
 
-		administration.clickOnExportLicenseTabs("Query");
+		administration.clickOnExportLicenseTabs("QUERY");
 		administration.enterDateinInputBox("License Valid Until",licenseValidLesserThan,"reporting","preparesFromDate");
 		administration.enterDateinInputBox("License Valid Until",licenseValidGreaterThan,"reporting","preparesToDate");
 		clickOnButton("Ok");
 		administration.verifyGridDataMayPresent("Between", "Date Prepared");
 
 		//WR-V-35484-0400.15
+		testStepInfo("WR-V-35484-0400.15");
 		administration.verifyLicenseTypeRadioGroup("All License Types");
 		administration.verifyLicenseTypeRadioGroup("Permanent Export");
 		administration.verifyLicenseTypeRadioGroup("Temporary Export");
@@ -185,65 +199,75 @@ public class TC011_01_Query extends ApplicationKeywords{
 
 
 		//WR-V-35484-0400.18
-		administration.clickOnExportLicenseTabs("Query");
+		testStepInfo("WR-V-35484-0400.18");
+		administration.clickOnExportLicenseTabs("QUERY");
 		administration.clickOnActiveCheckboxtoActive("Active");
 		administration.enterDatainInputBox("Export License",exportLicenseMBU,"reporting");
 		clickOnButton("Ok");
 		administration.verifyeExportLicenseMBUColumnDatas("Business Unit", "MBU");
 
 		//WR-V-35484-0400.09
-		administration.clickOnExportLicenseTabs("Query");
+		testStepInfo("WR-V-35484-0400.09");
+		administration.clickOnExportLicenseTabs("QUERY");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
 		clickOnButton("Ok");
 		administration.verifyeExportLicenseColumnData("Export License", exportLicense);
 
 		//WR-V-35484-0400.10
-		administration.clickOnExportLicenseTabs("Query");
+		testStepInfo("WR-V-35484-0400.10");
+		administration.clickOnExportLicenseTabs("QUERY");
 		administration.enterDatainInputBox("Description",exportLicenseDescription,"reporting");
 		clickOnButton("Ok");
 		administration.verifyeExportLicenseColumnData("Description", exportLicenseDescription);
 
 
 		//WR-V-35484-0400.11
-		administration.clickOnExportLicenseTabs("Query");
+		testStepInfo("WR-V-35484-0400.11");
+		administration.clickOnExportLicenseTabs("QUERY");
 		administration.enterDatainInputBox("Issuing Agency",issuingAgency,"reporting");
 		clickOnButton("Ok");
 		administration.verifyeExportLicenseColumnData("Issuing Agency", issuingAgency);
 
 		//WR-V-35484-0400.12
-		administration.clickOnExportLicenseTabs("Query");
+		testStepInfo("WR-V-35484-0400.12");
+		administration.clickOnExportLicenseTabs("QUERY");
 		administration.enterDatainInputBox("Destination Country",destinationCountry,"reporting");
 		clickOnButton("Ok");
 		administration.verifyeExportLicenseColumnData("Destination Country", destinationCountry);
 
 
 		//WR-V-35484-0400.16
-		administration.clickOnExportLicenseTabs("Query");
+		testStepInfo("WR-V-35484-0400.16");
+		administration.clickOnExportLicenseTabs("QUERY");
 		administration.enterDatainInputBox("PM/DDTC Applicant/Registrant Code",registrantCode,"reporting");
 		administration.scrollUp("Save");
 		clickOnButton("Ok");
 		administration.verifyeExportLicenseColumnData("PM/DDTC Applicant/Registrant Code",registrantCode);
-		administration.clickOnExistingColumn("Export License");
 
 		//WR-V-35484-0400.22
-		administration.clickOnExportLicenseTabs("Query");
+		testStepInfo("WR-V-35484-0400.22");
+		administration.clickOnExistingColumn("Export License",exportLicense);
+		administration.clickOnExportLicenseTabs("QUERY");
 		administration.verifyExportLicenseScreenHeaderData("exportLicense", "Export License",exportLicense);
 
 		//WR-V-35484-0400.23
+		testStepInfo("WR-V-35484-0400.23");
 		administration.verifyExportLicenseScreenHeaderData("exportLicenseDesc", "Export License Description",exportLicenseDescription);
 
 		//WR-V-35484-0400.24
+		testStepInfo("WR-V-35484-0400.24");
 		selectFromSettingsDropDown("Change Business Unit");
 		administration.clickOnExistingBusinessUnitRow("Business Unit","Submit","submitBU");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Export License");
+		clickOnAccessControlTab("Export License");
 		administration.verifyCheckboxDefaultingtoFalsedorBusinessunit("Include Child BU");
 
 		//WR-V-35484-0400.25
+		testStepInfo("WR-V-35484-0400.25");
 		administration.clickOnActiveCheckboxtoActive("Include Child BU");
 		clickOnButton("Ok");
 

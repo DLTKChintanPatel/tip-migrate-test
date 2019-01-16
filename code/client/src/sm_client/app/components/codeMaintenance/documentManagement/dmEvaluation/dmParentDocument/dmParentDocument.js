@@ -1,3 +1,4 @@
+// LINT_TAG 74103FB03E4960F7861BCD3BD6D05640719386BC685FF5CED1043FD547868FCA
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,21 +14,21 @@ import CustomerFindForm from '../../../../common/customerFindForm/customerFindFo
 import SupplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
 import ProjectFindForm from '../../../../common/projectFindForm/projectFindForm';
 import ContractFindForm from '../../../../common/contractFindForm/contractFindForm';
-import ProgramFindForm from '../../../../common/programFindForm/programFindForm';
-import LocationFindForm from '../../../../common/locationFindForm/locationFindForm';
+import programfindform from '../../../../common/programFindForm/programFindForm';
 import FactoryFindForm from '../../../../common/factoryFindForm/factoryFindForm';
 import DepartmentFindForm from '../../../../common/departmentFindForm/departmentFindForm';
-import LoginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
+import loginidfindform from '../../../../common/loginIdFindForm/loginIdFindForm';
 import opendmcategoryFindForm  from '../../../../common/dmCategoryFindForm/dmCategoryFindForm';
-import ProductGroupFindForm  from '../../../../common/productGroupFindForm/productGroupFindForm';
-import ProductSubGroupFindForm  from '../../../../common/productSubGroupFindForm/productSubGroupFindForm';
+import  ProductGroupFindForm  from '../../../../common/productGroupFindForm/productGroupFindForm';
+import  ProductSubGroupFindForm  from '../../../../common/productSubGroupFindForm/productSubGroupFindForm';
+import  openkeywordFindForm  from '../../../../common/keywordFindForm/keywordFindForm';
+
 let dmParentDocument = angular.module('dmparentdocument', [
     'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
-     'locationfindform','factoryfindform', 'departmentfindform', 'loginidfindform', opendmcategoryFindForm.name, 'productgroupfindform', 'productsubgroupfindform'
+     ,FactoryFindForm.name, DepartmentFindForm.name, loginidfindform.name, opendmcategoryFindForm.name, openkeywordFindForm.name, ProductGroupFindForm.name, ProductSubGroupFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
-
         $stateProvider
             .state('app.documentmanagement.dmevaluation.dmparentdocument', {
                 url: '/dmparentdocument',

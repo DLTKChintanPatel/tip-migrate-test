@@ -22,7 +22,7 @@ public class TC010_09_ApprovalGroup_Approval extends ApplicationKeywords{
 	}
 
 
-	public void ApprovalGroup_Approval()
+	public void approvalGroup_Approval()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
@@ -31,7 +31,6 @@ public class TC010_09_ApprovalGroup_Approval extends ApplicationKeywords{
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String approvalGroup = retrieve("ApprovalGroup");
-		String approvalGroupDescription = retrieve("Description");
 		String loginIdForCheckinginGrid = retrieve("LoginIdForCheckinginGrid");
 		String firstName = retrieve("FirstName");
 		String lastName = retrieve("LastName");
@@ -41,59 +40,71 @@ public class TC010_09_ApprovalGroup_Approval extends ApplicationKeywords{
 		String securityGroup = retrieve("SecurityGroup");
 		String businessUnit = retrieve("BusinessUnit");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Approval Group");
-		administration.clickOnApprovalGroupTab("Query");
+		clickOnAccessControlTab("Approval Group");
+		administration.clickOnApprovalGroupTab("QUERY");
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
-		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
 		administration.clickOnApprovalGroupTab("Approval Group");
 		clickOnTab("Approval Group Relation Overview");
 		
 		//WR-V-35484-0360.01
+		testStepInfo("WR-V-35484-0360.01");
 		administration.verifyGridMayPresent("tab_secGrpToNcType");
 
 		//WR-V-35484-0360.02
+		testStepInfo("WR-V-35484-0360.02");
 		administration.verifyApprovedGroupRelationGridData("Login ID",loginIdForCheckinginGrid,"Login ID",loginIdForCheckinginGrid);
 
 		//WR-V-35484-0360.03
+		testStepInfo("WR-V-35484-0360.03");
 		administration.verifyApprovedGroupRelationGridData("Login ID",loginIdForCheckinginGrid,"First Name",firstName);
 
 		//WR-V-35484-0360.04
+		testStepInfo("WR-V-35484-0360.04");
 		administration.verifyApprovedGroupRelationGridData("Login ID",loginIdForCheckinginGrid,"Last Name",lastName);
 
 		//WR-V-35484-0360.05
+		testStepInfo("WR-V-35484-0360.05");
 		administration.verifyApprovedGroupRelationGridData("Login ID",loginIdForCheckinginGrid,"Title / Occupation",titleOccupation);
 
 		//WR-V-35484-0360.06
+		testStepInfo("WR-V-35484-0360.06");
 		administration.verifyApprovedGroupRelationGridData("Login ID",loginIdForCheckinginGrid,"Phone Number",phoneNumber);
 
 		//WR-V-35484-0360.07
+		testStepInfo("WR-V-35484-0360.07");
 		administration.verifyApprovedGroupRelationGridData("Login ID",loginIdForCheckinginGrid,"Email",email);
 
 		//WR-V-35484-0360.09
+		testStepInfo("WR-V-35484-0360.09");
 		administration.verifyApprovedGroupRelationGridData("Login ID",loginIdForCheckinginGrid,"Security Group",securityGroup);
 
 		//WR-V-35484-0360.13
+		testStepInfo("WR-V-35484-0360.13");
 		administration.verifyApprovedGroupRelationGridData("Login ID",loginIdForCheckinginGrid,"Business Unit",businessUnit);
 
 		//WR-V-35484-0360.08
+		testStepInfo("WR-V-35484-0360.08");
 		administration.verifyGridContainingCheckbox("Security Group Relation");
 		//WR-V-35484-0360.10
+		testStepInfo("WR-V-35484-0360.10");
 		administration.verifyGridContainingCheckbox("Approval Group Relation");
 		//WR-V-35484-0360.11
+		testStepInfo("WR-V-35484-0360.11");
 		administration.verifyGridContainingCheckbox("Applies To CA");
 		//WR-V-35484-0360.12
+		testStepInfo("WR-V-35484-0360.12");
 		administration.verifyGridContainingCheckbox("Applies To NC");
 
-		//WR-V-35484-0360.14
-		//WR-V-35484-0360.15
-		//WR-V-35484-0360.16
-		//WR-V-35484-0360.17
-		//WR-V-35484-0360.18
+		//WR-V-35484-0360.14 - On hold due to complexity of accurately testing this requirement.
+		//WR-V-35484-0360.15 - On hold due to complexity of accurately testing this requirement.
+		//WR-V-35484-0360.16 - On hold due to complexity of accurately testing this requirement.
+		//WR-V-35484-0360.17 - On hold due to complexity of accurately testing this requirement.
+		//WR-V-35484-0360.18 - On hold due to complexity of accurately testing this requirement.
 
 
 

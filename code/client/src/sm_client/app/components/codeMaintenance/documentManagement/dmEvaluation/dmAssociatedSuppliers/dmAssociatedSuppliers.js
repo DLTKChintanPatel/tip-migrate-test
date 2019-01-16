@@ -1,4 +1,4 @@
-// LINT_TAG 7678803BFF4C3E821B33073B8BB9DABC0BEEACDA09EF1C5B60746DC6557B8400
+// LINT_TAG 9361518A348635284F55662DF7169861D159A0B527CFB8E49A98E3D615B89E66
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,10 +9,10 @@ import * as dx from 'DevExpress';
 import dmAssociatedSuppliersComponent from './dmAssociatedSuppliers.component';
 import dmAssociatedSuppliersService from './dmAssociatedSuppliers.svc';
 import caCategoryFindFormModule from '../../../../common/caCategoryFindForm/caCategoryFindForm';
-
+import supplierFindFormModule from '../../../../common/supplierFindForm/supplierFindForm';
 let dmAssociatedSuppliers = angular.module('dmAssociatedSuppliers', [
         'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-        caCategoryFindFormModule.name
+        caCategoryFindFormModule.name,supplierFindFormModule.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

@@ -1,3 +1,4 @@
+// LINT_TAG 616F7AB3E82CB6A2BB42702AEC3B23F240FE1D8997F42E3002F0D219611B0090
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,9 +13,9 @@ import CorrectiveActionFindForm from '../../../common/correctiveActionFindForm/c
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import dmReleaseService from './dmRelease.svc';
 import dmReleaseComponent from './dmRelease.component';
-
+import ReassigneeFindForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
 let dmRelease = angular.module('dmRelease', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'zoommemoform', 'correctiveactionfindform', 'infodrilldownform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'zoommemoform', 'reassigneefindform','correctiveactionfindform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
