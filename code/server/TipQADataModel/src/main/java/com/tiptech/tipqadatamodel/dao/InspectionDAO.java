@@ -1,4 +1,4 @@
-// LINT_TAG 5D8543022717B9A79FB38324A6D74C3A931FE81652C4DB595EF92672E55F3A19
+// LINT_TAG 9F121B4CB9EFA7FA1DA26FDA44BDFCA7417546D331C01EF124531A239AEC7752
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -30,10 +30,13 @@ import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
 import com.tiptech.tipqadatamodel.dto.CriteriaUsageDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
@@ -694,7 +697,7 @@ public class InspectionDAO extends BaseDAO {
     }
 
     private void ipInspectSelect ( StringBuilder sb ) {
-        sb.append( "SELECT IP_RECORD.DATE_INSP, \n" );
+        sb.append( "SELECT DISTINCT IP_RECORD.DATE_INSP, \n" );
         sb.append( "IP_RECORD.WORK_ORDER, \n" );
         sb.append( "IP_RECORD.PART_NUMBER, \n" );
         sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
@@ -763,11 +766,11 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "IP_RECORD.ATTACHMENT_GRP, \n" );
         sb.append( "IP_RECORD.USED_IN_Z14_SAMP, \n" );
         sb.append( "IP_RECORD.BUSINESS_UNIT, \n" );
-        sb.append( "IP_RECORD.USED_IN_1916_SAMP \n" );
+        sb.append( "IP_RECORD.USED_IN_1916_SAMP" );
         return;
     }
 
-    private IPInspectRecord arrayToIPInspectRecord ( Object item[] ) {
+    private IPInspectRecord arrayToIPInspectRecord ( Object item[], List<SelectDTO> selects ) {
         IPInspectRecord newRec = new IPInspectRecord();
 
         newRec.setDateInsp( (Date) item[0] );
@@ -862,6 +865,20 @@ public class InspectionDAO extends BaseDAO {
         newRec.setUsedInZ14Samp( (String) item[67] );
         newRec.setBusinessUnit( (String) item[68] );
         newRec.setUsedIn1916Samp( (String) item[69] );
+        
+        List<CustomDataDTO> addFields = new ArrayList<>();
+        if ( selects != null && selects.size() > 0 ) {
+            int i = 69;
+            for ( SelectDTO s : selects ) {
+                i++;
+                CustomDataDTO data = new CustomDataDTO();
+                data.setName(s.getSelectAs());
+                data.setDisplayName(s.getDisplayKey());
+                data.setCustomValue(item[i]);
+                addFields.add(data);
+            }
+        }
+        newRec.setAdditionalFields(addFields);
 
         return newRec;
     }
@@ -873,6 +890,7 @@ public class InspectionDAO extends BaseDAO {
         }
         StringBuilder sb = new StringBuilder( 4096 );
         ipInspectSelect( sb );
+        sb.append(" \n");
         sb.append( " FROM IP_RECORD \n" );
         sb.append( " LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
@@ -890,7 +908,7 @@ public class InspectionDAO extends BaseDAO {
 
         IPInspectRecord newRec = null;
         if ( qList != null && !qList.isEmpty() ) {
-            newRec = arrayToIPInspectRecord( qList.get( 0 ) );
+            newRec = arrayToIPInspectRecord( qList.get( 0 ), null);
         }
         return newRec;
     }
@@ -900,13 +918,14 @@ public class InspectionDAO extends BaseDAO {
         List<IPInspectRecord> records = new ArrayList<>();
 
         ipInspectSelect( sb );
+        sb.append(" \n");
         sb.append( "FROM IP_RECORD \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "WHERE IP_RECORD.BUSINESS_UNIT = :bu \n" );
-        sb.append( "AND IP_RECORD.R_Status = 'A' \n" );
+        sb.append( "AND IP_RECORD.R_STATUS = 'A' \n" );
         if ( StringUtils.isNotBlank( workOrder ) ) {
             sb.append( "AND IP_RECORD.WORK_ORDER = :wo \n" );
         }
@@ -948,7 +967,7 @@ public class InspectionDAO extends BaseDAO {
         List<Object[]> qList = query.list();
 
         for ( Object item[] : qList ) {
-            IPInspectRecord newRec = arrayToIPInspectRecord( item );
+            IPInspectRecord newRec = arrayToIPInspectRecord( item, null );
             records.add( newRec );
         }
 
@@ -960,6 +979,7 @@ public class InspectionDAO extends BaseDAO {
         List<IPInspectRecord> records = new ArrayList<>();
 
         ipInspectSelect( sb );
+        sb.append(" \n");
         sb.append( "FROM IP_RECORD \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
@@ -979,7 +999,7 @@ public class InspectionDAO extends BaseDAO {
         List<Object[]> qList = query.list();
 
         for ( Object item[] : qList ) {
-            IPInspectRecord newRec = arrayToIPInspectRecord( item );
+            IPInspectRecord newRec = arrayToIPInspectRecord( item, null );
             records.add( newRec );
         }
 
@@ -2556,6 +2576,71 @@ public class InspectionDAO extends BaseDAO {
             return critList.get(0);
         }
         return null;
+    }
+    
+    public List<IPInspectRecord> queryIpList(List<String> buList, QueryOptionsDTO qOptions) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<SelectDTO> selects = qOptions.getSelects();
+        
+        StringBuilder sql = new StringBuilder( 4096 );
+        
+        List<IPInspectRecord> records = new ArrayList<>();
+
+        ipInspectSelect( sql );
+        
+        // handle selection additions here
+        for(SelectDTO s : selects) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+        
+        sql.append( "FROM IP_RECORD \n" );
+        sql.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
+        sql.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
+        sql.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
+        sql.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :buList ) \n" );
+        
+        for(String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append(" \n");
+        }
+
+        sql.append( "WHERE IP_RECORD.BUSINESS_UNIT = :busUnit \n" );
+        sql.append( "AND IP_RECORD.R_STATUS = 'A' \n" );
+        
+        for(String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+
+        logger.debug("queryIpList: " + sql.toString());
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("busUnit", buList.get(0));
+        query.setParameterList("buList", buList);
+
+        Map<String, List> vars = qOptions.getLists();
+        for(String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for(String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+
+        List<Object[]> queryResponse = query.list();
+
+        for(Object item[] : queryResponse) {
+            IPInspectRecord newRec = arrayToIPInspectRecord( item, selects );
+            records.add( newRec );
+        }
+        
+        return records;
     }
     
 }
