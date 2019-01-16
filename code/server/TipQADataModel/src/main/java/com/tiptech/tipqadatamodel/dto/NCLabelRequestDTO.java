@@ -5,10 +5,14 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.NCLabel;
+import java.util.ArrayList;
+
 /**
  *
  * @author CSD5595
  */
+
 public class NCLabelRequestDTO extends BaseRequestDTO{
     private String ncNumber;
     private String woNumber;
@@ -19,7 +23,7 @@ public class NCLabelRequestDTO extends BaseRequestDTO{
     private String revision;
     private String author;
     private String description;
-    private String businessUnits;
+    
 
     public String getNcNumber() {
         return ncNumber;
@@ -77,14 +81,6 @@ public class NCLabelRequestDTO extends BaseRequestDTO{
         this.description = description;
     }
 
-    public String getBusinessUnits() {
-        return businessUnits;
-    }
-
-    public void setBusinessUnits(String businessUnits) {
-        this.businessUnits = businessUnits;
-    }
-
     public String getPartNumber() {
         return partNumber;
     }
@@ -101,6 +97,7 @@ public class NCLabelRequestDTO extends BaseRequestDTO{
         this.revision = revision;
     }
     
+   
     
     
 }

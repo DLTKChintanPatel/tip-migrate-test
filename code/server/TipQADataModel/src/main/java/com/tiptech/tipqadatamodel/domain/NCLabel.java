@@ -19,13 +19,13 @@ public class NCLabel {
         private String revision;
         private String author;
         private String description;
-        private String businessUnits;
+        
         
     
     public NCLabel(){
         }
 
-    public NCLabel(String ncNumber, String woNumber, String ncQty, String date,String defectLocation,String partNumber,String revision,String author,String description,String businessUnits){
+    public NCLabel(String ncNumber, String woNumber, String ncQty, String date,String defectLocation,String partNumber,String revision,String author,String description){
     this.ncNumber = ncNumber;
     this.woNumber = woNumber;
     this.ncQty = ncQty;
@@ -35,7 +35,7 @@ public class NCLabel {
     this.revision = revision;
     this.author = author;
     this.description = description;
-    this.businessUnits = businessUnits;
+    
     }
 
 //    public NCLabel() {
@@ -99,13 +99,7 @@ public class NCLabel {
         this.description = description;
     }
 
-    public String getBusinessUnits() {
-        return businessUnits;
-    }
-
-    public void setBusinessUnits(String businessUnits) {
-        this.businessUnits = businessUnits;
-    }
+   
     
     public String getPartNumber() {
         return partNumber;
