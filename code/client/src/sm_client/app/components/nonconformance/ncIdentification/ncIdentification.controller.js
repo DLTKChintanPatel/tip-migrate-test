@@ -1,4 +1,4 @@
-// LINT_TAG 56C0FFD3F65E5AC4022020C643496D97336D9341F0A0981FA54105FF27F99413
+// LINT_TAG DD3C74F28680FB6923D2DCC57BA39334B980C3A2B581F5C2EF432AF96C81CAF2
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -3445,8 +3445,8 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     updateSiteCode(lookUpArrayIsReady) {
+        this.ncRecord.siteCodeList = [];
         if (this.userData.restrictSupplier) {
-            this.ncRecord.siteCodeList = [];
             let ncSupplier = this.ncRecord.ncSupplier;
             for (var i in this.userData.supplierSiteCodeMap[ncSupplier]) {
                 this.ncRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[ncSupplier][i]);
