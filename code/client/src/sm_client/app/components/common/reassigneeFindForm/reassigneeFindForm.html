@@ -69,7 +69,7 @@
                         <div class="col-sm-4">
                             <label for="">Search On :</label>
                         </div>
-                        <div class="col-sm-offset-3 col-sm-5" >
+                        <div class="pull-right" >
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFieldsForAssigneeFindForm()" >{{vm.vari[0].CLEAR }}</button>
                             <button type="button" class="btn btn-default" ng-click="vm.findAssigneeModalClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>                            
                             <button type="button" class="btn btn-primary" ng-click="vm.queryToFindAssignee()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>    
@@ -213,7 +213,7 @@
                 </div>
                 <div id="findAssigneeQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
-                        <div class="col-sm-offset-8 col-sm-4">
+                        <div class="pull-right">
                             <button class="btn btn-default " type="button" ng-click="vm.findAssigneeModalClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
                             <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.assigneeGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
                         </div>

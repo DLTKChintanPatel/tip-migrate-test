@@ -1,4 +1,4 @@
-// LINT_TAG 24628935875A87C5102ABEE0B6D325B9B3066AFD75BDED2A598BA5C0DF7A0206
+// LINT_TAG 2F2D3A9CF0C1CA3B64609BA17116FCB9925712A509A3B451BCD64A1BA8B16DEC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3344,7 +3344,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.spcSetup = data.spcSetupList[0];
                         resolve(true);
                     } else {
-                        this.warningMemssage = this.vari[0].NO_SPC_SETUP_AVAILABLE;
+                        this.warningMessage = this.vari[0].NO_SPC_SETUP_AVAILABLE;
                         resolve(false);
                     }
                 }).catch(err => reject(err));

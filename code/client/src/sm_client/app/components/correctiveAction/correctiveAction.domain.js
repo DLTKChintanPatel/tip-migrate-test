@@ -1,4 +1,4 @@
-// LINT_TAG 8598AF9273B0EFEF4C7C0A52A80B268065A2934C04D35ADC8A9975C7D91EB28E
+// LINT_TAG CA195F6D2752E2FB83951992A4995741D43DE64163E3C8527E74CDD220A958C6
 'use strict';
 import $log from 'hlog';
 
@@ -149,7 +149,6 @@ class CorrectiveActionDomain {
     }
 
     getCaReturnState() {
-        console.log(`GETTING RETURN STATE: ${this.caReturnState}`);
         return this.caReturnState;
     }
 
