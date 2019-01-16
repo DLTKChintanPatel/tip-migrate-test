@@ -1,4 +1,4 @@
-// LINT_TAG D01B01A8F27D8FF3764EEF85B7EEBBDDC90EBB40EC1F51E6C68BC9B7331BFED7
+// LINT_TAG 7C85D8A984064431B449A191D453F3610440A3CEC06A2BE42982F48D0A577494
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1865,7 +1865,7 @@ class ComplaintHandlingController extends ComponentController {
             return this.complainthandlingservice.getAllCustomElements(params).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
                     if (data.elements && data.elements.length > 0) {
