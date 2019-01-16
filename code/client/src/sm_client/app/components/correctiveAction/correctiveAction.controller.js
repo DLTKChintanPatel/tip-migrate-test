@@ -1,4 +1,4 @@
-// LINT_TAG 69199CCD561BD177C8AEE54B0A7E2909682BCD320D846263E5CBBACC8D539BDE
+// LINT_TAG CCDF209C794C07F02115D7EB08A2E1784A4588ECBA7B2A1FE1931038C383BA6F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -140,7 +140,12 @@ class CorrectiveActionController extends ComponentController {
     }
 
     setReassignButton () {
-        this.domain.setReassignEnabled( this.domain.userHasEditAccess && this.Scope.name.indexOf( 'calist' ) == -1 && this.domain.getCaRecord() && this.domain.getCaRecord().isCaViewOnly == false && this.domain.getCaRecord().caStatus != 'CLS' );
+        this.domain.setReassignEnabled( 
+            this.domain.userHasEditAccess && 
+            this.Scope.name.indexOf( 'calist' ) == -1 && 
+            this.domain.getCaRecord() && 
+            (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) && 
+            this.domain.getCaRecord().caStatus != 'CLS' );
     }
 
     getPwadmin () {
