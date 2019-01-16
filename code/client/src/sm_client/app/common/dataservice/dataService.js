@@ -1,4 +1,4 @@
-// LINT_TAG 2F4C2B21183A41702F538BCDB8944922DCF8759DEBA53C2E20AACBF25D721052
+// LINT_TAG C2825725F8FF90EADEB22D1C77B1413D78002188101F9EE090C8EB3A794901F1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5920,6 +5920,10 @@ class DataService {
 
     saveCaCategoryData(params) {
         return this.doPut('ca/updateCaCategory', params);
+    }
+
+    getInspToLotQtyList(params) {
+        return this.doPut('cm/getInspToLotQtyList', params);
     }
 
     static factory($q, $http, restService) {

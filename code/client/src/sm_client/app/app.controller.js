@@ -1,4 +1,4 @@
-// LINT_TAG 4E4D4A264D7DAA2D26C4D3BC97368F701DE5D6688A0674485B379692322CBAF7
+// LINT_TAG 91EA2AA7630B20ECD15575EF6814E7CD7A855822E77D4BBC8C2D7E510DFCD8A7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1947,10 +1947,10 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap.RIfrmRiRecord70 ? this.userData.menuAccessMap.RIfrmRiRecord70.accessType : "N"
                             },
                             {
-                                "isVisible": true,
+                                "isVisible": this.userCanViewPage('RIfrmRiCommodityToCriteria70'),
                                 "name": lang.COMMODITY_TO_COMMON_RELATION,
                                 "url": "app.ricommoditytocommonrelation.ricommodityquery",
-                                "accessType": "E"
+                                "accessType": this.userData.menuAccessMap.RIfrmRiCommodityToCriteria70 ? this.userData.menuAccessMap.RIfrmRiCommodityToCriteria70.accessType : "N"
                             },
                             {
                                 "isVisible": this.userCanViewPage('RIfrmClauseToCriteria70'),
@@ -1959,10 +1959,16 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap.RIfrmClauseToCriteria70 ? this.userData.menuAccessMap.RIfrmClauseToCriteria70.accessType : "N"
                             },
                             {
-                                "isVisible": true,
+                                "isVisible": this.userCanViewPage('RIfrmRiPgrpToCrit70'),
                                 "name": lang.PART_GROUP_TO_COMMON_RELATION,
                                 "url": "app.ripartgrouptocommonrelation.ripartgroupquery",
-                                "accessType": "E"
+                                "accessType": this.userData.menuAccessMap.RIfrmRiPgrpToCrit70 ? this.userData.menuAccessMap.RIfrmRiPgrpToCrit70.accessType : "N"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmGInspLevelToLot99'),
+                                "name": lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
+                                "url": "app.inspectionleveltolotqty.inspectionlevellist",
+                                "accessType": this.userData.menuAccessMap.RIfrmGInspLevelToLot99 ? this.userData.menuAccessMap.RIfrmGInspLevelToLot99.accessType : "N"
                             },
                         ]
                     },
