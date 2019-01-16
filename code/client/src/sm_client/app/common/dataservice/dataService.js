@@ -1,4 +1,4 @@
-// LINT_TAG 7F330986AA489C4BEC61AD1849631331C4290BC3F7C7429E8012273A6EAEF6F2
+// LINT_TAG B2EB5B0427E1A73C2711F5D19206E1B2FA051E41CBC44969EA5EB21E858C3200
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3186,6 +3186,10 @@ class DataService {
 
     findClauseCodeList(params) {
         return this.doPut('find/getClauseCodes', params);
+    }
+
+    findSourceCodeList(params) {
+        return this.doPut('find/sourceCode', params);
     }
 
     //PwAdmins
