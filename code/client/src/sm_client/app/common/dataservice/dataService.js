@@ -5846,6 +5846,10 @@ class DataService {
         return this.doPut('ncGeneral/saveCaEscalationData', params);
     }
 
+    updateSaveRiTransact(params) {
+        return this.doPut('ri/updateSaveRiTransact', params);
+    }
+
     getSampleMethodListForCodeMaintenance(params) {
         return this.doPut('cm/getSampleMethodList', params);
     }

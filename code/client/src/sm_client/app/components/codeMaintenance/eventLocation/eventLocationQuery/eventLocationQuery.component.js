@@ -1,4 +1,4 @@
-// LINT_TAG 9C2F13C6D3E902252D19286EDE1DAF20136507AD47D916FF39E1893FAB794BA4
+// LINT_TAG C0133ACFD0307FB5D3EE0055F2101D7DDEEC4413AE6D9CB579B3C849A596BD91
 'use strict';
 import template from './eventLocationQuery.html!text';
 import controller from './eventLocationQuery.controller';

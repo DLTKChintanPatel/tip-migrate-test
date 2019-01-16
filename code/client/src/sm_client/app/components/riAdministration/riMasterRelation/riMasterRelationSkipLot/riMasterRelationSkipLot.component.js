@@ -1,4 +1,4 @@
-// LINT_TAG 13CE9AAA33D2F425116AAD668268825C310A4DBCD7DB1FA57D74B03D2CE83BA5
+// LINT_TAG CCAAA02343899A7B2B147174929AC41F444FF1E2AF7ABC8152DB3DC48979B6BC
 'use strict';
 import template from './riMasterRelationSkipLot.html!text';
 import controller from './riMasterRelationSkipLot.controller';

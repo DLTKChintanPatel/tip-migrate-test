@@ -1,4 +1,4 @@
-// LINT_TAG A2B96F1ECBE8AA0A9628690A06A8E1A7848EA6AF89D7B277BB591F586D5694A2
+// LINT_TAG 538E07703606E734502BF8D430701F622D147E0B59A6D51D5F8C00C82CE75775
 'use strict';
 import template from './riMasterRelationFirstReceipt.html!text';
 import controller from './riMasterRelationFirstReceipt.controller';
