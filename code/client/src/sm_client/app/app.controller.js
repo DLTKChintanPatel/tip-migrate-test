@@ -2001,7 +2001,7 @@ class AppController extends ComponentController {
                             {
                                 "isVisible": this.userCanViewPage('RIfrmRiMaster70'),
                                 "name": lang.RI_MASTER_RELATION,
-                                "url": "app.rimasterrelation",
+                                "url": "app.rimasterrelation.rimasterrelationquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
                             }
                         ]
@@ -2706,6 +2706,12 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaEscalation160'),
+                                        "name": lang.CATEGORY,
+                                        "url": "app.cacategory.cacategoryquery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaEscalation160 ? this.userData.menuAccessMap.CAfrmCaEscalation160.accessType : "N"
+                                    },
                                 ]
                             },
                             {

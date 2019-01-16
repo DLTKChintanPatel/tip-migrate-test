@@ -1,4 +1,4 @@
-// LINT_TAG EDD4886F9A256C4FB05F506CDE55A0EC1B618281039A85238C950F6B1BC1EC9D
+// LINT_TAG F9F8938BF6B1DEA39D41C25364D6640C472F15A78AB1CEFC5827E99B510D6BAC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -651,7 +651,7 @@ class NonconformanceController extends ComponentController {
                     };
                     this.dataService.getNcRecord(params1).then(data1 => {
                         if (data1.data.message) {
-                            this.warningMemssage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                            this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
                             angular.element('#warningMessNc').modal('show');
                         } else {
                             this.domain.setNcData(data1.data);
@@ -1909,7 +1909,7 @@ class NonconformanceController extends ComponentController {
             return this.nonconformanceservice.getAllCustomElements(params).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
                     if (data.elements && data.elements.length > 0) {

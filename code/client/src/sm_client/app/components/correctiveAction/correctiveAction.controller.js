@@ -1,4 +1,4 @@
-// LINT_TAG 4BB96F85E31AC347AED260AC2342141722547AE079CB3AAD41C53D3539F021F5
+// LINT_TAG 69199CCD561BD177C8AEE54B0A7E2909682BCD320D846263E5CBBACC8D539BDE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -50,7 +50,7 @@ class CorrectiveActionController extends ComponentController {
                 let data = result.data;
                 let message = data.message;
                 if (message) {
-                    this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
                     if (data.elements && data.elements.length > 0) {

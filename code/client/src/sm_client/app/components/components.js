@@ -130,6 +130,7 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
 import './codeMaintenance/issuetoUpdate/issuetoUpdate';
+import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -253,6 +254,7 @@ export default angular.module( 'app.components', [
     'app.gtescalation',
     'app.issuetoupdate',
     'app.rimasterrelation',
-    'app.rimaintenance'
+    'app.rimaintenance',
+    'app.cacategory'
 ] )
     .controller( 'ComponentController', ComponentController );

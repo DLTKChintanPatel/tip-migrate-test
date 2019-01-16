@@ -1,4 +1,4 @@
-// LINT_TAG D0656DC5E34919F2B67702D58A38745C189AD8B16FB23553B1F065841491DC62
+// LINT_TAG 350454BC551D9749F37277DBF28F94CB94435DFC1B567194A3ED7EE4591F799C
 'use strict';
 import template from './manufacturerSiteQuery.html!text';
 import controller from './manufacturerSiteQuery.controller';

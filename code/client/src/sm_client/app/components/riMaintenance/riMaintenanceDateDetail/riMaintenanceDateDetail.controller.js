@@ -1,4 +1,4 @@
-// LINT_TAG 12D977A32B1949700BA731D70DB2C8021D9E4BCE08E3BBF0ECE8C48BCFFF6976
+// LINT_TAG 35E518342C0F0050A0B327FA573E1B789D1A9E776F4C8E44C1A7EF8583009479
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -58,8 +58,6 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         }
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus == 'W' || !this.editAccessBasedOnModuleSetup;
-
         let self = this;
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(self);
 
@@ -83,7 +81,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
             this.initializeUILayout();
         });
-        $scope.$on('SAVE_CHANGES_SUCCESSFUL', () => {
+        $scope.$on('SAVE_RI_MAINTENANCE_CHANGES', () => {
             this.initializeUILayout();
         });
         this.initializeUILayout();

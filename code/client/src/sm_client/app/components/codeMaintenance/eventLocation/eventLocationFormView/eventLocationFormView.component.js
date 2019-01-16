@@ -1,4 +1,4 @@
-// LINT_TAG 315DA8CFE9698AD85D2A3FAB5A4B3D932A63CD8D925B09905B38A19EE362AE1D
+// LINT_TAG D0172B45CBBD3CDD702FC5CF53642F6575B3D5BB76A3B30F3B31FD207F0A9D13
 'use strict';
 import template from './eventLocationFormView.html!text';
 import controller from './eventLocationFormView.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG D53BDF3CD9A62F3F6C5F1E5A2CA617B1DC644728A7AE704A2FA4B6B6383031C2
+// LINT_TAG 1CAFD6AA4125F3D4E9A5FAB4E71BEF21BFD6ACFA8FEC8D4359BB3BB755E5B41E
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -39,7 +39,7 @@ class DMCategoryFormViewController extends DMCategoryController {
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             if (this.segmentRecord.dmCategory === '' && this.segmentRecord.dmCategory === null){
                 let warningMessage = "Please Enter a DM Category Code before continuing.";
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                angular.element("#agWarningModal").modal("show");
             } else {
                 self.saveFormData();
                 console.log('save: ' + 'dmCategoryFormView');
@@ -118,7 +118,6 @@ class DMCategoryFormViewController extends DMCategoryController {
     }
 
     loadData () {
-        //debugger;
         $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedRecord);

@@ -1,4 +1,4 @@
-// LINT_TAG 29B0D70DA4486764EB4187DF4EA3BCF5CD9FDA6CB18ADA09E983F1CD431D78C1
+// LINT_TAG C7CC7E23407BB6432706831F52EEC2C416EAA76F6CD5040FBBB835633E16B0F8
 'use strict';
 import $log from 'hlog';
 
@@ -37,6 +37,7 @@ class RiMaintenanceDomain {
         this.modifiedRiIdentRec = {};
         this.isIdentificationTabEdited = false;
         this.isDateDetailTabEdtied = false;
+        this.isTraceableCodesTabEdited = false;
         this.drawRedBorderRiIdent = {};
         this.displayLabelID = {
             supplier: 'SUPPLIER',
@@ -100,9 +101,12 @@ class RiMaintenanceDomain {
         this.queryCheckBoxData.skippable = undefined;
     }
 
-    clearIdentificationTab() {
+    clearTabs() {
         this.isIdentificationTabEdited = false;
         this.isDateDetailTabEdited = false;
+        this.isTraceableCodesTabEdited = false;
+        this.recordIsEdited = false;
+        this.recordNew = false;
         this.drawRedBorderRiIdent = {};
         this.savedDataConfirmMsgs = [];
         this.modifiedRiIdentRec = angular.copy(this.riIdentRec);
@@ -113,10 +117,7 @@ class RiMaintenanceDomain {
     }
 
     cancelChanges() {
-        this.recordIsEdited = false;
-        this.recordNew = false;
-        this.clearIdentificationTab();
-        this.clearCriteriaTab();
+        this.clearTabs();
     }
 
     checkEditStatusForAllTab() {

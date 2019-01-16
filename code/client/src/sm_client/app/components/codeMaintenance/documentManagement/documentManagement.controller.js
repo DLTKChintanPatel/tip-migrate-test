@@ -1,4 +1,4 @@
-// LINT_TAG 2CBE6DE34527CBCB0569316E6808CF87A8D2B0846F3B809F8063F547115E0CB2
+// LINT_TAG 10BA598C4FD350E67B183D3DF920C5CE791D67FCDBDD6B3A745DE2BCB88473CC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -643,7 +643,7 @@ class documentManagementController extends ComponentController {
                     };
                     this.dataService.getNcRecord(params1).then(data1 => {
                         if (data1.data.message) {
-                            this.warningMemssage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                            this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
                             angular.element('#warningMessNc').modal('show');
                         } else {
                             this.domain.setNcData(data1.data);
@@ -1867,7 +1867,7 @@ class documentManagementController extends ComponentController {
             return this.documentManagementservice.getAllCustomElements(params).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
                     if (data.elements && data.elements.length > 0) {
