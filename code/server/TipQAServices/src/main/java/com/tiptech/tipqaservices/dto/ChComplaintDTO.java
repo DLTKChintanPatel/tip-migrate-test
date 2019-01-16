@@ -1,4 +1,4 @@
-// LINT_TAG D163C52DDC0FFB7AC4CEAAC513B1750FF4B4D753FA10CD85FDCCB035D201D10C
+// LINT_TAG 7F7FC3255EDAB731B36D9E7FB2C1CEE30A37EDB10A7DF5FB65955B309C726DBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,7 +48,11 @@ public class ChComplaintDTO {
     
     //ChComplaintStd
     private long chComplaintStdPk;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateShipped;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateWarrantyExp;
     private String productGroup;
     private String productSubGroup;
