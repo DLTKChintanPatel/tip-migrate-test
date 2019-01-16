@@ -3,105 +3,60 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package active.directory.demo;
+package com.tiptech.tipqaservices.service.activedirectory;
 
 import javax.naming.directory.Attributes;
 
 /**
+ * User Class
  *
- * @author CSD5601
  * Used to represent a User in Active Directory
+ *
+ * @author Pakaj
  */
 public class User {
-    
-        private String displayname;
-        private String manager;
-        /*
-        private String userPrincipal;
-        private String commonName;
-        private String canonicalName;
-        private String userAccountControl;
-        private String accountExpires;
-        private String samAccountName;        
-        private String distinguishedName;
-        */
-        public User(Attributes attr) throws javax.naming.NamingException {
-            /*
-            samAccountName = (String) attr.get("samAccountName").get();
-            //userPrincipal = (String) attr.get("userPrincipalName").get();
-            commonName = (String) attr.get("cn").get();
-            distinguishedName = (String) attr.get("distinguishedName").get();
-            canonicalName=(String) attr.get("canonicalName").get();
-            userAccountControl=(String) attr.get("userAccountControl").get();
-            accountExpires=(String) attr.get("accountExpires").get();
-           */
-            manager=(String) attr.get("manager").get();
-            displayname=(String) attr.get("displayname").get();
- 
-        }
-       public void showUserDetails(){
-           
-              
-             String[] managerInformation=manager.split("[=,]");
-             System.out.println("Manager Name: "+managerInformation[1]);             
-             System.out.println("Employee Name: "+displayname);
-       }
- 
-       /*
-        public String getUserPrincipal(){
-            return userPrincipal;
-        }
- 
-        public String getCommonName(){
-            return commonName;
-        }
- 
-        public String getDistinguishedName(){
-            return distinguishedName;
-        }
- 
-        public String toString(){
-            return getDistinguishedName();
-        }
 
-    public String getCanonicalName() {
-        return canonicalName;
+    /**
+     * The displayname is used for Employee Name storage.
+     */
+    private String displayname;
+    /**
+     * The manager is used for Manager Name storage.
+     */
+    private String manager;
+
+    /**
+     * constructor with parameter to Initializes the class properties.
+     *
+     * @param attributes
+     * @throws NamingException
+     */
+    public User(Attributes attributes) throws javax.naming.NamingException {
+
+        /**
+         * attributes.get(String key) will get the attribute .
+         *
+         * @param attributes
+         */
+        manager = (String) attributes.get("manager").get();
+        displayname = (String) attributes.get("displayname").get();
+
     }
 
-    public void setCanonicalName(String canonicalName) {
-        this.canonicalName = canonicalName;
-    }
+    /**
+     * showUserDetails() method is going to show the user details like employee
+     * name and his manager name
+     *
+     */
+    public void showUserDetails() {
 
-    public String getUserAccountControl() {
-        return userAccountControl;
+        /**
+         * Call spilt() method to find the manager name from received manager
+         * string
+         *
+         */
+        String[] managerInformation = manager.split("[=,]");
+        System.out.println("Manager Name: " + managerInformation[1]);
+        System.out.println("Employee Name: " + displayname);
     }
-
-    public void setUserAccountControl(String userAccountControl) {
-        this.userAccountControl = userAccountControl;
-    }
-
-    public String getAccountExpires() {
-        return accountExpires;
-    }
-
-    public void setAccountExpires(String accountExpires) {
-        this.accountExpires = accountExpires;
-    }
-
-    public String getSamAccountName() {
-        return samAccountName;
-    }
-
-    public void setSamAccountName(String samAccountName) {
-        this.samAccountName = samAccountName;
-    }
-      
-    public String getManager() {
-        return manager;
-    }
-
-    public void setManager(String manager) {
-        this.manager = manager;
-    }
-   */
- }
+}
