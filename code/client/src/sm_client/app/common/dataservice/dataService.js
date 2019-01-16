@@ -1,4 +1,4 @@
-// LINT_TAG B2EB5B0427E1A73C2711F5D19206E1B2FA051E41CBC44969EA5EB21E858C3200
+// LINT_TAG 2F4C2B21183A41702F538BCDB8944922DCF8759DEBA53C2E20AACBF25D721052
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4308,6 +4308,10 @@ class DataService {
 
     getComplaintCodeList(params) {
         return this.doPut('cm/getComplaintCodeList', params);
+    }
+
+    findComplaintCodeList(params) {
+        return this.doPut('find/complaintCodeList', params);
     }
 
     getDefectList(params) {
