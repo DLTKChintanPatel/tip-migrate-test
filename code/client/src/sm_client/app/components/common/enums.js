@@ -1,4 +1,4 @@
-// LINT_TAG 14D5C5151F2A936F44E55D80E076F752B0FE676C00BF27768444FF20755A8FF5
+// LINT_TAG A1D6629433DB67A4AF9A37E272B5214CC147D826C49BE4C4E62D01FD27CC0D75
 'use strict';
 
 class Enums {
@@ -661,6 +661,8 @@ class Enums {
         // RI Maintenance
         this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER = "riMaintenanceClauseCodeListGridContainer";
         this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME = "riMaintenanceClauseCodeListGenericName";
+        this.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GRID_CONTAINER = "riMaintenanceTraceableCodeListGridContainer";
+        this.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GENERIC_NAME = "riMaintenanceTraceableCodeListGenericName";
     }
 }
 

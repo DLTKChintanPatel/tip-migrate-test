@@ -1,4 +1,4 @@
-// LINT_TAG 9B72EF23EFCF11A6090CC751691EACFEA703161530E309D7238D08E193555D42
+// LINT_TAG 7485C8C5905EAAAAED4F84A454863F76C3897D08FD3A0BA9AF285957791572F7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,6 +12,7 @@ import riMaintenanceList from './riMaintenanceList/riMaintenanceList';
 import riMaintenanceIdentification from './riMaintenanceIdentification/riMaintenanceIdentification';
 import riMaintenanceDateDetail from './riMaintenanceDateDetail/riMaintenanceDateDetail';
 import riMaintenanceClauseCode from './riMaintenanceClauseCode/riMaintenanceClauseCode';
+import riMaintenanceTraceableCodes from './riMaintenanceTraceableCodes/riMaintenanceTraceableCodes';
 // import riMaintenanceCriteria from './riMaintenanceCriteria/riMaintenanceCriteria';
 // import RITraceableResult from './riMaintenanceResult/traceableResult/traceableResult';
 // import RINonTraceableResult from './riMaintenanceResult/nonTraceableResult/nonTraceableResult';
@@ -44,6 +45,7 @@ let riMaintenance = angular.module('app.rimaintenance', [
     riMaintenanceIdentification.name,
     riMaintenanceDateDetail.name,
     riMaintenanceClauseCode.name,
+    riMaintenanceTraceableCodes.name,
     // riMaintenanceCriteria.name,
     // RINonTraceableResult.name,
     // RITraceableResult.name,
