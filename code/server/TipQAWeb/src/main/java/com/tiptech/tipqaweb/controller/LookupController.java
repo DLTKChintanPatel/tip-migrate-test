@@ -1,4 +1,4 @@
-// LINT_TAG C7A378AF120DF00B30E8C16632EBD1BEB48B89A2596776A2B377BDDFCFD871B9
+// LINT_TAG 631226D90852BBBB531A30F7DC4D4839EA48BF1A1DF475591EEFA2AFDF994BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,6 +105,8 @@ import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomerTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
@@ -998,6 +1000,21 @@ public class LookupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetGAutoLevelListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/sourceCode", method = RequestMethod.PUT)
+    public SourceCodeFindFormResponseDTO findSourceCode(@RequestBody SourceCodeFindFormRequestDTO request) {
+        SourceCodeFindFormResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = lookupService.getSourceCodes(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SourceCodeFindFormResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

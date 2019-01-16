@@ -1,4 +1,4 @@
-// LINT_TAG 92CEF31FF85D73EFBDF3182D4E0E5617A74E1635BFB69424615963B214207E97
+// LINT_TAG D2A4F9E4F8082D4AD3BC95B2B6B16771B414F40D4597815FCE6033474736B59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BinLocationDAO;
+import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
@@ -182,6 +183,8 @@ import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
@@ -334,6 +337,9 @@ public class LookupService {
     
     @Autowired
     private GClauseCodeDAO gClauseCodeDAO;
+    
+    @Autowired
+    private ChSourceDAO chSourceDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -987,5 +993,12 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         subscriptionIdentFindFormResponseDTO.setSubscriptionIdentList(subscriptionDAO.getSubscriptionIdents(request.getSubscriptionIdent(), request.getSubscriptionDesc(), "A", businessUnits));
         return subscriptionIdentFindFormResponseDTO;
+    }
+    
+    public SourceCodeFindFormResponseDTO getSourceCodes(SourceCodeFindFormRequestDTO request) {
+        SourceCodeFindFormResponseDTO response = new SourceCodeFindFormResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setSourceList(chSourceDAO.getSourceCodeList(request.getSourceCode(), request.getSourceDesc(), "A", businessUnits));
+        return response;
     }
 }
