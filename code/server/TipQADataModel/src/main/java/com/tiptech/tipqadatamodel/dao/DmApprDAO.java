@@ -1,3 +1,4 @@
+// LINT_TAG 949C82B3E060D04F14E89A0AB9A623138C0B5222F58D5467F3DD91DC6863DE1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,20 +50,23 @@ public class DmApprDAO extends BaseDAO{
         DmAppr response = (DmAppr) cr.uniqueResult();
         return response;
     }
-    public DmAppr saveOrUpdate(DmAppr dmAppr,boolean isNew) throws Throwable{
-        
-                Transaction tx = null;
+    public DmAppr saveOrUpdate(DmAppr dmAppr) throws Throwable {
+
+        Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            if (isNew) {
-                session.save(dmAppr);
-//                for(DmCatToAprovals dmCatToAprovals: dmCatToAprovalsList){
-//                   session.save(dmCatToAprovals);
-//                }
-            } else {
-                session.update(dmAppr);
+            Criteria cr = session.createCriteria(DmAppr.class);
+            cr.add(Restrictions.eq("dmsn", dmAppr.getDmsn()));
+            cr.add(Restrictions.eq("businessUnit", dmAppr.getBusinessUnit()));
+            cr.add(Restrictions.eq("presp", dmAppr.getPresp()));
+            DmAppr result = (DmAppr)cr.uniqueResult();
+            if(result != null) {
+                session.flush();
+                session.clear();
+                dmAppr.setDmApprPk(result.getDmApprPk());
             }
+            session.saveOrUpdate(dmAppr);
             tx.commit();
         } catch (Throwable e) {
             if (tx != null) {

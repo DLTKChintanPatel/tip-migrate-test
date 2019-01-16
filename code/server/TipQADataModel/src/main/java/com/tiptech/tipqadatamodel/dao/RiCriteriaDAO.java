@@ -1,4 +1,4 @@
-// LINT_TAG 4BF7E6F08AFB17A2B46B6FD075C753D1A36C724E806EEBC0257EE091CE7F1AEF
+// LINT_TAG BE2BAB581B64ABEC2E682575FB349310379D13502E3983D402CA086BF7B5BF17
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -253,7 +253,7 @@ public class RiCriteriaDAO extends BaseDAO{
             throw e;
         }
     }
-    
+         
     public List<Object[]> getSpecCritUsageList(String critCode, long critSn, List<String> businessUnitList){
         List<Object[]> response = null;
         StringBuilder sql = new StringBuilder(2048);

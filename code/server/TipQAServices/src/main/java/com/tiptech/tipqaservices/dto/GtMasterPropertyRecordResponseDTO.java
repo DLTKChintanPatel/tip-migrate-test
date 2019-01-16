@@ -1,3 +1,4 @@
+// LINT_TAG 9014C847DBA09A6783139A74714DA10C5BE6B40DBA120EF75C75E3106B904444
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,10 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -14,14 +18,17 @@ import java.util.Date;
  *
  * @author SriHarsha
  */
-public class GtMasterPropertyRecordResponseDTO extends BaseDTO{
-      private String toolNum;
+public class GtMasterPropertyRecordResponseDTO extends BaseDTO {
+
+    private String toolNum;
     private String businessUnit;
     private String owningContract;
     private String contractAuthDoc;
-    @JsonDeserialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date contractAuthDate;
-    @JsonDeserialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date contractPostDate;
     private String owningOrganization;
     private String owningDepartment;
@@ -32,12 +39,15 @@ public class GtMasterPropertyRecordResponseDTO extends BaseDTO{
     private String loantype;
     private String industrialSecClass;
     private String custodian;
-    @JsonDeserialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invDate;
     private String invRefDoc;
-    @JsonDeserialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invRefDocDate;
-    @JsonDeserialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invPostDate;
     private Long toolQuantity;
     private BigDecimal cost;
@@ -380,6 +390,5 @@ public class GtMasterPropertyRecordResponseDTO extends BaseDTO{
     public void setFedSupplyClass(String fedSupplyClass) {
         this.fedSupplyClass = fedSupplyClass;
     }
-    
-    
+
 }

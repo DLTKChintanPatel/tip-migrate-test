@@ -1,8 +1,12 @@
-// LINT_TAG A9C5E9261D87C5614F944BEE4DFFE3D53DC9614FB9B22412E1E8C390EB7D5557
+// LINT_TAG 77F117D7AB168520D2CCE574620B79D0D5ACFFEE919EC01494CA3AF786327012
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -17,6 +21,8 @@ public class DmChildDocs  extends DomainBase {
      private String docRev;
      private String childDocRev;
      private String businessUnit;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String reasonModified;

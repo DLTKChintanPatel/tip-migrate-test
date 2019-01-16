@@ -1,4 +1,4 @@
-// LINT_TAG 5DF56CFBF90499E927A7CC861B98F2F1285A97E6DF581056A8EAADD1A0DCE053
+// LINT_TAG C7123F4E66050D5318F8F5417D3C19DBD6FCF7206DD9FCC790A2A86818E26FDA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -15,6 +15,7 @@ public class RiClauseToCrit  extends DomainBase {
      private String critCode;
      private Long critCodeOrder;
      private String businessUnit;
+     private String warehouse;
 
     public RiClauseToCrit() {
     }
@@ -32,6 +33,14 @@ public class RiClauseToCrit  extends DomainBase {
        this.critCode = critCode;
        this.critCodeOrder = critCodeOrder;
        this.businessUnit = businessUnit;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
     }
    
     public long getRiClauseToCritPk() {

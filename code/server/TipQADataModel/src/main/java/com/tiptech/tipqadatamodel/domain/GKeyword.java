@@ -1,6 +1,13 @@
-// LINT_TAG DC91DD2074CE3B825427F7457251D6CC8AAFCE7B60078AB54F23158CC4E27393
+// LINT_TAG 5D62881D82D045ED47ECA7C8E24D82A48D928850A84FFD7FDE3681A51ABE0F05
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
 
 
 
@@ -16,17 +23,23 @@ public class GKeyword  extends DomainBase {
      private String businessUnit;
      private String appliesToDmViewer;
      private String RStatus;
+     private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateModified;
 
     public GKeyword() {
     }
 
-    public GKeyword(long GKeywordPk, String keyword, String appliesToDm, String businessUnit, String appliesToDmViewer, String RStatus) {
+    public GKeyword(long GKeywordPk, String keyword, String appliesToDm, String businessUnit, String appliesToDmViewer, String RStatus,String whoModified, Date dateModified) {
        this.GKeywordPk = GKeywordPk;
        this.keyword = keyword;
        this.appliesToDm = appliesToDm;
        this.businessUnit = businessUnit;
        this.appliesToDmViewer = appliesToDmViewer;
        this.RStatus = RStatus;
+       this.whoModified = whoModified;
+       this.dateModified = dateModified;
     }
    
     public long getGKeywordPk() {
@@ -72,8 +85,21 @@ public class GKeyword  extends DomainBase {
         this.RStatus = RStatus;
     }
 
+    public String getWhoModified() {
+        return whoModified;
+    }
 
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
 
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
 
 }
 

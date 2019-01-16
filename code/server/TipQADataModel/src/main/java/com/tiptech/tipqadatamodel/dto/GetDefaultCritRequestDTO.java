@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author rs
  */
-public class RiGetDefaultCritRequestDTO extends BaseRequestDTO{
+public class GetDefaultCritRequestDTO extends BaseRequestDTO{
     private long critSn;
     private String parentBu;
 

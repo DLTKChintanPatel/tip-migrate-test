@@ -1,4 +1,4 @@
-// LINT_TAG C78072F9176321F370C5734950BC15A8A5E360F55190ADEC4BE875A8D709B6BE
+// LINT_TAG AD258265EF7588370A3AE597F244AE5581A2683075A3B18C05D5DDDD670BE417
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,9 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -21,6 +23,9 @@ import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
 import com.tiptech.tipqaservices.dto.ChListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChSerialMasterListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
@@ -118,7 +123,7 @@ public class ComplaintHandlingController {
         RecordLockingResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = recordLockingService.lockRecord(aRequest.getChsn(), "CH", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                response = recordLockingService.lockRecord(aRequest.getChsn(), "CH", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -238,4 +243,67 @@ public class ComplaintHandlingController {
         return response;
     }
     
+    @RequestMapping(value = "/ch/getChSerialMasterFromChSerialProduct", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChSerialMasterListResponseDTO getChSerialMasterFromChSerialProduct(@RequestBody ChSerialProductDTO req) {
+        ChSerialMasterListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.getChSerialMasterFromChSerialProduct(req);
+            }
+        } catch (Exception e) {
+            response = new ChSerialMasterListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/getChSerialMasterFromChSerialEvaluation", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChSerialEvaluationListResponseDTO getChSerialMasterFromChSerialEvaluation(@RequestBody ChSerialProductDTO req) {
+        ChSerialEvaluationListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.getChSerialMasterFromChSerialEvaluation(req);
+            }
+        } catch (Exception e) {
+            response = new ChSerialEvaluationListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/saveChSerialProduct", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO saveChSerialProduct(@RequestBody ChSerialProductListDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.saveChSerialProductPerLetterPerTracebility(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/deleteChSerialProduct", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO deleteChSerialProduct(@RequestBody ChSerialProductListDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.deleteChSerialProductPerLetterPerTracebility(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

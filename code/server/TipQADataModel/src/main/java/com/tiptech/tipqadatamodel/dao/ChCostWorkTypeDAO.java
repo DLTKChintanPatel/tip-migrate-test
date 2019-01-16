@@ -1,4 +1,4 @@
-// LINT_TAG 445158BA61F87508D4AAB4603450A0F61521873956883F3D6E156412FB83421C
+// LINT_TAG B54C74C22DEE9B81B354DBD60D371287BEA9ACA5AC98BE7256AAF752E7B04B37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,9 +8,12 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -20,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "ChCostWorkTypeDAO")
 @Transactional
-public class ChCostWorkTypeDAO {
+public class ChCostWorkTypeDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -50,5 +53,41 @@ public class ChCostWorkTypeDAO {
         List<ChCostWorkType> chCostWorkType = session.createQuery(criteria).getResultList();
         return chCostWorkType;
     } 
+    
+    public List<ChCostWorkType> getCostWorkTypeList(ChCostWorkType chCostWorkType, List<String> businessUnitList, String rStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChCostWorkType> criteria = builder.createQuery(ChCostWorkType.class);
+        Root<ChCostWorkType> root = criteria.from(ChCostWorkType.class);
+        
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            predicates.add(builder.equal(root.get("RStatus"), rStatus));
+        }else{
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
+        }
+        
+        if(!StringHelper.isNullorEmpty(chCostWorkType.getCostWorkType())){
+            if(chCostWorkType.getCostWorkType().contains("%") || chCostWorkType.getCostWorkType().contains("_")){
+                predicates.add(builder.like(root.get("costWorkType"), chCostWorkType.getCostWorkType()));
+            }else{
+                predicates.add(builder.equal(root.get("costWorkType"), chCostWorkType.getCostWorkType()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(chCostWorkType.getCostWorkTypeDesc())){
+            if(chCostWorkType.getCostWorkTypeDesc().contains("%") || chCostWorkType.getCostWorkTypeDesc().contains("_")){
+                predicates.add(builder.like(root.get("costWorkTypeDesc"), chCostWorkType.getCostWorkTypeDesc()));
+            }else{
+                predicates.add(builder.equal(root.get("costWorkTypeDesc"), chCostWorkType.getCostWorkTypeDesc()));
+            }
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<ChCostWorkType> chCostWorkTypeList = session.createQuery(criteria).getResultList();
+        return chCostWorkTypeList;
+    }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 1CE2B37565F15F849D0606B6F61E7A2F68E22AC2F672F34DAB875FDDA1DC1681
+// LINT_TAG FA4B04D4CB5D01DE720391D08739E6F94F68972F7B98DF2BFB9375C884A6DE41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,11 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     private boolean isLotControlled;
     private boolean createFromSi;
     private boolean createFromSFE;
+    private boolean createFromDiscrepancy;
+    private boolean createFromDisposition;
+    private long parentNcsn;
+    private String parentNcLetter;
+    private long parentLineNumber;
     private Nonconform nonconformance;
     private NcHoldRel ncHoldRel;
     private boolean userAcceptedAllWarnings;
@@ -115,6 +120,46 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
 
     public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
         this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+
+    public boolean isCreateFromDiscrepancy() {
+        return createFromDiscrepancy;
+    }
+
+    public void setCreateFromDiscrepancy(boolean createFromDiscrepancy) {
+        this.createFromDiscrepancy = createFromDiscrepancy;
+    }
+
+    public boolean isCreateFromDisposition() {
+        return createFromDisposition;
+    }
+
+    public void setCreateFromDisposition(boolean createFromDisposition) {
+        this.createFromDisposition = createFromDisposition;
+    }
+
+    public long getParentNcsn() {
+        return parentNcsn;
+    }
+
+    public void setParentNcsn(long parentNcsn) {
+        this.parentNcsn = parentNcsn;
+    }
+
+    public String getParentNcLetter() {
+        return parentNcLetter;
+    }
+
+    public void setParentNcLetter(String parentNcLetter) {
+        this.parentNcLetter = parentNcLetter;
+    }
+
+    public long getParentLineNumber() {
+        return parentLineNumber;
+    }
+
+    public void setParentLineNumber(long parentLineNumber) {
+        this.parentLineNumber = parentLineNumber;
     }
     
     public Nonconform getNonconformance() {

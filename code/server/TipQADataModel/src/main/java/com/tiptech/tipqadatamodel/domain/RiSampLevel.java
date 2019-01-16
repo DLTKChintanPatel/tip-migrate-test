@@ -1,6 +1,10 @@
-// LINT_TAG F8CD9FF8666B271EBA94F1EEA26D049EBEE0E8A32507A2C80DB9B2665B5032F0
+// LINT_TAG 47C0767DF6C9E300A167399F3B6BEBA290D4FB7E3F6DC1D969C1E90DE70BE48E
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -15,6 +19,8 @@ public class RiSampLevel implements Serializable {
     private String prevLevel;
     private String changeDirection;
     private String changeId;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date changeDate;
     private String changeSource;
     private String changeReason;
@@ -23,8 +29,13 @@ public class RiSampLevel implements Serializable {
     private String rStatus;
     private String businessUnit;
     private String discontinue;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date changeEvent;
     private long riMasterPk;
+    //Non Db Field
+    private String riSampleType;
+    private String isEdited; 
 
     public RiSampLevel() {
     }
@@ -148,5 +159,23 @@ public class RiSampLevel implements Serializable {
     public void setRiMasterPk(long riMasterPk) {
         this.riMasterPk = riMasterPk;
     }
+    
+    public String getRiSampleType() {
+        return riSampleType;
+    }
+
+    public void setRiSampleType(String riSampleType) {
+        this.riSampleType = riSampleType;
+    }
+
+    public String getIsEdited() {
+        return isEdited;
+    }
+
+    public void setIsEdited(String isEdited) {
+        this.isEdited = isEdited;
+    }
+    
+    
 
 }

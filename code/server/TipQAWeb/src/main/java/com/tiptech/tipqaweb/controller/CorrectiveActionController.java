@@ -1,4 +1,4 @@
-// LINT_TAG 3A851FF2344A7971FF629DEBE84692EB23B51BE7F4D59D56E7C486D92009D734
+// LINT_TAG A17C0BBF253034DCA160F4931E59C5FF30D4712D492C494F3EE5A3C8FA55487C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,9 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CACategorySaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
@@ -19,10 +21,12 @@ import com.tiptech.tipqadatamodel.dto.CaFactoryCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CorrectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
@@ -60,6 +64,7 @@ import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
@@ -80,6 +85,7 @@ import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
@@ -91,6 +97,7 @@ import com.tiptech.tipqaservices.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
+import static java.util.Objects.isNull;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -574,7 +581,7 @@ public class CorrectiveActionController {
         RecordLockingResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                return recordLockingService.lockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                return recordLockingService.lockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1047,6 +1054,73 @@ public class CorrectiveActionController {
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
 
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/caGeneral/getCaListForEsca", method = RequestMethod.PUT)
+    public @ResponseBody
+    CorrectListResponseDTO getCaListForEsca(@RequestBody CaListEscalationRequestDTO req) {
+        CorrectListResponseDTO response = null;
+        try {
+            if (req.getBusinessUnit() != null) {
+                response = correctiveActionService.getCaListForEsca(req);
+            }
+        } catch (Exception e) {
+            response = new CorrectListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ncGeneral/saveCaEscalationData", method = RequestMethod.PUT)
+    public @ResponseBody
+    CorrectListResponseDTO saveCaEscalationData(@RequestBody SaveCaEscalationDataRequestDTO req) {
+        CorrectListResponseDTO response = null;
+        try {
+            if (!isNull(req.getCorrect())) {
+                response = correctiveActionService.saveCaEscalationData(req);
+            }
+        } catch (Exception e) {
+            response = new CorrectListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/getCaCategoryListByQuery", method = RequestMethod.PUT)
+    public @ResponseBody
+    CaCategoryListResponseDTO getCaCategoryList(@RequestBody CaCategoryListRequestDTO req) {
+        CaCategoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCaCategories(req);
+            }
+        } catch (Exception e) {
+            response = new CaCategoryListResponseDTO();
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/updateCaCategory", method = RequestMethod.PUT)
+    public ResultDTO updateDMCategory(@RequestBody CACategorySaveUpdateRequestDTO req) {
+        ResultDTO response = new ResultDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.saveUpdateCaCategoryData(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

@@ -1,8 +1,14 @@
-// LINT_TAG 4FE338A67566DCAB8AC2A60B7E63088CB436A09FA274E31FC26C5FE16F13EA65
+// LINT_TAG FB454D32307CBC9EBB091F8E9CB58D123A1F427C5336A1B49640349BC128EE12
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -11,37 +17,53 @@ import java.util.Date;
 public class RiMaster  extends DomainBase {
 
 
-     private long riMasterPk;
-     private String partNumber;
-     private String partRevision;
-     private String supplier;
-     private String manufacturer;
-     private String useAsSkipLot;
-     private Long lotsSkipped;
-     private Long skipFrequency;
-     private Date lastSkipDate;
-     private Long lastSkipSn;
-     private Date lastInspection;
-     private Long overrideDays;
-     private Long qualLotsReq;
-     private Long qualLotsCompl;
-     private Long qualDays;
-     private String useAsFirstRcpt;
-     private Date firstDate;
-     private String forceFOnNextR;
-     private Date changeDate;
-     private String RStatus;
-     private String businessUnit;
-     private String skipWhoMod;
-     private Date skipDateMod;
-     private Long skipRev;
-     private String frstRcptWhoMod;
-     private Date frstRcptDateMod;
-     private Long frstRcptRev;
-     private String allowSkipLotTmpl;
-     private String skipChngReason;
-     private String partFamily;
-     private String siteCode;
+     protected long riMasterPk;
+     protected String partNumber;
+     protected String partRevision;
+     protected String supplier;
+     protected String manufacturer;
+     protected String useAsSkipLot;
+     protected Long lotsSkipped;
+     protected Long skipFrequency;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     protected Date lastSkipDate;
+     protected Long lastSkipSn;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     protected Date lastInspection;
+     protected Long overrideDays;
+     protected Long qualLotsReq;
+     protected Long qualLotsCompl;
+     protected Long qualDays;
+     protected String useAsFirstRcpt;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     protected Date firstDate;
+     protected String forceFOnNextR;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     protected Date changeDate;
+     protected String RStatus;
+     protected String businessUnit;
+     protected String skipWhoMod;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     protected Date skipDateMod;
+     protected Long skipRev;
+     protected String frstRcptWhoMod;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     protected Date frstRcptDateMod;
+     protected Long frstRcptRev;
+     protected String allowSkipLotTmpl;
+     protected String skipChngReason;
+     protected String partFamily;
+     protected String siteCode;
+    //Non Db fields
+     protected Boolean isFirstReceiptModified;
+     protected Boolean isSkipLotModified;
+     protected Boolean isSamplingModified;
 
     public RiMaster() {
         super();
@@ -269,8 +291,31 @@ public class RiMaster  extends DomainBase {
         this.siteCode = siteCode;
     }
 
+    public Boolean getIsFirstReceiptModified() {
+        return isFirstReceiptModified;
+    }
 
+    public void setIsFirstReceiptModified(Boolean isFirstReceiptModified) {
+        this.isFirstReceiptModified = isFirstReceiptModified;
+    }
 
+    public Boolean getIsSkipLotModified() {
+        return isSkipLotModified;
+    }
+
+    public void setIsSkipLotModified(Boolean isSkipLotModified) {
+        this.isSkipLotModified = isSkipLotModified;
+    }
+
+    public Boolean getIsSamplingModified() {
+        return isSamplingModified;
+    }
+
+    public void setIsSamplingModified(Boolean isSamplingModified) {
+        this.isSamplingModified = isSamplingModified;
+    }
+    
+    
 
 }
 

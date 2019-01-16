@@ -1,4 +1,4 @@
-// LINT_TAG 705E12D43DBA9ED256CB2EB2B666027B52AD413C8D3DB540D9737A83EB165473
+// LINT_TAG 8201E493984F5AD987F42E71CD70C0FCEB65F563CDC04D52CDE685C3F17403B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,13 +10,11 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChCca;
 import com.tiptech.tipqadatamodel.domain.ChClosure;
-import com.tiptech.tipqadatamodel.domain.ChComplaint;
 import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
-import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
@@ -32,14 +30,13 @@ import java.util.List;
 public class ComplaintHandlingDTO extends BaseDTO {
     
     private ChIdentification chRecord;
-    private List<ChProduct> chProducts;
-    private List<ChComplaint> chComplaints;
+    private List<ChProductComplaintDTO> chProductComplaint;
     private List<ChEvaluation> chEvaluations;
     private List<ChCca> chCca;
     private List<ChAppr> chApprovals;
     private List<ChClosure> chClosures;
     private List<ChSerialMaster> serialMaster;
-    private ChType chTypeObj;
+    private ChType chTypeObject;
     private ChPwadmin chPwadmin;
     private List<ChCustomerType> customerTypes;
     private List<ChSource> sourceCodes;
@@ -63,20 +60,12 @@ public class ComplaintHandlingDTO extends BaseDTO {
         this.chRecord = chRecord;
     }
 
-    public List<ChProduct> getChProducts() {
-        return chProducts;
+    public List<ChProductComplaintDTO> getChProductComplaint() {
+        return chProductComplaint;
     }
 
-    public void setChProducts(List<ChProduct> chProducts) {
-        this.chProducts = chProducts;
-    }
-
-    public List<ChComplaint> getChComplaints() {
-        return chComplaints;
-    }
-
-    public void setChComplaints(List<ChComplaint> chComplaints) {
-        this.chComplaints = chComplaints;
+    public void setChProductComplaint(List<ChProductComplaintDTO> chProductComplaint) {
+        this.chProductComplaint = chProductComplaint;
     }
 
     public List<ChEvaluation> getChEvaluations() {
@@ -223,12 +212,12 @@ public class ComplaintHandlingDTO extends BaseDTO {
         this.doNotLockRecord = doNotLockRecord;
     }
 
-    public ChType getChTypeObj() {
-        return chTypeObj;
+    public ChType getChTypeObject() {
+        return chTypeObject;
     }
 
-    public void setChTypeObj(ChType chTypeObj) {
-        this.chTypeObj = chTypeObj;
+    public void setChTypeObject(ChType chTypeObject) {
+        this.chTypeObject = chTypeObject;
     }
 
     public boolean isSerialized() {

@@ -1,4 +1,4 @@
-// LINT_TAG 5C031733518F15EAA55AE42766DC39DAAEA1D8A2ABE01CB670B0F126B49EC7E
+// LINT_TAG D7009B5A3AE1435658A7E36E7FF350B198BF00F10416A368608D105670F4A3C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLetterDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingCaStatusDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingCaTypeDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
@@ -2321,5 +2322,27 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
         
         return response;
+    }
+    
+    public List<Correct> getCaEscList(CaListEscalationRequestDTO request, List<String> caTypeList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Correct.class);
+        if (!isNullorEmpty(request.getCaType())) {
+            cr.add(Restrictions.eq("caType", request.getCaType()));
+        } else {
+            cr.add(Restrictions.in("caType", caTypeList));
+        }
+        if (!isNullorEmpty(request.getCanumber())) {
+            cr.add(Restrictions.eq("canumber", request.getCanumber()));
+        }
+        if (request.getSelectedNcStatus().size() > 0) {
+            cr.add(Restrictions.in("caStatus", request.getSelectedNcStatus()));
+        }
+        if (!isNull(request.getNextEscDate())) {
+            cr.add(Restrictions.eq("nextEscDate", request.getNextEscDate()));
+        }
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        List<Correct> caRecord = cr.list();
+        return caRecord;
     }
 }

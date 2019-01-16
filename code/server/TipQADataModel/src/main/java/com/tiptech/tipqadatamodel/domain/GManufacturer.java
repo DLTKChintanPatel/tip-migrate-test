@@ -1,6 +1,9 @@
-// LINT_TAG 79F5C6AFA011D441DA06A3B51875E364D117DD2ACDD2F36D5E480EFF55BE94E3
+// LINT_TAG 62A49750DF037BA90B582DBF44E4382E2C3AEE698873073BBD7406BAC9DB54B1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -33,7 +36,26 @@ public class GManufacturer  extends DomainBase {
      private String cageCode;
      private String duns;
      private String caoAdp;
+     @JsonProperty("RStatus")
      private String RStatus;
+    private String issuingAgencyCode;
+    private String enterpriseIdentifier;
+
+    public String getIssuingAgencyCode() {
+        return issuingAgencyCode;
+    }
+
+    public void setIssuingAgencyCode(String issuingAgencyCode) {
+        this.issuingAgencyCode = issuingAgencyCode;
+    }
+
+    public String getEnterpriseIdentifier() {
+        return enterpriseIdentifier;
+    }
+
+    public void setEnterpriseIdentifier(String enterpriseIdentifier) {
+        this.enterpriseIdentifier = enterpriseIdentifier;
+    }
 
     public GManufacturer() {
     }

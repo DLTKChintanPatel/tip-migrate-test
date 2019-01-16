@@ -1,8 +1,9 @@
-// LINT_TAG 4845A5A9C56793C46B01F6E138DE763CF6950B9772906221F983C77E06F61704
+// LINT_TAG 9ED2146D5457CD5C08379F0ABB47BB5DEF4823A99AEBC3E43DFB8DB07B1B9576
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 
 /**
@@ -35,6 +36,7 @@ public class GStandardText  extends DomainBase {
      private String appliesToChEval;
      private String appliesToChCause;
      private String appliesToChClose;
+     @JsonProperty("RStatus")
      private String RStatus;
 
     public GStandardText() {

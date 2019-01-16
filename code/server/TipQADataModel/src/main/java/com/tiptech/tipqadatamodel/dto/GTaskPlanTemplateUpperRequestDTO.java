@@ -1,4 +1,4 @@
-// LINT_TAG 95481E04EC9D5B625968786A1CD2AFD77ADF8E83EAA7452429AB771195DEE480
+// LINT_TAG 2F9EB0DD66CEB9BDDFFAF345946504D9D60EA16A2B329028BDBD5EE1D30CE476
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.*;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 import java.util.List;
 
@@ -22,6 +26,8 @@ public class GTaskPlanTemplateUpperRequestDTO extends RequestDTO {
     private String rstatus;
     private String businessUnit;
     private String appliesToDM;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private boolean isDeleted;

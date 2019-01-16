@@ -18,7 +18,7 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class RiCriteriaDetailDropDownInfoResponseDTO extends BaseDTO{
+public class CriteriaDetailDropDownInfoResponseDTO extends BaseDTO{
     private List<GInspSkillLevel> skillLevelList;
     private List<GClassCode> classCodeList;
     private List<GDefectLocation> defectLocationList;

@@ -1,4 +1,4 @@
-// LINT_TAG 15A2BBA1EABE78B4DB48CC778D2E8CD0E23E6C22548F467FF88D75100EFB82E7
+// LINT_TAG 63D263E83E5AD1F54EDDE5AE9635ED5352C0A65202CD1AF9E355C20FA069F2AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1200,6 +1200,7 @@ public class NonconformanceDAO extends BaseDAO {
         return pwadmins;
     }
 
+    @Transactional
     public void mrbUpload(Nonconform aNonconformance, String holdStatus, String masterBusinessUnit) throws Exception {
         if(isNull(aNonconformance.getWorkOrder()) || aNonconformance.getWorkOrder().isEmpty()) {
             return;
@@ -1293,7 +1294,9 @@ public class NonconformanceDAO extends BaseDAO {
         String QtySubSelect = "(SELECT COALESCE(SUM(LINE_QTY), 0) as %s FROM NCLINE_D WHERE NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT "
                 + " and exists (select 1 from G_DISP_CODES where NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE and G_DISP_CODES.MRP_DIS_CODE = '%s')), ";
 
-        GWorkOrderOperationSteps steps = getUploadSteps(aNonconformance);
+        Session session = sessionFactory.getCurrentSession();
+        
+        GWorkOrderOperationSteps steps = getUploadSteps(session, aNonconformance);
 
         String hostOrg = "";
         String opControlInspection = "F";
@@ -1345,7 +1348,6 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" :OP_CONTROL_INSPECTION, :OP_CONTROL_MANUFACTURING, :OP_CONTROL_OSP, ");
         sql.append(" :HOLD_STATUS, :DATE_MODIFIED)");
 
-        Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.addEntity(GHostTrans.class);
 
@@ -1510,8 +1512,7 @@ public class NonconformanceDAO extends BaseDAO {
         query.executeUpdate();
     }
 
-    @Transactional
-    private GWorkOrderOperationSteps getUploadSteps(Nonconform aNonconformance) {
+    private GWorkOrderOperationSteps getUploadSteps(Session session, Nonconform aNonconformance) {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("select * ");  //HOST_ORGANIZATION, OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP
@@ -1523,7 +1524,6 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" and STEP_ORDER_SUB = :STEP_ORDER_SUB ");
         sql.append(" and ROUTE_REV = (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) ");
 
-        Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         Long stepOrder = aNonconformance.getStepOrder() == null ? 0 : aNonconformance.getStepOrder();
@@ -2071,8 +2071,14 @@ public class NonconformanceDAO extends BaseDAO {
             Nonconform nonconform = getNonconformance(ncsn, businessUnit);
             BigDecimal newCount = nonconform.getNcLotQty().add(transQty);
             nonconform.setNcLotQty(newCount);
-            newCount = nonconform.getNcQtyInsp().add(transQty);
-            nonconform.setNcQtyInsp(newCount);
+            /**
+             * 01/04/2019 : The following logic seems to be wrong based on discussion with predrag.
+             * We are adding the serial master quantity to quantity inspected and this is what predrag 
+             * feels as wrong since the inspected quantity value can be different.
+             * Also, there is a NPE because the NCQtyInsp is NULL and we are adding a transqty to it.
+             */
+            //newCount = nonconform.getNcQtyInsp().add(transQty);
+            //nonconform.setNcQtyInsp(newCount);
             newCount = nonconform.getNcQtyNc().add(transQty);
             nonconform.setNcQtyNc(newCount);
             session.update(nonconform);

@@ -1,3 +1,4 @@
+// LINT_TAG 11ADF368F89B67FCAF98C81A75896AA034E7DE5CFC4A31A73D77315A7DEC6F64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,11 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -19,6 +24,8 @@ public class GtMasterUsageResponseDTO extends BaseDTO{
     private String toolNum;
     private String receiverNum;
     private String partNumber;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateUsed;
     private String loginid;
     private String critCode;
