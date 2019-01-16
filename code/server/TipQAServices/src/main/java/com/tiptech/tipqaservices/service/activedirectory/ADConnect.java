@@ -1,3 +1,4 @@
+// LINT_TAG 321B4098C615F9E8A9BF12085135D9C457C27BBD65A53C6714E90C8BA0F757BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +10,6 @@ import java.util.Hashtable;
 import javax.naming.Context;
 import javax.naming.NamingEnumeration;
 import javax.naming.NamingException;
-import javax.naming.directory.Attribute;
 import javax.naming.directory.Attributes;
 import javax.naming.directory.SearchControls;
 import javax.naming.directory.SearchResult;
@@ -59,6 +59,9 @@ public class ADConnect {
     
      private static void printUserBasicAttributes(String username, LdapContext ctx,String domainSearch) {
         try {
+            if(username != null) {
+                //
+            }
  
     SearchControls constraints = new SearchControls();
     constraints.setSearchScope(SearchControls.SUBTREE_SCOPE);

@@ -1,4 +1,4 @@
-// LINT_TAG 883FE1BB26E64EC8AB7CD97FED92415B3B955D74E3B03D08B5608950F01B8E76
+// LINT_TAG B3014CC64B11396B888EB8977CA41FF68B09AD9D959158A68B9733AD15C8B89C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -20,6 +24,8 @@ public class RiMasterQueryRequestDTO {
     private String manufacturer;
     private String defectLocation;
     private String partFamily;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOfFirstReceipt;
     private String partCriticalityCode;
     private String recordUsedInFirstRcptChk;
@@ -30,7 +36,11 @@ public class RiMasterQueryRequestDTO {
     private Long qualifyingLotsReq;
     private Long overrideNumberOfDays;
     private String reasonChangedSkipLot;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateLastInspected;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateLastSkipped;
     private String recordUsedInSkipLotChk;
 
@@ -41,6 +51,8 @@ public class RiMasterQueryRequestDTO {
     private String changeSource;
     private String reasonChangedSampling;
     private String currentLevelRevision;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
     private String disContSampl;
     private String recordUsedInSampling;

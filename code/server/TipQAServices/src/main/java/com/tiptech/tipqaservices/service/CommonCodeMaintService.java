@@ -1,4 +1,4 @@
-// LINT_TAG B9935A807908961F03A0380DAFA9091A47738FAA9926E909F106E12AFAB044AD
+// LINT_TAG 6F5386DA86839AF311066839D3300C379414CECF3846FA5356A32E7DFD122AFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4152,6 +4152,8 @@ public class CommonCodeMaintService {
             manufacturer = gManufacturerDAO.getManufacturer(request.getManufacturer().getManufacturer(), businessUnits);
             GManufacturerExt ext = new GManufacturerExt();
             PropertyHelper.copyProperties(manufacturer, ext);
+            ext.setEnterpriseIdentifier(request.getManufacturer().getEnterpriseIdentifier());
+            ext.setIssuingAgencyCode(request.getManufacturer().getIssuingAgencyCode());
             gManufacturerDAO.saveOrUpdate(ext);
             response.setManufacturer(gManufacturerDAO.getManufacturer(request.getManufacturer().getManufacturer(), businessUnits));
             response.getManufacturer().setIssuingAgencyCode(ext.getIssuingAgencyCode());

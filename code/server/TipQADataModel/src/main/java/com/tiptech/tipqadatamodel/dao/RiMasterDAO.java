@@ -1,4 +1,4 @@
-// LINT_TAG AC9EA11A9FB373E8D6CD1D8691A7839C1585EAABFC0096FDD23C8A5E16D27029
+// LINT_TAG BE0361EE7321A52D0BF01BD6FB14E919DFDA0896BAA87D20491D859A20B4856D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.RiFirstRcptHist;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
+import com.tiptech.tipqadatamodel.domain.RiSampLevelHist;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultRecordDTO;
@@ -162,31 +163,40 @@ public class RiMasterDAO extends BaseDAO {
     @Transactional
     public List<RiMasterQueryResultRecordDTO> getRiMasterQueryResultList(List<String> businessUnitList, String businessUnit, String partNumber, String partRevision, String supplier, String siteCode, String manufacturer, String partFamily, String partCriticalityCode, Date dateOfFirstReceipt,
             String currentLevel, String previous, String changeDirection, String revisedBy, String changeSource, String reasonChangedSampling, String currentLevelRevision, Date dateRevised,
-            Long lotsSkipped, Long qualificationLots, Long skipLots, String reasonChangedSkipLot, Long qualifyingLotsRequested, Long overrideNumberOfDays, Date dateLastInspected, Date dateLastSkipped, String discontinueSampling, String recordUsedInSampling, String recordUsedInFirstReceiptChecking, String recordUsedInSkipLotChecking) {
-        
+            Long lotsSkipped, Long qualificationLots, Long skipLots, String reasonChangedSkipLot, Long qualifyingLotsRequested, Long overrideNumberOfDays, Date dateLastInspected, Date dateLastSkipped, String discontinueSampling, String recordUsedInSampling, String recordUsedInFirstReceiptChecking, String recordUsedInSkipLotChecking, String rStatus) {
+        boolean isSamplingFieldFilled = false;
+        if(!isNullorEmpty(currentLevel) || !isNullorEmpty(previous) || !isNullorEmpty(changeDirection) || !isNullorEmpty(revisedBy) || !isNullorEmpty(changeSource) || !isNullorEmpty(reasonChangedSampling) || !isNullorEmpty(currentLevelRevision) || !isNull(dateRevised) || !isNullorEmpty(discontinueSampling) || !isNullorEmpty(recordUsedInSampling)){
+            isSamplingFieldFilled = true;
+        }
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT RI_MASTER.*,\n"
-                + "         G_ITEM_MASTER.PART_CRITICALITY_CODE,\n"
-                + "         RI_SAMP_LEVEL.PLAN_CODE,\n"
-                + "         RI_SAMP_LEVEL.CURR_LEVEL,\n"
-                + "         RI_SAMP_LEVEL.PREV_LEVEL,\n"
-                + "         RI_SAMP_LEVEL.CHANGE_DIRECTION,\n"
-                + "         RI_SAMP_LEVEL.CHANGE_ID,\n"
-                + "         RI_SAMP_LEVEL.CHANGE_DATE as CHANGE_DATE_SAMPLE,\n"
-                + "         RI_SAMP_LEVEL.CHANGE_SOURCE,\n"
-                + "         RI_SAMP_LEVEL.CHANGE_REASON,\n"
-                + "         RI_SAMP_LEVEL.CURR_LVL_REV,\n"
-                + "         RI_SAMP_LEVEL.USE_AS_SAMP,\n"
-                + "         RI_SAMP_LEVEL.DISCONTINUE,\n"
-                + "         RI_SAMP_LEVEL.CHANGE_EVENT\n"
-                + "    FROM RI_MASTER RI_MASTER\n"
+        sql.append("SELECT DISTINCT RI_MASTER.*,\n"
+                + "         G_ITEM_MASTER.PART_CRITICALITY_CODE \n");
+//        if(isSamplingFieldFilled){
+//            sql.append("        , RI_SAMP_LEVEL.PLAN_CODE,\n"
+//                    + "         RI_SAMP_LEVEL.CURR_LEVEL,\n"
+//                    + "         RI_SAMP_LEVEL.PREV_LEVEL,\n"
+//                    + "         RI_SAMP_LEVEL.CHANGE_DIRECTION,\n"
+//                    + "         RI_SAMP_LEVEL.CHANGE_ID,\n"
+//                    + "         RI_SAMP_LEVEL.CHANGE_DATE as CHANGE_DATE_SAMPLE,\n"
+//                    + "         RI_SAMP_LEVEL.CHANGE_SOURCE,\n"
+//                    + "         RI_SAMP_LEVEL.CHANGE_REASON,\n"
+//                    + "         RI_SAMP_LEVEL.CURR_LVL_REV,\n"
+//                    + "         RI_SAMP_LEVEL.USE_AS_SAMP,\n"
+//                    + "         RI_SAMP_LEVEL.DISCONTINUE,\n"
+//                    + "         RI_SAMP_LEVEL.CHANGE_EVENT\n");
+//        }
+        
+        sql.append( "    FROM RI_MASTER RI_MASTER\n"
                 + "         LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n"
                 + "             ON     (RI_MASTER.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n"
-                + "                AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n"
-                + "         LEFT JOIN RI_SAMP_LEVEL RI_SAMP_LEVEL\n"
-                + "             ON     (RI_MASTER.RI_MASTER_PK = RI_SAMP_LEVEL.RI_MASTER_PK)\n"
-                + "                AND (RI_MASTER.BUSINESS_UNIT = RI_SAMP_LEVEL.BUSINESS_UNIT)\n"
-                + "   WHERE (RI_MASTER.BUSINESS_UNIT = :businessUnit)");
+                + "                AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n");
+        if(isSamplingFieldFilled){
+            sql.append(" LEFT JOIN RI_SAMP_LEVEL RI_SAMP_LEVEL\n"
+                + " ON (RI_MASTER.RI_MASTER_PK = RI_SAMP_LEVEL.RI_MASTER_PK)\n"
+                + " AND (RI_MASTER.BUSINESS_UNIT = RI_SAMP_LEVEL.BUSINESS_UNIT)\n");
+        }
+
+        sql.append("   WHERE (RI_MASTER.BUSINESS_UNIT = :businessUnit)");
         
         if(!isNullorEmpty(partNumber)) {
             if(partNumber.contains("%") || partNumber.contains("_")) {
@@ -236,56 +246,88 @@ public class RiMasterDAO extends BaseDAO {
             }
         }
         
-        if(!isNullorEmpty(currentLevel)) {
-            if(currentLevel.contains("%") || currentLevel.contains("_")) {
-                sql.append(" AND (RI_SAMP_LEVEL.CURR_LEVEL like :currentLevel)");
-            } else {
-                sql.append(" AND (RI_SAMP_LEVEL.CURR_LEVEL = :currentLevel)");
+        if(isSamplingFieldFilled){
+            if(!isNullorEmpty(currentLevel)) {
+                if(currentLevel.contains("%") || currentLevel.contains("_")) {
+                    sql.append(" AND (RI_SAMP_LEVEL.CURR_LEVEL like :currentLevel)");
+                } else {
+                    sql.append(" AND (RI_SAMP_LEVEL.CURR_LEVEL = :currentLevel)");
+                }
             }
-        }
-        
-        if(!isNullorEmpty(previous)) {
-            if(previous.contains("%") || previous.contains("_")) {
-                sql.append(" AND (RI_SAMP_LEVEL.PREV_LEVEL like :previous)");
-            } else {
-                sql.append(" AND (RI_SAMP_LEVEL.PREV_LEVEL = :previous)");
+
+            if(!isNullorEmpty(previous)) {
+                if(previous.contains("%") || previous.contains("_")) {
+                    sql.append(" AND (RI_SAMP_LEVEL.PREV_LEVEL like :previous)");
+                } else {
+                    sql.append(" AND (RI_SAMP_LEVEL.PREV_LEVEL = :previous)");
+                }
             }
-        }
-        
-        if(!isNullorEmpty(revisedBy)) {
-            if(revisedBy.contains("%") || revisedBy.contains("_")) {
-                sql.append(" AND (RI_SAMP_LEVEL.CHANGE_ID like :revisedBy)");
-            } else {
-                sql.append(" AND (RI_SAMP_LEVEL.CHANGE_ID = :revisedBy)");
+
+            if(!isNullorEmpty(revisedBy)) {
+                if(revisedBy.contains("%") || revisedBy.contains("_")) {
+                    sql.append(" AND (RI_SAMP_LEVEL.CHANGE_ID like :revisedBy)");
+                } else {
+                    sql.append(" AND (RI_SAMP_LEVEL.CHANGE_ID = :revisedBy)");
+                }
             }
-        }
-        
-        if(!isNullorEmpty(changeSource)) {
-            if(changeSource.contains("%") || changeSource.contains("_")) {
-                sql.append(" AND (RI_SAMP_LEVEL.CHANGE_SOURCE like :changeSource)");
-            } else {
+
+            if(!isNullorEmpty(changeSource)) {
                 sql.append(" AND (RI_SAMP_LEVEL.CHANGE_SOURCE = :changeSource)");
             }
-        }
-        
-        if(!isNullorEmpty(reasonChangedSampling)) {
-            if(reasonChangedSampling.contains("%") || reasonChangedSampling.contains("_")) {
-                sql.append(" AND (RI_SAMP_LEVEL.CHANGE_REASON like :reasonChangedSampling)");
-            } else {
-                sql.append(" AND (RI_SAMP_LEVEL.CHANGE_REASON = :reasonChangedSampling)");
+
+            if(!isNullorEmpty(reasonChangedSampling)) {
+                if(reasonChangedSampling.contains("%") || reasonChangedSampling.contains("_")) {
+                    sql.append(" AND (RI_SAMP_LEVEL.CHANGE_REASON like :reasonChangedSampling)");
+                } else {
+                    sql.append(" AND (RI_SAMP_LEVEL.CHANGE_REASON = :reasonChangedSampling)");
+                }
             }
+            
+            if(!isNullorEmpty(currentLevelRevision)) {
+                if(currentLevelRevision.contains("%") || currentLevelRevision.contains("_")) {
+                    sql.append(" AND (RI_SAMP_LEVEL.CURR_LVL_REV like :currentLevelRevision)");
+                } else {
+                    sql.append(" AND (RI_SAMP_LEVEL.CURR_LVL_REV = :currentLevelRevision)");
+                }
+            }
+
+            if(!isNullorEmpty(changeDirection)) {
+                sql.append(" AND (RI_SAMP_LEVEL.CHANGE_DIRECTION = :changeDirection)");
+            }
+
+            if(!isNullorEmpty(recordUsedInSampling)) {
+                sql.append(" AND (RI_SAMP_LEVEL.USE_AS_SAMP = :recordUsedInSampling)");
+            }
+            
+            if( dateRevised != null){
+                sql.append(" AND (RI_SAMP_LEVEL.CHANGE_DATE >= :dateRevisedFrom)\n" );
+                sql.append(" AND (RI_SAMP_LEVEL.CHANGE_DATE < :dateRevisedTo)\n" );
+            }
+            
+            if(!isNullorEmpty(discontinueSampling)){
+                sql.append(" AND (RI_SAMP_LEVEL.DISCONTINUE = :discontinueSampling)");
+            }
+            
         }
-        
-        if(!isNullorEmpty(changeDirection)) {
-            sql.append(" AND (RI_SAMP_LEVEL.CHANGE_DIRECTION = :changeDirection)");
-        }
-        
-        if(!isNullorEmpty(recordUsedInSampling)) {
-            sql.append(" AND (RI_SAMP_LEVEL.USE_AS_SAMP = :recordUsedInSampling)");
-        }
+
         
         if(!isNull(lotsSkipped)) {
             sql.append(" AND (RI_MASTER.LOTS_SKIPPED = :lotsSkipped)");
+        }
+        
+        if( dateOfFirstReceipt != null){
+            sql.append("         AND (RI_MASTER.FIRST_DATE >= :dateOfFirstReceiptFrom)\n" );
+            sql.append("         AND (RI_MASTER.FIRST_DATE < :dateOfFirstReceiptTo)\n" );
+        }
+        
+        if( dateLastInspected != null){
+            sql.append("         AND (RI_MASTER.LAST_INSPECTION >= :dateOfLastInspFrom)\n" );
+            sql.append("         AND (RI_MASTER.LAST_INSPECTION < :dateOfLastInspTo)\n" );
+        }
+                
+        if( dateLastSkipped != null){
+            sql.append("         AND (RI_MASTER.LAST_SKIP_DATE >= :dateLastSkippedFrom)\n" );
+            sql.append("         AND (RI_MASTER.LAST_SKIP_DATE < :dateLastSkippedTo)\n" );
         }
         
         if(!isNull(qualificationLots)) {
@@ -331,7 +373,7 @@ public class RiMasterDAO extends BaseDAO {
             sql.append(" AND (RI_MASTER.USE_AS_SKIP_LOT = :recordUsedInSkipLotChecking)");
         }
         
-        sql.append(" AND (RI_MASTER.R_STATUS = 'A')");
+        sql.append(" AND (RI_MASTER.R_STATUS = :rStatus)");
         sql.append(" ORDER BY RI_MASTER.PART_NUMBER,\n"
                 + "         RI_MASTER.PART_REVISION,\n"
                 + "         RI_MASTER.SUPPLIER,\n"
@@ -340,8 +382,10 @@ public class RiMasterDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         
-        query.addEntity(RiMasterQueryResultRecordDTO.class);
-        
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+                
         if(!isNullorEmpty(partNumber)) {
             query.setParameter("partNumber", partNumber);
         }
@@ -366,32 +410,47 @@ public class RiMasterDAO extends BaseDAO {
             query.setParameter("partFamily", partFamily);
         }
         
-        if(!isNullorEmpty(currentLevel)) {
-            query.setParameter("currentLevel", currentLevel);
-        }
-        
-        if(!isNullorEmpty(previous)) {
-            query.setParameter("previous", previous);
-        }
-        
-        if(!isNullorEmpty(revisedBy)) {
-            query.setParameter("revisedBy", revisedBy);
-        }
-        
-        if(!isNullorEmpty(changeSource)) {
-            query.setParameter("changeSource", changeSource);
-        }
-        
-        if(!isNullorEmpty(changeDirection)) {
-            query.setParameter("changeDirection", changeDirection);
-        }
-        
-        if(!isNullorEmpty(reasonChangedSampling)) {
-            query.setParameter("reasonChangedSampling", reasonChangedSampling);
-        }
-        
-        if(!isNullorEmpty(recordUsedInSampling)) {
-            query.setParameter("recordUsedInSampling", recordUsedInSampling);
+        if(isSamplingFieldFilled){
+            if(!isNullorEmpty(currentLevel)) {
+                query.setParameter("currentLevel", currentLevel);
+            }
+
+            if(!isNullorEmpty(previous)) {
+                query.setParameter("previous", previous);
+            }
+
+            if(!isNullorEmpty(revisedBy)) {
+                query.setParameter("revisedBy", revisedBy);
+            }
+
+            if(!isNullorEmpty(changeSource)) {
+                query.setParameter("changeSource", changeSource);
+            }
+
+            if(!isNullorEmpty(changeDirection)) {
+                query.setParameter("changeDirection", changeDirection);
+            }
+
+            if(!isNullorEmpty(reasonChangedSampling)) {
+                query.setParameter("reasonChangedSampling", reasonChangedSampling);
+            }
+
+            if(!isNullorEmpty(recordUsedInSampling)) {
+                query.setParameter("recordUsedInSampling", recordUsedInSampling);
+            }
+            
+            if(!isNullorEmpty(discontinueSampling)) {
+                query.setParameter("discontinueSampling", discontinueSampling);
+            }
+            
+            if(!isNullorEmpty(currentLevelRevision)) {
+                query.setParameter("currentLevelRevision", currentLevelRevision);
+            }
+            
+            if(dateRevised != null){
+                query.setParameter( "dateRevisedFrom", dateRevised);
+                query.setParameter( "dateRevisedTo", dateUtils.addDay(dateRevised, 1));
+            }
         }
         
         if(!isNull(lotsSkipped)) {
@@ -430,6 +489,23 @@ public class RiMasterDAO extends BaseDAO {
             query.setParameter("recordUsedInFirstReceiptChecking", recordUsedInFirstReceiptChecking);
         }
         
+
+        
+        if(dateOfFirstReceipt != null){
+            query.setParameter( "dateOfFirstReceiptFrom", dateOfFirstReceipt);
+            query.setParameter( "dateOfFirstReceiptTo", dateUtils.addDay(dateOfFirstReceipt, 1));
+        }
+        
+        if(dateLastInspected != null){
+            query.setParameter( "dateLastInspectedFrom", dateLastInspected);
+            query.setParameter( "dateLastInspectedTo", dateUtils.addDay(dateLastInspected, 1));
+        }
+                
+        if(dateLastSkipped != null){
+            query.setParameter( "dateLastSkippedFrom", dateLastSkipped);
+            query.setParameter( "dateLastSkippedTo", dateUtils.addDay(dateLastSkipped, 1));
+        }
+        
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);
         
@@ -437,7 +513,7 @@ public class RiMasterDAO extends BaseDAO {
         
         List<RiMasterQueryResultRecordDTO> recordList =  new ArrayList<>();
         for(Object[] element: resultList){
-            RiMasterQueryResultRecordDTO record = new RiMasterQueryResultRecordDTO(element);
+            RiMasterQueryResultRecordDTO record = new RiMasterQueryResultRecordDTO(element, isSamplingFieldFilled);
             recordList.add(record);
         }
         
@@ -507,6 +583,20 @@ public class RiMasterDAO extends BaseDAO {
                 builder.equal(root.get("manufacturer"), manufacturer)
         );
         List<RiSkipLotHist> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+    
+    @Transactional
+    public List<RiSampLevelHist> getRiSampLevelHistList(long riMasterPk, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiSampLevelHist> criteria = builder.createQuery(RiSampLevelHist.class);
+        Root<RiSampLevelHist> root = criteria.from(RiSampLevelHist.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("riMasterPk"), riMasterPk)
+        );
+        List<RiSampLevelHist> response = session.createQuery(criteria).getResultList();
         return response;
     }
     
@@ -618,6 +708,46 @@ public class RiMasterDAO extends BaseDAO {
                     session.save(riSkipLotHist);
                 }
             }
+            session.flush();
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
+    }
+    
+    @Transactional
+    public boolean saveUpdateRiSmapleLevel(List<RiSampLevel> riSampLevelList, long riMasterPk) throws Exception {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            for(RiSampLevel riSampLevel: riSampLevelList){
+                RiSampLevelHist riSampleLevelHist =  new RiSampLevelHist();
+                if(riSampLevel.getRiMasterPk() == 0){
+                    riSampLevel.setRiMasterPk(riMasterPk);
+                    riSampLevel.setCurrLvlRev(new Long(1));
+                    riSampLevel.setChangeDate(dateUtils.getCurrentDBDate());
+                    session.save(riSampLevel);
+                }
+                else{
+                    riSampLevel.setCurrLvlRev(riSampLevel.getCurrLvlRev()+1);
+                    riSampLevel.setChangeDate(dateUtils.getCurrentDBDate());
+                    session.update(riSampLevel);
+                }
+                org.springframework.beans.BeanUtils.copyProperties(riSampLevel, riSampleLevelHist);
+                session.save(riSampleLevelHist);
+                
+            }
 
             transaction.commit();
             session.close();
@@ -631,6 +761,17 @@ public class RiMasterDAO extends BaseDAO {
             throw e;
         }
         return isSuccess;
+    }
+    
+    @Transactional
+    public RiSampLevel getRiSampLevelRecord(String planCode, long riMasterPk, String businessUnit) {
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(RiSampLevel.class);
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
+       cr.add(Restrictions.eq("riMasterPk", riMasterPk));   
+       cr.add(Restrictions.eq("planCode", planCode));    
+       RiSampLevel riSampLevel = (RiSampLevel) cr.uniqueResult();
+       return riSampLevel;
     }
     
     @Transactional
@@ -681,8 +822,8 @@ public class RiMasterDAO extends BaseDAO {
        cr.add(Restrictions.eq("manufacturer", manufacturer)); 
        cr.add(Restrictions.eq("siteCode", siteCode)); 
        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-       RiSkipLotHist riFirstReceiptHist = (RiSkipLotHist) cr.uniqueResult();
-       return riFirstReceiptHist;
+       RiSkipLotHist riSkipLotHist = (RiSkipLotHist) cr.uniqueResult();
+       return riSkipLotHist;
     }
     
 }

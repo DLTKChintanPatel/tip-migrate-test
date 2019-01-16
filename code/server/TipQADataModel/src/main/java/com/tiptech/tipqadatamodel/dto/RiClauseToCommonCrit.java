@@ -1,10 +1,16 @@
-// LINT_TAG 424ABECBC6C9529D1939B2CD65C493B78F9913CDDC5B8FED4603DFE14F2E238F
+// LINT_TAG 54068E9547353289D340B95466EEEBEB7F7DF730D802935E71F082DE462A710D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 
 /**
  *
@@ -20,6 +26,26 @@ public class RiClauseToCommonCrit {
     private String warehouse;
     private String appliesToCertify;
     private boolean isDeleting;
+    private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateRevised;
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 
     public boolean isIsDeleting() {
         return isDeleting;
