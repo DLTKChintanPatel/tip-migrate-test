@@ -1,4 +1,4 @@
-// LINT_TAG FCA13DB48879F7D26E2D3D8EC750897D92ABD2530ABF58BD99D7D0A0FDF0034B
+// LINT_TAG F6219FA6F026FC69A45449D5C793656CF69E33807BC358091C214F31257BB63C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,6 +21,7 @@ import RISkipLot from './receivingInspectionModals/RISkipLot/RISkipLot.js';
 import RISerialNumber from './receivingInspectionModals/RISerialNumber/RISerialNumber';
 import RITraceability from './receivingInspectionModals/RITraceability/RITraceability';
 import RiNcHistory from './receivingInspectionModals/RiNcHistory/RiNcHistory';
+import InspectionLevelToLotQty from './inspectionLevelToLotQty/inspectionLevelToLotQty';
 
 import RiCommodityToCommonCrit from './commodityToCommonCrit/riCommodityToCommonRelation';
 import RiPartGroupToCommonRelation from './partGroupToCommonCrit/riPartGroupToCommonRelation';
@@ -61,6 +62,7 @@ let receivingInspection = angular.module('app.receivinginspection', [
     RiCommodityToCommonCrit.name,
     RiPartGroupToCommonRelation.name,
     RiClauseToCommonRelation.name,
+    InspectionLevelToLotQty.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

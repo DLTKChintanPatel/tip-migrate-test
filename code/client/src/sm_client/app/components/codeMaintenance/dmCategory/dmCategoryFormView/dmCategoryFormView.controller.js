@@ -5,6 +5,7 @@ import DMCategoryController from './../dmCategory.controller';
 import GridController from '../../../grid/grid.controller';
  import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class DMCategoryFormViewController extends DMCategoryController {
     constructor(dmCategoryFormViewService, dataService, $state, dmcategorydomain, $stateParams, $q, $scope, $location,$compile, $timeout, dmcategoryservice) {
@@ -27,7 +28,9 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
-        
+        if (this.domain.currentSelectedRecord) {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        }
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
@@ -37,7 +40,7 @@ class DMCategoryFormViewController extends DMCategoryController {
             self.setUserAccess();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if (this.segmentRecord.dmCategory === '' && this.segmentRecord.dmCategory === null){
+            if (self.segmentRecord.dmCategory === '' && self.segmentRecord.dmCategory === null){
                 let warningMessage = "Please Enter a DM Category Code before continuing.";
                 angular.element("#agWarningModal").modal("show");
             } else {
@@ -115,6 +118,10 @@ class DMCategoryFormViewController extends DMCategoryController {
                 }
             }
         });
+    }
+
+    changeRecordTo(record) {
+            self.segmentRecord = angular.copy(record);
     }
 
     loadData () {
@@ -219,11 +226,15 @@ class DMCategoryFormViewController extends DMCategoryController {
     }
 
     saveLoginIdRelation() {
+        let idx = this.domain.dmCategoryGridData.findIndex( function(elem) {
+            return (elem.dmCategory == record.dmCategory && elem.businessUnit == record.businessUnit);
+        });
+
         let params = angular.copy(this.segmentRecord);
         params.isDeleted = false;
         if ( this.programToDMApprovalRelationGridData.length > 0) {
             params.dmCatToAprovalsList = [];
-            params.dmCatToAprovalsList.push(this.programToDMApprovalRelationGridData);
+            params.dmCatToAprovalsList = this.programToDMApprovalRelationGridData;
             return this.dataService.saveDmCategoryData(params).then( data => {
                 $log.info("saveDmCategoryData:", data);
                 if (data.data.message) {
@@ -399,13 +410,16 @@ class DMCategoryFormViewController extends DMCategoryController {
         // this.gridDataCopyBeforeInserting = angular.copy(this.programToDMApprovalRelationGridData);
         // this.oldRecord = this.LocationGridkey;
         // this.multiSelectLoginIdFindForm = false;
-         angular.element('#loginIdQuery').modal('show');
-         openLoginIdFindForm(this, false);
+        //  angular.element('#loginIdQuery').modal('show');
+         openPersonApprovalGroupModal(this, "DM_APPROVALS");
     }
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
         console.log(JSON.stringify(data));
+    }
+    approvalGroupClickOk(newWhoResp) {
+        console.log(JSON.stringify(newWhoResp)); 
     }
     
   

@@ -52,6 +52,7 @@ class documentManagementController extends ComponentController {
         this.focusId = null;
         this.subscriptionIdentifiers = [];
         this.departmentListGridContainer = 'departmentListGridContainer'
+        this.myfiles = null;
         // for getting dmType
         this.departmentListGridConfig = this.getDepartmentListGridConfig();
         this.departmentListGridData = [];
@@ -2167,7 +2168,22 @@ class documentManagementController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.domain.documentBean = {};
         this.domain.setDefaults(this.userData, this.domain.dmTypeInDM);
+        angular.element( '#DmattachmentSelect' ).modal( 'show' );
+    }
+
+    cancelClick() {
+        angular.element( '#DmattachmentSelect' ).modal( 'hide' );
         this.$state.go("app.documentmanagement.dmevaluation.dmparentdocument");
+    }
+
+    // attachOk() {
+    //     var x = document.getElementById("myFile");
+    //     console.log(this.myfiles[0]);
+    // }
+
+    myFunction() {
+        let x = document.getElementById("myFile");
+        console.log(x[0]);
     }
     
 
