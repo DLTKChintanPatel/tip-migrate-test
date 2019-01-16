@@ -1,13 +1,14 @@
-// LINT_TAG 879FAF0F9E7C88078AA98B7F65FC45DF07C72155C2210974FB356377BCBCA2DC
+// LINT_TAG 46CB937D75629E1DF003C12BAFEDED1CD930FD4036DEFEB99D3FA79805C0D3C0
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
-// import GridController from '../../../grid/grid.controller';
-// import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
-// import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
-// import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
-// import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
-// import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import GridController from '../../../grid/grid.controller';
+import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openPartFamilyFindForm } from '../../../common/partFamilyFindForm/partFamilyFindForm.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class RiMasterRelationQueryController extends RiMasterRelationController {
     constructor(riMasterRelationQueryService, dataService, $state, rimasterrelationdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -42,6 +43,10 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
             this.vari = this.dataService.returnLanguage();
         }, this);
 
+        this.directionArray =['','T','R'];
+        this.sourceArray =['','I','N','R','U'];
+        this.siteCodeArray = [];
+        
         if (!this.$state.previousState.name.includes('rimasterrelation')) {
             this.initializeVariables();
         }
@@ -52,8 +57,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
 
     initializeVariables(){
 
-        this.directionArray =['','T','R'];
-        this.sourceArray =['','I','N','R','U'];
+
         this.domain.queryObject.rstatus = "T";
         // this.activeDeactive = true;
         this.domain.queryObject.partNumber = "";
@@ -119,7 +123,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
             changeSource: this.domain.queryObject.changeSource,
             reasonChangedSampling: this.domain.queryObject.reasonChangedSampling,
             currentLevelRevision : this.domain.queryObject.currentLevelRevision,
-            dateRevised : this.domain.queryObject.dateRevised,
+            dateRevised : this.domain.queryObject.dateRevised ? this.dateToFrmtDate(this.domain.queryObject.dateRevised) : this.domain.queryObject.dateRevised,
             disContSampl : this.domain.queryObject.disContSampl? (this.domain.queryObject.disContSampl == true ? "T" : "F") : null,
             recordUsedInSampling :  this.domain.queryObject.recordUsedInSampling? (this.domain.queryObject.recordUsedInSampling == true ? "T" : "F") : null,
             recordUsedInFirstRcptChk :  this.domain.queryObject.recordUsedInFirstRcptChk? (this.domain.queryObject.recordUsedInFirstRcptChk == true ? "T" : "F") : null,
@@ -147,34 +151,76 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
         this.initializeVariables();
     }
 
-    // openProcessCodeFindForm () {
-    //     angular.element( '#processCodeQuery' ).modal( 'show' );
-    //     openProcessCodeFindForm( this );
-    // }
+    getSupplier() {
+        if (this.domain.queryObject && this.domain.queryObject.supplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier": this.domain.queryObject.supplier
+            };
+            this.dataService.getSupplierName(params).then(data => {
+                    this.siteCodeArray = data.data.siteCodeList;
+            });
+        }
+    }
 
-    // processCodeFindFormGridClickOK ( selectedRow ) {
-    //     angular.element( '#processCodeQuery' ).modal( 'hide' );
-    //     this.domain.queryObject.processCode = selectedRow[0].processCode;
-    // }
+    openPartFindForQuery () {
+        openPartNumberFindForm( this, true );
+    }
 
-    // openPartFind () {
-    //     openPartNumberFindForm( this, true );
-    // }
+    partNumberFindFormGridClickOK ( rowData ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(rowData && rowData[0].partNumber){
+            this.domain.queryObject.partNumber = rowData[0].partNumber;
+            this.domain.queryObject.partCriticalityCode = rowData[0].partCriticalityCode;
+        }
+    }
 
-    // partNumberFindFormGridClickOK ( rowData ) {
-    //     angular.element( '#partNumberQuery' ).modal( 'hide' );
-    //     this.domain.queryObject.partNumber = rowData[0].partNumber;
-    // }
+    partNumberFindFormClickCancel(){
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+    }
 
-    // openCustomerFindForm () {
-    //     angular.element( '#customerQuery' ).modal( 'show' );
-    //     openCustomerFindForm( this );
-    // }
+    openManufacturerFindFormModalForQuery() {
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
 
-    // customerFindFormGridClickOK ( selectedRow ) {
-    //     angular.element( '#customerQuery' ).modal( 'hide' );
-    //     this.domain.queryObject.customer = selectedRow[0].customer;
-    // }
+    manufacturerFindFormGridClickOK(rowData) {
+        this.domain.queryObject.manufacturer = rowData[0].manufacturer;
+        angular.element('#manufacturerQuery').modal('hide');
+    }
+
+    openPartFamilyFindFormModalForQuery() {
+        angular.element('#partFamilyQuery').modal('show');
+        openPartFamilyFindForm(this);
+    }
+    partFamilyFindFormGridClickOK(data) {
+        this.domain.queryObject.partFamily = data[0].partFamily;
+        angular.element('#partFamilyQuery').modal('hide');
+    }
+
+    openSupplierFindFormModalForQuery() {
+        if (!this.isRiMasterViewOnly()) {
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+        }
+    }
+
+    supplierFindFormGridClickOK(supplierRowData) {
+        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
+        this.domain.queryObject.supplier = supplierRowData.supplierNumber;
+    }
+
+    openLoginIdFindFormForQuery(){
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(rowData){
+        angular.element('#loginIdQuery').modal('hide');
+        if(rowData && rowData[0].loginId){
+            this.domain.queryObject.revisedBy = rowData[0].loginId;
+        }
+    }
     
   
 }

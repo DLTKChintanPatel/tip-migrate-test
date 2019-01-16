@@ -1,4 +1,4 @@
-// LINT_TAG 8C3D38890607FFD90A49B874F9B317DA6CC766E1202DFFB7B16B6CA058A1F008
+// LINT_TAG 39CF1D43B7DBFE264FF104E8F9B28AC62B72239AE9E7243EED5C17ADC47BB01F
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -83,7 +83,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
             this.initializeUILayout();
         });
-        $scope.$on('SAVE_CHANGES_SUCCESSFUL', () => {
+        $scope.$on('SAVE_RI_MAINTENANCE_CHANGES', () => {
             this.initializeUILayout();
         });
         this.initializeUILayout();
@@ -114,6 +114,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             riRecord: {
                 inspOrigin: createInspOrigin,
                 inspStatus: 'W',
+                isSerialized: 'F',
                 lotQty: 0,
                 qtyOpen: 0,
                 qtyAccepted: 0,
@@ -135,6 +136,21 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 dateInsp: null,
                 dateCompleted: null,
                 dateDue: null,
+                rstatus: 'A',
+                serializedDateCd: 'F',
+                reinspect: 'F',
+                attachmentGrp: 0,
+                usedInZ14Samp: 'F',
+                usedInAutoSamp: 'F',
+                autoReceiver: 'F',
+                revision: 0,
+                isKeyDataModified: 'F',
+                hasInspectorAttach: 'F',
+                isLotControlled: 'F',
+                isLotSerial: 'F',
+                purchDetailViewed: 'F',
+                purchAttachmentGrp: 0,
+                usedIn1916Samp: 'F',
                 businessUnit: this.userData.businessUnit
             }
         };
@@ -568,7 +584,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType": "input",
                 "displayLabelID": "PRIORITY",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1029,7 +1045,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType": "uicheckbox",
                 "displayLabelID": "AUTOMATED_RECEIVER",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1156,7 +1172,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType": "checkbox",
                 "displayLabelID": "FROM_HOST",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1320,7 +1336,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType": "input",
                 "displayLabelID": "HOST_ORGANIZATION",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1578,7 +1594,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType": "input",
                 "displayLabelID": "PO_CONTRACT_HEADER",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec",
@@ -1596,7 +1612,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType": "input",
                 "displayLabelID": "PO_CONTRACT_LINE_ITEM",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec",
@@ -1668,7 +1684,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType": "input",
                 "displayLabelID": "PO_PRIORITY_RATING",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec",
@@ -1846,7 +1862,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
             }
             this.riMaintenanceIdentificationService.getItemMaster(params).then(data => {
-                if (!data.message) {
+                if (!data.message && data.itemMaster) {
                     this.domain.modifiedRiIdentRec.partDesc = data.itemMaster.partDesc;
                     this.domain.modifiedRiIdentRec.riRecord.commRefNum = data.itemMaster.commRefNum;
                     this.domain.modifiedRiIdentRec.riRecord.partBuyer = data.itemMaster.partBuyer;

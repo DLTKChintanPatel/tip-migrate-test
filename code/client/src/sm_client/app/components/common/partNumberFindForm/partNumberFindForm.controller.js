@@ -139,6 +139,11 @@ class PartNumberFindFormController {
             },
             {
                 "alignment": 'center',
+                "dataField": 'partCriticalityCode',
+                "caption":   lang.PART_CRITICALITY_CODE
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'partPlanner',
                 "caption":   lang.PART_PLANNER
             },

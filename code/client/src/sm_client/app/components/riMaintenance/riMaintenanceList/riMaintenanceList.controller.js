@@ -1,4 +1,4 @@
-// LINT_TAG C33681450CA33372C942BD5BDD46819974DB30B7055E833D907177F39E03C12F
+// LINT_TAG 4E6DDE41EE78C78671E4F20F39027C52F1B0C3683FBFF47B1D08353846EA0A25
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -132,16 +132,16 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array;
+                self.domain.currentRiMaintenanceGridResults = self.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
-                            self.domain.currentReceivingInspectionGridResults = items;
+                            self.domain.currentRiMaintenanceGridResults = items;
                             if (!self.domain.firstRILoad) {
                                 self.domain.currentRIIndex = 0;
-                                self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[self.domain.currentRIIndex];
+                                self.domain.currentSelectedRI = self.domain.currentRiMaintenanceGridResults[self.domain.currentRIIndex];
                                 super.initializeRiRecord();
                                 self.changeSelectedRow();
                             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 760B43DE0B07276A4618CD900E0E942837E0248F40018DAB0632CAA5FDAE0415
+// LINT_TAG 64E7D73B868BE82DDABACB6B8FADC620F684651220B6770384A2721D847A3679
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -311,6 +311,36 @@ class RiMaintenanceController extends ComponentController {
                 data.riRecord.dueDate = new Date(data.riRecord.dueDate);
                 data.riRecord.srcDateInserted = new Date(data.riRecord.srcDateInserted);
                 data.riRecord.dateSourceInspDue = new Date(data.riRecord.dateSourceInspDue);
+
+                data.trace = {
+                    serialFromHost: false,
+                    lotFromHost: false,
+                    dateFromHost: false,
+                    heatFromHost: false,
+                    traceFromHost: false,
+                    systemLotFromHost: false,
+                    defaultDateCode: null,
+                    defaultLotCode: null,
+                    defaultHeatCode: null
+                };
+
+                if(data.riRecord.traceFromHost) {
+                    for(let part of data.riRecord.traceFromHost.split(',')) {
+                        if(part == 'SERIAL') {
+                            data.trace.serialFromHost = true;
+                        } else if(part == 'LOT') {
+                            data.trace.lotFromHost = true;
+                        } else if(part == 'DATE') {
+                            data.trace.dateFromHost = true;
+                        } else if(part == 'HEAT') {
+                            data.trace.heatFromHost = true;
+                        } else if(part == 'TRACE') {
+                            data.trace.traceFromHost = true;
+                        } else if(part == 'SYSTEM_LOT') {
+                            data.trace.systemLotFromHost = true;
+                        }
+                    }
+                }
 
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
