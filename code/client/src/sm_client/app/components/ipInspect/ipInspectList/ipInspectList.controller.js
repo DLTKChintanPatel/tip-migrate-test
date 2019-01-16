@@ -1,4 +1,4 @@
-// LINT_TAG FB50C629E99D4460A27869AD6220B9C2E12A4D8C6AF8909F770589304A00634A
+// LINT_TAG E6F5534DB5148A21A1D675E4B49026637002BA177FFCF577610A769F665CDC1C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -40,6 +40,14 @@ class IpInspectListController extends IpInspectController {
         } else {
             this.domain.externalDomain = null;
             this.domain.locus = 'IP';
+            this.queryArg = {
+                queryType: 'IP',
+                accessName: '',
+                useDefault: false,
+                loadFunction: this.loadIPListGrid,
+                autoLoad: true,
+                ctx: this
+            };
         }
         $log.info( "locus: ", this.domain.locus );
 
@@ -78,6 +86,7 @@ class IpInspectListController extends IpInspectController {
         this.selectedPartOnHold = false;
         this.results = null;
         this.disabledMessage = null;
+
         var self = this;
         if ( this.vari ) {
             this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
@@ -109,6 +118,11 @@ class IpInspectListController extends IpInspectController {
         $scope.$on( 'IP_RECORD_CHANGED', function () {
             self.changeSelectedRow();
         } );
+
+        $scope.$on('SEND_QB_PREP', function (event, arg) {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        });
     }
 
     activate () {
@@ -238,11 +252,7 @@ class IpInspectListController extends IpInspectController {
                     $log.info( 'IpInspectList Received: ', data );
                     if ( data.message ) {
                         // error message
-                        if ( lang[data.message] ) {
-                            self.warningMessage = lang[data.message];
-                        } else {
-                            self.warningMessage = data.message;
-                        }
+                        self.warningMessage = self.getVariMessage(data.message);
                         angular.element( '#warningMess' ).modal( 'show' );
                     } else {
                         self.domain.ipInspectListGridData = data.records;
@@ -257,9 +267,32 @@ class IpInspectListController extends IpInspectController {
                     }
                 } );
             }
-        } else {
-            //TODO standalone ?
+        } else if(this.domain.lastQuery) {
+            this.loadIpListGrid(this.domain.lastQuery);
         }
+
+        
+    }
+
+    loadIPListGrid(params) {
+        this.domain.lastQuery = params;
+        var self = this;
+        this.ipListService.queryIpList(params).then( data => {
+            if ( data.message ) {
+                self.warningMessage = self.getVariMessage(data.message);
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                self.domain.ipInspectListGridData = data.records;
+                self.domain.ipMapSource = new DevExpress.data.DataSource( {
+                    "store":    self.domain.ipInspectListGridData,
+                    "paginate": false
+                } );
+                if ( self.domain.ipInspectListGridData.length > 0 ) {
+                    self.domain.ipSelectRow = null;
+                    self.domain.currentIpRecordIndex = 0;
+                }
+            }
+        });
     }
 
     changeSelectedRow () {

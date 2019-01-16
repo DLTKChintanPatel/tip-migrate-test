@@ -1,4 +1,4 @@
-// LINT_TAG C2825725F8FF90EADEB22D1C77B1413D78002188101F9EE090C8EB3A794901F1
+// LINT_TAG 80CAC5D27D3C9DCA1BD1734D38C97A015056E4BFF6A65BEE69C3A6B74B0F1814
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -497,6 +497,10 @@ class DataService {
 
     getIpInspectionListing() {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
+    }
+
+    queryIPInspectList( params ) {
+        return this.doPut('ip/queryIPInspectList', params);
     }
 
     getWorkOrderSerialList(params) {
