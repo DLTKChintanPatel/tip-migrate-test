@@ -1,4 +1,4 @@
-// LINT_TAG 7C85D8A984064431B449A191D453F3610440A3CEC06A2BE42982F48D0A577494
+// LINT_TAG 1C6EF460A02758995F13EB804D2F135F4E8F567B5C5715B71553A7F3DA0968E7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -636,7 +636,7 @@ class ComplaintHandlingController extends ComponentController {
                     };
                     this.dataService.getChRecord(params1).then(data1 => {
                         if (data1.data.message) {
-                            this.warningMemssage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                            this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
                             angular.element('#warningMessCh').modal('show');
                         } else {
                             this.domain.setChData(data1.data);
