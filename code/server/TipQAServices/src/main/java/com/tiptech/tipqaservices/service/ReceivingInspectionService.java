@@ -1,4 +1,4 @@
-// LINT_TAG 8EF6514FD0F6DB68643567180F8D42DCA1FD0C66960ED566F481978DF1A91E42
+// LINT_TAG 1E09E9E69F7AD46F3CD2154D9A8DD8D7F00F9BC03A365B045E84609D01A54C19
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -167,6 +167,8 @@ import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
+import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
@@ -2468,8 +2470,10 @@ public class ReceivingInspectionService {
         if("R".equals(riRecord.getInspOrigin())) {
             if(isNull(riRecord.getDateRec())) {
                 response.setMessage("PLEASE_ENTER_A_DATE_RECEIVED_BEFORE_CONTINUING");
+                return response;
             } else if(isNull(riRecord.getDueDate())) {
                 response.setMessage("PLEASE_ENTER_A_DATE_MRP_NEEDED_BEFORE_CONTINUING");
+                return response;
             }
         }
 
@@ -2499,6 +2503,7 @@ public class ReceivingInspectionService {
         return response;
     }
 
+    @Transactional
     public RIIdentificationRecordDTO createRiIdentificationRecord(RIIdentificationRecordDTO req) throws Throwable {
         Session session = sessionFactory.getCurrentSession();
         //TODO
@@ -4432,6 +4437,30 @@ public class ReceivingInspectionService {
         
         // TODO Label Print? 
         
+        return response;
+    }
+    
+    public RiTransactUpdateResponseDTO updateSaveRiTransact(RiTransactUpdateRequestDTO request) throws Exception {
+        RiTransactUpdateResponseDTO response = new RiTransactUpdateResponseDTO();
+        RiTransactDTO oldRecord;
+        RiTransact newRecord = new RiTransact();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRiTransactRecord().getBusinessUnit());
+        if(!request.isIsNew()) {
+            oldRecord = receivingDAO.getRiTransact(request.getRiTransactRecord().getRiTransactSn(), businessUnits);
+            if(isNull(oldRecord)) {
+                response.setMessage("RI_TRANSACT_NOT_FOUND");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+            PropertyHelper.copyProperties(oldRecord, newRecord);
+        } else {
+            newRecord.setDateTransact(utilDAO.getDBCurrentDate());
+            newRecord.setBusinessUnit(request.getRiTransactRecord().getBusinessUnit());
+        }
+        String[] excluded = {"riTransactPk", "riTransactSn", "businessUnit", "dateTransact", "manufacturerDesc"};
+        PropertyHelper.copyProperties(request.getRiTransactRecord(), newRecord, excluded);;
+        receivingDAO.updateSaveRiTransact(newRecord, request.isIsNew());
+        RiTransactDTO newerRecord = receivingDAO.getRiTransact(newRecord.getRiTransactSn(), businessUnits);
+        response.setRiTransactRecord(newerRecord);
         return response;
     }
 }

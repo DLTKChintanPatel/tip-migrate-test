@@ -1,4 +1,4 @@
-// LINT_TAG BF90B31B0AC448CA835D15BFE09FA3DBDF2BCC132C0112A9B7975C96112D366A
+// LINT_TAG 3A7F3C74E6AE3D8FC74368D707F4E4DB3F8B039C9C08A75D898E2C5FC407B055
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -55,6 +55,8 @@ import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
 import com.tiptech.tipqaservices.dto.RiToolUsageSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
@@ -734,5 +736,22 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-            
+    
+    @RequestMapping(value = "ri/updateSaveRiTransact", method = RequestMethod.PUT)
+    public RiTransactUpdateResponseDTO updateSaveRiTransact(@RequestBody RiTransactUpdateRequestDTO req) {
+        RiTransactUpdateResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.updateSaveRiTransact(req);
+            } else if(req == null) {
+                response = new RiTransactUpdateResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RiTransactUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }
