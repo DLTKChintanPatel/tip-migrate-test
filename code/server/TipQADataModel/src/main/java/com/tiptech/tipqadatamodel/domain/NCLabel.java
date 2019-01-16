@@ -1,4 +1,4 @@
-// LINT_TAG 2BDD9155BFB4DACD2052AC2C99E938FB1FBECE385C11DD71C7EAB5F3E4780628
+// LINT_TAG 66119FFA00B57DE539079A32D9C0DD3052E41AEAD002A4A9A6A86EF776C0FD9C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,13 +20,13 @@ public class NCLabel {
         private String revision;
         private String author;
         private String description;
-        private String businessUnits;
+        
         
     
     public NCLabel(){
         }
 
-    public NCLabel(String ncNumber, String woNumber, String ncQty, String date,String defectLocation,String partNumber,String revision,String author,String description,String businessUnits){
+    public NCLabel(String ncNumber, String woNumber, String ncQty, String date,String defectLocation,String partNumber,String revision,String author,String description){
     this.ncNumber = ncNumber;
     this.woNumber = woNumber;
     this.ncQty = ncQty;
@@ -36,7 +36,7 @@ public class NCLabel {
     this.revision = revision;
     this.author = author;
     this.description = description;
-    this.businessUnits = businessUnits;
+    
     }
 
 //    public NCLabel() {
@@ -100,13 +100,7 @@ public class NCLabel {
         this.description = description;
     }
 
-    public String getBusinessUnits() {
-        return businessUnits;
-    }
-
-    public void setBusinessUnits(String businessUnits) {
-        this.businessUnits = businessUnits;
-    }
+   
     
     public String getPartNumber() {
         return partNumber;
