@@ -1,0 +1,89 @@
+// LINT_TAG 811D94E1A2CAC0B30A2D03D7AEA0B4033CC7832C2707BB0701818CA750BA095B
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqadatamodel.dao.DmSubscriptionRelationDAO;
+import com.tiptech.tipqadatamodel.domain.DmSubscriptionRelation;
+import com.tiptech.tipqadatamodel.dto.DmSubscriptionRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmSubscriptionRelationResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.service.DmSubscriptionRelationService;
+import java.util.ArrayList;
+import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ *
+ * @author CSD5597
+ */
+@RestController(value = "DmSubscriptionRelationController")
+public class DmSubscriptionRelationController {
+
+    final static Logger logger = LogManager.getLogger(DmSubscriptionRelationController.class);
+
+    @Autowired
+    private DmSubscriptionRelationService dmSubscriptionRelationService;
+
+    @Autowired
+    private DmSubscriptionRelationDAO dmSubscriptionRelationDAO;
+
+    @RequestMapping(value = "/dm/saveOrUpdateDmSubscriptionRel", method = RequestMethod.PUT)
+    public ResultDTO saveOrUpdateDmSubscriptionRel(@RequestBody DmSubscriptionRelationRequestDTO request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        try {
+            response = dmSubscriptionRelationService.saveOrUpdateDmSubscriptionRel(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dm/deleteDmSubscriptionRel", method = RequestMethod.PUT)
+    public ResultDTO deleteDmSubscriptionRelation(@RequestBody DmSubscriptionRelation req) {
+        ResultDTO response = new ResultDTO();
+
+        try {
+
+            if (req != null) {
+                response = dmSubscriptionRelationService.deleteDmSubscriptionRel(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/dm/getDmSubscriptionRelList", method = RequestMethod.PUT)
+    public List<DmSubscriptionRelationResponseDTO> getDmSubscriptionRelList(@RequestBody DmSubscriptionRelationRequestDTO req) throws Exception {
+        List<DmSubscriptionRelationResponseDTO> dmSubscriptionRelList = new ArrayList<>();
+        ResultDTO response = new ResultDTO();
+        try {
+            if (req != null) {
+                dmSubscriptionRelList = dmSubscriptionRelationDAO.getDmSubscriptionRelationList(req.getBusinessUnit(), req.getDmsn());
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return dmSubscriptionRelList;
+    }
+
+}

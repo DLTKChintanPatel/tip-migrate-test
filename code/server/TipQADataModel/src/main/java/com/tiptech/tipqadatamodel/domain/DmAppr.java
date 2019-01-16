@@ -1,8 +1,12 @@
-// LINT_TAG AE663E2AC33F5EFF7FF8C6B729405158315DF67A66CA35D7936A3196DE4D9EC6
+// LINT_TAG 848AD60CBD67F764F1DB28B557570E716234FDBFDA1F416B6274C4AF0B7F29D3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -17,6 +21,8 @@ public class DmAppr  extends DomainBase {
      private String docRev;
      private Long asmntOrder;
      private String approvedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date datetimeAppr;
      private String approvalStatus;
      private String businessUnit;

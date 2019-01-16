@@ -1,4 +1,4 @@
-// LINT_TAG FEF0D4D9CEE7427143847D1AB6931B115C6414F80A9A390E6CBA9FC306C0A9D0
+// LINT_TAG 47F52D69BFE5B2147DACE57972B9C9E4035F0DCF75586883C7A9BA1F1A2A3D00
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,6 +128,7 @@ import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtVendUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspToLotQtySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelListResponseDTO;
@@ -215,10 +216,22 @@ import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomerTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomerTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomerTypeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomerTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
+import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
+import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
+import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
@@ -233,6 +246,7 @@ import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritHistResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritHistResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCritResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCommToCritResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommToCritResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCustTransResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCustTransResponseListDTO;
@@ -275,7 +289,13 @@ import com.tiptech.tipqaservices.dto.GtToolUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTstStationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.GtVendUseResponseDTO;
+import com.tiptech.tipqaservices.dto.GtVendUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.IpTypeBaseRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
@@ -285,6 +305,10 @@ import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
@@ -2735,7 +2759,6 @@ public class CommonCodeMaintController {
         return response;
 
     }
-
     @RequestMapping(value = "/cm/deleteGtCommCrit", method = RequestMethod.PUT)
     public GtCommCritResponseDTO deleteGtCommCrit(@RequestBody GtCommCritRequestDTO req) {
          GtCommCritResponseDTO response = null;
@@ -2751,6 +2774,49 @@ public class CommonCodeMaintController {
 
     }
     
+
+
+     @RequestMapping(value = "/cm/getVendUse", method = RequestMethod.PUT)
+    public GtVendUseResponseListDTO getVendUse(@RequestBody GtVendUseRequestDTO req) {
+        GtVendUseResponseListDTO response = null;
+        try {
+            response = commonCodeMaintService.getVendUse(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtVendUseResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+      @RequestMapping(value = "/cm/saveOrUpdateVendUse", method = RequestMethod.PUT)
+    public GtVendUseResponseDTO saveOrUpdateVendUse(@RequestBody GtVendUseRequestDTO req) {
+        GtVendUseResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateVendUse(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtVendUseResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+
+}
+    @RequestMapping(value = "/cm/deleteGtCommToCrit", method = RequestMethod.PUT)
+    public GtCommToCritResponseDTO deleteGtCommToCrit(@RequestBody GtCommToCritRequestDTO req) {
+         GtCommToCritResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteGtCommToCrit(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCommToCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    } 
     @RequestMapping(value = "/cm/getOperationStatusList", method = RequestMethod.PUT)
     public  OperationStatusListResponseDTO getOperationStatusList(@RequestBody OperationStatusListRequestDTO request) {
          OperationStatusListResponseDTO response = null;
@@ -3100,4 +3166,165 @@ public class CommonCodeMaintController {
         }   
         return response;
     }
+    
+    @RequestMapping(value = "/cm/getCustomerTypeList", method = RequestMethod.PUT)
+    public CustomerTypeListResponseDTO getCustomerTypeList(@RequestBody CustomerTypeListRequestDTO request) {
+        CustomerTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getCustomerTypeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveCustomerType", method = RequestMethod.PUT)
+    public CustomerTypeUpdateResponseDTO updateSaveCustomerType(@RequestBody CustomerTypeUpdateRequestDTO request) {
+        CustomerTypeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveCustomerType(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerTypeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getEnvironmentList", method = RequestMethod.PUT)
+    public EnvironmentListResponseDTO getEnvironmentList(@RequestBody EnvironmentListRequestDTO request) {
+        EnvironmentListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getEnvironmentList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EnvironmentListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveEnvironment", method = RequestMethod.PUT)
+    public EnvironmentUpdateResponseDTO updateSaveEnvironment(@RequestBody EnvironmentUpdateRequestDTO request) {
+        EnvironmentUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveEnvironment(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EnvironmentUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getEventLocationList", method = RequestMethod.PUT)
+    public EventLocationListResponseDTO getEventLocationList(@RequestBody EventLocationListRequestDTO request) {
+        EventLocationListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getEventLocationList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EventLocationListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveEventLocation", method = RequestMethod.PUT)
+    public EventLocationUpdateResponseDTO updateSaveEventLocation(@RequestBody EventLocationUpdateRequestDTO request) {
+        EventLocationUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveEventLocation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EventLocationUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getSourceCodeList", method = RequestMethod.PUT)
+    public SourceCodeListResponseDTO getSourceCodeList(@RequestBody SourceCodeListRequestDTO request) {
+        SourceCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getSourceCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SourceCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveSourceCode", method = RequestMethod.PUT)
+    public SourceCodeUpdateResponseDTO updateSaveSourceCode(@RequestBody SourceCodeUpdateRequestDTO request) {
+        SourceCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveSourceCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SourceCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getManufacturerSiteList", method = RequestMethod.PUT)
+    public ManufacturerSiteListResponseDTO getManufacturerSiteList(@RequestBody ManufacturerSiteListRequestDTO request) {
+        ManufacturerSiteListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getManufacturerSiteList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ManufacturerSiteListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveManufacturerSite", method = RequestMethod.PUT)
+    public ManufacturerSiteUpdateResponseDTO updateSaveManufacturerSite(@RequestBody ManufacturerSiteUpdateRequestDTO request) {
+        ManufacturerSiteUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveManufacturerSite(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ManufacturerSiteUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
 }

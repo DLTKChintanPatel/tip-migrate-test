@@ -1,3 +1,4 @@
+// LINT_TAG C26D04F10B19916FF9D95F9D2CD38EE9620C757EDB78672A367D0C15A92B2A87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -13,7 +17,8 @@ import java.util.Date;
  *
  * @author SriHarsha
  */
-public class GtMasterCalibrationRequestDTO extends BaseDTO{
+public class GtMasterCalibrationRequestDTO extends BaseDTO {
+
     private String toolNum;
     private String businessUnit;
     private String commRefNum;
@@ -21,14 +26,17 @@ public class GtMasterCalibrationRequestDTO extends BaseDTO{
     private Long frequency;
     private String frequencyType;
     private Long origFrequency;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lastCalDate;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date calDueDate;
     private Long calUses;
     private Long totalNumUses;
     private String certificateNum;
-    @JsonSerialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date freqChangeDate;
     private String useAsFreqAdj;
     private String VNumber;
@@ -302,6 +310,5 @@ public class GtMasterCalibrationRequestDTO extends BaseDTO{
     public void setPassFail(String passFail) {
         this.passFail = passFail;
     }
-    
-    
+
 }

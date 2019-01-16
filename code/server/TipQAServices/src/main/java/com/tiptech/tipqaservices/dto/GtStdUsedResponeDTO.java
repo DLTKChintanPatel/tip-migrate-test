@@ -1,3 +1,4 @@
+// LINT_TAG 7D6425601B3EB2767E9B218CE6B0E2F5BA9A4A20FCEC5BD4C6A6CC88D18DCE41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,10 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -25,7 +29,8 @@ public class GtStdUsedResponeDTO extends BaseDTO{
     private String gtype;
     private String stockRoom;
     private String location;
-    @JsonDeserialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date calDueDate;
     private String gtStatusCode;
     private String manufacturerSn;
@@ -41,7 +46,8 @@ public class GtStdUsedResponeDTO extends BaseDTO{
     private String category;
     private Long calUses;
     private String calIntOrExt;
-    @JsonDeserialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date recalcCalStatusDate;
     private String lastCalBy;
     private String fixedAssetNumber;
@@ -49,9 +55,11 @@ public class GtStdUsedResponeDTO extends BaseDTO{
     private String useAsTstStation;
     private String toolFamily;
     private String skillLevel;
-    @JsonDeserialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date statusCodeDate;
-    @JsonDeserialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lastCalDate;
     private String partRevision;
 

@@ -1,3 +1,4 @@
+// LINT_TAG 3B594D89C739FC342BB8368D904B6A16972A5E69C19667663B5A94E8225DEA0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,13 +11,14 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
  * @author jmc
  */
 public class DmDocumentResultDTO {
-  
+
     private long dmDocumentPk;
     private long dmsn;
     private long revision;
@@ -29,8 +31,8 @@ public class DmDocumentResultDTO {
     private String dmCategory;
     private String deptNumber;
     private String dmTypeCode;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateCheckedout;
     private String checkedoutBy;
     private Long evalMtsn;
@@ -38,31 +40,31 @@ public class DmDocumentResultDTO {
     private Long relMtsn;
     private long attachGrpRel;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateModified;
     private String revSupersedesPreRev;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateVerified;
     private String verifiedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date docReviewDate;
     private String isVerified;
     private String businessUnit;
     private String filename;
     private Long approvalMtsn;
     private long attachGrpAppr;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date nextEscDate;
     private String lastEscLoginid;
     private String docPath;
     private long dmrsn;
     private String docSuperseded;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateReleased;
     private String factoryCode;
     private String location;
@@ -78,8 +80,8 @@ public class DmDocumentResultDTO {
     private Long ncsn;
     private String poNumber;
     private Long poLine;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateCreate;
     private String contract;
     private String project;
@@ -92,39 +94,51 @@ public class DmDocumentResultDTO {
     private String programCode;
     private Long escsn;
     private String whoModifiedSecondary;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateModifiedSecondary;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateCreateSecondary;
     private String filenameSecondary;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateFileModifiedPrimary;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateFileModifiedSecondary;
     private String statusSecondary;
     private String alwReleaseSecdOnly;
     private String docPathSecondary;
     private long dmrsnSecondary;
     private String alwEditPeriodicReviewC;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateCheckedin;
     private String checkedinBy;
     private String statusChkoutinundo;
+    private Long releaseNum;
+    private String detailTaskPlanReq;
+    private String taskPlanReadyToExecute;
+    // from DM_CHILD_DOCS table entries, if any
+    private String ownedByParent;
+    private Long parentDmsn;
+    private String parentDocRev;
+    // from DM_RELEASED
+    private String documentStoredAs;
+    
     private String message;
     private Boolean success;
+    private boolean viewOnly;
     private String alwViewExpReviewDateDoc;
     private String alwViewSupersededDoc;
     private String alwViewObsDoc;
     private String typeRestricted;
     private String docRevIndex;
-    private String documentStoredAs;
-
-
+    
+    private List<CustomDataDTO> additionalFields;
+    
+    
     public DmDocumentResultDTO() {
     }
 
@@ -783,6 +797,69 @@ public class DmDocumentResultDTO {
     public void setDocumentStoredAs(String documentStoredAs) {
         this.documentStoredAs = documentStoredAs;
     }
-    
-     
+
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+
+    public String getDetailTaskPlanReq() {
+        return detailTaskPlanReq;
+    }
+
+    public void setDetailTaskPlanReq(String detailTaskPlanReq) {
+        this.detailTaskPlanReq = detailTaskPlanReq;
+    }
+
+    public String getTaskPlanReadyToExecute() {
+        return taskPlanReadyToExecute;
+    }
+
+    public void setTaskPlanReadyToExecute(String taskPlanReadyToExecute) {
+        this.taskPlanReadyToExecute = taskPlanReadyToExecute;
+    }
+
+    public String getOwnedByParent() {
+        return ownedByParent;
+    }
+
+    public void setOwnedByParent(String ownedByParent) {
+        this.ownedByParent = ownedByParent;
+    }
+
+    public Long getParentDmsn() {
+        return parentDmsn;
+    }
+
+    public void setParentDmsn(Long parentDmsn) {
+        this.parentDmsn = parentDmsn;
+    }
+
+    public String getParentDocRev() {
+        return parentDocRev;
+    }
+
+    public void setParentDocRev(String parentDocRev) {
+        this.parentDocRev = parentDocRev;
+    }
+
+    public boolean isViewOnly() {
+        return viewOnly;
+    }
+
+    public void setViewOnly(boolean viewOnly) {
+        this.viewOnly = viewOnly;
+    }
+
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
+    }
+
 }

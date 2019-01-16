@@ -1,4 +1,4 @@
-// LINT_TAG 187DFF607E66BB150F5145191F490287231B8CAACBE487C68A96B56216343971
+// LINT_TAG 5179E0181F34DB2064380C83ECCECDBE0AA5F64187BCF0B8E275700AF66751FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqaservices.dto.RiMasterMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSampleLevelListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSampleLevelListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritQueryRequestDTO;
@@ -545,6 +546,22 @@ public class ReceivingInspectionCodeMaintenanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RiMasterMassUpdateRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/ri/saveUpdateRiSampleLevelList", method = RequestMethod.PUT)
+    public @ResponseBody RiSampleLevelSaveUpdateRequestDTO saveUpdateRiSampleLevelList(@RequestBody RiSampleLevelSaveUpdateRequestDTO request) {
+        RiSampleLevelSaveUpdateRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riCodeMaintenanceService.saveUpdateRiSampleLevel(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RiSampleLevelSaveUpdateRequestDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   

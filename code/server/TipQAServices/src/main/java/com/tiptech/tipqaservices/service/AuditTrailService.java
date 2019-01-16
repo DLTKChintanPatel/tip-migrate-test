@@ -1,4 +1,4 @@
-// LINT_TAG 1208EC8FA7A046EC293FABA6B1E2F94C9D4CD8CCDC0F8A9A069B351DBFFBB6CD
+// LINT_TAG F7429BB9FB0E1C2A8A3826677BA023B90EF4F8AF9CA8C7E7CB753E80A4E3A540
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
+import com.tiptech.tipqadatamodel.domain.NcHoldRelHist;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.NclineCHist;
 import com.tiptech.tipqadatamodel.domain.NclineClsHist;
@@ -97,6 +98,7 @@ public class AuditTrailService {
         addMemoAttach(NcTaskPlanHist.class.getSimpleName(), "RESULTS", "resultMtsn", "attachGrpResult");
         ncHistTables.put(NclineClsHist.class, "ncsn");
         addMemoAttach(NclineClsHist.class.getSimpleName(), "CLOSURE_COMMENTS", "closeMtsn", "attachmentGrp");
+        ncHistTables.put(NcHoldRelHist.class, "ncsn");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.NC.toString(), ncHistTables);
 
         //AM audit trail config

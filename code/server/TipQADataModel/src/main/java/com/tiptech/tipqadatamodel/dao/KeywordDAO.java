@@ -1,4 +1,4 @@
-// LINT_TAG CB6A0E81D877CA6C5A0F5BAE9F75557F80F2E15F75C2E881FAF14CE365569900
+// LINT_TAG 2CF48827EFB8AF1C6A4EC0992651654C9DC993CD0242CCCADB30F7B19908651C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
-import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -64,10 +63,11 @@ public class KeywordDAO extends BaseDAO{
     
     
     
-    public GKeyword dmGKeywordCheck(String gKeyword) {
+    public GKeyword dmGKeywordCheck(String gKeyword,String BusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GKeyword.class);
         cr.add(Restrictions.eq("keyword", gKeyword));
+        cr.add(Restrictions.eq("businessUnit", BusinessUnit));
         
         GKeyword gKeywordRecord = (GKeyword) cr.uniqueResult();
         if (isNull(gKeywordRecord)) {

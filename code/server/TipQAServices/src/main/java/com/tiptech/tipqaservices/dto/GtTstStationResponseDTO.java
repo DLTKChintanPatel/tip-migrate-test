@@ -1,3 +1,4 @@
+// LINT_TAG 88330ED3384DA085985996BC3C4D66A1B42B116C2BFE0D4D7A2F7616BE0E0318
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +7,18 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
  *
  * @author SriHarsha
  */
-public class GtTstStationResponseDTO extends BaseDTO{
+public class GtTstStationResponseDTO extends BaseDTO {
+
     private String toolNum;
     private String subToolNum;
     private String businessUnit;
@@ -22,7 +27,8 @@ public class GtTstStationResponseDTO extends BaseDTO{
     private String gtStatusCode;
     private String manufacturerSn;
     private String partNumber;
-    @JsonDeserialize
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date calDueDate;
     private String whoModified;
     private String gtype;
@@ -300,7 +306,5 @@ public class GtTstStationResponseDTO extends BaseDTO{
     public void setRangeNum(String rangeNum) {
         this.rangeNum = rangeNum;
     }
-    
-    
-    
+
 }
