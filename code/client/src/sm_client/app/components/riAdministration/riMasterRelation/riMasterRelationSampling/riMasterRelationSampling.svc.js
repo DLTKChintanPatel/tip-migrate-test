@@ -1,4 +1,4 @@
-// LINT_TAG AA716BC96ED5B9838BF12CBF9869E665BE44FEC884FC481858A7B009D1B52049
+// LINT_TAG 1A1DB00C4CE0CCED8108181DDDFFD5FF69896B84056D7287873A022BF02B0307
 'use strict';
 
 class riMasterRelationSamplingService {
@@ -16,6 +16,10 @@ class riMasterRelationSamplingService {
 
     saveUpdateRiSampleLevelList(request){
         return this.dataService.saveUpdateRiSampleLevelList(request).then(result => result.data);
+    }
+
+    getRiSampleLevelHistoryList(request){
+        return this.dataService.getRiSampleLevelHistoryList(request).then(result => result.data);
     }
 
     getRiSampleLevelColumnsList(lang){

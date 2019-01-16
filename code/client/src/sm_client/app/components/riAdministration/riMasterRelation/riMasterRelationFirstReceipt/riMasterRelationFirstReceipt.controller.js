@@ -1,4 +1,4 @@
-// LINT_TAG AACCDE9BCF6556B54B3FDDE4EB6860E95926A1830071D5A11F58FE94E964CDE9
+// LINT_TAG 757CD14E65CB0D6C9744E79FFB9D8E40BD38AFD1BC9C60129C7D067D5CB01078
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -84,7 +84,7 @@ class RiMasterRelationFirstReceiptController extends RiMasterRelationController 
                 angular.element("riMasterRelationFirstReceiptWarningModal").modal("show");
             }
             else{
-                this.skipLotHistoryListGridConfig = this.firstReceiptHistoryListGetGridConfig(this);
+                this.firstReceiptHistoryListGridConfig = this.firstReceiptHistoryListGetGridConfig(this);
                 this.firstReceiptHistoryList = data.riFirstRcptHistList ? data.riFirstRcptHistList : [];
                 angular.element("#firstReceiptAuditModal").modal("show");
             }
