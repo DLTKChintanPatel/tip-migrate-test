@@ -1,4 +1,4 @@
-// LINT_TAG B54856CAFCCA5C6215DC74D94D15CB43E3B2C8D3F723BBEB916CF8D0F4259807
+// LINT_TAG B9251BED787F35F6E5691130D0BCDA21BB7BEA5B8BC337F499B57D4E5680CA7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
@@ -68,6 +69,14 @@ public class ProgramDAO extends BaseDAO {
             DetachedCriteria detachedCr = DetachedCriteria.forClass(GProjectProgramRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnits));
             detachedCr.add(Restrictions.eq("project", req.getProject()));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("programCode")));
+            cr.add(Subqueries.propertyIn("programCode", detachedCr));            
+        }
+        
+        if ("T".equals(req.getUseChTypeToProgram())) {
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(ChTypeToProgramCode.class);
+            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
+            detachedCr.add(Restrictions.eq("chType", req.getChType()));
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("programCode")));
             cr.add(Subqueries.propertyIn("programCode", detachedCr));            
         }

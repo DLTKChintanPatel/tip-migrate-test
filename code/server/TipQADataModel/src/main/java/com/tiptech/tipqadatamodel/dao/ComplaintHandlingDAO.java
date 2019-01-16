@@ -1,4 +1,4 @@
-// LINT_TAG 2783AA1903B12466FF0F3BC87AD743D36ACA27C07DF6D025A94C61EA7A13538F
+// LINT_TAG 9A90ED6B0C1CB2652AA36FEAEF8808B0F3FD8FB64514339302885B9BB839DC9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -736,11 +736,12 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     }
     
-    public ChSerialProduct getChSerialProduct(long chsn, String aLetter, String aBusinessUnit) {
+    public ChSerialProduct getChSerialProduct(long chsn, String aLetter, String sn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChSerialProduct.class);
         cr.add(Restrictions.eq("chsn", chsn));
         cr.add(Restrictions.eq("chLetter", aLetter));
+        cr.add(Restrictions.eq("sn", sn));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
         ChSerialProduct record = (ChSerialProduct)cr.uniqueResult();
         return record;
