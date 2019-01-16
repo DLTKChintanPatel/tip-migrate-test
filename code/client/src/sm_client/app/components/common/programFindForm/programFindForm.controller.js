@@ -1,4 +1,4 @@
-// LINT_TAG 5BED6050F9F5C52C9390A721667D75F5F85C81F70B7949B1AD82D9B0D4426D93
+// LINT_TAG 837BEA415FB3023D9BB860213B230BC6532588F6C593213CF529E1E2E9988B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -45,6 +45,8 @@ class ProgramFindFormController{
             contract: (lookupParams.contract)? lookupParams.contract: "",
             useProjectToProgram: (lookupParams.useProjectToProgram && lookupParams.useProjectToProgram == "T")? "T": "F",
             project: (lookupParams.project)? lookupParams.project: "",
+            useChTypeToProgram: (lookupParams.useChTypeToProgram && lookupParams.useChTypeToProgram == "T")? "T": "F",
+            chType: (lookupParams.chType)? lookupParams.chType: ""
         }
 
         if(this.findForm.appliesToFracas != undefined){
