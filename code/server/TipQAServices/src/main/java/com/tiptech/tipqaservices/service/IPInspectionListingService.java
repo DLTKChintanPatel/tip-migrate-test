@@ -1,3 +1,4 @@
+// LINT_TAG 5FCEC82511054FEBAF7672E0CBE24AEA5F9CCF2D49C5230F9C0F617179A4C8F7
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -5,7 +6,12 @@ import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.IPInspectionListDTO;
 import com.tiptech.tipqaservices.dto.InspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectListRequestForPartNumberDTO;
@@ -18,6 +24,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -26,25 +34,35 @@ import org.springframework.stereotype.Service;
 @Scope( "singleton" )
 public class IPInspectionListingService {
     
-    @Autowired
-    private InspectionDAO inspectionDAO;
-    
-    @Autowired
-    private ExportLicenseService exportLicenseSvc;
-    @Autowired
-    private WorkOrderDAO workOrderDAO;
-    
-    @Autowired
-    TestInspectListService testInspectListService;
-    
-    @Autowired
-    ItemMasterHoldService itemMasterHoldService;
+    final static Logger logger = LogManager.getLogger( IPInspectionListingService.class );
     
     @Autowired
     private BusinessUnitService businessUnitService;
     
     @Autowired
+    private ExportLicenseService exportLicenseSvc;
+    
+    @Autowired
+    private InspectionDAO inspectionDAO;
+    
+    @Autowired
+    private ItemMasterHoldService itemMasterHoldService;
+    
+    @Autowired
+    private ProjectAccess projectAccess;
+    
+    @Autowired
+    private QueryService queryService;
+    
+    @Autowired
+    private TestInspectListService testInspectListService;
+    
+    @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
+    
     
     public InspectionListingResponseDTO getIPInspectionListingRecords ( String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String[] serials ) throws Exception {
         List<String> availableSerials = null;
@@ -55,10 +73,8 @@ public class IPInspectionListingService {
         }
         List<String> usedSerials = new ArrayList();
         
-        if ( operation != null ) {
-            if ( "".compareTo( operation ) == 0 ) {
-                operation = null;
-            }
+        if ( operation != null && "".compareTo( operation ) == 0 ) {
+            operation = null;
         }
         
         List<String> businessUnits = businessUnitService.getBusinessUnitList( businessUnit );
@@ -127,6 +143,140 @@ public class IPInspectionListingService {
         List<IpType> list = inspectionDAO.getIpTypes( userInfo.getBusinessUnit() );
         InspectTypeListResponseDTO response = new InspectTypeListResponseDTO();
         response.setTypes( list );
+        return response;
+    }
+    
+    private void critType(StringBuilder sql, QuerySpecificDTO curr) {
+        List vals = curr.getValues();
+        String temp = vals.get(0).toString();
+        switch(temp) {
+            case "C":
+                sql.append("IP_RESULT.CRIT_TYPE IN ('C','I','P','R','X')");
+                break;
+            case "S":
+                sql.append("IP_RESULT.CRIT_TYPE IN ('S', 'D')");
+                break;
+            default:
+                logger.error("Unexpected value in critType handling request: " + temp);
+                if("AND".equals(curr.getRelation())) {
+                    sql.append("(1 = 1)"); // don't cause AND to fail
+                } else {
+                    sql.append("(1 <> 1)"); // don't cause OR to succeed
+                }
+                break;
+        }
+    }
+    
+    private void appToFracas(StringBuilder sql) {
+        sql.append("((EXISTS (SELECT IPSN FROM IP_RESULT \n");
+        sql.append("INNER JOIN G_CAUSE_CODES ON G_CAUSE_CODES.CAUSE_CODE = IP_RESULT.CAUSE_CODE AND G_CAUSE_CODES.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE IP_RESULT.IPSN = IP_RECORD.IPSN AND IP_RESULT.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT AND G_CAUSE_CODES.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT IPSN FROM IP_RESULT \n");
+        sql.append("INNER JOIN G_DEFECT_CODES ON G_DEFECT_CODES.DEFECT_CODE = IP_RESULT.DEFECT_CODE AND G_DEFECT_CODES.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE IP_RESULT.IPSN = IP_RECORD.IPSN AND IP_RESULT.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT AND G_DEFECT_CODES.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT CONTRACT FROM G_CONTRACT \n");
+        sql.append("WHERE (G_CONTRACT.CONTRACT = IP_RECORD.CONTRACT OR G_CONTRACT.PROJECT = IP_RECORD.PROJECT) \n");
+        sql.append("AND G_CONTRACT.BUSINESS_UNIT IN (:buList) AND G_CONTRACT.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT V_NUMBER FROM G_VENDOR WHERE G_VENDOR.V_NUMBER = IP_RECORD.SUPPLIER  \n");
+        sql.append("AND G_VENDOR.BUSINESS_UNIT IN (:buList) AND G_VENDOR.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT CUSTOMER_NUMBER FROM G_CUSTOMER WHERE G_CUSTOMER.CUSTOMER_NUMBER = IP_RECORD.CUSTOMER_NUMBER \n");
+        sql.append("AND G_CUSTOMER.BUSINESS_UNIT IN (:buList) AND G_CUSTOMER.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT PART_NUMBER FROM G_ITEM_MASTER WHERE G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n");
+        sql.append("AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) AND APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT PROGRAM_CODE FROM G_PROGRAM_CODE WHERE G_PROGRAM_CODE.PROGRAM_CODE = IP_RECORD.PROGRAM_CODE \n");
+        sql.append("AND G_PROGRAM_CODE.BUSINESS_UNIT IN (:buList) AND G_PROGRAM_CODE.APPLIES_TO_FRACAS = 'T'))) ");
+    }
+    
+    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+        List<String> joins = qOptions.getJoins();
+        List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
+        for(QuerySpecificDTO entry : specs) {
+
+            switch(entry.getName()) {
+                case "SHAND_CRITERIA_TYPE":
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN IP_RESULT ")) {
+                        String join = "LEFT JOIN IP_RESULT ON IP_RESULT.IPSN = IP_RECORD.IPSN AND IP_RESULT.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+    
+    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+        int critIdx = -1;
+        int specIdx = -1;
+        List<String> criteria = qOptions.getCriteria();
+        for(String crit : criteria) {
+            critIdx++;
+            if(!crit.contains("SHAND_")) {
+                continue;
+            }
+            specIdx++;
+            QuerySpecificDTO curr = qOptions.getSpecialRequests().get(specIdx);
+            StringBuilder sql = new StringBuilder(256);
+            if(!curr.isFirst()) {
+                sql.append(curr.getRelation());
+                sql.append(" ");
+            }
+            switch(crit) {
+                case "SHAND_APP_TO_FRACAS":
+                    appToFracas(sql);
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_CRITERIA_TYPE":
+                    sql.append("(");
+                    critType(sql, curr);
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                default:
+                    logger.error("Unknown special handling request: " + crit);
+                    if ( "AND".equals(curr.getRelation()) ) {
+                        sql.append("(1 = 1)"); // don't cause AND to fail
+                    } else {
+                        sql.append("(1 <> 1)"); // don't cause OR to succeed
+                    }
+                    criteria.set(critIdx, sql.toString());
+                    break;
+            }
+        }
+        if(specIdx > -1) {
+            specialHandlingJoins(qOptions);
+        }
+    }
+    
+    public InspectListResponseDTO queryIPInspectList(QueryRequestDTO req) throws Throwable {
+        InspectListResponseDTO response = new InspectListResponseDTO();
+        
+        QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        
+        List<String> buList = new ArrayList();
+        buList.add( userInfo.getBusinessUnit() );
+        if ( userInfo.getMasterBusinessUnit() != null ) {
+            buList.add( userInfo.getMasterBusinessUnit() );
+        }
+        
+        if(!qOptions.getSpecialRequests().isEmpty()) {
+            specialHandling(qOptions);
+        }
+        
+        String cond = projectAccess.createProjectSQL("IP_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        qOptions.getCriteria().add(cond);
+        
+        List<IPInspectRecord> tlist = inspectionDAO.queryIpList(buList, qOptions);
+        
+        List<IPInspectRecord> reslist = new ArrayList<>();
+        for(IPInspectRecord rec : tlist) {
+            if(!exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
+                reslist.add(rec);
+            }
+        }
+        
+        response.setRecords(reslist);
+        
         return response;
     }
 }
