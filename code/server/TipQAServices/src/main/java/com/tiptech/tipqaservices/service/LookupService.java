@@ -1,4 +1,4 @@
-// LINT_TAG D2A4F9E4F8082D4AD3BC95B2B6B16771B414F40D4597815FCE6033474736B59
+// LINT_TAG 47C0160DFDA6BFC13D05425514936A2A5E5CFD92FF03AA8DD17956FB8CF911A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
@@ -182,6 +183,8 @@ import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormResponseDTO;
@@ -340,6 +343,9 @@ public class LookupService {
     
     @Autowired
     private ChSourceDAO chSourceDAO;
+
+    @Autowired
+    private GComplaintCodeDAO gComplaintCodeDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -999,6 +1005,13 @@ public class LookupService {
         SourceCodeFindFormResponseDTO response = new SourceCodeFindFormResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setSourceList(chSourceDAO.getSourceCodeList(request.getSourceCode(), request.getSourceDesc(), "A", businessUnits));
+        return response;
+    }
+
+    public ComplaintCodeFindFormResponseDTO getComplaintCodeList(ComplaintCodeFindFormRequestDTO request) {
+        ComplaintCodeFindFormResponseDTO response = new ComplaintCodeFindFormResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setComplaintRecordList(gComplaintCodeDAO.getComplaintCodes(request.getComplaintCode(), request.getComplaintDesc(), "A", businessUnits));
         return response;
     }
 }

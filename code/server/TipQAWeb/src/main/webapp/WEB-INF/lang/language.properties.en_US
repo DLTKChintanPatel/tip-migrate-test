@@ -8610,3 +8610,4 @@ WC_OC_OTHER = WC - Attributed Outcome - Other
 WE_LOC_CODE = WE - Location Code
 WE_MFG_LOT_CODE = WE - Manufacturing Lot Code
 FIND_SOURCE_CODE = Find Source Code
+FIND_COMPLAINT_CODE = Find Complaint Code
