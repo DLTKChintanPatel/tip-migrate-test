@@ -10,9 +10,9 @@ import Grid from '../../../grid/grid';
 import dmCategoryFormViewComponent from './dmCategoryFormView.component';
 import dmCategoryFormViewService from './dmCategoryFormView.svc';
 import openLoginIdFindForms from '../../../common/loginIdFindForm/loginIdFindForm';
-
+import reassigneeFindForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
 let dmCategoryFormView = angular.module('dmCategoryFormView', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', openLoginIdFindForms.name
+	'ui.router','dx','ngSanitize','app.common', 'grid', openLoginIdFindForms.name, reassigneeFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
