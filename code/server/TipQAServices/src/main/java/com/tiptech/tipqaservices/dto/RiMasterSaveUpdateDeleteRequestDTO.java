@@ -1,4 +1,4 @@
-// LINT_TAG 29B632FFBF4B14D84B165519CB1F0D20AE0F6FF16EF8C4AC4106C95280040646
+// LINT_TAG C39B48A09583CD632C703DC75A8F4406144D9BEEBDE335D76890A177F7318BDB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,9 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiMaster;
-import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import java.util.List;
 
 /**
  *

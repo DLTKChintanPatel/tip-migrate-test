@@ -1,3 +1,4 @@
+// LINT_TAG C5D100B0628B49215990017D67BD0043D4040DCD50E74A9736685EE24A3F54FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +12,6 @@ import javax.naming.NamingEnumeration;
 import javax.naming.NamingException;
 import javax.naming.directory.Attribute;
 import javax.naming.directory.Attributes;
-import javax.naming.directory.InitialDirContext;
 import javax.naming.directory.SearchControls;
 import static javax.naming.directory.SearchControls.SUBTREE_SCOPE;
 import javax.naming.directory.SearchResult;
@@ -88,8 +88,9 @@ public class ActiveDirectory {
                     Attributes attr = answer.next().getAttributes();
                     Attribute user = attr.get("givenname");
                     
-                    if (user!=null) 
-                    return new User(attr);
+                    if (user!=null) { 
+                        return new User(attr);
+                    }
                 }
             }
         }
