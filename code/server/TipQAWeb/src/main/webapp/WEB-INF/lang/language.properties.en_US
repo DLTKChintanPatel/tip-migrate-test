@@ -8539,3 +8539,5 @@ DUPLICATE_SOURCE_CODE = A duplicate Source Code already exists in the database. 
 DUPLICATE_MANUFACTURER_SITE = A duplicate Manufacturer Site already exists in the database. Please re-enter.
 PLEASE_ENTER_A_MANUFACTURER_SITE_BEFORE_CONTINUING = Please enter a Manufacturer Site before continuing.
 PLEASE_ENTER_A_SOURCE_CODE_BEFORE_CONTINUING = Please enter a Source Code before continuing.
+INPROCESS_INSPECTION_MAINTENANCE = Inprocess Inspection Maintenance
+DISPOSITION_STATUS = Disposition Status
