@@ -499,6 +499,10 @@ class DataService {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
     }
 
+    queryIPInspectList( params ) {
+        return this.doPut('ip/queryIPInspectList', params);
+    }
+
     getWorkOrderSerialList(params) {
         return this.doPut('ip/woSerialList', params);
     }

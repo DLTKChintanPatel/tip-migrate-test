@@ -636,7 +636,7 @@ class ComplaintHandlingController extends ComponentController {
                     };
                     this.dataService.getChRecord(params1).then(data1 => {
                         if (data1.data.message) {
-                            this.warningMemssage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                            this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
                             angular.element('#warningMessCh').modal('show');
                         } else {
                             this.domain.setChData(data1.data);
