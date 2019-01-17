@@ -1,4 +1,4 @@
-// LINT_TAG AD258265EF7588370A3AE597F244AE5581A2683075A3B18C05D5DDDD670BE417
+// LINT_TAG 5151840F998158F8FEFD02567C6F466A1E55156E3BBBB9F9E9F79591BE1613F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -29,7 +30,10 @@ import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
+import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import org.apache.logging.log4j.LogManager;
@@ -303,6 +307,38 @@ public class ComplaintHandlingController {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/getChLetterTypeList", method = RequestMethod.PUT)
+    public GetChLetterTypeListResponseDTO getEventLocationList(@RequestBody BaseRequestDTO request) {
+        GetChLetterTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.getChLetterTypeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetChLetterTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/updateSaveChLetterType", method = RequestMethod.PUT)
+    public SaveOrUpdateChLetterTypeResponseDTO updateSaveChLetterType(@RequestBody SaveOrUpdateChLetterTypeRequestDTO request) {
+        SaveOrUpdateChLetterTypeResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.updateSaveChLetterType(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveOrUpdateChLetterTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
         }
         return response;
     }
