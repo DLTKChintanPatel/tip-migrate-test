@@ -1,4 +1,4 @@
-// LINT_TAG D71ADEBFDDA292A8415068C10BFBE06665923DB79475C1FBCCFACC6A98D5861A
+// LINT_TAG 80CB4176DBFD2AB3BF67CE21EF2E3226181233C3EFEF3147F9BD48D31C8D9623
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2328,7 +2328,7 @@ public class NonconformanceService {
                         Ncline ncLine = nonconformanceDAO.getNcline(req.getParentNcsn(), req.getParentNcLetter(), req.getBusinessUnit());
                         if(ncLine != null){
                             Ncline updatesNcline = new Ncline();
-                            BeanUtils.copyProperties(ncLine, updatesNcline,PropertyHelper.getNullPropertyNames(ncLine));
+                            BeanUtils.copyProperties(ncLine, updatesNcline, getNullPropertyNames(ncLine));
                             updatesNcline.setChildDocNcsn(req.getParentNcsn());
                             updatesNcline.setRevision(ncLine.getRevision() + 1);
                             nonconformanceDAO.updateNcLine(updatesNcline, updatesNcline.getNcDesc(), updatesNcline.getNcInvestigation());
@@ -2337,7 +2337,7 @@ public class NonconformanceService {
                         NclineD oldNclineD = nonconformanceDAO.getNclineD(req.getParentNcsn(), req.getBusinessUnit(), req.getParentNcLetter(), req.getParentLineNumber());
                         if(oldNclineD != null){
                             NclineD updatesNclineD = new NclineD();
-                            BeanUtils.copyProperties(oldNclineD, updatesNclineD,PropertyHelper.getNullPropertyNames(oldNclineD));
+                            BeanUtils.copyProperties(oldNclineD, updatesNclineD, getNullPropertyNames(oldNclineD));
                             updatesNclineD.setChildDocNcsn(req.getParentNcsn());
                             updatesNclineD.setRevision(updatesNclineD.getRevision() + 1);
                             nonconformanceDAO.updateNcLineD(updatesNclineD);

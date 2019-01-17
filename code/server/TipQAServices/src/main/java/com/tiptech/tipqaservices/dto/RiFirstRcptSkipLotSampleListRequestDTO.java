@@ -10,13 +10,14 @@ package com.tiptech.tipqaservices.dto;
  *
  * @author Dhaivat
  */
-public class RiFirstRcptSkipLotListRequestDTO {
+public class RiFirstRcptSkipLotSampleListRequestDTO {
     private String partNumber;
     private String partRevision;
     private String supplier;
     private String siteCode;
     private String manufacturer;
     private String businessUnit;
+    private long riMasterPk;
 
     public String getPartNumber() {
         return partNumber;
@@ -64,6 +65,14 @@ public class RiFirstRcptSkipLotListRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public long getRiMasterPk() {
+        return riMasterPk;
+    }
+
+    public void setRiMasterPk(long riMasterPk) {
+        this.riMasterPk = riMasterPk;
     }
     
     

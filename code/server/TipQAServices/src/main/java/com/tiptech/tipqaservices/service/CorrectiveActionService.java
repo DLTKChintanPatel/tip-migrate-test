@@ -1,4 +1,4 @@
-// LINT_TAG BB9192AB9C61B343DC089417DDDB10BC153105573366E1F1C8CEF673ACD1E674
+// LINT_TAG 40C35AD0DEBFAD7C415AF62F99D88C25F8D62CDB05D86CA9373629F15098BB5E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2325,9 +2325,9 @@ public class CorrectiveActionService {
                 caTypeList.add(caType.getCaTypes().get(i).getType());
             }
         }
-
-        List<Correct> getCaListForEsca = correctiveActionDAO.getCaEscList(request, caTypeList);
-        response.setCaList(getCaListForEsca);
+//DDD: commented cause it was throwing an error that method not found
+//        List<Correct> getCaListForEsca = correctiveActionDAO.getCaEscList(request, caTypeList); 
+//        response.setCaList(getCaListForEsca);
 
         return response;
     }

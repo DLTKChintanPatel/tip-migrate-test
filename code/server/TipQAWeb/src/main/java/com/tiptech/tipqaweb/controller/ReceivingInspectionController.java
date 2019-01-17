@@ -1,4 +1,4 @@
-// LINT_TAG BF90B31B0AC448CA835D15BFE09FA3DBDF2BCC132C0112A9B7975C96112D366A
+// LINT_TAG 4D32A4C746A54ED5B203A406005059555D82F58D9770D5C7BE80C64FBF2ECAEB
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -55,6 +55,10 @@ import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
 import com.tiptech.tipqaservices.dto.RiToolUsageSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
@@ -734,5 +738,40 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-            
+    
+    @RequestMapping(value = "ri/updateSaveRiTransact", method = RequestMethod.PUT)
+    public RiTransactUpdateResponseDTO updateSaveRiTransact(@RequestBody RiTransactUpdateRequestDTO req) {
+        RiTransactUpdateResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.updateSaveRiTransact(req);
+            } else if(req == null) {
+                response = new RiTransactUpdateResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RiTransactUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sr/updateSaveSrReceiver", method = RequestMethod.PUT)
+    public SrReceiverUpdateResponseDTO updateSaveRiTransact(@RequestBody SrReceiverUpdateRequestDTO req) {
+        SrReceiverUpdateResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.updateSaveSrReceiver(req);
+            } else if(req == null) {
+                response = new SrReceiverUpdateResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new SrReceiverUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

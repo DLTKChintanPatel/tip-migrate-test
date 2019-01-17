@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv='expires' content='0'>
   <meta http-equiv='pragma' content='no-cache'>
+  <script src="./../views/assets/global/plugins/jquery.min.js" type="text/javascript"></script>
     <!--<script>
 
         function listener(event) {
@@ -46,9 +47,27 @@
         <script src="./../views/scripts/jszip.min.js"></script>
         <script src="./../views/scripts/quill.min.js"></script>
 	<script src="./../views/scripts/globalize.js"></script>
-	<script src="./../views/app.min.js"></script>
 	<script src="./../views/scripts/jquery.orgchart.min.js"></script>
         <script src="./../views/scripts/moment.min.js"></script>
         <script src="./../views/scripts/daterangepicker.min.js"></script>
+        <script>
+            $.ajax({
+                url: '/TipQAWeb/getVersionInfo',
+                type: 'PUT',
+                success: function (response) {
+
+                    var url = "./../views/app.min.js?v=" + response.buildNumber;
+                    $.ajax({
+                        url: url,
+                        type: 'GET',
+                        dataType: 'script',
+                        cache: true,
+                        success: function (data, textStatus, jqxhr) {
+                            console.log("Load was performed.");
+                        }
+                    });
+                }
+            });
+        </script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+// LINT_TAG 12CD84BD0DFF5602513D5F464E37AFB21F606BD0FF23DE7EE8D66A0086157866
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +19,8 @@ public class FindFormProgramListRequestDTO extends BaseRequestDTO {
     private String contract;
     private String useProjectToProgram;
     private String project;
+    private String useChTypeToProgram;
+    private String chType;
    
     public String getAppliesToFracas() {
         return appliesToFracas;
@@ -75,6 +78,21 @@ public class FindFormProgramListRequestDTO extends BaseRequestDTO {
         this.project = project;
     }
 
+    public String getUseChTypeToProgram() {
+        return useChTypeToProgram;
+    }
+
+    public void setUseChTypeToProgram(String useChTypeToProgram) {
+        this.useChTypeToProgram = useChTypeToProgram;
+    }
+
+    public String getChType() {
+        return chType;
+    }
+
+    public void setChType(String chType) {
+        this.chType = chType;
+    }
     
     @Override
     public boolean validate() throws Exception {

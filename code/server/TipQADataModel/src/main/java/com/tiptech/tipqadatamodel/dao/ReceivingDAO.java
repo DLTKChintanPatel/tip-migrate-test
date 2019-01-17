@@ -1,4 +1,4 @@
-// LINT_TAG 812DA12CDD0D9445C9EC88AF4CCB513675F48BF212FF40C4D5AAB59677947D62
+// LINT_TAG AA1137928435212B122C3B9E1AC3423A58C84C7DF367734B1EEB129C87CA2422
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiTime;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
@@ -42,6 +43,7 @@ import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -430,6 +432,10 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     public void saveRiRecord(Session session, RiRecord riRecord) throws Exception {
+        if(isNull(session)) {
+            session = sessionFactory.getCurrentSession();
+        }
+        
         ZNextId zNextIdRiRecord = null;
 
         if(riRecord.getRisn() == 0) {
@@ -458,7 +464,37 @@ public class ReceivingDAO extends BaseDAO {
         }
 
     }
-
+    
+    public void updateSaveRiTransact(RiTransact riTransact, boolean isNew) throws Exception {
+        Transaction tx = null;
+        if(riTransact.getRiTransactSn() == 0 && isNew) {
+            ZNextId zNextIdTransact = null;
+            zNextIdTransact = getNext("RI_TRANSACT", riTransact.getBusinessUnit(), "RI_TRANSACT_SN");
+            riTransact.setRiTransactSn(zNextIdTransact.getNextId());
+        }
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew) {
+                session.save(riTransact);
+            } else {
+                session.update(riTransact);
+            }
+            RiTransactHist riTransactHist = new RiTransactHist();
+            copyProperties(riTransact, riTransactHist);
+            session.save(riTransactHist);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
     @Transactional
     public void saveRiSrcResult(RiSrcResult riResult) throws Exception {
         Session session = sessionFactory.getCurrentSession();
@@ -1616,6 +1652,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("LEFT JOIN G_MANUFACTURER ON G_MANUFACTURER.MANUFACTURER = RI_TRANSACT.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n");
         sql.append("  AND RI_TRANSACT.RECEIVER_NUM = :receiveNum \n");
+        sql.append("  AND RI_TRANSACT.R_STATUS = 'A' \n");
         sql.append("ORDER BY BEGINNING_SN ");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1694,6 +1731,134 @@ public class ReceivingDAO extends BaseDAO {
 
         return result;
     }
+    
+    @Transactional
+    public RiTransactDTO getRiTransact(long riTransactSn, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiTransact(session, riTransactSn, businessUnits);
+    }
+
+    public RiTransactDTO getRiTransact(Session session, long riTransactSn, List<String> businessUnits) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT RI_TRANSACT.RECEIVER_NUM, \n");
+        sql.append("RI_TRANSACT.PART_NUMBER, \n");
+        sql.append("RI_TRANSACT.BEGINNING_SN, \n");
+        sql.append("RI_TRANSACT.ENDING_SN, \n");
+        sql.append("RI_TRANSACT.ACTION, \n");
+        sql.append("RI_TRANSACT.R_STATUS, \n");  // 5
+        sql.append("RI_TRANSACT.WHO_RESP, \n");
+        sql.append("RI_TRANSACT.QTY_SN, \n");
+        sql.append("RI_TRANSACT.RI_NCSN, \n");
+        sql.append("RI_TRANSACT.DATE_TRANSACT, \n");
+        sql.append("RI_TRANSACT.RI_TRANSACT_SN, \n");  // 10
+        sql.append("RI_TRANSACT.BUSINESS_UNIT, \n");
+        sql.append("RI_TRANSACT.SUPPLIER_SN, \n");
+        sql.append("RI_TRANSACT.USED_IN_RECEIPT, \n");
+        sql.append("RI_TRANSACT.UID_CONFIRMED, \n");
+        sql.append("RI_TRANSACT.DATE_CONFIRMED, \n");  // 15
+        sql.append("RI_TRANSACT.WHO_CONFIRMED, \n");
+        sql.append("RI_TRANSACT.STORED_UID, \n");
+        sql.append("RI_TRANSACT.DATE_CODE, \n");
+        sql.append("RI_TRANSACT.LOT_CODE, \n");
+        sql.append("RI_TRANSACT.HEAT_CODE, \n");  // 20
+        sql.append("RI_TRANSACT.TRACE_CODE, \n");
+        sql.append("RI_TRANSACT.RAW_UID, \n");
+        sql.append("RI_TRANSACT.CONCATENATED_UID, \n");
+        sql.append("RI_TRANSACT.HOST_SERIAL_LOT_SUB_KEY, \n");
+        sql.append("RI_TRANSACT.HOST_TRANS_QTY, \n");  // 25
+        sql.append("RI_TRANSACT.REVISION, \n");
+        sql.append("RI_TRANSACT.MOD_LINK_TRANSACT_SN, \n");
+        sql.append("RI_TRANSACT.SITE_CODE, \n");
+        sql.append("RI_TRANSACT.ARD_NUMBER, \n");
+        sql.append("RI_TRANSACT.MANUFACTURER, \n");  // 30 
+        sql.append("RI_TRANSACT.SYSTEM_LOT, \n");
+        sql.append("RI_TRANSACT.HOST_ORDER_NUMBER, \n");
+        sql.append("RI_TRANSACT.RI_TRANSACT_PK, \n");
+        sql.append("RI_TRANSACT.SHELF_LIFE_EXPIRE, \n");
+        sql.append("G_MANUFACTURER.MANUFACTURER_DESC \n");  // 35
+        sql.append("FROM RI_TRANSACT \n");
+        sql.append("LEFT JOIN G_MANUFACTURER ON G_MANUFACTURER.MANUFACTURER = RI_TRANSACT.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT IN ( :businessUnits ) \n");
+        sql.append("WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("  AND RI_TRANSACT.RI_TRANSACT_SN = :riTransactSn \n");
+        sql.append("  AND RI_TRANSACT.R_STATUS = 'A' \n");
+        sql.append("ORDER BY BEGINNING_SN ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("riTransactSn", riTransactSn);
+        query.setParameter("businessUnit", businessUnits.get(0));
+
+        List<Object[]> queryResponse = query.list();
+
+        if(queryResponse.size() > 0) {
+            RiTransactDTO dto = new RiTransactDTO();
+            Object[] item = queryResponse.get(0);
+            
+            dto.setReceiverNum((String)item[0]);
+            dto.setPartNumber((String)item[1]);
+            dto.setBeginningSn((String)item[2]);
+            dto.setEndingSn((String)item[3]);
+            dto.setAction((String)item[4]);
+            dto.setRStatus((String)item[5]);
+            dto.setWhoResp((String)item[6]);
+            if(item[7] != null) {
+                dto.setQtySn((BigDecimal)item[7]);
+            }
+            if(item[8] != null) {
+                dto.setRiNcsn(((BigDecimal)item[8]).longValue());
+            }
+            if(item[9] != null) {
+                dto.setDateTransact((Date)item[9]);
+            }
+            if(item[10] != null) {
+                dto.setRiTransactSn(((BigDecimal)item[10]).longValue());
+            }
+            dto.setBusinessUnit((String)item[11]);
+            dto.setSupplierSn((String)item[12]);
+            dto.setUsedInReceipt((String)item[13]);
+            dto.setUidConfirmed((String)item[14]);
+            if(item[15] != null) {
+                dto.setDateConfirmed((Date)item[15]);
+            }
+            dto.setWhoConfirmed((String)item[16]);
+            dto.setStoredUid((String)item[17]);
+            dto.setDateCode((String)item[18]);
+            dto.setLotCode((String)item[19]);
+            dto.setHeatCode((String)item[20]);
+            dto.setTraceCode((String)item[21]);
+            dto.setRawUid((String)item[22]);
+            dto.setConcatenatedUid((String)item[23]);
+            if(item[24] != null) {
+                dto.setHostSerialLotSubKey(((BigDecimal)item[24]).longValue());
+            }
+            if(item[25] != null) {
+                dto.setHostTransQty((BigDecimal)item[25]);
+            }
+            if(item[26] != null) {
+                dto.setRevision(((BigDecimal)item[26]).longValue());
+            }
+            if(item[27] != null) {
+                dto.setModLinkTransactSn(((BigDecimal)item[27]).longValue());
+            }
+            dto.setSiteCode((String)item[28]);
+            dto.setArdNumber((String)item[29]);
+            dto.setManufacturer((String)item[30]);
+            dto.setSystemLot((String)item[31]);
+            dto.setHostOrderNumber((String)item[32]);
+            if(item[33] != null) {
+                dto.setRiTransactPk(((BigDecimal)item[33]).longValue());
+            }
+            if(item[34] != null) {
+                dto.setShelfLifeExpire((Date)item[34]);
+            }
+            dto.setManufacturerDesc((String)item[35]);
+
+            return dto;
+        } else {
+            return null;
+        }
+    }
 
     @Transactional
     public List<RiTransact> getRiTransactList(String receiverNum, String businessUnit) {
@@ -1707,8 +1872,8 @@ public class ReceivingDAO extends BaseDAO {
         Root<RiTransact> root = criteria.from(RiTransact.class);
         criteria.select(root).where(
                 builder.equal(root.get("businessUnit"), businessUnit),
-                builder.equal(root.get("receiverNum"), receiverNum)
-        );
+                builder.equal(root.get("receiverNum"), receiverNum),
+                builder.equal(root.get("RStatus"), "A"));
         criteria.select(root).orderBy(
                 builder.asc(root.get("beginningSn"))
         );
@@ -1732,6 +1897,7 @@ public class ReceivingDAO extends BaseDAO {
         predicates.add(builder.in(root.get("businessUnit")).value(buList));
         predicates.add(builder.equal(root.get("partNumber"), partNum));
         predicates.add(builder.in(root.get("beginningSn")).value(serialNums));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
         if(StringUtils.isNotEmpty(receiverNum)) {
             predicates.add(builder.notEqual(root.get("receiverNum"), receiverNum));
         }

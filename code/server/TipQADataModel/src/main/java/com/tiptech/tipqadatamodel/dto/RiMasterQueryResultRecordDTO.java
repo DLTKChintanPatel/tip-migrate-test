@@ -1,4 +1,4 @@
-// LINT_TAG 6E9CB15ADF12B48A16D6C02DCF7CA4E9CD1893DC6545EB9E0D1FCE659CE27350
+// LINT_TAG 967B6FC75C455C2E6F99806E22B53513C3E1E5E74B967B21F7324D0FC5DD499F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,7 +36,7 @@ public class RiMasterQueryResultRecordDTO extends RiMaster {
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date changeEvent;
     
-    public RiMasterQueryResultRecordDTO(Object[] element) {
+    public RiMasterQueryResultRecordDTO(Object[] element, boolean isSamplingFieldFilled) {
         this.partNumber = (String)element[0];
         this.partRevision = (String)element[1];
         this.supplier = (String)element[2];
@@ -69,20 +69,23 @@ public class RiMasterQueryResultRecordDTO extends RiMaster {
         this.siteCode = (String)element[29];
         this.riMasterPk = ((Number) element[30]).longValue();
         this.partCriticalityCode = (String)element[31];
-        this.planCode = (String)element[32];
-        this.currLevel = (String)element[33];
-        this.prevLevel = (String)element[34];
-        this.changeDirection = (String)element[35];
-        this.changeId = (String)element[36];
-        this.changeDateSample = (Date)element[37];
-        this.changeSource = (String)element[38];
-        this.changeReason = (String)element[39];
-        this.currLvlRev = element[40] != null? ((Number)element[40]).longValue(): null; 
-        this.useAsSamp = (String)element[41];
-        this.discontinue = (String)element[42];
-        this.changeEvent = (Date)element[43];
+        if(isSamplingFieldFilled){
+//            this.planCode = (String)element[32];
+//            this.currLevel = (String)element[33];
+//            this.prevLevel = (String)element[34];
+//            this.changeDirection = (String)element[35];
+//            this.changeId = (String)element[36];
+//            this.changeDateSample = (Date)element[37];
+//            this.changeSource = (String)element[38];
+//            this.changeReason = (String)element[39];
+//            this.currLvlRev = element[40] != null? ((Number)element[40]).longValue(): null; 
+//            this.useAsSamp = (String)element[41];
+//            this.discontinue = (String)element[42];
+//            this.changeEvent = (Date)element[43];
+        }
         this.isFirstReceiptModified = false;
         this.isSkipLotModified = false;
+        this.isSamplingModified = false;
     }
 
     public String getPartCriticalityCode() {
