@@ -1,4 +1,4 @@
-// LINT_TAG 7F330986AA489C4BEC61AD1849631331C4290BC3F7C7429E8012273A6EAEF6F2
+// LINT_TAG 313789B3317ED99D4AB79B241F685F790C4E70DCBF91BDED67E0C3E386A2F8E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -497,6 +497,10 @@ class DataService {
 
     getIpInspectionListing() {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
+    }
+
+    queryIPInspectList( params ) {
+        return this.doPut('ip/queryIPInspectList', params);
     }
 
     getWorkOrderSerialList(params) {
@@ -2134,9 +2138,13 @@ class DataService {
         return this.doPut('ch/deleteChSerialProduct', params);
     }
 
-    // processToNextNcStatus(params) {
-    //     return this.doPut('nc/processToNextNcState', params);
-    // }
+    getNextStatusAssignToCh(params) {
+        return this.doPut('ch/getNextStatusAssignTo', params);
+    }
+
+    processToNextChStatus(params) {
+        return this.doPut('ch/processToNextChState', params);
+    }
 
     // saveCaCoForNc(params) {
     //     return this.doPut('nc/saveCaCoForNc', params);
@@ -3186,6 +3194,10 @@ class DataService {
 
     findClauseCodeList(params) {
         return this.doPut('find/getClauseCodes', params);
+    }
+
+    findSourceCodeList(params) {
+        return this.doPut('find/sourceCode', params);
     }
 
     //PwAdmins
@@ -4304,6 +4316,10 @@ class DataService {
 
     getComplaintCodeList(params) {
         return this.doPut('cm/getComplaintCodeList', params);
+    }
+
+    findComplaintCodeList(params) {
+        return this.doPut('find/complaintCodeList', params);
     }
 
     getDefectList(params) {
@@ -5912,6 +5928,14 @@ class DataService {
 
     saveCaCategoryData(params) {
         return this.doPut('ca/updateCaCategory', params);
+    }
+
+    updateSaveSrReceiver(params) {
+        return this.doPut('sr/updateSaveSrReceiver', params);
+    }
+
+    getInspToLotQtyList(params) {
+        return this.doPut('cm/getInspToLotQtyList', params);
     }
 
     static factory($q, $http, restService) {

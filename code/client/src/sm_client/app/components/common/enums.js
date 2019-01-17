@@ -1,4 +1,4 @@
-// LINT_TAG 14EBC74976388841FF474D45AAB1F7C0292FE7642C1C7332CC2043BD4FDE6030
+// LINT_TAG 924A11B49D5AF0222FB01232E5ABE352EB22CEB8B86DA780C3EFEC3AFE2C5773
 'use strict';
 
 class Enums {
@@ -87,6 +87,8 @@ class Enums {
         this.IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME = "ipSetupHistoryListGridGenericName";
         this.IP_SETUP_TYPE_LIST_GRID_CONTAINER = "ipTypeSetupListGridContainer";
         this.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME = "ipTypeSetupListGridGenericName";
+        this.IP_SERIAL_GRID_CONTAINER = 'ipSerialGridContainer';
+        this.IP_SERIAL_GRID_GENERIC_NAME = 'ipSerialGridGenericName';
 
         //RI Grids
         this.RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer';
@@ -678,6 +680,8 @@ class Enums {
         this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME = "riMaintenanceClauseCodeListGenericName";
         this.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GRID_CONTAINER = "riMaintenanceTraceableCodeListGridContainer";
         this.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GENERIC_NAME = "riMaintenanceTraceableCodeListGenericName";
+        this.RI_MAINTENANCE_DATE_DETAIL_LIST_GRID_CONTAINER = "riMaintenanceDateDetailListGridContainer";
+        this.RI_MAINTENANCE_DATE_DETAIL_LIST_GENERIC_NAME = "riMaintenanceDateDetailListGenericName";
 
         //Cost Work Type
         this.COST_WORK_TYPE_GRID_CONTAINER = 'costWorkTypeGridContainer';

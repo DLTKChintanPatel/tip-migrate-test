@@ -1,4 +1,4 @@
-// LINT_TAG 425CD33019781C393D8BB48BAD2A91B41B5199132577B8496D900CE829D33CC0
+// LINT_TAG E9747449F5515E4F986D0311D196A6A197D939C94372C9E9148485B5E3FFDC67
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -87,9 +87,9 @@ class CaTaskPlanTemplateFindFormController{
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info( 'onSelectionChanged', e );
             if(e.selectedRowsData.length === 1) {
-                caTaskPlanTemplateLowerListGridData = e.selectedRowsData[0].templateLower;
+                this.caTaskPlanTemplateLowerListGridData = e.selectedRowsData[0].templateLower;
             } else {
-                caTaskPlanTemplateLowerListGridData = [];
+                this.caTaskPlanTemplateLowerListGridData = [];
             }
             getGridInstance('caTaskPlanTemplateLowerListGridContainer').refresh();
         };

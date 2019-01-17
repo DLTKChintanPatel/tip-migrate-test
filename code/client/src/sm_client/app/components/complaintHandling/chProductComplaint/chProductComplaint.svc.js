@@ -1,4 +1,4 @@
-// LINT_TAG 181219C80E503BBB7004A8307F763FED00CB11CD1A3BE250B1D4666EB6D90324
+// LINT_TAG C9338CDF309D78046F8336AD98C844800BD3F5D222E31712455E65C4469C9F4A
 'use strict';
 import $log from 'hlog';
 
@@ -79,6 +79,14 @@ class chProductComplaintService {
         return this.dataService.checkModifyChline(request).then(result => result.data);
     }
 
+    getItemMasterList ( params ) {
+        return this.dataService.getItemMasterList( params ).then( result => result.data );
+    }
+
+    getWorkOrder ( params ) {
+        return this.dataService.getWorkOrder( params ).then( result => result.data );
+    }
+
     getSerialAssignGridColumns(lang){
         let columns = [
             {
@@ -94,35 +102,10 @@ class chProductComplaintService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
-                width: 80
-            },
-            {
-                alignment: 'center',
-                dataField: 'serialNumber',
+                dataField: 'sn',
                 caption: lang.SERIAL_NUMBER,
                 width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE,
-                width: 110
             }
-
         ];
         return columns;
     }
@@ -131,32 +114,8 @@ class chProductComplaintService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
-                width: 80
-            },
-            {
-                alignment: 'center',
-                dataField: 'serialNumber',
+                dataField: 'sn',
                 caption: lang.SERIAL_NUMBER,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE,
                 width: 110
             }
         ];

@@ -1,4 +1,4 @@
-// LINT_TAG D01B01A8F27D8FF3764EEF85B7EEBBDDC90EBB40EC1F51E6C68BC9B7331BFED7
+// LINT_TAG D74368BD3C9F47A79085DB13D811DE8ACAA11FBF6B219F21357BA86E0B358090
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -636,7 +636,7 @@ class ComplaintHandlingController extends ComponentController {
                     };
                     this.dataService.getChRecord(params1).then(data1 => {
                         if (data1.data.message) {
-                            this.warningMemssage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                            this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
                             angular.element('#warningMessCh').modal('show');
                         } else {
                             this.domain.setChData(data1.data);
@@ -812,6 +812,20 @@ class ComplaintHandlingController extends ComponentController {
         if (this.domain.isChUpdating) {
             return false;
         }
+        if (this.domain.chPwadmin) {
+            if (this.domain.chPwadmin.allowProcWc.allowProcWc == "F" && (this.chRecord.chStatus == 'NEW' || this.chRecord.chStatus == 'WC')) {
+                return false;
+            }
+            if (this.domain.chPwadmin.allowProcWc.allowProcWe == "F" && this.chRecord.chStatus == 'WE') {
+                return false;
+            }
+            if (this.domain.chPwadmin.allowProcWc.allowProcWca == "F" && this.chRecord.chStatus == 'WCA') {
+                return false;
+            }
+            if (this.domain.chPwadmin.allowProcWc.allowProcWcl == "F" && this.chRecord.chStatus == 'WCL') {
+                return false;
+            }
+        } 
         return this.domain.getProcessEnabled();
     }
 
@@ -820,9 +834,9 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     reassignChPrompt () {
-        this.ChRecord = this.domain.getChData();
+        this.chRecord = this.domain.getChData();
         this.ChType = this.domain.getChType();
-        if ( !this.isNullOrEmpty( this.ChRecord.Chsn ) ) {
+        if ( !this.isNullOrEmpty( this.chRecord.Chsn ) ) {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element( '#warningMessCh' ).modal( 'show' );
@@ -834,11 +848,11 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     reassignCh ( newWhoResp ) {
-        if ( !this.isNullOrEmpty( this.ChRecord.Chsn ) ) {
+        if ( !this.isNullOrEmpty( this.chRecord.Chsn ) ) {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
-                "supplierNumber":    this.ChRecord.ChSupplier,
-                "Chsn":              this.ChRecord.Chsn,
+                "supplierNumber":    this.chRecord.ChSupplier,
+                "Chsn":              this.chRecord.Chsn,
                 "reassignComntText": this.reassignComntText ? this.reassignComntText : null,
                 "newChWhoResp":      newWhoResp,
                 "isSupplier":        this.userData.restrictSupplier ? true : false
@@ -848,10 +862,10 @@ class ComplaintHandlingController extends ComponentController {
                     this.warningMessage = data.data.message;
                     angular.element( '#warningMessCh' ).modal( 'show' );
                 } else {
-                    // this.updateChRecordFieldAfterReassign(data.data.ChRecord);
-                    this.domain.ChData.ChRecord = data.data.ChRecord;
-                    this.setHeaderInfo( data.data.ChRecord, this );
-                    this.warningMessage = this.vari[0].CH_REASSIGNED_TO + " " + data.data.ChRecord.ChWhoResp;
+                    // this.updateChRecordFieldAfterReassign(data.data.chRecord);
+                    this.domain.ChData.chRecord = data.data.chRecord;
+                    this.setHeaderInfo( data.data.chRecord, this );
+                    this.warningMessage = this.vari[0].CH_REASSIGNED_TO + " " + data.data.chRecord.ChWhoResp;
                     this.scope.$broadcast( 'CH_RECORD_CHANGED' );
                 }
             } );
@@ -1865,7 +1879,7 @@ class ComplaintHandlingController extends ComponentController {
             return this.complainthandlingservice.getAllCustomElements(params).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
                     if (data.elements && data.elements.length > 0) {
