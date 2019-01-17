@@ -1,4 +1,4 @@
-// LINT_TAG 6C97A53A53292318AF991C8FDFD21B57CC60F8C06388B9BA67AF0F731FC51AD2
+// LINT_TAG F4168DAD27A512E1192E4CFD144BCA740C05944B3869155310B9F130923C1CA2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -136,6 +136,11 @@ class PartNumberFindFormController {
                 "alignment": 'center',
                 "dataField": 'partBuyer',
                 "caption":   lang.PART_BUYER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partCriticalityCode',
+                "caption":   lang.PART_CRITICALITY_CODE
             },
             {
                 "alignment": 'center',

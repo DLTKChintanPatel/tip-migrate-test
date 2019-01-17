@@ -1,4 +1,4 @@
-// LINT_TAG A952C873B7BD377D4713F84B9A753730D3900623B91C31596DD9AB56E6B223DE
+// LINT_TAG 26F91D1BECE91C25769314B457AA945FF8312EC60DCFE93711769FB17E28ABB4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,16 +10,19 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import riMasterRelationService from './riMasterRelation.svc';
 import riMasterRelationQuery from './riMasterRelationQuery/riMasterRelationQuery';
-// import riMasterRelationList from './riMasterRelationList/riMasterRelationList';
-// import riMasterRelationIntegration from './riMasterRelationIntegration/riMasterRelationIntegration';
-// import riMasterRelationCodeUsage from './riMasterRelationCodeUsage/riMasterRelationCodeUsage';
-// import riMasterRelationCriteria from './riMasterRelationCriteria/riMasterRelationCriteria';
-// import riMasterRelationDefault from './riMasterRelationDefault/riMasterRelationDefault';
-// import riMasterRelationComments from './riMasterRelationComments/riMasterRelationComments';
-// import riMasterRelationReportSetup from './riMasterRelationReportSetup/riMasterRelationReportSetup';
-// import riMasterRelationValidation from './riMasterRelationValidation/riMasterRelationValidation';
-// import riMasterRelationUiConfig from './riMasterRelationUiConfig/riMasterRelationUiConfig';
+import riMasterRelationList from './riMasterRelationList/riMasterRelationList';
+import riMasterRelationSkipLot from './riMasterRelationSkipLot/riMasterRelationSkipLot';
+import riMasterRelationFirstReceipt from './riMasterRelationFirstReceipt/riMasterRelationFirstReceipt';
+import riMasterRelationSampling from './riMasterRelationSampling/riMasterRelationSampling';
 import riMasterRelationDomain from './riMasterRelation.domain';
+import partNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm'
+import  manufacturerFindForm from '../../common/manufacturerFindForm/manufacturerFindForm';
+import  partFamilyFindForm  from '../../common/partFamilyFindForm/partFamilyFindForm';
+import supplierFindForm  from '../../common/supplierFindForm/supplierFindForm';
+
+
+
+
 
 import 'angular-ui-sortable';
 
@@ -27,23 +30,21 @@ let riMasterRelation = angular.module('app.rimasterrelation', [
     'ui.router',
     'ui.bootstrap',
     riMasterRelationQuery.name,
-    // riMasterRelationList.name,
-    // riMasterRelationIntegration.name,
-    // riMasterRelationCodeUsage.name,
-    // riMasterRelationCriteria.name,
-    // riMasterRelationDefault.name,
-    // riMasterRelationComments.name,
-    // riMasterRelationReportSetup.name,
-    // riMasterRelationValidation.name,
-    // riMasterRelationUiConfig.name
-    
+    riMasterRelationList.name,
+    riMasterRelationSkipLot.name,
+    riMasterRelationFirstReceipt.name,
+    riMasterRelationSampling.name,
+    'partnumberfindform',
+    'manufacturerfindform',
+    'partFamilyfindform',
+    'supplierfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.rimasterrelation', {
-                // abstract: true,
+                abstract: true,
                 url: '/rimasterrelation',
                 template: '<rimasterrelation></rimasterrelation>'
             });

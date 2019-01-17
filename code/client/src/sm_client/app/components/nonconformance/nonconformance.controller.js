@@ -1,4 +1,4 @@
-// LINT_TAG FEFDC2DEB8441E5CAA4690B5D7DD66F1E0A4FC8C8467D626F13F6BC321228DC0
+// LINT_TAG EBE67B0150C70A507A5E791A5E55639C699D8929FD1B124C558277E2AE10634A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -294,9 +294,9 @@ class NonconformanceController extends ComponentController {
         angular.element( '#processReport' ).modal( 'show' );
     }
 
-    downloadReport () {
+    downloadReport (reportType) {
         if ( this.validateRequestData() ) {
-            let form = this.constructDownloadForm();
+            let form = this.constructDownloadForm(reportType);
             form.submit();
             document.body.removeChild( form );
         }
@@ -315,9 +315,9 @@ class NonconformanceController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm () {
+    constructDownloadForm (reportType) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'nc/getReport';
+        var url = this.API_BASE_URL + "nc/get" + reportType;
         var form = document.createElement( "form" );
         form.method = "POST";
         form.action = url;
@@ -410,6 +410,10 @@ class NonconformanceController extends ComponentController {
 
     allowModifyKeyData () {
         return !this.domain.isNCOnHold() && this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.ncData && this.domain.ncData.seralized);
+    }
+
+    allowPrintLabel () {
+        return !this.domain.isNCOnHold() && this.keyDataNcsn && (this.domain.getNcData().ncTypeObject.printLabels === 'T');
     }
 
     checkCurrentPage ( pageName ) {
@@ -651,7 +655,7 @@ class NonconformanceController extends ComponentController {
                     };
                     this.dataService.getNcRecord(params1).then(data1 => {
                         if (data1.data.message) {
-                            this.warningMemssage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                            this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
                             angular.element('#warningMessNc').modal('show');
                         } else {
                             this.domain.setNcData(data1.data);
@@ -1909,7 +1913,7 @@ class NonconformanceController extends ComponentController {
             return this.nonconformanceservice.getAllCustomElements(params).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
                     if (data.elements && data.elements.length > 0) {

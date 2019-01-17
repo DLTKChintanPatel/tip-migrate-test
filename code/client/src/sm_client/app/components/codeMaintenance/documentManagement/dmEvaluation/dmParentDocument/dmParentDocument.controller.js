@@ -1,4 +1,4 @@
-// LINT_TAG 8D9010BBA5538862B804EA2622A55D07FFE2CB3070969EF7E40CC2184BB3E88F
+// LINT_TAG 33CFC34385B304DB6DBA470E3C19AEA82C40BD26B4AC4B7C233C8EF4C5513D06
 'use strict';
 import $log from 'hlog';
 import DocumentManagementController from '../../documentManagement.controller'
@@ -207,37 +207,6 @@ class DmParentDocumentController extends DocumentManagementController {
 
         this.setupAttachBars(this.clsAttachSettings);
         this.setupAttachBars(this.standardClosureAttachSettings);
-    }
-
-
-    insertPartNumber() {
-        // angular.element( '#partNumberQuery' ).modal( 'show' );
-        // openPartNumberFindForm( this, true );
-    }
-
-    partNumberFindFormGridClickOK(selectedRow) {
-        // angular.element( '#partNumberQuery' ).modal( 'hide' );
-        // this.dataObject.partNumber = selectedRow[0].partNumber;
-    }
-
-    openCustomerFindForm() {
-        // angular.element( '#customerQuery' ).modal( 'show' );
-        // openCustomerFindForm( this );
-    }
-
-    customerFindFormGridClickOK(selectedRow) {
-        // angular.element( '#customerQuery' ).modal( 'hide' );
-        // // this.dataObject.customer = selectedRow[0].customer;
-    }
-
-    openCaSupplierFindForm() {
-        // angular.element( '#supplierQuery' ).modal( 'show' );
-        // openSupplierFindForm( this );
-    }
-
-    supplierFindFormGridClickOK(supplierRowData) {
-        //To differentiate incase of mutiple supplier fields, set a flag and then assign the value
-        // this.dataObject.supplier = supplierRowData.supplierNumber;
     }
 
     openProjectFindForm() {

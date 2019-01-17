@@ -1,4 +1,4 @@
-// LINT_TAG 1119CA734975AB2AC7180B542805658B1023F5674C2CBCF120208FEF0E1C10E2
+// LINT_TAG 3A666AE0923111F4621BEAB7785BBDA9BE13A0B9A7E714B860D4F3B71AB338EE
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -187,7 +187,7 @@ class dmReleaseController extends documentManagementController {
     verifyNoUpdate() {
         if (this.domain.documentBean.isVerified === 'T') {
             this.domain.documentBean.verifiedBy = this.userData.loginId;
-            this.domain.documentBean.dateVerified = this.dateToFrmtDate(this.todayDate);;
+            this.domain.documentBean.dateVerified = this.dateToFrmtDate(this.todayDate);
         } else if (this.domain.documentBean.isVerified === 'F') {
             this.domain.documentBean.isVerified = null;
             this.domain.documentBean.dateVerified = null;

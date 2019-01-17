@@ -1,4 +1,4 @@
-// LINT_TAG 520DC4AA27D74FE0CA586C1AC7649BCBE8E5908AF15519C28671BDE51B853940
+// LINT_TAG 8F85A1342F0C9BF1355070E4A57DAA2050F66E1950100B46E841B141ADAF6387
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller'
@@ -54,7 +54,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     }
 
     prevRecord() {
-        if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
+        if (this.domain.recordIsEdited){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1 && this.domain.currentRIIndex > 0) {
             this.domain.currentRIIndex--;
@@ -63,7 +63,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     }
 
     nextRecord() {
-        if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
+        if (this.domain.recordIsEdited){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1 && this.domain.currentRIIndex < this.domain.currentRiMaintenanceGridResults.length - 1) {
             this.domain.currentRIIndex++;
@@ -72,7 +72,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     }
 
     firstRecord() {
-        if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
+        if (this.domain.recordIsEdited){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1) {
             this.domain.currentRIIndex = 0;
@@ -81,7 +81,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     }
 
     lastRecord() {
-        if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
+        if (this.domain.recordIsEdited){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1) {
             this.domain.currentRIIndex = this.domain.currentRiMaintenanceGridResults.length - 1;
@@ -146,15 +146,35 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                 params.riRecord.isTextRevised = 'F';
                 params.auditCommentsText = null;
             }
+            params.riRecord.traceFromHost = null;
+            if(params.trace.serialFromHost) {
+                params.riRecord.traceFromHost = 'SERIAL';
+            }
+            if(params.trace.lotFromHost) {
+                params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',LOT' : 'LOT';
+            }
+            if(params.trace.dateFromHost) {
+                params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',DATE' : 'DATE';
+            }
+            if(params.trace.heatFromHost) {
+                params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',HEAT' : 'HEAT';
+            }
+            if(params.trace.traceFromHost) {
+                params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',TRACE' : 'TRACE';
+            }
+            if(params.trace.systemLotFromHost) {
+                params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',SYSTEM_LOT' : 'SYSTEM_LOT';
+            }
             delete params.riRecord.riComment;
+            delete params.trace;
             this.domain.suffixFocusId = '';
             this.saveFunction = this.saveChanges;
-            // params.riRecord.dateRec = this.dateToFrmtDate(new Date(params.riRecord.dateRec));
-            // params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
-            // params.riRecord.dateCompleted = this.dateToFrmtDate(new Date(params.riRecord.dateCompleted));
-            // params.riRecord.dueDate = this.dateToFrmtDate(new Date(params.riRecord.dueDate));
-            // params.riRecord.srcDateInserted = this.dateToFrmtDate(new Date(params.riRecord.srcDateInserted));
-            // params.riRecord.dateSourceInspDue = this.dateToFrmtDate(new Date(params.riRecord.dateSourceInspDue));
+            params.riRecord.dateRec = params.riRecord.dateRec ? this.dateToFrmtDate(new Date(params.riRecord.dateRec)) : null;
+            params.riRecord.dateInsp = params.riRecord.dateInsp ? this.dateToFrmtDate(new Date(params.riRecord.dateInsp)) : null;
+            params.riRecord.dateCompleted = params.riRecord.dateCompleted ? this.dateToFrmtDate(new Date(params.riRecord.dateCompleted)) : null;
+            params.riRecord.dueDate = params.riRecord.dueDate ? this.dateToFrmtDate(new Date(params.riRecord.dueDate)) : null;
+            params.riRecord.srcDateInserted = params.riRecord.srcDateInserted ? this.dateToFrmtDate(new Date(params.riRecord.srcDateInserted)) : null;
+            params.riRecord.dateSourceInspDue = params.riRecord.srdateSourceInspDueDateInserted ? this.dateToFrmtDate(new Date(params.riRecord.dateSourceInspDue)) : null;
             let promise;
             if(params.riRecord.risn) {
                 promise = this.riMaintenanceService.updateRiIdentificationRecord(params).then(data => {
@@ -163,8 +183,8 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                     } else {
                         this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
                         this.domain.recordNew = false;
-                        this.domain.clearIdentificationTab();
-                        this.state.$broadcast('SAVE_CHANGES_SUCCESSFUL');
+                        this.domain.clearTabs();
+                        this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
                     }
                 });
             } else {
@@ -174,21 +194,21 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                     } else {
                         this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
                         this.domain.recordNew = false;
-                        this.domain.clearIdentificationTab();
-                        this.state.$broadcast('SAVE_CHANGES_SUCCESSFUL');
+                        this.domain.clearTabs();
+                        this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
                     }
                 });
             }
-            Promises.push(promise);
+            // Promises.push(promise);
         }
-        Promise.all(Promises).then(results => {
-            if (!this.domain.checkEditStatusForAllTab()) {
-                this.timeout(()=>{
-                    this.domain.cancelChanges();
-                },0);
-            }
-        });
-        this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
+        // Promise.all(Promises).then(results => {
+        //     if (!this.domain.checkEditStatusForAllTab()) {
+        //         this.timeout(()=>{
+        //             this.domain.cancelChanges();
+        //         },0);
+        //     }
+        // });
+        // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
     }
 
     focusIdentificationField(id) {
@@ -220,45 +240,17 @@ class RiMaintenanceStateController extends RiMaintenanceController {
             this.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusIdentificationField('partNumber');
             });
-        } else if (date.message == 'PLEASE_ENTER_A_DATE_RECEIVED_BEFORE_CONTINUING') {
+        } else if (data.message == 'PLEASE_ENTER_A_DATE_RECEIVED_BEFORE_CONTINUING') {
             this.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusDateDetailField('dateRec');
             });
-        } else if (date.message == 'PLEASE_ENTER_A_DATE_MRP_NEEDED_BEFORE_CONTINUING') {
+        } else if (data.message == 'PLEASE_ENTER_A_DATE_MRP_NEEDED_BEFORE_CONTINUING') {
             this.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusDateDetailField('dueDate');
             });
         } else {
             this.handleValidationErrors(data.message);
         }
-    }
-
-    RIInitiationClickOK() {
-        this.domain.suffixFocusId = 'Initiation';
-        let params = {
-            ...this.domain.initiationData,
-            serialList: this.domain.modifiedRiIdentRec.transactList,
-            initialize: true,
-            businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-            risn: this.domain.modifiedRiIdentRec.riRecord.risn,
-            userAcceptedWarnings: this.domain.modifiedRiIdentRec.userAcceptedWarnings
-        };
-        this.saveFunction = this.RIInitiationClickOK;
-        return this.riMaintenanceService.getRiCriteriaList(params).then(data => {
-            if (data.message) {
-                this.handleValidationErrors(data.message);
-            } else {
-                angular.element('#riinitiationmodal').modal('hide');
-                this.domain.initiationCriteria = true;
-                this.domain.actualCriteriaGridData = data.riCriteriaRecords;
-                this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
-                if (this.$state.current.name == "app.rimaintenance.rimaintenancecriteria") {
-                    this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
-                } else {
-                    this.$state.go('app.rimaintenance.rimaintenancecriteria');
-                }
-            }
-        });
     }
 
     // Validation part
@@ -883,7 +875,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
             risn: this.domain.currentSelectedRI.risn,
             businessUnit: this.userData.businessUnit
         };
-        this.riMaintenanceService.riReverseRiRecord(params).then(data => {
+        this.riMaintenanceService.riReverse(params).then(data => {
             if(data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message),this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

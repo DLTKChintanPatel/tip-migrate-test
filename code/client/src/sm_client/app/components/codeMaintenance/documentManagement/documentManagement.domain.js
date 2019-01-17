@@ -1,4 +1,4 @@
-// LINT_TAG 2974E415EEFAC335CD5FB9BE91F3858BB6AEFF496FCE02D89450FF82DDCEB3EA
+// LINT_TAG 82A7123431300637C083BF81827408D36A75B0C47A95D431589A1243ECA184A0
 'use strict';
 import $log from 'hlog';
 
@@ -27,7 +27,7 @@ class DocumentManagementDomain {
         this.lockedNcsn = 0;
         this.documentBean = {};
         this.fracasIdentifierList = [];
-        this.todayDate = new Date();;
+        this.todayDate = new Date();
         this.isProcessEnable = false;
         this.createNewDisable = false;
         this.saveDataDisable = true;

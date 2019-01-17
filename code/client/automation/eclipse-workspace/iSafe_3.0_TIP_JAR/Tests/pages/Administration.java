@@ -515,7 +515,7 @@ public class Administration extends ApplicationKeywords {
 			int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
 			List < WebElement > tableRows = getTableRows(table_List, tableRow);
 			if (!tableRows.isEmpty()) {
-				actualResult = "CheckBox Value#xpath=//div[@id='gridListContainer']//tr[contains(@class,'dx-data-row')][1]//td[" + coloumnheaderIndex + "]//div[@aria-checked='" + value + "']";
+				actualResult = "CheckBox Value#xpath=//div[@id='gridListContainer']//tr[contains(@class,'dx-data-row')][1]//td[" + coloumnheaderIndex + "]//div[@role='checkbox'][@aria-checked='" + value + "']";
 				if (isElementDisplayed(actualResult)) {
 					testStepPassed(headerName + " checkbox is defaulting to false");
 				} else {
@@ -1243,11 +1243,11 @@ public class Administration extends ApplicationKeywords {
 						actualResult = tableRow.findElement(By.xpath("//div[@id='gridListContainer']//tr[contains(@class,'dx-data-row')][" + index + "]//td[" + coloumnheaderIndex + "]")).getText();
 
 						if (actualResult.equals(cells)) {
-							testStepPassed("" + cells + " login Id is displayed in Login ID field");
+							testStepPassed("" + cells + " is displayed in " + headerName + " field");
 							break;
 						} else {
 
-							testStepFailed("" + cells + " login Id is not  displayed in Login ID field.Insead of we get " + actualResult + "");
+							testStepFailed("" + expectedResult + " not displayed in " + headerName +" column. Insead we get " + actualResult + "");
 							break;
 
 						}

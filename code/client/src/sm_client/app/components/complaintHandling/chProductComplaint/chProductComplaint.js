@@ -1,4 +1,4 @@
-// LINT_TAG 3555552C48499F99BFA3BB3461CEE4FE7B875DE7D9084B1A8D0838EE003208F5
+// LINT_TAG F8B8EEAAC56731362FE1296AF086E429D2C6BE97197070116D1D068AEFC99C01
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,7 +15,7 @@ import chProductComplaintService from './chProductComplaint.svc';
 import chProductComplaintComponent from './chProductComplaint.component';
 
 let chProductComplaint = angular.module('chProductComplaint', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'zoommemoform', 'correctiveactionfindform', 'infodrilldownform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'zoommemoform', 'correctiveactionfindform', 'infodrilldownform', 'workorderfindform', 'partnumberfindform', 'locationfindform', 'contractfindform', 'projectfindform', 'alternatepartfindform', 'programfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

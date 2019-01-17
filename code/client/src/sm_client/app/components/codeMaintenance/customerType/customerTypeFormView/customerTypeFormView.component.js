@@ -1,4 +1,4 @@
-// LINT_TAG 892B07F683C20F2CEF2C5F220117877F7740C323F50A25C2A7EF2F98577590E7
+// LINT_TAG 100B258184B9E029261A4CAD5F9492B4843981733E609A385CF7C436BE7DA0B5
 'use strict';
 import template from './customerTypeFormView.html!text';
 import controller from './customerTypeFormView.controller';

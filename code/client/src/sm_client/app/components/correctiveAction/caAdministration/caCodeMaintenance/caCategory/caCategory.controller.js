@@ -1,4 +1,4 @@
-// LINT_TAG FD8B4A6D027525BB0B071BF406560BF4EB0C73FD46F731B606F2557DA5DFDD53
+// LINT_TAG 16AC7376BFC7BC2026FA77C9E1C4617E709904E94C17E0616F23735F0FD1D3AB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -119,7 +119,7 @@ class CACategoryController extends ComponentController {
     }
 
     deleteRecord(){
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
         angular.element("#agWarningModal").modal("show");
         // this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
         //     .then(response => {
