@@ -1,4 +1,4 @@
-// LINT_TAG 56C0FFD3F65E5AC4022020C643496D97336D9341F0A0981FA54105FF27F99413
+// LINT_TAG 974A6C6C485BEA6CF08E683FCA6F2A638AD35663D9F44ABCB12FCB7924682A6C
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -3445,8 +3445,8 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     updateSiteCode(lookUpArrayIsReady) {
+        this.ncRecord.siteCodeList = [];
         if (this.userData.restrictSupplier) {
-            this.ncRecord.siteCodeList = [];
             let ncSupplier = this.ncRecord.ncSupplier;
             for (var i in this.userData.supplierSiteCodeMap[ncSupplier]) {
                 this.ncRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[ncSupplier][i]);
@@ -3632,7 +3632,7 @@ class NcIdentificationController extends NonconformanceController {
 
     openLocationForm() {
         angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, enums.MODULE_NAME_NC);
+        openLocationFindForm(this, this.enums.MODULE_NAME.NC);
     }
 
     locationFindFormGridClickOK(selectedRow) {

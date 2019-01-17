@@ -27,8 +27,6 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
 		String dropdownOptions = retrieve("DropdownOptions");
 		String securityGroup = retrieve("SecurityGroup");
 		String securityGroupDescription = retrieve("Description");
@@ -36,10 +34,6 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 		String dmType2 = retrieve("DM_Type2");
 		String dmDescription = retrieve("DM_Description");
 		String inactiveDMType = retrieve("InactiveDMType");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
@@ -159,8 +153,14 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-200.22");
 		administration.validateTypeAccessDropDownOption("Type Access",dropdownOptions );
 		administration.selectTypeAccessDropdownValue("A");
+		clickOnConfigurationButton("Save","white-bk");
+		clickOnTab("Security View");
+		clickOnTab("DM Type Relation");
 		administration.validateDropdownDefaultValue("A");
 		administration.selectTypeAccessDropdownValue("D");
+		clickOnConfigurationButton("Save","white-bk");
+		clickOnTab("Security View");
+		clickOnTab("DM Type Relation");
 		administration.validateDropdownDefaultValue("D");
 
 		//WR-V-35484-200.24

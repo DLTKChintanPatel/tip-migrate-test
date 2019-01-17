@@ -1,14 +1,14 @@
-// LINT_TAG E3BA05E01FAEE3F6BFE48AA835C59B0C7E92410DA5EEEC126AA6C67F16C71A0B
+// LINT_TAG 80F168036CEB0D066F6B03D0624375CE10302765886E379C596800AD3EE55B86
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 // import GridController from '../../grid/grid.controller';
 // import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 
-// import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
-// import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
-// import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
-// import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openPartFamilyFindForm } from '../../common/partFamilyFindForm/partFamilyFindForm.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 class RiMasterRelationController extends ComponentController {
     constructor ( name, dataService, rimasterrelationdomain, rimasterrelationservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -291,7 +291,7 @@ class RiMasterRelationController extends ComponentController {
         }
         else if(this.$state.current.name == "app.rimasterrelation.rimasterrelationfirstreceipt"){
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup.firstRcptKeyRel);
-            this.$state.go( "app.rimasterrelation.rimasterrelationskiplot", {},  { "reload": 'app.rimasterrelation.rimasterrelationskiplot' } );
+            this.$state.go( "app.rimasterrelation.rimasterrelationfirstreceipt", {},  { "reload": 'app.rimasterrelation.rimasterrelationfirstreceipt' } );
         }
         else{
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup.autoSampKeyRel);
@@ -337,6 +337,7 @@ class RiMasterRelationController extends ComponentController {
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+        // this.domain.headerFlagsReset();
         // this.domain.selectedListRow.isSkipLotModified = false;
         // this.domain.selectedListRow.isFirstReceiptModified = false;
         this.riMasterRelationScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
@@ -364,6 +365,60 @@ class RiMasterRelationController extends ComponentController {
             });
         }
     }
+
+    openPartFind () {
+        if(!this.partNumberDisabled){
+            openPartNumberFindForm( this, true );
+        }
+    }
+
+    partNumberFindFormGridClickOK ( rowData ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(rowData && rowData[0].partNumber){
+            this.domain.selectedListRow.partNumber = rowData[0].partNumber;
+            this.domain.selectedListRow.partCriticalityCode = rowData[0].partCriticalityCode;
+        }
+    }
+
+    partNumberFindFormClickCancel(){
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+    }
+
+    openManufacturerFindFormModal() {
+        if(!this.manufacturerDisabled){
+            angular.element('#manufacturerQuery').modal('show');
+            openManufacturerFindForm(this);
+        }
+    }
+
+    manufacturerFindFormGridClickOK(rowData) {
+        this.domain.selectedListRow.manufacturer = rowData[0].manufacturer;
+        angular.element('#manufacturerQuery').modal('hide');
+    }
+
+    openPartFamilyFindFormModal() {
+        if(!this.partFamilyDisabled){
+            angular.element('#partFamilyQuery').modal('show');
+            openPartFamilyFindForm(this);
+        }
+    }
+    partFamilyFindFormGridClickOK(data) {
+        this.domain.selectedListRow.partFamily = data[0].partFamily;
+        angular.element('#partFamilyQuery').modal('hide');
+    }
+
+    openSupplierFindFormModal() {
+        if(!this.supplierSiteCodeDisabled){
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+        }
+    }
+
+    supplierFindFormGridClickOK(supplierRowData) {
+        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
+        this.domain.selectedListRow.supplier = supplierRowData.supplierNumber;
+    }
+
 
     cleanupHandlerEvent ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );

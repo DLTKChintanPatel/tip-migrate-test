@@ -1,4 +1,4 @@
-// LINT_TAG 582E832E729DF0BE2688FA52C539A3599D64D1C2BA36B8C074A3C4603D90BD23
+// LINT_TAG 3E68027364E9EDB73B51B318C637A28874AEA6F291F47AD31F44D43F8DBEBCE7
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -62,8 +62,11 @@ class RiMasterRelationFirstReceiptController extends RiMasterRelationController 
     }
 
     loadData(){
-        this.domain.selectedListRow.firstDate = this.domain.selectedListRow? this.frmtDateToDate(this.domain.selectedListRow.firstDate): null;
-        this.frstRcptDateMod = this.domain.selectedListRow? this.dateToFrmtDateDetailed(this.domain.selectedListRow.frstRcptDateMod): null;
+        if(this.domain.selectedListRow){
+            this.domain.selectedListRow.firstDate = this.frmtDateToDate(this.domain.selectedListRow.firstDate);
+            this.frstRcptDateMod = this.dateToFrmtDateDetailed(this.domain.selectedListRow.frstRcptDateMod);
+        }
+        
     }
 
     getFirstReceiptAuditList(){
@@ -81,7 +84,7 @@ class RiMasterRelationFirstReceiptController extends RiMasterRelationController 
                 angular.element("riMasterRelationFirstReceiptWarningModal").modal("show");
             }
             else{
-                this.skipLotHistoryListGridConfig = this.firstReceiptHistoryListGetGridConfig(this);
+                this.firstReceiptHistoryListGridConfig = this.firstReceiptHistoryListGetGridConfig(this);
                 this.firstReceiptHistoryList = data.riFirstRcptHistList ? data.riFirstRcptHistList : [];
                 angular.element("#firstReceiptAuditModal").modal("show");
             }

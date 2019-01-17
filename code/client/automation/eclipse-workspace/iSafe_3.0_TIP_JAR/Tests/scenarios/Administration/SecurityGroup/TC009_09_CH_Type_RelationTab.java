@@ -27,8 +27,6 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
 		String dropdownOptions = retrieve("DropdownOptions");
 		String securityGroup = retrieve("SecurityGroup");
 		String securityGroupDescription = retrieve("Description");
@@ -36,10 +34,6 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 		String chType2 = retrieve("CH_Type2");
 		String chDescription = retrieve("CH_Description");
 		String inactiveCHType = retrieve("InactiveCHType");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
@@ -181,8 +175,14 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0170.25");
 		administration.validateTypeAccessDropDownOption("Type Access",dropdownOptions );
 		administration.selectTypeAccessDropdownValue("A");
+		clickOnConfigurationButton("Save","white-bk");
+		clickOnTab("Security View");
+		clickOnTab("CH Type Relation");
 		administration.validateDropdownDefaultValue("A");
 		administration.selectTypeAccessDropdownValue("D");
+		clickOnConfigurationButton("Save","white-bk");
+		clickOnTab("Security View");
+		clickOnTab("CH Type Relation");
 		administration.validateDropdownDefaultValue("D");
 
 

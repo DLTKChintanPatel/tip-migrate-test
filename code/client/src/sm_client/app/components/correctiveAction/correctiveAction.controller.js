@@ -1,4 +1,4 @@
-// LINT_TAG 4BB96F85E31AC347AED260AC2342141722547AE079CB3AAD41C53D3539F021F5
+// LINT_TAG C192BCAD59DA431E66F9285BA245BF654DC68D6FA9629F574FC9E1DFF14B83A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -50,7 +50,7 @@ class CorrectiveActionController extends ComponentController {
                 let data = result.data;
                 let message = data.message;
                 if (message) {
-                    this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
                     if (data.elements && data.elements.length > 0) {
@@ -140,7 +140,12 @@ class CorrectiveActionController extends ComponentController {
     }
 
     setReassignButton () {
-        this.domain.setReassignEnabled( this.domain.userHasEditAccess && this.Scope.name.indexOf( 'calist' ) == -1 && this.domain.getCaRecord() && this.domain.getCaRecord().isCaViewOnly == false && this.domain.getCaRecord().caStatus != 'CLS' );
+        this.domain.setReassignEnabled( 
+            this.domain.userHasEditAccess && 
+            this.Scope.name.indexOf( 'calist' ) == -1 && 
+            this.domain.getCaRecord() && 
+            (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) && 
+            this.domain.getCaRecord().caStatus != 'CLS' );
     }
 
     getPwadmin () {

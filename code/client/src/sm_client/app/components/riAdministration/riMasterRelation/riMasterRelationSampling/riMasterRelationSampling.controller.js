@@ -1,4 +1,4 @@
-// LINT_TAG 4E527FBAED0E84F3C5C8844170E71F69754CB84324C10D872881C1E59544CA96
+// LINT_TAG 5FD4E55A9959171D28B461119B570469D892154A6AFE63791BF217A213431ABD
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -30,6 +30,10 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         this.newRecIndex = 0;
         this.isGridDataModified = false;
         this.gridDataKey = {};
+
+        this.samplingHistoryListGridContainer = this.enums.RI_MASTER_SAMPLING_HISTORY_LIST_GRID_CONTAINER;
+        this.samplingHistoryListGenericName = this.enums.RI_MASTER_SAMPLING_HISTORY_LIST_GENERIC_NAME;
+        this.samplingHistoryList = [];
         // this.riSampleType = [{"riSampleType":"AUTO"},{"riSampleType":"Z14"},{"riSampleType":"1916"}]
 
         
@@ -451,93 +455,66 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         }
     }
 
-    // deleteData () {
-    //     let dataGrid = getGridInstance( this.riMasterRelationSamplingListGridContainer );
-    //     let selectedRows = dataGrid.getSelectedRowsData();
-    //     if ( selectedRows ) {
-    //         let rowKeys = dataGrid.getSelectedRowKeys();
-    //         let self = this;
-    //         angular.forEach( rowKeys, ( row ) => {
-    //             $log.info( 'clickDelete row', row );
-    //             let rIndex = gridGetRowIndexByKey( self.riMasterRelationSamplingListGridContainer, row );
-    //             gridDeleteRow( self.riMasterRelationSamplingListGridContainer, rIndex );
-    //         } );
-    //     }
-    // }
-
-    // deleteRow ( row, defer, e) {
-    //     if ( row ) {
-    //         let ncTypeToDefectCodeArray = [];
-    //         row.isDelete = "T";
-    //         ncTypeToDefectCodeArray.push(row);
-    //         let params = {
-    //             ncTypeToDefectCodeRelationList: ncTypeToDefectCodeArray,
-    //             businessUnit: this.domain.ncType.businessUnit,
-    //         };
-    //         this.ncTypeSetupDefectCodeRelationService.createUpdateDeleteNcTypeToDefectCodeList( params ).then( data =>{
-    //             if ( data.message ) {
-    //                 this.warningMessage = data.message;
-    //                 angular.element( "#defectWarningMess" ).modal( "show" );
-    //                 defer.reject( this.warningMessage );
-    //                 e.cancel();
-    //             } else {
-    //                 defer.resolve();
-    //                 this.orignalGridData.splice( gridGetRowIndexByKey( this.riMasterRelationSamplingListGridContainer, row), 1 );
-    //             }
-    //         } );
-    //     } else {
-    //         defer.reject();
-    //         e.cancel();
-    //     }
-    // }
-
-    // openMultiSelectDefectCodeFindForm(){
-    //     angular.element("#defectCodeFindForm").modal("show");
-    //     openDefectCodeFindForm(this, "NC", true);
-    // }
-
-    // defectCodeFindFormGridClickOK(selectedRowData){
-    //     if(selectedRowData && selectedRowData.length > 0){
-    //         for(let i = 0;i<selectedRowData.length;i++){
-    //             let row ={            
-    //                 "ncTypDefCdRelPk":          0,
-    //                 "ncType":                   this.domain.ncType.typeCode,
-    //                 "defectCode":                selectedRowData[i].defectCode,
-    //                 "origBusinessUnit":         selectedRowData[i].businessUnit,
-    //                 "businessUnit":             this.domain.ncType.businessUnit,
-    //                 "isNew":                    "T",
-    //                 "isEdited":                 "F",
-    //                 "isDelete":                 "F"
-    //             }
-    //             this.riMasterRelationSamplingList.push(row);
-    //         }
-    //         this.selectedRelationIndex = this.riMasterRelationSamplingList.length - 1;
-    //         this.newRecIndex = this.selectedRelationIndex;
-    //         let dataGrid = getGridInstance(this.riMasterRelationSamplingListGridContainer);
-    //         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-    //         this.dataChangedInGrid()
-    //         this.saveData(this.riMasterRelationSamplingList);
-    //     }
-    // }
-
-    getDefectCodeList(){
-        if(this.domain.defectCodeList && this.domain.defectCodeList.length == 0){
-            let params ={
-                defectCode: "",
-                defLongDesc: "",
-                appliesToNc: 'T',
-                businessUnit: this.userData.businessUnit,
+    getSamplingHistory(){
+        if(this.domain.selectedListRow && this.domain.selectedListRow.riMasterPk){
+            let params = {
+                riMasterPk: this.domain.selectedListRow.riMasterPk,
+                businessUnit: this.domain.selectedListRow.businessUnit
             }
-            this.dataService.getDefectCodesList(params).then(data =>{
-                if(data.data.message){
-                    this.warningMessage = data.data.message;
+            this.riMasterRelationSamplingService.getRiSampleLevelHistoryList(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
                     angular.element('#riMasterRelationSamplingWarningMess').modal('show');
                 }
                 else{
-                    this.domain.defectCodeList = data.data.gDefectCodes ? data.data.gDefectCodes : [];
+                    this.riMasterRelationSamplingListGridConfig = this.samplingHistoryListGetGridConfig(this);
+                    this.samplingHistoryList = data.riSampleLevelHistList;
+                    angular.element('#riMasterRelationSamplingHistoryWarningMess').modal('show');
                 }
-            });
+            })
         }
+    }
+
+    samplingHistoryListGetGridConfig ( self ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.riMasterRelationFirstReceiptService.getRiSampleLevelColumnsList( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 300;
+        gridConfig.pageSize = 10;
+        gridConfig.bindingOptions = {
+            'dataSource':            'vm.results',
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': false,
+            'editing.allowAdding':   false,
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
+        };
+        gridConfig.onRowRemoving = ( e ) => {
+            $log.info( 'onRowRemoving', e );
+        };
+        gridConfig.onInitNewRow = ( e ) => {
+            $log.info( 'onInitNewRow', e );
+        };
+        gridConfig.stateStoring = initGridStateStoring( self, self.samplingHistoryListGridContainer, self.samplingHistoryListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.samplingHistoryListGridContainer, self.samplingHistoryListGenericName, self.gridConfigList, self.vari[0], false );
+            //Add pivot grid button
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.samplingHistoryList );
+        };
+        return gridConfig;
     }
 
     cleanup ( eventType, event ) {

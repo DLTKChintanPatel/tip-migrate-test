@@ -1,4 +1,4 @@
-// LINT_TAG 3BF27CFF330D0DA10394A51AA0B52C6B3629AC9BBF0C311001882638F891AD0B
+// LINT_TAG 26F91D1BECE91C25769314B457AA945FF8312EC60DCFE93711769FB17E28ABB4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,6 +15,14 @@ import riMasterRelationSkipLot from './riMasterRelationSkipLot/riMasterRelationS
 import riMasterRelationFirstReceipt from './riMasterRelationFirstReceipt/riMasterRelationFirstReceipt';
 import riMasterRelationSampling from './riMasterRelationSampling/riMasterRelationSampling';
 import riMasterRelationDomain from './riMasterRelation.domain';
+import partNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm'
+import  manufacturerFindForm from '../../common/manufacturerFindForm/manufacturerFindForm';
+import  partFamilyFindForm  from '../../common/partFamilyFindForm/partFamilyFindForm';
+import supplierFindForm  from '../../common/supplierFindForm/supplierFindForm';
+
+
+
+
 
 import 'angular-ui-sortable';
 
@@ -25,7 +33,11 @@ let riMasterRelation = angular.module('app.rimasterrelation', [
     riMasterRelationList.name,
     riMasterRelationSkipLot.name,
     riMasterRelationFirstReceipt.name,
-    riMasterRelationSampling.name
+    riMasterRelationSampling.name,
+    'partnumberfindform',
+    'manufacturerfindform',
+    'partFamilyfindform',
+    'supplierfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

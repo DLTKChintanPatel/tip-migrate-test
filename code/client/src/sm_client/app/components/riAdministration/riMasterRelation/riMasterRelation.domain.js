@@ -1,4 +1,4 @@
-// LINT_TAG ABB91C5637A7CAE9575DF602242063E734D594144E6D8A0675BC88679FE97066
+// LINT_TAG 250512EF763CC3FD1B4F44BCDCD263BB97ECFB21624F678FB4B45306F6E94720
 'use strict';
 import $log from 'hlog';
 
@@ -27,10 +27,10 @@ class IpTypeParamsDomain {
         this.currentGridResults = [];
         this.riSetup = null;
 
-        this.partNumberDisabled = false;
-        this.supplierSiteCodeDisabled = false;
-        this.partFamilyDisabled = false;
-        this.manufacturerDisabled = false;
+        this.partNumberDisabled = true;
+        this.supplierSiteCodeDisabled = true;
+        this.partFamilyDisabled = true;
+        this.manufacturerDisabled = true;
         // this.criteriaStatusList = [];
     }
 

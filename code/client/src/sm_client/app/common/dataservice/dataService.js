@@ -1,4 +1,4 @@
-// LINT_TAG 3FED115A0A081372F5DB8EAFBBD61C48F8C23F95DA0E4C11B2B377E408407D4F
+// LINT_TAG 313789B3317ED99D4AB79B241F685F790C4E70DCBF91BDED67E0C3E386A2F8E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -497,6 +497,10 @@ class DataService {
 
     getIpInspectionListing() {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
+    }
+
+    queryIPInspectList( params ) {
+        return this.doPut('ip/queryIPInspectList', params);
     }
 
     getWorkOrderSerialList(params) {
@@ -2134,9 +2138,13 @@ class DataService {
         return this.doPut('ch/deleteChSerialProduct', params);
     }
 
-    // processToNextNcStatus(params) {
-    //     return this.doPut('nc/processToNextNcState', params);
-    // }
+    getNextStatusAssignToCh(params) {
+        return this.doPut('ch/getNextStatusAssignTo', params);
+    }
+
+    processToNextChStatus(params) {
+        return this.doPut('ch/processToNextChState', params);
+    }
 
     // saveCaCoForNc(params) {
     //     return this.doPut('nc/saveCaCoForNc', params);
@@ -3186,6 +3194,10 @@ class DataService {
 
     findClauseCodeList(params) {
         return this.doPut('find/getClauseCodes', params);
+    }
+
+    findSourceCodeList(params) {
+        return this.doPut('find/sourceCode', params);
     }
 
     //PwAdmins
@@ -4306,6 +4318,10 @@ class DataService {
         return this.doPut('cm/getComplaintCodeList', params);
     }
 
+    findComplaintCodeList(params) {
+        return this.doPut('find/complaintCodeList', params);
+    }
+
     getDefectList(params) {
         return this.doPut('ncGeneral/getDefectList', params);
     }
@@ -4775,6 +4791,10 @@ class DataService {
 
     getPartFamilies(params) {
         return this.doPut("itemMaster/getPartFamilies", params);
+    }
+
+    getRiSampleLevelHistoryList(params) {
+        return this.doPut("/ri/getRiSampleLevelHistoryList", params);
     }
 
     //AC Business Unit Setup
@@ -5912,6 +5932,10 @@ class DataService {
 
     updateSaveSrReceiver(params) {
         return this.doPut('sr/updateSaveSrReceiver', params);
+    }
+
+    getInspToLotQtyList(params) {
+        return this.doPut('cm/getInspToLotQtyList', params);
     }
 
     static factory($q, $http, restService) {

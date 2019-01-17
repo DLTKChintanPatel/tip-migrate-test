@@ -27,8 +27,6 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
 		String dropdownOptions = retrieve("DropdownOptions");
 		String securityGroup = retrieve("SecurityGroup");
 		String securityGroupDescription = retrieve("Description");
@@ -37,23 +35,20 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 		String ncDescription = retrieve("NC_Description");
 		String inactiveNCType = retrieve("InactiveNCType");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
 		clickOnTab("NC Type Relation");
 
-		//To delete all existing Rows	
-		//administration.deleteExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
 		//WR-V-35484-0180.01
 		testStepInfo("WR-V-35484-0180.01");
 		administration.verifyTabMayPresent("NC Type Relation");
 		administration.verifyGridMayPresent("gridListContainer");
+
+		//To delete all existing Rows
+		administration.deleteExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
 		//WR-V-35484-0180.08
 		testStepInfo("WR-V-35484-0180.08");
@@ -163,8 +158,14 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0180.25");
 		administration.validateTypeAccessDropDownOption("Type Access",dropdownOptions );
 		administration.selectTypeAccessDropdownValue("A");
+		clickOnConfigurationButton("Save","white-bk");
+		clickOnTab("Security View");
+		clickOnTab("NC Type Relation");
 		administration.validateDropdownDefaultValue("A");
 		administration.selectTypeAccessDropdownValue("D");
+		clickOnConfigurationButton("Save","white-bk");
+		clickOnTab("Security View");
+		clickOnTab("NC Type Relation");
 		administration.validateDropdownDefaultValue("D");
 
 		//WR-V-35484-0180.27
