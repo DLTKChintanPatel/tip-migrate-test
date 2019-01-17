@@ -1,3 +1,4 @@
+// LINT_TAG 4C78AA723223335B5B247E989ACB1179A2402742591845020895DD9CECDD71F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,8 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import static com.tiptech.tipqadatamodel.dao.InspectionDAO.logger;
-import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.IpResultToolUsageHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -19,6 +18,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -62,6 +62,31 @@ public class IpToolUsageDAO extends BaseDAO {
         }            
         return response;
     } 
+    
+    public void deleteIpResultUsageTools( String businessUnit, long ipsn  ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            StringBuilder sb = new StringBuilder( 256 );
+
+            sb.append( "DELETE FROM IP_RESULT_TOOL_USAGE WHERE BUSINESS_UNIT = :businessUnit AND IPSN =:ipsn;  " );
+            NativeQuery query = session.createNativeQuery( sb.toString() );
+
+            query.setParameter( "businessUnit", businessUnit );
+            query.setParameter( "ipsn", ipsn );
+            query.executeUpdate();
+
+            tx.commit();
+            session.close();
+        } catch ( IllegalArgumentException iae ) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception( iae );
+            throw exception;
+        }
+    }
     
     public IpResultToolUsage getIpResultToolUsage(long usageSn, String BusinessUnit) throws Exception {
         Session session = sessionFactory.getCurrentSession();
