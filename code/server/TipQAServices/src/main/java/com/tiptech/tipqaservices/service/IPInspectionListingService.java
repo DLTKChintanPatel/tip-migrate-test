@@ -266,16 +266,16 @@ public class IPInspectionListingService {
         String cond = projectAccess.createProjectSQL("IP_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
         
-        List<IPInspectRecord> tlist = inspectionDAO.queryIpList(buList, qOptions);
+        //List<IPInspectRecord> tlist = inspectionDAO.queryIpList(buList, qOptions);
         
-        List<IPInspectRecord> reslist = new ArrayList<>();
-        for(IPInspectRecord rec : tlist) {
-            if(!exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
-                reslist.add(rec);
-            }
-        }
-        
-        response.setRecords(reslist);
+//        List<IPInspectRecord> reslist = new ArrayList<>();
+//        for(IPInspectRecord rec : tlist) {
+//            if(!exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
+//                reslist.add(rec);
+//            }
+//        }
+//        
+//        response.setRecords(reslist);
         
         return response;
     }
