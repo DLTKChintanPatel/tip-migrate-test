@@ -1,3 +1,4 @@
+// LINT_TAG 212477A7F432798A547605135A4456D2600A61F6349794E87F66F93EEED87D2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrDelivery;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -39,6 +38,7 @@ public class SrDeliveryDAO extends BaseDAO {
         SrDelivery srDelivery = (SrDelivery) cr.uniqueResult();
         return srDelivery;
     }
+     
         
     public void saveSrDelivery(SrDelivery srDelivery) throws Exception {
         Transaction tx = null;

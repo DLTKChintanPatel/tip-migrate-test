@@ -8609,3 +8609,6 @@ WC_OC_INTERVENE = WC - Attributed Outcome - Required Intervention
 WC_OC_OTHER = WC - Attributed Outcome - Other
 WE_LOC_CODE = WE - Location Code
 WE_MFG_LOT_CODE = WE - Manufacturing Lot Code
+SR_RECEIVER_NOT_FOUND = SR Receiver Not Found
+PLEASE_ENTER_A_DATE_SCHEDULED_BEFORE_CONTINUING = Please enter a Date Scheduled before continuing
+PLEASE_ENTER_A_DATE_ORIGINALLY_PROMISED_BEFORE_CONTINUING = Please enter a Date Originally Promised before continuing
