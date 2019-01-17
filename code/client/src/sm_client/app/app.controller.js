@@ -1,4 +1,4 @@
-// LINT_TAG 4B0DC06ACFB4CAA874B39914F6F7CAD31DA6C76D52A74CC6596D8DB35946C410
+// LINT_TAG F0DCAC4DF160C56253608ECBBF03996F162277FA201C60E0B1EC0D6CDD872E3F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2721,11 +2721,11 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
-                                    {   // TODO Update Param
-                                        "isVisible": this.userCanViewPage('CAfrmCaEscalation160'),
+                                    {   
+                                        "isVisible": this.userCanViewPage('CAfrmCaDiscrepCatCodes168'),
                                         "name": lang.CATEGORY,
                                         "url": "app.cacategory.cacategoryquery",
-                                        "accessType": this.userData.menuAccessMap.CAfrmCaEscalation160 ? this.userData.menuAccessMap.CAfrmCaEscalation160.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168 ? this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('CAfrmCaHumanFactorCategory168'),

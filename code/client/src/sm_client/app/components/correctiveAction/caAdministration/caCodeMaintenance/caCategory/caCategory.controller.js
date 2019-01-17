@@ -1,4 +1,4 @@
-// LINT_TAG 16AC7376BFC7BC2026FA77C9E1C4617E709904E94C17E0616F23735F0FD1D3AB
+// LINT_TAG 6BB40076D73AAD8FCC91CD8B2E09AF22EBA86EEF90D2D3143BB2246017B5EB3A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -71,8 +71,7 @@ class CACategoryController extends ComponentController {
 
         let done = false;
         let params = angular.copy(record);
-        params.rstatus = newStatus;
-        params.isDeleted = true;
+        params.RStatus = newStatus;
         this.dataService.saveCaCategoryData(params).then( data => {
             $log.info("updateApprovalGroup:", data);
             if (!data.data.success) {
@@ -119,19 +118,18 @@ class CACategoryController extends ComponentController {
     }
 
     deleteRecord(){
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element("#agWarningModal").modal("show");
-        // this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        //     .then(response => {
-        //         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-        //             this.updateRecord(this.domain.currentSelectedRecord, "A");
-        //         }
-        //     });
-        // this.scope.$broadcast('DELETE_RECORD');
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updateRecord(this.domain.currentSelectedRecord, "I");
+                }
+            });
+        this.scope.$broadcast('DELETE_RECORD');
     }
 
     reactivate(){
-        this.updateRecord(this.domain.currentSelectedRecord, "I");
+        this.updateRecord(this.domain.currentSelectedRecord, "A");
         // this.scope.$broadcast('REACTIVATE_RECORD');
     }
 
