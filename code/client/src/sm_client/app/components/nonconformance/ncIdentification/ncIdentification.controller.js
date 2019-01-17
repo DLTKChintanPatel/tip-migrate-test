@@ -1,4 +1,4 @@
-// LINT_TAG 974A6C6C485BEA6CF08E683FCA6F2A638AD35663D9F44ABCB12FCB7924682A6C
+// LINT_TAG BD487B25466F539958B6A97F786B071DD559AA8AFB251E92B9A5E30348EC35F8
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1642,7 +1642,7 @@ class NcIdentificationController extends NonconformanceController {
 
     loadPartNumberDetails(partNumber) {
                         let params1 = {
-            partNumber: partNumber,
+                            partNumber: partNumber,
                             businessUnit: this.userData.businessUnit,
                             RStatus: 'A'
                         };
