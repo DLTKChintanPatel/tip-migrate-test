@@ -28,7 +28,6 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		setup = new Setup(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String approvalGroup = retrieve("ApprovalGroup");
 		String approvalGroupDescription = retrieve("Description");
@@ -39,12 +38,8 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		String loginID2 = retrieve("LoginID2");
 		String loginID3 = retrieve("LoginID3");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Approval Group");
-		administration.clickOnApprovalGroupTab("QUERY");
+		administration.clickOnApprovalGroupTab("Query");
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
@@ -69,7 +64,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		waitTime(2);
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIdwithMailID);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		accessControl.checkElementMayPresentInGrid("Ok","Cancel","ncLoginIdRelationWarningModal");
@@ -139,7 +134,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0370.12");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginID2);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		administration.clickOnApprovalGroupExistingRow("Login Id", loginID2, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
@@ -151,7 +146,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginID3);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		administration.clickOnApprovalGroupExistingRow("Login Id", loginID3, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
@@ -163,7 +158,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		waitTime(2);
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginId);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		administration.clickOnApprovalGroupExistingRow("Login Id", loginId, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
@@ -188,7 +183,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		administration.clickonGridButton("tab_secGrpToNcType","Insert Multiple");
 		administration.verifyFindFormPresent("findLoginIdQuery");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", "");
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		administration.clickOnfindFormCheckBox("Select all");
 		administration.clickOnfindFormCheckBox("Select all");
 		administration.selectMultipleFromFindForm("findLoginIdQueryResult","Login Id",multipleLoginId,"findLoginIdQueryResult");
@@ -209,7 +204,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		clickOnConfigurationButton( "New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIDMissingEmail);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		administration.clickOnApprovalGroupExistingRow("Login Id", loginIDMissingEmail, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
@@ -225,7 +220,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", inactiveLoginId);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		administration.verifyFindFormDataNotPresent();
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Cancel");
 		clickOnConfigurationButton( "Cancel","tab_secGrpToNcType");
