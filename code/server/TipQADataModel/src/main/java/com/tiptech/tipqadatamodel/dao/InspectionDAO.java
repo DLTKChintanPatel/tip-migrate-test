@@ -763,7 +763,10 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "IP_RECORD.ATTACHMENT_GRP, \n" );
         sb.append( "IP_RECORD.USED_IN_Z14_SAMP, \n" );
         sb.append( "IP_RECORD.BUSINESS_UNIT, \n" );
-        sb.append( "IP_RECORD.USED_IN_1916_SAMP \n" );
+        sb.append( "IP_RECORD.USED_IN_1916_SAMP, \n" );
+        sb.append( "IP_RECORD.SUPPLIER, \n" );
+        sb.append( "IP_RECORD.ADDITIONAL_CHANGES, \n" );
+        sb.append( "IP_RECORD.ORIG_LOT_QTY \n" );
         return;
     }
 
@@ -862,6 +865,11 @@ public class InspectionDAO extends BaseDAO {
         newRec.setUsedInZ14Samp( (String) item[67] );
         newRec.setBusinessUnit( (String) item[68] );
         newRec.setUsedIn1916Samp( (String) item[69] );
+        newRec.setSupplier( (String) item[70] );
+        newRec.setAdditionalChanges((String) item[71] );
+        if ( item[72] != null ) {
+            newRec.setOrigLotQty(( (BigDecimal) item[72] ).longValueExact() );
+        }
 
         return newRec;
     }

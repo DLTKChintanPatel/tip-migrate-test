@@ -100,8 +100,35 @@ public class IPInspectRecord {
     private String usedInZ14Samp;
     private String businessUnit;
     private String usedIn1916Samp;
+    private String supplier;
+    private String additionalChanges;
+    private Long origLotQty;
 
     public IPInspectRecord () {
+    }
+
+    public Long getOrigLotQty() {
+        return origLotQty;
+    }
+
+    public void setOrigLotQty(Long origLotQty) {
+        this.origLotQty = origLotQty;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getAdditionalChanges() {
+        return additionalChanges;
+    }
+
+    public void setAdditionalChanges(String additionalChanges) {
+        this.additionalChanges = additionalChanges;
     }
 
     public Date getDateInsp () {
