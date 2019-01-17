@@ -1,4 +1,4 @@
-// LINT_TAG 1E09E9E69F7AD46F3CD2154D9A8DD8D7F00F9BC03A365B045E84609D01A54C19
+// LINT_TAG 9B108BB6DC762FDB60CBBCA1B157B1EB804BC6984B9998AAEA030E3ADAE3478C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.RiSkipLotTmplDAO;
 import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
@@ -56,6 +57,7 @@ import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotTmpl;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
@@ -169,6 +171,8 @@ import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
@@ -276,7 +280,10 @@ public class ReceivingInspectionService {
 
     @Autowired
     private SessionFactory sessionFactory;
-
+    
+    @Autowired
+    private SrReceiverDAO srReceiverDAO;
+    
     @Autowired
     private UiLayoutDAO uiLayoutDAO;
 
@@ -898,7 +905,9 @@ public class ReceivingInspectionService {
         RiRecord riRecord = receivingDAO.getRiRecord(req.getBusinessUnit(), req.getRisn(), null);
 
         RiAuxIdentInfoDTO aux = receivingDAO.getRiRecordAuxInfo(buList, req.getRisn());
-
+        
+        List<SrReceiver> deliveryDateDetail = srReceiverDAO.getSrReceiverList(riRecord.getReceiverNum(), buList);
+        
         List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), buList);
 
         response.setRiRecord(riRecord);
@@ -910,7 +919,7 @@ public class ReceivingInspectionService {
         response.setPartIsOnHold(aux.getPartIsOnHold());
         response.setPriorityRating(aux.getPriorityRating());
         response.setVname(aux.getVname());
-
+        response.setDeliveryDateDetail(deliveryDateDetail);
         response.setTransactList(tlist);
 
         return response;
@@ -4450,6 +4459,7 @@ public class ReceivingInspectionService {
             if(isNull(oldRecord)) {
                 response.setMessage("RI_TRANSACT_NOT_FOUND");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
             PropertyHelper.copyProperties(oldRecord, newRecord);
         } else {
@@ -4461,6 +4471,39 @@ public class ReceivingInspectionService {
         receivingDAO.updateSaveRiTransact(newRecord, request.isIsNew());
         RiTransactDTO newerRecord = receivingDAO.getRiTransact(newRecord.getRiTransactSn(), businessUnits);
         response.setRiTransactRecord(newerRecord);
+        return response;
+    }
+
+    public SrReceiverUpdateResponseDTO updateSaveSrReceiver(SrReceiverUpdateRequestDTO request) throws Exception {
+        SrReceiverUpdateResponseDTO response = new SrReceiverUpdateResponseDTO();
+        SrReceiver oldRecord;
+        SrReceiver newRecord = new SrReceiver();
+        if(isNull(request.getSrReceiverRecord().getScheduleDate())) {
+            response.setMessage("PLEASE_ENTER_A_DATE_SCHEDULED_BEFORE_CONTINUING");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        if(isNull(request.getSrReceiverRecord().getDateOrgPromised())) {
+            response.setMessage("PLEASE_ENTER_A_DATE_ORIGINALLY_PROMISED_BEFORE_CONTINUING");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        if(!request.isIsNew()) {
+            oldRecord = srReceiverDAO.getSrReceiver(request.getSrReceiverRecord().getSrReceiverId(), request.getSrReceiverRecord().getBusinessUnit());
+            if(isNull(oldRecord)) {
+                response.setMessage("SR_RECEIVER_NOT_FOUND");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            PropertyHelper.copyProperties(oldRecord, newRecord);
+        } else {
+            newRecord.setBusinessUnit(request.getSrReceiverRecord().getBusinessUnit());
+        }
+        String[] excluded = {"srReceiverPk", "srReceiverId", "businessUnit"};
+        PropertyHelper.copyProperties(request.getSrReceiverRecord(), newRecord, excluded);;
+        srReceiverDAO.updateSaveSrReceiver(newRecord, request.isIsNew());
+        SrReceiver newerRecord = srReceiverDAO.getSrReceiver(newRecord.getSrReceiverId(), newRecord.getBusinessUnit());
+        response.setSrReceiverRecord(newerRecord);
         return response;
     }
 }
