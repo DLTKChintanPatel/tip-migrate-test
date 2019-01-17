@@ -1,4 +1,4 @@
-// LINT_TAG 39F7916BAF1B26430813347CE326F140359D76259510B789D6E18F1C36A6E60A
+// LINT_TAG 2AC7B06882E772B64A3F7E0863F5152B402F21E07430EEA950B34B1CFC08B12A
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -61,6 +61,7 @@ class IpMaintenanceListController extends IpMaintenanceController {
 
     activate () {
         super.activate();
+        this.getInspectionData();
     }
 
     cleanup ( eventType ) {

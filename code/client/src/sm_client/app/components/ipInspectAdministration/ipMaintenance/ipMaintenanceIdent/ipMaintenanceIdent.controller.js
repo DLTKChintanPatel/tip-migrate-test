@@ -1,4 +1,4 @@
-// LINT_TAG F3C242383E8965CAF5BD91265B516A801CC68F0B814A0A060C611B59995FAEC2
+// LINT_TAG 1ABC2AF2DB39D188A932316F41B0A96DB8100965BEB6D8884C809465D2276136
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -139,10 +139,6 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
         }
     }
 
-    typeCodeShift () {
-        this.setConditionalAttributes( 'domain.inspectDetails.ipRec' );
-    }
-
     getData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             var self = this;
@@ -156,13 +152,6 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
     }
 
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
-        if (readOnlyValue == 'T') {
-            this.lookUpUIElementById[element].isReadOnly = true;
-        } 
-        this.lookUpUIElementById[element].validationType = validateValue;
-        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
-        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
-        this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
     }
 
@@ -306,7 +295,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                 "elementType":       "input",
                 "displayLabelID":    "INSPECTION_STATUS",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
@@ -316,7 +305,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
             {
                 "id":                "iptype",
                 "elementType":       "input",
-                "displayLabelID":    "INSPECTION_TYPE",
+                "displayLabelID":    "IP_TYPE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        true,
@@ -707,7 +696,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
             {
                 "id":                "typeCode",
                 "elementType":       "input",
-                "displayLabelID":    "IP_TYPE",
+                "displayLabelID":    "INSPECTION_TYPE",
                 "isVisible":         true,
                 "isReadOnly":        true,
                 "isRequired":        false,
@@ -717,11 +706,23 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                 "ngChangeEventName": "valChanged"
             },
             {
+                "id":                "typeCodeRev",
+                "elementType":       "input",
+                "displayLabelID":    "INSPECTION_TYPE_REVISION",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "typeRev",
+                "ngChangeEventName": "valChanged"
+            },
+            {
                 "id":                "hostOrderNumber",
                 "elementType":       "input",
                 "displayLabelID":    "HOST_ORDER_NUMBER",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
@@ -771,11 +772,23 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                 "elementType":       "input",
                 "displayLabelID":    "DATE_INSPECTION_STARTED",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "dateInsp",
+                "ngChangeEventName": "valChanged"
+            },
+            {
+                "id":                "dateComp",
+                "elementType":       "input",
+                "displayLabelID":    "DATE_COMPLETED",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "dateCompleted",
                 "ngChangeEventName": "valChanged"
             },
             {
@@ -849,6 +862,42 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                 "ngChangeEventName": "valChanged",
             },
             {
+                "id":                "supplier",
+                "elementType":       "input",
+                "displayLabelID":    "SUPPLIER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "supplier",
+                "ngChangeEventName": "valChanged",
+            },
+            {
+                "id":                "additionalChanges",
+                "elementType":       "input",
+                "displayLabelID":    "ADDITIONAL_CHANGES",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "additionalChanges",
+                "ngChangeEventName": "valChanged",
+            },
+            {
+                "id":                "orgLotQty",
+                "elementType":       "input",
+                "displayLabelID":    "ORIGINAL_LOT_QUANTITY",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "origLotQty",
+                "ngChangeEventName": "valChanged",
+            },
+            {
                 "id":                "reinspect",
                 "elementType":       "checkbox",
                 "displayLabelID":    "REINSPECTION",
@@ -858,6 +907,18 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "reinspect",
+                "ngChangeEventName": "valChanged"
+            },
+            {
+                "id":                "fromHost",
+                "elementType":       "checkbox",
+                "displayLabelID":    "FROM_HOST",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "fromHost",
                 "ngChangeEventName": "valChanged"
             },
         ];
@@ -880,31 +941,19 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
             // set default readonly and change...
             Object.keys( self.lookUpUIElementById ).forEach( function ( key ) {
                 let item = self.lookUpUIElementById[key];
-                item.isReadOnly = false;
+                //item.isReadOnly = false;
                 item.ngChangeEventName = "valChanged";
             } );
-            // special readonly
-            self.lookUpUIElementById.ipsn.isReadOnly = true;
-            self.lookUpUIElementById.typeCode.isReadOnly = true;
+
 
             // do conditional
             let elem;
-            self.setConditionalAttributes( self, self.domain.inspectDetails.ipRec, self.lookUpUIElementById );
 
             if ( self.myType ) {
-                // work supervisor
-                elem = self.lookUpUIElementById.workSupervisor;
-                elem.isVisible = true;
-                elem.isRequired = false;
-                if ( self.myType.workSupervisorValidate == 'D' ) {
-                    elem.isVisible = false;
-                }
-                if ( self.myType.workSupervisorValidate == 'V' ) {
-                    elem.isRequired = true;
-                }
-                elem.isReadOnly = self.myType.lockWorkSupervisorFld === 'T' ? true : false ;
+                //Work Superviser
                 self.setElementState("workSupervisor", self.myType.lockWorkSupervisorFld, self.myType.workSupervisorValidate, "F");
                 self.addDisableElementToAdminDrawer(self.myType.workSupervisorValidate);
+
                 // partPlanner
                 elem = self.lookUpUIElementById.partPlanner;
                 elem.isVisible = true;
@@ -936,9 +985,6 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                 elem.isRequired = false;
                 if ( self.myType.partgroupValidate == 'D' ) {
                     elem.isVisible = false;
-                }
-                if ( self.myType.partgroupValidate == 'V' ) {
-                    elem.isRequired = true;
                 }
                 self.setElementState("partGroup", "F", self.myType.partgroupValidate, "F");
                 this.addDisableElementToAdminDrawer(self.myType.partgroupValidate);
@@ -1037,7 +1083,6 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                 self.setElementState("workSupervisor", self.myType.lockWorkSupervisorFld, self.myType.workSupervisorValidate, "F"); 
                 self.setElementState("programCode", "F", self.myType.programValidate, "F"); 
                 self.setElementState("project", self.myType.editProject, self.myType.projectValidate, "F");
-                this.lookUpUIElementById["contract"].isLocked = self.myType.editContract == "T"? true: false;
                 // r nmbr validate
 
                 // sn validate
@@ -1061,7 +1106,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                 // }
 
                 //
-                if ( self.domain.IPAccess !== 'E' || !self.domain.inspectDetails.ipRec || self.domain.inspectDetails.ipRec.inspStatus !== 'S' || (self.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F') ) {
+                if ( self.userData.menuAccessMap.IPfrmIpRecord121.accessType != 'E' || !self.domain.inspectDetails.ipRec || self.domain.inspectDetails.ipRec.inspStatus != 'S' || (self.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F') ) {
                     self.setScreenViewOnly();
                 }
             }
@@ -1120,7 +1165,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                     this.criticalView.map(function (i) {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
-                            self.updateIpType(self);
+                            //self.updateIpType(self);
                         }
                         return i.id;
                     })
