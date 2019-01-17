@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.domain.NCLabel;
 import com.tiptech.tipqadatamodel.domain.NcActivityLog;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
@@ -95,6 +96,14 @@ public class NonconformanceReportService {
         response = this.fillJasperReport(compiledReportFilePath, request);
         return response;
     }
+    
+//    public ReportResponseDTO generateNcLabel(NcBaseDTO request) throws JRException, IOException, Exception {
+//        ReportResponseDTO response = new ReportResponseDTO();
+//        String webAppContextPath = context.getRealPath("");
+//        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessLabel3by5.jasper";
+//        response = this.fillJasperReport(compiledReportFilePath, request);
+//        return response;
+//    }
     
     public ReportResponseDTO fillJasperReport(String compiledReportFilePath, NcBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
@@ -745,4 +754,44 @@ public class NonconformanceReportService {
         
         return map;
     }
+    
+    public ReportResponseDTO generateNcLabel(NcBaseDTO request) throws JRException, IOException, Exception {
+        
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "ncLabelReport" + File.separator + "NCLabelReport.jasper";
+        response = this.fillNcLabel(compiledReportFilePath, request);
+        return response;
+    }
+
+    public ReportResponseDTO fillNcLabel(String compiledReportFilePath, NcBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
+        
+        List<NCLabel> labelContents = new ArrayList<>();
+        NCLabel ncLabel = new NCLabel();
+        ncLabel.setNcNumber(ncRecord.getNcnumber());
+        ncLabel.setAuthor(ncRecord.getNcInspector());
+        ncLabel.setDate(ncRecord.getNcDateCreat().toString());
+        ncLabel.setNcQty(ncRecord.getNcQtyNc().toString());
+        ncLabel.setWoNumber(ncRecord.getWorkOrder());
+        ncLabel.setPartNumber(ncRecord.getNcPn());
+        ncLabel.setRevision(ncRecord.getNcPnRev());
+        ncLabel.setDefectLocation(ncRecord.getNcLocation());
+        ncLabel.setDescription(ncRecord.getNcSummary());
+        labelContents.add(ncLabel);
+
+        JRBeanCollectionDataSource ncLabelDataSource = new JRBeanCollectionDataSource(labelContents);
+
+        Map parameters = new HashMap();
+        parameters.put("labelData", ncLabelDataSource);
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_" + "NC Label.pdf");
+
+        return response;
+    }
+    
 }
