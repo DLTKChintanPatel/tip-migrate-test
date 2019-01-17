@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="NCLabelReport" pageWidth="216" pageHeight="360" orientation="Landscape" columnWidth="216" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="4bce79e6-f8d1-4770-828f-475b51cc8992">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="Title" fontName="Times New Roman" fontSize="50" isBold="true" pdfFontName="Times-Bold"/>
+	<style name="SubTitle" forecolor="#736343" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style backcolor="#E6DAC3"/>
+		</conditionalStyle>
+	</style>
+	<queryString language="SQL">
+		<![CDATA[]]>
+	</queryString>
+	<field name="ncNumber" class="java.lang.String"/>
+	<field name="woNumber" class="java.lang.String"/>
+	<field name="ncQty" class="java.lang.String"/>
+	<field name="date" class="java.lang.String"/>
+	<field name="defectLocation" class="java.lang.String"/>
+	<field name="partNumber" class="java.lang.String"/>
+	<field name="revision" class="java.lang.String"/>
+	<field name="author" class="java.lang.String"/>
+	<field name="description" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="131" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="4c646a65-6fe7-4b1b-9236-0341913cd8dc" style="Column header" x="5" y="37" width="89" height="15" forecolor="#000000"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Nc Number      :]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="2ce88534-0d19-489f-a532-0dfc4564f1b0" style="Detail" x="101" y="38" width="89" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="e2cf0dac-afe6-4db7-94b4-f78154558f01" style="Column header" x="5" y="57" width="89" height="15" forecolor="#000000"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[WO Number   :]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="dfe3af7e-bda9-41e8-8c51-7ab9370540aa" style="Detail" x="101" y="57" width="89" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{woNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="bdb270ee-3b2a-47b5-80f0-8d792f618a0f" style="Column header" x="5" y="78" width="53" height="15" forecolor="#000000"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Nc Qty :]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="76679f6e-d241-49e7-ad36-46b71b99996f" style="Detail" x="62" y="78" width="37" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncQty}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="6ee7101a-11d8-446c-8b58-47350b5ef213" style="Column header" x="99" y="78" width="36" height="15" forecolor="#000000"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[ Date :]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="f0866330-349e-4874-9bf0-48af1f2130b1" style="Detail" x="135" y="78" width="76" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{date}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="bdb270ee-3b2a-47b5-80f0-8d792f618a0f" style="Column header" x="5" y="97" width="92" height="15" forecolor="#000000"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Revision           :]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="76679f6e-d241-49e7-ad36-46b71b99996f" style="Detail" x="101" y="97" width="83" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{revision}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="bdb270ee-3b2a-47b5-80f0-8d792f618a0f" style="Column header" x="5" y="116" width="89" height="15" forecolor="#000000"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[DefectLocation :]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="76679f6e-d241-49e7-ad36-46b71b99996f" style="Detail" x="103" y="116" width="104" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{defectLocation}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="4c646a65-6fe7-4b1b-9236-0341913cd8dc" style="Column header" x="74" y="11" width="68" height="15" forecolor="#000000"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NC  Label]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<pageFooter>
+		<band height="202" splitType="Stretch">
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement uuid="ff884a38-dd08-4d47-ae96-fe0ad586db01" style="Column header" x="1" y="182" width="102" height="20" forecolor="#736343"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="e48faca3-f833-4109-866b-4fb43556d9a9" style="Column header" x="5" y="34" width="89" height="15" forecolor="#000000"/>
+				<textElement>
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Description      :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="93ff70f1-6aa4-4487-bbd3-9c4e8d55d0fa" style="Column header" x="5" y="15" width="89" height="15" forecolor="#000000"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Author               :]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="797f1448-341a-4a87-8c6e-fc4baccd1199" style="Detail" x="102" y="16" width="89" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{author}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="5d74bde8-de2d-4c8d-9bf1-d942d88d023a" style="Column header" x="5" y="-4" width="89" height="15" forecolor="#000000"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[PartNumber      :]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="64c8c1fb-cf1b-4e1c-af90-55fc4ac1a6b7" style="Detail" x="103" y="-4" width="104" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="797f1448-341a-4a87-8c6e-fc4baccd1199" style="Detail" x="5" y="49" width="207" height="133"/>
+				<textElement verticalAlignment="Top">
+					<font size="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{description}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>
