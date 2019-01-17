@@ -1,4 +1,4 @@
-// LINT_TAG 5D8543022717B9A79FB38324A6D74C3A931FE81652C4DB595EF92672E55F3A19
+// LINT_TAG 252CE4E5AEA4BA394C7C8DD054FA2372FD075F0E422AAD5D3EB595D60B3B62DB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -534,6 +534,31 @@ public class InspectionDAO extends BaseDAO {
         IpRecordAudit ipRecordAudit = (IpRecordAudit) cr.uniqueResult();
         return ipRecordAudit;
     }
+    
+    public void deleteIpRecordAuditTrail( String businessUnit, long ipsn  ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            StringBuilder sb = new StringBuilder( 256 );
+
+            sb.append( "DELETE FROM IP_RECORD_AUDIT WHERE BUSINESS_UNIT = :businessUnit AND IPSN =:ipsn;  " );
+            NativeQuery query = session.createNativeQuery( sb.toString() );
+
+            query.setParameter( "businessUnit", businessUnit );
+            query.setParameter( "ipsn", ipsn );
+            query.executeUpdate();
+
+            tx.commit();
+            session.close();
+        } catch ( IllegalArgumentException iae ) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception( iae );
+            throw exception;
+        }
+    }
 
     public List<IpResult> getIpResultList ( String businessUnit, long ipsn ) {
         Session session = sessionFactory.getCurrentSession();
@@ -542,6 +567,32 @@ public class InspectionDAO extends BaseDAO {
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         List<IpResult> ipResultList = cr.list();
         return ipResultList;
+    }
+    
+    public void deleteIpResults( String businessUnit, long ipsn  ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            StringBuilder sb = new StringBuilder( 256 );
+
+            sb.append( "DELETE FROM IP_RESULT WHERE BUSINESS_UNIT = :businessUnit AND IPSN =:ipsn;  " );
+            sb.append( "DELETE FROM IP_RESULT_AUDIT WHERE BUSINESS_UNIT = :businessUnit AND IPSN =:ipsn;  " );
+            NativeQuery query = session.createNativeQuery( sb.toString() );
+
+            query.setParameter( "businessUnit", businessUnit );
+            query.setParameter( "ipsn", ipsn );
+            query.executeUpdate();
+
+            tx.commit();
+            session.close();
+        } catch ( IllegalArgumentException iae ) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception( iae );
+            throw exception;
+        }
     }
 
     public List<IpResult> getIpResultList ( String businessUnit, long ipsn, Map<String, Object> criteria ) {

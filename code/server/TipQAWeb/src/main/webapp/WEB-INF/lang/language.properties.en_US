@@ -8616,3 +8616,6 @@ FIND_SOURCE_CODE = Find Source Code
 FIND_COMPLAINT_CODE = Find Complaint Code
 INSPECTION_LEVEL_LIST = Inspection Level List
 LOT_QUANTITY_RELATION = Lot Quantity Relation
+DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS = Do you wish to reverse this Inspection to a status of 'S' Started?
+QUANTITY_OPEN_MUST_BE_EQUAL_TO_INSPECTION_QTY = Quantity Open must be equal to the Quantity Received before it can be reversed to an Inspection Status of 'W' Waiting
+
