@@ -1,6 +1,8 @@
+// LINT_TAG 22E088737393CB96E71860DB5FF4D9C83F276FE2A9E5D832F675B888E57148C1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.InspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectListRequestForPartNumberDTO;
@@ -108,5 +110,23 @@ public class IPInspectionListingController {
         return response;
     }
     
-    
+    @RequestMapping(value = "ip/queryIPInspectList", method = RequestMethod.PUT)
+    public @ResponseBody InspectListResponseDTO queryIPInspectList(@RequestBody QueryRequestDTO req) {
+        InspectListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionListingService.queryIPInspectList(req);
+            }  else {
+                response = new InspectListResponseDTO();
+                response.setMessage("Missing/Null parameters");
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            
+            response = new InspectListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }  
 }

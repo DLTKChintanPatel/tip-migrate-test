@@ -645,6 +645,7 @@
    <mapping resource="com/tiptech/tipqadatamodel/domain/DmMemoText.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmMemoHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmProcessReport.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/ChTypeToProgramCode.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/ChCostWorkType.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/ChCustomerType.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/ChEnvironment.hbm.xml"/>

@@ -1,4 +1,4 @@
-// LINT_TAG 27C122E932E2B80A1A2B84469B7058223126BBA09DA95E70A0DA090CE0A82CC1
+// LINT_TAG 66122F4AD0B3558776B41ED04B530176EBF3786F6AC1841FA63A47C752182646
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1745,7 +1745,7 @@ public class ComplaintHandlingService {
     public BaseDTO deleteChSerialProductPerLetterPerTracebility(ChSerialProductListDTO req){
         BaseDTO response = new BaseDTO();
         for(ChSerialProductDTO tempObj : req.getChSerialProductList()){
-            ChSerialProduct record = complaintHandlingDAO.getChSerialProduct(tempObj.getChsn(), tempObj.getChLetter(), tempObj.getBusinessUnit());
+            ChSerialProduct record = complaintHandlingDAO.getChSerialProduct(tempObj.getChsn(), tempObj.getChLetter(), tempObj.getSn(), tempObj.getBusinessUnit());
             complaintHandlingDAO.deleteChSerialProduct(record);
         }
         return response;
@@ -1753,7 +1753,7 @@ public class ComplaintHandlingService {
     
     public BaseDTO saveChSerialProductPerLetterPerTracebility(ChSerialProductListDTO req) throws IllegalAccessException, InvocationTargetException{
         for(ChSerialProductDTO tempObj: req.getChSerialProductList()){
-            ChSerialProduct record = complaintHandlingDAO.getChSerialProduct(tempObj.getChsn(), tempObj.getChLetter(), tempObj.getBusinessUnit());
+            ChSerialProduct record = complaintHandlingDAO.getChSerialProduct(tempObj.getChsn(), tempObj.getChLetter(), tempObj.getSn(), tempObj.getBusinessUnit());
             boolean isNew = false;
             if (isNull(record)) {
                 record = new ChSerialProduct();
