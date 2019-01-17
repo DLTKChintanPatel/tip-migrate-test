@@ -63,7 +63,7 @@ public class CaCategoryDAO {
         if(!isNullorEmpty(req.getCaCategoryDesc())){
             cr.add(Restrictions.eq("caCategoryDesc", req.getCaCategoryDesc()));
         }
-        if("I".equals(req.getrStatus())){
+        if("I".equals(req.getRStatus())){
             cr.add(Restrictions.eq("RStatus", "I"));
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));

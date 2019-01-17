@@ -8541,6 +8541,11 @@ PLEASE_ENTER_A_MANUFACTURER_SITE_BEFORE_CONTINUING = Please enter a Manufacturer
 PLEASE_ENTER_A_SOURCE_CODE_BEFORE_CONTINUING = Please enter a Source Code before continuing.
 CATEGORY = Category
 CA_CATEGORY = CA Category
+CA_CATEGORY_NOT_FOUND = CA Category is not found
 DUPLICATE_CATEGORY_EXISTS = A duplicate Category already exists in the database.
 PLEASE_ENTER_CATEGORY = Please enter a Category before continuing
+HUMAN_FACTORY_CATEGORY = Human Factor Category
+CA_HUMAN_FACTORY_CATEGORY_NOT_FOUND = CA Human Factor Category is not found
+DUPLICATE_HUMAN_FACTORY_CATEGORY_EXISTS = A duplicate Human Factor Category already exists in the database.
+
 

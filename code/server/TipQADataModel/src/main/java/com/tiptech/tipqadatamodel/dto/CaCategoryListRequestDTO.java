@@ -1,6 +1,8 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 /**
  *
  * @author Anand
@@ -9,6 +11,7 @@ public class CaCategoryListRequestDTO extends BaseRequestDTO{
     private String caType;
     private String caCategory;
     private String caCategoryDesc;
+    @JsonProperty("RStatus")
     private String RStatus;
 
     public String getCaType() {

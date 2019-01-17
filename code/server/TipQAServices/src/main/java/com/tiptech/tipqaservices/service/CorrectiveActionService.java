@@ -60,6 +60,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CACategorySaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CAHumanFactoryCategorySaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListResponseDTO;
@@ -67,6 +68,8 @@ import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaHumanFactoryCategoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaHumanFactoryCategoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaListEscalationRequestDTO;
@@ -2382,4 +2385,47 @@ public class CorrectiveActionService {
         
         return response;
     }
+    
+    public CaHumanFactoryCategoryListResponseDTO getCaHumanFactoryCategories(CaHumanFactoryCategoryListRequestDTO request) {
+        CaHumanFactoryCategoryListResponseDTO response = new CaHumanFactoryCategoryListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<CaHumanFactorCategory> humanFactorCategoryList = caHumanFactorCategoryDAO.getCaHumanFactoryCategoriesByQuery(request, businessUnitList);
+        response.setCaHumanFactoryCategoryList(humanFactorCategoryList);
+        return response;
+    }
+    
+    public ResultDTO saveUpdateCaHumanFactoryCategoryData(CAHumanFactoryCategorySaveUpdateRequestDTO request) throws Exception {
+        ResultDTO response = new ResultDTO();
+        
+        //If Delete
+        if(request.isIsDeleted() == true){
+            List<String> businessUnits = new ArrayList<>();
+            businessUnits.add(request.getBusinessUnit());
+            CaHumanFactorCategory caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnits);
+            if (!isNull(caHumanFactorCategory)) {
+                caHumanFactorCategoryDAO.deleteCaHumanFactoryCategoryRecord(caHumanFactorCategory.getHumanFactorCategory(), caHumanFactorCategory.getBusinessUnit());
+            } else {
+                response.setMessage("CA_HUMAN_FACTORY_CATEGORY_NOT_FOUND");
+            }
+        }else{
+            //Save or Update
+            if (request.getCaHumanFactorCategoryPk() == 0) {
+             List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+             CaHumanFactorCategory caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnitList);
+             if (caHumanFactorCategory != null) {
+                 response.setMessage(PropertyUtil.getString("DUPLICATE_HUMAN_FACTORY_CATEGORY_EXISTS"));
+                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                 return response;
+                }
+            }
+            CaHumanFactorCategory caHumanFactorCategory = new CaHumanFactorCategory();
+            PropertyHelper.copyProperties(request, caHumanFactorCategory);
+            boolean isSuccess = caHumanFactorCategoryDAO.updateHumanFactoryCategoryRecord(caHumanFactorCategory);
+            
+            response.setSuccess(isSuccess);
+        }
+        
+        return response;
+    }
+    
 }
