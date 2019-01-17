@@ -1,4 +1,4 @@
-// LINT_TAG BEEF55B322D699F0A1A062EF2CBF832FDB740EE0EEA68EC10486515F2F6239BF
+// LINT_TAG F25AAA2AD1F74D38E36FBB2FE8750398DD58DE8C108280D2DA5ACE074EDC240D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5848,6 +5848,14 @@ class DataService {
 
     saveCaCategoryData(params) {
         return this.doPut('ca/updateCaCategory', params);
+    }
+
+    getCaHumanFactoryCategoryListByQuery(params) {
+        return this.doPut('ca/getCaHumanFactoryCategoryListByQuery', params);
+    }
+
+    saveCaHumanFactoryCategoryData(params) {
+        return this.doPut('ca/updateCaHumanFactoryCategory', params);
     }
 
     static factory($q, $http, restService) {
