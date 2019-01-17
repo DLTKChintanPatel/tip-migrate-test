@@ -1,4 +1,4 @@
-// LINT_TAG 5DFFCB987941A0EAC4EA6EC5AFC34FFDB1C6142049A7F3EFB27D3EE3445CCC9A
+// LINT_TAG FFEE6616462744E569F881D96E90DC1166305CAC4FE67924883DC539976928A5
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,9 +10,9 @@ import Grid from '../../../grid/grid';
 import dmCategoryFormViewComponent from './dmCategoryFormView.component';
 import dmCategoryFormViewService from './dmCategoryFormView.svc';
 import openLoginIdFindForms from '../../../common/loginIdFindForm/loginIdFindForm';
-
+import reassigneeFindForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
 let dmCategoryFormView = angular.module('dmCategoryFormView', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', openLoginIdFindForms.name
+	'ui.router','dx','ngSanitize','app.common', 'grid', openLoginIdFindForms.name, reassigneeFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

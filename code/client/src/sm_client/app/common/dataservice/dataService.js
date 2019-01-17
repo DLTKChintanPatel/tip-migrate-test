@@ -1,4 +1,4 @@
-// LINT_TAG C2825725F8FF90EADEB22D1C77B1413D78002188101F9EE090C8EB3A794901F1
+// LINT_TAG 313789B3317ED99D4AB79B241F685F790C4E70DCBF91BDED67E0C3E386A2F8E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -497,6 +497,10 @@ class DataService {
 
     getIpInspectionListing() {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
+    }
+
+    queryIPInspectList( params ) {
+        return this.doPut('ip/queryIPInspectList', params);
     }
 
     getWorkOrderSerialList(params) {
@@ -2134,9 +2138,13 @@ class DataService {
         return this.doPut('ch/deleteChSerialProduct', params);
     }
 
-    // processToNextNcStatus(params) {
-    //     return this.doPut('nc/processToNextNcState', params);
-    // }
+    getNextStatusAssignToCh(params) {
+        return this.doPut('ch/getNextStatusAssignTo', params);
+    }
+
+    processToNextChStatus(params) {
+        return this.doPut('ch/processToNextChState', params);
+    }
 
     // saveCaCoForNc(params) {
     //     return this.doPut('nc/saveCaCoForNc', params);
@@ -5920,6 +5928,10 @@ class DataService {
 
     saveCaCategoryData(params) {
         return this.doPut('ca/updateCaCategory', params);
+    }
+
+    updateSaveSrReceiver(params) {
+        return this.doPut('sr/updateSaveSrReceiver', params);
     }
 
     getInspToLotQtyList(params) {

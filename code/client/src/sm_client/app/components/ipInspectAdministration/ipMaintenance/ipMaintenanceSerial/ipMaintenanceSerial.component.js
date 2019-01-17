@@ -1,4 +1,4 @@
-// LINT_TAG 914DC3469BFF81C184B7E18A3BBD30F42780CF2D810461539901D72CB2589433
+// LINT_TAG 28C4D9CD69FEC8D9ACDCF6C8FC1C5BAEB2E236220F451BE73EE545A96A12E222
 'use strict';
 import template from './ipMaintenanceSerial.html!text';
 import controller from './ipMaintenanceSerial.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG F9F8938BF6B1DEA39D41C25364D6640C472F15A78AB1CEFC5827E99B510D6BAC
+// LINT_TAG EBE67B0150C70A507A5E791A5E55639C699D8929FD1B124C558277E2AE10634A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -294,9 +294,9 @@ class NonconformanceController extends ComponentController {
         angular.element( '#processReport' ).modal( 'show' );
     }
 
-    downloadReport () {
+    downloadReport (reportType) {
         if ( this.validateRequestData() ) {
-            let form = this.constructDownloadForm();
+            let form = this.constructDownloadForm(reportType);
             form.submit();
             document.body.removeChild( form );
         }
@@ -315,9 +315,9 @@ class NonconformanceController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm () {
+    constructDownloadForm (reportType) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'nc/getReport';
+        var url = this.API_BASE_URL + "nc/get" + reportType;
         var form = document.createElement( "form" );
         form.method = "POST";
         form.action = url;
@@ -410,6 +410,10 @@ class NonconformanceController extends ComponentController {
 
     allowModifyKeyData () {
         return !this.domain.isNCOnHold() && this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.ncData && this.domain.ncData.seralized);
+    }
+
+    allowPrintLabel () {
+        return !this.domain.isNCOnHold() && this.keyDataNcsn && (this.domain.getNcData().ncTypeObject.printLabels === 'T');
     }
 
     checkCurrentPage ( pageName ) {

@@ -28,8 +28,6 @@ public class TC010_09_ApprovalGroup_Approval extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		setup = new Setup(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
 		String approvalGroup = retrieve("ApprovalGroup");
 		String loginIdForCheckinginGrid = retrieve("LoginIdForCheckinginGrid");
 		String firstName = retrieve("FirstName");
@@ -40,12 +38,8 @@ public class TC010_09_ApprovalGroup_Approval extends ApplicationKeywords{
 		String securityGroup = retrieve("SecurityGroup");
 		String businessUnit = retrieve("BusinessUnit");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Approval Group");
-		administration.clickOnApprovalGroupTab("QUERY");
+		administration.clickOnApprovalGroupTab("Query");
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 		clickOnButton("Ok");
 		administration.clickOnApprovalGroupTab("Approval Group");

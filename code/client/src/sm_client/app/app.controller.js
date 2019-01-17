@@ -1,4 +1,4 @@
-// LINT_TAG 91EA2AA7630B20ECD15575EF6814E7CD7A855822E77D4BBC8C2D7E510DFCD8A7
+// LINT_TAG 925D38412024F31798A60A02FAD9AC3E9B78982B64ED7A7F9F6CC00BFEE6E6CF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2024,7 +2024,18 @@ class AppController extends ComponentController {
                 "heading": lang.INPROCESS_INSPECTION,
                 "menuItem": [
                     {
-                        "menuName": lang.PROCESS
+                        "menuName": lang.PROCESS,
+                        "ul": [{
+                            "li": [
+                                {
+                                    "isVisible": this.userCanViewPage('IPfrmIpInspect4'),
+                                    "name": lang.IN_PROCESS_INSPECTION,
+                                    "url": "app.ipinspect.ipinspectlist",
+                                    "accessType": this.userData.menuAccessMap.IPfrmIpInspect4 ? this.userData.menuAccessMap.IPfrmIpInspect4.accessType : "N"
+                                }
+                            ]
+                        }]
+                        
                     },
                     {
                         "menuName": lang.REPORTS
@@ -2033,9 +2044,7 @@ class AppController extends ComponentController {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
                             {
-                                "name": lang.CODE_MAINTENANCE,
-                                "li": [
-                                ]
+                                "name": lang.CODE_MAINTENANCE
                             },
                             {
                                 "name": lang.GENERAL,

@@ -1,4 +1,4 @@
-// LINT_TAG DD3C74F28680FB6923D2DCC57BA39334B980C3A2B581F5C2EF432AF96C81CAF2
+// LINT_TAG 974A6C6C485BEA6CF08E683FCA6F2A638AD35663D9F44ABCB12FCB7924682A6C
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -3632,7 +3632,7 @@ class NcIdentificationController extends NonconformanceController {
 
     openLocationForm() {
         angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, enums.MODULE_NAME_NC);
+        openLocationFindForm(this, this.enums.MODULE_NAME.NC);
     }
 
     locationFindFormGridClickOK(selectedRow) {
