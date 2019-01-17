@@ -63,7 +63,7 @@ public class TestSampleService {
         ncLabel.setPartNumber("engine");
         ncLabel.setRevision("engine");
         ncLabel.setDefectLocation("hyderabad");
-        ncLabel.setBusinessUnits("ORA");
+       
         ncLabel.setDescription("bad replacemenmt");
         test.add(ncLabel);
 
