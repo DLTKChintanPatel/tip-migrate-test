@@ -294,9 +294,9 @@ class NonconformanceController extends ComponentController {
         angular.element( '#processReport' ).modal( 'show' );
     }
 
-    downloadReport () {
+    downloadReport (reportType) {
         if ( this.validateRequestData() ) {
-            let form = this.constructDownloadForm();
+            let form = this.constructDownloadForm(reportType);
             form.submit();
             document.body.removeChild( form );
         }
@@ -315,9 +315,9 @@ class NonconformanceController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm () {
+    constructDownloadForm (reportType) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'nc/getReport';
+        var url = this.API_BASE_URL + "nc/get" + reportType;
         var form = document.createElement( "form" );
         form.method = "POST";
         form.action = url;
@@ -410,6 +410,10 @@ class NonconformanceController extends ComponentController {
 
     allowModifyKeyData () {
         return !this.domain.isNCOnHold() && this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.ncData && this.domain.ncData.seralized);
+    }
+
+    allowPrintLabel () {
+        return !this.domain.isNCOnHold() && this.keyDataNcsn && (this.domain.getNcData().ncTypeObject.printLabels === 'T');
     }
 
     checkCurrentPage ( pageName ) {
