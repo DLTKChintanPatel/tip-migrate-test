@@ -8645,4 +8645,6 @@ DATE_COMPLETED = Date Completed
 ADDITIONAL_CHANGES = Additional Changes
 FROM_HOST = From Host 
 ORIGINAL_LOT_QUANTITY = Original Lot Quantity 
-ADD_REMOVE_SERIAL = Add/Remove SN
+ADD_REMOVE_SERIAL = Add/Remove SN 
+SERIALIZED_RECEIPT = Serialized Receipt
+SERIAL_NUMBERS_FROM_HOST = Serial Numbers From Host
