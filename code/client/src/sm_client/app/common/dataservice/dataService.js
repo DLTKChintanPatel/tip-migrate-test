@@ -1,4 +1,4 @@
-// LINT_TAG 313789B3317ED99D4AB79B241F685F790C4E70DCBF91BDED67E0C3E386A2F8E8
+// LINT_TAG 7BBAEA7A3EAFD8222E08ABE142ECB8943FF1710C2CFF60519161F4EADE7A66D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5937,6 +5937,15 @@ class DataService {
     getInspToLotQtyList(params) {
         return this.doPut('cm/getInspToLotQtyList', params);
     }
+
+    getChLetterTypeList(params) {
+        return this.doPut('ch/getChLetterTypeList', params);
+    }
+
+    updateSaveChLetterType(params) {
+        return this.doPut('ch/updateSaveChLetterType', params);
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

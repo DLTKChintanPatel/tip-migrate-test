@@ -1,4 +1,4 @@
-// LINT_TAG 924A11B49D5AF0222FB01232E5ABE352EB22CEB8B86DA780C3EFEC3AFE2C5773
+// LINT_TAG 34B7654BF56C945C54C1C0C0E30EC5920E18D6C032CCD1D3A62AA2BE10887367
 'use strict';
 
 class Enums {
@@ -707,6 +707,10 @@ class Enums {
         //Source Code
         this.SOURCE_CODE_GRID_CONTAINER = 'sourceCodeGridContainer';
         this.SOURCE_CODE_GRID_GENERIC_NAME = 'sourceCodeGridGenericName';
+        
+        //Source Code
+        this.CH_LETTER_TYPE_LIST_GRID_CONTAINER = 'chLetterTypeListGridContainer';
+        this.CH_LETTER_TYPE_LIST_GENERIC_NAME = 'chLetterTypeListGridGenericName';
     }
 }
 
