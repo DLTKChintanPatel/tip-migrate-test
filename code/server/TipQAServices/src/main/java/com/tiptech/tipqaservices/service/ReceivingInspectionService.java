@@ -1,4 +1,4 @@
-// LINT_TAG 7C5C68DD15401B9E855AF7AA1FD362A9FE61395B122E90B8E5244FC2D5BBF09C
+// LINT_TAG 9B108BB6DC762FDB60CBBCA1B157B1EB804BC6984B9998AAEA030E3ADAE3478C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -172,7 +172,7 @@ import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SrTransactUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
@@ -4474,7 +4474,7 @@ public class ReceivingInspectionService {
         return response;
     }
 
-    public SrReceiverUpdateResponseDTO updateSaveSrReceiver(SrTransactUpdateRequestDTO request) throws Exception {
+    public SrReceiverUpdateResponseDTO updateSaveSrReceiver(SrReceiverUpdateRequestDTO request) throws Exception {
         SrReceiverUpdateResponseDTO response = new SrReceiverUpdateResponseDTO();
         SrReceiver oldRecord;
         SrReceiver newRecord = new SrReceiver();

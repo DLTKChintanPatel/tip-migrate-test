@@ -13,7 +13,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
  *
  * @author tab
  */
-public class SrTransactUpdateRequestDTO extends BaseRequestDTO {
+public class SrReceiverUpdateRequestDTO extends BaseRequestDTO {
     private SrReceiver srReceiverRecord;
     private boolean isNew;
 
