@@ -1,4 +1,4 @@
-// LINT_TAG 5179E0181F34DB2064380C83ECCECDBE0AA5F64187BCF0B8E275700AF66751FE
+// LINT_TAG 9D2D5440CE5D474DE7D49FF35ED2970CB6CB507CEC7F21C405D26D879A6D2240
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,7 +32,7 @@ import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
-import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotSampleListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiFirstReceiptHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveUpdateDeleteRequestDTO;
@@ -489,7 +489,7 @@ public class ReceivingInspectionCodeMaintenanceController {
     
     
     @RequestMapping(value = "/ri/getRiFirstReceiptHistoryList", method = RequestMethod.PUT)
-    public @ResponseBody RiFirstReceiptHistoryListResponseDTO getRiFirstReceiptHistoryList(@RequestBody RiFirstRcptSkipLotListRequestDTO aRequest) {
+    public @ResponseBody RiFirstReceiptHistoryListResponseDTO getRiFirstReceiptHistoryList(@RequestBody RiFirstRcptSkipLotSampleListRequestDTO aRequest) {
         RiFirstReceiptHistoryListResponseDTO response = null;
         try {
 //            if (aRequest != null && aRequest.validate()) {
@@ -505,7 +505,7 @@ public class ReceivingInspectionCodeMaintenanceController {
     }
     
     @RequestMapping(value = "/ri/getRiSkipLotHistoryList", method = RequestMethod.PUT)
-    public @ResponseBody RiSkipLotHistoryListResponseDTO getRiSkipLotHistoryList(@RequestBody RiFirstRcptSkipLotListRequestDTO aRequest) {
+    public @ResponseBody RiSkipLotHistoryListResponseDTO getRiSkipLotHistoryList(@RequestBody RiFirstRcptSkipLotSampleListRequestDTO aRequest) {
         RiSkipLotHistoryListResponseDTO response = null;
         try {
 //            if (aRequest != null && aRequest.validate()) {
@@ -562,6 +562,22 @@ public class ReceivingInspectionCodeMaintenanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RiSampleLevelSaveUpdateRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/ri/getRiSampleLevelHistoryList", method = RequestMethod.PUT)
+    public @ResponseBody RiSampleLevelListResponseDTO getRiSampleLevelHistoryList(@RequestBody RiFirstRcptSkipLotSampleListRequestDTO request) {
+        RiSampleLevelListResponseDTO response = null;
+        try {
+//            if (request != null && request.validate()) {
+                response = riCodeMaintenanceService.getRiSampleLevelHistList(request);
+//            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RiSampleLevelListResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   

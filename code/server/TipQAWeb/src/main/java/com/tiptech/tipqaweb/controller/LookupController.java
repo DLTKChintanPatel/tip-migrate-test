@@ -1,4 +1,4 @@
-// LINT_TAG C7A378AF120DF00B30E8C16632EBD1BEB48B89A2596776A2B377BDDFCFD871B9
+// LINT_TAG BDE9FE4BACBADB02D670223ADD32895E5FDC1A9613191B1BE38E45E1785DA5CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,9 +102,13 @@ import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomerTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.SourceCodeFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
@@ -998,6 +1002,36 @@ public class LookupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetGAutoLevelListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/sourceCode", method = RequestMethod.PUT)
+    public SourceCodeFindFormResponseDTO findSourceCode(@RequestBody SourceCodeFindFormRequestDTO request) {
+        SourceCodeFindFormResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = lookupService.getSourceCodes(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SourceCodeFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/complaintCodeList", method = RequestMethod.PUT)
+    public ComplaintCodeFindFormResponseDTO findSubscriptionIdents(@RequestBody ComplaintCodeFindFormRequestDTO request) {
+        ComplaintCodeFindFormResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = lookupService.getComplaintCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ComplaintCodeFindFormResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

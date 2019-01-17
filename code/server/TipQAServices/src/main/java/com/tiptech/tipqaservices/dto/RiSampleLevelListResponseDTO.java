@@ -1,4 +1,4 @@
-// LINT_TAG 64ED328F29F0FED9D4EF09B3A50C1E2C6E0276DF9A6CE95BC29E8CED7AE3E83A
+// LINT_TAG ACA8B6DAF20017ACBCC5B9B03767499FF4FE93EB4099FE336C4AA19BF954B01C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
+import com.tiptech.tipqadatamodel.domain.RiSampLevelHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -16,6 +17,7 @@ import java.util.List;
  */
 public class RiSampleLevelListResponseDTO extends BaseDTO{
     private List<RiSampLevel> riSmapleLevelList;
+    private List<RiSampLevelHist> riSampleLevelHistList;
 
     public List<RiSampLevel> getRiSmapleLevelList() {
         return riSmapleLevelList;
@@ -24,5 +26,14 @@ public class RiSampleLevelListResponseDTO extends BaseDTO{
     public void setRiSmapleLevelList(List<RiSampLevel> riSmapleLevelList) {
         this.riSmapleLevelList = riSmapleLevelList;
     }
+
+    public List<RiSampLevelHist> getRiSampleLevelHistList() {
+        return riSampleLevelHistList;
+    }
+
+    public void setRiSampleLevelHistList(List<RiSampLevelHist> riSampleLevelHistList) {
+        this.riSampleLevelHistList = riSampleLevelHistList;
+    }
+
     
 }

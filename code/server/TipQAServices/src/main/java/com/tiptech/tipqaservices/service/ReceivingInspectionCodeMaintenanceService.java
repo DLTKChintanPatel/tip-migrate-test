@@ -1,4 +1,4 @@
-// LINT_TAG DD9B083E46B5B4C25E24DD091BE543EBF6C32B90E31C0DDD2B2193D844003B67
+// LINT_TAG 426630841788A1EFF93880EC66F022D36AF7D4D29826D0C52F230718430E9641
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.RiPgrpToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
+import com.tiptech.tipqadatamodel.domain.RiSampLevelHist;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
@@ -76,7 +77,7 @@ import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
-import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotSampleListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiFirstReceiptHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveUpdateDeleteRequestDTO;
@@ -1025,17 +1026,24 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
     
-    public RiFirstReceiptHistoryListResponseDTO getRiFirstReceiptHistoryList(RiFirstRcptSkipLotListRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
+    public RiFirstReceiptHistoryListResponseDTO getRiFirstReceiptHistoryList(RiFirstRcptSkipLotSampleListRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
         RiFirstReceiptHistoryListResponseDTO response = new RiFirstReceiptHistoryListResponseDTO();
         List<RiFirstRcptHist> resultList =  riMasterDAO.getRiFirstRcptHistList(req.getPartNumber(), req.getPartRevision(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getBusinessUnit());
         response.setRiFirstRcptHistList(resultList);
         return response;
     }
     
-    public RiSkipLotHistoryListResponseDTO getRiSkipLotHistoryList(RiFirstRcptSkipLotListRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
+    public RiSkipLotHistoryListResponseDTO getRiSkipLotHistoryList(RiFirstRcptSkipLotSampleListRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
         RiSkipLotHistoryListResponseDTO response = new RiSkipLotHistoryListResponseDTO();
         List<RiSkipLotHist> resultList =  riMasterDAO.getRiSkipLotHistList(req.getPartNumber(), req.getPartRevision(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getBusinessUnit());
         response.setRiSkipLotHistList(resultList);
+        return response;
+    }
+    
+    public RiSampleLevelListResponseDTO getRiSampleLevelHistList(RiFirstRcptSkipLotSampleListRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
+        RiSampleLevelListResponseDTO response = new RiSampleLevelListResponseDTO();
+        List<RiSampLevelHist> resultList =  riMasterDAO.getRiSampLevelHistList(req.getRiMasterPk(), req.getBusinessUnit());
+        response.setRiSampleLevelHistList(resultList);
         return response;
     }
     
@@ -1336,10 +1344,10 @@ public class ReceivingInspectionCodeMaintenanceService {
                     return response;
                 }
             }
-
             riMasterDAO.saveUpdateDeleteRiMaster(riMaster, null, null, true);
-            riMasterPk = riMaster.getRiMasterPk();
-            response.setRiMaster(riMaster);
+            RiMaster riMasterNewFromDb = riMasterDAO.getRiMasterRecord(riMaster.getPartNumber(), riMaster.getSupplier(), riMaster.getPartRevision(), riMaster.getSiteCode(), riMaster.getManufacturer(), riMaster.getPartFamily(), riMaster.getBusinessUnit());
+            riMasterPk = riMasterNewFromDb.getRiMasterPk();
+            response.setRiMaster(riMasterNewFromDb);
         }
         else{
             riMasterPk = request.getRiMaster().getRiMasterPk();
