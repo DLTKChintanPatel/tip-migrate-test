@@ -1,4 +1,4 @@
-// LINT_TAG 7C1871EF24278059B19037B5753A3A8A06AE932B42568CF565ECB211E94CAF43
+// LINT_TAG 29EA05F4B59C72CA6888994C84FA2225994610D6B9600F5003A85DC1B2CA379C
 'use strict';
 
 class Enums {
@@ -676,6 +676,8 @@ class Enums {
         this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME = "riMaintenanceClauseCodeListGenericName";
         this.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GRID_CONTAINER = "riMaintenanceTraceableCodeListGridContainer";
         this.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GENERIC_NAME = "riMaintenanceTraceableCodeListGenericName";
+        this.RI_MAINTENANCE_DATE_DETAIL_LIST_GRID_CONTAINER = "riMaintenanceDateDetailListGridContainer";
+        this.RI_MAINTENANCE_DATE_DETAIL_LIST_GENERIC_NAME = "riMaintenanceDateDetailListGenericName";
 
         //Cost Work Type
         this.COST_WORK_TYPE_GRID_CONTAINER = 'costWorkTypeGridContainer';

@@ -1,4 +1,4 @@
-// LINT_TAG F2920AAB4348E7260618E1A8A5E34AE6A139B4DB18082EFC6AE5566C8AF325B2
+// LINT_TAG CA02CEF720632D795EB3D6B785548549E8F69236415EA966D0F2739DC7F780EA
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -28,6 +28,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
         this.riMaintenanceTraceableCodesListGridContainer = this.enums.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GRID_CONTAINER;
         this.riMaintenanceTraceableCodesListGenericName = this.enums.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GENERIC_NAME;
         this.currentSelectedTraceableCode = null;
+        this.currentTraceableCodesIndex = 0;
         this.editedTraceableCode = null;
         this.origTraceableCode = null;
         this.riMaintenanceTraceableCodesListData = [];
@@ -60,6 +61,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
         $scope.$on('SAVE_RI_MAINTENANCE_CHANGES', () => {
             this.initializeUILayout();
         });
+        this.createMapSource();
         if (this.vari) {
             this.activate(this);
         } else {
@@ -72,6 +74,13 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
         if($stateParams.focusId) {
             setTimeout(() => { $(`#${$stateParams.focusId}`).focus(); }, 500);
         }
+    }
+
+    createMapSource () {
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.riMaintenanceTraceableCodesListData,
+            paginate: false
+        });
     }
 
     activate() {
@@ -104,12 +113,16 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
         gridConfig.export = {
             "enabled": true
         };
+        gridConfig.editing = {
+            mode: 'cell',
+        }
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
         gridConfig.height = 300;
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            dataSource: 'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -174,7 +187,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if ((this.editedTraceableCode && e.key != this.editedTraceableCode) || this.currentSelectedTraceableCode.businessUnit != this.userData.businessUnit) {
+            if ((this.editedTraceableCode && e.key != this.editedTraceableCode) || e.key.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             } else if(!this.editedTraceableCode) {
                 this.editedTraceableCode = e.key;
@@ -182,16 +195,13 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
             }
         };
         gridConfig.onRowClick = (e) => {
-            if(!this.editedTraceableCode()) {
+            if(!this.editedTraceableCode) {
                 this.setTraceableCode(e.data);
                 this.currentTraceableCodesIndex = e.rowIndex;
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if(e.selectedRowKeys.length > 0) {
-                e.component.byKey(e.selectedRowKeys[0]).then(keyData => {this.loadComment(keyData); });
-            }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.riMaintenanceTraceableCodesListGridContainer, this.riMaintenanceTraceableCodesListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -295,6 +305,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
                             if (this.currentTraceableCodesIndex > 0) {
                                 this.currentTraceableCodesIndex--;
                             }
+                            this.createMapSource();
                             if (this.currentTraceableCodesGridResults[this.currentTraceableCodesIndex]) {
                                 this.setTraceableCode(this.currentTraceableCodesGridResults[this.currentTraceableCodesIndex]);
                             } else {
@@ -330,10 +341,14 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
                     }
                     if(this.currentTraceableCodesGridResults[this.currentTraceableCodesIndex]) {
                         this.currentTraceableCodesGridResults.splice(this.currentTraceableCodesIndex, 1, data.riTransactRecord);
+                        this.createMapSource();
                         this.setTraceableCode(this.currentTraceableCodesGridResults[this.currentTraceableCodesIndex]);
+                    } else {
+                        this.createMapSource();
                     }
                     this.editedTraceableCode = null;
                     this.origTraceableCode = null;
+                    
                 }
             });
         }
@@ -344,7 +359,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
     }
     
     cancelTraceableCodeChanges() {
-        if(this.canCancelTraceableCode) {
+        if(this.canCancelTraceableCode()) {
             for (let i = 0; i < this.riMaintenanceTraceableCodesListData.length; i++) {
                 if (this.riMaintenanceTraceableCodesListData[i].riTransactSn == this.origTraceableCode.riTransactSn) {
                     this.riMaintenanceTraceableCodesListData.splice(i, 1, this.origTraceableCode);
@@ -352,7 +367,10 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
             }
             if (this.currentTraceableCodesGridResults[this.currentTraceableCodesIndex]) {
                 this.currentTraceableCodesGridResults.splice(this.currentTraceableCodesIndex, 1, this.origTraceableCode);
+                this.createMapSource();
                 this.setTraceableCode(this.currentTraceableCodesGridResults[this.currentTraceableCodesIndex]);
+            } else {
+                this.createMapSource();
             }
             this.editedTraceableCode = null;
             this.origTraceableCode = null;

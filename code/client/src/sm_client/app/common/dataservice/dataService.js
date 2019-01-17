@@ -1,4 +1,4 @@
-// LINT_TAG 563BB50C52749AFF9A96AB3FB8092FFDF295728F42BE1FEAD9EF41FEB82DA331
+// LINT_TAG 3FED115A0A081372F5DB8EAFBBD61C48F8C23F95DA0E4C11B2B377E408407D4F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5908,6 +5908,10 @@ class DataService {
 
     saveCaCategoryData(params) {
         return this.doPut('ca/updateCaCategory', params);
+    }
+
+    updateSaveSrReceiver(params) {
+        return this.doPut('sr/updateSaveSrReceiver', params);
     }
 
     static factory($q, $http, restService) {
