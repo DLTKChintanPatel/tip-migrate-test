@@ -15,7 +15,6 @@ public class CAHumanFactoryCategorySaveUpdateRequestDTO extends BaseRequestDTO{
     @JsonProperty("RStatus")
     private String RStatus;
     private String businessUnit;
-    private boolean isDeleted;
 
     public long getCaHumanFactorCategoryPk() {
         return caHumanFactorCategoryPk;
@@ -56,14 +55,4 @@ public class CAHumanFactoryCategorySaveUpdateRequestDTO extends BaseRequestDTO{
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-
-    public boolean isIsDeleted() {
-        return isDeleted;
-    }
-
-    public void setIsDeleted(boolean isDeleted) {
-        this.isDeleted = isDeleted;
-    }
-    
-    
 }

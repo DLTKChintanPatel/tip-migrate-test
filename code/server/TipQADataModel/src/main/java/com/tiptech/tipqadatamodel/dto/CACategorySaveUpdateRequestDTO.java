@@ -2,6 +2,8 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 /**
  *
  * @author Anand
@@ -11,9 +13,9 @@ public class CACategorySaveUpdateRequestDTO extends BaseRequestDTO{
     private long caCategoryPk;
     private String caCategory;
     private String caCategoryDesc;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String businessUnit;
-    private boolean isDeleted;
 
     public long getCaCategoryPk() {
         return caCategoryPk;
@@ -54,14 +56,5 @@ public class CACategorySaveUpdateRequestDTO extends BaseRequestDTO{
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-
-    public boolean isIsDeleted() {
-        return isDeleted;
-    }
-
-    public void setIsDeleted(boolean isDeleted) {
-        this.isDeleted = isDeleted;
-    }
-    
     
 }
