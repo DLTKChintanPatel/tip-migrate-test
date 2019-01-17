@@ -1,4 +1,4 @@
-// LINT_TAG BC4DC4BB9BBC10B38A342A928E300C912AC2C08D89BC112982E0D9B45861C106
+// LINT_TAG 6396B8412737C97F2878C07BAA5672E9C7841FAE5EBA33CE3191ABCE6DA274D2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -146,6 +146,7 @@ import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCommCritWithText;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
@@ -4076,6 +4077,31 @@ public class InspectionService {
         
         ipCriteria.setIsInstTextRevised("F");      
         
+        return response;
+    }
+    
+    public BaseDTO reverseInspectionRecord(IpReverseRequestDTO request) throws SQLException, Exception{
+        BaseDTO response = new BaseDTO();
+        IpRecord ipRecord = inspectionDAO.getIpRecord(request.getBusinessUnit(), request.getIpsn());
+        if(request.getIpRecordNewStatus().equals("S")){
+            ipRecord.setInspStatus(request.getIpRecordNewStatus());
+            ipRecord.setRevision(ipRecord.getRevision() + 1);
+            ipRecord.setDateModified(dateUtils.getCurrentDBDate());
+            ipRecord.setWhoModified(userInfo.getLoginId());
+            inspectionDAO.saveIpRecord(ipRecord);
+        }
+        else if(request.getIpRecordNewStatus().equals("W")){
+            ipRecord.setInspStatus(request.getIpRecordNewStatus());
+            ipRecord.setLotResultMtsn(new Long(0));
+            ipRecord.setAttachmentGrp(0);
+            ipRecord.setRevision(ipRecord.getRevision() + 1);
+            ipRecord.setDateModified(dateUtils.getCurrentDBDate());
+            ipRecord.setWhoModified(userInfo.getLoginId());
+            ipToolUsageDAO.deleteIpResultUsageTools(request.getBusinessUnit(), request.getIpsn());
+            inspectionDAO.deleteIpResults(request.getBusinessUnit(), request.getIpsn());
+            inspectionDAO.saveIpRecord(ipRecord);
+            inspectionDAO.deleteIpRecordAuditTrail(request.getBusinessUnit(), request.getIpsn());
+        }
         return response;
     }
 }

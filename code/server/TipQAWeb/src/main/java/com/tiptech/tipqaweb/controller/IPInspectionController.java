@@ -1,4 +1,4 @@
-// LINT_TAG 9AB3DEF8FF64BE1EC5B3053BC4F47F5C520BF4A39EBDD3F701FE101FEF1D633E
+// LINT_TAG FA2794B710DD956266EB9C7DBC4AADB0EBF6C6C9F7A0858C6F26E07EF49D0FFB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -20,7 +20,6 @@ import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
@@ -48,6 +47,7 @@ import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
@@ -855,6 +855,22 @@ public class IPInspectionController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new IpGetDefaultCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ip/reverseInspectionRecord", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO reverseInspectionRecord(@RequestBody IpReverseRequestDTO aRequest) {
+        BaseDTO response = null;
+        try {
+//            if (aRequest != null && aRequest.validate()) {
+                response = inspectionService.reverseInspectionRecord(aRequest);
+//            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

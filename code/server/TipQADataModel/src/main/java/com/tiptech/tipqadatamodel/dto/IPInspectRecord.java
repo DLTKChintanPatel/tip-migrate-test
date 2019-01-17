@@ -1,3 +1,4 @@
+// LINT_TAG 7DCCB2059A86DB7A4E1D4C31C7C00B5A86B9673BBAE1CCD6D0D01F70F4EE8D90
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -100,6 +102,8 @@ public class IPInspectRecord {
     private String usedInZ14Samp;
     private String businessUnit;
     private String usedIn1916Samp;
+    
+    private List<CustomDataDTO> additionalFields;
 
     public IPInspectRecord () {
     }
@@ -662,6 +666,14 @@ public class IPInspectRecord {
 
     public void setUsedIn1916Samp ( String usedIn1916Samp ) {
         this.usedIn1916Samp = usedIn1916Samp;
+    }
+
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
     }
 
 }

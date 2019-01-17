@@ -1,13 +1,10 @@
-// LINT_TAG B75A37CF9A990BDF8A8FF551D46F491CDF9FAC36276F601E84086FEBFC0D62AA
+// LINT_TAG 252F0FDC5FCCA8C5A2DE107334D7B572E85D96906279CD392B9E62F0517F096D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
-
-import com.tiptech.tipqadatamodel.domain.NCLabel;
-import java.util.ArrayList;
 
 /**
  *

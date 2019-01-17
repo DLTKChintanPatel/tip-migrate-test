@@ -1,3 +1,4 @@
+// LINT_TAG 10039FAB627576857D8215618979D500B33E5DD464034BE23D48641B2390FAB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +44,7 @@ public class NCLabelController {
         System.out.println("Done compiling!!! ...");
         try {
             /* User home directory location */
-            String userHomeDirectory = System.getProperty("user.home");
+            //String userHomeDirectory = System.getProperty("user.home");
             /* Output file location */
 
             System.out.println("PDF Created!!! ...");

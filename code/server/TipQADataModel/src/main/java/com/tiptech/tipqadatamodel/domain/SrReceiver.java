@@ -1,7 +1,11 @@
-// LINT_TAG 443FF9C2B58C311C204C87A5A40D88C4B04F425DE26279278FBE2458795F7D82
+// LINT_TAG 22DDD4B87CFD26020FE7B2DAE8F5A088F69420C6AAF29AF7282B9B4A7FF8EC3F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -13,7 +17,11 @@ public class SrReceiver extends DomainBase {
     private long srReceiverPk;
     private String receiverNum;
     private BigDecimal lotQty;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date scheduleDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOrgPromised;
     private String commRefNum;
     private String RStatus;
