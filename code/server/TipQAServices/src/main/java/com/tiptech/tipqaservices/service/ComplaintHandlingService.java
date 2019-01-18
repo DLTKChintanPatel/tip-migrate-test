@@ -1,4 +1,4 @@
-// LINT_TAG D039DF3E0A16CB260C8B556D45D21303D4E2F0CA4462BD0580F1428BA1D46105
+// LINT_TAG DB9FDEA1F208101149353679F89C9B3E61911074EF434A1940651649C448B5B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 //import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
+import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
@@ -30,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.ChEvaluation;
+import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
@@ -45,9 +47,11 @@ import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -68,6 +72,8 @@ import com.tiptech.tipqaservices.dto.ChCcaListDTO;
 import com.tiptech.tipqaservices.dto.ChComplaintDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
+import com.tiptech.tipqaservices.dto.ChLetterListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChLetterListResp;
 import com.tiptech.tipqaservices.dto.ChListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
@@ -78,9 +84,12 @@ import com.tiptech.tipqaservices.dto.ChSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
@@ -176,6 +185,9 @@ public class ComplaintHandlingService {
     @Autowired
     private ValidationService validationService;
     
+    @Autowired
+    private ChEventLocationDao eventLocationDao;
+            
     
     
 //    @Autowired
@@ -315,7 +327,7 @@ public class ComplaintHandlingService {
                 boolean isNew = false;
                 ChSerialMaster chSerialMaster = complaintHandlingDAO.getChSerialMaster(chsn, serialRecord.getSn(), serialRecord.getBusinessUnit());
 
-                if (isNull(serialRecord)) {
+                if (isNull(chSerialMaster)) {
                     chSerialMaster = new ChSerialMaster();
                     isNew = true;
                 }
@@ -438,13 +450,34 @@ public class ComplaintHandlingService {
         chResponse.setChPwadmin(chPwadmin);
         
         List<ChCustomerType> customerTypes = customerDao.getCustomerType(businessUnits, "A");
-        List<ChSource> sourceCodes = chSourceDao.getChSource(businessUnits, "A");
-        List<GComplaintCode> complaintCodes = complaintCodeDao.getComplaintCodes(null, null, "A", businessUnits);
-        List<ChProductGroup> productGroups = productGroupDao.getProductGroupList(null, null, businessUnits);
-        List<ChProductSubgroup> productSubGroups = productGroupDao.getProductSubGroupList(null, null, businessUnits);
+        List<ChSource> sourceCodes = null;
+        if("T".equals(chType.getUseSourceToTypeRel())) {
+            sourceCodes = chSourceDao.getSourceCodeBasedOnChType(businessUnits, chType.getChType());
+        } else {
+            sourceCodes = chSourceDao.getChSource(businessUnits, "A");
+        }
+        List<GComplaintCode> complaintCodes = null;
+        if("T".equals(chType.getUseComplaintToTypeRel())) {
+            complaintCodes = complaintCodeDao.getComplaintCodeBasedOnChType(businessUnits, chType.getChType());
+        } else {
+            complaintCodes = complaintCodeDao.getComplaintCodes(null, null, "A", businessUnits);
+        }
+        List<ChProductGroup> productGroups = null;
+        if("T".equals(chType.getUseTypeToProdGrpRel())) {
+            productGroups = productGroupDao.getProductGroupBasedOnChType(businessUnits, chType.getChType());
+        } else {
+            productGroups = productGroupDao.getProductGroupList(null, null, businessUnits);
+        }
+        List<ChProductSubgroup> productSubGroups = null;
+        if("T".equals(chType.getUseTypeToProdSubgrpRel())) {
+            productSubGroups = productGroupDao.getProductSubGroupBasedOnChType(businessUnits, chType.getChType());
+        } else {
+            productSubGroups = productGroupDao.getProductSubGroupList(null, null, businessUnits);
+        }
         List<ChEnvironment> environmentCodes = chEnvironmentDAO.getChEnvironment(businessUnits, "A");
         List<ChCostWorkType> chCostWorkType = chCostWorkTypeDAO.getCostWorkType(businessUnits, "A");    
         List<GFracasIdentifier> gFracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(businessUnits, "A");
+        List<ChEventLocation> eventLocationList = eventLocationDao.getEventLocationList(null, null, "A", businessUnits);
         chResponse.setCustomerTypes(customerTypes);
         chResponse.setSourceCodes(sourceCodes);
         chResponse.setComplaintCodes(complaintCodes);
@@ -453,9 +486,8 @@ public class ComplaintHandlingService {
         chResponse.setEnvironmentCodes(environmentCodes);
         chResponse.setChCostWorkType(chCostWorkType);
         chResponse.setgFracasIdentifierList(gFracasIdentifierList);
-        
-        //TODO : Get codes based on CH Type relations
-       
+        chResponse.setEventLocations(eventLocationList);
+               
         if(!aRequest.isIsChViewOnly()){
             RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(chRecord.getChsn(), "CH", aRequest.getLoginId(), chRecord.getBusinessUnit(), false);
             if (!lockResponse.isSuccess()) {
@@ -1777,4 +1809,38 @@ public class ComplaintHandlingService {
         BaseDTO response = new BaseDTO();
         return response;
     }
+    
+    public ComplaintCodeListResponseDTO getComplaintCodeBasedOnChType(ComplaintCodeForChTypeRequestDTO req){
+        ComplaintCodeListResponseDTO response = new ComplaintCodeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GComplaintCode> complaintCodeList = complaintCodeDao.getComplaintCodeBasedOnChType(businessUnitList, req.getChType());
+        response.setComplaintRecordList(complaintCodeList);
+        return response;
+    }
+    
+    public FindFormProductGroupResponseDTO getProductGroupBasedOnChType(ComplaintCodeForChTypeRequestDTO req){
+        FindFormProductGroupResponseDTO response = new FindFormProductGroupResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<ChProductGroup> productGroupList = productGroupDao.getProductGroupBasedOnChType(businessUnitList, req.getChType());
+        response.setProductGroup(productGroupList);
+        return response;
+    }
+    
+    public FindFormProductSubGroupResponseDTO getProductSubGroupBasedOnChType(ComplaintCodeForChTypeRequestDTO req){
+        FindFormProductSubGroupResponseDTO response = new FindFormProductSubGroupResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<ChProductSubgroup> productSubGroupList = productGroupDao.getProductSubGroupBasedOnChType(businessUnitList, req.getChType());
+        response.setProductSubGroup(productSubGroupList);
+        return response;
+    }
+    
+    public ChLetterListResp getChLetterList (ChLetterListRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        ChLetterListResp response = new ChLetterListResp();        
+        List<ChLetterListResponseDTO> letterList = complaintHandlingDAO.getChLetterList(request.getChsn(), request.getStatus(), request.getBusinessUnit(), businessUnitList);
+        response.setChLetterList(letterList);
+        return response;
+    }
+    
+    
 }
