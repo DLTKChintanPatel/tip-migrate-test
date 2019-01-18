@@ -441,7 +441,7 @@ class NonconformanceController extends ComponentController {
     }
 
     allowPrintLabel () {
-        return !this.domain.isNCOnHold() && this.keyDataNcsn && (this.domain.getNcData().ncTypeObject.printLabels === 'T');
+        return !this.domain.isNCOnHold() && this.keyDataNcsn && this.domain.getNcData() && (this.domain.getNcData().ncTypeObject.printLabels === 'T');
     }
 
     checkCurrentPage ( pageName ) {
