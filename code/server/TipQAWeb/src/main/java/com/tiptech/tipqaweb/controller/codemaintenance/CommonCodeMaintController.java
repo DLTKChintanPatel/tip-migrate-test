@@ -1,4 +1,4 @@
-// LINT_TAG 47F52D69BFE5B2147DACE57972B9C9E4035F0DCF75586883C7A9BA1F1A2A3D00
+// LINT_TAG 1F349035E4EFB05AE1B4B20938A804547E994E0476CF5B3A127BECE5B672AB63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,6 +161,7 @@ import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodToSampleSizeSaveOrUpdateRequestDTO;
@@ -2406,6 +2407,22 @@ public class CommonCodeMaintController {
                 response = commonCodeMaintService.getGtMaster(req);
             }
         } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtMasterResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/queryGtMaster", method = RequestMethod.PUT)
+    public GtMasterResponseListDTO queryGtMaster(@RequestBody QueryRequestDTO req) {
+        GtMasterResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.queryGtMaster(req);
+            }
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtMasterResponseListDTO();
             response.setMessage(e.getMessage());
