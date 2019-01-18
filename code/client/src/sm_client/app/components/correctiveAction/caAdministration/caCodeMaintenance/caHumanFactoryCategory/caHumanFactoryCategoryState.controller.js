@@ -1,11 +1,11 @@
-// LINT_TAG E10E26FEDCD2FAE6DCF83C37AB4ACAF9381EAC13373BCE536012882E03995D89
+// LINT_TAG 58F32C09A929A1CA398BC9EDFA2DAE26BB268CC4684094D07E734E6C9506651D
 'use strict';
 import $log from 'hlog';
 import CAHumanFactoryCategoryController from './caHumanFactoryCategory.controller';
 
 class CAHumanFactoryCategoryStateController extends CAHumanFactoryCategoryController{
-      constructor(dataService, cahumanfactorycategorydomain, cahumanfactorycategoryservice, $state, $stateParams, $q, $scope, $timeout){
-        super('cahumanfactorycategory', dataService, cahumanfactorycategorydomain, cahumanfactorycategoryservice, $state, $stateParams, $q, $scope, $timeout);
+      constructor(dataService, cahumanfactorycategorydomain, cahumanfactorycategoryservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('cahumanfactorycategory', dataService, cahumanfactorycategorydomain, cahumanfactorycategoryservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }   

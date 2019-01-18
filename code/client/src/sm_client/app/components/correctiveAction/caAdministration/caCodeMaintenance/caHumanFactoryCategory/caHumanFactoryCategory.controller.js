@@ -1,4 +1,4 @@
-// LINT_TAG FD8B4A6D027525BB0B071BF406560BF4EB0C73FD46F731B606F2557DA5DFDD53
+// LINT_TAG 5F9F70717F77908215E226D834340E1D7E5FCC1F4C4F18E838E06C5FEE648F6C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -71,8 +71,7 @@ class CAHumanFactoryCategoryController extends ComponentController {
 
         let done = false;
         let params = angular.copy(record);
-        params.rstatus = newStatus;
-        params.isDeleted = true;
+        params.RStatus = newStatus;
         this.dataService.saveCaHumanFactoryCategoryData(params).then( data => {
             $log.info("saveCaHumanFactoryCategoryData:", data);
             if (!data.data.success) {
@@ -120,18 +119,17 @@ class CAHumanFactoryCategoryController extends ComponentController {
 
     deleteRecord(){
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element("#agWarningModal").modal("show");
-        // this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        //     .then(response => {
-        //         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-        //             this.updateRecord(this.domain.currentSelectedRecord, "A");
-        //         }
-        //     });
-        // this.scope.$broadcast('DELETE_RECORD');
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updateRecord(this.domain.currentSelectedRecord, "I");
+                }
+            });
+        this.scope.$broadcast('DELETE_RECORD');
     }
 
     reactivate(){
-        this.updateRecord(this.domain.currentSelectedRecord, "I");
+        this.updateRecord(this.domain.currentSelectedRecord, "A");
         // this.scope.$broadcast('REACTIVATE_RECORD');
     }
 
