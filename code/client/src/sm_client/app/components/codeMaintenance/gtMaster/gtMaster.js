@@ -1,4 +1,4 @@
-// LINT_TAG 12E89B73F11B86D8092A80C93BEC4A4A42C98F94E52B82DC2FAC8C838790B3C8
+// LINT_TAG 28F6A23C6826AB2C6D6E1A2F9A7E2B0DBD753290372FF86D6D17F6545602CDA5
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,7 +9,7 @@ import gtMasterService from './gtMaster.svc';
 import gtMasterDomain from './gtMaster.domain';
 import gtMasterGridView from './gtMasterGridview/gtMasterGridview';
 import gtMasterIdentification from './gtMasterIdentification/gtMasterIdentification';
-import gtMasterQuery from './gtMasterQuery/gtMasterQuery';
+//import gtMasterQuery from './gtMasterQuery/gtMasterQuery';
 import gtMasterCalibration from './gtMasterCalibration/gtMasterCalibration';
 import gtMasterToolStatus from './gtMasterToolStatus/gtMasterToolStatus';
 import gtmasterRevisionHistory from './gtMasterRevisionHistory/gtMasterRevisionHistory';
@@ -28,7 +28,6 @@ let gtMaster = angular.module('app.gtmaster', [
     'ui.bootstrap',
     gtMasterGridView.name,
     gtMasterIdentification.name,
-    gtMasterQuery.name,
     gtMasterToolStatus.name,
     gtMasterCalibration.name,
     gtMasterPropertyRecord.name,
@@ -37,14 +36,12 @@ let gtMaster = angular.module('app.gtmaster', [
     gtMasterPreventiveMaintenance.name,
     gtmasterRevisionHistory.name,
     gtMasterToolUsage.name
-
-    
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
         $stateProvider
             .state('app.gtmaster', {
-                abstract: false,
+                abstract: true,
                 url: '/gtmaster',
                 params: {
                     accessType: null,

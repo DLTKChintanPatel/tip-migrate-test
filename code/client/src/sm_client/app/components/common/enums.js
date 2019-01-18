@@ -1,4 +1,4 @@
-// LINT_TAG 924A11B49D5AF0222FB01232E5ABE352EB22CEB8B86DA780C3EFEC3AFE2C5773
+// LINT_TAG 7ACAA380F579F2C683D6EF14581983E4088C2435097CE35456C9C546DE5F219A
 'use strict';
 
 class Enums {
@@ -124,6 +124,10 @@ class Enums {
         this.SFE_INTCUSTDATA_GRID_CONTAINER = 'sfeinternalcustomergrid';
         this.SFE_TRANSACTIONS_GENERIC_NAME = 'sfetransactions';
         this.SFE_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer';
+
+        // GT grids
+        this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
+        this.GT_MASTER_LIST_GENERIC_NAME = 'gtMasterList';
 
         // MRU
         this.MRUWORKORDER = "workorder";
