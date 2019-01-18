@@ -1,4 +1,4 @@
-// LINT_TAG 64E7D73B868BE82DDABACB6B8FADC620F684651220B6770384A2721D847A3679
+// LINT_TAG F2A5CE88E6C8EA38444CB63021BA396DA7099D52F252B5A52F1AA9A812224066
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -90,7 +90,7 @@ class RiMaintenanceController extends ComponentController {
     }
 
     checkNavigationValidity() {
-        let tabs = ["rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode"];
+        let tabs = ["rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode", "rimaintenancetraceablecodes"];
         for(let tab of tabs) {
             if(super.getGoingToState().includes(tab)) {
                 return true;
@@ -115,7 +115,7 @@ class RiMaintenanceController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!this.checkNavigationValidity()) {
+                if (!this.checkNavigationValidity() || this.domain.subrecordIsEdited) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
@@ -170,6 +170,11 @@ class RiMaintenanceController extends ComponentController {
     doCreateRecord() {
         this.$state.go('app.rimaintenance.rimaintenanceidentification', { createNewRecord: true, createInspOrigin: this.createInspOrigin });
     }
+
+    
+    fillArray(src, dest) {
+        dest.splice(0, dest.length, ...src);
+    }
     
     saveRITransactList(serialOnly = false) {
         return new Promise((resolve, reject) => {
@@ -187,7 +192,7 @@ class RiMaintenanceController extends ComponentController {
                       resolve(res);
                     }).catch(err => reject(err));
               } else {
-                  this.domain.modifiedRiIdentRec.transactList = data.transactList;
+                  this.fillArray(data.transactList, this.domain.modifiedRiIdentRec.transactList);
                   resolve(data);
               }
           });
