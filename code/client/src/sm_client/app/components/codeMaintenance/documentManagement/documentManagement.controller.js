@@ -2063,7 +2063,7 @@ class documentManagementController extends ComponentController {
         return customElementDataDTO;
     }
 
-    findDmTypeCodes (){
+    findDmTypeCodes () {
         this.departmentListGridData = [];
         let params ={
             businessUnit: this.userData.businessUnit,
@@ -2158,8 +2158,6 @@ class documentManagementController extends ComponentController {
         let selectedRows = dataGrid.getSelectedRowsData();
         this.domain.dmTypeInDM = selectedRows[0];
         angular.element( '#DmRevisionSelect' ).modal( 'show' );
-        // this.Scope.$broadcast('OPEN_RECORD_REVISION');
-        //  this.Scope.$broadcast('OPEN_RECORD_REVISION');
     }
 
     revisionOk() {
