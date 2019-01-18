@@ -1,4 +1,4 @@
-// LINT_TAG F25AAA2AD1F74D38E36FBB2FE8750398DD58DE8C108280D2DA5ACE074EDC240D
+// LINT_TAG F5EC9AE6B9A5061E5C9D7DCB6B726A0651FFB423BA9A0FDF9165C03B2A3CC582
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5434,10 +5434,12 @@ class DataService {
     listGTMaster(params) {
         return this.doPut("gt/getGtMaster", params);
     }
+    queryGtMaster(params) {
+        return this.doPut("gt/queryGtMaster", params);
+    }
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
     }
-
     getgtMasterToolUsage(params) {
         return this.doPut("gt/getGtMasterUsage", params);
     }
