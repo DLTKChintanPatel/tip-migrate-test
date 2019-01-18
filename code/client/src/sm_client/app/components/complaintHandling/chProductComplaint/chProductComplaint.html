@@ -31,6 +31,7 @@
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromChUIConfig" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isChNonTraceable || !vm.canEditThisStatus">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
+                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.viewLetterList()">{{vm.vari[0].VIEW_LETTER_LIST}}</button>
                     </div>
                 </div>
             </div>
@@ -271,6 +272,27 @@
     </div>
 </div>
 
+<!--CH Letter List-->
+<div class="modal" id="letterList" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].CH_LETTER_LIST}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.letterListGridContainer" gridconfig="vm.letterListGridConfig" results="vm.letterListGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CLOSE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipcorrectiveactionfindform lang='vm.vari[0]' pagescope='vm'></tipcorrectiveactionfindform>
 
 <!-- Part Number Find Form -->
@@ -285,3 +307,4 @@
 
 <tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
 <tipalternatepartfindform lang="vm.vari[0]" pagescope="vm"></tipalternatepartfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>

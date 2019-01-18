@@ -1,4 +1,4 @@
-// LINT_TAG 313789B3317ED99D4AB79B241F685F790C4E70DCBF91BDED67E0C3E386A2F8E8
+// LINT_TAG 49FB846852CFFBF9B8CECB64957F9184981BEE822B273C2696F1363589D102B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2146,6 +2146,30 @@ class DataService {
         return this.doPut('ch/processToNextChState', params);
     }
 
+    loadComplaintCodeBasedOnChTypeForCh(params) {
+        return this.doPut('ch/getComplaintCodeBasedOnChTypeForCh', params);
+    }
+
+    loadProductGroupBasedOnChTypeForCh(params) {
+        return this.doPut('ch/loadProductGroupBasedOnChTypeForCh', params);
+    }
+
+    loadProductSubGroupBasedOnChTypeForCh(params) {
+        return this.doPut('ch/loadProductSubGroupBasedOnChTypeForCh', params);
+    }
+
+    getEnvironmentCodeList(params) {
+        return this.doPut('ch/getEnvironmentCodeList', params);
+    } 
+
+    getChLetterList(params) {
+        return this.doPut('ch/letterList', params);
+    } 
+
+    getApprovalDataCh(params) {
+        return this.doPut('ch/getLoginidListForApprovalGroup', params);
+    }
+
     // saveCaCoForNc(params) {
     //     return this.doPut('nc/saveCaCoForNc', params);
     // }
@@ -3294,6 +3318,10 @@ class DataService {
 
     getCustomerData(params) {
         return this.doPut('customer/getCustomer', params);
+    }
+
+    getCustomerDefaultSite(params) {
+        return this.doPut('customer/getCustomerDefaultSite', params);
     }
 
     assignSerialNumbersToWO(params) {
