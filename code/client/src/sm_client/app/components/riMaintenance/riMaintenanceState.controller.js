@@ -1,4 +1,4 @@
-// LINT_TAG 4363F21343EF380E60B600B5EF337429BFA3AA32CED9F53D7B83B4989E121D7A
+// LINT_TAG 3BFA60955205A35744F354C42A70F5D88DB1B038DBCC4CCC819D9A60A4DB55F3
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller'
@@ -54,7 +54,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     }
 
     prevRecord() {
-        if (this.domain.recordIsEdited){ this.openSaveCancelWarningModal(); return;}
+        if (this.domain.recordIsEdited || this.domain.subrecordIsEdited){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1 && this.domain.currentRIIndex > 0) {
             this.domain.currentRIIndex--;
@@ -63,7 +63,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     }
 
     nextRecord() {
-        if (this.domain.recordIsEdited){ this.openSaveCancelWarningModal(); return;}
+        if (this.domain.recordIsEdited || this.domain.subrecordIsEdited){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1 && this.domain.currentRIIndex < this.domain.currentRiMaintenanceGridResults.length - 1) {
             this.domain.currentRIIndex++;
@@ -72,7 +72,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     }
 
     firstRecord() {
-        if (this.domain.recordIsEdited){ this.openSaveCancelWarningModal(); return;}
+        if (this.domain.recordIsEdited || this.domain.subrecordIsEdited){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1) {
             this.domain.currentRIIndex = 0;
@@ -81,7 +81,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     }
 
     lastRecord() {
-        if (this.domain.recordIsEdited){ this.openSaveCancelWarningModal(); return;}
+        if (this.domain.recordIsEdited || this.domain.subrecordIsEdited){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1) {
             this.domain.currentRIIndex = this.domain.currentRiMaintenanceGridResults.length - 1;

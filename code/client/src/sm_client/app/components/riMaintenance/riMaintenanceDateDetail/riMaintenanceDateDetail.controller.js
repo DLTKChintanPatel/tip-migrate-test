@@ -1,4 +1,4 @@
-// LINT_TAG FE7D7A2EE5253707166305619B9CDD128AEA3745520BD70F72EA3C4C7C107DAB
+// LINT_TAG F102946586C51C1CA0ABC478A64C3019E9508429D6C86400E9784E2D1B11EA9D
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -57,6 +57,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         this.currentSelectedDateDetail = null;
         this.currentDateDetailIndex = 0;
         this.editedDateDetail = null;
+        this.domain.subrecordIsEdited = false;
         this.origDateDetail = null;
         this.isFromRiUIConfig = false;
         if (this.$state.current.name.includes('uiconfiguration')) {
@@ -131,6 +132,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         this.currentSelectedDateDetail = null;
         this.currentDateDetailIndex = 0;
         this.editedDateDetail = null;
+        this.domain.subrecordIsEdited = false;
         this.origDateDetail = null;
         this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI);
         if(!this.domain.modifiedRiIdentRec.deliveryDateDetail) {
@@ -352,6 +354,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 e.cancel = true;
             } else if(!this.editedDateDetail) {
                 this.editedDateDetail = e.key;
+                this.domain.subrecordIsEdited = true;
                 this.origDateDetail = angular.copy(e.key);
                 this.setDateDetail(this.editedDateDetail);
                 this.currentDateDetailIndex = e.component.getRowIndexByKey(e.key);
@@ -446,6 +449,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             this.createMapSource();
             this.setDateDetail(dateDetail);
             this.editedDateDetail = dateDetail;
+            this.domain.subrecordIsEdited = true;
         }
     }
 
@@ -455,13 +459,15 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     
     deleteDateDetail() {
         if(this.canDeleteDateDetail()) {
-            this.messageDialogBoxService.show(vm.vari[0].DELETER_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         srReceiverRecord: this.currentSelectedDateDetail,
                         isNew: false,
                         businessUnit: this.userData.businessUnit
                     }
+                    params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDate(params.srReceiverRecord.scheduleDate) : null;
+                    params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDate(params.srReceiverRecord.dateOrgPromised) : null;
                     params.srReceiverRecord.rstatus = 'I'
                     this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
                         if (data.message) {
@@ -472,18 +478,17 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                                     this.riMaintenanceDateDetailListData.splice(i, 1);
                                 }
                             }
-                            if (this.currentDateDetailGridResults[this.currentDateDetailIndex]) {
-                                this.currentDateDetailGridResults.splice(this.currentDateDetailIndex, 1);
-                            }
-                            if (this.currentDateDetailIndex > 0) {
-                                this.currentDateDetailIndex--;
-                            }
-                            this.createMapSource();
-                            if (this.currentDateDetailGridResults[this.currentDateDetailIndex]) {
-                                this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
-                            } else {
-                                this.currentSelectedDateDetail = null;
-                            }
+                            setTimeout(() => {
+                                if (this.currentDateDetailIndex > 0) {
+                                    this.currentDateDetailIndex--;
+                                }
+                                this.createMapSource();
+                                if (this.currentDateDetailGridResults[this.currentDateDetailIndex]) {
+                                    this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
+                                } else {
+                                    this.currentSelectedDateDetail = null;
+                                }
+                            }, 0);
                         }
                     });
                 }
@@ -504,7 +509,6 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             }
             params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDate(params.srReceiverRecord.scheduleDate) : null;
             params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDate(params.srReceiverRecord.dateOrgPromised) : null;
-            console.log(`XXX params: ${JSON.stringify(params)}`);
             this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
                 if(data.message) {
                     this.handleSaveError(data.message);
@@ -520,15 +524,13 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                             this.riMaintenanceDateDetailListData.splice(i, 1, data.srReceiverRecord);
                         }
                     }
-                    if(this.currentDateDetailGridResults[this.currentDateDetailIndex]) {
-                        this.currentDateDetailGridResults.splice(this.currentDateDetailIndex, 1, data.srReceiverRecord);
+                    setTimeout(() => {
                         this.createMapSource();
                         this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
-                    } else {
-                        this.createMapSource();
-                    }
-                    this.editedDateDetail = null;
-                    this.origDateDetail = null;
+                        this.editedDateDetail = null;
+                        this.domain.subrecordIsEdited = false;
+                        this.origDateDetail = null;
+                    }, 0);
                 }
             });
         }
@@ -560,29 +562,26 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     
     cancelDateDetailChanges() {
         if(this.canCancelDateDetail()) {
-            let index = getGridInstance(this.riMaintenanceDateDetailListGridContainer).getRowIndexByKey(this.editedDateDetail);
             if(this.origDateDetail) {
                 for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
                     if (this.riMaintenanceDateDetailListData[i].srReceiverId == this.origDateDetail.srReceiverId) {
                         this.riMaintenanceDateDetailListData.splice(i, 1, this.origDateDetail);
                     }
                 }
-                this.currentDateDetailGridResults.splice(this.index, 1, this.origDateDetail);
-                setTimeout(() => {
-                    this.currentDateDetailIndex = index;
-                    this.setDateDetail(this.currentDateDetailGridResults[index]);
-                }, 0);
             } else {
                for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
                     if (!this.riMaintenanceDateDetailListData[i].srReceiverId) {
                         this.riMaintenanceDateDetailListData.splice(i, 1);
                     }
                 }
-                this.currentDateDetailGridResults.splice(this.index, 1);
             }
-            this.editedDateDetail = null;
-            this.origDateDetail = null;
-            this.createMapSource();
+            setTimeout(() => {
+                this.createMapSource();
+                this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
+                this.editedDateDetail = null;
+                this.domain.subrecordIsEdited = false;
+                this.origDateDetail = null;
+            }, 0);
         }
     }
 
@@ -727,35 +726,35 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         })
     }
 
-    cleanup(eventType, event) {
-        $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
-        switch (eventType) {
-            case "stateChange":
-                $log.info("goingtostate=", super.getGoingToState());
-                if (this.editedTraceableCode) {
-                    this.removeOrAddListeners(false);
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.openSaveCancelWarningModal();
-                } else {
-                    super.cleanup(eventType, event);
-                }
-                doLogout = false;
-                break;
-            case "tip:download":
-                super.cleanup(eventType, event);
-                doLogout = false;
-                break;
-            case "unloadHandler":
-                super.cleanup(eventType, event);
-            case "tip:logout":
-                super.cleanup(eventType, event);
-                $log.info("unloadHandler");
-                doLogout = false;
-                break;
-        }
-    }
+    // cleanup(eventType, event) {
+    //     $log.info("cleanup eventType =" + eventType);
+    //     var doLogout = true;
+    //     switch (eventType) {
+    //         case "stateChange":
+    //             $log.info("goingtostate=", super.getGoingToState());
+    //             if (this.editedDateDetail) {
+    //                 this.removeOrAddListeners(false);
+    //                 event.preventDefault();
+    //                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+    //                 this.openSaveCancelWarningModal();
+    //             } else {
+    //                 super.cleanup(eventType, event);
+    //             }
+    //             doLogout = false;
+    //             break;
+    //         case "tip:download":
+    //             super.cleanup(eventType, event);
+    //             doLogout = false;
+    //             break;
+    //         case "unloadHandler":
+    //             super.cleanup(eventType, event);
+    //         case "tip:logout":
+    //             super.cleanup(eventType, event);
+    //             $log.info("unloadHandler");
+    //             doLogout = false;
+    //             break;
+    //     }
+    // }
 }
 
 export default ReceivingInspectionDateDetailController;
