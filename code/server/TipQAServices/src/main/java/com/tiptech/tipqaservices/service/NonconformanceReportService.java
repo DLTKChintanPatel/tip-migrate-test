@@ -97,14 +97,6 @@ public class NonconformanceReportService {
         return response;
     }
     
-//    public ReportResponseDTO generateNcLabel(NcBaseDTO request) throws JRException, IOException, Exception {
-//        ReportResponseDTO response = new ReportResponseDTO();
-//        String webAppContextPath = context.getRealPath("");
-//        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessLabel3by5.jasper";
-//        response = this.fillJasperReport(compiledReportFilePath, request);
-//        return response;
-//    }
-    
     public ReportResponseDTO fillJasperReport(String compiledReportFilePath, NcBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
         String webAppContextPath = context.getRealPath("");
@@ -771,7 +763,11 @@ public class NonconformanceReportService {
         NCLabel ncLabel = new NCLabel();
         ncLabel.setNcNumber(ncRecord.getNcnumber());
         ncLabel.setAuthor(ncRecord.getNcInspector());
-        ncLabel.setDate(ncRecord.getNcDateCreat().toString());
+
+        DateFormat df = new SimpleDateFormat("dd-MMM-yyyy");
+        String dateCreate = df.format(ncRecord.getNcDateCreat());
+        ncLabel.setDate(dateCreate);
+
         ncLabel.setNcQty(ncRecord.getNcQtyNc().toString());
         ncLabel.setWoNumber(ncRecord.getWorkOrder());
         ncLabel.setPartNumber(ncRecord.getNcPn());
@@ -786,7 +782,7 @@ public class NonconformanceReportService {
         parameters.put("labelData", ncLabelDataSource);
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_" + "NC Label.pdf");

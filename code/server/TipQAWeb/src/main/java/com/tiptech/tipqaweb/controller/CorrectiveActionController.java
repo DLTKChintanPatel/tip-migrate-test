@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CACategorySaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CAHumanFactoryCategorySaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListResponseDTO;
@@ -18,6 +19,8 @@ import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaHumanFactoryCategoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaHumanFactoryCategoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
@@ -1115,6 +1118,39 @@ public class CorrectiveActionController {
         try {
             if (req != null && req.validate()) {
                 response = correctiveActionService.saveUpdateCaCategoryData(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/getCaHumanFactoryCategoryListByQuery", method = RequestMethod.PUT)
+    public @ResponseBody
+    CaHumanFactoryCategoryListResponseDTO getCaCategoryList(@RequestBody CaHumanFactoryCategoryListRequestDTO req) {
+        CaHumanFactoryCategoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCaHumanFactoryCategories(req);
+            }
+        } catch (Exception e) {
+            response = new CaHumanFactoryCategoryListResponseDTO();
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/updateCaHumanFactoryCategory", method = RequestMethod.PUT)
+    public ResultDTO updateDMCategory(@RequestBody CAHumanFactoryCategorySaveUpdateRequestDTO req) {
+        ResultDTO response = new ResultDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.saveUpdateCaHumanFactoryCategoryData(req);
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);

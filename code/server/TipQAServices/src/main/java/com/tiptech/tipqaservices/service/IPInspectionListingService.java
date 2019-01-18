@@ -1,4 +1,4 @@
-// LINT_TAG 17324B426C132EE3C1E6B21F372569BB866CC9B5BB2CDF5B423A476C8BF7E37
+// LINT_TAG DF555A4D79F2B30C2A6D3A7B47290444CF93417614D13E3D04DA1ED3BACADD30
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -266,16 +266,16 @@ public class IPInspectionListingService {
         String cond = projectAccess.createProjectSQL("IP_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
         
-        //List<IPInspectRecord> tlist = inspectionDAO.queryIpList(buList, qOptions);
+        List<IPInspectRecord> tlist = inspectionDAO.queryIpList(buList, qOptions);
         
-//        List<IPInspectRecord> reslist = new ArrayList<>();
-//        for(IPInspectRecord rec : tlist) {
-//            if(!exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
-//                reslist.add(rec);
-//            }
-//        }
-//        
-//        response.setRecords(reslist);
+        List<IPInspectRecord> reslist = new ArrayList<>();
+        for(IPInspectRecord rec : tlist) {
+            if(!exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
+                reslist.add(rec);
+            }
+        }
+        
+        response.setRecords(reslist);
         
         return response;
     }
