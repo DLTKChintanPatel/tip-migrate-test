@@ -1,4 +1,4 @@
-// LINT_TAG 2BA65785F650EA9C2A1B28197991289D1C07082BB100C501119BEDC5369CEA3E
+// LINT_TAG 40A6BBB53B0ACF47358710F21F9D285493426E6068B8B41CDD6FCCFCB325B8D5
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -88,7 +88,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
 
     activate() {
         this.initializeUILayout();
-        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isTraceableCodesTabEdited == false) {
+        if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
             this.initializeRiTraceableCodesFields();
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 3BFA60955205A35744F354C42A70F5D88DB1B038DBCC4CCC819D9A60A4DB55F3
+// LINT_TAG 2D54D75BA8AE4BFE9382D6D162E7BAB340E47BDE5739E7432AD62D18C6B49A9C
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller'
@@ -132,6 +132,10 @@ class RiMaintenanceStateController extends RiMaintenanceController {
         let Promises = [];
         if (this.domain.isIdentificationTabEdited || this.domain.isDateDetailTabEdited || this.domain.isTraceableCodesTabEdited) {
             let params = angular.copy(this.domain.modifiedRiIdentRec);
+            for(let deliveryDateDetail of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
+                deliveryDateDetail.scheduleDate = deliveryDateDetail.scheduleDate ? this.dateToFrmtDate(deliveryDateDetail.scheduleDate) : null;
+                deliveryDateDetail.dateOrgPromised = deliveryDateDetail.dateOrgPromised ? this.dateToFrmtDate(deliveryDateDetail.dateOrgPromised) : null;
+            }
             if(!params.riRecord.riComment) {
                 this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     setTimeout(() => { $("riComment").focus(); }, 100);

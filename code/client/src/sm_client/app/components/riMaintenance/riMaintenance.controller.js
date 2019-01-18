@@ -1,4 +1,4 @@
-// LINT_TAG 282D2E99F147D118172B293B9E1A8CF3A69AE0CC6A80CC5124BB4BCFEC51E2BB
+// LINT_TAG B49F3C0C850FC0A40A21967D14904EC910CC675535091E8158F51FEC80B95DED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -310,12 +310,12 @@ class RiMaintenanceController extends ComponentController {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessRiIdent').modal('show');
             } else {
-                data.riRecord.dateRec = new Date(data.riRecord.dateRec);
-                data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
-                data.riRecord.dateCompleted = new Date(data.riRecord.dateCompleted);
-                data.riRecord.dueDate = new Date(data.riRecord.dueDate);
-                data.riRecord.srcDateInserted = new Date(data.riRecord.srcDateInserted);
-                data.riRecord.dateSourceInspDue = new Date(data.riRecord.dateSourceInspDue);
+                data.riRecord.dateRec = data.riRecord.dateRec ? new Date(data.riRecord.dateRec) : null;
+                data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
+                data.riRecord.dateCompleted = data.riRecord.dateCompleted ? new Date(data.riRecord.dateCompleted) : null;
+                data.riRecord.dueDate = data.riRecord.dueDate ? new Date(data.riRecord.dueDate) : null;
+                data.riRecord.srcDateInserted = data.riRecord.srcDateInserted ? new Date(data.riRecord.srcDateInserted) : null;
+                data.riRecord.dateSourceInspDue = data.riRecord.dateSourceInspDue ? new Date(data.riRecord.dateSourceInspDue) : null;
 
                 data.trace = {
                     serialFromHost: false,
