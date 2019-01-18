@@ -1,4 +1,4 @@
-// LINT_TAG AD258265EF7588370A3AE597F244AE5581A2683075A3B18C05D5DDDD670BE417
+// LINT_TAG 7F9023F93C6E03FAFE027A7A9C25AD2EC96931C177049814A583644BF4D50D4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -20,6 +21,8 @@ import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCcaListDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
+import com.tiptech.tipqaservices.dto.ChLetterListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChLetterListResp;
 import com.tiptech.tipqaservices.dto.ChListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
@@ -28,6 +31,7 @@ import com.tiptech.tipqaservices.dto.ChSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
@@ -301,6 +305,38 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/getComplaintCodeBasedOnChTypeForCh", method = RequestMethod.PUT)
+    public @ResponseBody
+    ComplaintCodeListResponseDTO getComplaintCodeBasedOnChTypeForCh(@RequestBody ComplaintCodeForChTypeRequestDTO req) {
+        ComplaintCodeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.getComplaintCodeBasedOnChType(req);
+            }
+        } catch (Exception e) {
+            response = new ComplaintCodeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/letterList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChLetterListResp getComplaintCodeBasedOnChTypeForCh(@RequestBody ChLetterListRequestDTO req) {
+        ChLetterListResp response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.getChLetterList(req);
+            }
+        } catch (Exception e) {
+            response = new ChLetterListResp();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

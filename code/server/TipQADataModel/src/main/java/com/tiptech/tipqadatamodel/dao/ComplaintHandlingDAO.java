@@ -1,4 +1,4 @@
-// LINT_TAG ECE7C792DCB9849E2EE473FA64C37AEC453A023B9C44DC49435DFB599AA9D47C
+// LINT_TAG EEE48AB3923F8E47D740A9A6F07ECE5E533176A577556CB2360F791C42FFD168
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -44,6 +45,7 @@ import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
@@ -1125,6 +1127,46 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
             response.add(dto);
         }
+        return response;
+    }
+    
+    public List<ChLetterListResponseDTO> getChLetterList(long chsn, String status, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT CH.CH_LETTER, CH.LINE_QTY, CH.COMPLAINT_CODE, CC.COMPLAINT_DESC \n");
+        sql.append(" FROM \n");
+        switch(status) {
+            case "NEW":
+                sql.append(" CH_COMPLAINT CH \n");
+                break;
+            case "WE": 
+            case "WCL":
+                sql.append(" CH_EVALUATION CH \n");
+                break;
+            default:
+                sql.append(" CH_COMPLAINT CH \n");
+        }   
+        sql.append("    LEFT JOIN G_COMPLAINT_CODE CC \n");
+        sql.append("    ON CC.COMPLAINT_CODE  = CH.COMPLAINT_CODE \n");
+        sql.append("    AND CC.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append("    WHERE CH.CHSN         = :chsn \n");
+        sql.append("    AND CH.BUSINESS_UNIT  = :businessUnit \n");
+        sql.append("    ORDER BY CH.CH_LETTER ASC \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("chsn", chsn);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> queryList = query.list();
+
+        List<ChLetterListResponseDTO> response = new ArrayList<>();
+        for (Object[] element : queryList) {
+            ChLetterListResponseDTO record = new ChLetterListResponseDTO(element);
+            response.add(record);
+        }
+
         return response;
     }
 }

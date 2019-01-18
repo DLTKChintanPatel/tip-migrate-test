@@ -64,7 +64,7 @@ public class CaCategoryDAO {
         if(!isNullorEmpty(req.getCaCategoryDesc())){
             cr.add(Restrictions.eq("caCategoryDesc", req.getCaCategoryDesc()));
         }
-        if("I".equals(req.getrStatus())){
+        if("I".equals(req.getRStatus())){
             cr.add(Restrictions.eq("RStatus", "I"));
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));
@@ -107,22 +107,6 @@ public class CaCategoryDAO {
             throw e;
         }
         return isSuccess;
-    }
-    
-    public Boolean deleteCaCategoryRecord(String caCategory, String businessUnit) {
-        StringBuilder sb = new StringBuilder(2048);
-        sb.append("DELETE \n");
-        sb.append("FROM CA_CATEGORY CA_CATEGORY \n");
-        sb.append("WHERE CA_CATEGORY.CA_CATEGORY = :caCategory \n");
-        sb.append("AND CA_CATEGORY.BUSINESS_UNIT = :businessUnit \n");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString());
-
-        query.setParameter("caCategory", caCategory);
-        query.setParameter("businessUnit", businessUnit);
-        query.executeUpdate();
-        return true;
     }
     
 }

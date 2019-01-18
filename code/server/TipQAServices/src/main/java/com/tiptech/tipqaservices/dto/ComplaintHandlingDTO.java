@@ -1,4 +1,4 @@
-// LINT_TAG 8201E493984F5AD987F42E71CD70C0FCEB65F563CDC04D52CDE685C3F17403B
+// LINT_TAG 3E51CEE1B806C6CF25831368927DFA691AD15BBFDA62F55C6BF5D4607BBCC504
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.ChEvaluation;
+import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
@@ -45,6 +46,7 @@ public class ComplaintHandlingDTO extends BaseDTO {
     private List<ChProductSubgroup> productSubGroups;
     private List<ChEnvironment> environmentCodes;
     private List<ChCostWorkType> chCostWorkType;    
+    private List<ChEventLocation> eventLocations;
     private List<GFracasIdentifier> gFracasIdentifierList;
     private boolean validateOnly;
     private boolean userAcceptedAllWarnings;
@@ -226,6 +228,14 @@ public class ComplaintHandlingDTO extends BaseDTO {
 
     public void setSerialized(boolean serialized) {
         this.serialized = serialized;
+    }
+
+    public List<ChEventLocation> getEventLocations() {
+        return eventLocations;
+    }
+
+    public void setEventLocations(List<ChEventLocation> eventLocations) {
+        this.eventLocations = eventLocations;
     }
 
 }

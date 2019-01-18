@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 
 /**
@@ -13,6 +14,7 @@ public class CaCategory  extends DomainBase {
      private long caCategoryPk;
      private String caCategory;
      private String caCategoryDesc;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
 
