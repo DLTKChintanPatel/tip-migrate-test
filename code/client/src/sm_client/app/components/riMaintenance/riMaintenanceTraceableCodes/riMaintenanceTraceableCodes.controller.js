@@ -1,4 +1,4 @@
-// LINT_TAG CA02CEF720632D795EB3D6B785548549E8F69236415EA966D0F2739DC7F780EA
+// LINT_TAG FBCB701E005E26E2A0EF38FA29D0A8EB4BFA1C4A06569672B1CFAF195B7FCF1B
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -11,6 +11,7 @@ import {
     activatePivotGrid,
     updatePivotGridConfig
 } from '../../grid/grid.controller'
+import { openRiMaintenanceSerialNumberModal } from '../riMaintenanceSerialNumber/riMaintenanceSerialNumber.controller';
 
 class ReceivingInspectionTraceableCodesController extends RiMaintenanceController {
     constructor(riMaintenanceTraceableCodesService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $location, $timeout, riMaintenanceService, messageDialogBoxService, riParametersDomain, $compile) {
@@ -93,12 +94,13 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
     initializeRiTraceableCodesFields() {
         this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI);
         this.riMaintenanceTraceableCodesListData = this.domain.modifiedRiIdentRec.transactList;
+        this.createMapStore();
         this.updateTraceFromHost();
         this.initializeUILayout();
     }
 
     initializeUILayout() {
-        this.riMaintenanceTraceableCodeListGridConfig = this.riMaintenanceTraceableCodesSetGridConfig();
+        this.riMaintenanceTraceableCodesListGridConfig = this.riMaintenanceTraceableCodesSetGridConfig();
         if(getGridInstance(this.riMaintenanceTraceableCodesListGridContainer)) {
             getGridInstance(this.riMaintenanceTraceableCodesListGridContainer).refresh();
         }
@@ -139,9 +141,9 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
-                    this.riMaintenanceTraceableCodesListData = e.component.getSelectedRowsData(0)[0];
-                    if (this.riMaintenanceTraceableCodesListData) {
-                        this.currentSelectedTraceableCode = this.riMaintenanceTraceableCodesListData;
+                    this.riMaintenanceTraceableCodesListEntry = e.component.getSelectedRowsData(0)[0];
+                    if (this.riMaintenanceTraceableCodesListEntry) {
+                        this.currentSelectedTraceableCode = this.riMaintenanceTraceableCodesListEntry;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -179,7 +181,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
                             container.append(`${options.data.manufacturer} `);
                         }
                         if ((!this.editedTraceableCode || options.data == this.editedTraceableCode) && options.data.businessUnit == this.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openManufacturerFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openManufacturerFindForm(${options.rowIndex})"></i>`)(this.scope));
                         }
                     };
                 }
@@ -213,9 +215,9 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
     updateTraceFromHost() {
         let datagrid = getGridInstance(this.riMaintenanceTraceableCodesListGridContainer);
         if(datagrid) {
-            datagrid.columnOption('dateCode', 'allowEditing', !this.domain.modifiedRiIdentRec.trace.dateFromHost);
-            datagrid.columnOption('lotCode', 'allowEditing', !this.domain.modifiedRiIdentRec.trace.lotFromHost);
-            datagrid.columnOption('heatCode', 'allowEditing', !this.domain.modifiedRiIdentRec.trace.heatFromHost)
+            datagrid.columnOption('dateCode', 'allowEditing', !this.domain.riIdentRec.trace.dateFromHost);
+            datagrid.columnOption('lotCode', 'allowEditing', !this.domain.riIdentRec.trace.lotFromHost);
+            datagrid.columnOption('heatCode', 'allowEditing', !this.domain.riIdentRec.trace.heatFromHost)
         }
     }
 
@@ -281,7 +283,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
     
     deleteTraceableCode() {
         if(this.canDeleteTraceableCode()) {
-            this.messageDialogBoxService.show(vm.vari[0].DELETER_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         riTransactRecord: this.currentSelectedTraceableCode,
@@ -414,36 +416,72 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
         return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
     }
 
-    setEditedSerializedReceipt() {
-        this.valueChanged();
-    }
-
-    setEditedTraceFromHost() {
-        this.updateTraceFromHost();
-        this.valueChanged();
-    }
-
-    setLotControlled() {
-        this.valueChanged();
-    }
-
     defaultAll() {
-        for(let row of this.riMaintenanceTraceableCodesListData) {
-            if(!this.domain.modifiedRiIdentRec.trace.dateFromHost) {
-                row.dateCode = this.domain.modifiedRiIdentRec.trace.defaultDateCode;
+        if(!this.editedTraceableCode) {
+            this.transactList = angular.copy(this.riMaintenanceTraceableCodesListData);
+            for (let row of this.transactList) {
+                if (!this.domain.modifiedRiIdentRec.trace.dateFromHost) {
+                    row.dateCode = this.domain.modifiedRiIdentRec.trace.defaultDateCode;
+                }
+                if (!this.domain.modifiedRiIdentRec.trace.lotFromHost) {
+                    row.lotCode = this.domain.modifiedRiIdentRec.trace.defaultLotCode;
+                }
+                if (!this.domain.modifiedRiIdentRec.trace.heatFromHost) {
+                    row.heatCode = this.domain.modifiedRiIdentRec.trace.defaultHeatCode;
+                }
             }
-            if(!this.domain.modifiedRiIdentRec.trace.lotFromHost) {
-                row.dateCode = this.domain.modifiedRiIdentRec.trace.defaultLotCode;
-            }
-            if(!this.domain.modifiedRiIdentRec.trace.heatFromHost) {
-                row.dateCode = this.domain.modifiedRiIdentRec.trace.defaultHeatCode;
-            }
+            this.saveRITransactList().then(res => {
+                if (res.yes) {
+                    this.reinspectRecord();
+                }
+                this.domain.modifiedRiIdentRec.transactList = res.transactList;
+                this.riMaintenanceTraceableCodesListData = this.domain.modifiedRiIdentRec.transactList;
+                this.createMapStore();
+                getGridInstance(this.riMaintenanceTraceableCodesListGridContainer).refresh();
+            });
         }
+    }
+
+    openRiMaintenanceSerialNumberModal() {
+        openRiMaintenanceSerialNumberModal();
     }
 
     valueChanged() {
         this.domain.isTraceableCodesTabEdited = true;
         super.valueChanged();
+    }
+
+    updateSerialList(data) {
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(true).then(res => {
+            if (res.yes) {
+                this.reinspectRecord();
+            }
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (res.transactList.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (res.transactList.length) ? 'T' : 'F';
+            this.valueChanged();
+            angular.element('#rimaintenanceserialnumber').modal('hide');
+            getGridInstance(this.riMaintenanceTraceableCodesListGridContainer).refresh();
+        }).catch(err => {
+            this.messageDialogBoxService.show('Error saving serial numbers!', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                angular.element('#rimaintenanceserialnumber').modal('hide');
+            });
+            // if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+            //     angular.element('#rimaintenanceserialnumber').modal('hide');
+            // } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+            //     this.reinspectRecord();
+            // }
+        });
+    }
+
+    reinspectRecord() {
+        this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
+        // this.criticalView.forEach(obj => {
+        //     if (obj.bindValue == 'reinspect') obj.isReadOnly = true;
+        // });
+        this.valueChanged();
+        // this.assignUILayoutDataSources(this.criticalView);
     }
 
     cleanup(eventType, event) {

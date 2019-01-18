@@ -1,4 +1,4 @@
-// LINT_TAG 8F85A1342F0C9BF1355070E4A57DAA2050F66E1950100B46E841B141ADAF6387
+// LINT_TAG 4363F21343EF380E60B600B5EF337429BFA3AA32CED9F53D7B83B4989E121D7A
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller'
@@ -130,7 +130,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
 
     saveChanges() {
         let Promises = [];
-        if (this.domain.isIdentificationTabEdited || this.domain.isDateDetailTabEdited) {
+        if (this.domain.isIdentificationTabEdited || this.domain.isDateDetailTabEdited || this.domain.isTraceableCodesTabEdited) {
             let params = angular.copy(this.domain.modifiedRiIdentRec);
             if(!params.riRecord.riComment) {
                 this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
