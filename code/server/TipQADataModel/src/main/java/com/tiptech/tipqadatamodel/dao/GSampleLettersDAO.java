@@ -1,4 +1,4 @@
-// LINT_TAG 38616D3355F58D4EDA2EC5E0514A9C50375A1725BFE91165ED97B22DC1048ED0
+// LINT_TAG 80A5FBCE5349A48D244CC061742F25EAF300AC51A5EAF274061FC0F6D2E6E9B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
 import com.tiptech.tipqadatamodel.domain.GSampleLettersExt;
 import java.util.List;
+import javax.persistence.NoResultException;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
@@ -79,8 +80,14 @@ public class GSampleLettersDAO extends BaseDAO{
                 builder.equal(root.get("businessUnit"), busUnit),
                 builder.equal(root.get("GSampleLettersPk"), GSampleLettersPk)
         );
-
-        GSampleLettersExt response = (GSampleLettersExt) session.createQuery(criteria).getResultList();
+        GSampleLettersExt response = null;
+        try{
+            response = session.createQuery(criteria).getSingleResult();
+        }
+        catch (NoResultException nre){
+            //returned no results  
+        }
+        
 
         return response;
     }
