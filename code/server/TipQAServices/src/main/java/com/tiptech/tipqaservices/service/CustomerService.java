@@ -1,3 +1,4 @@
+// LINT_TAG E6AB54CB0F8FF97202A947C9B1B70A0A2D97512A92050D6911481CF0D14B62BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +8,10 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqaservices.dto.CustomerRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomerResponseDTO;
+import com.tiptech.tipqaservices.dto.DefaultCustomerSiteResponseDTO;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -44,5 +47,17 @@ public class CustomerService {
        
        return response;
    }
+   
+    public DefaultCustomerSiteResponseDTO getDefaultCustomerSite(CustomerRequestDTO req) {
+        DefaultCustomerSiteResponseDTO response = new DefaultCustomerSiteResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+        GCustomer cust = customerDAO.getCustomerRecord( req.getCustomerNumber(), buList );
+        response.setCustomer( cust );
+        if(cust != null) {
+           GCustomerSites defaultSite = customerDAO.getDefaultCustomerSite(cust.getCustomerNumber(), buList);
+           response.setCustomerSite(defaultSite);
+        }
+        return response;
+    }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9B108BB6DC762FDB60CBBCA1B157B1EB804BC6984B9998AAEA030E3ADAE3478C
+// LINT_TAG 45482FF66C78BC5CF865F11950A15CC055FD75F56AE3363C1565A1B986842959
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3347,12 +3347,15 @@ public class ReceivingInspectionService {
             response.setMessage(tempMessage.trim());
             return response;
         }
-
+        
+        session.clear();
+        
         for(RiTransact rt : req.getTransactList()) {
             transactMinInfo(rt, riRecord);
-
             riTransactDAO.saveRiTransact(session, rt);
         }
+        
+        session.flush();
 
         List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), buList);
         response.setTransactList(tlist);
