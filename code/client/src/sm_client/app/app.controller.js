@@ -1,4 +1,4 @@
-// LINT_TAG 925D38412024F31798A60A02FAD9AC3E9B78982B64ED7A7F9F6CC00BFEE6E6CF
+// LINT_TAG F0DCAC4DF160C56253608ECBBF03996F162277FA201C60E0B1EC0D6CDD872E3F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2721,11 +2721,17 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
-                                    {
-                                        "isVisible": this.userCanViewPage('CAfrmCaEscalation160'),
+                                    {   
+                                        "isVisible": this.userCanViewPage('CAfrmCaDiscrepCatCodes168'),
                                         "name": lang.CATEGORY,
                                         "url": "app.cacategory.cacategoryquery",
-                                        "accessType": this.userData.menuAccessMap.CAfrmCaEscalation160 ? this.userData.menuAccessMap.CAfrmCaEscalation160.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168 ? this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaHumanFactorCategory168'),
+                                        "name": lang.HUMAN_FACTORY_CATEGORY,
+                                        "url": "app.cahumanfactorycategory.cahumanfactorycategoryquery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168 ? this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168.accessType : "N"
                                     },
                                 ]
                             },

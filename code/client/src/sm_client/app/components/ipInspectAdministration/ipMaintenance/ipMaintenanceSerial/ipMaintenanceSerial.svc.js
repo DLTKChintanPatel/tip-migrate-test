@@ -1,4 +1,4 @@
-// LINT_TAG BF0441CB26AFAA6DF1724E325841649EF5BE4D5C7753BA04A528F282366EE269
+// LINT_TAG C28AFA8943A1C69AFFCE111725C75E09B56BF4346364F967340CA86F04FC488F
 'use strict';
 import $log from 'hlog';
 
@@ -12,12 +12,12 @@ class ipMaintenanceSerialService {
         return [
             {
                 "alignment": "center",
-                "dataField": '',
+                "dataField": 'serialNum',
                 "caption":   lang.SERIAL_NUMBER
             },
             {
                 "alignment": "center",
-                "dataField": '',
+                "dataField": 'mrpStatus',
                 "caption":   lang.DISPOSITION_STATUS
             },
         ];

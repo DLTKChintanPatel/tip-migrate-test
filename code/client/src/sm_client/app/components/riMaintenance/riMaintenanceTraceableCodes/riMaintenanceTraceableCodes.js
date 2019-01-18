@@ -1,4 +1,4 @@
-// LINT_TAG E2956F6033E4B13A00119F5D298627DF03300639DEF2511836A7B857A43FB028
+// LINT_TAG 8DD76D5E548955976BA1E01AABFC859275AB8895F5EE815B3B7DC0BDDB61CF29
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,11 +7,13 @@ import riMaintenanceTraceableCodesComponent from './riMaintenanceTraceableCodes.
 import riMaintenanceTraceableCodesService from './riMaintenanceTraceableCodes.svc';
 import manufacturerFindForm from '../../common/manufacturerFindForm/manufacturerFindForm';
 import tipqauicomponent from '../../common/tipqaui/tipqaUi';
+import riMaintenanceSerialNumber from '../riMaintenanceSerialNumber/riMaintenanceSerialNumber';
 
 let riMaintenanceTraceableCodes = angular.module('riMaintenanceTraceableCodes', [
     'ui.router','dx','ngSanitize','app.common', 'grid',
     tipqauicomponent.name,
-    manufacturerFindForm.name
+    manufacturerFindForm.name,
+    riMaintenanceSerialNumber.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

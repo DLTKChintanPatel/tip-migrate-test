@@ -5957,7 +5957,6 @@ class DataService {
     saveCaCategoryData(params) {
         return this.doPut('ca/updateCaCategory', params);
     }
-
     updateSaveSrReceiver(params) {
         return this.doPut('sr/updateSaveSrReceiver', params);
     }
@@ -5965,6 +5964,15 @@ class DataService {
     getInspToLotQtyList(params) {
         return this.doPut('cm/getInspToLotQtyList', params);
     }
+
+	getCaHumanFactoryCategoryListByQuery(params) {
+        return this.doPut('ca/getCaHumanFactoryCategoryListByQuery', params);
+    }
+
+    saveCaHumanFactoryCategoryData(params) {
+        return this.doPut('ca/updateCaHumanFactoryCategory', params);
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

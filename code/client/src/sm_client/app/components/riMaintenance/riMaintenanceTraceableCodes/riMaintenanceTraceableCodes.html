@@ -8,14 +8,14 @@
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" id="serializedReceipt" ng-disabled="false" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.isSerialized"
-                            ng-change="vm.domain.setEditedSerializedReceipt();" />
+                            ng-change="vm.valueChanged()" />
                     </div>
                     <div class="col-md-5">
                         <label>{{vm.vari[0].SERIALIZED_NUMBERS_FROM_HOST}}</label>
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" id="serialFromHost" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.serialFromHost"
-                            ng-change="vm.domain.setEditedTraceFromHost();" />
+                            ng-change="vm.valueChanged()" />
                     </div>
                 </div>
                 <div class="row">
@@ -23,7 +23,7 @@
                         <label>{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                     </div>
                     <div class="col-md-6">
-                        <input type="text" id="snPatternFormat" style="width: 200px;" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.snPatternFormat"/>
+                        <input type="text" id="snPatternFormat" style="width: 200px;" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.snPatternFormat" ng-change="vm.valueChanged()"/>
                     </div>
                 </div>
             </div>
@@ -33,8 +33,8 @@
                         <label>{{vm.vari[0].TRACEABLE_ELEMENT_CONTROLLED_RECEIPT}}</label>
                     </div>
                     <div class="col-md-2">
-                        <input type="checkbox" id="lotControlled" ng-disabled="vm.screenIsViewOnly || vm.domain.modifiedRiIdentRec.traceFromHost" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.isLotControlled"
-                            ng-change="vm.domain.setLotControlled();" />
+                        <input type="checkbox" id="lotControlled" ng-disabled="vm.screenIsViewOnly || vm.domain.riIdentRec.trace.traceFromHost" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.isLotControlled"
+                            ng-change="vm.valueChanged()" />
                     </div>
                 </div>
                 <div class="row">
@@ -43,14 +43,14 @@
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" id="lotFromHost" ng-disabled="vm.screenIsViewOnly"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.lotFromHost" ng-change="vm.setEditedTraceFromHost();"/>
+                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.lotFromHost" ng-change="vm.valueChanged()"/>
                     </div>
                     <div class="col-md-5">
                         <label>{{vm.vari[0].DATE_CODES_FROM_HOST}}</label>
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" id="dateFromHost" ng-disabled="vm.screenIsViewOnly"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.dateFromHost" ng-change="vm.setEditedTraceFromHost();"/>
+                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.dateFromHost" ng-change="vm.valueChanged()"/>
                     </div>
                 </div>
                 <div class="row">
@@ -59,14 +59,14 @@
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" id="heatFromHost" ng-disabled="vm.screenIsViewOnly"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.heatFromHost" ng-change="vm.setEditedTraceFromHost();"/>
+                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.heatFromHost" ng-change="vm.valueChanged()"/>
                     </div>
                     <div class="col-md-5">
                         <label>{{vm.vari[0].TRACE_CODES_FROM_HOST}}</label>
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" id="traceFromHost" ng-disabled="vm.screenIsViewOnly"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.traceFromHost" ng-change="vm.setEditedTraceFromHost();"/>
+                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.traceFromHost" ng-change="vm.valueChanged()"/>
                     </div>
                 </div>
                 <div class="row">
@@ -75,13 +75,13 @@
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" id="systemLotFromHost" ng-disabled="vm.screenIsViewOnly"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.systemLotFromHost" ng-change="vm.setEditedTraceFromHost();"/>
+                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.systemLotFromHost" ng-change="vm.valueChanged()"/>
                     </div>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="col-md-5">
-                    <button class="btn btn-primary" ng-click="vm.defaultAll();">{{vm.vari[0].DEFAULT_ALL}}</button>
+                    <button class="btn btn-primary" ng-disabled="vm.editedTraceableCode" ng-click="vm.defaultAll();">{{vm.vari[0].DEFAULT_ALL}}</button>
                 </div>
                 <div class="col-md-7">
                     <div class="row">
@@ -89,7 +89,7 @@
                             <label>{{vm.vari[0].DATE_CODE}}</label>
                         </div>
                         <div class="col-md-6">
-                            <input type="text" id="defaultDateCode" style="width: 100px;" ng-disabled="vm.screenIsViewOnly || vm.domain.modifiedRiIdentRec.trace.dateFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultDateCode"/>
+                            <input type="text" id="defaultDateCode" style="width: 100px;" ng-disabled="vm.screenIsViewOnly || vm.domain.riIdentRec .trace.dateFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultDateCode"/>
                         </div>
                     </div>
                     <div class="row">
@@ -97,7 +97,7 @@
                             <label>{{vm.vari[0].LOT_CODE}}</label>
                         </div>
                         <div class="col-md-6">
-                            <input type="text" id="defaultLotCode" style="width: 100px;" ng-disabled="vm.screenIsViewOnly || vm.domain.modifiedRiIdentRec.trace.lotFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultLotCode"/>
+                            <input type="text" id="defaultLotCode" style="width: 100px;" ng-disabled="vm.screenIsViewOnly || vm.domain.riIdentRec.trace.lotFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultLotCode"/>
                         </div>
                     </div>
                     <div class="row">
@@ -105,7 +105,7 @@
                             <label>{{vm.vari[0].HEAT_CODE}}</label>
                         </div>
                         <div class="col-md-6">
-                            <input type="text" id="defaultHeatCode" style="width: 100px;" ng-disabled="vm.screenIsViewOnly || vm.domain.modifiedRiIdentRec.trace.heatFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultHeatCode"/>
+                            <input type="text" id="defaultHeatCode" style="width: 100px;" ng-disabled="vm.screenIsViewOnly || vm.domain.riIdentRec.trace.heatFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultHeatCode"/>
                         </div>
                     </div>
                 </div>
@@ -120,12 +120,13 @@
                 <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || !vm.canDeleteTraceableCode()" ng-click="vm.deleteTraceableCode()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="!vm.canSaveTraceableCode()" ng-click="vm.saveTraceableCodeChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="!vm.canCancelTraceableCode()" ng-click="vm.cancelTraceableCodeChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="{{vm.vari[0].ADDREMOVE_SN}}" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.riRecord.isSerialized === 'F'" ng-click="vm.openRiMaintenanceSerialNumberModal()">{{vm.vari[0].ADDREMOVE_SN}}</button>
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
-                <tipgrid gridcontainer="vm.riMaintenanceTraceableCodeListGridContainer" gridconfig="vm.riMaintenanceTraceableCodeListGridConfig"
-                    results="vm.riMaintenanceTraceableCodeListData" stategenericname="vm.riMaintenanceTraceableCodeListGenericName" selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.riMaintenanceTraceableCodeListGridConfig]"
+                <tipgrid gridcontainer="vm.riMaintenanceTraceableCodesListGridContainer" gridconfig="vm.riMaintenanceTraceableCodesListGridConfig"
+                    results="vm.riMaintenanceTraceableCodesListData" stategenericname="vm.riMaintenanceTraceableCodesListGenericName" selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.riMaintenanceTraceableCodesListGridConfig]"
                     lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick" gridcanedit="!vm.domain.isScreenReadOnly"
                     pagescope="vm">
                 </tipgrid>
@@ -135,3 +136,5 @@
 </div>
 
 <tipmanufacturerfindform lang='vm.vari[0]' pagescope='vm'></tipmanufacturerfindform>
+<rimaintenanceserialnumbermodal parentscope="vm" saveevent="updateSerialList" confirmModalYesEvent="reinspectRecord"
+    confirmModalNoEvent="" warningModalOkEvent="reinspectRecord"></rimaintenanceserialnumbermodal>

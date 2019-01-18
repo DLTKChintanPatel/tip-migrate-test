@@ -1,4 +1,4 @@
-// LINT_TAG 84E1C2919BF0F8B2FBBE1BDB89353494DB2A2E4CB5D723F5FA26873172FF77D7
+// LINT_TAG DF482BDCD1052E8F88547B5789B4218A0A3ECE95D1110B8E1666D22058F741AD
 'use strict';
 
 class ReceivingInspectionTraceableCodesService {
@@ -15,7 +15,7 @@ class ReceivingInspectionTraceableCodesService {
     }
 
     updateSaveRiTransact(params) {
-        return this.dataService.updateSaveRiTransact(params.then(result => result.data));
+        return this.dataService.updateSaveRiTransact(params).then(result => result.data);
     }
 
     getListGridColumns(lang){

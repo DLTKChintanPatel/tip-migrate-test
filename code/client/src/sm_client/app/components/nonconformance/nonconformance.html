@@ -50,9 +50,9 @@
             </div>
         </h4>
     </div>
-
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
+            <button class="btn btn-md btn-primary" ng-click="vm.createCa()" ng-disabled="!vm.isCreateCAEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].CREATE_CA}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PRINT_LABEL}}" ng-disabled="!vm.allowPrintLabel()" ng-click="vm.downloadReport('Label')">{{vm.vari[0].PRINT_LABEL}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
@@ -515,6 +515,30 @@
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="caTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="col-sm-6">
+                    <h4 class="modal-title">{{vm.vari[0].CREATE_CA}}</h4>
+                </div>
+                <div class="col-sm-6">
+                    <div class="pull-right">
+                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.selectedCaType()">{{vm.vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class='col-sm-12'>
+                    <tipgrid gridcontainer="vm.ncCaTypeGridContainer" gridconfig="vm.caTypeListGridConfig" results="vm.caTypeListGridData"></tipgrid> 
+                </div>
+                <div style="clear: both;"></div>
             </div>
         </div>
     </div>

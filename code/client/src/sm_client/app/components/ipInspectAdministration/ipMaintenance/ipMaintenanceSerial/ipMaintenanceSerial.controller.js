@@ -1,4 +1,4 @@
-// LINT_TAG B61431E0B786F37032C96020092F004D45A09869D41409A65C1DB17B23CD4752
+// LINT_TAG 7DC7B26A9DAFF72D9DDB7597501F3C3DB08A4FDC0CBDA6473DF438699E7FBADD
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -16,6 +16,7 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
 
         this.gridContainer = this.enums.IP_SERIAL_GRID_CONTAINER;
         this.ipSerialGenericName = this.enums.IP_SERIAL_GRID_GENERIC_NAME;
+        this.ipMaintenanceSerialGridData = [];
 
         this.parentScope = $scope.$parent.$parent.vm;
         this.ipSerialService = ipMaintenanceSerialService;
@@ -52,6 +53,10 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
 
     activate () {
         super.activate();
+        if(this.domain.inspectDetails){
+            this.ipMaintenanceSerialGridData = this.domain.inspectDetails.serialList;
+        }
+        
     }
 
 

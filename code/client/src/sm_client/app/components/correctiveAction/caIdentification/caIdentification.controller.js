@@ -1,4 +1,4 @@
-// LINT_TAG 370152823DFDB5ECDC358EFF7EDD1CF67D5B849FF92D90DC2F30624C08BEC298
+// LINT_TAG FAF03BCD7855C4EE10840FD6037EFE0157E61AFCE29F6F5A33E237216A041995
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -155,6 +155,9 @@ class CaIdentificationController extends CorrectiveActionController {
             super.updateDomainData(this.stateParams.caParams, this.parentScope);
             this.domain.isCAFromAM = true;
         } else if(this.state.previousState.name.includes('app.statisticalprocesscontrol') && this.stateParams.caParams) {
+            this.domain.setCaReturnState(this.stateParams.caReturnState);
+            super.updateDomainData(this.stateParams.caParams, this.parentScope);
+        } else if(this.state.previousState.name.includes('app.nonconformance') && this.stateParams.caParams) {
             this.domain.setCaReturnState(this.stateParams.caReturnState);
             super.updateDomainData(this.stateParams.caParams, this.parentScope);
         }

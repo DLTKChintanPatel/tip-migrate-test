@@ -1,4 +1,4 @@
-// LINT_TAG 86F66EDFE0F25FAC902DAF32D74770ED48D6B55003766D00D3FDD69ED243A4AA
+// LINT_TAG CEE68D3D478850AA243726DBA557008E6BA504C6DC17E69EB6F4A21C6BFB9A3A
 'use strict';
 
 class NonconformanceService {
@@ -46,6 +46,18 @@ class NonconformanceService {
 
     getSubscriptionIdentifierList(params) {
         return this.dataService.getSubscriptionIdentsForCodeMaintenance(params).then(result => result.data);
+    }
+
+    getCaTypesListForSpc(params) {
+        return this.dataService.getCaTypesListForSpc(params).then(result => result.data);
+    }
+
+    saveCaIdentification(params) {
+        return this.dataService.saveCaIdentification(params).then(result => result.data);
+    }
+
+    getCaRecord(params) {
+        return this.dataService.getCaRecord(params).then(result => result.data);
     }
 
     getNcSubscriptionGridColumns ( lang ) {
