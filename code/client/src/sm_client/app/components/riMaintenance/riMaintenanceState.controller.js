@@ -1,4 +1,4 @@
-// LINT_TAG 4363F21343EF380E60B600B5EF337429BFA3AA32CED9F53D7B83B4989E121D7A
+// LINT_TAG 6D382178250593FC578AE5D6087CF0109703DA364F1C92BD86B7F35E5727E575
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller'
@@ -54,7 +54,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     }
 
     prevRecord() {
-        if (this.domain.recordIsEdited){ this.openSaveCancelWarningModal(); return;}
+        if (this.domain.recordIsEdited || this.domain.subrecordIsEdited){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1 && this.domain.currentRIIndex > 0) {
             this.domain.currentRIIndex--;
@@ -63,7 +63,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     }
 
     nextRecord() {
-        if (this.domain.recordIsEdited){ this.openSaveCancelWarningModal(); return;}
+        if (this.domain.recordIsEdited || this.domain.subrecordIsEdited){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1 && this.domain.currentRIIndex < this.domain.currentRiMaintenanceGridResults.length - 1) {
             this.domain.currentRIIndex++;
@@ -72,7 +72,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     }
 
     firstRecord() {
-        if (this.domain.recordIsEdited){ this.openSaveCancelWarningModal(); return;}
+        if (this.domain.recordIsEdited || this.domain.subrecordIsEdited){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1) {
             this.domain.currentRIIndex = 0;
@@ -81,7 +81,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     }
 
     lastRecord() {
-        if (this.domain.recordIsEdited){ this.openSaveCancelWarningModal(); return;}
+        if (this.domain.recordIsEdited || this.domain.subrecordIsEdited){ this.openSaveCancelWarningModal(); return;}
 
         if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1) {
             this.domain.currentRIIndex = this.domain.currentRiMaintenanceGridResults.length - 1;
@@ -132,6 +132,10 @@ class RiMaintenanceStateController extends RiMaintenanceController {
         let Promises = [];
         if (this.domain.isIdentificationTabEdited || this.domain.isDateDetailTabEdited || this.domain.isTraceableCodesTabEdited) {
             let params = angular.copy(this.domain.modifiedRiIdentRec);
+            for(let deliveryDateDetail of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
+                deliveryDateDetail.scheduleDate = deliveryDateDetail.scheduleDate ? this.dateToFrmtDate(deliveryDateDetail.scheduleDate) : null;
+                deliveryDateDetail.dateOrgPromised = deliveryDateDetail.dateOrgPromised ? this.dateToFrmtDate(deliveryDateDetail.dateOrgPromised) : null;
+            }
             if(!params.riRecord.riComment) {
                 this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     setTimeout(() => { $("riComment").focus(); }, 100);

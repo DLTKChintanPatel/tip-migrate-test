@@ -1,4 +1,4 @@
-// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
+// LINT_TAG 1E0AB9E231423FEDA3DF4BE586DEA3A1A4398A8B02C9F63657D5697EF6D22493
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -21,6 +21,15 @@ class GTMasterGridViewController extends GTMasterController {
         this.gridListGenericName = this.enums.GT_MASTER_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
+        this.queryArg = {
+            queryType: 'GT_MS',
+            accessName: '',
+            useDefault: false,
+            loadFunction: this.loadGTMasterData,
+            autoLoad: true,
+            ctx: this
+        };
+
         let self = this;
 
         this.routingListGridData = []
@@ -35,6 +44,15 @@ class GTMasterGridViewController extends GTMasterController {
             self.updateGridRow();
         });
 
+        $scope.$on('SEND_QB_PREP', function (event, arg) {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        });
+
+    }
+
+    queryGtMaster(params) {
+        return this.dataService.queryGtMaster( params ).then( result => result.data );
     }
 
     updateGridRow() {
@@ -108,6 +126,23 @@ class GTMasterGridViewController extends GTMasterController {
     }
     navToListTab(){
         this.$state.go('app.gtmaster.gtmasteridentification'); 
+    }
+    loadGTMasterData(params) {
+        let self = this;
+        this.queryGtMaster(params).then( data => {
+            $log.info("loadGTMasterData results: ", data);
+            if ( data.message ) {
+                self.warningMessage = self.getVariMessages(data.message);
+                angular.element('#warningMessGTMasterQuery').modal('show');
+            } else {
+                self.domain.originalGridData = data.gtMasterResponseList;
+                self.domain.currentRecordIndex = null;
+                self.domain.currentSelectedRecord = null;
+                self.routingListGridData = this.domain.originalGridData;
+                let dataGrid = getGridInstance(self.gridListContainer);
+                dataGrid.refresh();
+            }
+        });
     }
     getListGridColumns(lang) {
         let columns = [

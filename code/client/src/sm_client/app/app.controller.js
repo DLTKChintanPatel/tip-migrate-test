@@ -1,4 +1,4 @@
-// LINT_TAG F0DCAC4DF160C56253608ECBBF03996F162277FA201C60E0B1EC0D6CDD872E3F
+// LINT_TAG CB88A91049DE74B34904631726807135C8A78050480621C464296BD9399046AE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2801,7 +2801,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
                                         "name": lang.GT_MASTER,
-                                        "url": "app.gtmaster.gtmasterquery",// app.gageandtool.gtprocess
+                                        "url": "app.gtmaster.gtmastergridview",// app.gageandtool.gtprocess
                                         //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     },
                                     {

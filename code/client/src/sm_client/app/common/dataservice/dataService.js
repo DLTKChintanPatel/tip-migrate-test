@@ -1,4 +1,4 @@
-// LINT_TAG 75C7BD235A92A3B66984718D9F38C57FBB675BD099955CA85FF478E055723B76
+// LINT_TAG 37EA2FE44C87A7FC0413BB58360AE10E13B980787E4DDED4C254E248A9BF27D4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1765,7 +1765,7 @@ class DataService {
     }
 
     saveOrUpdatePartCriticality(params) {
-        return this.doPut('cm/updateSavePartCriticality', params);
+        return this.doPut('cm/updateSavePartCriticality', params);
     } 
 
     //Corrective Action
@@ -5081,7 +5081,7 @@ class DataService {
         return this.doPut('audit/getAmCommonCriteriaHist', params);
     }
 
-   saveDmCategoryData(params) {
+    saveDmCategoryData(params) {
         return this.doPut('dm/updateDMCategory', params);
     }
     saveKeywodFormView(params) {
@@ -5466,10 +5466,12 @@ class DataService {
     listGTMaster(params) {
         return this.doPut("gt/getGtMaster", params);
     }
+    queryGtMaster(params) {
+        return this.doPut("gt/queryGtMaster", params);
+    }
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
     }
-
     getgtMasterToolUsage(params) {
         return this.doPut("gt/getGtMasterUsage", params);
     }
