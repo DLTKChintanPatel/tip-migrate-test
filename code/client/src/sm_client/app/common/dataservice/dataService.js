@@ -1,4 +1,4 @@
-// LINT_TAG 49FB846852CFFBF9B8CECB64957F9184981BEE822B273C2696F1363589D102B1
+// LINT_TAG 75C7BD235A92A3B66984718D9F38C57FBB675BD099955CA85FF478E055723B76
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1763,6 +1763,10 @@ class DataService {
     listPartCriticalities(params) {
         return this.doPut('cm/listPartCriticalities', params);
     }
+
+    saveOrUpdatePartCriticality(params) {
+        return this.doPut('cm/updateSavePartCriticality', params);
+    } 
 
     //Corrective Action
     // TODO Remove
