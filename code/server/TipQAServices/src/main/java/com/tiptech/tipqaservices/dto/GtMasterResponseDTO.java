@@ -1,4 +1,4 @@
-// LINT_TAG 13670E59A72CA8B20A6FC3400FD517026FC90C1333A1BBC7CF4004B6A5A2D7C0
+// LINT_TAG DAA1D0E3AFEAEF5F8C9C4E3AA3491020067F83A02268F946455CD2D8AA94B2B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,10 +10,12 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -174,6 +176,8 @@ public class GtMasterResponseDTO extends BaseDTO {
     private String whoConfirmed;
     private String toolCriticalityCode;
     private Long priority;
+    
+    private List<CustomDataDTO> additionalFields;
 
     /**
      * @return the toolNum
@@ -1805,6 +1809,14 @@ public class GtMasterResponseDTO extends BaseDTO {
 
     public void setGtMaster(GtMaster gtMaster) {
         this.gtMaster = gtMaster;
+    }
+
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
     }
 
 }
