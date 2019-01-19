@@ -1,4 +1,4 @@
-// LINT_TAG 47F52D69BFE5B2147DACE57972B9C9E4035F0DCF75586883C7A9BA1F1A2A3D00
+// LINT_TAG AD1E9EB356A6B062B4409880318D1A08AC9DC55F7E0404078BB9C37C307A7C27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -194,6 +194,8 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
@@ -450,21 +452,21 @@ public class CommonCodeMaintController {
         return response;
     }
     
-//    @RequestMapping(value = "/cm/updateSaveActionCode", method = RequestMethod.PUT)
-//    public ActionCodeUpdateResponseDTO updateSaveActionCode(@RequestBody ActionCodeUpdateRequestDTO request) {
-//        ActionCodeUpdateResponseDTO response = null;
-//        try {
-//            if (request != null && request.validate()) {
-//                response = commonCodeMaintService.updateSaveActionCode(request);
-//            }
-//        } catch (Exception e) {
-//            logger.error(e.getMessage(), e);
-//            response = new ActionCodeUpdateResponseDTO();
-//            response.setMessage(e.getMessage());
-//            return response;
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "/cm/updateSaveActionCode", method = RequestMethod.PUT)
+    public ActionCodeUpdateResponseDTO updateSaveActionCode(@RequestBody ActionCodeUpdateRequestDTO request) {
+        ActionCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveActionCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ActionCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/cm/deleteOrReactivateActionCode", method = RequestMethod.PUT)
     public BaseDTO deleteOrReactivateActionCode(@RequestBody ActionCodeDeleteOrReactivateRequestDTO req) {
