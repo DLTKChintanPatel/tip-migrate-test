@@ -1,4 +1,4 @@
-// LINT_TAG 70862795253079FDBC4814DE5951944CFDEFAD6A1F3A0EC8678851B5FDF9816C
+// LINT_TAG 6F7379DB3F23DD96EDE8EC4A079F93084A063CBDB1303C4855EA28412A55902E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -58,18 +58,11 @@ class ChLetterTypeController extends ComponentController {
             'showAuthorTitle',
             'showSignature',
             'showInvestigationSummary',
-            'showClosing',
+            'showClosing'
         ];
-        $scope.$on('CH_LETTER_TYPE_RECORD_CHANGED', function (event, arg) {});
-
-        $scope.$on('CANCEL_CH_LETTER_TYPE_CHANGES', function () {});
-
-        $scope.$on('CREATE_CH_LETTER_TYPE_RECORD', function (event, arg) {});
     }
 
     prevRecord() {
-        if (this.checkNavigationValidity()) return;
-
         if (this.domain.currentChLetterTypeGridResults && this.domain.currentChLetterTypeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentChLetterTypeGridResults[this.domain.currentRecordIndex]);
@@ -77,8 +70,6 @@ class ChLetterTypeController extends ComponentController {
     }
 
     nextRecord() {
-        if (this.checkNavigationValidity()) return;
-
         if (this.domain.currentChLetterTypeGridResults && this.domain.currentChLetterTypeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentChLetterTypeGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentChLetterTypeGridResults[this.domain.currentRecordIndex]);
@@ -86,8 +77,6 @@ class ChLetterTypeController extends ComponentController {
     }
 
     firstRecord() {
-        if (this.checkNavigationValidity()) return;
-
         if (this.domain.currentChLetterTypeGridResults && this.domain.currentChLetterTypeGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentChLetterTypeGridResults[this.domain.currentRecordIndex]);
@@ -95,8 +84,6 @@ class ChLetterTypeController extends ComponentController {
     }
 
     lastRecord() {
-        if (this.checkNavigationValidity()) return;
-
         if (this.domain.currentChLetterTypeGridResults && this.domain.currentChLetterTypeGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentChLetterTypeGridResults.length - 1;
             this.setRecord(this.domain.currentChLetterTypeGridResults[this.domain.currentRecordIndex]);

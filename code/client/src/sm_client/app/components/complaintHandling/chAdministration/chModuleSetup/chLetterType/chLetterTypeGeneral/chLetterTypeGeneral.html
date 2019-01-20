@@ -13,7 +13,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].LETTER_SETUP_ORDER}}</label>
                 <input type="number" class="form-control" ng-model="vm.domain.modifiedRecord.chLetterTypeOrder"
-                    ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('chLetterTypeOrder')" />
+                    ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('chLetterTypeOrder')"/>
             </div>
         </div>
     </div>
@@ -25,8 +25,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].CH_BLANK_LINES_IN_HEADER}}</label>
                     <input type="number" class="form-control" ng-model="vm.domain.modifiedRecord.dfltLinesHeader"
-                        ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('dfltLinesHeader')" min="0"
-                        max="9999999999" />
+                        ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('dfltLinesHeader')"/>
                 </div>
             </div>
         </div>
@@ -35,8 +34,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].CH_BLANK_LINES_IN_FOOTER}}</label>
                     <input type="number" class="form-control" ng-model="vm.domain.modifiedRecord.dfltLinesFooter"
-                        ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('dfltLinesFooter')" min="0"
-                        max="9999999999" />
+                        ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('dfltLinesFooter')"/>
                 </div>
             </div>
         </div>

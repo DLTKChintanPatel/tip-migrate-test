@@ -1,4 +1,4 @@
-// LINT_TAG D4B83E2C0787BD0F02BB18A1A864D67E445386D568E390C13C6FE27671E7A89
+// LINT_TAG 3D99975819631FA3238AD4C3C2AD0212366710CB655AD724AC3875F0003E89EA
 'use strict';
 import $log from 'hlog';
 import ChLetterTypeController from '../chLetterType.controller'
@@ -20,7 +20,7 @@ class ChLetterTypeGeneralController extends ChLetterTypeController {
         if (this.domain.modifiedRecord[field] < 0) {
             this.domain.modifiedRecord[field] = -this.domain.modifiedRecord[field];
         }
-        if (this.domain.modifiedRecord[field] > 9999999999) {
+        while (this.domain.modifiedRecord[field] > 9999999999) {
             this.domain.modifiedRecord[field] = Math.floor(this.domain.modifiedRecord[field] / 10);
         }
         this.valueChanged();
