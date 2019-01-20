@@ -1,4 +1,4 @@
-// LINT_TAG 37EA2FE44C87A7FC0413BB58360AE10E13B980787E4DDED4C254E248A9BF27D4
+// LINT_TAG 11BC02F5198F5884349269871E9FF70ECC6BD50719F33920DCA61A925CEEE56B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5977,6 +5977,14 @@ class DataService {
 
     saveCaHumanFactoryCategoryData(params) {
         return this.doPut('ca/updateCaHumanFactoryCategory', params);
+    }
+
+    getChLetterTypeList(params) {
+        return this.doPut('ch/getChLetterTypeList', params);
+    }
+
+    updateSaveChLetterType(params) {
+        return this.doPut('ch/updateSaveChLetterType', params);
     }
 
 

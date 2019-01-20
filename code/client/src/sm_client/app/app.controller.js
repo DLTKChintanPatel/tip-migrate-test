@@ -1,4 +1,4 @@
-// LINT_TAG CB88A91049DE74B34904631726807135C8A78050480621C464296BD9399046AE
+// LINT_TAG 9B4E948241F4DCEEB69007E4B2BA0D51B7D85776380A0E3C42ABE6E8E46446E3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3248,6 +3248,17 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": lang.GENERAL
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChStandardLetter506'),
+                                        "name": lang.CH_LETTER_TYPE,
+                                        "url": "app.chlettertype.chlettertypelist",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChStandardLetter506 ? this.userData.menuAccessMap.CHfrmChStandardLetter506.accessType : "N")
+                                    },
+                                ]
                             }
                         ]
                     },
