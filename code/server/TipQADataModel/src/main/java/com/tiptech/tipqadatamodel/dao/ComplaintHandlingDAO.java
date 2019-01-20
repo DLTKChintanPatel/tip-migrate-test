@@ -1,4 +1,4 @@
-// LINT_TAG 8B89A542F3F6B8FC6EDF0139B34E74A8B95CCDEE7375DFF21CD815B2EA0AF903
+// LINT_TAG 51ACA4EF1CC042A0E0A252C27658DDC527D04E110B39B0B91AB12DAC6572DA67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.ChProductStdAudit;
 import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
+import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
@@ -1169,4 +1170,29 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         return response;
     }
+
+    public List<ChStandardLetter> getChLetterTypeList(List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChStandardLetter> criteria = builder.createQuery(ChStandardLetter.class);
+        Root<ChStandardLetter> root = criteria.from(ChStandardLetter.class);
+        criteria.select(root).where(
+            builder.in(root.get("businessUnit")).value(businessUnits)
+        );
+        List<ChStandardLetter> chLetterTypeList = session.createQuery(criteria).getResultList();
+        return chLetterTypeList;
+    }
+    
+    public ChStandardLetter getChLetterType(String chLetterType, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChStandardLetter> criteria = builder.createQuery(ChStandardLetter.class);
+        Root<ChStandardLetter> root = criteria.from(ChStandardLetter.class);
+        criteria.select(root).where(
+            builder.equal(root.get("chLetterType"), chLetterType),
+            builder.in(root.get("businessUnit")).value(businessUnits)
+        );
+        return session.createQuery(criteria).uniqueResult();
+    }
+
 }

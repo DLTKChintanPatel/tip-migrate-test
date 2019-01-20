@@ -1,4 +1,4 @@
-// LINT_TAG 5ACE0F25EF367CA4D35331A131BDD0D82EDD7743EEC0D2482F95C8E85FD4746F
+// LINT_TAG D753BB19FD423E5A5AA487966F5AB0C0A37EFC4A9D17E9C9FD95A66694A9CE3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,11 +42,13 @@ import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ChSource;
+import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
@@ -90,7 +92,10 @@ import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -187,8 +192,9 @@ public class ComplaintHandlingService {
     
     @Autowired
     private ChEventLocationDao eventLocationDao;
-            
-    
+
+    @Autowired
+    private MemoService memoService;
     
 //    @Autowired
     
@@ -1842,5 +1848,40 @@ public class ComplaintHandlingService {
         return response;
     }
     
+    public GetChLetterTypeListResponseDTO getChLetterTypeList(BaseRequestDTO request){
+        GetChLetterTypeListResponseDTO response = new GetChLetterTypeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setChLetterTypeList(complaintHandlingDAO.getChLetterTypeList(businessUnitList));
+        return response;
+    }
     
+    public SaveOrUpdateChLetterTypeResponseDTO updateSaveChLetterType(SaveOrUpdateChLetterTypeRequestDTO request) {
+       SaveOrUpdateChLetterTypeResponseDTO response = new SaveOrUpdateChLetterTypeResponseDTO();
+       List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+       ChStandardLetter chLetterTpye = complaintHandlingDAO.getChLetterType(request.getChLetterType().getChLetterType(), businessUnitList);
+
+       if(chLetterTpye != null && request.isIsNew()) {
+           response.setMessage("DUPLICATE_CH_LETTER_TYPE");
+       } else if(chLetterTpye == null && !request.isIsNew()) {
+           response.setMessage("RECORD_NOT_FOUND");
+       } else {
+           if(request.isIsDeleting()) {
+               complaintHandlingDAO.deleteObject(chLetterTpye);
+           } else {
+               chLetterTpye = request.getChLetterType();
+               if(request.isIntroductionUpdated()) {
+                   chLetterTpye.setIntroductionMtsn(memoService.saveMemo("CH", request.getBusinessUnit(), request.getIntroductionText(), request.getChLetterType().getIntroductionMtsn()));
+               }
+               if(request.isClosingUpdated()) {
+                   chLetterTpye.setClosingMtsn(memoService.saveMemo("CH", request.getBusinessUnit(), request.getClosingText(), request.getChLetterType().getClosingMtsn()));
+               }
+
+               complaintHandlingDAO.saveOrUpdate(chLetterTpye);
+               response.setChLetterType(complaintHandlingDAO.getChLetterType(chLetterTpye.getChLetterType(), businessUnitList));
+           }
+       }
+
+       return response;
+   }
+
 }
