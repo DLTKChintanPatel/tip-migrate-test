@@ -1,4 +1,4 @@
-// LINT_TAG 11BC02F5198F5884349269871E9FF70ECC6BD50719F33920DCA61A925CEEE56B
+// LINT_TAG F33322E61871F6F5888AD1050686B80ECCE0AAC6947EB0BCAD141A56D705AE0E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4352,6 +4352,15 @@ class DataService {
 
     findComplaintCodeList(params) {
         return this.doPut('find/complaintCodeList', params);
+    }
+
+    //CH Process Report Type
+    getChProcessReportList(params) {
+        return this.doPut('ch/getChProcessReportList', params);
+    }
+
+    updateSaveChProcessReport(params) {
+        return this.doPut('ch/updateSaveChProcessReport', params);
     }
 
     getDefectList(params) {
