@@ -1,4 +1,4 @@
-// LINT_TAG 95A6E7410706C19F139BE95205CCEBB413D0A8D89CD06A50018531A89572BA3A
+// LINT_TAG 8293EF82C25B73D68FDD560B0E4C0B3038EE7BA3021268E6597E2E764E02E629
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,10 @@ import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListResp;
 import com.tiptech.tipqaservices.dto.ChListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
@@ -375,6 +379,36 @@ public class ComplaintHandlingController {
             response = new SaveOrUpdateChLetterTypeResponseDTO();
             response.setMessage(e.getMessage());
             return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/getChProcessReportList", method = RequestMethod.PUT)
+    public ChProcessReportListResponseDTO getChProcessReportList(@RequestBody ChProcessReportListRequestDTO reqquest) {
+        ChProcessReportListResponseDTO response = null;
+        try {
+            if (reqquest != null && reqquest.validate()) {
+                response = complaintHandlingService.getChProcessReportList(reqquest);
+            }
+        } catch (Exception e) {
+            response = new ChProcessReportListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/updateSaveChProcessReport", method = RequestMethod.PUT)
+    public ChProcessReportUpdateSaveResponseDTO updateSaveChProcessReport(@RequestBody ChProcessReportUpdateSaveRequestDTO request) {
+        ChProcessReportUpdateSaveResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.updateSaveChProcessReport(request);
+            }
+        } catch (Exception e) {
+            response = new ChProcessReportUpdateSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }
