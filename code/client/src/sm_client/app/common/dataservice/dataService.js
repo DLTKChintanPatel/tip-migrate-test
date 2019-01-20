@@ -1,4 +1,4 @@
-// LINT_TAG F33322E61871F6F5888AD1050686B80ECCE0AAC6947EB0BCAD141A56D705AE0E
+// LINT_TAG 6E09BDB22DE1211FB1EF4EE283EB1E43D5293CD7A49AD56680FF35CE2B15060C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5978,6 +5978,10 @@ class DataService {
 
     getInspToLotQtyList(params) {
         return this.doPut('cm/getInspToLotQtyList', params);
+    }
+
+    inspToLotQtySaveOrUpdate(params) {
+        return this.doPut('cm/InspToLotQtySaveOrUpdate', params);
     }
 
 	getCaHumanFactoryCategoryListByQuery(params) {
