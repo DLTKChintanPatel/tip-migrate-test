@@ -1,6 +1,5 @@
 package scenarios.Setup.BussinessUnit;
 
-import com.gargoylesoftware.htmlunit.javascript.host.Set;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
@@ -25,7 +24,7 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 	}
 
 
-	public void ActivationTab()
+	public void activationTab()
 	{		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
@@ -34,22 +33,25 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		String masterBusinessUnit = retrieve("MasterBusinessUnit");
 		String loginId = retrieve("LoginId");
 		String issuingAgencyCode = retrieve("IssuingAgencyCode");
+		String childBusinessUnit = retrieve("ChildBusinessUnit");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		//String bussinessUnitType = retrieve("BussinessUnitType");
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Business Unit");
+		clickOnAccessControlTab("Business Unit");
+		waitTime(3);
 		setup.clickOnExistingColumn("Business Unit",masterBusinessUnit);
 		administration.clickOnTabs("Activation");
 
-		//WR-V-35484-0470.01
+		testStepInfo("WR-V-35484-0470.01");
 		administration.verifyTabMayPresent("Activation");
 		
-		//WR-V-35484-0470.02
+		testStepInfo("WR-V-35484-0470.02");
 		administration.verifyCheckboxHeaderLabel("General");
 		
-		//WR-V-35484-0470.04
+		testStepInfo("WR-V-35484-0470.04");
 		setup.verifyDropdownMayDisplayed("Issuing Agency Code");
 
 		setup.validateDropDownOptions("Issuing Agency Code",issuingAgencyCode);
@@ -69,24 +71,28 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		
 		//WR-V-35484-0470.16
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Enable Data Archiving");
-		//WR-V-35484-0470.15
-/*		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Control Sampling, First Article and Skip Lot Inspection at the Master Business Unit Level");
-*/		//WR-V-35484-0470.23
+		
+	//WR-V-35484-0470.23
+		testStepInfo("WR-V-35484-0470.23");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Allow synchronization of Item");
 		
 		//WR-V-35484-0470.17
+		testStepInfo("WR-V-35484-0470.17");
 		setup.clickOnCheckbox("Enable Data Archiving");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Enable Data Purging");
 		
 		//WR-V-35484-0470.19
+		testStepInfo("WR-V-35484-0470.19");
 		setup.clickOnCheckbox("Enable Data Purging");
 		setup.verifyinputFieldMayDisplayed("Allow Purging Approval Group");
 		
 		//WR-V-35484-0470.20
+		testStepInfo("WR-V-35484-0470.20");
 		setup.verifyBusinessUnitCheckboxDefaultingtoTrue("Enable Data Purging");
 		setup.verifyinputFieldMayDisplayed("Allow Purging Approval Group");
 		
 		//WR-V-35484-0470.21
+		testStepInfo("WR-V-35484-0470.21");
 		setup.deselectCheckbox("Enable Data Purging");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Enable Data Purging");
 		setup.verifyinputFieldMayNotDisplayed("Allow Purging Approval Group");
@@ -94,53 +100,84 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 
 
 		//WR-V-35484-0470.18
+		testStepInfo("WR-V-35484-0470.18");
 		setup.deselectCheckbox("Enable Data Archiving");
 		setup.verifyCheckboxMayNotPresent("Enable Data Purging");	
 		//WR-V-35484-0470.03
+		testStepInfo("WR-V-35484-0470.03");
 		setup.verifyActivationFieldValues("Administrator","Business Unit List","vm.domain.currentBuRecord.administrator","BJ0");
 	
 		administration.clickOnTabs("Activation");
-
+		//WR-V-35484-0470.10
+		testStepInfo("WR-V-35484-0470.10");
+		setup.verifyUserMayNotEditInCurrentButton("Business Unit Type");
 		//WR-V-35484-0470.12
+		testStepInfo("WR-V-35484-0470.12");
 		setup.validateInputFieldMayDisplayed("Business Unit Type", "Master Business Unit");
 		//WR-V-35484-0470.50
+		testStepInfo("WR-V-35484-0470.50");
 		setup.verifyAuditTrailCheckboxDefaultingtoTrue("AM");
 		//WR-V-35484-0470.51
+		testStepInfo("WR-V-35484-0470.51");
 		setup.verifyAuditTrailCheckboxDefaultingtoTrue("CA");
 		//WR-V-35484-0470.52
+		testStepInfo("WR-V-35484-0470.52");
 		setup.verifyAuditTrailCheckboxDefaultingtoTrue("CH");
 		//WR-V-35484-0470.53
+		testStepInfo("WR-V-35484-0470.53");
 		setup.verifyAuditTrailCheckboxDefaultingtoTrue("NC");
-		//WR-V-35484-0470.36
+		testStepInfo("WR-V-35484-0470.36");
 		setup.verifyBusinessUnitCheckboxDefaultingtoTrue("Allow Inserting Attachments");
 		//WR-V-35484-0470.37
+		testStepInfo("WR-V-35484-0470.37");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Allow Linking Attachments");
 		//WR-V-35484-0470.41
+		testStepInfo("WR-V-35484-0470.41");
 		setup.verifyBusinessUnitCheckboxDefaultingtoTrue("Allow Removing Attachments");
 		//WR-V-35484-0470.42
+		testStepInfo("WR-V-35484-0470.42");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Allow Web Linking Attachments");
 		//WR-V-35484-0470.43
+		testStepInfo("WR-V-35484-0470.43");
 		setup.verifyBusinessUnitCheckboxDefaultingtoTrue("Allow the ability to Acquire a file using a Twain Compliant Device");
 		//WR-V-35484-0470.44
+		testStepInfo("WR-V-35484-0470.44");
 		setup.verifyBusinessUnitCheckboxDefaultingtoTrue("Allow ability to Obtain DM Templates");
 		//WR-V-35484-0470.45
+		testStepInfo("WR-V-35484-0470.45");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Prompt user to confirm if attachment is considered Proprietary or Export Restricted");
 		//WR-V-35484-0470.46
+		testStepInfo("WR-V-35484-0470.46");
 		setup.verifyBusinessUnitCheckboxDefaultingtoTrue("Allow ability to Link DM Templates on specific Maintenance Screens");
 
 		//WR-V-35484-0470.48
+		testStepInfo("WR-V-35484-0470.48");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Active Time (Labor) Charging Data Collection");
 
 		//WR-V-35484-0470.32
+		testStepInfo("WR-V-35484-0470.32");
 		setup.verifyRadioButtonisDisplayed("Medical Device Manufacturing");
 		//WR-V-35484-0470.33
+		testStepInfo("WR-V-35484-0470.33");
 		setup.verifyRadioButtonisDisplayed("Standard Complaint Handling");
 
 		//WR-V-35484-0470.34
+		testStepInfo("WR-V-35484-0470.34");
 		setup.verifyRadioButtonisDefaultlySelected("Standard Complaint Handling");
+		/*//WR-V-35484-0470.11
+		testStepInfo("WR-V-35484-0470.11");
+		accessControl.clickonConfigurationButton("pageContent", "New");
+		setup.validateDropDownOptions("Business Unit Type",bussinessUnitType);*/
 		
+		//WR-V-35484-0470.15
+		testStepInfo("WR-V-35484-0470.15");
+		administration.clickOnTabs("Business Unit List");
+		setup.clickonLeftMostSideButton("Business Unit", masterBusinessUnit);
+		setup.clickOnExistingColumn("Business Unit",childBusinessUnit);
+		administration.clickOnTabs("Activation");
+		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Control Sampling, First Article and Skip Lot Inspection at the Master Business Unit Level");
 		
-		//Out of Scope:WR-V-35484-0470.25 through WR-V-35484-0470.29 and WR-V-35484-0470.38
+		//Out of Scope:WR-V-35484-0470.25 through WR-V-35484-0470.29 and WR-V-35484-0470.38 and WR-V-35484-0470.11
 	
 
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {

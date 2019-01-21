@@ -1,4 +1,4 @@
-// LINT_TAG 760B43DE0B07276A4618CD900E0E942837E0248F40018DAB0632CAA5FDAE0415
+// LINT_TAG 1F46A8BF6CF934D227E7A71410FBDF5D13DB24D1B849DE0675294CAE67A8CFB4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -90,7 +90,7 @@ class RiMaintenanceController extends ComponentController {
     }
 
     checkNavigationValidity() {
-        let tabs = ["rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode"];
+        let tabs = ["rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode", "rimaintenancetraceablecodes"];
         for(let tab of tabs) {
             if(super.getGoingToState().includes(tab)) {
                 return true;
@@ -115,7 +115,7 @@ class RiMaintenanceController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!this.checkNavigationValidity()) {
+                if (!this.checkNavigationValidity() || this.domain.subrecordIsEdited) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
@@ -170,6 +170,11 @@ class RiMaintenanceController extends ComponentController {
     doCreateRecord() {
         this.$state.go('app.rimaintenance.rimaintenanceidentification', { createNewRecord: true, createInspOrigin: this.createInspOrigin });
     }
+
+    
+    fillArray(src, dest) {
+        dest.splice(0, dest.length, ...src);
+    }
     
     saveRITransactList(serialOnly = false) {
         return new Promise((resolve, reject) => {
@@ -187,7 +192,7 @@ class RiMaintenanceController extends ComponentController {
                       resolve(res);
                     }).catch(err => reject(err));
               } else {
-                  this.domain.modifiedRiIdentRec.transactList = data.transactList;
+                  this.fillArray(data.transactList, this.domain.modifiedRiIdentRec.transactList);
                   resolve(data);
               }
           });
@@ -305,12 +310,42 @@ class RiMaintenanceController extends ComponentController {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessRiIdent').modal('show');
             } else {
-                data.riRecord.dateRec = new Date(data.riRecord.dateRec);
-                data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
-                data.riRecord.dateCompleted = new Date(data.riRecord.dateCompleted);
-                data.riRecord.dueDate = new Date(data.riRecord.dueDate);
-                data.riRecord.srcDateInserted = new Date(data.riRecord.srcDateInserted);
-                data.riRecord.dateSourceInspDue = new Date(data.riRecord.dateSourceInspDue);
+                data.riRecord.dateRec = data.riRecord.dateRec ? new Date(data.riRecord.dateRec) : null;
+                data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
+                data.riRecord.dateCompleted = data.riRecord.dateCompleted ? new Date(data.riRecord.dateCompleted) : null;
+                data.riRecord.dueDate = data.riRecord.dueDate ? new Date(data.riRecord.dueDate) : null;
+                data.riRecord.srcDateInserted = data.riRecord.srcDateInserted ? new Date(data.riRecord.srcDateInserted) : null;
+                data.riRecord.dateSourceInspDue = data.riRecord.dateSourceInspDue ? new Date(data.riRecord.dateSourceInspDue) : null;
+
+                data.trace = {
+                    serialFromHost: false,
+                    lotFromHost: false,
+                    dateFromHost: false,
+                    heatFromHost: false,
+                    traceFromHost: false,
+                    systemLotFromHost: false,
+                    defaultDateCode: null,
+                    defaultLotCode: null,
+                    defaultHeatCode: null
+                };
+
+                if(data.riRecord.traceFromHost) {
+                    for(let part of data.riRecord.traceFromHost.split(',')) {
+                        if(part == 'SERIAL') {
+                            data.trace.serialFromHost = true;
+                        } else if(part == 'LOT') {
+                            data.trace.lotFromHost = true;
+                        } else if(part == 'DATE') {
+                            data.trace.dateFromHost = true;
+                        } else if(part == 'HEAT') {
+                            data.trace.heatFromHost = true;
+                        } else if(part == 'TRACE') {
+                            data.trace.traceFromHost = true;
+                        } else if(part == 'SYSTEM_LOT') {
+                            data.trace.systemLotFromHost = true;
+                        }
+                    }
+                }
 
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);

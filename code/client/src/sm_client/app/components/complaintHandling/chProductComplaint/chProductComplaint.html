@@ -30,7 +30,8 @@
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromChUIConfig" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isChNonTraceable || !vm.canEditThisStatus">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
+                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openStandardTextFind()" ng-disabled="!vm.canEditThisStatus">{{vm.vari[0].STANDARD_TEXT}}</button>
+                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.viewLetterList()">{{vm.vari[0].VIEW_LETTER_LIST}}</button>
                     </div>
                 </div>
             </div>
@@ -58,12 +59,12 @@
                 <div>
                     <ul class="nav nav-tabs" role="tablist">
                         <li id="productTab" role="presentation" class="tablinks active" onclick="openTab(event, 'product')">
-                            <a id="snAssign" ng-attr-title="{{vm.vari[0].PRODUCT}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <a id="productTabId" ng-attr-title="{{vm.vari[0].PRODUCT}}" ng-click="vm.complaintVisible = false" class="inner_tab wrap-lablel " aria-controls="">
                                 {{vm.vari[0].PRODUCT}}
                             </a>
                         </li>
                         <li id="complaintTab" role="presentation" class="tablinks" onclick="openTab(event, 'complaint')">
-                            <a id="snReassign" ng-attr-title="{{vm.vari[0].COMPLAINT}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <a id="complaintTabId" ng-attr-title="{{vm.vari[0].COMPLAINT}}" ng-click="vm.complaintVisible = true" class="inner_tab wrap-lablel " aria-controls="">
                                 {{vm.vari[0].COMPLAINT}}
                             </a>
                         </li>
@@ -133,6 +134,41 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Warning Model Validation-->
+<div class="modal2 fade" id="warningMessYesNoValidation" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYesValidation()">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNoValidation()">
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Delete warning Model -->
+<div class="modal" id="warningMessYesNoDeleteLetter" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickDelete(true)"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" data-dismiss="modal"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -256,6 +292,27 @@
     </div>
 </div>
 
+<!--CH Letter List-->
+<div class="modal" id="letterList" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].CH_LETTER_LIST}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.letterListGridContainer" gridconfig="vm.letterListGridConfig" results="vm.letterListGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CLOSE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipcorrectiveactionfindform lang='vm.vari[0]' pagescope='vm'></tipcorrectiveactionfindform>
 
 <!-- Part Number Find Form -->
@@ -267,3 +324,9 @@
 
 <!-- Data segment find form -->
 <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
+
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipalternatepartfindform lang="vm.vari[0]" pagescope="vm"></tipalternatepartfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+<tipstandardtextfindform lang="vm.vari[0]" pagescope="vm"></tipstandardtextfindform>
+

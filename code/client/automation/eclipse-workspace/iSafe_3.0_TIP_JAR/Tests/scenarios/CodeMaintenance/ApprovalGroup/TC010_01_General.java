@@ -21,7 +21,7 @@ public class TC010_01_General extends ApplicationKeywords{
 	}
 
 
-	public void ApprovalGroup_General()
+	public void approvalGroupGeneral()
 	{
 		obj.driver = driver;
 
@@ -34,22 +34,23 @@ public class TC010_01_General extends ApplicationKeywords{
 		String newApprovalGroup = retrieve("CreatingNewApprovalGroup");
 		String newApprovalGroupDescription = retrieve("CreatingNewApprovalGroupDescription");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		
 		
 		//WR-V-35484-0300.01
-		administration.clickOnTab("Menu Item Access");
+		testStepInfo("WR-V-35484-0300.01");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Approval Group","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
@@ -57,135 +58,154 @@ public class TC010_01_General extends ApplicationKeywords{
 		
 		
 		//WR-V-35484-0300.02
-		administration.clickOnTab("Menu Item Access");
+		testStepInfo("WR-V-35484-0300.02");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Approval Group","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Approval Group");
 
 		//WR-V-35484-0300.03
-		administration.clickOnTab("Menu Item Access");
+		testStepInfo("WR-V-35484-0300.03");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Approval Group","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Approval Group");
-		
-		administration.clickOnTab("Approval Group");
+		clickOnAccessControlTab("Approval Group");
+		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
+		clickOnButton("Ok");
+		administration.verifyQueryDataisSameasinListTabinApproval("Approval Group", approvalGroup);
 		//WR-V-35484-0300.12
+		testStepInfo("WR-V-35484-0300.12");
 		clickOnTab("List");
-		accessControl.clickonConfigurationButton("pageContent", "New");
+		clickOnConfigurationButton("New","pageContent");
 		administration.enterDatainInputBox("Approval Group",newApprovalGroup,"reporting");
 		administration.enterDatainInputBox("Description",newApprovalGroupDescription,"reporting");
-		accessControl.clickonConfigurationButton("pageContent", "Save");
+		clickOnConfigurationButton("Save","pageContent");
 		clickOnTab("List");
 		administration.verifyuserMayCreateRecord("tab_identification", newApprovalGroup);
 		
 		//WR-V-35484-0300.13
-		
+		testStepInfo("WR-V-35484-0300.13");
 		administration.clickOnExistingRow("Approval Group", newApprovalGroup, "tab_identification");
-		accessControl.clickonConfigurationButton("pageContent","Delete");
-		clickOnTab("Query");
+		clickOnConfigurationButton("Delete","pageContent");
+		clickOnTab("QUERY");
 		administration.enterDatainInputBox("Approval Group",newApprovalGroup,"reporting");
 		administration.clickOnActiveCheckbox("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","tab_identification");
 
 		//WR-V-35484-0300.14
+		testStepInfo("WR-V-35484-0300.14");
 		administration.clickOnExistingRow("Approval Group", newApprovalGroup, "tab_identification");
 		clickOnButton("Reactivate");
-		clickOnTab("Query");
+		clickOnTab("QUERY");
 		administration.enterDatainInputBox("Approval Group",newApprovalGroup,"reporting");
-		administration.clickOnActiveCheckbox("Active");
+		administration.clickOnActiveCheckboxtoActive("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("Active","tab_identification");
-		clickOnTab("Approval Group");
+		clickOnTab("QUERY");
 		
 		
 		
 		//WR-V-35484-0300.04
-		administration.verifyTabMayPresent("Query");
+		testStepInfo("WR-V-35484-0300.04");
+		administration.verifyTabMayPresent("QUERY");
 		
 		//WR-V-35484-0300.08
+		testStepInfo("WR-V-35484-0300.08");
 		administration.verifyCheckboxisIntermediate("Force Login ID to be used when reassigning to this Approval Group", "mixed");
 
 		//WR-V-35484-0300.09
+		testStepInfo("WR-V-35484-0300.09");
 		administration.verifyCheckboxisIntermediate("When not performing Escalations, send a reminder to the Last Action by user", "mixed");
 
 		//WR-V-35484-0300.05
-		administration.verifyQueryTabByDefault("Query", "Approval Group");
+		testStepInfo("WR-V-35484-0300.05");
+		administration.verifyQueryTabByDefault("QUERY", "Approval Group");
 
 		//WR-V-35484-0300.06
+		testStepInfo("WR-V-35484-0300.06");
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 		clickOnButton("Ok");
 		administration.verifyQueryDataisSameasinListTabinApproval("Approval Group", approvalGroup);
 		
 		
 		//WR-V-35484-0300.07
-		clickOnTab("Query");
+		testStepInfo("WR-V-35484-0300.07");
+		clickOnTab("QUERY");
 		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
 		administration.verifyQueryDataisSameasinListTabinApproval("Description",approvalGroupDescription);
 		
 		//WR-V-35484-0300.16
+		testStepInfo("WR-V-35484-0300.16");
 		administration.verifyListTabisDisplayed("tab_identification","Approval Group");
 		
 		//WR-V-35484-0300.17
+		testStepInfo("WR-V-35484-0300.17");
 		administration.verifyGridMayPresent("approvalGroupListGridContainer");
 
 		//WR-V-35484-0300.11 MBU can be only checked. But no any LBU data may have 
-		clickOnTab("Query");
+		testStepInfo("WR-V-35484-0300.11");
+		clickOnTab("QUERY");
 		administration.enterDatainInputBox("Approval Group","PRODUCT","reporting");
 		administration.enterDatainInputBox("Description","Production Department","reporting");
 		clickOnButton("Ok");
 		administration.verifyQueryDataisSameasinListTabinApproval("Business Unit", "MBU");
 
 
-
-
-
-		//WR-V-35484-0300.10
-		clickOnTab("Query");
-		administration.clickOnActiveCheckbox("Active");
-		clickOnButton("Ok");
-		administration.verifyListRecords("InActive","tab_identification");
-		
 		//WR-V-35484-0300.23
 		//WR-V-35484-0300.24
+		testStepInfo("WR-V-35484-0300.23 & WR-V-35484-0300.24");
 		administration.verifyScreenHeaderData("col-md-10", "PRODUCT");
 
 		//WR-V-35484-0300.25
+		testStepInfo("WR-V-35484-0300.25");
 		administration.verifyBussinessUnitScreenHeader("Business Unit","col-md-3" );
 		
 		//WR-V-35484-0300.18
-		
-
+		testStepInfo("WR-V-35484-0300.18");
 		administration.verifyApprovalGroupListColumnHeader("Approval Group","tab_identification");
 		//WR-V-35484-0300.19
+		testStepInfo("WR-V-35484-0300.19");
 		administration.verifyApprovalGroupListColumnHeader("Description","tab_identification");
 		//WR-V-35484-0300.20
+		testStepInfo("WR-V-35484-0300.20");
 		administration.verifyApprovalGroupListColumnHeader("Force Login ID to be used when reassigning to this Approval Group","tab_identification");
 		//WR-V-35484-0300.21
+		testStepInfo("WR-V-35484-0300.21");
 		administration.verifyApprovalGroupListColumnHeader("When not performing Escalations, send a reminder to the Last Action by user","tab_identification");
 		//WR-V-35484-0300.22
+		testStepInfo("WR-V-35484-0300.22");
 		administration.verifyApprovalGroupListColumnHeader("Business Unit","tab_identification");
 
 
+		//WR-V-35484-0300.10
+		testStepInfo("WR-V-35484-0300.10");
+		clickOnTab("QUERY");
+		administration.enterDatainInputBox("Approval Group","","reporting");
+		administration.enterDatainInputBox("Description","","reporting");
+		administration.clickOnActiveCheckbox("Active");
+		clickOnButton("Ok");
+		administration.verifyListRecords("InActive","tab_identification");
 
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;

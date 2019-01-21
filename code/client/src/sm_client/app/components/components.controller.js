@@ -1,4 +1,4 @@
-// LINT_TAG 504B211141C84FD85A313677D0917886C7C50F5F53BEF1EBABF2D7124CD01518
+// LINT_TAG 4E0A938DBC9E1406D14FEE75D1A9216CA5464D049C1A04BC1BCCF4BC61D2C8E1
 /**
  * Base controller class
  */
@@ -1283,6 +1283,15 @@ class ComponentController {
 
     parentRecordChanged(){
         MYSCOPE.get(this).$broadcast('RECORD_CHANGED');
+    }
+
+    IsJsonString(str) {
+        try {
+            JSON.parse(str);
+        } catch (e) {
+            return false;
+        }
+        return true;
     }
 }
 //ComponentController.controller.$inject = [$timeout];

@@ -7,7 +7,7 @@ import pages.Administration;
 import pages.Login_Logout;
 
 public class TC009_05_SecurityRelations extends ApplicationKeywords{
-	
+
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
@@ -19,9 +19,9 @@ public class TC009_05_SecurityRelations extends ApplicationKeywords{
 		this.obj=obj;
 
 	}
-	
-	
-	
+
+
+
 	/******
 	 * 
 	 * This test is blocked as of 11/13/2018 since the "Security Relations" tab doesn't exist yet.
@@ -30,8 +30,8 @@ public class TC009_05_SecurityRelations extends ApplicationKeywords{
 	 * 
 	 * 
 	 ******/
-	
-	
+
+
 	public void login() {
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2CBE6DE34527CBCB0569316E6808CF87A8D2B0846F3B809F8063F547115E0CB2
+// LINT_TAG 74E5A881B2D4BA357C9B4DC21393407C8B5348CA46C741D959E8C3976A0F627E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -52,6 +52,7 @@ class documentManagementController extends ComponentController {
         this.focusId = null;
         this.subscriptionIdentifiers = [];
         this.departmentListGridContainer = 'departmentListGridContainer'
+        this.myfiles = null;
         // for getting dmType
         this.departmentListGridConfig = this.getDepartmentListGridConfig();
         this.departmentListGridData = [];
@@ -643,7 +644,7 @@ class documentManagementController extends ComponentController {
                     };
                     this.dataService.getNcRecord(params1).then(data1 => {
                         if (data1.data.message) {
-                            this.warningMemssage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                            this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
                             angular.element('#warningMessNc').modal('show');
                         } else {
                             this.domain.setNcData(data1.data);
@@ -1867,7 +1868,7 @@ class documentManagementController extends ComponentController {
             return this.documentManagementservice.getAllCustomElements(params).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
                     if (data.elements && data.elements.length > 0) {
@@ -2165,7 +2166,22 @@ class documentManagementController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.domain.documentBean = {};
         this.domain.setDefaults(this.userData, this.domain.dmTypeInDM);
+        angular.element( '#DmattachmentSelect' ).modal( 'show' );
+    }
+
+    cancelClick() {
+        angular.element( '#DmattachmentSelect' ).modal( 'hide' );
         this.$state.go("app.documentmanagement.dmevaluation.dmparentdocument");
+    }
+
+    // attachOk() {
+    //     var x = document.getElementById("myFile");
+    //     console.log(this.myfiles[0]);
+    // }
+
+    myFunction() {
+        let x = document.getElementById("myFile");
+        console.log(x[0]);
     }
     
 

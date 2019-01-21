@@ -1,4 +1,4 @@
-// LINT_TAG BECDC776B98D84CA14E32C8851FE24A0FD6A13DDACDB7CCF13F18A77BE624774
+// LINT_TAG 51C8047765251B97A15966E5BC132E447DB2EF0155D62E6A7ADB3E0808F96245
 'use strict';
 import template from './eventLocationList.html!text';
 import controller from './eventLocationList.controller';

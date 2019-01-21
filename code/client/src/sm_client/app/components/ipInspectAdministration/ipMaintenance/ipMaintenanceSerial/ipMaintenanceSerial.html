@@ -1,0 +1,29 @@
+<div class="container-fluid white-bk" >
+    <div class="row">
+        <div class="col-md-2">
+            <label>{{vm.vari[0].SERIALIZED_RECEIPT}}</label>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="" ng-model="vm.serializedReceipt"/>
+        </div>
+        <div class="col-md-2">
+            <label>{{vm.vari[0].SERIAL_NUMBERS_FROM_HOST}}</label>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="" ng-model="vm.serialFromHost"/>
+        </div>
+        <div class="col-md-8">
+            <div class="pull-right">
+                <button class="btn btn-md btn-primary" ng-disabled="" ng-click="vm.addRemoveSerialNum()">{{vm.vari[0].ADD_REMOVE_SERIAL}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tipgrid
+                gridcontainer= "vm.gridContainer" 
+                gridconfig= "vm.ipMaintenanceSerialGridConfig" 
+                results= "vm.ipMaintenanceSerialGridData" 
+                gridcanedit= "vm.ipMaintenanceSerialgridCanEdit"
+                lang= "vm.vari[0]"
+                pagescope= "vm">
+            </tipgrid>
+        </div>
+    </div>
+</div>

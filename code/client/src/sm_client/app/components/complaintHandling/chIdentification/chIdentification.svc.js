@@ -1,4 +1,4 @@
-// LINT_TAG 76A1D52B2C2FA26CCE3D26A8B42FDF587D269C1A1F54E9A4D87315AC345CB7F8
+// LINT_TAG 74589F27FDE48491CA26007F7528B7AAC46432634FE0E5A8DF907A93D487A02A
 'use strict';
 
 class chIdentificationService {
@@ -8,6 +8,10 @@ class chIdentificationService {
 
     saveChIdentification ( request ) {
         return this.dataService.saveChIdentification( request ).then( result => result.data );
+    }
+
+    getCustomerData ( request ) {
+        return this.dataService.getCustomerData( request ).then( result => result.data );
     }
 
     reassignCh ( request ) {

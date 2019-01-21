@@ -1,4 +1,4 @@
-// LINT_TAG FC3F58BF8CB9BBA357BFE8C1841882BB0D439BEDCD9EC67AE12D2A437884F4A4
+// LINT_TAG 31BC550CEB810D75D692F85A29EB3FE089BB3C158FE3FBA1A88F5377014DFF8F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -728,6 +728,14 @@ class ncDispositionController extends NonconformanceController {
             if ( this.ncData.ncPreDispCodes ) { 
                 this.ncLineItem.dispositions = this.ncData.ncPreDispCodes;
             }
+
+            this.ncLineItem.subtierSupplierList = [];
+            if ( this.ncDomainData && this.ncDomainData.subtierSuppliers ) {
+                this.ncLineItem.subtierSupplierList.push( "" );
+                for ( let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++ ) {
+                    this.ncLineItem.subtierSupplierList.push( this.ncDomainData.subtierSuppliers[i] );
+                }
+            }
         }
     }
 
@@ -1105,9 +1113,8 @@ class ncDispositionController extends NonconformanceController {
                     } else if (message == "FORCE_TO_CREATE_CHILD_NC") {
                         this.processChildNc();
                         } else {
-                            this.warningMessage = this.vari[0][message];
-                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
-                        this.displayErrorMessage(this.warningMessage);
+                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            this.displayErrorMessage(this.warningMessage);
                         }
                     } else {
                         let self = this;

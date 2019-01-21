@@ -11,12 +11,12 @@ public class TC003_03 extends ApplicationKeywords{
 	AccessControl accessControl;
 	Login_Logout login_logout;
 
-	public TC003_03(BaseClass obj) 
+	public TC003_03 (BaseClass obj) 
 	{
 		super(obj);
 		this.obj=obj;
 	}
-	public void QueryFormAutoFill()
+	public void queryFormAutoFill()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
@@ -34,8 +34,7 @@ public class TC003_03 extends ApplicationKeywords{
 		
 		
 		clickOnSideTab("Access Control");
-		clickOnTab("Login Id");	
-		
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		accessControl.clickOnCheckbox();
@@ -48,7 +47,7 @@ public class TC003_03 extends ApplicationKeywords{
 		
 		accessControl.clickOnOkbuttonForMassUpdate();
 		
-		clickOnTab("Query");
+		clickOnTab("QUERY");
 		clickOnButton("Clear");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		accessControl.enterQueryDetails(departmentNumberFieldName, departmentNumber);
@@ -64,7 +63,7 @@ public class TC003_03 extends ApplicationKeywords{
 		accessControl.enterDataInto(supervisorLabelName,updatedSupervisorName);		
 		accessControl.clickOnOkbuttonForMassUpdate();
 		
-		clickOnTab("Query");
+		clickOnTab("QUERY");
 		clickOnButton("Clear");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		accessControl.enterQueryDetails(supervisorLabelName, updatedSupervisorName);

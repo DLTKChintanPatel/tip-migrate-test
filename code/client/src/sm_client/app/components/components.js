@@ -1,4 +1,4 @@
-// LINT_TAG DF43BEDAE664EB66A845DEEB72F86518B0FA1F7F39489280030C71936D23553D
+// LINT_TAG 46A926AC1EAE3ABA8E532636D85B2187FFC8D07B651F1703991412A0C3F5DB50
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -97,6 +97,7 @@ import riClause from './riAdministration/riClause/riClause';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 import './ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria';
+import './ipInspectAdministration/ipMaintenance/ipMaintenance';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
@@ -129,6 +130,10 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
 import './codeMaintenance/issuetoUpdate/issuetoUpdate';
+import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
+import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
+import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
+import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -222,6 +227,7 @@ export default angular.module( 'app.components', [
     'app.ipglobalparams',
     'app.iptypeparams',
     'app.ipdefaultcriteria',
+    'app.ipmaintenance',
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     'app.approvalgroup',
@@ -251,6 +257,10 @@ export default angular.module( 'app.components', [
     'app.gtescalation',
     'app.issuetoupdate',
     'app.rimasterrelation',
-    'app.rimaintenance'
+    'app.rimaintenance',
+    'app.cacategory',
+    'app.chlettertype',
+    'app.cahumanfactorycategory',
+    chProcessReportType.name
 ] )
     .controller( 'ComponentController', ComponentController );

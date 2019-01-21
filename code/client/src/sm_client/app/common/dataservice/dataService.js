@@ -1,4 +1,4 @@
-// LINT_TAG 503C3D23C541CCE73291E7E6DA01992C61EB6E1599C62948DB66C3EDC7F172C8
+// LINT_TAG EF854C86EA3284A330D50FD07627B08E7B4618C0AE1E9EE0010CA2BBD2C0FBAA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -497,6 +497,10 @@ class DataService {
 
     getIpInspectionListing() {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
+    }
+
+    queryIPInspectList( params ) {
+        return this.doPut('ip/queryIPInspectList', params);
     }
 
     getWorkOrderSerialList(params) {
@@ -1756,6 +1760,14 @@ class DataService {
         return this.doPut('find/partCriticality', params);
     }
 
+    listPartCriticalities(params) {
+        return this.doPut('cm/listPartCriticalities', params);
+    }
+
+    saveOrUpdatePartCriticality(params) {
+        return this.doPut('cm/updateSavePartCriticality', params);
+    } 
+
     //Corrective Action
     // TODO Remove
     getCAList(params) {
@@ -2090,8 +2102,8 @@ class DataService {
         return this.doPut('ch/createOrUpdate', params);
     }
 
-    saveChDiscrepancy(params) {
-        return this.doPut('ch/saveDiscrepancy', params);
+    saveChProductComplaint(params) {
+        return this.doPut('ch/saveProductComplaint', params);
     }
 
     getChSerialMaster(params) {
@@ -2114,9 +2126,49 @@ class DataService {
         return this.doPut('ch/getChTypes', params);
     }
 
-    // processToNextNcStatus(params) {
-    //     return this.doPut('nc/processToNextNcState', params);
-    // }
+    getAllocatedBasedOnLetterForProduct(params) {
+        return this.doPut('ch/getChSerialMasterFromChSerialProduct', params);
+    }
+
+    getAllocatedBasedOnLetterForEvaluation(params) {
+        return this.doPut('ch/getChSerialMasterFromChSerialEvaluation', params);
+    }
+
+    saveChSerialProductPerLetterPerTracebility(params) {
+        return this.doPut('ch/saveChSerialProduct', params);
+    }
+
+    deleteChSerialProduct(params) {
+        return this.doPut('ch/deleteChSerialProduct', params);
+    }
+
+    getNextStatusAssignToCh(params) {
+        return this.doPut('ch/getNextStatusAssignTo', params);
+    }
+
+    processToNextChStatus(params) {
+        return this.doPut('ch/processToNextState', params);
+    }
+
+    loadComplaintCodeBasedOnChTypeForCh(params) {
+        return this.doPut('ch/getComplaintCodeBasedOnChTypeForCh', params);
+    }
+
+    loadProductGroupBasedOnChTypeForCh(params) {
+        return this.doPut('ch/loadProductGroupBasedOnChTypeForCh', params);
+    }
+
+    loadProductSubGroupBasedOnChTypeForCh(params) {
+        return this.doPut('ch/loadProductSubGroupBasedOnChTypeForCh', params);
+    }
+
+    getEnvironmentCodeList(params) {
+        return this.doPut('ch/getEnvironmentCodeList', params);
+    } 
+
+    getChLetterList(params) {
+        return this.doPut('ch/letterList', params);
+    } 
 
     // saveCaCoForNc(params) {
     //     return this.doPut('nc/saveCaCoForNc', params);
@@ -3168,6 +3220,10 @@ class DataService {
         return this.doPut('find/getClauseCodes', params);
     }
 
+    findSourceCodeList(params) {
+        return this.doPut('find/sourceCode', params);
+    }
+
     //PwAdmins
     getIPPwAdmin() {
         return this.doPut('ip/pwAdmin');
@@ -3262,6 +3318,10 @@ class DataService {
 
     getCustomerData(params) {
         return this.doPut('customer/getCustomer', params);
+    }
+
+    getCustomerDefaultSite(params) {
+        return this.doPut('customer/getCustomerDefaultSite', params);
     }
 
     assignSerialNumbersToWO(params) {
@@ -3718,6 +3778,10 @@ class DataService {
 
     getMemoHistText(params) {
         return this.doPut('/getMemoHist', params);
+    }
+
+    getAutoLevelsList() {
+        return this.doPut('/getAutoLevelsList');
     }
 
     ipInsertCommonCriteria(params) {
@@ -4282,6 +4346,19 @@ class DataService {
         return this.doPut('cm/getComplaintCodeList', params);
     }
 
+    findComplaintCodeList(params) {
+        return this.doPut('find/complaintCodeList', params);
+    }
+
+    //CH Process Report Type
+    getChProcessReportList(params) {
+        return this.doPut('ch/getChProcessReportList', params);
+    }
+
+    updateSaveChProcessReport(params) {
+        return this.doPut('ch/updateSaveChProcessReport', params);
+    }
+
     getDefectList(params) {
         return this.doPut('ncGeneral/getDefectList', params);
     }
@@ -4717,8 +4794,44 @@ class DataService {
         return this.doPut("/ri/saveDataRiSpecificCriteria", params);
     }
 
+    getRiMasterRelationQueryResult(params){
+        return this.doPut("/ri/riMasterRelationQuery", params);
+    }
+
+    getRiSampleLevelListForRiMaster(params){
+        return this.doPut("/ri/getRiSampleLevelListForRiMaster", params);
+    }
+
+    getRiSampleLevelListForRiMaster(params){
+        return this.doPut("/ri/getRiSampleLevelListForRiMaster", params);
+    }
+
+    getRiFirstReceiptHistoryList(params){
+        return this.doPut("/ri/getRiFirstReceiptHistoryList", params);
+    }
+
+    getRiSkipLotHistoryList(params){
+        return this.doPut("/ri/getRiSkipLotHistoryList", params);
+    }
+
+    saveUpdateDeleteRiMasterRecord(params){
+        return this.doPut("/ri/saveUpdateDeleteRiMasterRecord", params);
+    }
+
+    riMasterMassUpdate(params){
+        return this.doPut("/ri/riMasterMassUpdate", params);
+    }
+
+    saveUpdateRiSampleLevelList(params){
+        return this.doPut("/ri/saveUpdateRiSampleLevelList", params);
+    }
+
     getPartFamilies(params) {
         return this.doPut("itemMaster/getPartFamilies", params);
+    }
+
+    getRiSampleLevelHistoryList(params) {
+        return this.doPut("/ri/getRiSampleLevelHistoryList", params);
     }
 
     //AC Business Unit Setup
@@ -5358,10 +5471,12 @@ class DataService {
     listGTMaster(params) {
         return this.doPut("gt/getGtMaster", params);
     }
+    queryGtMaster(params) {
+        return this.doPut("gt/queryGtMaster", params);
+    }
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
     }
-
     getgtMasterToolUsage(params) {
         return this.doPut("gt/getGtMasterUsage", params);
     }
@@ -5786,6 +5901,10 @@ class DataService {
         return this.doPut('ncGeneral/saveCaEscalationData', params);
     }
 
+    updateSaveRiTransact(params) {
+        return this.doPut('ri/updateSaveRiTransact', params);
+    }
+
     getSampleMethodListForCodeMaintenance(params) {
         return this.doPut('cm/getSampleMethodList', params);
     }
@@ -5841,6 +5960,42 @@ class DataService {
     riCommodityToCommonCritSaveOrUpdate(params) {
         return this.doPut('ri/riCommodityToCommonCritSaveOrUpdate', params);
     }
+
+    getCaCategoryListByQuery(params) {
+        return this.doPut('ca/getCaCategoryListByQuery', params);
+    }
+
+    saveCaCategoryData(params) {
+        return this.doPut('ca/updateCaCategory', params);
+    }
+    updateSaveSrReceiver(params) {
+        return this.doPut('sr/updateSaveSrReceiver', params);
+    }
+
+    getInspToLotQtyList(params) {
+        return this.doPut('cm/getInspToLotQtyList', params);
+    }
+
+    inspToLotQtySaveOrUpdate(params) {
+        return this.doPut('cm/InspToLotQtySaveOrUpdate', params);
+    }
+
+	getCaHumanFactoryCategoryListByQuery(params) {
+        return this.doPut('ca/getCaHumanFactoryCategoryListByQuery', params);
+    }
+
+    saveCaHumanFactoryCategoryData(params) {
+        return this.doPut('ca/updateCaHumanFactoryCategory', params);
+    }
+
+    getChLetterTypeList(params) {
+        return this.doPut('ch/getChLetterTypeList', params);
+    }
+
+    updateSaveChLetterType(params) {
+        return this.doPut('ch/updateSaveChLetterType', params);
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

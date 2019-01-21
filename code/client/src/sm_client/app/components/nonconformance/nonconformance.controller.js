@@ -1,4 +1,4 @@
-// LINT_TAG EDD4886F9A256C4FB05F506CDE55A0EC1B618281039A85238C950F6B1BC1EC9D
+// LINT_TAG 5892F932CB97B605EBEEA40E3D0111239DCFB5114E479DBC7E818F6C7E49F6F8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13,7 +13,7 @@ import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSeg
 import * as dx from 'DevExpress';
 
 class NonconformanceController extends ComponentController {
-    constructor ( name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
+    constructor ( name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = nonconformancedomain;
         this.nonconformanceservice = nonconformanceservice;
@@ -26,8 +26,10 @@ class NonconformanceController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.getPwadmin();
+        this.messageDialogBoxService = messageDialogBoxService;
         this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
         this.ncTypeListGenericName = this.enums.NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.ncCaTypeGridContainer = "ncCaTypeGridContainer";
         this.ncTypeListGridData = [];
         this.ncSubscriptionGridContainer = 'ncSubscriptionGridContainer';
         this.ncSubscriptionGridData = [];
@@ -51,6 +53,15 @@ class NonconformanceController extends ComponentController {
         this.subscriptionIdentifiers = [];
         if ( !this.vari ) {
             this.initLanguage( $timeout );
+        }
+
+        if (this.vari) {
+            this.caTypeListGridConfig = this.getCaTypeListGridConfigs(this.vari);
+        } else {
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                this.vari = this.dataService.returnLanguage();
+                this.caTypeListGridConfig = this.getCaTypeListGridConfigs(this.vari);
+            });
         }
 
         this.domain.isShopFloorNc = ( $state.current.name.includes( 'shopfloorexecution' ) );
@@ -138,12 +149,29 @@ class NonconformanceController extends ComponentController {
         this.dataService.getNcPwAdmin( params )
             .then( data => {
                 $log.info( 'get pwadmin: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
+                if ( data.data.message ) {
+                    this.$state.go( 'error', { "data": data.data.message } );
                 } else {
                     this.domain.setPwadmin( data.data.ncPwAdmin );
+                    this.getCAPwadmin();
                 }
             } );
+    }
+
+    getCAPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getCaPwAdmin(params).then(data => {
+            $log.info('get pwadmin: ', data.data);
+            if (data.data.message) {
+                let warningMessage = vm.vari[0][data.data.message] ? vm.vari[0][data.data.message] : data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.caPwadmin = data.data.caPwadmin;
+            }
+        });
     }
 
     getPaddedSn ( ncsn ) {
@@ -294,9 +322,9 @@ class NonconformanceController extends ComponentController {
         angular.element( '#processReport' ).modal( 'show' );
     }
 
-    downloadReport () {
+    downloadReport (reportType) {
         if ( this.validateRequestData() ) {
-            let form = this.constructDownloadForm();
+            let form = this.constructDownloadForm(reportType);
             form.submit();
             document.body.removeChild( form );
         }
@@ -315,9 +343,9 @@ class NonconformanceController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm () {
+    constructDownloadForm (reportType) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'nc/getReport';
+        var url = this.API_BASE_URL + "nc/get" + reportType;
         var form = document.createElement( "form" );
         form.method = "POST";
         form.action = url;
@@ -410,6 +438,16 @@ class NonconformanceController extends ComponentController {
 
     allowModifyKeyData () {
         return !this.domain.isNCOnHold() && this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.ncData && this.domain.ncData.seralized);
+    }
+
+    allowPrintLabel () {
+        return (
+            !this.domain.isNCOnHold() && 
+            this.keyDataNcsn && 
+            this.domain.getNcData() && 
+            this.domain.getNcData().ncTypeObject && 
+            (this.domain.getNcData().ncTypeObject.printLabels === 'T')
+        );
     }
 
     checkCurrentPage ( pageName ) {
@@ -651,7 +689,7 @@ class NonconformanceController extends ComponentController {
                     };
                     this.dataService.getNcRecord(params1).then(data1 => {
                         if (data1.data.message) {
-                            this.warningMemssage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                            this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
                             angular.element('#warningMessNc').modal('show');
                         } else {
                             this.domain.setNcData(data1.data);
@@ -1909,7 +1947,7 @@ class NonconformanceController extends ComponentController {
             return this.nonconformanceservice.getAllCustomElements(params).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
                     if (data.elements && data.elements.length > 0) {
@@ -2154,6 +2192,132 @@ class NonconformanceController extends ComponentController {
                 return true;
             }
         })
+    }
+
+    createCa() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+        }
+        this.nonconformanceservice.getCaTypesListForSpc(params).then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.caTypeListGridData = data.caTypes;
+                if (this.caTypeListGridData.length > 1) {
+                    angular.element('#caTypeModal').modal('show');
+                } else if (this.caTypeListGridData.length == 1) {
+                    this.createCaWithCaType(this.caTypeListGridData[0].type)
+                } else {
+                    this.messageDialogBoxService.show(this.vari[0].NO_TYPES_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        });
+    }
+
+    selectedCaType() {
+        let rows = getGridInstance(this.ncCaTypeGridContainer).getSelectedRowsData();
+        if(rows.length > 0) {
+            this.createCaWithCaType(rows[0]);
+        }
+    }
+
+    createCaWithCaType(caType) {
+        let params = {
+            loginId: this.userData.loginId,
+            isCaCreating: true,
+            isCaUpdating: false,
+            isCaDeleting: false,
+            userAcceptedAllWarnings : true,
+            businessUnit: this.userData.businessUnit,
+            correct: {
+                caType: caType.type,
+                caStatus: 'NEW',
+                // caPn: this.domain.currentSelectedRecord.partNumber,
+                // caPnRev: this.domain.currentSelectedRecord.partRevision,
+                // workOrder: this.domain.currentSelectedRecord.workOrder,
+                caPn: '',
+                caPnRev: '',
+                workOrder: '',
+                businessUnit: this.userData.businessUnit,
+                typeRev: 1
+            },
+            followupText: '',
+            effectivenessText: '',
+            dateExtendedComments: ''
+        };
+        this.nonconformanceservice.saveCaIdentification(params).then(data => {
+            if(data.isSuccess) {
+                this.handleCreatedCaRecord(data.caRecord, caType);
+            } else {
+                this.messageDialogBoxService.show('Unable to create CA! This should never happen!', this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    handleCreatedCaRecord(caRecord, caType) {
+        let params = {
+            casn: caRecord.casn,
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            isCaViewOnly: false
+        };
+        this.nonconformanceservice.getCaRecord(params).then(data => {
+            if(data.message) {
+                let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                $log.info('getCaRecord', data);
+//                this.dataService.setCaData(data);
+                // this.dataService.setCaReturnState(this.$state.current.name);
+                this.$state.go('app.correctiveaction.caidentification', { caParams: data, caReturnState: this.$state.current.name } );
+            }
+        });
+    }
+
+    getCaTypeListGridConfigs () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let self = this;
+        gridConfig.columns = self.getCaTypeListGridColumns( self.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            e.component.selectRows(e.key, false);
+        };
+        return gridConfig;
+    }
+
+    getCaTypeListGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'type',
+                "caption":   lang.CA_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.CA_TYPE_DESCRIPTION
+            }
+        ];
+        return columns;
     }
 
 }

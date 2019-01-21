@@ -1,4 +1,4 @@
-// LINT_TAG 3E00A9A4E0614FF849A9DF8F11D14639F456A9B5E6599C948A08A26EF0DE3E94
+// LINT_TAG B752D9A5352E25426DBB79D4381EE07F680164FE674ED3A184F02843BA128064
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1947,10 +1947,10 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap.RIfrmRiRecord70 ? this.userData.menuAccessMap.RIfrmRiRecord70.accessType : "N"
                             },
                             {
-                                "isVisible": true,
+                                "isVisible": this.userCanViewPage('RIfrmRiCommodityToCriteria70'),
                                 "name": lang.COMMODITY_TO_COMMON_RELATION,
                                 "url": "app.ricommoditytocommonrelation.ricommodityquery",
-                                "accessType": "E"
+                                "accessType": this.userData.menuAccessMap.RIfrmRiCommodityToCriteria70 ? this.userData.menuAccessMap.RIfrmRiCommodityToCriteria70.accessType : "N"
                             },
                             {
                                 "isVisible": this.userCanViewPage('RIfrmClauseToCriteria70'),
@@ -1959,10 +1959,16 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap.RIfrmClauseToCriteria70 ? this.userData.menuAccessMap.RIfrmClauseToCriteria70.accessType : "N"
                             },
                             {
-                                "isVisible": true,
+                                "isVisible": this.userCanViewPage('RIfrmRiPgrpToCrit70'),
                                 "name": lang.PART_GROUP_TO_COMMON_RELATION,
                                 "url": "app.ripartgrouptocommonrelation.ripartgroupquery",
-                                "accessType": "E"
+                                "accessType": this.userData.menuAccessMap.RIfrmRiPgrpToCrit70 ? this.userData.menuAccessMap.RIfrmRiPgrpToCrit70.accessType : "N"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmGInspLevelToLot99'),
+                                "name": lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
+                                "url": "app.inspectionleveltolotqty.inspectionlevellist",
+                                "accessType": this.userData.menuAccessMap.RIfrmGInspLevelToLot99 ? this.userData.menuAccessMap.RIfrmGInspLevelToLot99.accessType : "N"
                             },
                         ]
                     },
@@ -2001,7 +2007,7 @@ class AppController extends ComponentController {
                             {
                                 "isVisible": this.userCanViewPage('RIfrmRiMaster70'),
                                 "name": lang.RI_MASTER_RELATION,
-                                "url": "app.rimasterrelation",
+                                "url": "app.rimasterrelation.rimasterrelationquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
                             }
                         ]
@@ -2018,7 +2024,18 @@ class AppController extends ComponentController {
                 "heading": lang.INPROCESS_INSPECTION,
                 "menuItem": [
                     {
-                        "menuName": lang.PROCESS
+                        "menuName": lang.PROCESS,
+                        "ul": [{
+                            "li": [
+                                {
+                                    "isVisible": this.userCanViewPage('IPfrmIpInspect4'),
+                                    "name": lang.IN_PROCESS_INSPECTION,
+                                    "url": "app.ipinspect.ipinspectlist",
+                                    "accessType": this.userData.menuAccessMap.IPfrmIpInspect4 ? this.userData.menuAccessMap.IPfrmIpInspect4.accessType : "N"
+                                }
+                            ]
+                        }]
+                        
                     },
                     {
                         "menuName": lang.REPORTS
@@ -2027,9 +2044,7 @@ class AppController extends ComponentController {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
                             {
-                                "name": lang.CODE_MAINTENANCE,
-                                "li": [
-                                ]
+                                "name": lang.CODE_MAINTENANCE
                             },
                             {
                                 "name": lang.GENERAL,
@@ -2048,10 +2063,22 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.IPfrmIpCommCrit121 ? this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType : "N"
                                     },
                                     {
+                                        "isVisible": this.userCanViewPage('IPfrmIpDefaultCriteria121'),
+                                        "name": lang.DEFAULT_CRITERIA,
+                                        "url": "app.ipdefaultcriteria",
+                                        "accessType": this.userData.menuAccessMap.IPfrmIpDefaultCriteria121 ? this.userData.menuAccessMap.IPfrmIpDefaultCriteria121.accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('IPfrmIpFirstReceipt121'),
                                         "name": lang.FAI_INSPECT,
                                         "url": "app.fai.faiquery",
                                         "accessType": this.userData.menuAccessMap.IPfrmIpFirstReceipt121 ? this.userData.menuAccessMap.IPfrmIpFirstReceipt121.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('IPfrmIpRecord121'),
+                                        "name": lang.INPROCESS_INSPECTION_MAINTENANCE,
+                                        "url": "app.ipmaintenance.ipmaintenancelist",
+                                        "accessType": this.userData.menuAccessMap.IPfrmIpRecord121 ? this.userData.menuAccessMap.IPfrmIpRecord121.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpOperationToCrit121'),
@@ -2077,12 +2104,6 @@ class AppController extends ComponentController {
                                         "name": lang.SPECIFIC_CRITERIA,
                                         "url": "app.specificcriteria.specificcriteriaquery",
                                         "accessType": this.userData.menuAccessMap.IPfrmIpCriteria121 ? this.userData.menuAccessMap.IPfrmIpCriteria121.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('IPfrmIpDefaultCriteria121'),
-                                        "name": lang.DEFAULT_CRITERIA,
-                                        "url": "app.ipdefaultcriteria",
-                                        "accessType": this.userData.menuAccessMap.IPfrmIpDefaultCriteria121 ? this.userData.menuAccessMap.IPfrmIpDefaultCriteria121.accessType : "N"
                                     },
                                 ]
                             }
@@ -2700,6 +2721,18 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
+                                    {   
+                                        "isVisible": this.userCanViewPage('CAfrmCaDiscrepCatCodes168'),
+                                        "name": lang.CATEGORY,
+                                        "url": "app.cacategory.cacategoryquery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168 ? this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaHumanFactorCategory168'),
+                                        "name": lang.HUMAN_FACTORY_CATEGORY,
+                                        "url": "app.cahumanfactorycategory.cahumanfactorycategoryquery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168 ? this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168.accessType : "N"
+                                    },
                                 ]
                             },
                             {
@@ -2768,7 +2801,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
                                         "name": lang.GT_MASTER,
-                                        "url": "app.gtmaster.gtmasterquery",// app.gageandtool.gtprocess
+                                        "url": "app.gtmaster.gtmastergridview",// app.gageandtool.gtprocess
                                         //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     },
                                     {
@@ -3215,6 +3248,23 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": lang.GENERAL
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChStandardLetter506'),
+                                        "name": lang.CH_LETTER_TYPE,
+                                        "url": "app.chlettertype.chlettertypelist",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChStandardLetter506 ? this.userData.menuAccessMap.CHfrmChStandardLetter506.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaProcessReport416'),
+                                        "name": lang.CA_PROCESS_REPORT_TYPE,
+                                        "url": "app.chprocessreporttype.chprocessreporttypelist",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -3362,6 +3412,12 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
+                                        "name": lang.ACTION,
+                                        "url": "app.codemaintenance.action.actionquery",
+                                        "isVisible": this.userCanViewPage('MDfrmAction953'),
+                                        "accessType": this.userData.menuAccessMap.MDfrmAction953 ? this.userData.menuAccessMap.MDfrmAction953.accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('MDfrmBinLocation953'),
                                         "name": lang.BIN_LOCATION,
                                         "url": "app.codemaintenance.binlocation.binlocationquery",
@@ -3374,6 +3430,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmCause953 ? this.userData.menuAccessMap.MDfrmCause953.accessType : "N"
                                     },
                                     {
+                                        "isVisible": this.userCanViewPage('MDfrmCommodity953'),
+                                        "name": lang.COMMODITY_CODE,
+                                        "url": "app.codemaintenance.commoditycode.commoditycodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmCommodity953 ? this.userData.menuAccessMap.MDfrmCommodity953.accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('MDfrmComplaintCode953'),
                                         "name": lang.COMPLAINT_CODE,
                                         "url": "app.codemaintenance.complaintcode.complaintcodequery",
@@ -3384,6 +3446,24 @@ class AppController extends ComponentController {
                                         "name": lang.CORRECTIVE_ACTION,
                                         "url": "app.codemaintenance.correctiveactioncode.correctiveactioncodequery",
                                         "accessType": this.userData.menuAccessMap.MDfrmCorrectiveAction953 ? this.userData.menuAccessMap.MDfrmCorrectiveAction953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmCriteriaClassification953'),
+                                        "name": lang.CRITERIA_CLASSIFICATION,
+                                        "url": "app.codemaintenance.criteriaclassification.criteriaclassificationquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmCriteriaClassification953 ? this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmCriteriaStatus953'),
+                                        "name": lang.CRITERIA_STATUS,
+                                        "url": "app.codemaintenance.criteriastatus.criteriastatusquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmCriteriaStatus953 ? this.userData.menuAccessMap.MDfrmCriteriaStatus953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmCustomerMaster953'),
+                                        "name": lang.CUSTOMER_MASTER,
+                                        "url": "app.codemaintenance.customermaster.customermasterquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmCustomerMaster953 ? this.userData.menuAccessMap.MDfrmCustomerMaster953.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmDataSegments953'),
@@ -3410,16 +3490,76 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmDesignAuthority953 ? this.userData.menuAccessMap.MDfrmDesignAuthority953.accessType : "N"
                                     },
                                     {
+                                        "isVisible": this.userCanViewPage('MDfrmFactory953'),
+                                        "name": lang.FACTORY_CODE,
+                                        "url": "app.codemaintenance.factorycode.factorycodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmFactory953 ? this.userData.menuAccessMap.MDfrmFactory953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmFinding953'),
+                                        "name": lang.FINDING_CODE,
+                                        "url": "app.codemaintenance.findingcode.findingcodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
+                                    },
+                                    {
+                                        "name": lang.LOCATION_CODE,
+                                        "url": "app.codemaintenance.locationcode.locationcodequery",
+                                        "isVisible": this.userCanViewPage('MDfrmLocation953'),
+                                        "accessType": this.userData.menuAccessMap.MDfrmLocation953 ? this.userData.menuAccessMap.MDfrmLocation953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SPCfrmSpcMachine454'),
+                                        "name": lang.MACHINE_CODE,
+                                        "url": "app.codemaintenance.machinecode.machinecodequery",
+                                        "accessType": this.userData.menuAccessMap.SPCfrmSpcMachine454 ? this.userData.menuAccessMap.SPCfrmSpcMachine454.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmManufacturer953'),
+                                        "name": lang.MANUFACTURER,
+                                        "url": "app.codemaintenance.manufacturer.manufacturerquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmManufacturer953 ? this.userData.menuAccessMap.MDfrmManufacturer953.accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('MDfrmOperation953'),
                                         "name": lang.OPERATION_CODE,
                                         "url": "app.operationcode.operationcodequery",
                                         "accessType": this.userData.menuAccessMap.MDfrmOperation953 ? this.userData.menuAccessMap.MDfrmOperation953.accessType : "N"
                                     },
                                     {
+                                        "isVisible": this.userCanViewPage('MDfrmPartCriticalityCode953'),
+                                        "name": lang.PART_CRITICALITY_CODE,
+                                        "url": "app.codemaintenance.partcriticalitycode.partcriticalitycodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmPartCriticalityCode953 ? this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType : "N"
+                                    },
+                                    {
+                                        "name": lang.PART_GROUP,
+                                        "url": "app.codemaintenance.partgroup.partgroupquery",
+                                        "isVisible": this.userCanViewPage('MDfrmPartGroup953'),
+                                        "accessType": this.userData.menuAccessMap.MDfrmPartGroup953 ? this.userData.menuAccessMap.MDfrmPartGroup953.accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('MDfrmProgram953'),
                                         "name": lang.PROGRAM_CODE,
                                         "url": "app.codemaintenance.programcode.programcodequery",
                                         "accessType": this.userData.menuAccessMap.MDfrmProgram953 ? this.userData.menuAccessMap.MDfrmProgram953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmProject953'),
+                                        "name": lang.PROJECT,
+                                        "url": "app.codemaintenance.project.projectquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmProject953 ? this.userData.menuAccessMap.MDfrmProject953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmStandardText953'),
+                                        "name": lang.STANDARD_TEXT,
+                                        "url": "app.codemaintenance.standardtext.standardtextquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
+                                    },
+                                    {
+                                        "name": lang.WAREHOUSE,
+                                        "url": "app.codemaintenance.warehouse.warehousequery",
+                                        "isVisible": this.userCanViewPage('RIfrmGWarehouse92'),//TODO: need to update
+                                        "accessType": this.userData.menuAccessMap.RIfrmGWarehouse92 ? this.userData.menuAccessMap.RIfrmGWarehouse92.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmGWorkCenter188'),//TODO: need to update
@@ -3433,96 +3573,6 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.workordertype.workordertypequery",
                                         "accessType": this.userData.menuAccessMap.NCfrmGWorkOrderType188 ? this.userData.menuAccessMap.NCfrmGWorkOrderType188.accessType : "N"
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmFactory953'),
-                                        "name": lang.FACTORY_CODE,
-                                        "url": "app.codemaintenance.factorycode.factorycodequery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmFactory953 ? this.userData.menuAccessMap.MDfrmFactory953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmCommodity953'),
-                                        "name": lang.COMMODITY_CODE,
-                                        "url": "app.codemaintenance.commoditycode.commoditycodequery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmCommodity953 ? this.userData.menuAccessMap.MDfrmCommodity953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmCustomerMaster953'),
-                                        "name": lang.CUSTOMER_MASTER,
-                                        "url": "app.codemaintenance.customermaster.customermasterquery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmCustomerMaster953 ? this.userData.menuAccessMap.MDfrmCustomerMaster953.accessType : "N"
-                                    },
-                                    {
-                                        "name": lang.WAREHOUSE,
-                                        "url": "app.codemaintenance.warehouse.warehousequery",
-                                        "isVisible": this.userCanViewPage('RIfrmGWarehouse92'),//TODO: need to update
-                                        "accessType": this.userData.menuAccessMap.RIfrmGWarehouse92 ? this.userData.menuAccessMap.RIfrmGWarehouse92.accessType : "N"
-                                    },
-                                    {
-                                        "name": lang.LOCATION_CODE,
-                                        "url": "app.codemaintenance.locationcode.locationcodequery",
-                                        "isVisible": this.userCanViewPage('MDfrmLocation953'),
-                                        "accessType": this.userData.menuAccessMap.MDfrmLocation953 ? this.userData.menuAccessMap.MDfrmLocation953.accessType : "N"
-                                    },
-                                    {
-                                        "name": lang.PART_GROUP,
-                                        "url": "app.codemaintenance.partgroup.partgroupquery",
-                                        "isVisible": this.userCanViewPage('MDfrmPartGroup953'),
-                                        "accessType": this.userData.menuAccessMap.MDfrmPartGroup953 ? this.userData.menuAccessMap.MDfrmPartGroup953.accessType : "N"
-                                    },
-                                    {
-                                        "name": lang.ACTION,
-                                        "url": "app.codemaintenance.action.actionquery",
-                                        "isVisible": this.userCanViewPage('MDfrmAction953'),
-                                        "accessType": this.userData.menuAccessMap.MDfrmAction953 ? this.userData.menuAccessMap.MDfrmAction953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmFinding953'),
-                                        "name": lang.FINDING_CODE,
-                                        "url": "app.codemaintenance.findingcode.findingcodequery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmPartCriticalityCode953'),
-                                        "name": lang.PART_CRITICALITY_CODE,
-                                        "url": "app.codemaintenance.partcriticalitycode.partcriticalitycodequery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmPartCriticalityCode953 ? this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('SPCfrmSpcMachine454'),
-                                        "name": lang.MACHINE_CODE,
-                                        "url": "app.codemaintenance.machinecode.machinecodequery",
-                                        "accessType": this.userData.menuAccessMap.SPCfrmSpcMachine454 ? this.userData.menuAccessMap.SPCfrmSpcMachine454.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmCriteriaClassification953'),
-                                        "name": lang.CRITERIA_CLASSIFICATION,
-                                        "url": "app.codemaintenance.criteriaclassification.criteriaclassificationquery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmCriteriaClassification953 ? this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmManufacturer953'),
-                                        "name": lang.MANUFACTURER,
-                                        "url": "app.codemaintenance.manufacturer.manufacturerquery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmManufacturer953 ? this.userData.menuAccessMap.MDfrmManufacturer953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmProject953'),
-                                        "name": lang.PROJECT,
-                                        "url": "app.codemaintenance.project.projectquery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmProject953 ? this.userData.menuAccessMap.MDfrmProject953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmCriteriaStatus953'),
-                                        "name": lang.CRITERIA_STATUS,
-                                        "url": "app.codemaintenance.criteriastatus.criteriastatusquery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmCriteriaStatus953 ? this.userData.menuAccessMap.MDfrmCriteriaStatus953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmStandardText953'),
-                                        "name": lang.STANDARD_TEXT,
-                                        "url": "app.codemaintenance.standardtext.standardtextquery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
-                                    }
                                 ]
                             }
                         ]
@@ -3543,6 +3593,12 @@ class AppController extends ComponentController {
                                         "name": lang.CONTRACT_TO_PROGRAM_REL,
                                         "url": "app.contracttoprogramrelation.contracttoprogramrelationquery",
                                         "accessType": this.userData.menuAccessMap.NCfrmContractToProgram199 ? this.userData.menuAccessMap.NCfrmContractToProgram199.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGAgeHours199'),
+                                        "name": lang.DAY_OF_WEEK,
+                                        "url": "app.dayofweek",
+                                        "accessType": this.userData.menuAccessMap.NCfrmGAgeHours199 ? this.userData.menuAccessMap.NCfrmGAgeHours199.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmGDefectLocToDefect199'),
@@ -3586,12 +3642,6 @@ class AppController extends ComponentController {
                                         "url": "app.projecttoprogramrelation.projecttoprogramrelationquery",
                                         "accessType": this.userData.menuAccessMap.NCfrmProjectToProgram199 ? this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType : "N"
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPage('NCfrmGAgeHours199'),
-                                        "name": lang.DAY_OF_WEEK,
-                                        "url": "app.dayofweek",
-                                        "accessType": this.userData.menuAccessMap.NCfrmGAgeHours199 ? this.userData.menuAccessMap.NCfrmGAgeHours199.accessType : "N"
-                                    }
                                 ]
                             }
                         ]
@@ -3601,6 +3651,12 @@ class AppController extends ComponentController {
                         "ul": [
                             {
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmItemMaster953'),
+                                        "name": lang.ITEM_MASTER,
+                                        "url": "app.itemmaster.itemmasterquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmItemMaster953 ? this.userData.menuAccessMap.MDfrmItemMaster953.accessType : "N"
+                                    },
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmRouting953'),
                                         "name": lang.ROUTING,
@@ -3613,12 +3669,6 @@ class AppController extends ComponentController {
                                         "url": "app.masterdata.mdworkorder.woquery",
                                         "accessType": this.userData.menuAccessMap.SFEtsWOPriority834 ? this.userData.menuAccessMap.SFEtsWOPriority834.accessType : "N"
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmItemMaster953'),
-                                        "name": lang.ITEM_MASTER,
-                                        "url": "app.itemmaster.itemmasterquery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmItemMaster953 ? this.userData.menuAccessMap.MDfrmItemMaster953.accessType : "N"
-                                    }
                                 ]
                             }
                         ]

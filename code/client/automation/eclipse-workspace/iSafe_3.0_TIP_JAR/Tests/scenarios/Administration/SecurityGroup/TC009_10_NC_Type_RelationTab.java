@@ -21,14 +21,13 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 	}
 
 
-	public void NC_Type_RelationTab()
+	public void ncTypeRelationTab()
 	{
 		obj.driver = driver;
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+		String dropdownOptions = retrieve("DropdownOptions");
 		String securityGroup = retrieve("SecurityGroup");
 		String securityGroupDescription = retrieve("Description");
 		String ncType = retrieve("NC_Type");
@@ -36,112 +35,151 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 		String ncDescription = retrieve("NC_Description");
 		String inactiveNCType = retrieve("InactiveNCType");
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		administration.clickOnTab("Security Group");	
+		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
-		administration.clickOnSecurityGroupTabs("NC Type Relation");
-		
-		administration.verifyTabMayPresent("NC Type Relation");
+		clickOnTab("NC Type Relation");
+
+
 		//WR-V-35484-0180.01
+		testStepInfo("WR-V-35484-0180.01");
+		administration.verifyTabMayPresent("NC Type Relation");
 		administration.verifyGridMayPresent("gridListContainer");
-		
+
+		//To delete all existing Rows
+		administration.deleteExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
+
 		//WR-V-35484-0180.08
+		testStepInfo("WR-V-35484-0180.08");
 		administration.verifySecurityGroupGridConfigurationButton("New");
-		
+
 		//WR-V-35484-0180.09
+		testStepInfo("WR-V-35484-0180.09");
 		administration.verifySecurityGroupGridConfigurationButton("Delete");
-				
+
 		//WR-V-35484-0180.02
+		testStepInfo("WR-V-35484-0180.02");
 		administration.verifySecurityGroupColumnHeader("NC Type");
 		//WR-V-35484-0180.03
+		testStepInfo("WR-V-35484-0180.03");
 		administration.verifySecurityGroupColumnHeader("Description");
-		
+
 		//WR-V-35484-0180.10
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "New");
+		testStepInfo("WR-V-35484-0180.10");
+		administration.verifyDataIsAlreadyExist("NC Type", ncType, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
+		clickOnConfigurationButton("New","tab_secGrpToNcType" );
 		administration.verifyNewRowMayInserted("NC Type");
-		
+
 		//WR-V-35484-0180.12
+		testStepInfo("WR-V-35484-0180.12");
 		administration.clickonColumn("NC Type");
 		administration.clickonDropdownIcon("NC Type");
 		administration.clickonDropdownOption("NC Type", ncType);
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Save");
-		
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
+		verifyRecordIsInserted("NC Type", ncType, "tab_secGrpToNcType");
+
 		//WR-V-35484-0180.13
+		testStepInfo("WR-V-35484-0180.13");
 		administration.verifyFindFormData("tab_secGrpToNcType","Description",ncDescription);
-		
+
 		//WR-V-35484-0180.11
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "New");
+		testStepInfo("WR-V-35484-0180.11");
+		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonColumn("NC Type");
 		administration.clickonDropdownIcon("NC Type");
 		administration.clickonDropdownOption("NC Type", ncType);
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Save");
-		//Verify that the warning message displays, then dismiss it:
-		accessControl.verifyModalWindowIsDisplayed();
-		accessControl.verifyModalWindowText("A duplicate NC Type Relation already exists. Please re-enter.");
-		clickOnButton("Ok");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Cancel");
-		
+		accessControl.clickonSaveConfigurationButton("tab_secGrpToNcType", "Save","A duplicate NC Type Relation already exists. Please re-enter.","Ok");
+		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
+
 		//WR-V-35484-0180.04
+		testStepInfo("WR-V-35484-0180.04");
 		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Create", "false");
 		//WR-V-35484-0180.05
+		testStepInfo("WR-V-35484-0180.05");
 		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Edit", "false");
 		//WR-V-35484-0180.06
+		testStepInfo("WR-V-35484-0180.06");
 		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To View", "false");
 		//WR-V-35484-0180.07
+		testStepInfo("WR-V-35484-0180.07");
 		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Close", "false");
-		
+
 		//WR-V-35484-0180.14
+		testStepInfo("WR-V-35484-0180.14");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Allow Ability To Create");
 		//WR-V-35484-0180.15
+		testStepInfo("WR-V-35484-0180.15");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Allow Ability To Create");
 		//WR-V-35484-0180.16
+		testStepInfo("WR-V-35484-0180.16");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Allow Ability To Edit");
 		//WR-V-35484-0180.17
+		testStepInfo("WR-V-35484-0180.17");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Allow Ability To Edit");
 		//WR-V-35484-0180.18
+		testStepInfo("WR-V-35484-0180.18");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Allow Ability To View");
 		//WR-V-35484-0180.19
+		testStepInfo("WR-V-35484-0180.19");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Allow Ability To View");
 		//WR-V-35484-0180.20
+		testStepInfo("WR-V-35484-0180.20");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Allow Ability To Close");
 		//WR-V-35484-0180.21
+		testStepInfo("WR-V-35484-0180.21");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Allow Ability To Close");
-		
-		//WR-V-35484-0180.22
-		administration.clickonColumn("NC Type");
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Delete");
-		administration.clickonDeletePopupButton("Delete Record","Yes");
+		//clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
+
+
+		//WR-V-35484-0180.26
+		testStepInfo("WR-V-35484-0180.26");
+		administration.clickOnExistingColumn("NC Type",ncType);
+		administration.clickonDropdownIcon("NC Type");
+		administration.clickonDropdownOption("NC Type", ncType2);
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
+
 		//WR-V-35484-0180.23
-  		administration.validateDropdownDefaultValue("D");
+		testStepInfo("WR-V-35484-0180.23");
+		administration.validateDropdownDefaultValue("D");
 		administration.validateDropdownValues("A");
 		administration.validateDropdownValues("D");
 		//WR-V-35484-0180.24
-		administration.SecurityGroupdropdownvalueAbbrevation("A = Allow Access to Only These Document Types");
-		administration.SecurityGroupdropdownvalueAbbrevation("D = Deny Access to These Document Types");
-		
+		testStepInfo("WR-V-35484-0180.24");
+		administration.SecurityGroupdropdownvalueAbbrevation("A = Allow Access to Only These Document Types","tab_secGrpToNcType");
+		administration.SecurityGroupdropdownvalueAbbrevation("D = Deny Access to These Document Types","tab_secGrpToNcType");
+
 		//WR-V-35484-0180.25
+		//In this requirement the option will be change on UI. 
+		//But according to functional the value will not selected.
+		//For your reference Inspect the element and change the value and check the "selected" attribute will not change. 
+		///It can change once we can make  select -> Save -> then swap the tabs then only the changes takes place.
+		//Please make as check it.
+		testStepInfo("WR-V-35484-0180.25");
+		administration.validateTypeAccessDropDownOption("Type Access",dropdownOptions );
 		administration.selectTypeAccessDropdownValue("A");
+		clickOnConfigurationButton("Save","white-bk");
+		clickOnTab("Security View");
+		clickOnTab("NC Type Relation");
 		administration.validateDropdownDefaultValue("A");
 		administration.selectTypeAccessDropdownValue("D");
+		clickOnConfigurationButton("Save","white-bk");
+		clickOnTab("Security View");
+		clickOnTab("NC Type Relation");
 		administration.validateDropdownDefaultValue("D");
-		
-		//WR-V-35484-0180.27
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "New");
-		administration.validateDropdownOptionNotPresent("NC Type", inactiveNCType);
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Cancel");
 
+		//WR-V-35484-0180.27
+		testStepInfo("WR-V-35484-0180.27");
+		clickOnConfigurationButton( "New","tab_secGrpToNcType");
+		administration.validateDropdownOptionNotPresent("NC Type", inactiveNCType);
+		clickOnConfigurationButton( "Cancel","tab_secGrpToNcType");
+
+		//WR-V-35484-0180.22
+		testStepInfo("WR-V-35484-0180.22");
+		administration.clickOnExistingColumn("NC Type",ncType2);
+		clickOnConfigurationButton("Delete","tab_secGrpToNcType");
+		administration.clickonDeletePopupButton("Delete Record","Yes");
 		
-		//WR-V-35484-0180.26
-		administration.clickOnExistingColumn("NC Type");
-		administration.clickonDropdownIcon("NC Type");
-		administration.clickonDropdownOption("NC Type", ncType2);
-		accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Save");
-				
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}

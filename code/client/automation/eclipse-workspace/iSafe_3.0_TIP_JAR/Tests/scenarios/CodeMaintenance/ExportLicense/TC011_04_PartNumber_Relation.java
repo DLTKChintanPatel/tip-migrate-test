@@ -20,7 +20,7 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords{
 	}
 
 
-	public void CodeMaintainance_PartNumber_Relation()
+	public void exportLicense_PartNumberRelation()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
@@ -42,14 +42,14 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords{
 		String partNumberRelationGridId = "pnExportRelListGridContainer";
 		String findPartNumberGridId = "partNumberListGridContainer";
 		clickOnSideTab("Access Control");
-		clickOnTab("Login ID");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Export License");
+		clickOnAccessControlTab("Export License");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
 		clickOnButton("Ok");		
-		administration.clickOnExistingColumn("Export License");
+		administration.clickOnExistingColumn("Export License",exportLicense);
 		administration.doubleClickOnElement("Export License",exportLicense);
 		clickOnTab("");
 
@@ -106,7 +106,7 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords{
 		
 		
 		//WR-V-35484-0430.10
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		administration.verifyTableContains("Business Unit", mbu, findPartNumberGridId);
 		administration.verifyTableContains("Business Unit", cbu, findPartNumberGridId);
 		
@@ -127,7 +127,7 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords{
 		
 		//WR-V-35484-0430.23
 		administration.clickOnExistingRow("Part Number", partNumber1, partNumberRelationGridId);
-		administration.clickonConfigurationButton("elPn", "Delete");
+		clickOnConfigurationButton("Delete","elPn");
 		administration.clickonDeletePopupButton("Delete Record?", "Yes");
 		
 		//WR-V-35484-0430.24 & WR-V-35484-0430.25
@@ -140,13 +140,13 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords{
 		
 		//WR-V-35484-0430.28
 		administration.clickOnExistingRow("Part Number", partNumber1, partNumberRelationGridId);
-		administration.clickonConfigurationButton("elPn", "Delete");
+		clickOnConfigurationButton( "Delete","elPn");
 		administration.clickonDeletePopupButton("Delete Record?", "Yes");
 		administration.clickOnExistingRow("Part Number", partNumber2, partNumberRelationGridId);
-		administration.clickonConfigurationButton("elPn", "Delete");
+		clickOnConfigurationButton("Delete","elPn");
 		administration.clickonDeletePopupButton("Delete Record?", "Yes");
 		administration.clickOnExistingRow("Part Number", partNumber3, partNumberRelationGridId);
-		administration.clickonConfigurationButton("elPn", "Delete");
+		clickOnConfigurationButton("Delete","elPn");
 		administration.clickonDeletePopupButton("Delete Record?", "Yes");
 		administration.clickOnTabs("Export License");
 		String oldRevision = administration.getFieldValue("Revision");

@@ -20,10 +20,11 @@ public class TC008_01 extends ApplicationKeywords{
 	}
 	
 	
-	public void MenuItemAccessSecurityGroup()
+	public void menuItemAccess_SecurityGroup()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
+		administration = new Administration(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String columnField1 = retrieve("ColumnField1");
@@ -35,84 +36,187 @@ public class TC008_01 extends ApplicationKeywords{
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		clickOnTab("Menu Item Access");	
+		clickOnAccessControlTab("Menu Item Access");	
+		
+	
 		//WR-V-35484-0010.04
+		testStepInfo("WR-V-35484-0010.04");
 		accessControl.verifyTabPresent("Security Group List");
+
 		//WR-V-35484-0010.05
+		testStepInfo("WR-V-35484-0010.05");
 		accessControl.verifyTabPresent("Menu Item Access");
+		
 		//WR-V-35484-0010.08
+		testStepInfo("WR-V-35484-0010.08");
 		accessControl.dropdownvalidateinMenuItemAccess("Module");
+		
 		//WR-V-35484-0010.06
+		testStepInfo("WR-V-35484-0010.06");
 		accessControl.verifyDefaultToSecurityGroup("Security Group");
+		
 		//WR-V-35484-0010.09
+		testStepInfo("WR-V-35484-0010.09");
 		accessControl.verifyGridConfigurationFieldLabelsMenuItemAccess("Security Group");
+		
 		//WR-V-35484-0010.10
+		testStepInfo("WR-V-35484-0010.10");
 		accessControl.verifyGridConfigurationFieldLabelsMenuItemAccess("Description");
 		
-		//WR-V-35484-0010.13		
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		//WR-V-35484-0010.13
+		testStepInfo("WR-V-35484-0010.13");		
+		clickOnTab("Menu Item Access");
 		accessControl.verifyMenuItemAccessTabPopup("Please select a Module before continuing.");
 		accessControl.clickOnOkButton("Ok");
 		
 		//WR-V-35484-0010.12
+		testStepInfo("WR-V-35484-0010.12");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		
 		//WR-V-35484-0010.14
+		testStepInfo("WR-V-35484-0010.14");
 		accessControl.verifyConfigurationButtons("Module Setup");
+		
 		//WR-V-35484-0010.15
+		testStepInfo("WR-V-35484-0010.15");
 		accessControl.verifyConfigurationButtons("Default All");
+		
 		//WR-V-35484-0010.16
+		testStepInfo("WR-V-35484-0010.16");
 		accessControl.validateDropDownOption("Default All",dropdownValue);
 
-		
 		//WR-V-35484-0010.17
+		testStepInfo("WR-V-35484-0010.17");
 		accessControl.buttonIsDisabled("Save"); 
+		
 		//WR-V-35484-0010.18
+		testStepInfo("WR-V-35484-0010.18");
 		accessControl.buttonIsDisabled("Cancel");
 		
 		//WR-V-35484-0010.19
+		testStepInfo("WR-V-35484-0010.19");
 		accessControl.verifyGridConfigurationFieldLabelsinMenuItemAccess("Menu Item");
+		
 		//WR-V-35484-0010.20
+		testStepInfo("WR-V-35484-0010.20");
 		accessControl.verifyGridConfigurationFieldLabelsinMenuItemAccess("Item Type");
+		
 		//WR-V-35484-0010.21
+		testStepInfo("WR-V-35484-0010.21");
 		accessControl.verifyGridConfigurationFieldLabelsinMenuItemAccess("Access Type");
 		
 		//WR-V-35484-0010.22
+		testStepInfo("WR-V-35484-0010.22");
 		accessControl.validateGridRowHeader(columnField1);
 		accessControl.validateGridRowHeader(columnField2);
 		accessControl.validateGridRowHeader(columnField3);
 		
 		//WR-V-35484-0010.23
+		testStepInfo("WR-V-35484-0010.23");
 		accessControl.verifyGridMayNotAllowtoSorting("Menu Item");
 		
 		//WR-V-35484-0010.24
+		testStepInfo("WR-V-35484-0010.24");
 		accessControl.verifyDefaultDropdownOption("N");
 		
 		
 		//WR-V-35484-0010.27
+		testStepInfo("WR-V-35484-0010.27");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Supplier Access","tab_identification","Tabsheet");
 		accessControl.validateGridDropDownOption("Access Type","Login ID Supplier Access",dropdownValue,"tab_identification","Tabsheet");
 		
-		
+		//WR-V-35484-0010.28
+		testStepInfo("WR-V-35484-0010.28");
+
+		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
+		administration.scrollUpMenuItemAccess();
+		administration.clickOnTabs("Menu Item Access");
+		accessControl.verifyButtonisNotDisabled("Save","tab_identification");
+		accessControl.verifyButtonisNotDisabled("Cancel","tab_identification");
+
 		//WR-V-35484-0010.29
+		testStepInfo("WR-V-35484-0010.29");
+		clickOnConfigurationButton("Cancel","tab_identification");
+		administration.clickonPopupButton("Cancel current changes?", "Yes");
+		accessControl.verifyCancelButtontoDiscardChanges("Access Type","Login ID Supplier Access","tab_identification","Tabsheet", "E");
+	
+		//WR-V-35484-0010.30
+		testStepInfo("WR-V-35484-0010.30");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Supplier Access","tab_identification","Tabsheet");
+		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
+		administration.scrollUpMenuItemAccess();
+		administration.clickOnTabs("Menu Item Access");
+		clickOnConfigurationButton("Save","tab_identification");
+		accessControl.verifySaveButtontoSaveChanges("Access Type","Login ID Supplier Access","tab_identification","Tabsheet", "V");
+
+		//This methods is for application stabilization
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Supplier Access","tab_identification","Tabsheet");
+		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
+		administration.scrollUpMenuItemAccess();
+		administration.clickOnTabs("Menu Item Access");
+		clickOnConfigurationButton("Save","tab_identification");
+
+	/*	//WR-V-35484-0010.01
+		testStepInfo("WR-V-35484-0010.01");
+		clickOnAccessControlTab("Menu Item Access");
+		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		accessControl.selectDropdownMenuItemAccessValue("AC");
+		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Menu Item Access","tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
+		administration.scrollUpMenuItemAccess();
+		administration.clickOnTabs("Menu Item Access");
+		clickOnAccessControlButton("Save","tab_identification");
+		logout();
+		login();
+		clickOnSideTab("Access Control");
+		administration.verifyACTabMayNotPresent("Menu Item Access");
+		
+		
+		//WR-V-35484-0010.02
+		testStepInfo("WR-V-35484-0010.02");
+		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		accessControl.selectDropdownMenuItemAccessValue("AC");
+		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Menu Item Access","tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
+		administration.scrollUpMenuItemAccess();
+		administration.clickOnTabs("Menu Item Access");
+		clickOnAccessControlButton("Save","tab_identification");
+		logout();
+		login();
+		clickOnSideTab("Access Control");
+		administration.verifyACTabMayPresent("Menu Item Access");
+
+		//WR-V-35484-0010.03
+		testStepInfo("WR-V-35484-0010.03");
+		clickOnAccessControlTab("Menu Item Access");
+		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		accessControl.selectDropdownMenuItemAccessValue("AC");
+		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Menu Item Access","tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
+		administration.scrollUpMenuItemAccess();
+		administration.clickOnTabs("Menu Item Access");
+		clickOnAccessControlButton("Save","tab_identification");
+		logout();
+		login();
+		clickOnSideTab("Access Control");
+		administration.verifyACTabMayPresent("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
+		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		accessControl.selectDropdownMenuItemAccessValue("AC");
+		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Menu Item Access","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
 		accessControl.clickOnConfigurationButtonAccessControl("Cancel","tab_identification");
-		accessControl.verifyCancelButtontoDiscardChanges("Access Type","Login ID Supplier Access","tab_identification","Tabsheet", "E");
-	
-		//WR-V-35484-0010.30
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Supplier Access","tab_identification","Tabsheet");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
-		accessControl.verifySaveButtontoSaveChanges("Access Type","Login ID Supplier Access","tab_identification","Tabsheet", "V");
-
-
+		administration.clickonPopupButton("Cancel current changes?", "Yes");*/
+		
+		
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}

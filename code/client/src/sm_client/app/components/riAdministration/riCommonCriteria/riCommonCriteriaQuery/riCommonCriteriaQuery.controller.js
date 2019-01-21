@@ -1,4 +1,4 @@
-// LINT_TAG 64D991B5976528BAD7C837CD65D925A507F749BFD2F75E1D3525515451C23A30
+// LINT_TAG 6E59408A9F7D4DC83B1D9A65E0FE1E6D459A42D21030203DC65D0F282585A3D7
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -39,10 +39,13 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
         });
 
         $scope.$on('LANGUAGE_READY', function (event, arg) {
-            this.vari = this.dataService.returnLanguage();
+            self.vari = this.dataService.returnLanguage();
         }, this);
 
-        this.initializeVariables();
+        if (!this.$state.previousState.name.includes('ricommoncriteria')) {
+            this.initializeVariables();
+        }
+
         this.domain.setCurrentGridResults(this.domain.criteriaGridData);
 
     }

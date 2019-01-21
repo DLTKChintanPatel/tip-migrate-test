@@ -21,7 +21,7 @@ public class TC018_01_General extends ApplicationKeywords{
 	}
 
 
-	public void WorkShift_General()
+	public void workShift_General()
 	{
 		obj.driver = driver;
 
@@ -35,14 +35,14 @@ public class TC018_01_General extends ApplicationKeywords{
 		String mbu = retrieve("MasterBusinessUnit");
 		String cbu = retrieve("ChildBusinessUnit");
 		clickOnSideTab("Access Control");
-		administration.clickOnTab("Work Shift");
+		clickOnAccessControlTab("Work Shift");
 		
 		//WR-35484-MK0060.08
-		administration.verifyCurrentTab("Query");
-//		administration.verifyQueryTabByDefault("Query", "Work Shift");
+		administration.verifyCurrentTab("QUERY");
+//		administration.verifyQueryTabByDefault("QUERY", "Work Shift");
 
 		//WR-35484-MK0060.07
-		administration.verifyTabMayPresent("Query");
+		administration.verifyTabMayPresent("QUERY");
 		administration.validateInputFieldDisplayed("Work Shift");
 		administration.validateInputFieldDisplayed("Description");
 		administration.verifyButtonisDisplayed("OK");
@@ -61,7 +61,7 @@ public class TC018_01_General extends ApplicationKeywords{
 		clickOnButton("Reactivate"); //TODO: find out name of button; don't see it anywhere presently
 		
 		//Go back to query tab and reset check box to active for future test steps:
-		administration.clickOnTabs("Query");
+		administration.clickOnTabs("QUERY");
 		administration.clickOnDivCheckbox("Active");
 		administration.verifyDivCheckboxState("Active","true");
 		
@@ -119,15 +119,15 @@ public class TC018_01_General extends ApplicationKeywords{
 
 
 		//WR-35484-MK0060.01
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Work Shift","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
@@ -135,35 +135,35 @@ public class TC018_01_General extends ApplicationKeywords{
 		
 		
 		//WR-35484-MK0060.02
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Work Shift","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Work Shift");
 
 		//WR-35484-MK0060.03
-		administration.clickOnTab("Menu Item Access");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		accessControl.clickOnMenuItemAccessTab("Menu Item Access");
+		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Work Shift","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		accessControl.clickOnConfigurationButtonAccessControl("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Work Shift");
-		administration.clickOnTab("Work Shift");
+		clickOnAccessControlTab("Work Shift");
 
 		
 		//TODO: WR-35484-MK0060.11 - Must be logged in to MBU for this one

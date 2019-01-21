@@ -1,4 +1,4 @@
-// LINT_TAG CCCD98445F46CB8D492C3ACB202BFF2CD1E30F7EC737924C106A69C82D7A9927
+// LINT_TAG 379E82917CB20477382D298EBDBC71D118452DD9B29ED6E76A160E5FD6D5D647
 
 'use strict';
 import $log from 'hlog';
@@ -1549,7 +1549,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     getNextDateInRange () {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "indexDate":    this.caRecord.caExtension ? this.caRecord.caExtension : this.caRecord.caDateCreat,
+            "indexDate":    this.caRecord.caExtension ? this.caRecord.caExtension : this.dateToFrmtDate(this.caRecord.caDateCreat),
             "offset":       this.caData.caTypes.defaultContainDays
         };
         if ( this.caData.caTypes.defaultContainDays ) {

@@ -1,4 +1,4 @@
-// LINT_TAG D32BA1386319DA84A79CB64F072D73BCA2125FF9D458EB8F35EE4A51BF51E5B5
+// LINT_TAG D5C0786483EDC76BEDE23DB7DEA0A229EEB24F61F06B7553D82F8D356B6992C7
 'use strict';
 
 class Enums {
@@ -87,6 +87,8 @@ class Enums {
         this.IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME = "ipSetupHistoryListGridGenericName";
         this.IP_SETUP_TYPE_LIST_GRID_CONTAINER = "ipTypeSetupListGridContainer";
         this.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME = "ipTypeSetupListGridGenericName";
+        this.IP_SERIAL_GRID_CONTAINER = 'ipSerialGridContainer';
+        this.IP_SERIAL_GRID_GENERIC_NAME = 'ipSerialGridGenericName';
 
         //RI Grids
         this.RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer';
@@ -122,6 +124,10 @@ class Enums {
         this.SFE_INTCUSTDATA_GRID_CONTAINER = 'sfeinternalcustomergrid';
         this.SFE_TRANSACTIONS_GENERIC_NAME = 'sfetransactions';
         this.SFE_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer';
+
+        // GT grids
+        this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
+        this.GT_MASTER_LIST_GENERIC_NAME = 'gtMasterList';
 
         // MRU
         this.MRUWORKORDER = "workorder";
@@ -498,6 +504,16 @@ class Enums {
         this.RI_PURCHASING_DETAILS_GRID_CONTAINER = "RiPurchasingDetailsListGridContainer";
         this.RI_NC_HISTORY_LIST_GRID_CONTAINER = "RiNcHistoryListGridContainer";
         this.RI_MODIFY_KEY_DATA_GRID_CONTAINER = "RiModifyKeyDataListGridContainer";
+        this.RI_MASTER_RELATION_LIST_GRID_CONTAINER = "riMasterRelationListGridContainer";
+        this.RI_MASTER_RELATION_LIST_GENERIC_NAME = "riMasterRelationListGenericName";
+        this.RI_MASTER_SAMPLING_LIST_GRID_CONTAINER = "riMasterRelationSamplingListGridContainer";
+        this.RI_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME = "riMasterRelationSamplingListGeneraicName";
+        this.SKIP_LOT_HISTORY_LIST_GRID_CONTAINER = "skipLotHistoryListGridContainer";
+        this.SKIP_LOT_HISTORY_LIST_GENERIC_NAME = "skipLotHistoryListGenericName";
+        this.FIRST_RECEIPT_HISTORY_LIST_GRID_CONTAINER = "firstReceiptHistoryListContainer";
+        this.FIRST_RECEIPT_HISTORY_LIST_GENERIC_NAME = "firstReceiptHistoryListGenericName";
+        this.RI_MASTER_SAMPLING_HISTORY_LIST_GRID_CONTAINER = "riSamplingHistoryListContainer";
+        this.RI_MASTER_SAMPLING_HISTORY_LIST_GENERIC_NAME = "riSamplingHistoryListGenericName";
         
         // RI Maintenance
         this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";
@@ -666,6 +682,10 @@ class Enums {
         // RI Maintenance
         this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER = "riMaintenanceClauseCodeListGridContainer";
         this.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME = "riMaintenanceClauseCodeListGenericName";
+        this.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GRID_CONTAINER = "riMaintenanceTraceableCodeListGridContainer";
+        this.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GENERIC_NAME = "riMaintenanceTraceableCodeListGenericName";
+        this.RI_MAINTENANCE_DATE_DETAIL_LIST_GRID_CONTAINER = "riMaintenanceDateDetailListGridContainer";
+        this.RI_MAINTENANCE_DATE_DETAIL_LIST_GENERIC_NAME = "riMaintenanceDateDetailListGenericName";
 
         //Cost Work Type
         this.COST_WORK_TYPE_GRID_CONTAINER = 'costWorkTypeGridContainer';
@@ -687,10 +707,17 @@ class Enums {
         this.MANUFACTURER_SITE_LIST_GRID_CONTAINER = 'manufacturerSiteCodeMaintenanceListGridContainer';
         this.MANUFACTURER_SITE_LIST_GENERIC_NAME = 'manufacturerSiteCodeMaintenanceListGridGenericName';
         
-        
         //Source Code
         this.SOURCE_CODE_GRID_CONTAINER = 'sourceCodeGridContainer';
         this.SOURCE_CODE_GRID_GENERIC_NAME = 'sourceCodeGridGenericName';
+        
+        // Ch Letter Type
+        this.CH_LETTER_TYPE_LIST_GRID_CONTAINER = 'chLetterTypeListGridContainer';
+        this.CH_LETTER_TYPE_LIST_GENERIC_NAME = 'chLetterTypeListGridGenericName';
+
+        //CH Process Report Type
+        this.CH_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "chProcessReportTypeListGridContainer";
+        this.CH_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "chProcessReportTypeListGridGenericName";
     }
 }
 

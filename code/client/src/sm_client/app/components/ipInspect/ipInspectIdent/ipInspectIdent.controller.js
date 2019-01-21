@@ -1,4 +1,4 @@
-// LINT_TAG F02EBA6E9F36C9133E5F62312AF1B4FC45FBAE0951B12801AE3CBCAA2CA3D0BE
+// LINT_TAG 9337E1F0D945D8A8541907856ACC389AA78A2F2B7EBA5DEA0CE339668AE52FD7
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1640,7 +1640,7 @@ class IpInspectIdentController extends IpInspectController {
             return this.dataService.getAllCustomElements(params).then(data => {
                 let message = data.data.message;
                 if (message) {
-                    this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
                     if (data.data.elements && data.data.elements.length > 0) {

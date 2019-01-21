@@ -1,4 +1,4 @@
-// LINT_TAG 12D977A32B1949700BA731D70DB2C8021D9E4BCE08E3BBF0ECE8C48BCFFF6976
+// LINT_TAG B738FC6F82D6BE39300B8AFFD990E093DDF6E0324F15FDFA9FD1E259D119235D
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -49,6 +49,16 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.riMaintenanceService = riMaintenanceService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.riMaintenanceDateDetailListGridContainer = this.enums.RI_MAINTENANCE_DATE_DETAIL_LIST_GRID_CONTAINER;
+        this.riMaintenanceDateDetailListGenericName = this.enums.RI_MAINTENANCE_DATE_DETAIL_LIST_GENERIC_NAME;
+        this.riMaintenanceDateDetailListGridConfig = {};
+        this.riMaintenanceDateDetailListData = [];
+        this.currentDateDetailGridResults = [];
+        this.currentSelectedDateDetail = null;
+        this.currentDateDetailIndex = 0;
+        this.editedDateDetail = null;
+        this.domain.subrecordIsEdited = false;
+        this.origDateDetail = null;
         this.isFromRiUIConfig = false;
         if (this.$state.current.name.includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
@@ -58,11 +68,8 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         }
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus == 'W' || !this.editAccessBasedOnModuleSetup;
-
         let self = this;
-        this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(self);
-
+        
         $scope.$on('RI_MAINTENANCE_RECORD_CHANGED', (event, arg) => {
             this.initializeRiDateDetailFields();
         });
@@ -83,12 +90,18 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
             this.initializeUILayout();
         });
-        $scope.$on('SAVE_CHANGES_SUCCESSFUL', () => {
+        $scope.$on('SAVE_RI_MAINTENANCE_CHANGES', () => {
             this.initializeUILayout();
         });
+        this.createMapSource();
         this.initializeUILayout();
-        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isDateDetailTabEdited == false) {
-            this.initializeRiDateDetailFields();
+        if (this.vari) {
+            this.activate(this);
+        } else {
+            $scope.$on('LANGUAGE_READY', (event, arg) => {
+                this.vari = this.dataService.returnLanguage();
+                this.activate(this);
+            });
         }
         
         var displayAdminPane = false;
@@ -99,8 +112,41 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         }
     }
 
+    createMapSource () {
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.riMaintenanceDateDetailListData,
+            paginate: false
+        });
+    }
+
+    activate() {
+        this.riMaintenanceDateDetailListGridConfig = this.listGetDeliveryDateDetailGridConfig(this);
+        if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
+            this.initializeRiDateDetailFields();
+        }
+    }
+
     initializeRiDateDetailFields() {
+        this.riMaintenanceDateDetailListData = [];
+        this.currentDateDetailGridResults = [];
+        this.currentSelectedDateDetail = null;
+        this.currentDateDetailIndex = 0;
+        this.editedDateDetail = null;
+        this.domain.subrecordIsEdited = false;
+        this.origDateDetail = null;
         this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI);
+        if(!this.domain.modifiedRiIdentRec.deliveryDateDetail) {
+            this.domain.modifiedRiIdentRec.deliveryDateDetail = [];
+        }
+        this.riMaintenanceDateDetailListData = this.domain.modifiedRiIdentRec.deliveryDateDetail;
+        for(let dateDetail of this.riMaintenanceDateDetailListData) {
+            if(Object.prototype.toString.call(dateDetail.scheduleDate) !== "[object Date]") {
+                dateDetail.scheduleDate = new Date(dateDetail.scheduleDate);
+            }
+            if(Object.prototype.toString.call(dateDetail.dateOrgPromised) !== "[object Date]") {
+                dateDetail.dateOrgPromised = new Date(dateDetail.dateOrgPromised);
+            }
+        }
         this.initializeUILayout();
     }
 
@@ -243,27 +289,302 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.riMaintenanceDateDetailService.getListGridColumns(self.vari[0]);
+        // gridConfig['selection'] = { mode: "multiple" };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.allowColumnReordering = true;
         gridConfig.export = {
-            enabled: false
+            "enabled": true
         };
-        gridConfig.grouping = {
-            "autoExpandAll": false
-        };
-        gridConfig.groupPanel = {
-            "visible": false
-        };
-        gridConfig.scrolling = {
-            mode: 'infinite'
+        gridConfig.editing = {
+            mode: 'cell',
         }
-        gridConfig.height = 500;
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 300;
         gridConfig.bindingOptions = {
-            dataSource: 'this.results',
+            dataSource: 'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(this.riMaintenanceDateDetailListGridContainer);
+
+            if (this.riMaintenanceDateDetailListData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource().sort();
+
+                let lastSelectedRow = this.currentSelectedDateDetail;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    let dateDetail = e.component.getSelectedRowsData(0)[0];
+                    if (dateDetail) {
+                        this.currentSelectedDateDetail = dateDetail;
+                    }
+                } else if (lastSelectedRow) {
+                    this.changeSelectedRow();
+                }
+
+                this.mapSource.filter(filter ? filter : null);
+                this.mapSource.sort(sortOptions ? sortOptions : null);
+
+                this.currentDateDetailGridResults = this.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    this.mapSource.load()
+                        .done((items) => {
+                            $log.info('My filtered datasource', items);
+                            this.currentDateDetailGridResults = items;
+                            if (!this.firstLoad) {
+                                this.setDateDetail(this.currentDateDetailGridResults[0]);
+                            } else {
+                                this.firstLoad = false;
+                            }
+                        });
+                }
+            }
+        };
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            if ((this.editedDateDetail && e.key != this.editedDateDetail) || e.key.businessUnit != this.userData.businessUnit) {
+                e.cancel = true;
+            } else if(!this.editedDateDetail) {
+                this.editedDateDetail = e.key;
+                this.domain.subrecordIsEdited = true;
+                this.origDateDetail = angular.copy(e.key);
+                this.setDateDetail(this.editedDateDetail);
+                this.currentDateDetailIndex = e.component.getRowIndexByKey(e.key);
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            if(!this.editedDateDetail) {
+                this.setDateDetail(e.data);
+                this.currentDateDetailIndex = e.rowIndex;
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.stateStoring = initGridStateStoring( this, this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, this, this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName, this.riMaintenanceDateDetailListGridConfig, this.vari[0], this.qyeryButton );
         };
         return gridConfig;
     }
+
+        allowFirstDateDetail(){
+        return this.currentDateDetailIndex != 0 && this.riMaintenanceDateDetailListData.length;
+    }
+    
+    allowPrevDateDetail(){
+        return this.currentDateDetailIndex != 0 && this.riMaintenanceDateDetailListData.length;
+    }
+    
+    allowNextDateDetail(){
+        return this.currentDateDetailIndex != this.riMaintenanceDateDetailListData.length-1 && this.riMaintenanceDateDetailListData.length;
+    }
+
+    allowLastDateDetail() {
+        return this.currentDateDetailIndex != this.riMaintenanceDateDetailListData.length-1 && this.riMaintenanceDateDetailListData.length;
+    }
+
+    prevDateDetail() {
+        if (this.currentDateDetailGridResults && this.currentDateDetailGridResults.length > 1 && this.currentDateDetailIndex > 0) {
+            this.currentDateDetailIndex--;
+            this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
+        }
+    }
+
+    nextDateDetail() {
+        if (this.currentDateDetailGridResults && this.currentDateDetailGridResults.length > 1 && this.currentDateDetailIndex < this.currentDateDetailGridResults.length - 1) {
+            this.currentDateDetailIndex++;
+            this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
+        }
+    }
+
+    firstDateDetail() {
+        if (this.currentDateDetailGridResults && this.currentDateDetailGridResults.length > 1) {
+            this.currentDateDetailIndex = 0;
+            this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
+        }
+    }
+
+    lastDateDetail() {
+        if (this.currentDateDetailGridResults && this.currentDateDetailGridResults.length > 1) {
+            this.currentDateDetailIndex = this.currentDateDetailGridResults.length - 1;
+            this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
+        }
+    }
+
+    setDateDetail(record) {
+        this.currentSelectedDateDetail = record;
+        if(record) {
+            this.changeSelectedRow();
+        }
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.riMaintenanceDateDetailListGridContainer);
+        dataGrid.selectRows(this.currentSelectedDateDetail, false);
+    }
+
+    canCreateDateDetail() {
+        return !this.editedDateDetail && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn != 0;
+    }
+
+    createDateDetail() {
+        if(this.canCreateDateDetail()) {
+            let dateDetail = {
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                receiverNum: this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                rstatus: 'A'
+            };
+            this.riMaintenanceDateDetailListData.push(dateDetail);
+            this.currentDateDetailGridResults.push(dateDetail);
+            this.currentDateDetailIndex = this.currentDateDetailGridResults.length - 1;
+            this.createMapSource();
+            this.setDateDetail(dateDetail);
+            this.editedDateDetail = dateDetail;
+            this.domain.subrecordIsEdited = true;
+        }
+    }
+
+    canDeleteDateDetail() {
+        return this.currentSelectedDateDetail && !this.editedDateDetail;
+    }
+    
+    deleteDateDetail() {
+        if(this.canDeleteDateDetail()) {
+            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        srReceiverRecord: this.currentSelectedDateDetail,
+                        isNew: false,
+                        businessUnit: this.userData.businessUnit
+                    }
+                    params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDate(params.srReceiverRecord.scheduleDate) : null;
+                    params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDate(params.srReceiverRecord.dateOrgPromised) : null;
+                    params.srReceiverRecord.rstatus = 'I'
+                    this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
+                        if (data.message) {
+                            this.handleSaveError(data.message);
+                        } else {
+                            for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
+                                if (this.riMaintenanceDateDetailListData[i].srReceiverId == this.currentSelectedDateDetail.srReceiverId) {
+                                    this.riMaintenanceDateDetailListData.splice(i, 1);
+                                }
+                            }
+                            setTimeout(() => {
+                                if (this.currentDateDetailIndex > 0) {
+                                    this.currentDateDetailIndex--;
+                                }
+                                this.createMapSource();
+                                if (this.currentDateDetailGridResults[this.currentDateDetailIndex]) {
+                                    this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
+                                } else {
+                                    this.currentSelectedDateDetail = null;
+                                }
+                            }, 0);
+                        }
+                    });
+                }
+            });
+        }
+    }
+    
+    canSaveDateDetail() {
+        return this.editedDateDetail;
+    }
+
+    saveDateDetailChanges() {
+        if(this.canSaveDateDetail()) {
+            let params = {
+                srReceiverRecord: angular.copy(this.editedDateDetail),
+                isNew: !this.editedDateDetail.srReceiverId,
+                businessUnit: this.userData.businessUnit
+            }
+            params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDate(params.srReceiverRecord.scheduleDate) : null;
+            params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDate(params.srReceiverRecord.dateOrgPromised) : null;
+            this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
+                if(data.message) {
+                    this.handleSaveError(data.message);
+                } else if(data.srReceiverRecord) {
+                    if (Object.prototype.toString.call(data.srReceiverRecord.scheduleDate) !== "[object Date]") {
+                        data.srReceiverRecord.scheduleDate = new Date(data.srReceiverRecord.scheduleDate);
+                    }
+                    if (Object.prototype.toString.call(data.srReceiverRecord.dateOrgPromised) !== "[object Date]") {
+                        data.srReceiverRecord.dateOrgPromised = new Date(data.srReceiverRecord.dateOrgPromised);
+                    }
+                    for(let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
+                        if(this.riMaintenanceDateDetailListData[i].srReceiverId == data.srReceiverRecord.srReceiverId) {
+                            this.riMaintenanceDateDetailListData.splice(i, 1, data.srReceiverRecord);
+                        }
+                    }
+                    setTimeout(() => {
+                        this.createMapSource();
+                        this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
+                        this.editedDateDetail = null;
+                        this.domain.subrecordIsEdited = false;
+                        this.origDateDetail = null;
+                    }, 0);
+                }
+            });
+        }
+    }
+
+    handleSaveError(message) {
+        this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            if(message == 'PLEASE_ENTER_A_DATE_SCHEDULED_BEFORE_CONTINUING') {
+                this.editCellInCurrentRow('scheduleDate');
+            } else if(message == 'PLEASE_ENTER_A_DATE_ORIGINALLY_PROMISED_BEFORE_CONTINUING') {
+                this.editCellInCurrentRow('dateOrgPromised');
+            }
+        });
+    }
+
+    editCellInCurrentRow(dataField) {
+        if(this.editedDateDetail) {
+            let datagrid = getGridInstance(this.riMaintenanceDateDetailListGridContainer);
+            let rowIndex = datagrid.getRowIndexByKey(this.editedDateDetail);
+            if(rowIndex != -1) {
+                datagrid.editCell(rowIndex, dataField);
+            }
+        }
+    }
+    
+    canCancelDateDetail() {
+        return this.editedDateDetail;
+    }
+    
+    cancelDateDetailChanges() {
+        if(this.canCancelDateDetail()) {
+            if(this.origDateDetail) {
+                for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
+                    if (this.riMaintenanceDateDetailListData[i].srReceiverId == this.origDateDetail.srReceiverId) {
+                        this.riMaintenanceDateDetailListData.splice(i, 1, this.origDateDetail);
+                    }
+                }
+            } else {
+               for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
+                    if (!this.riMaintenanceDateDetailListData[i].srReceiverId) {
+                        this.riMaintenanceDateDetailListData.splice(i, 1);
+                    }
+                }
+            }
+            setTimeout(() => {
+                this.createMapSource();
+                this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
+                this.editedDateDetail = null;
+                this.domain.subrecordIsEdited = false;
+                this.origDateDetail = null;
+            }, 0);
+        }
+    }
+
 
     valueChanged() {
         this.domain.isDateDetailTabEdited = true;
@@ -296,7 +617,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "elementType": "date",
                 "displayLabelID": "DATE_INSPECTION_STARTED",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -332,7 +653,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "elementType": "date",
                 "displayLabelID": "DATE_INSPECTION_COMPLETED",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -350,7 +671,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "elementType": "date",
                 "displayLabelID": "DATE_SOURCE_INSERTED",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -404,6 +725,36 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             }
         })
     }
+
+    // cleanup(eventType, event) {
+    //     $log.info("cleanup eventType =" + eventType);
+    //     var doLogout = true;
+    //     switch (eventType) {
+    //         case "stateChange":
+    //             $log.info("goingtostate=", super.getGoingToState());
+    //             if (this.editedDateDetail) {
+    //                 this.removeOrAddListeners(false);
+    //                 event.preventDefault();
+    //                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+    //                 this.openSaveCancelWarningModal();
+    //             } else {
+    //                 super.cleanup(eventType, event);
+    //             }
+    //             doLogout = false;
+    //             break;
+    //         case "tip:download":
+    //             super.cleanup(eventType, event);
+    //             doLogout = false;
+    //             break;
+    //         case "unloadHandler":
+    //             super.cleanup(eventType, event);
+    //         case "tip:logout":
+    //             super.cleanup(eventType, event);
+    //             $log.info("unloadHandler");
+    //             doLogout = false;
+    //             break;
+    //     }
+    // }
 }
 
 export default ReceivingInspectionDateDetailController;
