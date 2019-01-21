@@ -1764,6 +1764,10 @@ class DataService {
         return this.doPut('cm/listPartCriticalities', params);
     }
 
+    saveOrUpdatePartCriticality(params) {
+        return this.doPut('cm/updateSavePartCriticality', params);
+    } 
+
     //Corrective Action
     // TODO Remove
     getCAList(params) {
@@ -4346,6 +4350,15 @@ class DataService {
         return this.doPut('find/complaintCodeList', params);
     }
 
+    //CH Process Report Type
+    getChProcessReportList(params) {
+        return this.doPut('ch/getChProcessReportList', params);
+    }
+
+    updateSaveChProcessReport(params) {
+        return this.doPut('ch/updateSaveChProcessReport', params);
+    }
+
     getDefectList(params) {
         return this.doPut('ncGeneral/getDefectList', params);
     }
@@ -5458,10 +5471,12 @@ class DataService {
     listGTMaster(params) {
         return this.doPut("gt/getGtMaster", params);
     }
+    queryGtMaster(params) {
+        return this.doPut("gt/queryGtMaster", params);
+    }
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
     }
-
     getgtMasterToolUsage(params) {
         return this.doPut("gt/getGtMasterUsage", params);
     }
@@ -5961,12 +5976,24 @@ class DataService {
         return this.doPut('cm/getInspToLotQtyList', params);
     }
 
+    inspToLotQtySaveOrUpdate(params) {
+        return this.doPut('cm/InspToLotQtySaveOrUpdate', params);
+    }
+
 	getCaHumanFactoryCategoryListByQuery(params) {
         return this.doPut('ca/getCaHumanFactoryCategoryListByQuery', params);
     }
 
     saveCaHumanFactoryCategoryData(params) {
         return this.doPut('ca/updateCaHumanFactoryCategory', params);
+    }
+
+    getChLetterTypeList(params) {
+        return this.doPut('ch/getChLetterTypeList', params);
+    }
+
+    updateSaveChLetterType(params) {
+        return this.doPut('ch/updateSaveChLetterType', params);
     }
 
 

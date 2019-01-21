@@ -1,4 +1,4 @@
-// LINT_TAG DF482BDCD1052E8F88547B5789B4218A0A3ECE95D1110B8E1666D22058F741AD
+// LINT_TAG 5BA79D65BB2E0D09322D2D56959DE9E2928C4A07DDEAFE43C60E9E295E3D8E7A
 'use strict';
 
 class ReceivingInspectionTraceableCodesService {
@@ -27,7 +27,7 @@ class ReceivingInspectionTraceableCodesService {
                 caption: lang.SERIAL_NUMBER
             },
             {
-                allowEditing: false,
+                allowEditing: true,
                 alignment: 'center',
                 dataField: 'dateCode',
                 caption: lang.DATE_CODE
@@ -39,7 +39,7 @@ class ReceivingInspectionTraceableCodesService {
                 caption: lang.LOT_CODE
             },
             {
-                allowEditing: false,
+                allowEditing: true,
                 alignment: 'center',
                 dataField: 'heatCode',
                 caption: lang.HEAT_CODE

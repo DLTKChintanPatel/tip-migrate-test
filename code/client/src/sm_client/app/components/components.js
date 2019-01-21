@@ -1,4 +1,4 @@
-// LINT_TAG 4E0B667B379B7D5569F4CC1133435A2688D28CC682FFB5673CE6F191E418327B
+// LINT_TAG 46A926AC1EAE3ABA8E532636D85B2187FFC8D07B651F1703991412A0C3F5DB50
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -132,6 +132,8 @@ import './codeMaintenance/gtEscalation/gtEscalation';
 import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
 import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
+import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
+import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -257,6 +259,8 @@ export default angular.module( 'app.components', [
     'app.rimasterrelation',
     'app.rimaintenance',
     'app.cacategory',
-    'app.cahumanfactorycategory'
+    'app.chlettertype',
+    'app.cahumanfactorycategory',
+    chProcessReportType.name
 ] )
     .controller( 'ComponentController', ComponentController );

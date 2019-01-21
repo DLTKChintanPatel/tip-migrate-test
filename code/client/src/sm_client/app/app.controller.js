@@ -1,4 +1,4 @@
-// LINT_TAG F0DCAC4DF160C56253608ECBBF03996F162277FA201C60E0B1EC0D6CDD872E3F
+// LINT_TAG B752D9A5352E25426DBB79D4381EE07F680164FE674ED3A184F02843BA128064
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2801,7 +2801,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
                                         "name": lang.GT_MASTER,
-                                        "url": "app.gtmaster.gtmasterquery",// app.gageandtool.gtprocess
+                                        "url": "app.gtmaster.gtmastergridview",// app.gageandtool.gtprocess
                                         //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     },
                                     {
@@ -3248,6 +3248,23 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": lang.GENERAL
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChStandardLetter506'),
+                                        "name": lang.CH_LETTER_TYPE,
+                                        "url": "app.chlettertype.chlettertypelist",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChStandardLetter506 ? this.userData.menuAccessMap.CHfrmChStandardLetter506.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaProcessReport416'),
+                                        "name": lang.CA_PROCESS_REPORT_TYPE,
+                                        "url": "app.chprocessreporttype.chprocessreporttypelist",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
+                                    }
+                                ]
                             }
                         ]
                     },
