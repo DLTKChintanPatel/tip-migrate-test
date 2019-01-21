@@ -1,4 +1,4 @@
-// LINT_TAG E5D8C22CED0528B29B6558C0B5865B64500C3D7C77C2951A57532B5E70C4E487
+// LINT_TAG 8C48F78D6D2B7D281070923685BC864E3664608692AF834995B60388DBF0CDC
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller'
@@ -132,7 +132,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
         let Promises = [];
         if (this.domain.isIdentificationTabEdited || this.domain.isDateDetailTabEdited || this.domain.isTraceableCodesTabEdited) {
             let params = angular.copy(this.domain.modifiedRiIdentRec);
-            for(let deliveryDateDetail of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
+            for(let deliveryDateDetail of params.deliveryDateDetail) {
                 deliveryDateDetail.scheduleDate = deliveryDateDetail.scheduleDate ? this.dateToFrmtDate(deliveryDateDetail.scheduleDate) : null;
                 deliveryDateDetail.dateOrgPromised = deliveryDateDetail.dateOrgPromised ? this.dateToFrmtDate(deliveryDateDetail.dateOrgPromised) : null;
             }

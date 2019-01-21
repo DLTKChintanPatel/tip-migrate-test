@@ -1,4 +1,4 @@
-// LINT_TAG 39CF1D43B7DBFE264FF104E8F9B28AC62B72239AE9E7243EED5C17ADC47BB01F
+// LINT_TAG 364F528CB6E2F7C1218734DDA97B0A37594EEC44A4354152183349ACFB3B02B7
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -92,7 +92,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             this.actuallyCreateNewRecord($stateParams.createInspOrigin);
         }
 
-        if (this.domain.recordNew || (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false)) {
+        if (this.domain.recordNew || !this.objectIsEmpty(this.domain.currentSelectedRI)) {
             this.initializeRiIdentificationFields();
         }
         
@@ -151,6 +151,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 purchDetailViewed: 'F',
                 purchAttachmentGrp: 0,
                 usedIn1916Samp: 'F',
+                snPattern: '',
                 businessUnit: this.userData.businessUnit
             }
         };
@@ -1877,6 +1878,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                     this.domain.modifiedRiIdentRec.riRecord.drawingNumber = data.itemMaster.drawingNumber;
                     this.domain.modifiedRiIdentRec.riRecord.partIsOnHold = data.itemMaster.partIsOnHold;
                     this.domain.modifiedRiIdentRec.riRecord.hostOrganization = data.itemMaster.hostOrganization;
+                    this.domain.modifiedRiIdentRec.riRecord.snPattern = data.itemMaster.patterNumber;
                 } else {
                     this.domain.modifiedRiIdentRec.partDesc = null;
                 }
