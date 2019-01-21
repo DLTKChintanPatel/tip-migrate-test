@@ -1,4 +1,4 @@
-// LINT_TAG F86D0712B2B31AE6B391D3C9C77BD450B9959BEE6AA05C145BF4503270EF38D3
+// LINT_TAG E345CE7B2CCA941AFF3C4A14DECC66EC4F49E3255C1C201B416A12BCFDDF1B8B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4416,6 +4416,14 @@ class DataService {
 
     getProgramCodeList(params) {
         return this.doPut('cm/getProgramCodeList', params);
+    }
+
+    saveUpdateProcessCode(params) {
+        return this.doPut('cm/updateSaveProcessCode', params);
+    }
+
+    getProcessCodeList(params) {
+        return this.doPut('cm/getProcessCodeList', params);
     }
 
     getAllBusinessUnitsDataForSecurityGroup(params) {
