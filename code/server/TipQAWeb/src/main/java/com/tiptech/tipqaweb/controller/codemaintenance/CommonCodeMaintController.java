@@ -313,6 +313,8 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
+import java.util.ArrayList;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -3327,4 +3329,15 @@ public class CommonCodeMaintController {
         return response;
     }
 
+    @RequestMapping(value = "/cm/getAllTablesName", method = RequestMethod.PUT)
+    public List<String> getAllTablesName() {
+        List<String> list= new ArrayList<String>();
+        try {            
+                list = commonCodeMaintService.getAllTablesName();
+            
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
+        return list;
+    }
 }

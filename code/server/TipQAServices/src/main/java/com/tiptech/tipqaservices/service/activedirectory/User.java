@@ -18,17 +18,16 @@ import javax.naming.directory.Attributes;
 public class User {
 
     /**
-     * The displayname is used for Employee Name storage.
+     * The displayname is used to store Employee Name.
      */
     private String displayname;
     /**
-     * The manager is used for Manager Name storage.
+     * The manager is used to store Manager Name.
      */
     private String manager;
 
     /**
      * constructor with parameter to Initializes the class properties.
-     *
      * @param attributes
      * @throws NamingException
      */
@@ -36,7 +35,6 @@ public class User {
 
         /**
          * attributes.get(String key) will get the attribute .
-         *
          * @param attributes
          */
         manager = (String) attributes.get("manager").get();
@@ -47,14 +45,12 @@ public class User {
     /**
      * showUserDetails() method is going to show the user details like employee
      * name and his manager name
-     *
      */
     public void showUserDetails() {
 
         /**
          * Call spilt() method to find the manager name from received manager
          * string
-         *
          */
         String[] managerInformation = manager.split("[=,]");
         System.out.println("Manager Name: " + managerInformation[1]);

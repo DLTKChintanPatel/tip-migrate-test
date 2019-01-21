@@ -37,7 +37,7 @@ public class ActiveDirectory {
      *
      * @param domain search base, e.g. "dc=moa,dc=gr,dc=ccc";
      * @param user Username to connect to AD server
-     * @param password Password to connecto AD server
+     * @param password Password to connect to AD server
      * @throws NamingException
      * @return return the initialized LdapContext object
      */
@@ -59,14 +59,16 @@ public class ActiveDirectory {
      * getUser and Validate the user
      *
      * @param username A username to validate (e.g.
-     * "pankaj","pankaj@tip.tiptech.com"
+     * "pankaj","pankaj@tip.tiptech.com")
      * @param context Fetch the user information and return user object
      */
     public static User getUser(String username, LdapContext context) {
         try {
             String domainName = null;
             if (username.contains("@")) {
+                //To get the username which ends before "@"
                 username = username.substring(0, username.indexOf("@"));
+                //To get the domain name which starts after "@"
                 domainName = username.substring(username.indexOf("@") + 1);
             } else if (username.contains("\\")) {
                 username = username.substring(0, username.indexOf("\\"));
@@ -112,7 +114,7 @@ public class ActiveDirectory {
      * Returns a list of users in the domain.
      */
     public static User[] getUsers(LdapContext context) throws NamingException {
-
+        // To get the list of users
         java.util.ArrayList<User> users = new java.util.ArrayList<User>();
         String authenticatedUser = (String) context.getEnvironment().get(Context.SECURITY_PRINCIPAL);
         if (authenticatedUser.contains("@")) {
@@ -139,7 +141,7 @@ public class ActiveDirectory {
 
     /**
      * toDC(String domainName) method is going to split the domainName which
-     * given by user and create the domain controller. example "DC=example",
+     * is given by user and creates the domain controller. example "DC=example",
      * "DC=com"
      */
     private static String toDC(String domainName) {

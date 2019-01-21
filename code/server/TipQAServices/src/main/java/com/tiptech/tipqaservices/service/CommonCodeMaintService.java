@@ -86,6 +86,7 @@ import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
+import com.tiptech.tipqadatamodel.dao.TablesNameDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -781,6 +782,8 @@ public class CommonCodeMaintService {
     
     @Autowired
     private ChManufacturerSiteDao chManufacturerSiteDAO;
+     @Autowired
+    private TablesNameDAO tablesNameDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -4555,4 +4558,10 @@ public class CommonCodeMaintService {
         }
         return response;
     }
+
+    public List<String> getAllTablesName() {
+        List<String> list = tablesNameDAO.getAllTablesName();
+        return list;
+    }
+    
 }
