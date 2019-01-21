@@ -132,7 +132,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
         let Promises = [];
         if (this.domain.isIdentificationTabEdited || this.domain.isDateDetailTabEdited || this.domain.isTraceableCodesTabEdited) {
             let params = angular.copy(this.domain.modifiedRiIdentRec);
-            for(let deliveryDateDetail of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
+            for(let deliveryDateDetail of params.deliveryDateDetail) {
                 deliveryDateDetail.scheduleDate = deliveryDateDetail.scheduleDate ? this.dateToFrmtDate(deliveryDateDetail.scheduleDate) : null;
                 deliveryDateDetail.dateOrgPromised = deliveryDateDetail.dateOrgPromised ? this.dateToFrmtDate(deliveryDateDetail.dateOrgPromised) : null;
             }

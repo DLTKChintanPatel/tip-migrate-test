@@ -1,4 +1,4 @@
-// LINT_TAG 517D3E5DB0C367F4C75D1D0B1CB03AEE0E294FD86247AF6A9ED7D178976F2276
+// LINT_TAG 31A70F0B280BA78CEEB329164D465EF1E0079F4EE7760F551BD4CF98B2758D13
 'use strict';
 import template from './chLetterTypeGeneral.html!text';
 import controller from './chLetterTypeGeneral.controller';

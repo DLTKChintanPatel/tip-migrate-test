@@ -262,8 +262,6 @@ export default angular.module( 'app.components', [
     'app.chlettertype',
     'app.cahumanfactorycategory',
     chProcessReportType.name,
-    'app.cahumanfactorycategory',
-    'app.cahumanfactorycategory',
     'app.tmclassscheduling'
 ] )
     .controller( 'ComponentController', ComponentController );
