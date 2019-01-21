@@ -1,4 +1,4 @@
-// LINT_TAG B752D9A5352E25426DBB79D4381EE07F680164FE674ED3A184F02843BA128064
+// LINT_TAG 11045292BB2AA6B81B8ADA2F9AF390FBF1F33B6A798EC88BCE57939755B13655
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3536,6 +3536,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.partgroup.partgroupquery",
                                         "isVisible": this.userCanViewPage('MDfrmPartGroup953'),
                                         "accessType": this.userData.menuAccessMap.MDfrmPartGroup953 ? this.userData.menuAccessMap.MDfrmPartGroup953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmProcess953'),
+                                        "name": lang.PROCESS_CODE,
+                                        "url": "app.codemaintenance.programcode.programcodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmProcess953 ? this.userData.menuAccessMap.MDfrmProcess953.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmProgram953'),

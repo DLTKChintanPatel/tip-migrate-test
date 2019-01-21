@@ -1,4 +1,4 @@
-// LINT_TAG 504B211141C84FD85A313677D0917886C7C50F5F53BEF1EBABF2D7124CD01518
+// LINT_TAG 33DF3C9E0675A1EA5EF6F551110815D66B792C04C97C6A7C25744EF573D32D84
 /**
  * Base controller class
  */
@@ -1252,14 +1252,15 @@ class ComponentController {
         return reg;
     }
 
-    getVariMessage(message) {
-        let warning;
-        if (this.vari[0][message]) {
-            warning = this.vari[0][message];
-        } else {
-            warning = message;
-        }
-        return warning;
+    getVariMessage(keyFori18nTranslation) {
+        /** Trim the key first and then 
+         * if it exists in property file return value  else return key
+         **/
+        let translatedi18nPropertyValue = keyFori18nTranslation.trim();
+        if (this.vari[0][translatedi18nPropertyValue]) {
+            translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+        } 
+        return translatedi18nPropertyValue;
     }
 
     getSplitterSettings(splitterGenericName) {
