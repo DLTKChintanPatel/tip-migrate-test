@@ -1,3 +1,4 @@
+// LINT_TAG 4DD54E28EE85D930C36CD30C6697A3D1A0F6ABC827B58522849D6ED5A51BE8EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,11 +6,10 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomerRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomerResponseDTO;
+import com.tiptech.tipqaservices.dto.DefaultCustomerSiteResponseDTO;
 import com.tiptech.tipqaservices.service.CustomerService;
-import static com.tiptech.tipqaweb.controller.AuditController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,4 +46,21 @@ public class CustomerController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "customer/getCustomerDefaultSite", method = RequestMethod.PUT)
+    public @ResponseBody DefaultCustomerSiteResponseDTO getCustomerDefaultSite(@RequestBody CustomerRequestDTO req){
+        DefaultCustomerSiteResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = customerService.getDefaultCustomerSite(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new DefaultCustomerSiteResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG BE0361EE7321A52D0BF01BD6FB14E919DFDA0896BAA87D20491D859A20B4856D
+// LINT_TAG 84E1F38984BA99951D5700E17560DCA88475823CDF8BC80D8D5D67DE99E78503
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -589,14 +589,11 @@ public class RiMasterDAO extends BaseDAO {
     @Transactional
     public List<RiSampLevelHist> getRiSampLevelHistList(long riMasterPk, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<RiSampLevelHist> criteria = builder.createQuery(RiSampLevelHist.class);
-        Root<RiSampLevelHist> root = criteria.from(RiSampLevelHist.class);
-        criteria.select(root).where(
-                builder.equal(root.get("businessUnit"), businessUnit),
-                builder.equal(root.get("riMasterPk"), riMasterPk)
-        );
-        List<RiSampLevelHist> response = session.createQuery(criteria).getResultList();
+        
+        Criteria cr = session.createCriteria(RiSampLevelHist.class);
+        cr.add(Restrictions.in("riMasterPk", riMasterPk));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<RiSampLevelHist> response = cr.list();
         return response;
     }
     

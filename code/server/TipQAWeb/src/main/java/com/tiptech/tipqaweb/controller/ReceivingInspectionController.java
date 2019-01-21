@@ -1,4 +1,4 @@
-// LINT_TAG 3A7F3C74E6AE3D8FC74368D707F4E4DB3F8B039C9C08A75D898E2C5FC407B055
+// LINT_TAG C20055282A98AAC78570DFFB505DEBC65B8DDEE0629C9A04B994D035622B0D5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -57,6 +57,8 @@ import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
 import com.tiptech.tipqaservices.dto.RiToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
@@ -749,6 +751,24 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RiTransactUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sr/updateSaveSrReceiver", method = RequestMethod.PUT)
+    public SrReceiverUpdateResponseDTO updateSaveSrReceiver(@RequestBody SrReceiverUpdateRequestDTO req) {
+        SrReceiverUpdateResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.updateSaveSrReceiver(req);
+            } else if(req == null) {
+                response = new SrReceiverUpdateResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new SrReceiverUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

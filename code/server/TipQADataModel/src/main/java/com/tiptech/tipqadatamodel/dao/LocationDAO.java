@@ -1,4 +1,4 @@
-// LINT_TAG 4EED50619D6935B2E59B38481533C104BB36AA495061B4F80038C3FEDD64F6B6
+// LINT_TAG E9F4D146FAC48F16822D52C740910EEC0F2406DF6012FEF43AA45A97E4D771FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,7 +122,12 @@ public class LocationDAO extends BaseDAO{
             cr.add(Restrictions.eq(StringHelper.formatAppliesTo(req.getModuleType()), "T"));
         }
         if(!StringHelper.isNullorEmpty(req.getLocationCode())){
-            cr.add(Restrictions.eq("locateCode", req.getLocationCode()));
+            String locCode = req.getLocationCode();
+            if(locCode.contains("%") || locCode.contains("_")) {
+                cr.add(Restrictions.like("locateCode", locCode));
+            } else {
+                cr.add(Restrictions.eq("locateCode", locCode));
+            }
         }
         if(!StringHelper.isNullorEmpty(req.getDescription())){
             cr.add(Restrictions.eq("locateCodeDesc", req.getDescription()));

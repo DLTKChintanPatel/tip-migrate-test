@@ -1,4 +1,4 @@
-// LINT_TAG C25DA30BEBE98FC41DEA19FB359E102AA03FAADA26D5715501A75F310BF54C40
+// LINT_TAG B0D6E184E541164CBD89B254B496D4F6E7312D093F64D8C2D974E04DCAE36043
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -469,10 +469,11 @@ public class ReceivingDAO extends BaseDAO {
         Transaction tx = null;
         if(riTransact.getRiTransactSn() == 0 && isNew) {
             ZNextId zNextIdTransact = null;
-            if(riTransact.getRiTransactSn() == 0) {
-                zNextIdTransact = getNext("RI_TRANSACT", riTransact.getBusinessUnit(), "RI_TRANSACT_SN");
-                riTransact.setRiTransactSn(zNextIdTransact.getNextId());
-            }
+            zNextIdTransact = getNext("RI_TRANSACT", riTransact.getBusinessUnit(), "RI_TRANSACT_SN");
+            riTransact.setRiTransactSn(zNextIdTransact.getNextId());
+            riTransact.setRevision(1);
+        } else {
+            riTransact.setRevision(riTransact.getRevision() + 1);
         }
         Session session = sessionFactory.openSession();
         try {

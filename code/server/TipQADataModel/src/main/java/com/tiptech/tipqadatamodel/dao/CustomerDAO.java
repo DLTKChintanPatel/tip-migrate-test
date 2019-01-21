@@ -1,4 +1,4 @@
-// LINT_TAG 39A630E33064604A7DD63708D01793CC046EB2E6BE4CF795420CF05963F97CC
+// LINT_TAG 918E93A2B974E42CE34018A93E0B72E9A0C930482D9D098DAEF041F425974CC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,7 +51,17 @@ public class CustomerDAO {
         sql.append("    G_CUSTOMER_SITES.STATE, \n");
         sql.append("    G_CUSTOMER_SITES.COUNTRY, \n");
         sql.append("    G_CUSTOMER_SITES.HOST_ADDRESS_ID, \n");
-        sql.append("    G_CUSTOMER.BUSINESS_UNIT \n");
+        sql.append("    G_CUSTOMER.BUSINESS_UNIT, \n");
+        sql.append("    G_CUSTOMER_SITES.ADDRESS1, \n");
+        sql.append("    G_CUSTOMER_SITES.ADDRESS2, \n");
+        sql.append("    G_CUSTOMER_SITES.ADDRESS3, \n");
+        sql.append("    G_CUSTOMER_SITES.ADDRESS4, \n");
+        sql.append("    G_CUSTOMER_SITES.PROVINCE, \n");
+        sql.append("    G_CUSTOMER_SITES.POSTAL_CODE, \n");
+        sql.append("    G_CUSTOMER_SITES.PHONE_NUMBER, \n");
+        sql.append("    G_CUSTOMER_SITES.FAX_NUMBER, \n");
+        sql.append("    G_CUSTOMER_SITES.EMAIL_ADDRESS, \n");
+        sql.append("    G_CUSTOMER_SITES.INSTITUTION \n");
         sql.append("    FROM G_CUSTOMER \n");
         sql.append("    LEFT JOIN G_CUSTOMER_SITES ON(G_CUSTOMER.CUSTOMER_NUMBER = G_CUSTOMER_SITES.CUSTOMER_NUMBER) \n");
         sql.append("    AND (G_CUSTOMER.BUSINESS_UNIT = G_CUSTOMER_SITES.BUSINESS_UNIT) \n");
@@ -285,6 +295,20 @@ public class CustomerDAO {
         ca.add(Restrictions.eq("customerNumber", customerNumber));
         List<GCustomerSites> customerRecord = ca.list();
         return customerRecord;
+    }
+    
+    public GCustomerSites getDefaultCustomerSite(String customerNumber, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GCustomerSites.class);
+        ca.add(Restrictions.in("businessUnit", buList));
+        ca.add(Restrictions.in("useForComplaintReport", "T"));
+        ca.add(Restrictions.eq("customerNumber", customerNumber));
+        List<GCustomerSites> customerRecord = ca.list();
+        if(customerRecord.size() > 0) {
+            return customerRecord.get(0);
+        } else {
+            return null;
+        }
     }
 
     public List<GCustomerParts> getCustomerPartNumRel(String customerNumber, String bu) {

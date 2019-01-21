@@ -1,4 +1,4 @@
-// LINT_TAG 2783AA1903B12466FF0F3BC87AD743D36ACA27C07DF6D025A94C61EA7A13538F
+// LINT_TAG 3A129056500CBE2F79E77C801772B0F860098E4534513FAA2229B88E887A9B94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
+import com.tiptech.tipqadatamodel.domain.ChApprovals;
 import com.tiptech.tipqadatamodel.domain.ChClosure;
 import com.tiptech.tipqadatamodel.domain.ChCca;
 import com.tiptech.tipqadatamodel.domain.ChCcaAudit;
@@ -19,6 +20,9 @@ import com.tiptech.tipqadatamodel.domain.ChComplaintStd;
 import com.tiptech.tipqadatamodel.domain.ChComplaintStdAudit;
 import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChEvaluationAudit;
+import com.tiptech.tipqadatamodel.domain.ChEvaluationStd;
+import com.tiptech.tipqadatamodel.domain.ChEvaluationStdAudit;
+import com.tiptech.tipqadatamodel.domain.ChProcessReport;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductAudit;
 import com.tiptech.tipqadatamodel.domain.ChProductStd;
@@ -26,27 +30,36 @@ import com.tiptech.tipqadatamodel.domain.ChProductStdAudit;
 import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
+import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
+import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -423,20 +436,21 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
     }
 
-    public void saveChEvaluation(ChEvaluation chEvaluation, String memoText) throws IllegalAccessException, InvocationTargetException {
-        writeChEvaluation(chEvaluation, memoText, true);
+    public void saveChEvaluation(ChEvaluation chEvaluation, ChEvaluationStd chEvaluationStd, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChEvaluation(chEvaluation, chEvaluationStd, memoText, true);
     }
 
-    public void updateChEvaluation(ChEvaluation chEvaluation, String memoText) throws IllegalAccessException, InvocationTargetException {
-        writeChEvaluation(chEvaluation, memoText, false);
+    public void updateChEvaluation(ChEvaluation chEvaluation, ChEvaluationStd chEvaluationStd, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChEvaluation(chEvaluation, chEvaluationStd, memoText, false);
     }
 
-    private void writeChEvaluation(ChEvaluation chEvaluation, String memoText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+    private void writeChEvaluation(ChEvaluation chEvaluation, ChEvaluationStd chEvaluationStd, String memoText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
         ChEvaluationAudit chEvaluationHist = new ChEvaluationAudit();
+        ChEvaluationStdAudit chEvaluationStdHist = new ChEvaluationStdAudit();
 
         try {
             long tempMtsn;
@@ -452,13 +466,17 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
             if(isNewRecord) {
                 session.save(chEvaluation);
+                session.save(chEvaluationStd);
             } else {
                 session.update(chEvaluation);
+                session.update(chEvaluationStd);
             }
 
             BeanUtils.copyProperties(chEvaluation, chEvaluationHist);
             session.save(chEvaluationHist);
-
+            BeanUtils.copyProperties(chEvaluationStd, chEvaluationStdHist);
+            session.save(chEvaluationStdHist);
+            
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -736,11 +754,12 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     }
     
-    public ChSerialProduct getChSerialProduct(long chsn, String aLetter, String aBusinessUnit) {
+    public ChSerialProduct getChSerialProduct(long chsn, String aLetter, String sn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChSerialProduct.class);
         cr.add(Restrictions.eq("chsn", chsn));
         cr.add(Restrictions.eq("chLetter", aLetter));
+        cr.add(Restrictions.eq("sn", sn));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
         ChSerialProduct record = (ChSerialProduct)cr.uniqueResult();
         return record;
@@ -1126,4 +1145,139 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
         return response;
     }
+    
+    public List<ChLetterListResponseDTO> getChLetterList(long chsn, String status, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT CH.CH_LETTER, CH.LINE_QTY, CH.COMPLAINT_CODE, CC.COMPLAINT_DESC \n");
+        sql.append(" FROM \n");
+        switch(status) {
+            case "NEW":
+                sql.append(" CH_COMPLAINT CH \n");
+                break;
+            case "WE": 
+            case "WCL":
+                sql.append(" CH_EVALUATION CH \n");
+                break;
+            default:
+                sql.append(" CH_COMPLAINT CH \n");
+        }   
+        sql.append("    LEFT JOIN G_COMPLAINT_CODE CC \n");
+        sql.append("    ON CC.COMPLAINT_CODE  = CH.COMPLAINT_CODE \n");
+        sql.append("    AND CC.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append("    WHERE CH.CHSN         = :chsn \n");
+        sql.append("    AND CH.BUSINESS_UNIT  = :businessUnit \n");
+        sql.append("    ORDER BY CH.CH_LETTER ASC \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("chsn", chsn);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> queryList = query.list();
+
+        List<ChLetterListResponseDTO> response = new ArrayList<>();
+        for (Object[] element : queryList) {
+            ChLetterListResponseDTO record = new ChLetterListResponseDTO(element);
+            response.add(record);
+        }
+
+        return response;
+    }
+    
+    public List<ChApprovals> getChApprovalGroups(List<String> businessUnitList, String chType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChApprovals.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("chType", chType));
+        cr.addOrder(Order.asc("asmntOrder"));
+        List<ChApprovals> chApprovals = cr.list();
+        return chApprovals;
+    }
+    
+    public ChEvaluation getChEvaluationLetter(long chsn, String businessUnit, String chLetter) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChEvaluation.class);
+        cr.add(Restrictions.eq("chsn", chsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("chLetter", chLetter));
+        ChEvaluation chEval = (ChEvaluation)cr.uniqueResult();
+        return chEval;
+    }
+    public List<ChStandardLetter> getChLetterTypeList(List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChStandardLetter> criteria = builder.createQuery(ChStandardLetter.class);
+        Root<ChStandardLetter> root = criteria.from(ChStandardLetter.class);
+        criteria.select(root).where(
+            builder.in(root.get("businessUnit")).value(businessUnits)
+        );
+        List<ChStandardLetter> chLetterTypeList = session.createQuery(criteria).getResultList();
+        return chLetterTypeList;
+    }
+    
+    public ChStandardLetter getChLetterType(String chLetterType, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChStandardLetter> criteria = builder.createQuery(ChStandardLetter.class);
+        Root<ChStandardLetter> root = criteria.from(ChStandardLetter.class);
+        criteria.select(root).where(
+            builder.equal(root.get("chLetterType"), chLetterType),
+            builder.in(root.get("businessUnit")).value(businessUnits)
+        );
+        return session.createQuery(criteria).uniqueResult();
+    }
+    
+    public List<ChProcessReportFullDTO> getChProcessReportList(String chRptType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChProcessReport> criteria = builder.createQuery(ChProcessReport.class);
+        Root<ChProcessReport> root = criteria.from(ChProcessReport.class);
+
+        /** Build Predicate List Begins */
+        List<Predicate> predicates = new ArrayList<>(2);
+        if(!isNullorEmpty(chRptType)) {
+            predicates.add(builder.like(root.get("chRptType"), chRptType));
+        }
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        /** Build Predicate List Ends */
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("chRptTypeOrder")));
+        List<ChProcessReport> recordList = session.createQuery(criteria).getResultList();
+
+        if (isNull(recordList)) {
+            recordList = new ArrayList<>();
+        }
+        ArrayList<ChProcessReportFullDTO> dtoList = new ArrayList<>();
+        for(ChProcessReport record : recordList) {
+            ChProcessReportFullDTO dto = new ChProcessReportFullDTO();
+            copyProperties(record, dto);
+            dtoList.add(dto);
+        }
+        return dtoList;
+    }
+    
+    public ChProcessReport getChProcessReport(String chRptType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChProcessReport> criteria = builder.createQuery(ChProcessReport.class);
+        Root<ChProcessReport> root = criteria.from(ChProcessReport.class);
+
+        /** Build Predicate List Begins */
+        final List<Predicate> predicates = new ArrayList<>(2);
+        if(!isNullorEmpty(chRptType)) {
+            predicates.add(builder.like(root.get("chRptType"), chRptType));
+        }
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        /** Build Predicate List Ends */
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("chRptTypeOrder")));
+        ChProcessReport chProcessReport = session.createQuery(criteria).uniqueResult();
+        
+        return chProcessReport;
+    }
+
 }

@@ -1,3 +1,4 @@
+// LINT_TAG C8712AAC8DAD801A02ADABC1702014979086C57B85106E1EBDFF86D1317C069A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +15,9 @@ import java.util.List;
  */
 public class GtMasterResponseListDTO extends BaseDTO{
     private List<GtMasterResponseDTO> gtMasterResponseList;
+    
+    public GtMasterResponseListDTO() {
+    }
 
     /**
      * @return the gtMasterResponseList

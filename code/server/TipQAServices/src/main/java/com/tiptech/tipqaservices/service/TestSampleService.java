@@ -1,4 +1,4 @@
-// LINT_TAG 476C6EF990A5A31874417FF46DF15D29103F3D86068F205AB0AF8BC6FC490F81
+// LINT_TAG CFF7FD6006FED77562078503BC471542FED1BF4710690592984D228007EC2A36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,8 +63,7 @@ public class TestSampleService {
         ncLabel.setPartNumber("engine");
         ncLabel.setRevision("engine");
         ncLabel.setDefectLocation("hyderabad");
-        ncLabel.setBusinessUnits("ORA");
-        ncLabel.setDescription("bad replacemenmt");
+       
         test.add(ncLabel);
 
         Map parameters = new HashMap();

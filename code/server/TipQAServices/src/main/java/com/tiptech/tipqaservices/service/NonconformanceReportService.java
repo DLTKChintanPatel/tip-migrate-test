@@ -1,4 +1,4 @@
-// LINT_TAG 7871FD8D6A1AD40E6807474E75C3B6022B058BC7835E7E875F8817FD17637F84
+// LINT_TAG B36A2FE998C20761C93580D505C3CFB167F185F2420A5F15AD69BDE9B753C899
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,11 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.NCLabel;
 import com.tiptech.tipqadatamodel.domain.NcActivityLog;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
@@ -87,6 +90,9 @@ public class NonconformanceReportService {
        
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private AccessControlDAO accessConterolDAO;
     
     public ReportResponseDTO generateNcReport(NcBaseDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -745,4 +751,49 @@ public class NonconformanceReportService {
         
         return map;
     }
+    
+    public ReportResponseDTO generateNcLabel(NcBaseDTO request) throws JRException, IOException, Exception {
+        
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "ncLabelReport" + File.separator + "NCLabelReport.jasper";
+        response = this.fillNcLabel(compiledReportFilePath, request);
+        return response;
+    }
+
+    public ReportResponseDTO fillNcLabel(String compiledReportFilePath, NcBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
+        AcIds acIds = accessConterolDAO.getLoginId(ncRecord.getNcInspector());
+        
+        List<NCLabel> labelContents = new ArrayList<>();
+        NCLabel ncLabel = new NCLabel();
+        ncLabel.setNcNumber(ncRecord.getNcnumber());
+        ncLabel.setAuthor(acIds.getFirstname()+ ' ' + acIds.getLastname());
+
+        DateFormat df = new SimpleDateFormat("dd-MMM-yyyy");
+        String dateCreate = df.format(ncRecord.getNcDateCreat());
+        ncLabel.setDate(dateCreate);
+
+        ncLabel.setNcQty(ncRecord.getNcQtyNc().toString());
+        ncLabel.setWoNumber(ncRecord.getWorkOrder());
+        ncLabel.setPartNumber(ncRecord.getNcPn());
+        ncLabel.setRevision(ncRecord.getNcPnRev());
+        ncLabel.setDefectLocation(ncRecord.getNcLocation());
+        ncLabel.setDescription(ncRecord.getNcSummary());
+        labelContents.add(ncLabel);
+
+        JRBeanCollectionDataSource ncLabelDataSource = new JRBeanCollectionDataSource(labelContents);
+
+        Map parameters = new HashMap();
+        parameters.put("labelData", ncLabelDataSource);
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_" + "NC Label.pdf");
+
+        return response;
+    }
+    
 }
