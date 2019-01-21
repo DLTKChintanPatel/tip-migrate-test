@@ -1,4 +1,4 @@
-// LINT_TAG F1021506EC58DBAF890E53C081F45382DAB72E9FACF8B7BC5572D66CB213B945
+// LINT_TAG 869F8C13D3D06F41312F6EA7D8B6F82D1DBEBD2873403BDA03E84F400A3661DF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -262,7 +262,7 @@ export default angular.module( 'app.components', [
     'app.chlettertype',
     'app.cahumanfactorycategory',
     chProcessReportType.name,
-    'app.cahumanfactorycategory'
+    'app.cahumanfactorycategory',
     'app.cahumanfactorycategory',
     'app.tmclassscheduling'
 ] )
