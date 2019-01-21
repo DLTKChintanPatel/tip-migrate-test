@@ -1,4 +1,4 @@
-// LINT_TAG EEE48AB3923F8E47D740A9A6F07ECE5E533176A577556CB2360F791C42FFD168
+// LINT_TAG D7D02A5BB8B860E6F43279A8B463EAB86FF0E71B247B4BD95BBEC70605809DE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
+import com.tiptech.tipqadatamodel.domain.ChApprovals;
 import com.tiptech.tipqadatamodel.domain.ChClosure;
 import com.tiptech.tipqadatamodel.domain.ChCca;
 import com.tiptech.tipqadatamodel.domain.ChCcaAudit;
@@ -19,6 +20,8 @@ import com.tiptech.tipqadatamodel.domain.ChComplaintStd;
 import com.tiptech.tipqadatamodel.domain.ChComplaintStdAudit;
 import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChEvaluationAudit;
+import com.tiptech.tipqadatamodel.domain.ChEvaluationStd;
+import com.tiptech.tipqadatamodel.domain.ChEvaluationStdAudit;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductAudit;
 import com.tiptech.tipqadatamodel.domain.ChProductStd;
@@ -49,6 +52,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -425,20 +429,21 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
     }
 
-    public void saveChEvaluation(ChEvaluation chEvaluation, String memoText) throws IllegalAccessException, InvocationTargetException {
-        writeChEvaluation(chEvaluation, memoText, true);
+    public void saveChEvaluation(ChEvaluation chEvaluation, ChEvaluationStd chEvaluationStd, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChEvaluation(chEvaluation, chEvaluationStd, memoText, true);
     }
 
-    public void updateChEvaluation(ChEvaluation chEvaluation, String memoText) throws IllegalAccessException, InvocationTargetException {
-        writeChEvaluation(chEvaluation, memoText, false);
+    public void updateChEvaluation(ChEvaluation chEvaluation, ChEvaluationStd chEvaluationStd, String memoText) throws IllegalAccessException, InvocationTargetException {
+        writeChEvaluation(chEvaluation, chEvaluationStd, memoText, false);
     }
 
-    private void writeChEvaluation(ChEvaluation chEvaluation, String memoText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+    private void writeChEvaluation(ChEvaluation chEvaluation, ChEvaluationStd chEvaluationStd, String memoText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
         ChEvaluationAudit chEvaluationHist = new ChEvaluationAudit();
+        ChEvaluationStdAudit chEvaluationStdHist = new ChEvaluationStdAudit();
 
         try {
             long tempMtsn;
@@ -454,13 +459,17 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
             if(isNewRecord) {
                 session.save(chEvaluation);
+                session.save(chEvaluationStd);
             } else {
                 session.update(chEvaluation);
+                session.update(chEvaluationStd);
             }
 
             BeanUtils.copyProperties(chEvaluation, chEvaluationHist);
             session.save(chEvaluationHist);
-
+            BeanUtils.copyProperties(chEvaluationStd, chEvaluationStdHist);
+            session.save(chEvaluationStdHist);
+            
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -1168,5 +1177,25 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
 
         return response;
+    }
+    
+    public List<ChApprovals> getChApprovalGroups(List<String> businessUnitList, String chType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChApprovals.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("chType", chType));
+        cr.addOrder(Order.asc("asmntOrder"));
+        List<ChApprovals> chApprovals = cr.list();
+        return chApprovals;
+    }
+    
+    public ChEvaluation getChEvaluationLetter(long chsn, String businessUnit, String chLetter) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChEvaluation.class);
+        cr.add(Restrictions.eq("chsn", chsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("chLetter", chLetter));
+        ChEvaluation chEval = (ChEvaluation)cr.uniqueResult();
+        return chEval;
     }
 }

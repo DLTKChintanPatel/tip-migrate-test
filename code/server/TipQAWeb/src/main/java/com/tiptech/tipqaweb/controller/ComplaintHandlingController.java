@@ -1,4 +1,4 @@
-// LINT_TAG 7F9023F93C6E03FAFE027A7A9C25AD2EC96931C177049814A583644BF4D50D4C
+// LINT_TAG 62CB1F6446B786AF1ABE86C27CF29ADE59B2B81A9AA68ABB37486EB3BF595124
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
@@ -24,6 +25,8 @@ import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListResp;
 import com.tiptech.tipqaservices.dto.ChListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChProcessToNextStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.ChProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
@@ -337,6 +340,37 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new ChLetterListResp();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ch/getNextStatusAssignTo", method = RequestMethod.PUT)
+    public @ResponseBody ApprovalGroupResponseDTO getNextStatusAssignTo(@RequestBody ChProcessToNextStatusRequestDTO req) {
+        ApprovalGroupResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.getNextStatusAssignTo(req);
+            }
+        } catch (Exception e) {
+            response = new ApprovalGroupResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/processToNextState", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChProcessToNextStatusResponseDTO processToNextNcState(@RequestBody ChProcessToNextStatusRequestDTO req) {
+        ChProcessToNextStatusResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.processToNextState(req);
+            }
+        } catch (Exception e) {
+            response = new ChProcessToNextStatusResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
