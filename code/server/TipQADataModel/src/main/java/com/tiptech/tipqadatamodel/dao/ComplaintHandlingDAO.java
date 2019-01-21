@@ -1,4 +1,4 @@
-// LINT_TAG D7D02A5BB8B860E6F43279A8B463EAB86FF0E71B247B4BD95BBEC70605809DE1
+// LINT_TAG 3A129056500CBE2F79E77C801772B0F860098E4534513FAA2229B88E887A9B94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChEvaluationAudit;
 import com.tiptech.tipqadatamodel.domain.ChEvaluationStd;
 import com.tiptech.tipqadatamodel.domain.ChEvaluationStdAudit;
+import com.tiptech.tipqadatamodel.domain.ChProcessReport;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductAudit;
 import com.tiptech.tipqadatamodel.domain.ChProductStd;
@@ -29,21 +30,27 @@ import com.tiptech.tipqadatamodel.domain.ChProductStdAudit;
 import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
+import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
+import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1198,4 +1205,79 @@ public class ComplaintHandlingDAO extends BaseDAO {
         ChEvaluation chEval = (ChEvaluation)cr.uniqueResult();
         return chEval;
     }
+    public List<ChStandardLetter> getChLetterTypeList(List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChStandardLetter> criteria = builder.createQuery(ChStandardLetter.class);
+        Root<ChStandardLetter> root = criteria.from(ChStandardLetter.class);
+        criteria.select(root).where(
+            builder.in(root.get("businessUnit")).value(businessUnits)
+        );
+        List<ChStandardLetter> chLetterTypeList = session.createQuery(criteria).getResultList();
+        return chLetterTypeList;
+    }
+    
+    public ChStandardLetter getChLetterType(String chLetterType, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChStandardLetter> criteria = builder.createQuery(ChStandardLetter.class);
+        Root<ChStandardLetter> root = criteria.from(ChStandardLetter.class);
+        criteria.select(root).where(
+            builder.equal(root.get("chLetterType"), chLetterType),
+            builder.in(root.get("businessUnit")).value(businessUnits)
+        );
+        return session.createQuery(criteria).uniqueResult();
+    }
+    
+    public List<ChProcessReportFullDTO> getChProcessReportList(String chRptType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChProcessReport> criteria = builder.createQuery(ChProcessReport.class);
+        Root<ChProcessReport> root = criteria.from(ChProcessReport.class);
+
+        /** Build Predicate List Begins */
+        List<Predicate> predicates = new ArrayList<>(2);
+        if(!isNullorEmpty(chRptType)) {
+            predicates.add(builder.like(root.get("chRptType"), chRptType));
+        }
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        /** Build Predicate List Ends */
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("chRptTypeOrder")));
+        List<ChProcessReport> recordList = session.createQuery(criteria).getResultList();
+
+        if (isNull(recordList)) {
+            recordList = new ArrayList<>();
+        }
+        ArrayList<ChProcessReportFullDTO> dtoList = new ArrayList<>();
+        for(ChProcessReport record : recordList) {
+            ChProcessReportFullDTO dto = new ChProcessReportFullDTO();
+            copyProperties(record, dto);
+            dtoList.add(dto);
+        }
+        return dtoList;
+    }
+    
+    public ChProcessReport getChProcessReport(String chRptType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChProcessReport> criteria = builder.createQuery(ChProcessReport.class);
+        Root<ChProcessReport> root = criteria.from(ChProcessReport.class);
+
+        /** Build Predicate List Begins */
+        final List<Predicate> predicates = new ArrayList<>(2);
+        if(!isNullorEmpty(chRptType)) {
+            predicates.add(builder.like(root.get("chRptType"), chRptType));
+        }
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        /** Build Predicate List Ends */
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("chRptTypeOrder")));
+        ChProcessReport chProcessReport = session.createQuery(criteria).uniqueResult();
+        
+        return chProcessReport;
+    }
+
 }

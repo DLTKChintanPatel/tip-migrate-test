@@ -1,4 +1,4 @@
-// LINT_TAG 45D1354DCB6FCB0AA2BF21AFEAD6DCAB62A91A1288007B82370D7362B2016A8B
+// LINT_TAG E344B5E28C683D566EBEBBAABAC40ADBE8A6BF8539473164B1E455F5A86E7E2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChEvaluationStd;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
+import com.tiptech.tipqadatamodel.domain.ChProcessReport;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductStd;
@@ -46,13 +47,16 @@ import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ChSource;
+import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
+import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
@@ -81,6 +85,10 @@ import com.tiptech.tipqaservices.dto.ChLetterListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListResp;
 import com.tiptech.tipqaservices.dto.ChLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.ChListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.ChProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintDTO;
@@ -99,7 +107,10 @@ import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidationResponse;
 import com.tiptech.tipqaservices.enums.ComplaintHandlingStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -199,6 +210,10 @@ public class ComplaintHandlingService {
     
     @Autowired
     private ChEventLocationDao eventLocationDao;
+
+    @Autowired
+    private MemoService memoService;
+    
     
     @Autowired
     private BusinessUnitDAO businessUnitDao;
@@ -1859,6 +1874,88 @@ public class ComplaintHandlingService {
         return response;
     }
     
+    public GetChLetterTypeListResponseDTO getChLetterTypeList(BaseRequestDTO request){
+        GetChLetterTypeListResponseDTO response = new GetChLetterTypeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setChLetterTypeList(complaintHandlingDAO.getChLetterTypeList(businessUnitList));
+        return response;
+    }
+    
+    public SaveOrUpdateChLetterTypeResponseDTO updateSaveChLetterType(SaveOrUpdateChLetterTypeRequestDTO request) {
+       SaveOrUpdateChLetterTypeResponseDTO response = new SaveOrUpdateChLetterTypeResponseDTO();
+       List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+       ChStandardLetter chLetterTpye = complaintHandlingDAO.getChLetterType(request.getChLetterType().getChLetterType(), businessUnitList);
+
+       if(chLetterTpye != null && request.isIsNew()) {
+           response.setMessage("DUPLICATE_CH_LETTER_TYPE");
+       } else if(chLetterTpye == null && !request.isIsNew()) {
+           response.setMessage("RECORD_NOT_FOUND");
+       } else {
+           if(request.isIsDeleting()) {
+               complaintHandlingDAO.deleteObject(chLetterTpye);
+           } else {
+               chLetterTpye = request.getChLetterType();
+               if(request.isIntroductionUpdated()) {
+                   chLetterTpye.setIntroductionMtsn(memoService.saveMemo("CH", request.getBusinessUnit(), request.getIntroductionText(), request.getChLetterType().getIntroductionMtsn()));
+               }
+               if(request.isClosingUpdated()) {
+                   chLetterTpye.setClosingMtsn(memoService.saveMemo("CH", request.getBusinessUnit(), request.getClosingText(), request.getChLetterType().getClosingMtsn()));
+               }
+
+               complaintHandlingDAO.saveOrUpdate(chLetterTpye);
+               response.setChLetterType(complaintHandlingDAO.getChLetterType(chLetterTpye.getChLetterType(), businessUnitList));
+           }
+       }
+
+       return response;
+   }
+    
+    public ChProcessReportListResponseDTO getChProcessReportList(ChProcessReportListRequestDTO request) {
+        ChProcessReportListResponseDTO response = new ChProcessReportListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setChProcessReportList(complaintHandlingDAO.getChProcessReportList(null, businessUnitList));
+        return response;
+    }
+    
+    public ChProcessReportUpdateSaveResponseDTO updateSaveChProcessReport(ChProcessReportUpdateSaveRequestDTO request) {
+        ChProcessReportUpdateSaveResponseDTO response = new ChProcessReportUpdateSaveResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ChProcessReport chProcessReport = complaintHandlingDAO.getChProcessReport(request.getChProcessReport().getChRptType(), businessUnitList);
+        
+        if(chProcessReport != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_CH_PROCESS_REPORT_TYPE");
+        } else if(chProcessReport == null && !request.isIsNew()) {
+            response.setMessage("RECORD_NOT_FOUND");
+        } else {
+            if(request.isIsDeleting()) {
+                complaintHandlingDAO.deleteObject(chProcessReport);
+            } else {
+                chProcessReport = new ChProcessReport();
+                String[] excluded = {"introductionText", "introductionTextUpdated", "closingText", "closingTextUpdated", "pageHeaderText", "pageHeaderTextUpdated", "pageFooterText", "pageFooterTextUpdated"};
+                BeanUtils.copyProperties(request.getChProcessReport(), chProcessReport, excluded);
+                if(request.getChProcessReport().isIntroductionTextUpdated()) {
+                    chProcessReport.setIntroductionMtsn(memoService.saveMemo("CH", chProcessReport.getBusinessUnit(), request.getChProcessReport().getIntroductionText(), chProcessReport.getIntroductionMtsn()));
+                }
+                if(request.getChProcessReport().isClosingTextUpdated()) {
+                    chProcessReport.setClosingMtsn(memoService.saveMemo("CH", chProcessReport.getBusinessUnit(), request.getChProcessReport().getClosingText(), chProcessReport.getClosingMtsn()));
+                }
+                if(request.getChProcessReport().isPageFooterTextUpdated()) {
+                    chProcessReport.setPageFooterMtsn(memoService.saveMemo("CH", chProcessReport.getBusinessUnit(), request.getChProcessReport().getPageFooterText(), chProcessReport.getPageFooterMtsn()));
+                }
+                if(request.getChProcessReport().isPageHeaderTextUpdated()) {
+                    chProcessReport.setPageHeaderMtsn(memoService.saveMemo("CH", chProcessReport.getBusinessUnit(), request.getChProcessReport().getPageHeaderText(), chProcessReport.getPageHeaderMtsn()));
+                }
+                
+                complaintHandlingDAO.saveOrUpdate(chProcessReport);
+                chProcessReport = complaintHandlingDAO.getChProcessReport(chProcessReport.getChRptType(), businessUnitList);
+                ChProcessReportFullDTO chProcessReportFullDTO = new ChProcessReportFullDTO();
+                BeanUtils.copyProperties(chProcessReport, chProcessReportFullDTO);
+                response.setChProcessReport(chProcessReportFullDTO);
+            }
+        }
+        
+        return response;
+    }
     public ApprovalGroupResponseDTO getNextStatusAssignTo(ChProcessToNextStatusRequestDTO req) throws Exception{
         ApprovalGroupResponseDTO response = new ApprovalGroupResponseDTO();
         ChIdentification chRecordObj = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());

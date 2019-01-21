@@ -1,4 +1,4 @@
-// LINT_TAG DA2F4821A7329B3A5A62126EA70C10FA793D7C7D3334DC935A285D63F5ABBB4B
+// LINT_TAG B36A2FE998C20761C93580D505C3CFB167F185F2420A5F15AD69BDE9B753C899
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,10 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.NCLabel;
 import com.tiptech.tipqadatamodel.domain.NcActivityLog;
 import com.tiptech.tipqadatamodel.domain.NcAging;
@@ -88,6 +90,9 @@ public class NonconformanceReportService {
        
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private AccessControlDAO accessConterolDAO;
     
     public ReportResponseDTO generateNcReport(NcBaseDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -758,11 +763,12 @@ public class NonconformanceReportService {
 
     public ReportResponseDTO fillNcLabel(String compiledReportFilePath, NcBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
+        AcIds acIds = accessConterolDAO.getLoginId(ncRecord.getNcInspector());
         
         List<NCLabel> labelContents = new ArrayList<>();
         NCLabel ncLabel = new NCLabel();
         ncLabel.setNcNumber(ncRecord.getNcnumber());
-        ncLabel.setAuthor(ncRecord.getNcInspector());
+        ncLabel.setAuthor(acIds.getFirstname()+ ' ' + acIds.getLastname());
 
         DateFormat df = new SimpleDateFormat("dd-MMM-yyyy");
         String dateCreate = df.format(ncRecord.getNcDateCreat());

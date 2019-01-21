@@ -1,4 +1,4 @@
-// LINT_TAG 40C35AD0DEBFAD7C415AF62F99D88C25F8D62CDB05D86CA9373629F15098BB5E
+// LINT_TAG B9FD2A3E5EE7AF760575B4E2506E612F48EC43DFEC381B0C0D717CB94DA2E7EA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -941,8 +941,8 @@ public class CorrectiveActionService {
 
         Correct requestCaRecord = !isNull(request.getCorrect()) ? request.getCorrect() : null;
 
-        boolean validSupplier = (isNullorEmpty(userInfo.getRestrictSupplier()) || (!isNullorEmpty(userInfo.getRestrictSupplier()) && !isNullorEmpty(requestCaRecord.getCaSupplier())));
-        if(!isNullorEmpty(requestCaRecord.getCaType()) && requestCaRecord.getTypeRev() != 0 && validSupplier ){
+        boolean validSupplier = (isNullorEmpty(userInfo.getRestrictSupplier()) || (!isNullorEmpty(userInfo.getRestrictSupplier()) && requestCaRecord != null && !isNullorEmpty(requestCaRecord.getCaSupplier())));
+        if(requestCaRecord != null && !isNullorEmpty(requestCaRecord.getCaType()) && requestCaRecord.getTypeRev() != 0 && validSupplier ){
             Correct caRecord = null;
             Correct originalCaRecord = new Correct();
             if(request.isIsCaUpdating()){
