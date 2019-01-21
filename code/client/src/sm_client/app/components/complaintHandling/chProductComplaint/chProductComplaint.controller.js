@@ -1,4 +1,4 @@
-// LINT_TAG 949B4CB851F38E6342424589C38F44282847AAF0402182CC9F68AB2EC7392CBE
+// LINT_TAG 36D83CDD484E6E14517AC5E14FA1B57A990975C2013578B07A83A881B456E8F6
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -14,6 +14,8 @@ import { openProjectFindForm } from '../../common/projectFindForm/projectFindFor
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
+
 
 class ChProductComplaintController extends ComplaintHandlingController {
     constructor ( chProductComplaintService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
@@ -3251,6 +3253,35 @@ class ChProductComplaintController extends ComplaintHandlingController {
             }
         });
     }
+
+    openStandardTextFind() {
+        angular.element( '#standardTextQuery' ).modal( 'show' );
+        if(this.complaintVisible) {
+            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChComplaint" );
+        } else {
+            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChProduct" );
+        }
+    }
+
+    standardTextFindFormGridClickOK ( memo ) {
+        angular.element( '#standardTextQuery' ).modal( 'hide' );
+        if(this.complaintVisible) {
+            if ( this.chProductComplaint.complaint.eventProblemDescription ) {
+                this.chProductComplaint.complaint.eventProblemDescription = this.chProductComplaint.complaint.eventProblemDescription + "\n" + memo;
+            } else {
+                this.chProductComplaint.complaint.eventProblemDescription = memo;
+            }
+            this.updateProblemText();
+        } else {
+            if ( this.chProductComplaint.product.commentsText ) {
+                this.chProductComplaint.product.commentsText = this.chProductComplaint.product.commentsText + "\n" + memo;
+            } else {
+                this.chProductComplaint.product.commentsText = memo;
+            }
+            this.updateCommentsText();
+        }
+    }
+
 }
 
 export default ChProductComplaintController;
