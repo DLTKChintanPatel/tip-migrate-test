@@ -1,4 +1,4 @@
-// LINT_TAG 576E6BCF79C9E2087579B0DD4FF9F79700C052D22F0ABE770221248CC7B91CD2
+// LINT_TAG FE5DAB1159B4A632226A0C35506CE4183A1004EBFAEF7B66FD172AA8D41981B2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -546,7 +546,7 @@ public class InspectionDAO extends BaseDAO {
             tx.setTimeout( 1000 );
             StringBuilder sb = new StringBuilder( 256 );
 
-            sb.append( "DELETE FROM IP_RECORD_AUDIT WHERE BUSINESS_UNIT = :businessUnit AND IPSN =:ipsn;  " );
+            sb.append( "DELETE FROM IP_RECORD_AUDIT WHERE BUSINESS_UNIT = :businessUnit AND IPSN = :ipsn   " );
             NativeQuery query = session.createNativeQuery( sb.toString() );
 
             query.setParameter( "businessUnit", businessUnit );
@@ -572,30 +572,44 @@ public class InspectionDAO extends BaseDAO {
         return ipResultList;
     }
     
-    public void deleteIpResults( String businessUnit, long ipsn  ) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout( 1000 );
+    public void deleteIpResults(Session session, String businessUnit, long ipsn  ) throws Exception {
             StringBuilder sb = new StringBuilder( 256 );
-
-            sb.append( "DELETE FROM IP_RESULT WHERE BUSINESS_UNIT = :businessUnit AND IPSN =:ipsn;  " );
-            sb.append( "DELETE FROM IP_RESULT_AUDIT WHERE BUSINESS_UNIT = :businessUnit AND IPSN =:ipsn;  " );
+            sb.append( "DELETE FROM IP_RESULT WHERE BUSINESS_UNIT = :businessUnit AND IPSN = :ipsn  " );
             NativeQuery query = session.createNativeQuery( sb.toString() );
 
             query.setParameter( "businessUnit", businessUnit );
             query.setParameter( "ipsn", ipsn );
             query.executeUpdate();
+    }
+    
+    public void deleteIpResultsAudit(Session session, String businessUnit, long ipsn  ) throws Exception {
+            StringBuilder sb = new StringBuilder( 256 );
+            sb.append( " DELETE FROM IP_RESULT_AUDIT WHERE BUSINESS_UNIT = :businessUnit AND IPSN = :ipsn  " );
+            NativeQuery query = session.createNativeQuery( sb.toString() );
 
-            tx.commit();
-            session.close();
-        } catch ( IllegalArgumentException iae ) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception( iae );
-            throw exception;
-        }
+            query.setParameter( "businessUnit", businessUnit );
+            query.setParameter( "ipsn", ipsn );
+            query.executeUpdate();
+    }
+    
+    public void deleteIpNumResult(Session session, String businessUnit, long ipsn  ) throws Exception {
+        StringBuilder sb = new StringBuilder( 256 );
+        sb.append( "DELETE FROM IP_NUM_RESULT WHERE BUSINESS_UNIT = :businessUnit AND IPSN = :ipsn  " );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "businessUnit", businessUnit );
+        query.setParameter( "ipsn", ipsn );
+        query.executeUpdate();
+    }
+    
+    public void deleteSpcSession(Session session, String businessUnit, long ipsn  ) throws Exception {
+        StringBuilder sb = new StringBuilder( 256 );
+        sb.append( "DELETE FROM SPC_SESSION WHERE BUSINESS_UNIT = :businessUnit AND MOD_LINK_SN = :ipsn AND MOD_LINK_FROM = 'IP'  " );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "businessUnit", businessUnit );
+        query.setParameter( "ipsn", ipsn );
+        query.executeUpdate();
     }
 
     public List<IpResult> getIpResultList ( String businessUnit, long ipsn, Map<String, Object> criteria ) {
