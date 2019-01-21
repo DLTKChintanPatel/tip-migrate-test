@@ -1,4 +1,4 @@
-// LINT_TAG FCB587CA057F903249A7405B3C6F54214C2BAA71681482B6904B1E129A981FC5
+// LINT_TAG 105E7D8D75C5A448B62DB331CB2DF2A6DA37734E890B7AEB59580164616A625C
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiTransact;
@@ -17,6 +17,7 @@ public class RITransactListRequestDTO extends RequestDTO {
     private List<RiTransact> transactList;
     private List<String> userAcceptedWarnings;
     boolean serialOnly;
+    private boolean deleteMissing;
 
     public RITransactListRequestDTO() {
     }
@@ -61,6 +62,14 @@ public class RITransactListRequestDTO extends RequestDTO {
         this.serialOnly = serialOnly;
     }
 
+    public boolean isDeleteMissing() {
+        return deleteMissing;
+    }
+
+    public void setDeleteMissing(boolean deleteMissing) {
+        this.deleteMissing = deleteMissing;
+    }
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
@@ -72,9 +81,9 @@ public class RITransactListRequestDTO extends RequestDTO {
             message = addMessage(message, "\nRISN : ");
             message.append(getRisn());
         }
-        if(getTransactList() == null || getTransactList().isEmpty()) {
-            message = addMessage(message, "\nTransact List : no records.");
-        }
+//        if(getTransactList() == null || getTransactList().isEmpty()) {
+//            message = addMessage(message, "\nTransact List : no records.");
+//        }
         return message;
     }
 
