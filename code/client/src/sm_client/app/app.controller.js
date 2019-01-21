@@ -1,4 +1,4 @@
-// LINT_TAG EEC1FD2BB8598DF7001D8FBF46254635D8036F18B882EF2E9D5798D35A6B094F
+// LINT_TAG 9039037085CC76B33616F6A62A10833E990FD864BB6944D684694FBBA9127586
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2324,7 +2324,19 @@ class AppController extends ComponentController {
                 "heading": lang.TRAINING_MANAGEMENT,
                 "menuItem": [
                     {
-                        "menuName": lang.PROCESS
+                        "menuName": lang.PROCESS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMClassSchedule571'),
+                                        "name": lang.CLASS_SCHEDULING,
+                                        "url": "app.trainingmanagement.tmclassscheduling.classschedulingquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMClassSchedule571"] ? this.userData.menuAccessMap["TMfrmTMClassSchedule571"].accessType : "N"
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.REPORTS
@@ -3263,8 +3275,8 @@ class AppController extends ComponentController {
                                         "name": lang.CA_PROCESS_REPORT_TYPE,
                                         "url": "app.chprocessreporttype.chprocessreporttypelist",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
-                                    }
-                                ]
+                            }
+                        ]
                             }
                         ]
                     },

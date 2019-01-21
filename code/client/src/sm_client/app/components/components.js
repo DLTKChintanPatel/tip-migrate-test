@@ -1,4 +1,4 @@
-// LINT_TAG 46A926AC1EAE3ABA8E532636D85B2187FFC8D07B651F1703991412A0C3F5DB50
+// LINT_TAG 4CF5B1042C518CF8678D9BA5EC98941C174635F6B41E7E1035D8B1DF5A2FAC15
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -83,7 +83,7 @@ import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalR
 //import './dmType/dmTypeList/dmTypeList';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
-
+import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 import './codeMaintenance/specificCalibration/specificCalibration';
@@ -261,6 +261,7 @@ export default angular.module( 'app.components', [
     'app.cacategory',
     'app.chlettertype',
     'app.cahumanfactorycategory',
-    chProcessReportType.name
+    chProcessReportType.name,
+    'app.tmclassscheduling'
 ] )
     .controller( 'ComponentController', ComponentController );
