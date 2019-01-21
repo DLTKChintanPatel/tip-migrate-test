@@ -63,6 +63,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.IpToolUsageService;
@@ -872,6 +873,25 @@ public class IPInspectionController {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ip/ipMaintenanceSave", method = RequestMethod.PUT)
+    public IPInspectionResponseDTO ipMaintenanceSave(@RequestBody SaveIpMaintenanceRequestDTO req) {
+        IPInspectionResponseDTO response;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.ipMaintenanceSave(req);
+            } else {
+                throw new Exception( "ipMaintenanceSave has no request parameters." );
+            }
+        } catch (Throwable th) {
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            th.printStackTrace();
+            response = new IPInspectionResponseDTO();
+            response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
