@@ -8707,3 +8707,4 @@ SHOW_BLANK_CAUSE_CORRECTIVE_ACTION = Show Blank Cause / Corrective Action
 SHOW_BLANK_CLOSURE = Show Blank Closure
 SHOW_BLANK_APPROVAL = Show Blank Approval
 DUPLICATE_CH_PROCESS_REPORT_TYPE = A duplicate CH Process Report Type already exists in the database. Please re-enter.
+AS9102_FIRST_ARTICLE_INSPECTION = AS9102 First Article Inspection

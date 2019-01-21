@@ -1,4 +1,4 @@
-// LINT_TAG FDBB2C8B4EE7590AE15F0DF8BB6E49CE4037B147A16C0562A0BBC61AA74BE996
+// LINT_TAG 475B7D6A5528DA1586C0C94FD763E8CC91BC149D3E67AA8F2911ADF05D1F45B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -159,6 +159,10 @@ import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -1119,6 +1123,37 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ProgramCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/getProcessCodeList", method = RequestMethod.PUT)
+    public ProcessCodeListResponseDTO getProcessCodeList(@RequestBody ProcessCodeListRequestDTO request) {
+        ProcessCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getProcessCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ProcessCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveProcessCode", method = RequestMethod.PUT)
+    public ProcessCodeUpdateResponseDTO updateSaveProgramCode(@RequestBody ProcessCodeUpdateRequestDTO request) {
+        ProcessCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveProcessCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ProcessCodeUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
