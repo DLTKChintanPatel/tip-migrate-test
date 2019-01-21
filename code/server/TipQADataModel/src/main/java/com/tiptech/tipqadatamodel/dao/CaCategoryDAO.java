@@ -109,20 +109,4 @@ public class CaCategoryDAO {
         return isSuccess;
     }
     
-    public Boolean deleteCaCategoryRecord(String caCategory, String businessUnit) {
-        StringBuilder sb = new StringBuilder(2048);
-        sb.append("DELETE \n");
-        sb.append("FROM CA_CATEGORY CA_CATEGORY \n");
-        sb.append("WHERE CA_CATEGORY.CA_CATEGORY = :caCategory \n");
-        sb.append("AND CA_CATEGORY.BUSINESS_UNIT = :businessUnit \n");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString());
-
-        query.setParameter("caCategory", caCategory);
-        query.setParameter("businessUnit", businessUnit);
-        query.executeUpdate();
-        return true;
-    }
-    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 34C5CC5AB7C7F1D73D6AFD32786C4C3D1D9FA8496837CF7AAB0EFBB1E29E4A62
+// LINT_TAG E5FD9286C26CC43AC979114E371339EA676EE415AEC28AEB8118340D6E9B9F65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
@@ -36,6 +37,7 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
+import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
@@ -246,6 +248,9 @@ public class ValidationService {
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private ChManufacturerSiteDao chManufacturerSiteDao;
     
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -949,6 +954,23 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getContract()) && "A".equals(aRecord.getRStatus()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Contract", value);
+            }
+        }
+
+        return resultPair;
+    }
+    
+    public ResultAndMessage validateManufacturerSite(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            ChManufacturerSite aRecord;
+            aRecord = chManufacturerSiteDao.getManufacturerSite(value, aBusinessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getManufactureSite()) && "A".equals(aRecord.getRStatus()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "ManufacturingSite", value);
             }
         }
 

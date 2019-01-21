@@ -1,4 +1,4 @@
-// LINT_TAG 3EE6553F41642A9F7F27A2552A65C95EE3A5895C7FEA764CCD44C57C280513C6
+// LINT_TAG 647835CE54FB1B135A166693D869B66734BA3FA7CC1E334CD06EED9E7C5EFD6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionInfoDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -195,6 +197,18 @@ public class EmailService {
                                                 whoRespEmail, loginId, whoByFormattedName, whoByEmail, memoText, mtsn);
             }
             
+        } if ("CH".equalsIgnoreCase(module) ) {
+            ChSubscriptionListRequestDTO req = new ChSubscriptionListRequestDTO();
+            req.setChsn(docSn);
+            req.setBusinessUnit(businessUnit);
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+            List<ChSubscriptionInfoDTO> subscriptions = subscriptionDAO.getChSubscriptionList(req, businessUnits);
+            for(ChSubscriptionInfoDTO subscription : subscriptions) {
+                extraRecipients.add(subscription.getLoginId());
+            }
+            messageText = generateChEmailText(documentNumber, value, qtyNc, status, businessUnit, whoResp, whoRespFormattedName,
+                                                whoRespEmail, loginId, whoByFormattedName, whoByEmail, memoText, mtsn);
+            
         } else if ("CA".equalsIgnoreCase(module)){
             messageText = generateCaEmailText(documentNumber, status, businessUnit, whoResp, whoRespFormattedName,
                                                 whoRespEmail, loginId, whoByFormattedName, whoByEmail, dateResponseDue,
@@ -344,6 +358,47 @@ public class EmailService {
         }
         
         emailText = emailText + " Quantity NC " + qtyNc.toString();
+        
+        emailText = emailText + " at Status " + status +
+          " in Business Unit " +  businessUnit +
+          " was assigned to " +  whoResp +
+          " ( " + whoRespFormattedName;
+        
+        if (!StringHelper.isNullorEmpty(whoRespEmail)) {
+            emailText = emailText + " - " + whoRespEmail;
+        }
+        
+        emailText = emailText + " ) ";
+        
+        emailText = emailText + " by " + loginId + " ( " + whoByFormattedName;
+        
+        if (!StringHelper.isNullorEmpty(whoByEmail)) {
+            emailText = emailText + " - " + whoByEmail;
+        }        
+        
+        emailText = emailText + " ) ";
+        
+        emailText = emailText + " on " + dateUtils.getCurrentDBDate().toString();
+        
+        if ((StringHelper.isNullorEmpty(memoText)) && mtsn == 0) {
+            emailText = emailText + " without comment.";
+        } else {
+            emailText = emailText + " with the following comments: " + memoText;    
+        }
+        
+        return emailText;
+    }
+    
+    private String generateChEmailText(String documentNumber, String value, BigDecimal qtyCh, String status, String businessUnit, 
+                                        String whoResp, String whoRespFormattedName, String whoRespEmail, String loginId, String whoByFormattedName,
+                                        String whoByEmail, String memoText, long mtsn) throws Exception {
+        String emailText = "CH document" + " " + documentNumber;
+        
+        if (!StringHelper.isNullorEmpty(value)) {
+            emailText = emailText + value;
+        }
+        
+        emailText = emailText + " Complaint Qty " + qtyCh.toString();
         
         emailText = emailText + " at Status " + status +
           " in Business Unit " +  businessUnit +

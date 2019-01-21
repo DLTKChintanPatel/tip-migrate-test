@@ -1,4 +1,4 @@
-// LINT_TAG 9C60DBA7380D4674BB2F346EF1A6B69B04B37E17F47889454C4EE1242FD086FD
+// LINT_TAG 36EA54489F278DB15B57FF374FD69D80804C1B144CC8D2FF3AB9B6AD3B8D8BFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ChSource;
+import com.tiptech.tipqadatamodel.domain.ChTypeToSource;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,8 +16,14 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projections;
+import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,6 +47,21 @@ public class ChSourceDAO extends BaseDAO{
         ChSource chSource = session.createQuery(criteria).uniqueResult();
         return chSource;
     } 
+    
+    public List<ChSource> getSourceCodeBasedOnChType(List<String> businessUnits, String chType){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChSource.class);
+        DetachedCriteria detachedCr = DetachedCriteria.forClass(ChTypeToSource.class);
+        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
+        detachedCr.add(Restrictions.eq("chType", chType));
+        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("sourceCode")));
+        cr.add(Subqueries.propertyIn("sourceCode", detachedCr));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("sourceCode"));
+        List<ChSource> sourceCodeBasedOnChType = cr.list();
+        return sourceCodeBasedOnChType;
+    }
     
     public List<ChSource> getChSource(List<String> businessUnits, String RStatus) {
         Session session = sessionFactory.getCurrentSession();

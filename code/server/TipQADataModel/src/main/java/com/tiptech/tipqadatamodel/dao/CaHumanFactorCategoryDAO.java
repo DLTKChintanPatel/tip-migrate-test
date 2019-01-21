@@ -68,22 +68,6 @@ public class CaHumanFactorCategoryDAO {
         return CaHumanFactoryCategories;
     }
     
-    public Boolean deleteCaHumanFactoryCategoryRecord(String humanFactorCategory, String businessUnit) {
-        StringBuilder sb = new StringBuilder(2048);
-        sb.append("DELETE \n");
-        sb.append("FROM CA_HUMAN_FACTOR_CATEGORY CA_HUMAN_FACTOR_CATEGORY \n");
-        sb.append("WHERE CA_HUMAN_FACTOR_CATEGORY.HUMAN_FACTOR_CATEGORY = :humanFactorCategory \n");
-        sb.append("AND CA_HUMAN_FACTOR_CATEGORY.BUSINESS_UNIT = :businessUnit \n");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString());
-
-        query.setParameter("humanFactorCategory", humanFactorCategory);
-        query.setParameter("businessUnit", businessUnit);
-        query.executeUpdate();
-        return true;
-    }
-    
     public Boolean updateHumanFactoryCategoryRecord(CaHumanFactorCategory caHumanFactorCategory) throws Exception{
         Transaction tx = null;
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4D32A4C746A54ED5B203A406005059555D82F58D9770D5C7BE80C64FBF2ECAEB
+// LINT_TAG C20055282A98AAC78570DFFB505DEBC65B8DDEE0629C9A04B994D035622B0D5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -758,7 +758,7 @@ public class ReceivingInspectionController {
     }
     
     @RequestMapping(value = "sr/updateSaveSrReceiver", method = RequestMethod.PUT)
-    public SrReceiverUpdateResponseDTO updateSaveRiTransact(@RequestBody SrReceiverUpdateRequestDTO req) {
+    public SrReceiverUpdateResponseDTO updateSaveSrReceiver(@RequestBody SrReceiverUpdateRequestDTO req) {
         SrReceiverUpdateResponseDTO response = null;
         try {
             if(req != null && req.validate()) {

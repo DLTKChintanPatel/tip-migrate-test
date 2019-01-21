@@ -1,4 +1,4 @@
-// LINT_TAG 40C35AD0DEBFAD7C415AF62F99D88C25F8D62CDB05D86CA9373629F15098BB5E
+// LINT_TAG B9FD2A3E5EE7AF760575B4E2506E612F48EC43DFEC381B0C0D717CB94DA2E7EA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -941,8 +941,8 @@ public class CorrectiveActionService {
 
         Correct requestCaRecord = !isNull(request.getCorrect()) ? request.getCorrect() : null;
 
-        boolean validSupplier = (isNullorEmpty(userInfo.getRestrictSupplier()) || (!isNullorEmpty(userInfo.getRestrictSupplier()) && !isNullorEmpty(requestCaRecord.getCaSupplier())));
-        if(!isNullorEmpty(requestCaRecord.getCaType()) && requestCaRecord.getTypeRev() != 0 && validSupplier ){
+        boolean validSupplier = (isNullorEmpty(userInfo.getRestrictSupplier()) || (!isNullorEmpty(userInfo.getRestrictSupplier()) && requestCaRecord != null && !isNullorEmpty(requestCaRecord.getCaSupplier())));
+        if(requestCaRecord != null && !isNullorEmpty(requestCaRecord.getCaType()) && requestCaRecord.getTypeRev() != 0 && validSupplier ){
             Correct caRecord = null;
             Correct originalCaRecord = new Correct();
             if(request.isIsCaUpdating()){
@@ -2354,38 +2354,25 @@ public class CorrectiveActionService {
     
     public ResultDTO saveUpdateCaCategoryData(CACategorySaveUpdateRequestDTO request) throws Exception {
         ResultDTO response = new ResultDTO();
-        
-        //If Delete
-        if(request.isIsDeleted() == true){
-            List<String> businessUnits = new ArrayList<>();
-            businessUnits.add(request.getBusinessUnit());
-            CaCategory caCategoryRecord = caCategoryDAO.getcaCategory(request.getCaCategory(), businessUnits);
-            if (!isNull(caCategoryRecord)) {
-                caCategoryDAO.deleteCaCategoryRecord(caCategoryRecord.getCaCategory(), caCategoryRecord.getBusinessUnit());
-            } else {
-                response.setMessage("CA_CATEGORY_REPORT_NOT_FOUND");
+
+        //Save or Update
+        if (request.getCaCategoryPk() == 0) {
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            CaCategory caCategory = caCategoryDAO.getcaCategory(request.getCaCategory(), businessUnitList);
+            if (caCategory != null) {
+                response.setMessage(PropertyUtil.getString("DUPLICATE_CATEGORY_EXISTS"));
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-        }else{
-            //Save or Update
-            if (request.getCaCategoryPk() == 0) {
-             List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-             CaCategory caCategory = caCategoryDAO.getcaCategory(request.getCaCategory(), businessUnitList);
-             if (caCategory != null) {
-                 response.setMessage(PropertyUtil.getString("DUPLICATE_CATEGORY_EXISTS"));
-                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                 return response;
-                }
-            }
-            CaCategory caCategory = new CaCategory();
-            PropertyHelper.copyProperties(request, caCategory);
-            boolean isSuccess = caCategoryDAO.updateCategoryRecord(caCategory);
-            
-            response.setSuccess(isSuccess);
         }
-        
+        CaCategory caCategory = new CaCategory();
+        PropertyHelper.copyProperties(request, caCategory);
+        boolean isSuccess = caCategoryDAO.updateCategoryRecord(caCategory);
+
+        response.setSuccess(isSuccess);
         return response;
     }
-    
+
     public CaHumanFactoryCategoryListResponseDTO getCaHumanFactoryCategories(CaHumanFactoryCategoryListRequestDTO request) {
         CaHumanFactoryCategoryListResponseDTO response = new CaHumanFactoryCategoryListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -2393,38 +2380,26 @@ public class CorrectiveActionService {
         response.setCaHumanFactoryCategoryList(humanFactorCategoryList);
         return response;
     }
-    
+
     public ResultDTO saveUpdateCaHumanFactoryCategoryData(CAHumanFactoryCategorySaveUpdateRequestDTO request) throws Exception {
         ResultDTO response = new ResultDTO();
-        
-        //If Delete
-        if(request.isIsDeleted() == true){
-            List<String> businessUnits = new ArrayList<>();
-            businessUnits.add(request.getBusinessUnit());
-            CaHumanFactorCategory caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnits);
-            if (!isNull(caHumanFactorCategory)) {
-                caHumanFactorCategoryDAO.deleteCaHumanFactoryCategoryRecord(caHumanFactorCategory.getHumanFactorCategory(), caHumanFactorCategory.getBusinessUnit());
-            } else {
-                response.setMessage("CA_HUMAN_FACTORY_CATEGORY_NOT_FOUND");
+
+        //Save or Update
+        if (request.getCaHumanFactorCategoryPk() == 0) {
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            CaHumanFactorCategory caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnitList);
+            if (caHumanFactorCategory != null) {
+                response.setMessage(PropertyUtil.getString("DUPLICATE_HUMAN_FACTORY_CATEGORY_EXISTS"));
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-        }else{
-            //Save or Update
-            if (request.getCaHumanFactorCategoryPk() == 0) {
-             List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-             CaHumanFactorCategory caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnitList);
-             if (caHumanFactorCategory != null) {
-                 response.setMessage(PropertyUtil.getString("DUPLICATE_HUMAN_FACTORY_CATEGORY_EXISTS"));
-                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                 return response;
-                }
-            }
-            CaHumanFactorCategory caHumanFactorCategory = new CaHumanFactorCategory();
-            PropertyHelper.copyProperties(request, caHumanFactorCategory);
-            boolean isSuccess = caHumanFactorCategoryDAO.updateHumanFactoryCategoryRecord(caHumanFactorCategory);
-            
-            response.setSuccess(isSuccess);
         }
-        
+        CaHumanFactorCategory caHumanFactorCategory = new CaHumanFactorCategory();
+        PropertyHelper.copyProperties(request, caHumanFactorCategory);
+        boolean isSuccess = caHumanFactorCategoryDAO.updateHumanFactoryCategoryRecord(caHumanFactorCategory);
+
+        response.setSuccess(isSuccess);
+
         return response;
     }
     

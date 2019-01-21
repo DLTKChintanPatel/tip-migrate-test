@@ -1,4 +1,4 @@
-// LINT_TAG AD258265EF7588370A3AE597F244AE5581A2683075A3B18C05D5DDDD670BE417
+// LINT_TAG D97B7673D2DF7862FD2377AE837E39FA6DB5BE94792F28BA016842E3FFBB37AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,11 +8,14 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
@@ -20,7 +23,15 @@ import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCcaListDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
+import com.tiptech.tipqaservices.dto.ChLetterListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChLetterListResp;
 import com.tiptech.tipqaservices.dto.ChListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChProcessToNextStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.ChProcessToNextStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
@@ -28,8 +39,12 @@ import com.tiptech.tipqaservices.dto.ChSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
+import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import org.apache.logging.log4j.LogManager;
@@ -301,6 +316,131 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/getComplaintCodeBasedOnChTypeForCh", method = RequestMethod.PUT)
+    public @ResponseBody
+    ComplaintCodeListResponseDTO getComplaintCodeBasedOnChTypeForCh(@RequestBody ComplaintCodeForChTypeRequestDTO req) {
+        ComplaintCodeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.getComplaintCodeBasedOnChType(req);
+            }
+        } catch (Exception e) {
+            response = new ComplaintCodeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/letterList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChLetterListResp getComplaintCodeBasedOnChTypeForCh(@RequestBody ChLetterListRequestDTO req) {
+        ChLetterListResp response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.getChLetterList(req);
+            }
+        } catch (Exception e) {
+            response = new ChLetterListResp();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ch/getNextStatusAssignTo", method = RequestMethod.PUT)
+    public @ResponseBody ApprovalGroupResponseDTO getNextStatusAssignTo(@RequestBody ChProcessToNextStatusRequestDTO req) {
+        ApprovalGroupResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.getNextStatusAssignTo(req);
+            }
+        } catch (Exception e) {
+            response = new ApprovalGroupResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/processToNextState", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChProcessToNextStatusResponseDTO processToNextNcState(@RequestBody ChProcessToNextStatusRequestDTO req) {
+        ChProcessToNextStatusResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.processToNextState(req);
+            }
+        } catch (Exception e) {
+            response = new ChProcessToNextStatusResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getChLetterTypeList", method = RequestMethod.PUT)
+    public GetChLetterTypeListResponseDTO getEventLocationList(@RequestBody BaseRequestDTO request) {
+        GetChLetterTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.getChLetterTypeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetChLetterTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/updateSaveChLetterType", method = RequestMethod.PUT)
+    public SaveOrUpdateChLetterTypeResponseDTO updateSaveChLetterType(@RequestBody SaveOrUpdateChLetterTypeRequestDTO request) {
+        SaveOrUpdateChLetterTypeResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.updateSaveChLetterType(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveOrUpdateChLetterTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/getChProcessReportList", method = RequestMethod.PUT)
+    public ChProcessReportListResponseDTO getChProcessReportList(@RequestBody ChProcessReportListRequestDTO reqquest) {
+        ChProcessReportListResponseDTO response = null;
+        try {
+            if (reqquest != null && reqquest.validate()) {
+                response = complaintHandlingService.getChProcessReportList(reqquest);
+            }
+        } catch (Exception e) {
+            response = new ChProcessReportListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/updateSaveChProcessReport", method = RequestMethod.PUT)
+    public ChProcessReportUpdateSaveResponseDTO updateSaveChProcessReport(@RequestBody ChProcessReportUpdateSaveRequestDTO request) {
+        ChProcessReportUpdateSaveResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.updateSaveChProcessReport(request);
+            }
+        } catch (Exception e) {
+            response = new ChProcessReportUpdateSaveResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

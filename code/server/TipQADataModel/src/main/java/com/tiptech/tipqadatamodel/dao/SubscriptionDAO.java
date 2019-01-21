@@ -1,4 +1,4 @@
-// LINT_TAG 86391F39A966232B04B47C9CEAE7C5CB5454D1C0248B710E3B077F90F7C77EA6
+// LINT_TAG 130BFF5F3BE3C6BA1AD30EF77414F1000FD367A302F930F974BD03F30FA00197
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
 import com.tiptech.tipqadatamodel.domain.NcSubscriptionRelation;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionInfoDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
@@ -111,6 +113,78 @@ public class SubscriptionDAO extends BaseDAO {
         
         return response;
     }
+    
+    public List<ChSubscriptionInfoDTO> getChSubscriptionList(ChSubscriptionListRequestDTO req, List<String> businessUnitList){
+        List<ChSubscriptionInfoDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT DISTINCT " +
+                   " ns.chsn,"+
+                   " ns.SUBSCRIPTION_IDENT,"+
+                   " ns.loginid,"+
+                   " ac.firstname,"+
+                   " ac.lastname,"+
+                   " ab.DEPT_NUM,"+
+                   " d.DEPT_NAME,"+
+                   " ab.PERSONNEL_TITLE,"+
+                   " ac.phone,"+
+                   " ac.PHONE_EXTENSION,"+
+                   " ac.email,"+
+                   " ns.DATE_MODIFIED,"+
+                   " ns.WHO_MODIFIED,"+
+                   " ns.BUSINESS_UNIT,"+
+                   " ns.CH_SUBSCRIPTION_RELATION_PK"+
+                   " FROM CH_SUBSCRIPTION_RELATION NS LEFT JOIN AC_IDS AC ON NS.LOGINID = AC.LOGINID"+
+                   "      LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID LEFT JOIN G_DEPARTMENTS D ON AB.DEPT_NUM = D.DEPT_NUMBER"+
+                   " WHERE (AB.BUSINESS_UNIT in (:businessUnits))"+
+                   " AND AC.R_STATUS = 'A'"+
+                   " AND AB.ALLOW_BU_ACCESS = 'T'");
+        if(!StringHelper.isNullorEmpty(req.getLoginId())){
+            if(req.getLoginId().contains("%") || req.getLoginId().contains("_")){
+                sql.append(" AND NS.LOGINID LIKE :loginId");
+              }else{
+                sql.append(" AND NS.LOGINID = :loginId");
+            } 
+        }
+        if(!Objects.isNull(req.getChsn())){
+            sql.append(" AND NS.CHSN = :chsn");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameterList("businessUnits", businessUnitList);
+        
+        if(!StringHelper.isNullorEmpty(req.getLoginId())){
+           query.setParameter("loginId", req.getLoginId());
+        }
+        if(!Objects.isNull(req.getChsn())){
+           query.setParameter("chsn", req.getChsn());
+        }
+        
+        List<Object[]> queryResult = query.list();
+        for(Object[] element : queryResult){
+            ChSubscriptionInfoDTO temp = new ChSubscriptionInfoDTO();
+            temp.setChsn((BigDecimal) element[0]);
+            temp.setSubscriptionIdent((String) element[1]);
+            temp.setLoginId((String) element[2]);
+            temp.setFirstName((String) element[3]);
+            temp.setLastName((String) element[4]);
+            temp.setDeptNum((String) element[5]);
+            temp.setDeptName((String) element[6]);
+            temp.setPersonnelTitle((String) element[7]);
+            temp.setPhone((String) element[8]);
+            temp.setPhoneExtension((String) element[9]);
+            temp.setEmail((String) element[10]);
+            temp.setDateModified((Date) element[11]);
+            temp.setWhoModified((String) element[12]);
+            temp.setBusinessUnit((String) element[13]);
+            temp.setChSubscriptionRelationPk((BigDecimal) element[14]);
+            response.add(temp);
+         }
+        
+        return response;
+    }
+
 
     public BaseDTO updateNcSubscriptionRelation(NcSubscriptionUpdateRequestDTO req, String whoModified) {
         BaseDTO response = new BaseDTO();

@@ -1,3 +1,4 @@
+// LINT_TAG A26509FE6FE365934CD7ADBC9E9E8BFF2E22260C3AE28732FA27F4A3329F909F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
@@ -12,7 +14,11 @@ import org.hibernate.Criteria;
 import org.hibernate.SessionFactory;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,6 +43,21 @@ public class GComplaintCodeDAO {
 
         GComplaintCode complaintCodes = (GComplaintCode) cr.uniqueResult();   
         return complaintCodes;        
+    }
+    
+    public List<GComplaintCode> getComplaintCodeBasedOnChType(List<String> businessUnits, String chType){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GComplaintCode.class);
+        DetachedCriteria detachedCr = DetachedCriteria.forClass(ChTypeToComplaint.class);
+        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
+        detachedCr.add(Restrictions.eq("chType", chType));
+        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("complaintCode")));
+        cr.add(Subqueries.propertyIn("complaintCode", detachedCr));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("complaintCode"));
+        List<GComplaintCode> complaintCodeBasedOnChType = cr.list();   
+        return complaintCodeBasedOnChType;
     }
     
     public List<GComplaintCode> getComplaintCodes(String complaintCode, String complaintDesc, String RStatus, List<String> businessUnitList){
@@ -65,7 +86,7 @@ public class GComplaintCodeDAO {
                 cr.add(Restrictions.eq("complaintDesc", complaintDesc));
             }
         }
-     
+        cr.addOrder(Order.asc("complaintCode"));
         List<GComplaintCode> complaintCodes = cr.list();
         
         return complaintCodes;
