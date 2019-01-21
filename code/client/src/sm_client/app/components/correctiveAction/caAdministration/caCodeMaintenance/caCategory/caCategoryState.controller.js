@@ -1,11 +1,11 @@
-// LINT_TAG 6F46331CDA3DA5ACC46FC0B12136DF0D2882B6B02C0107A4372992E439131373
+// LINT_TAG 87AE44DE9AC693C95383B7DA8132A39962271B9FC7AEDB26CFB53B069D0A5D9E
 'use strict';
 import $log from 'hlog';
 import CACategoryController from './caCategory.controller';
 
 class CACategoryStateController extends CACategoryController{
-      constructor(dataService, cacategorydomain, cacategoryservice, $state, $stateParams, $q, $scope, $timeout){
-        super('cacategory', dataService, cacategorydomain, cacategoryservice, $state, $stateParams, $q, $scope, $timeout);
+      constructor(dataService, cacategorydomain, cacategoryservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('cacategory', dataService, cacategorydomain, cacategoryservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }   

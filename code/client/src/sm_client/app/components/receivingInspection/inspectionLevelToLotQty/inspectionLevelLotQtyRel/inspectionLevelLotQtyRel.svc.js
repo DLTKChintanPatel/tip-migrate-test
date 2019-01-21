@@ -1,4 +1,4 @@
-// LINT_TAG 5317284F8EFBC6954430DCC1065B583DA4D41CC43DE5DCFF514FC23AC3B896E4
+// LINT_TAG D2DE4152D9BBD4F34CCE6C37CE92968AAEC8C772C4760E42D2AC76F2229A1181
 'use strict';
 import $log from 'hlog';
 
@@ -12,13 +12,14 @@ class InspectionLevelLotQtyRelService
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'lotQtyCode',
+                dataField: 'codeLetter',
                 caption: lang.LOT_QUANTITY_CODE
             }, 
             {
                 alignment: 'center',
-                dataField: 'lotQty',
-                caption: lang.LOT_QUANTITY
+                dataField: 'lotSize',
+                caption: lang.LOT_QUANTITY,
+                dataType: 'number'
             },
         ];
         return columns;
@@ -27,6 +28,10 @@ class InspectionLevelLotQtyRelService
 
     getInspToLotQtyList(params) {
         return this.dataService.getInspToLotQtyList(params).then(result => result.data);
+    }
+
+    inspToLotQtySaveOrUpdate(params) {
+        return this.dataService.inspToLotQtySaveOrUpdate(params).then(result => result.data);
     }
 
     static factory (dataService) {

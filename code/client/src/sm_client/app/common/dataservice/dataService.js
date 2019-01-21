@@ -1,4 +1,4 @@
-// LINT_TAG C2825725F8FF90EADEB22D1C77B1413D78002188101F9EE090C8EB3A794901F1
+// LINT_TAG F86D0712B2B31AE6B391D3C9C77BD450B9959BEE6AA05C145BF4503270EF38D3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -497,6 +497,10 @@ class DataService {
 
     getIpInspectionListing() {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
+    }
+
+    queryIPInspectList( params ) {
+        return this.doPut('ip/queryIPInspectList', params);
     }
 
     getWorkOrderSerialList(params) {
@@ -1760,6 +1764,10 @@ class DataService {
         return this.doPut('cm/listPartCriticalities', params);
     }
 
+    saveOrUpdatePartCriticality(params) {
+        return this.doPut('cm/updateSavePartCriticality', params);
+    } 
+
     //Corrective Action
     // TODO Remove
     getCAList(params) {
@@ -2134,9 +2142,33 @@ class DataService {
         return this.doPut('ch/deleteChSerialProduct', params);
     }
 
-    // processToNextNcStatus(params) {
-    //     return this.doPut('nc/processToNextNcState', params);
-    // }
+    getNextStatusAssignToCh(params) {
+        return this.doPut('ch/getNextStatusAssignTo', params);
+    }
+
+    processToNextChStatus(params) {
+        return this.doPut('ch/processToNextState', params);
+    }
+
+    loadComplaintCodeBasedOnChTypeForCh(params) {
+        return this.doPut('ch/getComplaintCodeBasedOnChTypeForCh', params);
+    }
+
+    loadProductGroupBasedOnChTypeForCh(params) {
+        return this.doPut('ch/loadProductGroupBasedOnChTypeForCh', params);
+    }
+
+    loadProductSubGroupBasedOnChTypeForCh(params) {
+        return this.doPut('ch/loadProductSubGroupBasedOnChTypeForCh', params);
+    }
+
+    getEnvironmentCodeList(params) {
+        return this.doPut('ch/getEnvironmentCodeList', params);
+    } 
+
+    getChLetterList(params) {
+        return this.doPut('ch/letterList', params);
+    } 
 
     // saveCaCoForNc(params) {
     //     return this.doPut('nc/saveCaCoForNc', params);
@@ -3288,6 +3320,10 @@ class DataService {
         return this.doPut('customer/getCustomer', params);
     }
 
+    getCustomerDefaultSite(params) {
+        return this.doPut('customer/getCustomerDefaultSite', params);
+    }
+
     assignSerialNumbersToWO(params) {
         return this.doPut('sf/assignSerialNumbersToWO', params);
     }
@@ -4312,6 +4348,15 @@ class DataService {
 
     findComplaintCodeList(params) {
         return this.doPut('find/complaintCodeList', params);
+    }
+
+    //CH Process Report Type
+    getChProcessReportList(params) {
+        return this.doPut('ch/getChProcessReportList', params);
+    }
+
+    updateSaveChProcessReport(params) {
+        return this.doPut('ch/updateSaveChProcessReport', params);
     }
 
     getDefectList(params) {
@@ -5426,10 +5471,12 @@ class DataService {
     listGTMaster(params) {
         return this.doPut("gt/getGtMaster", params);
     }
+    queryGtMaster(params) {
+        return this.doPut("gt/queryGtMaster", params);
+    }
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
     }
-
     getgtMasterToolUsage(params) {
         return this.doPut("gt/getGtMasterUsage", params);
     }
@@ -5925,10 +5972,34 @@ class DataService {
     saveCaCategoryData(params) {
         return this.doPut('ca/updateCaCategory', params);
     }
+    updateSaveSrReceiver(params) {
+        return this.doPut('sr/updateSaveSrReceiver', params);
+    }
 
     getInspToLotQtyList(params) {
         return this.doPut('cm/getInspToLotQtyList', params);
     }
+
+    inspToLotQtySaveOrUpdate(params) {
+        return this.doPut('cm/InspToLotQtySaveOrUpdate', params);
+    }
+
+	getCaHumanFactoryCategoryListByQuery(params) {
+        return this.doPut('ca/getCaHumanFactoryCategoryListByQuery', params);
+    }
+
+    saveCaHumanFactoryCategoryData(params) {
+        return this.doPut('ca/updateCaHumanFactoryCategory', params);
+    }
+
+    getChLetterTypeList(params) {
+        return this.doPut('ch/getChLetterTypeList', params);
+    }
+
+    updateSaveChLetterType(params) {
+        return this.doPut('ch/updateSaveChLetterType', params);
+    }
+
 
     // tm
     getTmSkillLevelQueryResult(params){

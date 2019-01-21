@@ -1,4 +1,4 @@
-// LINT_TAG 69199CCD561BD177C8AEE54B0A7E2909682BCD320D846263E5CBBACC8D539BDE
+// LINT_TAG 6E717731976F067BD25BDA4A29C98B35650E9322C5C85024FD084CF366CEC72B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -140,7 +140,12 @@ class CorrectiveActionController extends ComponentController {
     }
 
     setReassignButton () {
-        this.domain.setReassignEnabled( this.domain.userHasEditAccess && this.Scope.name.indexOf( 'calist' ) == -1 && this.domain.getCaRecord() && this.domain.getCaRecord().isCaViewOnly == false && this.domain.getCaRecord().caStatus != 'CLS' );
+        this.domain.setReassignEnabled( 
+            this.domain.userHasEditAccess && 
+            this.Scope.name.indexOf( 'calist' ) == -1 && 
+            this.domain.getCaRecord() && 
+            (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) && 
+            this.domain.getCaRecord().caStatus != 'CLS' );
     }
 
     getPwadmin () {
@@ -625,9 +630,9 @@ class CorrectiveActionController extends ComponentController {
     }
 
     reassignCaPrompt () {
-        let caRecord = this.domain.getCaRecord();
-
-        if ( !this.isNullOrEmpty( caRecord.casn ) ) {
+        this.caRecord = this.domain.getCaRecord();
+        this.caType = this.domain.getCaType();
+        if ( !this.isNullOrEmpty( this.caRecord.casn ) ) {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element( '#warningMess' ).modal( 'show' );
@@ -652,13 +657,14 @@ class CorrectiveActionController extends ComponentController {
                 "newCaWhoResp":      newWhoResp,
                 "isSupplier":        this.userData.restrictSupplier ? true : false
             };
+            let self = this;
             this.dataService.reassignCa( params ).then( data =>{
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                    self.warningMessage = data.data.message;
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
-                    this.updateCaRecordFieldAfterReassign( data.data.caRecord );
-                    this.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
+                    self.updateCaRecordFieldAfterReassign( self, data.data.caRecord );
+                    self.warningMessage = self.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
                     angular.element( '#warningMess' ).modal( 'show' );
                 }
             } );
@@ -668,17 +674,17 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
-    updateCaRecordFieldAfterReassign ( data ) {
-        let caRecord = this.domain.getCaRecord();
+    updateCaRecordFieldAfterReassign ( self, data ) {
+        let caRecord = self.domain.getCaRecord();
         caRecord.whoModified = data.whoModified;
-        caRecord.dateModified = data.dateModified;
+        caRecord.dateModified = self.frmtDateToDate(data.dateModified);
         caRecord.revision = data.revision;
-        caRecord.nextEscDate = data.nextEscDate;
+        caRecord.nextEscDate = self.frmtDateToDate(data.nextEscDate);
         caRecord.lastEscLoginId = data.lastEscLoginId;
         caRecord.caWhoResp = data.caWhoResp;
         caRecord.correctPk = data.correctPk;
-        this.domain.setCaRecord( caRecord );
-        super.setHeaderInfo( caRecord, this.parentScope );
+        self.domain.setCaRecord( caRecord );
+        super.setHeaderInfo( caRecord, self.parentScope );
     }
 
     constructDownloadForm () {

@@ -1,4 +1,4 @@
-// LINT_TAG E8070C7D94604F3EC299805E09BD5DEAF45278F5BC449DE3D2B5648FDE6DC6D1
+// LINT_TAG 31BC550CEB810D75D692F85A29EB3FE089BB3C158FE3FBA1A88F5377014DFF8F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -730,7 +730,7 @@ class ncDispositionController extends NonconformanceController {
             }
 
             this.ncLineItem.subtierSupplierList = [];
-            if ( this.ncDomainData.subtierSuppliers ) {
+            if ( this.ncDomainData && this.ncDomainData.subtierSuppliers ) {
                 this.ncLineItem.subtierSupplierList.push( "" );
                 for ( let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++ ) {
                     this.ncLineItem.subtierSupplierList.push( this.ncDomainData.subtierSuppliers[i] );

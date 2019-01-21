@@ -1,4 +1,4 @@
-// LINT_TAG 1DF4DD0DB5B6FE217461658B9AF75A8796CF5992DAC9D566D31856F2E7A483C4
+// LINT_TAG 46A926AC1EAE3ABA8E532636D85B2187FFC8D07B651F1703991412A0C3F5DB50
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -131,6 +131,9 @@ import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
 import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
+import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
+import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
+import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -256,6 +259,8 @@ export default angular.module( 'app.components', [
     'app.rimasterrelation',
     'app.rimaintenance',
     'app.cacategory',
-    //'app.tmskilllevel'
+    'app.chlettertype',
+    'app.cahumanfactorycategory',
+    chProcessReportType.name
 ] )
     .controller( 'ComponentController', ComponentController );

@@ -1,4 +1,4 @@
-// LINT_TAG C4393FE5AF84DFDC4E267745E05EED03F4272185C843687E5C6D65EB9F64B1A5
+// LINT_TAG 8B0CB952A5DA8FDF81DE5865DC5BB1844957C025474984CBC180D4D5FF4883C5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -31,11 +31,11 @@ class SpcPastResultsController extends ComponentController {
         }
         
         if (this.vari) {
-            this.caTypeListGridConfig = this.getCaTypeListGridConfigs(this.vari);
+            this.caTypeListGridConfig = this.getCaTypeListGridConfigs();
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 this.vari = this.dataService.returnLanguage();
-                this.caTypeListGridConfig = this.getCaTypeListGridConfigs(this.vari);
+                this.caTypeListGridConfig = this.getCaTypeListGridConfigs();
             });
         }
 

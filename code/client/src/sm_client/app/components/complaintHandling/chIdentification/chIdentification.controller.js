@@ -1,4 +1,4 @@
-// LINT_TAG EA7ACF52178E7DFC2DDC0A4F96719364593808DD86B0816A8662005E65C0F6B0
+// LINT_TAG 21714D2EA32A16E12EE93102AB687AEB3050F96F3336A91654F041E1CDE8FE3A
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -522,7 +522,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                         } else {
                             this.getChRecordInfo(data).then(() => {
                                 //Can not save cutom element data without CHSN
-                                this.saveCustomElementsData();
+                                // this.saveCustomElementsData();   //TODO
                                 super.chDataWasSaved();
                                 if (this.domain.isShopFloorCh) {
                                     this.$scope.$emit('UPDATE_STEP_CH_STATUS');
@@ -579,7 +579,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                         this.paUpdatedComments = null;
                     } else {
                         this.domain.setChType({});
-                        super.navigateToPage('chdiscrepancy');
+                        super.navigateToPage('chproductcomplaint');
                     }
                     if (this.userData.restrictSupplier) {
                         this.getDefaultContacts();
@@ -1555,7 +1555,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         },
         {
             "id": "sourceCode",
-            "elementType": "input",
+            "elementType": "dropdown",
             "displayLabelID": "SOURCE_CODE",
             "isVisible": true,
             "drawRedBorder": false,
@@ -1563,6 +1563,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "dataSourceName": "chRecord",
             "bindValue": "sourceCode",
             "ngChangeEventName": "dataModified",
+            "dropdownselection": "sourceCodeList",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": false,
@@ -1599,7 +1600,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "dataSourceName": "chRecord",
             "bindValue": "customerNumber",
             "ngClickEventName": "openCustomerFindForm",
-            "ngChangeEventName": "dataModified",
+            "ngChangeEventName": "loadCustomerDetails",
             "isLockIconVisible": true,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": true,
@@ -1709,6 +1710,22 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isReadOnly": false,
             "dataSourceName": "chRecord",
             "bindValue": "customerAddr4",
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id": "customerCity",
+            "elementType": "input",
+            "displayLabelID": "CITY",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSourceName": "chRecord",
+            "bindValue": "customerCity",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
@@ -1943,6 +1960,31 @@ class ChIdentificationController extends ComplaintHandlingController {
                 }
             });
         }
+
+        this.chRecord.sourceCodeList = [""];
+
+        if (!super.objectIsEmpty(this.chData) && this.chData.sourceCodes) {
+            this.chData.sourceCodes.forEach(function (code) {
+                self.chRecord.sourceCodeList.push(code.sourceCode);
+            });
+        } else {
+            let params = {
+                "rStatus": "A",
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getSourceCodeList(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    self.chData.sourceCodes = data.data.sourceList;
+                    data.data.sourceList.forEach(function (code) {
+                        self.chRecord.sourceCodeList.push(code.sourceCode);
+                    });
+                }
+            });
+        }
+
     }
 
     getCurrentDate() {
@@ -2084,14 +2126,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         for (let i = 0; i < gridData.length; i++) {
             let element = {
                 "businessUnit": this.userData.businessUnit,
-                "transactSn": 0,
-                "serialNumber": gridData[i].serialNumber ? gridData[i].serialNumber : null,
-                "dateCode": gridData[i].dateCode ? gridData[i].dateCode : null,
-                "heatCode": gridData[i].heatCode ? gridData[i].heatCode : null,
-                "lotCode": gridData[i].lotCode ? gridData[i].lotCode : null,
-                "quantity": gridData[i].quantity ? gridData[i].quantity : 1,
-                "modLinkTransactSn": null,
-                "modLinkFrom": null
+                "sn": gridData[i].serialNumber ? gridData[i].serialNumber : null
             };
             this.serialMasterList.push(element);
         }
@@ -2161,6 +2196,7 @@ class ChIdentificationController extends ComplaintHandlingController {
     customerFindFormGridClickOK(selectedRow) {
         angular.element('#customerQuery').modal('hide');
         this.chRecord.customerNumber = selectedRow[0].customer;
+        this.updateCustomerInfo(selectedRow[0], selectedRow[0]);
         this.dataModified();
     }
 
@@ -2207,7 +2243,7 @@ class ChIdentificationController extends ComplaintHandlingController {
 
         gridConfig.height = 200;
         gridConfig.scrolling = {
-            "mode": 'infinte'
+            "mode": 'infinite'
         };
         gridConfig.selection = {
             "mode": 'multiple'
@@ -2238,7 +2274,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         gridConfig.columns = this.chIdentificationService.getSelectChLetterGridColumns(this.vari[0]);
         gridConfig.height = 200;
         gridConfig.scrolling = {
-            "mode": 'infinte'
+            "mode": 'infinite'
         };
         gridConfig.selection = {
             "mode": 'multiple'
@@ -2315,6 +2351,40 @@ class ChIdentificationController extends ComplaintHandlingController {
     displayErrorMessage(message) {
         this.warningMessage = message;
         angular.element('#warningMessChIdent').modal('show');
+    }
+
+    loadCustomerDetails() {
+        this.dataModified();
+        let params1 = {
+            customerNumber: this.chRecord.customerNumber,
+            businessUnit: this.userData.businessUnit
+        };
+        this.chIdentificationService.getCustomerData(params1).then(data1 => {
+            if (data1.data.message) {
+                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                angular.element('#warningMessChIdent').modal('show');
+            } else {
+                let customer = data1.data.customer? data1.data.customer : {};
+                let customerSite = data1.data.customerSite? data1.data.customerSite : {};
+                this.updateCustomerInfo(customer, customerSite);
+            }
+        });
+    }
+
+    updateCustomerInfo( customer, customerSite ) {
+        this.chRecord.customerName = customer.customerName;
+        this.chRecord.customerAddr1 = customerSite.address1;
+        this.chRecord.customerAddr2 = customerSite.address2;
+        this.chRecord.customerAddr3 = customerSite.address3;
+        this.chRecord.customerAddr4 = customerSite.address4;
+        this.chRecord.customerCity = customerSite.city;
+        this.chRecord.customerState = customerSite.state;
+        this.chRecord.customerZip = customerSite.postalCode;
+        this.chRecord.customerPhone = customerSite.phoneNumber;
+        this.chRecord.customerFax = customerSite.faxNumber;
+        this.chRecord.customerEmail = customerSite.emailAddress;
+        this.chRecord.customerHostAddressId = customerSite.hostAddressId;
+        this.chRecord.customerCountry = customerSite.country;
     }
 
 }

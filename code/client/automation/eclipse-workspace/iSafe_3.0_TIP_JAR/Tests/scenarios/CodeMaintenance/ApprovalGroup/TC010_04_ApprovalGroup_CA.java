@@ -50,84 +50,108 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 		clickOnTab("CA Login ID Relation");
 
 		//WR-V-35484-0340.01
+		testStepInfo("WR-V-35484-0340.01");
 		administration.verifyGridMayPresent("tab_secGrpToNcType");
 
+		//To delete all existing Rows	
+		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
+		
 		//WR-V-35484-0340.09
+		testStepInfo("WR-V-35484-0340.09");
 		clickOnConfigurationButton( "New","tab_secGrpToNcType");
 
 		//WR-V-35484-0340.25
+		testStepInfo("WR-V-35484-0340.25");
 		administration.verifyElipseIcon("Login ID", "right");
 
 
 		//WR-V-35484-0340.13
 		administration.clickonRightScopeIcon("Login ID");
 		//WR-V-35484-0340.26 -------------------------------------
+		testStepInfo("WR-V-35484-0340.26");
 		administration.verifyFindFormPresent("loginIdQuery");
 		//--------------------------------------------------------
+		testStepInfo("WR-V-35484-0340.13");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginId);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 
 		//WR-V-35484-0340.06
+		testStepInfo("WR-V-35484-0340.06");
 		administration.verifyApprovedGroupGridData("Revised By", loginId);
 
 		//WR-V-35484-0340.07
+		testStepInfo("WR-V-35484-0340.07");
 		administration.validateDateRevisedWithTime("Date Revised", loginId);
 
 		//WR-V-35484-0340.02
+		testStepInfo("WR-V-35484-0340.02");
 		administration.verifyApprovedGroupGridData("Login ID", loginId);
 
 		//WR-V-35484-0340.03
+		testStepInfo("WR-V-35484-0340.03");
 		administration.verifyGridContainingCheckboxisDefaultValue("Primary CA Email Recipient", "false");
 		//WR-V-35484-0340.04
+		testStepInfo("WR-V-35484-0340.04");
 		administration.verifyGridContainingCheckboxisDefaultValue("Use For CA Escalation", "true");
 		//WR-V-35484-0340.05
-		administration.verifyGridContainingCheckboxisDefaultValue("Applies to Approvals", "false");
+		testStepInfo("WR-V-35484-0340.05");
+		administration.verifyGridContainingCheckboxisDefaultValue("Applies To Approvals", "false");
 
 		//WR-V-35484-0340.08
+		testStepInfo("WR-V-35484-0340.08");
 		administration.verifyApprovedGroupGridData("Business Unit", currentBU);
 
 		//WR-V-35484-0340.14
+		testStepInfo("WR-V-35484-0340.14");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Primary CA Email Recipient");
 		//WR-V-35484-0340.15
+		testStepInfo("WR-V-35484-0340.15");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Primary CA Email Recipient");
 		//WR-V-35484-0340.16
+		testStepInfo("WR-V-35484-0340.16");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Use for CA Escalation");
 
 
 
 
 		//WR-V-35484-0340.18
+		testStepInfo("WR-V-35484-0340.18");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Use for CA Escalation");
 		//WR-V-35484-0340.19
-		administration.verifyUserMaytoChangeGridCheckboxValue("Applies to Approvals");
+		testStepInfo("WR-V-35484-0340.19");
+		administration.verifyUserMaytoChangeGridCheckboxValue("Applies To Approvals");
 		//WR-V-35484-0340.20
-		administration.verifyUserMaytoChangeGridCheckboxValue("Applies to Approvals");
+		testStepInfo("WR-V-35484-0340.20");
+		administration.verifyUserMaytoChangeGridCheckboxValue("Applies To Approvals");
 
 		//WR-V-35484-0340.11
+		testStepInfo("WR-V-35484-0340.11");
 		administration.clickOnExistingColumn("Login ID",loginId);
 		clickOnConfigurationButton("Delete","tab_secGrpToNcType");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
 		
 		//WR-V-35484-0340.17
+		testStepInfo("WR-V-35484-0340.17");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginId3);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		administration.verifyGridContainingApprovalCheckboxisDefaultValue(loginId3,"Use for CA Escalation", "false");
 
-		//To delete all existing Rows	
-		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
+//		//To delete all existing Rows	
+//		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
 		//WR-V-35484-0340.10
 		//TODO: Wait and see if this requirement is staying as is or if the message is changing. But, for the requirement as-written currently (11/20/2018) the below test is complete.
+		testStepInfo("WR-V-35484-0340.10");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIdMissingEmail);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		accessControl.verifyModalWindowIsDisplayed();
@@ -140,23 +164,26 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 
 
 		//WR-V-35484-0340.12
+		testStepInfo("WR-V-35484-0340.12");
 		administration.clickOnExistingColumn("Login ID",loginId3);
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginId2);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		administration.verifyUserCanEditExistingRow("Login ID",loginId2, "tab_secGrpToNcType");
 
 
 		//WR-V-35484-0340.23	
+		testStepInfo("WR-V-35484-0340.23");
 		accessControl.isInsertMultipleButtonPresent("tab_secGrpToNcType");
 
 
 		//WR-V-35484-0340.24
+		testStepInfo("WR-V-35484-0340.24");
 		clickOnConfigurationButton("Insert Multiple","tab_secGrpToNcType");
 		administration.verifyFindFormPresent("loginIdQuery");
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		administration.selectMultipleFromFindForm("findLoginIdQueryResult","Login Id",login_IDs,"findLoginIdQueryResult");
 		clickOnButton("OK");
 		administration.verifyApprovedGroupGridData("Login ID", loginId3);
@@ -164,10 +191,11 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 
 		//WR-V-35484-0340.27
 		//TODO: Wait and see if this requirement is staying as is or if the message is changing. But, for the requirement as-written currently (11/20/2018) the below test is complete.
+		testStepInfo("WR-V-35484-0340.27");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIdEmailNotConfigured);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		accessControl.verifyModalWindowIsDisplayed();
@@ -179,9 +207,10 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 
 
 		//WR-V-35484-0340.28
+		testStepInfo("WR-V-35484-0340.28");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonFindFormIcon("Login ID");
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		administration.verifyFindFormDataNotPresent();
 		clickOnConfigurationButton("Cancel","findDispositionCodeQueryResult");
 		clickOnConfigurationButton("Cancel","tab_secGrpToDispCd");		

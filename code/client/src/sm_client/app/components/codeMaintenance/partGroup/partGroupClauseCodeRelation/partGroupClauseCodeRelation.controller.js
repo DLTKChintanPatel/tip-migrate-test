@@ -1,4 +1,4 @@
-// LINT_TAG A78956C5D1B37BB86B6C27C5A9A845D15D552F53EB6B649018773DD163DF85A3
+// LINT_TAG F30815E611086BFDF7969C6B1490476AEFA8F76DF40765BBC1BC4202C724C97B
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -37,7 +37,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             self_.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self_.loadClauseCodeRelationList();
+            self_.loadPartGroupClauseCodeRelationList();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self_.saveData();

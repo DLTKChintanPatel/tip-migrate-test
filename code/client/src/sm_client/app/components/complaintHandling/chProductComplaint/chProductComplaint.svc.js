@@ -1,4 +1,4 @@
-// LINT_TAG 181219C80E503BBB7004A8307F763FED00CB11CD1A3BE250B1D4666EB6D90324
+// LINT_TAG E2014CCEDC81C28FEAE51DA9B1760A5C1BCB85B83119D7AB8696AF24CF3E8750
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,30 @@ class chProductComplaintService {
     getMemoText(request) {
         return this.dataService.getMemo(request).then(result => result.data);
     }
+
+    getChLetterList(request) {
+        return this.dataService.getChLetterList(request).then(result => result.data);
+    }
+
+    getNextStatusAssignTo(request){
+        return this.dataService.getNextStatusAssignToCh(request).then(result => result.data);
+    }
+
+    getApprovalData(request){
+        return this.dataService.getApprovalData(request).then(result => result.data);
+    }
+
+    // loadComplaintCodeBasedOnChTypeForCh(request){
+    //     return this.dataService.loadComplaintCodeBasedOnChTypeForCh(request).then(result => result.data);
+    // }
+
+    // loadProductGroupBasedOnChTypeForCh(request){
+    //     return this.dataService.loadProductGroupBasedOnChTypeForCh(request).then(result => result.data);
+    // }
+
+    // loadProductSubGroupBasedOnChTypeForCh(request){
+    //     return this.dataService.loadProductSubGroupBasedOnChTypeForCh(request).then(result => result.data);
+    // }
 
     reassignCh(request){
         return this.dataService.reassignCh(request).then(result => result.data);
@@ -47,9 +71,6 @@ class chProductComplaintService {
          return this.dataService.getDefectCodesBasedOnProcCodeForCh(request).then(result => result.data);
     }
 
-    getDefectCodeBasedOnDefLocationForCh(request){
-        return this.dataService.getDefectCodeBasedOnDefLocationForCh(request).then(result => result.data);
-    }
 
     validatePartNum(request){
         return this.dataService.validatePartNum(request).then(result => result.data);
@@ -67,16 +88,16 @@ class chProductComplaintService {
         return this.dataService.getChRecord(request).then(result => result.data);
     }
 
-    getApprovalData(request){
-        return this.dataService.getApprovalData(request).then(result => result.data);
-    }
-
-    getNextStatusAssignTo(request){
-        return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
-    }
-
     checkModifyChline(request) {
         return this.dataService.checkModifyChline(request).then(result => result.data);
+    }
+
+    getItemMasterList ( params ) {
+        return this.dataService.getItemMasterList( params ).then( result => result.data );
+    }
+
+    getWorkOrder ( params ) {
+        return this.dataService.getWorkOrder( params ).then( result => result.data );
     }
 
     getSerialAssignGridColumns(lang){
@@ -94,35 +115,36 @@ class chProductComplaintService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
-                width: 80
-            },
-            {
-                alignment: 'center',
-                dataField: 'serialNumber',
+                dataField: 'sn',
                 caption: lang.SERIAL_NUMBER,
                 width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE,
-                width: 110
             }
+        ];
+        return columns;
+    }
 
+    getLetterListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'chLetter',
+                caption: lang.LETTER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'quantity',
+                caption: lang.QUANTITY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'complaintCode',
+                caption: lang.COMPLAINT_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'complaintCodeDescription',
+                caption: lang.DESCRIPTION
+            }
         ];
         return columns;
     }
@@ -131,32 +153,8 @@ class chProductComplaintService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
-                width: 80
-            },
-            {
-                alignment: 'center',
-                dataField: 'serialNumber',
+                dataField: 'sn',
                 caption: lang.SERIAL_NUMBER,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE,
                 width: 110
             }
         ];

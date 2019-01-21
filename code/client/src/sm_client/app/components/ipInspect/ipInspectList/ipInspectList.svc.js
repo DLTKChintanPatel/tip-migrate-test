@@ -1,3 +1,4 @@
+// LINT_TAG 4CA675939D62112E0A430AECF3AC04602737D96B83230423278EE25D9113B166
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +10,10 @@ class ipInspectListService {
 
     getIpInspectionListing ( params ) {
         return this.dataService.getIpInspectList( params ).then( result => result.data );
+    }
+
+    queryIpList(params) {
+        return this.dataService.queryIPInspectList( params ).then( result => result.data );
     }
 
     getIpInspectListColumns ( lang ) {
